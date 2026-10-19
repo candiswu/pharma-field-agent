@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 
 # Each history is authored deliberately, not sampled from a prevalence model.
 STORIES = [
@@ -109,26 +109,11 @@ def build(root):
     write(root / 'history_plans.json', plans)
     write(root / 'evaluation_answers_DO_NOT_GIVE_AGENT.json', cases)
     write(root / 'routing_rules.json', RULES)
-    for mode in ('individual', 'same_site'):
-        views = []
-        for case in cases:
-            h, date = case['hcp_id'], case['decision_date']
-            for eid in case['evidence_ids']:
-                row = ids.get(eid) or fids.get(eid)
-                assert row and row['hcp_id'] == h and row['available_at'] <= date
-            allowed = {h}
-            if mode == 'same_site':
-                site = next(x['site_id'] for x in hcps if x['hcp_id'] == h)
-                allowed |= {x['hcp_id'] for x in hcps if x['site_id'] == site}
-            current = [r for r in followups if r['hcp_id'] in allowed and r['available_at'] <= date and r['effective_at'] <= date]
-            latest = {}
-            for row in sorted(current, key=lambda x:x['effective_at']):
-                latest[row['followup_id']] = row
-            views.append(dict(case_id=case['case_id'], hcp_id=h, decision_date=date,
-                              hcps=[r for r in hcps if r['hcp_id'] in allowed],
-                              interactions=[r for r in interactions if r['hcp_id'] in allowed and r['available_at'] <= date and r['occurred_at'] <= date],
-                              followups=list(latest.values()), routing_guidance=RULES))
-        write(root / f'agent_inputs_{mode}.json', views)
+    for case in cases:
+        for eid in case['evidence_ids']:
+            row = ids.get(eid) or fids.get(eid)
+            if not row or row['hcp_id'] != case['hcp_id'] or row['available_at'] > case['decision_date']:
+                raise ValueError('Invalid or future evidence in ' + case['case_id'])
     packet = ['# Pilot review packet', '', 'Fictional chat-authored development examples. Mentor review pending. Not final test data.',
               'Same-day records are assumed available at the end of that day. January-March is a small slice of the planned January-June window.', '']
     for hcp in hcps:
@@ -141,19 +126,13 @@ def build(root):
         packet += [f"- {r['effective_at']}: {r['followup_id']} / {r['recipient_role']} / {r['status']}" for r in events] or ['- No follow-up record is supplied; absence alone does not prove no assistance exists.']
         packet += ['', 'Review: Does this resemble an interaction? Are the follow-up records plausible? Is the expected routing reasonable? What should change?', '']
     (root / 'mentor_review.md').write_text('\n'.join(packet))
-    write(root / 'usage_log.json', [dict(run_id='pilot-v1-chat-authored', activity='generation_and_packaging',
-         model='model identity not independently recorded', provider='current assistant session',
-         input_tokens=None, output_tokens=None, reasoning_tokens=None, api_cost_usd=None,
-         llm_generation_runtime_seconds=None, peak_memory_bytes=None,
-         accepted_transcripts=15, rejected_transcripts=None, retries=None,
-         note='Chat-authored examples, not a measured API run. Null means unmeasured, not zero. Reproduce script uses no LLM and incurs no provider API charge.')])
     generated = ['pilot_records.json','history_plans.json','evaluation_answers_DO_NOT_GIVE_AGENT.json',
-                 'routing_rules.json','agent_inputs_individual.json','agent_inputs_same_site.json','mentor_review.md','usage_log.json']
+                 'routing_rules.json','mentor_review.md']
     hashes = {name: hashlib.sha256((root/name).read_bytes()).hexdigest() for name in generated + ['reproduce.py','scenario_catalog_snapshot.json','generate_with_any_model.md']}
     write(root / 'manifest.json', dict(version=VERSION, authored_date='2026-10-18',
          method='frozen chat-authored fixture; exact replay without model calls',
          original_catalog_version=catalog['version'], review_status='mentor_pending', sha256=hashes))
-    print('Validated and reproduced: 5 HCPs, 2 sites, 15 transcripts, 6 follow-up events, 15 decision cases; both input views exclude future records and answer labels.')
+    print('Validated and reproduced: 5 HCPs, 2 sites, 15 transcripts, 6 follow-up events, 15 decision cases; required evidence is available by its decision date. No agent-input exports or usage logs are generated.')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

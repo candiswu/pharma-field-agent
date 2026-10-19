@@ -1,4 +1,4 @@
-# Portable generation prompt — version 1.0.0
+# Portable generation prompt — version 1.0.1
 
 Use this with ChatGPT, Claude, Gemini, or a local model. This is a specification for new text, not a promise of identical outputs across models.
 
@@ -54,3 +54,40 @@ Exact replay: `python3 reproduce.py` restores the saved chat-authored pilot byte
 New LLM generation: the same plan and prompt can be reused with another model, but wording and sometimes quality will differ. Save the generated artifact and provenance. Even a fixed seed does not guarantee identical output across providers or model updates.
 
 The reproduction script does NOT import or validate arbitrary model responses. This first pilot uses manual review before integration. We can add that feature after mentor feedback without changing the generation contract.
+
+
+## Team and mentor review before scaling
+
+Start with mentor_review.md. It contains 5 HCPs, 15 excerpts, and 6 dated follow-up events. These January–March dates are a slice of the planned January–June 2026 simulation. Review conversation style, whether full transcripts would be available, which referral statuses a rep could access, plausible role ownership, and whether any expected actions need alternatives. Do not treat a limited mentor review as comprehensive clinical validation.
+
+The pilot is intentionally small and contains no positive safety or product-quality cases. Add reviewed examples before claiming coverage of those capabilities. Scripted excerpts are not complete calls, observed prevalence, or authentic recording samples. Source links support topics, not company-specific procedures. Live pages checked after the fictional window do not establish exact historical program terms. See scenario_catalog_snapshot.json for provenance caveats.
+
+Team workflow: save mentor comments separately so regeneration cannot overwrite them; agree on changes to plans, final dialogue, and answer labels together. Record reviewer/version. Keep this development pilot separate from a future held-out evaluation set. Ask the professor to confirm final presentation date and evaluation expectations. Optional API/GPU funding can be requested after a small measured trial.
+
+## What the files do
+
+- history_plans.json: generator-only story instructions, linked to the earlier scenario IDs.
+- pilot_records.json: dated fictional HCP, conversation, and follow-up records.
+- routing_rules.json: general draft guidance, available to the future agent after review.
+- evaluation_answers_DO_NOT_GIVE_AGENT.json: case-specific draft answer key, evaluator-only.
+- scenario_catalog_snapshot.json: frozen copy of the scenario catalog used for this pilot. Keep it so later edits to the main catalog do not change the pilot's provenance; it contains labels and must stay out of agent retrieval.
+- reproduce.py: optional exact replay and structural checks of the saved hand-authored pilot, not an LLM generator. You do not need to run it to prompt a model. It overwrites generated pilot records, plans, answers, rules, review packet, and manifest. Save edits/comments elsewhere first. It does not recreate prepared agent-input files or overwrite usage_log.json.
+- manifest.json: generated file fingerprints; no manual editing needed.
+- usage_log.json: reserved for measured usage when hosted models/API keys are used. Later record model, task, input/output tokens, retries, and cost. Never record the key itself. Current chat usage is unmeasured, not zero; this file is not an automatic logger yet. API request capture and local-hardware metrics are later work.
+
+## Future agent data boundaries
+
+Prepared agent-input exports were removed for readability. Before running a historical decision, implement and test retrieval that selects only authorized records available by that date, using the latest available follow-up event. Never pass the entire pilot to the agent for an early decision; it contains future information. Plans, catalog labels, and the answer key must remain outside retrieval. Same-site context is a later extension; similarity does not prove shared cause.
+
+## Earlier generator: optional reference only
+
+The repository's legacy_scenario_generator.py copies earlier scripted scenarios into a larger structural dataset. It does not prompt an LLM or create the connected histories above. Its random activity counts are placeholders, not a validated claims dataset. Keep it as a reference for IDs, repeatable generation, and integrity checks; it is not needed for chat generation.
+
+From the repository root, run it only if you need that earlier prototype:
+
+```sh
+python3 legacy_scenario_generator.py --output data/legacy-pilot
+python3 -m unittest discover -s tests -v
+```
+
+The output directory must be empty/new. tests/test_legacy_scenario_generator.py checks the old generator, not clinical realism or the future agent. It was previously named pipeline.py with tests/test_pipeline.py.
