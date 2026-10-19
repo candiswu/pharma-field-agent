@@ -102,7 +102,7 @@ Per tool call: `agent_run_id`, `step`, `tool_name`, `arguments`, `returned_recor
 
 Per model attempt: `run_id`, `activity` (generation|extraction|agent|evaluation), `provider`, `model_id`, `prompt_version`, `input_tokens`, `output_tokens`, `reasoning_tokens`, `cached_input_tokens`, `elapsed_seconds`, `peak_memory_bytes`, `hardware`, `accepted`, `retry_of`, `cost_usd`, `price_version`. Token/runtime/cost/hardware fields may be null if not measured. Provider usage breakdowns may overlap: never add reasoning/cache counts twice. Record failed and discarded attempts. Cost estimates and measured charges must be distinguished.
 
-The existing pilot usage_log.json is a single honest unmeasured chat-generation entry, not a fully implemented per-call logger.
+The existing pilot usage_log.json is a single unmeasured chat-generation entry reserved for future hosted API usage tracking. Never store API keys. No automatic per-call logger exists yet.
 
 ## 4. Evaluation data — private to evaluator, not agent retrieval
 
@@ -124,4 +124,6 @@ External update: use reference-guidance fields plus topic/brand tags. Region/acc
 
 The connected pilot uses bundled JSON arrays in pilot_records.json; each table can later be exported to JSONL or database tables using these keys without changing meanings. It has 15 dated interactions (Jan 12–Mar 23, 2026), 6 dated status events, and 15 decision snapshots. The overall intended window remains Jan–Jun 2026.
 
-The legacy pipeline.py uses different field names (see its generated files); it does not implement this contract or the planned extraction tables. Do not silently merge its independently simulated activity into the connected pilot. A future explicit migration should map fields, validate IDs/dates/enums/evidence offsets, and record a new schema/run version. Split files and output storage only as volume requires; no database server is needed for the mentor pilot.
+The legacy legacy_scenario_generator.py uses different field names (see its generated files); it does not implement this contract or the planned extraction tables. Do not silently merge its independently simulated activity into the connected pilot. A future explicit migration should map fields, validate IDs/dates/enums/evidence offsets, and record a new schema/run version. Split files and output storage only as volume requires; no database server is needed for the mentor pilot.
+
+Prepared individual/same-site agent-input files were removed during the 2026-10-19 cleanup. Point-in-time filtering remains a required future retrieval feature; reproduce.py no longer exports these files.
