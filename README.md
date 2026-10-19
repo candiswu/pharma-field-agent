@@ -1,78 +1,51 @@
 # Pharma Field Agent
 
-An educational next-best-action agent project for pharmaceutical field representatives.
+Help pharmaceutical field reps turn scattered HCP interaction history into an appropriate next step, with evidence and a short explanation.
 
-**Business question:** Can we help reps prepare appropriate follow-ups faster, while reducing missed needs and unnecessary repeat outreach?
+**Business question:** Can we help reps prepare follow-ups faster while reducing missed needs and unnecessary repeat outreach?
 
-**Current stage:** scenario research and mentor-review data pilot. No agent, LLM extraction, sentiment model, automated LLM grader, or API integration has been implemented yet.
+**Scope:** U.S. Kisqali early-breast-cancer field engagement. First use an HCP's history and previous follow-ups; later test whether shared patterns, prescribing/claims indicators, and dated competitor context improve decisions. Human review remains part of the workflow.
 
-## Project scope
+**Now:** five fictional HCP histories are ready for mentor review. The agent, extraction/sentiment model, API integration, and automated evaluation are not built yet.
 
-U.S. field interactions about adjuvant Kisqali (ribociclib) in HR-positive/HER2-negative stage II–III early breast cancer at high risk of recurrence. Adjuvant means treatment after surgery to reduce recurrence risk. Verzenio is competitor context; the drugs have different eligible populations.
+## Start with these three files
 
-The planned agent will identify documented needs, retrieve relevant evidence, and suggest an appropriate follow-up for human review. Potential safety and product-quality concerns need separate review routes. Treatment selection and automatic outreach are outside this prototype's scope.
+1. [Read the pilot](examples/pilot-v1/mentor_review.md): 15 conversations and referral histories across 5 HCPs at 2 sites. Dates run January–March 2026, a slice of our planned January–June window.
+2. [Generate new examples](examples/pilot-v1/generate_with_any_model.md): reusable prompt, supplied inputs, review checklist, file explanations, and next steps for the team, mentor, and professor.
+3. [Understand the schema](schema-v0.md): draft v0.1.0 dictionary for source records, extracted needs/sentiment, agent outputs, evaluation answers, and planned context extensions. Planned fields are not implemented outputs.
 
-**Simulation window:** January–June 2026, with a longer period possible after the basics work.
+## How the pieces fit
 
-The first agent will retrieve an HCP's dated interaction history, check previous follow-ups, consult guidance, and propose a next action with an evidence-backed rationale. Broader context (same-site concerns, selected prescribing/claims indicators, dated competitor information) is a planned extension; each addition must improve a defined decision in evaluation. Segmentation is optional for visualization, not a required modeling deliverable.
+**Scenario cards → connected story plans → fictional transcripts → mentor review → larger dataset → extraction and agent evaluation.**
 
-## Start here
+- [scenario_catalog.json](scenario_catalog.json): our 20 earlier situations, sources, and assumptions. The pilot builds on a subset of these.
+- [pilot_records.json](examples/pilot-v1/pilot_records.json): the conversations, HCP links, dates, and follow-up events in a machine-readable format.
+- [Hidden answers](examples/pilot-v1/evaluation_answers_DO_NOT_GIVE_AGENT.json): draft expected actions for evaluation. Never give these, story plans, or catalog labels to the agent.
 
-| File or folder | Purpose |
-|---|---|
-| [schema-v0.md](schema-v0.md) | Consolidated v0.1.0 data dictionary: inputs, extraction including targeted sentiment, agent outputs, evaluation, usage, and reserved extensions |
-| [examples/pilot-v1/mentor_review.md](examples/pilot-v1/mentor_review.md) | New connected pilot: 5 HCPs, 2 sites, 15 dialogue excerpts, 6 follow-up status events |
-| [examples/pilot-v1/README.md](examples/pilot-v1/README.md) | Reproduction, file boundaries, review instructions, limitations |
-| [examples/pilot-v1/generate_with_any_model.md](examples/pilot-v1/generate_with_any_model.md) | Portable prompt and manual workflow for new model-generated wording |
-| scenario_catalog.json | Existing 20 scenario cards and research provenance; generator-only because it includes draft answers |
-| pipeline.py | Legacy structural pilot generator, retained unchanged |
-| tests/test_pipeline.py | Existing legacy-generator integrity checks |
+When evaluating an earlier date, future records must be excluded. That retrieval feature is still to be built. Prepared agent-input files have been removed for simplicity.
 
-## Reproduce the connected mentor pilot
+## Two different ways to repeat the work
 
-Python 3.10+; no external packages or paid API required:
+**Create new wording:** use the reusable prompt in chat with one story plan. Save the model response as a new version and review it. The same prompt does not guarantee identical text.
+
+**Restore the exact saved pilot (optional):**
 
 ```sh
 python3 examples/pilot-v1/reproduce.py
 ```
 
-This restores frozen chat-authored examples; it does not call an LLM or produce new wording. It overwrites generated files within that example folder, so keep reviewer edits in a separate copy. SHA-256 fingerprints are saved in manifest.json. The fixture validates counts, scenario links, and required evidence availability. Small synthetic fixtures under examples/ are versioned; large generated datasets remain outside Git.
+Python 3.10+; no API or packages required. This restores the authored examples and checks structure/evidence dates; it does not call an LLM or establish realism. It overwrites generated pilot files, so keep comments/edits in a separate copy. It leaves usage_log.json unchanged. manifest.json is generated bookkeeping, not a reading assignment.
 
-The dates are a January-March 2026 slice of the intended January-June window. Date precision is one day; decisions are end-of-day snapshots. Source event dates and availability dates are separate. Follow-up statuses are historical events, not a mutable current status.
+## Earlier code, clearly separated
 
-For an agent task, use ONE decision object from agent_inputs_individual.json or agent_inputs_same_site.json. Do not pass the full file or all source records for a historical decision: later cases include future information. Keep evaluation_answers_DO_NOT_GIVE_AGENT.json, history_plans.json, and catalog labels out of agent retrieval. General routing rules may be supplied; case-specific answers may not.
+[legacy_scenario_generator.py](legacy_scenario_generator.py), previously pipeline.py, creates the earlier larger scripted dataset. It is optional reference code for repeatability and integrity checks—not the connected pilot or a claims simulator. [Its tests](tests/test_legacy_scenario_generator.py) were renamed to match. Commands are in the generation guide; you can ignore this code while reviewing chat-generated examples.
 
-## Generate new text with any model
+## Next steps and boundaries
 
-Use the portable prompt with one history plan and matching scenario context. Save the exact prompt, model/settings, raw response, and review decisions in a new run/version. Verify the text expresses its intended history before labeling it. Another model may create different wording; identical prompts/seeds do not guarantee identical outputs. Do not overwrite the frozen fixture with unreviewed outputs. An automated response importer and API pipeline are future work.
+**Next:** mentor review of transcript style, data availability, and routing assumptions; then revise the pilot before scaling. The generation guide lists the specific review questions and professor/team tasks.
 
-## Legacy generator
+The pilot is fictional, not clinically validated, and does not include positive safety/quality cases. Final evaluation needs separate held-out histories. Sentiment must identify what the attitude is about; it cannot alone determine an action.
 
-The original commands still work:
+Use branches and pull requests for team changes. Keep small examples versioned and larger generated runs in ignored data/ folders. Never commit real patient information, proprietary records, or API keys. When hosted API runs start, use the pilot's usage_log.json to track model/tokens/retries/cost; it is a placeholder, not an automatic logger yet.
 
-```sh
-python3 pipeline.py --output data/pilot
-python3 -m unittest discover -s tests -v
-```
-
-This separate pilot produces 24 HCPs, 12 sites, 6 accounts, 288 activity records, and 144 repetitive excerpts. It does not model connected histories or implement the new output contracts. Its prescribing counts are placeholders. Do not merge them into the connected pilot as validated context.
-
-## Extraction and evaluation plan
-
-Extract evidence-backed needs, issue status, assertion/negation, temporality, brand attribution, requests, uncertainty, and targeted sentiment into separate findings. Negative sentiment about an access process must not become a negative opinion of the medicine. Test whether sentiment helps action selection rather than assuming it does.
-
-Primary evaluation: whether the agent completes the decision task appropriately, with supporting evidence and no critical unsupported actions. Report extraction F1 and sentiment performance separately with category counts. Compare keyword/rule routing, individual-history agent, and added-context variants; evaluate outreach-prioritization baselines separately under a common budget. Calibrate any LLM grader with reviewed examples. Use independently held-out HCP histories and wording families for final testing, not this development pilot.
-
-## Evidence, review, and limits
-
-These are fictional dialogue excerpts, not real recordings or validated replicas of field conversations. Research supports scenario topics, not dialogue authenticity, prevalence, company routing procedures, or historical program terms. Source links and limitations are preserved in the catalog snapshot. Mentor review is pending. The 15-example pilot excludes positive safety/quality cases, so it cannot validate those functions; review and add separate cases before claiming coverage. Transcript availability, referral-system access, and permissions need operational confirmation.
-
-Usage tracking currently records unmeasured chat generation honestly. Later runs should record provider-reported tokens, retries, cost, runtime, and local hardware/memory where measurable. Null means unmeasured, not zero.
-
-## Working together
-
-Make changes through branches and pull requests. Version schema, prompts, generator, and evaluation labels separately; keep old runs reproducible. Never commit real patient data, recordings, credentials, or proprietary material. Do not share API keys. Keep future generated datasets in ignored data/ directories; commit only small reviewed fixtures.
-
-Next milestone: mentor review, then machine-readable validation and LLM generation/extraction, followed by the working agent. Schema fields marked planned are not already generated or implemented.
-
-Educational research prototype; not clinically validated and not affiliated with a manufacturer.
+Educational prototype; not affiliated with a manufacturer.
