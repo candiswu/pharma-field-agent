@@ -1,12 +1,14 @@
-# Generated datasets stay local; regenerate them with pipeline.py.
-data/
-private_labels/
-
-# Local credentials and Python environment
 .env
 .env.*
 !.env.example
-.venv/
+CLAUDE.local.md
+.claude/settings.local.json
 __pycache__/
-*.py[cod]
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# raw paid-run outputs can be large; commit summaries, decide per folder
+runs/**/raw/
+*.egg-info/
 .DS_Store
