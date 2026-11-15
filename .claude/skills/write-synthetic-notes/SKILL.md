@@ -1,0 +1,28 @@
+---
+name: write-synthetic-notes
+description: Rules for designing scenarios and generating fictional rep notes and follow-up events (scripts/generate_notes.py, prompts/generation/*). Use before writing or changing any generation prompt, scenario design, or pilot data.
+---
+
+# Writing synthetic rep notes
+
+Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
+
+## Order of work
+1. **Scenario design** (`data/scenarios/*.yaml`, kept out of runtime inputs): HCP history, intended issues, why the info plausibly reached the rep, source IDs supporting each fact, which assumptions (A#) apply, and evaluation purpose (`routine` or `challenge`).
+2. **Generation** only through `scripts/generate_notes.py`, which logs prompt version, model ID, settings, raw output, usage, and timestamp to `runs/generation/`.
+3. **Review** with the `data-reviewer` subagent, then a human. Record decisions in `data/pilot/review_log.csv`.
+
+## Note content rules
+- Retrospective rep documentation in a rep's voice — not transcripts, not invented dialogue.
+- Record the **actual speaker role** (physician, nurse, coordinator, navigator, office staff). Never move a staff member's view onto the physician.
+- Vary length, specificity, and tone. Include routine, neutral and positive notes, and notes that need no action. Not every note is a textbook case.
+- No patient-identifying detail; keep it a field note, not a medical record.
+- Facts must be US, adjuvant setting, and available by the note's `available_at` date (check the register's `usable_from`).
+- Don't invent market-share trends, competitor launches, coverage policies, or company SOPs.
+- Don't use the mentor's "5 in 100" as a frequency.
+
+## Keep hidden things hidden
+Scenario intent, issue links, and expected answers go in `data/scenarios/` or `eval/answers/`, **never** in note text or in `data/pilot/*.csv` columns the runtime reads.
+
+## Required coverage before scaling
+At least one each of: routine/no action, ambiguous speaker or issue, mixed issues in one note, potential safety information, general side-effect question (not an event), stale or conflicting status, site-level note, missing follow-up history.

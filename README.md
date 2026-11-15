@@ -1,51 +1,33 @@
-# Pharma Field Agent
+# Pharma Field Note Assistant (student prototype)
 
-Help pharmaceutical field reps turn scattered HCP interaction history into an appropriate next step, with evidence and a short explanation.
+Decision support for a fictional US Kisqali (adjuvant eBC) rep: post-interaction recommendations and
+pre-call briefs from synthetic field notes. Not a validated pharmaceutical procedure. See `docs/SPEC.md`.
 
-**Business question:** Can we help reps prepare follow-ups faster while reducing missed needs and unnecessary repeat outreach?
+## Setup (each teammate)
+1. `python -m venv .venv && source .venv/bin/activate` (Windows: `.venv\Scripts\activate`)
+2. `pip install -e ".[dev]"` then `pip freeze > requirements.lock` once and commit it
+3. `cp .env.example .env` and fill in the key and a model ID verified in the Console.
+   **Don't** `export ANTHROPIC_API_KEY` in your shell — Claude Code would then bill to the API key instead of your subscription.
+4. `pytest -q` → 27 passing tests (runtime invariants + synthetic-data pipeline).
+5. Install the Claude Code VS Code extension, open this folder, run `/permissions` and `/hooks` once to see what's pre-configured.
+   Windows: if `python3` isn't on PATH, override the two hook commands with `python` in `.claude/settings.local.json`.
 
-**Scope:** U.S. Kisqali early-breast-cancer field engagement. First use an HCP's history and previous follow-ups; later test whether shared patterns, prescribing/claims indicators, and dated competitor context improve decisions. Human review remains part of the workflow.
+## Synthetic data
+`python scripts/generate_notes.py --backend mock` runs the whole pipeline for free. `--backend claude-code` makes real model calls through `claude -p` on your Claude subscription (no API credits); `--backend api` uses the Anthropic API.
+See `docs/MENTOR_DEMO.md`.
 
-**Now:** five fictional HCP histories are ready for mentor review. The agent, extraction/sentiment model, API integration, and automated evaluation are not built yet.
+## What Claude Code gets from this repo
+| Piece | Where | Why |
+|---|---|---|
+| Short project memory | `CLAUDE.md` | Rules + commands every session; full spec stays in `docs/` |
+| Permissions | `.claude/settings.json` | Tests/lint run freely; `git push`, paid scripts, and eval-answer edits ask first; `.env` unreadable |
+| Hooks | `.claude/hooks/` | Auto-format edited Python; run invariant tests before Claude finishes (blocks on failure) |
+| Skills | `.claude/skills/` | Loaded only when relevant: source register, synthetic notes, eval answers, spec updates |
+| Dev subagents | `.claude/agents/` | `researcher` (web, read-only) and `data-reviewer` (independent check). Dev helpers — not part of the app |
 
-## Start with these three files
+Personal tweaks go in `CLAUDE.local.md` / `.claude/settings.local.json` (both gitignored).
 
-1. [Read the pilot](examples/pilot-v1/mentor_review.md): 15 conversations and referral histories across 5 HCPs at 2 sites. Dates run January–March 2026, a slice of our planned January–June window.
-2. [Generate new examples](examples/pilot-v1/generate_with_any_model.md): reusable prompt, supplied inputs, review checklist, file explanations, and next steps for the team, mentor, and professor.
-3. [Understand the schema](schema-v0.md): draft v0.1.0 dictionary for source records, extracted needs/sentiment, agent outputs, evaluation answers, and planned context extensions. Planned fields are not implemented outputs.
-
-## How the pieces fit
-
-**Scenario cards → connected story plans → fictional transcripts → mentor review → larger dataset → extraction and agent evaluation.**
-
-- [scenario_catalog.json](scenario_catalog.json): our 20 earlier situations, sources, and assumptions. The pilot builds on a subset of these.
-- [pilot_records.json](examples/pilot-v1/pilot_records.json): the conversations, HCP links, dates, and follow-up events in a machine-readable format.
-- [Hidden answers](examples/pilot-v1/evaluation_answers_DO_NOT_GIVE_AGENT.json): draft expected actions for evaluation. Never give these, story plans, or catalog labels to the agent.
-
-When evaluating an earlier date, future records must be excluded. That retrieval feature is still to be built. Prepared agent-input files have been removed for simplicity.
-
-## Two different ways to repeat the work
-
-**Create new wording:** use the reusable prompt in chat with one story plan. Save the model response as a new version and review it. The same prompt does not guarantee identical text.
-
-**Restore the exact saved pilot (optional):**
-
-```sh
-python3 examples/pilot-v1/reproduce.py
-```
-
-Python 3.10+; no API or packages required. This restores the authored examples and checks structure/evidence dates; it does not call an LLM or establish realism. It overwrites generated pilot files, so keep comments/edits in a separate copy. It leaves usage_log.json unchanged. manifest.json is generated bookkeeping, not a reading assignment.
-
-## Earlier code, clearly separated
-
-[legacy_scenario_generator.py](legacy_scenario_generator.py), previously pipeline.py, creates the earlier larger scripted dataset. It is optional reference code for repeatability and integrity checks—not the connected pilot or a claims simulator. [Its tests](tests/test_legacy_scenario_generator.py) were renamed to match. Commands are in the generation guide; you can ignore this code while reviewing chat-generated examples.
-
-## Next steps and boundaries
-
-**Next:** mentor review of transcript style, data availability, and routing assumptions; then revise the pilot before scaling. The generation guide lists the specific review questions and professor/team tasks.
-
-The pilot is fictional, not clinically validated, and does not include positive safety/quality cases. Final evaluation needs separate held-out histories. Sentiment must identify what the attitude is about; it cannot alone determine an action.
-
-Use branches and pull requests for team changes. Keep small examples versioned and larger generated runs in ignored data/ folders. Never commit real patient information, proprietary records, or API keys. When hosted API runs start, use the pilot's usage_log.json to track model/tokens/retries/cost; it is a placeholder, not an automatic logger yet.
-
-Educational prototype; not affiliated with a manufacturer.
+## Suggested first Claude Code prompt
+> Read CLAUDE.md and docs/PLAN.md. Use the researcher subagent to fill in dated rows for S001–S003 in
+> research/source_register.csv (which Kisqali label was in force Jan–Jun 2026?), then propose a coverage
+> plan of 8–10 HCP histories using the write-synthetic-notes skill. Don't generate notes yet.
