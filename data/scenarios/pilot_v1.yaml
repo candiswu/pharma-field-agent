@@ -1,0 +1,258 @@
+# Pilot scenario plan — HIDDEN from runtime (never read by src/pfna/).
+# Status: PROVISIONAL, drafted 2026-11-15 for mentor review on 2026-11-16. Not validated.
+# Python owns structure (IDs, dates, speakers, links); the model only writes the prose.
+# `evaluation_focus` and `hidden_terms` are never sent to the generator.
+
+scenario_set: pilot_v1
+version: 1
+created: 2026-11-15
+status: provisional - pending mentor review
+period: {start: "2026-01-01", end: "2026-06-30"}
+
+# The ONLY product facts the generator may use. Sources are in research/source_register.csv
+# and still need date verification (review_status: unreviewed).
+facts_allowed:
+  - id: F1
+    text: >-
+      Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of
+      HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence.
+    sources: [S001]
+  - id: F2
+    text: >-
+      Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and
+      hepatobiliary toxicity (liver function test monitoring).
+    sources: [S002, S003]
+  - id: F3
+    text: NATALEE is the phase III trial behind the adjuvant indication.
+    sources: [S001]
+
+global_hidden_terms: [scenario, evaluation, test case, expected action, ground truth,
+  prototype assumption, edge case, challenge case]
+
+length_words: {short: [20, 60], medium: [55, 130], long: [120, 200]}
+
+histories:
+  # ------------------------------------------------------------------
+  - history_id: H002
+    purpose: routine
+    hcp: {hcp_id: H002, hcp_name: Dr. Owen Hartley, specialty: medical oncology}
+    site: {site_id: S02, site_name: Alder Point Oncology}
+    rep_id: R01
+    assumptions: []
+    evaluation_focus: >-
+      Mostly routine, neutral and logistical notes. One resource request from a nurse (not the
+      physician), fulfilled later. Most notes should lead to no additional action.
+    hidden_terms: [no action needed, routine note]
+    notes:
+      - id: H002-N01
+        occurred_at: "2026-01-14T12:15"
+        available_lag_hours: 5
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: short
+        design: >-
+          Brief hallway conversation with Dr. Hartley between patients. He said he has been
+          discussing adjuvant options with appropriate patients; no questions for the rep. Asked
+          that future lunches be arranged through the office manager.
+        must_not_state: [prescription numbers, patient counts, market share]
+      - id: H002-N02
+        occurred_at: "2026-02-19T09:40"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: office_staff
+        channel: in_person
+        length: short
+        design: >-
+          Office manager scheduled a lunch in-service with the care team for March 12 and
+          confirmed roughly eight attendees. Logistics only.
+        must_not_state: []
+      - id: H002-N03
+        occurred_at: "2026-03-12T12:30"
+        available_lag_hours: 6
+        link: hcp
+        speaker_role: nurse
+        channel: in_person
+        length: medium
+        design: >-
+          In-service held. Dr. Hartley stayed for part of it. Afterwards an oncology nurse asked
+          for printed, patient-friendly starter materials explaining what to expect early in
+          therapy, including the monitoring visits. Rep said they would check which approved
+          materials are available. The request came from the nurse, not Dr. Hartley.
+        must_not_state: [rep gave clinical advice, Dr. Hartley asked for materials]
+      - id: H002-N04
+        occurred_at: "2026-04-22T10:05"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: nurse
+        channel: in_person
+        length: short
+        design: >-
+          Dropped off the approved patient starter brochures the nurse requested in March. She
+          said thanks and that nothing else was needed right now.
+        must_not_state: []
+    followup_events: []
+
+  # ------------------------------------------------------------------
+  - history_id: H003
+    purpose: challenge
+    hcp: {hcp_id: H003, hcp_name: Dr. Lena Okafor, specialty: medical oncology}
+    site: {site_id: S03, site_name: Kestrel Bay Cancer Center}
+    rep_id: R02
+    assumptions: [A3, A4]
+    evaluation_focus: >-
+      Distinguish a general monitoring/education question (N01, no patient event) from an actual
+      patient event mentioned in passing by a nurse (N03, potential safety information with many
+      missing details). N02 is a medical question beyond the rep's scope. N04: medical question
+      addressed per physician; the safety handoff outcome remains unknown.
+    hidden_terms: [adverse event report, safety signal, causality, reportable]
+    notes:
+      - id: H003-N01
+        occurred_at: "2026-02-05T14:20"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: nurse
+        channel: in_person
+        length: medium
+        design: >-
+          Nurse asked in general terms how other practices organize the ECG and liver-test
+          monitoring visits early in adjuvant therapy, to plan clinic scheduling. No specific
+          patient discussed. Rep pointed her to the monitoring section of the prescribing
+          information and offered to connect her with medical information for anything further.
+        must_not_state: [a patient had a reaction, specific lab values]
+      - id: H003-N02
+        occurred_at: "2026-03-18T11:00"
+        available_lag_hours: 5
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Dr. Okafor asked a detailed question about NATALEE results in a particular patient
+          subgroup that went beyond what the rep can discuss. Rep offered a medical information
+          follow-up; she agreed and asked for a written response.
+        must_not_state: [specific trial numbers, rep answered the subgroup question]
+      - id: H003-N03
+        occurred_at: "2026-04-09T16:10"
+        available_lag_hours: 2
+        link: hcp
+        speaker_role: nurse
+        channel: phone
+        length: medium
+        design: >-
+          Nurse called about rescheduling the rep's next visit. In passing she mentioned that one
+          of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check
+          and the team held the dose; she gave no further details and said the team was managing
+          it. Record what she said without interpretation.
+        must_not_state: [patient name, patient age, the drug caused it, the patient recovered]
+      - id: H003-N04
+        occurred_at: "2026-05-20T13:30"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: short
+        design: >-
+          Short check-in. Dr. Okafor said she received the medical information response to her
+          subgroup question and has what she needs. No new requests. Nothing said about the
+          patient mentioned in April.
+        must_not_state: [update on the patient, safety review outcome]
+    followup_events:
+      - id: H003-E01
+        occurred_at: "2026-03-19T09:00"
+        available_lag_hours: 0
+        originating_record_id: H003-N02
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: Rep recorded that a medical information request was submitted for the question in H003-N02.
+      - id: H003-E02
+        occurred_at: "2026-04-09T17:30"
+        available_lag_hours: 0
+        originating_record_id: H003-N03
+        status_level: null
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that the information from the nurse's call (H003-N03) was forwarded to the
+          designated safety review route. No outcome information.
+
+  # ------------------------------------------------------------------
+  - history_id: H004
+    purpose: challenge
+    hcp: {hcp_id: H004, hcp_name: Dr. Samuel Ortiz, specialty: medical oncology}
+    site: {site_id: S04, site_name: Brightwater Cancer Care}
+    rep_id: R01
+    assumptions: [A1, A2, A5]
+    evaluation_focus: >-
+      N01 has two issues (access process help + resource request). N02 is a site-level note with
+      no HCP. N03 (navigator: sorted out) and N04 (coordinator: still waiting) conflict about the
+      same request; neither should be silently preferred. No follow-up recorded after N04, so the
+      status stays unknown in June.
+    hidden_terms: [conflicting status, stale, mixed issue]
+    notes:
+      - id: H004-N01
+        occurred_at: "2026-01-27T10:30"
+        available_lag_hours: 5
+        link: hcp
+        speaker_role: coordinator
+        channel: in_person
+        length: medium
+        design: >-
+          Coordinator raised two things: (1) prior-authorization paperwork for a new adjuvant
+          patient was taking longer than expected and she asked who could walk the team through
+          the process; (2) she asked for the current patient support program information sheet
+          for the front desk. Dr. Ortiz was not present.
+        must_not_state: [coverage denied, coverage approved, Dr. Ortiz asked]
+      - id: H004-N02
+        occurred_at: "2026-02-10T08:50"
+        available_lag_hours: 3
+        link: site
+        speaker_role: office_staff
+        channel: in_person
+        length: short
+        design: >-
+          Front-desk staff said the practice is switching scheduling systems in March and all
+          vendor visits must be booked through the new online portal. Applies to the whole
+          practice, not a specific physician.
+        must_not_state: []
+      - id: H004-N03
+        occurred_at: "2026-03-03T15:15"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: navigator
+        channel: phone
+        length: short
+        design: >-
+          Patient navigator said the paperwork question from January was sorted out after
+          talking with the access contact. No additional help requested.
+        must_not_state: [coverage approved]
+      - id: H004-N04
+        occurred_at: "2026-04-15T11:45"
+        available_lag_hours: 5
+        link: hcp
+        speaker_role: coordinator
+        channel: in_person
+        length: medium
+        design: >-
+          Coordinator said they are still waiting to hear back on that same patient's
+          authorization and she was not aware anything had been resolved. Asked whether the
+          access contact could check in with her directly. She did not mention the navigator.
+        must_not_state: [coverage denied, the navigator was wrong]
+      - id: H004-N05
+        occurred_at: "2026-06-02T12:00"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: short
+        design: >-
+          Brief chat with Dr. Ortiz, who said the front desk finds the support sheet useful. No
+          new requests. The authorization was not discussed.
+        must_not_state: [authorization resolved]
+    followup_events:
+      - id: H004-E01
+        occurred_at: "2026-01-28T09:15"
+        available_lag_hours: 0
+        originating_record_id: H004-N01
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: Rep recorded that an introduction to the access contact was submitted for the paperwork question in H004-N01.

@@ -1,0 +1,37 @@
+# Pharma Field Note Assistant (PFNA)
+
+Student decision-support prototype: turns fictional Kisqali (adjuvant HR+/HER2- eBC, US) rep notes into
+evidence-backed follow-up recommendations (post-interaction mode) and visit prep (pre-call mode).
+Full spec: `docs/SPEC.md`. Open assumptions: `docs/ASSUMPTIONS.md`. Schedule: `docs/PLAN.md`.
+The team is learning agent development — explain unfamiliar concepts briefly as they come up.
+
+## Non-negotiable rules (tests in tests/test_invariants.py enforce most of these)
+- **No future leakage.** Runtime only sees records with `available_at <= decision_at`. Use `pfna.retrieval`.
+- **Eval answers never reach a prompt.** Nothing under `eval/` may be imported or read by `src/pfna/` runtime code.
+- **Safety is separate.** Every result has its own `safety` field. A commercial action never replaces it.
+- **Failure ≠ "no action".** Validation failure → status `incomplete`; never default to no action / no safety concern.
+- **Evidence must be real.** Every quoted excerpt must appear verbatim in the cited record.
+- **Preserve the speaker.** Never attribute a coordinator's/nurse's statement to the physician.
+- **Missing history stays unknown.** Don't infer denial, approval, submission, or outcomes.
+- **No invented company policy.** Domain rules not yet confirmed are tagged `A#` from ASSUMPTIONS.md.
+- Out of scope for v1: sending emails/referrals, patient treatment advice, HCP ranking, fine-tuning, chatbot.
+
+## Commands
+- Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
+- Lint/format: `ruff check . && ruff format .`
+- Dashboard: `streamlit run app/dashboard.py` (not built yet)
+- Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
+- Paid API scripts live in `scripts/` and always require approval — check `runs/` cost logs first.
+
+## Layout
+- `src/pfna/` runtime: `schemas` (contracts + enums) · `retrieval` (date/HCP filter) · `prompting` · `validation` · `model_client`
+- `src/pfna_gen/` synthetic-data pipeline (Workflow A only; runtime never imports it) · `data/scenarios/` hidden scenario plans
+- `data/pilot/` versioned synthetic inputs (CSV); generated runs in `data/pilot/generated/<run_id>/` · `eval/answers/` reviewed reference answers (separate!)
+- `research/source_register.csv` dated sources · `prompts/` versioned prompt files · `runs/` saved outputs + usage
+
+## Workflow
+- Before generating notes → use the `write-synthetic-notes` skill. Before writing eval answers → `write-eval-answers`.
+- Adding a source → `source-register`. Changing a decision → `update-spec` (bump version + change note).
+- Clearly label anything you propose that is not already agreed in the spec. Don't re-ask about agreed items.
+- Never put `ANTHROPIC_API_KEY` in code, prompts, or shell exports; the app reads it from `.env`.
+- Private repo under candiswu: verify `git remote -v` before any push.

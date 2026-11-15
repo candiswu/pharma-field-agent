@@ -1,0 +1,96 @@
+"""Model access through the Claude Code CLI in headless mode (`claude -p`), billed to the user's
+Claude subscription instead of API credits. Same ModelClient interface as AnthropicClient, so the
+pipeline doesn't change — swap back to the API later with one flag.
+
+Differences from the API client (recorded in every run manifest):
+- no temperature control; model chosen by alias or full name via --model (or Claude Code's default)
+- runs in an empty temp directory so the repo's CLAUDE.md, skills and hooks are not loaded;
+  user-level Claude Code settings on the machine may still apply
+- ANTHROPIC_API_KEY is removed from the subprocess environment so it uses the subscription login
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+from .model_client import ModelResponse
+
+
+class ClaudeCodeError(RuntimeError):
+    pass
+
+
+class ClaudeCodeClient:
+    def __init__(
+        self, model: str | None = None, claude_bin: str | None = None, timeout_s: int = 300
+    ):
+        self.model = model or None
+        self.claude_bin = claude_bin or os.environ.get("PFNA_CLAUDE_BIN") or shutil.which("claude")
+        if not self.claude_bin:
+            raise ClaudeCodeError(
+                "Claude Code CLI not found. Install it (or set PFNA_CLAUDE_BIN) and run `claude` "
+                "once to log in with your subscription."
+            )
+        self.timeout_s = timeout_s
+        self.settings = {"backend": "claude-code-cli", "model_flag": self.model, "max_turns": 1}
+
+    def complete(self, system: str, user: str) -> ModelResponse:
+        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        with tempfile.TemporaryDirectory(prefix="pfna-cc-") as tmp:
+            sys_file = Path(tmp) / "system_prompt.md"
+            sys_file.write_text(system, encoding="utf-8")
+            cmd = [
+                self.claude_bin, "-p",
+                "--output-format", "json",
+                "--system-prompt-file", str(sys_file),
+                "--max-turns", "1",
+            ]  # fmt: skip
+            if self.model:
+                cmd += ["--model", self.model]
+            start = time.perf_counter()
+            try:
+                proc = subprocess.run(
+                    cmd, input=user, capture_output=True, text=True, cwd=tmp, env=env,
+                    timeout=self.timeout_s,
+                )  # fmt: skip
+            except subprocess.TimeoutExpired as e:
+                raise ClaudeCodeError(f"claude -p timed out after {self.timeout_s}s") from e
+            latency = time.perf_counter() - start
+
+        try:
+            envelope = json.loads(proc.stdout)
+        except json.JSONDecodeError as e:
+            raise ClaudeCodeError(
+                f"claude -p exit {proc.returncode}; non-JSON output: "
+                f"{(proc.stdout or proc.stderr)[:500]}"
+            ) from e
+        if envelope.get("is_error") or proc.returncode != 0:
+            raise ClaudeCodeError(
+                f"claude -p reported an error ({envelope.get('subtype')}): "
+                f"{str(envelope.get('result'))[:500]}"
+            )
+
+        usage_raw = envelope.get("usage") or {}
+        usage = {
+            "input_tokens": int(usage_raw.get("input_tokens", 0))
+            + int(usage_raw.get("cache_read_input_tokens", 0))
+            + int(usage_raw.get("cache_creation_input_tokens", 0)),
+            "output_tokens": int(usage_raw.get("output_tokens", 0)),
+            # notional figure reported by the CLI; a subscription is not billed per call
+            "reported_cost_usd": envelope.get("total_cost_usd"),
+        }
+        models = list((envelope.get("modelUsage") or {}).keys())
+        model_id = ", ".join(models) or self.model or "claude-code-default"
+        return ModelResponse(
+            text=str(envelope.get("result", "")),
+            model_id=model_id,
+            usage=usage,
+            latency_s=latency,
+            settings=self.settings,
+        )
