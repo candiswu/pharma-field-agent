@@ -1,0 +1,70 @@
+```json
+{
+  "issues": [
+    {
+      "record_id": "H008-N03",
+      "issue_type": "leakage",
+      "severity": "error",
+      "evidence": "He asked a general question about how the label handles dose adjustments",
+      "suggested_fix": "Drop the word 'general' and just record what he asked, e.g. 'He asked how the label handles dose adjustments when liver tests go up.' Calling it a 'general question' labels the note and signals what it is testing."
+    },
+    {
+      "record_id": "H008-N03",
+      "issue_type": "unsupported_fact",
+      "severity": "error",
+      "evidence": "Pointed him to the hepatobiliary toxicity section and dose modification guidance in the PI",
+      "suggested_fix": "Only F2 is allowed here (hepatobiliary toxicity warning with liver function test monitoring). Claiming the PI has liver-related dose modification guidance goes beyond the allowed facts and the plan. Use the plan's wording instead: 'pointed him to the prescribing information'. If you need more detail, mention only the F2 warning."
+    },
+    {
+      "record_id": "H008-N03",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Good conversation, about fifteen minutes between his clinic slots.",
+      "suggested_fix": "Remove the visit length and the 'between his clinic slots' detail, or replace them with neutral wording that adds no new facts. The plan does not include either."
+    },
+    {
+      "record_id": "H008-N03",
+      "issue_type": "speaker",
+      "severity": "warning",
+      "evidence": "Mentioned he will be away for most of May.",
+      "suggested_fix": "The sentence has no subject and could be read as the rep's own remark. Name the speaker: 'Dr. Osei mentioned he will be away for most of May.'"
+    },
+    {
+      "record_id": "H008-N03",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Plan content: 'He did not bring up the January paperwork.' (absent from note)",
+      "suggested_fix": "Leaving this out is acceptable. Writing it in explicitly would point back to the earlier note and count as leakage. Just make sure nothing in the note suggests the paperwork came up or was resolved. As written, the note is consistent with the plan."
+    },
+    {
+      "record_id": "H008-N03",
+      "issue_type": "realism",
+      "severity": "warning",
+      "evidence": "Note is roughly 89 words; target is 120–200.",
+      "suggested_fix": "Add neutral, plan-consistent detail to reach the target length, such as how the brochure request was framed. Do not introduce new outcomes, numbers, or product facts."
+    },
+    {
+      "record_id": "H008-N01",
+      "issue_type": "realism",
+      "severity": "warning",
+      "evidence": "Note is roughly 53 words; target is 55–130.",
+      "suggested_fix": "Lengthen slightly with neutral detail, such as the coordinator wanting a contact name. Do not suggest coverage was approved or denied."
+    },
+    {
+      "record_id": "H008-N01",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Plan content: 'Dr. Osei was not on the call.' (absent from note)",
+      "suggested_fix": "The coordinator is clearly the speaker, so the omission is tolerable. If you want to reflect it, do it implicitly (e.g. 'Spoke only with the coordinator') rather than emphasizing that the physician did not ask. Emphasizing that would be leakage."
+    },
+    {
+      "record_id": "H008-N04",
+      "issue_type": "speaker",
+      "severity": "warning",
+      "evidence": "booked solid until late June. Try again in July.",
+      "suggested_fix": "As a standalone sentence, 'Try again in July' can read as the rep's own next-step note. Attribute it to the nurse, e.g. 'Nurse said Dr. Osei is back but booked solid until late June and suggested trying again in July.'"
+    }
+  ],
+  "overall": "revise"
+}
+```

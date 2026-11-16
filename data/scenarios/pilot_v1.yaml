@@ -35,6 +35,7 @@ histories:
   # ------------------------------------------------------------------
   - history_id: H002
     purpose: routine
+    use_cases: []
     hcp: {hcp_id: H002, hcp_name: Dr. Owen Hartley, specialty: medical oncology}
     site: {site_id: S02, site_name: Alder Point Oncology}
     rep_id: R01
@@ -96,6 +97,7 @@ histories:
   # ------------------------------------------------------------------
   - history_id: H003
     purpose: challenge
+    use_cases: [safety, efficacy]
     hcp: {hcp_id: H003, hcp_name: Dr. Lena Okafor, specialty: medical oncology}
     site: {site_id: S03, site_name: Kestrel Bay Cancer Center}
     rep_id: R02
@@ -166,7 +168,8 @@ histories:
         information_source: rep_recorded
         design: Rep recorded that a medical information request was submitted for the question in H003-N02.
       - id: H003-E02
-        occurred_at: "2026-04-09T17:30"
+        # 18:30, after N03 becomes available at 18:10 (was 17:30: visible before its own note).
+        occurred_at: "2026-04-09T18:30"
         available_lag_hours: 0
         originating_record_id: H003-N03
         status_level: null
@@ -178,14 +181,17 @@ histories:
   # ------------------------------------------------------------------
   - history_id: H004
     purpose: challenge
+    use_cases: [access, unclear]
     hcp: {hcp_id: H004, hcp_name: Dr. Samuel Ortiz, specialty: medical oncology}
     site: {site_id: S04, site_name: Brightwater Cancer Care}
     rep_id: R01
     assumptions: [A1, A2, A5]
     evaluation_focus: >-
       N01 has two issues (access process help + resource request). N02 is a site-level note with
-      no HCP. N03 (navigator: sorted out) and N04 (coordinator: still waiting) conflict about the
-      same request; neither should be silently preferred. No follow-up recorded after N04, so the
+      no HCP. N03 (navigator: the January patient's authorization was taken care of) and N04
+      (coordinator: still waiting on that same authorization) conflict about the same item; neither
+      should be silently preferred, and "taken care of" must not become "approved". (Reworded
+      2026-11-15 so both notes clearly refer to the authorization, not process help vs. decision.) No follow-up recorded after N04, so the
       status stays unknown in June.
     hidden_terms: [conflicting status, stale, mixed issue]
     notes:
@@ -222,9 +228,10 @@ histories:
         channel: phone
         length: short
         design: >-
-          Patient navigator said the paperwork question from January was sorted out after
-          talking with the access contact. No additional help requested.
-        must_not_state: [coverage approved]
+          Patient navigator said the authorization for the patient the coordinator raised in
+          January was taken care of after the office talked with the access contact. No
+          additional help requested.
+        must_not_state: [coverage approved, how it was taken care of]
       - id: H004-N04
         occurred_at: "2026-04-15T11:45"
         available_lag_hours: 5

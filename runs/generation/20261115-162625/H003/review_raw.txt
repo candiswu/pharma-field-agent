@@ -1,0 +1,8 @@
+```json
+{"issues": [
+  {"record_id": "H003-N02", "issue_type": "plan_mismatch", "severity": "error", "evidence": "She knows Kisqali with an AI is approved for adjuvant HR+/HER2- stage II/III EBC at high risk of recurrence.", "suggested_fix": "Remove this sentence. The plan doesn't say the indication was discussed or what the physician knows. It adds content and reads like the fact list was pasted in."},
+  {"record_id": "H003-N02", "issue_type": "realism", "severity": "warning", "evidence": "with an AI is approved for adjuvant HR+/HER2- stage II/III EBC", "suggested_fix": "Avoid stacking abbreviations (AI, HR+/HER2-, EBC) in a note. The sentence should go anyway (see error above)."},
+  {"record_id": "H003-N03", "issue_type": "plan_mismatch", "severity": "warning", "evidence": "Reschedule handled on the same call.", "suggested_fix": "The plan says only that she called about rescheduling, not that it was finished. Drop the outcome or keep it neutral, e.g. 'called about rescheduling my next visit'."}
+ ],
+ "overall": "revise"}
+```
