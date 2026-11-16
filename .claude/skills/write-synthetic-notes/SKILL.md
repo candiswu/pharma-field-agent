@@ -26,3 +26,21 @@ Scenario intent, issue links, and expected answers go in `data/scenarios/` or `e
 
 ## Required coverage before scaling
 At least one each of: routine/no action, ambiguous speaker or issue, mixed issues in one note, potential safety information, general side-effect question (not an event), stale or conflicting status, site-level note, missing follow-up history.
+
+## Required use-case themes (team feedback, 2026-11-15)
+The notes must span these five topic themes, each in more than one history and in both easy and
+hard forms. Tag every history in the scenario file with `use_cases: [...]` using these keys and
+keep the coverage table in the scenario file's header up to date.
+
+| Key | Theme | Easy form | Hard form |
+|---|---|---|---|
+| `safety` | Adverse events and safety | clear patient event relayed by staff | ambiguous (hypothetical vs. real), event buried in a logistics note, general side-effect *question* (no event) as contrast |
+| `access` | Reimbursement and access barriers | coordinator asks for paperwork help | stale status, conflicting reports, unclear which patient/issue |
+| `competitor` | Competitors | HCP says they mostly use another adjuvant option, no request | comparative question the rep can't answer on-label; competitor mention mixed with another issue |
+| `unclear` | Unclear / needs more details | speaker not identified | missing details that change the action (who, which patient, whether resolved) |
+| `efficacy` | Efficacy and treatment options | on-label trial-design question | subgroup / off-scope question needing medical follow-up; skeptical HCP with no request |
+
+Competitor rules (SPEC §3): competitors may appear only when relevant to the interaction, and only
+as stated by the HCP or staff. Use only facts in `facts_allowed` with a dated source in
+`research/source_register.csv` (e.g. another therapy's US adjuvant approval). The rep never makes
+comparative efficacy/safety claims; no market-share trends, launches, or pricing.

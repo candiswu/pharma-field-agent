@@ -1,0 +1,289 @@
+{
+ "run_id": "20261115-170751",
+ "is_mock": false,
+ "backend": "claude-code",
+ "created_at": "2026-11-15T17:11:14",
+ "scenario_file": "data/scenarios/pilot_v2_draft.yaml",
+ "scenario_sha256": "9bfd0a190cf4fd1e",
+ "scenario_status": "reviewed by KJ 2026-11-15 - pending mentor review",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v3.md",
+   "sha256": "2f647fe6229cdbdf"
+  },
+  "reviewer": {
+   "file": "review_history_v2.md",
+   "sha256": "960ebd0ac32ccb89"
+  }
+ },
+ "max_attempts": 2,
+ "review_rounds": 2,
+ "calls": [
+  {
+   "call": "H005:gen1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3590,
+    "output_tokens": 450,
+    "reported_cost_usd": 0.03810859999999999
+   },
+   "latency_s": 6.78,
+   "at": "2026-11-15T17:07:58"
+  },
+  {
+   "call": "H005:review1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3541,
+    "output_tokens": 1568,
+    "reported_cost_usd": 0.054830699999999996
+   },
+   "latency_s": 15.12,
+   "at": "2026-11-15T17:08:13"
+  },
+  {
+   "call": "H005:gen2",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3730,
+    "output_tokens": 455,
+    "reported_cost_usd": 0.029654399999999997
+   },
+   "latency_s": 7.29,
+   "at": "2026-11-15T17:08:20"
+  },
+  {
+   "call": "H005:review2",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3546,
+    "output_tokens": 1711,
+    "reported_cost_usd": 0.0576142
+   },
+   "latency_s": 16.08,
+   "at": "2026-11-15T17:08:37"
+  },
+  {
+   "call": "H006:gen1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3527,
+    "output_tokens": 652,
+    "reported_cost_usd": 0.0320212
+   },
+   "latency_s": 10.2,
+   "at": "2026-11-15T17:08:47"
+  },
+  {
+   "call": "H006:review1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3465,
+    "output_tokens": 1665,
+    "reported_cost_usd": 0.056035400000000006
+   },
+   "latency_s": 18.4,
+   "at": "2026-11-15T17:09:05"
+  },
+  {
+   "call": "H007:gen1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3384,
+    "output_tokens": 1975,
+    "reported_cost_usd": 0.05713960000000001
+   },
+   "latency_s": 23.6,
+   "at": "2026-11-15T17:09:29"
+  },
+  {
+   "call": "H007:review1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3347,
+    "output_tokens": 1372,
+    "reported_cost_usd": 0.0492203
+   },
+   "latency_s": 14.35,
+   "at": "2026-11-15T17:09:43"
+  },
+  {
+   "call": "H008:gen1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3641,
+    "output_tokens": 783,
+    "reported_cost_usd": 0.0355233
+   },
+   "latency_s": 9.82,
+   "at": "2026-11-15T17:09:53"
+  },
+  {
+   "call": "H008:review1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3695,
+    "output_tokens": 3021,
+    "reported_cost_usd": 0.0851343
+   },
+   "latency_s": 35.77,
+   "at": "2026-11-15T17:10:29"
+  },
+  {
+   "call": "H008:gen2",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3945,
+    "output_tokens": 537,
+    "reported_cost_usd": 0.033053
+   },
+   "latency_s": 12.42,
+   "at": "2026-11-15T17:10:41"
+  },
+  {
+   "call": "H008:review2",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3675,
+    "output_tokens": 1200,
+    "reported_cost_usd": 0.04855489999999999
+   },
+   "latency_s": 14.74,
+   "at": "2026-11-15T17:10:56"
+  },
+  {
+   "call": "H009:gen1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3585,
+    "output_tokens": 505,
+    "reported_cost_usd": 0.0295408
+   },
+   "latency_s": 7.35,
+   "at": "2026-11-15T17:11:03"
+  },
+  {
+   "call": "H009:review1",
+   "model_id": "claude-haiku-5-5, claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3593,
+    "output_tokens": 877,
+    "reported_cost_usd": 0.041474199999999996
+   },
+   "latency_s": 10.16,
+   "at": "2026-11-15T17:11:14"
+  }
+ ],
+ "totals": {
+  "calls": 14,
+  "input_tokens": 50264,
+  "output_tokens": 16771,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H005": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H006": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H007": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H008": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H009": {
+   "status": "passed",
+   "attempts": 1
+  }
+ }
+}
