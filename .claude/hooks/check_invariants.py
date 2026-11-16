@@ -22,8 +22,12 @@ test_file = os.path.join(project, "tests", "test_invariants.py")
 if not os.path.exists(test_file):
     sys.exit(0)
 
+# Prefer the project's virtualenv (where pytest is installed) over whatever python3 is on PATH.
+venv_python = os.path.join(project, ".venv", "bin", "python")
+python = venv_python if os.path.exists(venv_python) else sys.executable
+
 result = subprocess.run(
-    [sys.executable, "-m", "pytest", "-q", "-x", test_file],
+    [python, "-m", "pytest", "-q", "-x", test_file],
     cwd=project,
     capture_output=True,
     text=True,
@@ -31,7 +35,7 @@ result = subprocess.run(
 if result.returncode not in (0, 5):  # 5 = no tests collected
     print(
         "Invariant tests failed — fix before finishing (see CLAUDE.md non-negotiable rules):\n"
-        + result.stdout[-3000:],
+        + (result.stdout + result.stderr)[-3000:],
         file=sys.stderr,
     )
     sys.exit(2)

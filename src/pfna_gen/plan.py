@@ -33,6 +33,20 @@ def _dt(s: str) -> datetime:
     return datetime.fromisoformat(str(s))
 
 
+# Topic themes every scenario set must span (team feedback 2026-11-15; see the
+# write-synthetic-notes skill). Hidden metadata: never sent to the generator.
+USE_CASES = ("safety", "access", "competitor", "unclear", "efficacy")
+
+
+def missing_use_cases(plan: dict) -> list[str]:
+    covered = {u for h in plan["histories"] for u in h.get("use_cases", [])}
+    return [u for u in USE_CASES if u not in covered]
+
+
+def _available(record: dict) -> datetime:
+    return _dt(record["occurred_at"]) + timedelta(hours=record.get("available_lag_hours", 0))
+
+
 def validate_plan(plan: dict) -> list[str]:
     """Structural checks on the plan itself, before any money is spent."""
     errs: list[str] = []
@@ -41,14 +55,19 @@ def validate_plan(plan: dict) -> list[str]:
     seen: set[str] = set()
     for h in plan["histories"]:
         hid = h["history_id"]
+        for u in h.get("use_cases", []):
+            if u not in USE_CASES:
+                errs.append(f"{hid}: unknown use case '{u}' (allowed: {', '.join(USE_CASES)})")
         last = None
         note_times: dict[str, datetime] = {}
+        note_available: dict[str, datetime] = {}
         for n in h["notes"]:
             if n["id"] in seen:
                 errs.append(f"duplicate id {n['id']}")
             seen.add(n["id"])
             t = _dt(n["occurred_at"])
             note_times[n["id"]] = t
+            note_available[n["id"]] = _available(n)
             if not start <= t < end:
                 errs.append(f"{n['id']} occurs outside the simulation period")
             if last and t < last:
@@ -67,6 +86,10 @@ def validate_plan(plan: dict) -> list[str]:
                 errs.append(f"{e['id']}: originating record {origin} not in this history")
             elif origin and _dt(e["occurred_at"]) < note_times[origin]:
                 errs.append(f"{e['id']}: occurs before its originating note")
+            elif origin and _available(e) < note_available[origin]:
+                # Otherwise a decision time exists where the follow-up is visible but the note
+                # that caused it is not — a quiet form of future leakage.
+                errs.append(f"{e['id']}: becomes available before its originating note")
     return errs
 
 

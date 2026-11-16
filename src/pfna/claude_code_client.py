@@ -6,6 +6,7 @@ Differences from the API client (recorded in every run manifest):
 - no temperature control; model chosen by alias or full name via --model (or Claude Code's default)
 - runs in an empty temp directory so the repo's CLAUDE.md, skills and hooks are not loaded;
   user-level Claude Code settings on the machine may still apply
+- tools, MCP servers, skills/slash commands and session saving are disabled (lean call)
 - ANTHROPIC_API_KEY is removed from the subprocess environment so it uses the subscription login
 """
 
@@ -38,7 +39,12 @@ class ClaudeCodeClient:
                 "once to log in with your subscription."
             )
         self.timeout_s = timeout_s
-        self.settings = {"backend": "claude-code-cli", "model_flag": self.model, "max_turns": 1}
+        self.settings = {
+            "backend": "claude-code-cli",
+            "model_flag": self.model,
+            "max_turns": 1,
+            "tools": "none",
+        }
 
     def complete(self, system: str, user: str) -> ModelResponse:
         env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
@@ -50,6 +56,12 @@ class ClaudeCodeClient:
                 "--output-format", "json",
                 "--system-prompt-file", str(sys_file),
                 "--max-turns", "1",
+                # Pure text-in/text-out: no tools, MCP servers, skills or saved sessions. Without
+                # these, every call carries ~33k tokens of tool definitions it never uses.
+                "--tools", "",
+                "--strict-mcp-config",
+                "--disable-slash-commands",
+                "--no-session-persistence",
             ]  # fmt: skip
             if self.model:
                 cmd += ["--model", self.model]
