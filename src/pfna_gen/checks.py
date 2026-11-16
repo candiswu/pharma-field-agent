@@ -30,6 +30,12 @@ ASSUMPTION_ID = re.compile(r"\bA[1-9]\b")
 AGE = re.compile(r"\b\d{1,3}[- ]?(?:year|yr)s?[- ]?old\b|\bage[ds]? \d{1,3}\b", re.I)
 HONORIFIC_PATIENT = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.?\s+[A-Z][a-z]+")
 DIGITS = re.compile(r"\d+")
+# Reps log meals in CRM expense fields, not in call-note text (team feedback 2026-11-16, A7).
+MEAL = re.compile(
+    r"\b(?:lunch(?:es|eon)?|breakfast|dinner|meals?|catere?d?|catering|food|coffee|"
+    r"in-?services?|lunch-and-learns?)\b",
+    re.I,
+)
 
 _MONTHS = {
     m: i + 1
@@ -152,6 +158,10 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
             issues.append(Issue(rid, "leakage", "error", "mentions an assumption ID"))
         if AGE.search(text) or HONORIFIC_PATIENT.search(text):
             issues.append(Issue(rid, "privacy", "error", "possible patient identifier"))
+        if m := MEAL.search(text):
+            issues.append(
+                Issue(rid, "realism", "error", f"mentions a meal/in-service ('{m.group(0)}')")
+            )
         # Dates: allowed if the plan's design text names them (e.g. a booked in-service), or if they
         # match the date of a record in this history on or before this record's own date. A date
         # of a *later* record is future leakage; any other date is a likely invented detail.
