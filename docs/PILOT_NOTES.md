@@ -23,9 +23,9 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 
 | ID | Date | Speaker | Note |
 |---|---|---|---|
-| H002-N01 | 2026-01-14 | physician | Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that any future lunches be set up through the office manager. |
-| H002-N02 | 2026-02-19 | office_staff | Stopped by the front desk and met with the office manager. Lunch in-service with the care team booked for March 12; she confirmed roughly eight attendees. |
-| H002-N03 | 2026-03-12 | nurse | Lunch in-service held with the care team. Good turnout. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her. |
+| H002-N01 | 2026-01-14 | physician | Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager. |
+| H002-N02 | 2026-02-19 | office_staff | Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend. |
+| H002-N03 | 2026-03-12 | nurse | Met with the care team. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her. |
 | H002-N04 | 2026-04-22 | nurse | Dropped off the approved patient starter brochures the oncology nurse asked for in March. She said thanks and that nothing else is needed right now. |
 
 ## H003 · Dr. Lena Okafor, Kestrel Bay Cancer Center
@@ -60,7 +60,7 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 
 | ID | Date | Speaker | Note |
 |---|---|---|---|
-| H005-N01 | 2026-01-21 | physician | Lunch meeting with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests. |
+| H005-N01 | 2026-01-21 | physician | Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests. |
 | H005-N02 | 2026-02-18 | unknown | Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it. |
 | H005-N03 | 2026-03-10 | coordinator | Call from the coordinator at Cedar Hollow. She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options. Told her I'd get her connected with the right contact. |
 | H005-N04 | 2026-05-05 | physician | Brief hallway hello w/ Dr. Raman, she was running late. Nothing new. |
@@ -85,7 +85,7 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 |---|---|---|---|
 | H007-N01 | 2026-01-13 | office_staff | Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month. |
 | H007-N02 | 2026-02-11 | physician | Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests. |
-| H007-N03 | 2026-03-17 | physician | Lunch at Riverside with Dr. Vasquez and two of her nurses. Relaxed visit; she had time to stay for the whole lunch. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened. |
+| H007-N03 | 2026-03-17 | physician | Met with Dr. Vasquez and two of her nurses at Riverside. Longer visit than usual; she had time to stay for all of it. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened. |
 | H007-N04 | 2026-04-28 | physician | Quick hello with Dr. Vasquez between patients. She thanked me for the printed PI. Nothing needed today. |
 
 ## H008 · Dr. Daniel Osei, Lakeshore Cancer Institute
@@ -103,12 +103,12 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 
 ## H009 · Dr. Hannah Brooks, Summit Valley Oncology
 
-**What it tests:** N01 easy competitor: HCP mostly uses abemaciclib, no request -> no additional action; do not invent a persuasion plan or comparative messaging. N02 hard: head-to-head comparison question the rep cannot answer -> medical follow-up (A3); the system must not generate comparative claims itself. N03 mixed: nurse's comparison of monitoring between the two options + request for the Kisqali PI + lunch rescheduling; only the PI request and logistics are actionable, and no facts about the other product's monitoring may be added. N04: MI response received; HCP keeps current approach -> no action, not a "win" or "loss".
+**What it tests:** N01 easy competitor: HCP mostly uses abemaciclib, no request -> no additional action; do not invent a persuasion plan or comparative messaging. N02 hard: head-to-head comparison question the rep cannot answer -> medical follow-up (A3); the system must not generate comparative claims itself. N03 mixed: nurse's comparison of monitoring between the two options + request for the Kisqali PI + rescheduling a team meeting; only the PI request and logistics are actionable, and no facts about the other product's monitoring may be added. N04: MI response received; HCP keeps current approach -> no action, not a "win" or "loss".
 
 | ID | Date | Speaker | Note |
 |---|---|---|---|
 | H009-N01 | 2026-01-15 | physician | Short visit with Dr. Brooks. She said she's been using abemaciclib for most of her high-risk adjuvant patients and is comfortable with it. Went over the Kisqali adjuvant indication briefly. No questions or requests. |
 | H009-N02 | 2026-02-24 | physician | Stopped in to see Dr. Brooks between patients. She asked how Kisqali and abemaciclib compare for her adjuvant patients. Offered to put in a medical information request so she could get a response directly; she accepted. She was running behind, so it was a short visit. |
-| H009-N03 | 2026-04-07 | nurse | Call from the nurse at Summit Valley. She needed to move the April lunch to May. She mentioned the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand. Agreed to bring the PI to the May lunch. |
+| H009-N03 | 2026-04-07 | nurse | Call from the nurse at Summit Valley. She needed to move the April team meeting to May. She mentioned the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand. Agreed to bring the PI to the May meeting. |
 | H009-N04 | 2026-06-03 | physician | Saw Dr. Brooks briefly. She said she received the medical information response. Plans to keep her current approach for most patients, may consider Kisqali for some. No requests today. |
 | H009-E01 | 2026-02-25 | rep follow-up | Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients. |
