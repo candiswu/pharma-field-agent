@@ -143,9 +143,118 @@ def test_plan_validation_catches_out_of_order_notes():
 
 def test_mock_run_is_labeled_in_summary(tmp_path):
     out = run(tmp_path)
-    assert "MOCK RUN" in (out["export_dir"] / "SUMMARY.md").read_text()
+    assert "MOCK RUN" in out["summary_path"].read_text()
 
 
 @pytest.mark.parametrize("hid", ["H002", "H003", "H004"])
 def test_fixture_text_passes_checks_cleanly(hid):
     assert check_history(PLAN, HIST[hid], GOOD[hid]) == []
+
+
+def with_event_text(hid, event_id, text):
+    data = copy.deepcopy(GOOD[hid])
+    for e in data["followup_events"]:
+        if e["event_id"] == event_id:
+            e["description"] = text
+    return data
+
+
+def test_date_of_earlier_record_is_allowed():
+    # Real wording from run 20261115-160056: E01 (3/19) points back to the 3/18 visit.
+    ok = with_event_text(
+        "H003",
+        "H003-E01",
+        "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question "
+        "from the 3/18 visit, with a written response requested.",
+    )
+    assert check_history(PLAN, HIST["H003"], ok) == []
+
+
+def test_date_of_later_record_is_future_leakage():
+    # N02 is dated 3/18; 4/9 is the date of a later record (N03).
+    bad = json.loads(
+        with_text("H003", "H003-N02", "Dr. Okafor asked about subgroup data; see 4/9 call.")
+    )
+    issues = check_history(PLAN, HIST["H003"], bad)
+    assert any(i.check == "leakage" and i.severity == "error" for i in issues)
+
+
+def test_date_not_in_history_is_flagged():
+    bad = with_event_text("H003", "H003-E01", "Submitted MI request from the March 12 visit.")
+    issues = check_history(PLAN, HIST["H003"], bad)
+    assert any(i.check == "invented_detail" and "March 12" in i.message for i in issues)
+    assert not any(i.message.startswith("numbers not in plan") for i in issues)
+
+
+def test_impossible_date_is_flagged():
+    bad = with_event_text("H003", "H003-E01", "Submitted MI request from the 2/30 visit.")
+    issues = check_history(PLAN, HIST["H003"], bad)
+    assert any("invalid date" in i.message for i in issues)
+
+
+def test_plan_validation_catches_event_visible_before_its_note():
+    plan = copy.deepcopy(PLAN)
+    h = next(x for x in plan["histories"] if x["history_id"] == "H003")
+    e02 = next(e for e in h["followup_events"] if e["id"] == "H003-E02")
+    e02["occurred_at"] = "2026-04-09T17:30"  # N03 is only available at 18:10
+    assert any("available before its originating note" in m for m in validate_plan(plan))
+
+
+def test_hidden_summary_is_not_in_runtime_export(tmp_path):
+    out = run(tmp_path)
+    assert out["summary_path"].parent == out["run_dir"]
+    assert not (out["export_dir"] / "SUMMARY.md").exists()
+    for f in out["export_dir"].iterdir():
+        text = f.read_text()
+        for h in PLAN["histories"]:
+            assert h["evaluation_focus"].strip()[:60] not in text, f.name
+
+
+def test_plan_validation_rejects_unknown_use_case():
+    plan = copy.deepcopy(PLAN)
+    plan["histories"][0]["use_cases"] = ["pricing"]
+    assert any("unknown use case 'pricing'" in m for m in validate_plan(plan))
+
+
+def test_use_cases_never_reach_generator():
+    for h in PLAN["histories"]:
+        assert "use_cases" not in json.dumps(generator_view(PLAN, h))
+
+
+class _RevisingReviewer:
+    """First review finds an error, second passes."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def complete(self, system, user):
+        self.calls += 1
+        if self.calls == 1:
+            text = json.dumps({"overall": "revise", "issues": [{
+                "record_id": "H003-N01", "issue_type": "leakage", "severity": "error",
+                "evidence": "Kept to the label.", "suggested_fix": "remove"}]})  # fmt: skip
+        else:
+            text = '{"issues": [], "overall": "pass"}'
+        return ModelResponse(text=text, model_id="fake-reviewer")
+
+
+class _RecordingGenerator(MockGenerator):
+    def __init__(self):
+        super().__init__()
+        self.users = []
+
+    def complete(self, system, user):
+        self.users.append(user)
+        return super().complete(system, user)
+
+
+def test_reviewer_errors_trigger_one_revision_round(tmp_path):
+    gen, rev = _RecordingGenerator(), _RevisingReviewer()
+    out = run_pipeline(
+        PLAN_PATH, gen, rev, runs_root=tmp_path / "runs", export_root=tmp_path / "out",
+        run_id="t", is_mock=True, budget=Budget(10**9, None, None, None), history_ids=["H003"],
+    )  # fmt: skip
+    assert rev.calls == 2 and len(gen.users) == 2
+    assert "independent reviewer" in gen.users[1] and "Kept to the label." in gen.users[1]
+    assert out["results"][0].status == "passed"
+    assert (out["run_dir"] / "H003/review_raw_round2.txt").exists()

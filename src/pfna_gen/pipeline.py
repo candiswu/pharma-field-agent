@@ -21,8 +21,8 @@ from .checks import Issue, check_history
 from .plan import build_records, file_sha256, generator_view, load_plan
 
 ROOT = Path(__file__).resolve().parents[2]
-GEN_PROMPT = ROOT / "prompts/generation/generate_history_v1.md"
-REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v1.md"
+GEN_PROMPT = ROOT / "prompts/generation/generate_history_v4.md"
+REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v2.md"
 
 NOTE_COLS = ["note_id", "hcp_id", "site_id", "rep_id", "speaker_role", "occurred_at",
              "available_at", "channel", "text"]  # fmt: skip
@@ -113,6 +113,7 @@ def run_pipeline(
     export_root: Path = ROOT / "data/pilot/generated",
     history_ids: list[str] | None = None,
     max_attempts: int = 2,
+    review_rounds: int = 2,
     budget: Budget | None = None,
     run_id: str | None = None,
     is_mock: bool = False,
@@ -142,65 +143,97 @@ def run_pipeline(
         (hdir / "generator_input.json").write_text(base_user, encoding="utf-8")
         user = base_user
         try:
-            # ---- generate with bounded retry ----
-            for attempt in range(1, max_attempts + 1):
-                res.attempts = attempt
-                resp = _call(
-                    gen_client, gen_system, user, budget, calls, f"{h['history_id']}:gen{attempt}"
+            for review_round in range(1, review_rounds + 1):
+                res.parsed = None
+                # ---- generate with bounded retry ----
+                for _ in range(max_attempts):
+                    res.attempts += 1
+                    attempt = res.attempts
+                    resp = _call(
+                        gen_client,
+                        gen_system,
+                        user,
+                        budget,
+                        calls,
+                        f"{h['history_id']}:gen{attempt}",
+                    )
+                    (hdir / f"generator_raw_attempt{attempt}.txt").write_text(
+                        resp.text, encoding="utf-8"
+                    )
+                    try:
+                        parsed = _parse_json(resp.text)
+                        res.issues = check_history(plan, h, parsed)
+                    except json.JSONDecodeError as e:
+                        parsed = None
+                        res.issues = [
+                            Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
+                        ]
+                    errors = [i for i in res.issues if i.severity == "error"]
+                    if not errors:
+                        res.parsed = parsed
+                        break
+                    user = (
+                        base_user
+                        + "\n\nYour previous output failed these automatic checks. Fix them and return "
+                        "the complete JSON again:\n"
+                        + "\n".join(f"- {i.record_id}: {i.message}" for i in errors)
+                    )
+                (hdir / "checks.json").write_text(
+                    json.dumps([i.as_dict() for i in res.issues], indent=1), encoding="utf-8"
                 )
-                (hdir / f"generator_raw_attempt{attempt}.txt").write_text(
-                    resp.text, encoding="utf-8"
+                if res.parsed is None:
+                    res.status = "failed_checks"
+                    break
+
+                # ---- independent review (a separate call that never sees the generator prompt) ----
+                review_user = json.dumps(
+                    {"plan": view, "generated": res.parsed}, indent=1, ensure_ascii=False
+                )
+                rresp = _call(
+                    review_client,
+                    review_system,
+                    review_user,
+                    budget,
+                    calls,
+                    f"{h['history_id']}:review{review_round}",
+                )
+                (hdir / f"review_raw_round{review_round}.txt").write_text(
+                    rresp.text, encoding="utf-8"
                 )
                 try:
-                    parsed = _parse_json(resp.text)
-                    res.issues = check_history(plan, h, parsed)
-                except json.JSONDecodeError as e:
-                    parsed = None
-                    res.issues = [
-                        Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
-                    ]
-                errors = [i for i in res.issues if i.severity == "error"]
-                if not errors:
-                    res.parsed = parsed
+                    res.review = _parse_json(rresp.text)
+                except json.JSONDecodeError:
+                    res.review = {
+                        "overall": "review_failed",
+                        "issues": [],
+                    }  # never treated as a pass
+                (hdir / "review.json").write_text(
+                    json.dumps(res.review, indent=1), encoding="utf-8"
+                )
+
+                has_warning = any(i.severity == "warning" for i in res.issues)
+                res.status = (
+                    "passed"
+                    if res.review.get("overall") == "pass" and not has_warning
+                    else "needs_human_review"
+                )
+                review_errors = [
+                    i for i in res.review.get("issues", []) if i.get("severity") == "error"
+                ]
+                if not review_errors or review_round == review_rounds:
                     break
+                # One revision round: send the reviewer's errors back to the generator. The reviewer
+                # only ever saw the generator's own view, so its feedback cannot leak hidden intent.
                 user = (
                     base_user
-                    + "\n\nYour previous output failed these automatic checks. Fix them and return "
-                    "the complete JSON again:\n"
-                    + "\n".join(f"- {i.record_id}: {i.message}" for i in errors)
+                    + "\n\nAn independent reviewer found these problems in your previous output. "
+                    "Fix them and return the complete JSON again:\n"
+                    + "\n".join(
+                        f"- {i.get('record_id')}: {i.get('issue_type')}: {i.get('evidence')}"
+                        + (f" (suggested: {i['suggested_fix']})" if i.get("suggested_fix") else "")
+                        for i in review_errors
+                    )
                 )
-            (hdir / "checks.json").write_text(
-                json.dumps([i.as_dict() for i in res.issues], indent=1), encoding="utf-8"
-            )
-            if res.parsed is None:
-                res.status = "failed_checks"
-                continue
-
-            # ---- independent review (a separate call that never sees the generator prompt) ----
-            review_user = json.dumps(
-                {"plan": view, "generated": res.parsed}, indent=1, ensure_ascii=False
-            )
-            rresp = _call(
-                review_client,
-                review_system,
-                review_user,
-                budget,
-                calls,
-                f"{h['history_id']}:review",
-            )
-            (hdir / "review_raw.txt").write_text(rresp.text, encoding="utf-8")
-            try:
-                res.review = _parse_json(rresp.text)
-            except json.JSONDecodeError:
-                res.review = {"overall": "review_failed", "issues": []}  # never treated as a pass
-            (hdir / "review.json").write_text(json.dumps(res.review, indent=1), encoding="utf-8")
-
-            has_warning = any(i.severity == "warning" for i in res.issues)
-            res.status = (
-                "passed"
-                if res.review.get("overall") == "pass" and not has_warning
-                else "needs_human_review"
-            )
         except BudgetExceeded as e:
             res.status = "skipped_budget"
             res.issues.append(Issue(h["history_id"], "budget", "error", str(e)))
@@ -228,6 +261,7 @@ def run_pipeline(
             "reviewer": {"file": REVIEW_PROMPT.name, "sha256": file_sha256(REVIEW_PROMPT)},
         },
         "max_attempts": max_attempts,
+        "review_rounds": review_rounds,
         "calls": calls,
         "totals": {
             "calls": budget.calls,
@@ -239,9 +273,12 @@ def run_pipeline(
     }
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     export_dir = _export(plan, results, export_root / run_id)
-    (export_dir / "SUMMARY.md").write_text(_summary(plan, results, manifest), encoding="utf-8")
+    # The summary shows each history's hidden evaluation focus, so it lives with the raw run
+    # records, never next to the CSVs the runtime loads.
+    summary_path = run_dir / "SUMMARY.md"
+    summary_path.write_text(_summary(plan, results, manifest), encoding="utf-8")
     return {"run_id": run_id, "run_dir": run_dir, "export_dir": export_dir, "manifest": manifest,
-            "results": results}  # fmt: skip
+            "summary_path": summary_path, "results": results}  # fmt: skip
 
 
 def _export(plan: dict, results: list[HistoryResult], out: Path) -> Path:

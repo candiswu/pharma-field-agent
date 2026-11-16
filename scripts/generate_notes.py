@@ -11,8 +11,8 @@ Examples
   python scripts/generate_notes.py --backend claude-code                   # all histories
   python scripts/generate_notes.py --dry-run --history H003               # what the model sees
 
-Outputs: runs/generation/<run_id>/ (raw + manifest) and data/pilot/generated/<run_id>/
-(CSVs, review_log.csv, SUMMARY.md).
+Outputs: runs/generation/<run_id>/ (raw, manifest, SUMMARY.md with hidden intent) and
+data/pilot/generated/<run_id>/ (runtime CSVs + review_log.csv only).
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from pfna_gen.pipeline import run_pipeline  # noqa: E402
-from pfna_gen.plan import generator_view, load_plan  # noqa: E402
+from pfna_gen.plan import generator_view, load_plan, missing_use_cases  # noqa: E402
 
 
 def build_clients(backend: str):
@@ -80,6 +80,8 @@ def main() -> int:
     backend = "mock" if args.mock else args.backend
 
     plan = load_plan(Path(args.plan))  # validates the plan before anything else
+    if gaps := missing_use_cases(plan):
+        print(f"Note: this plan has no history tagged for use case(s): {', '.join(gaps)}")
     if args.dry_run:
         for h in plan["histories"]:
             if not args.history or h["history_id"] in args.history:
@@ -97,7 +99,7 @@ def main() -> int:
         print(f"  {hid}: {h['status']} (attempts: {h['attempts']})")
     t = out["manifest"]["totals"]
     print(f"  calls={t['calls']} tokens in/out={t['input_tokens']}/{t['output_tokens']}")
-    print(f"Summary: {out['export_dir'] / 'SUMMARY.md'}")
+    print(f"Summary: {out['summary_path']}")
     return 0
 
 
