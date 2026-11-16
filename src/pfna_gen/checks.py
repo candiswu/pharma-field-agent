@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass
+from datetime import date, datetime
 
 from pydantic import ValidationError
 
@@ -29,6 +30,63 @@ ASSUMPTION_ID = re.compile(r"\bA[1-9]\b")
 AGE = re.compile(r"\b\d{1,3}[- ]?(?:year|yr)s?[- ]?old\b|\bage[ds]? \d{1,3}\b", re.I)
 HONORIFIC_PATIENT = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.?\s+[A-Z][a-z]+")
 DIGITS = re.compile(r"\d+")
+
+_MONTHS = {
+    m: i + 1
+    for i, names in enumerate(
+        [
+            ("january", "jan"),
+            ("february", "feb"),
+            ("march", "mar"),
+            ("april", "apr"),
+            ("may",),
+            ("june", "jun"),
+            ("july", "jul"),
+            ("august", "aug"),
+            ("september", "sep", "sept"),
+            ("october", "oct"),
+            ("november", "nov"),
+            ("december", "dec"),
+        ]
+    )
+    for m in names
+}
+# Dates a rep might write: 2026-03-18 · 3/18 · 3/18/26 · 3/18/2026 · March 18 · Mar. 18th
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
+_SLASH_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{2}|\d{4}))?\b")
+_MONTH_DATE = re.compile(
+    r"\b("
+    + "|".join(sorted(_MONTHS, key=len, reverse=True))
+    + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b",
+    re.I,
+)
+
+
+def _find_dates(text: str, default_year: int) -> list[tuple[str, date | None]]:
+    """Return (matched text, parsed date) for each date-like span. Unparseable → date None."""
+    found: list[tuple[str, date | None]] = []
+
+    def add(span: str, y: int, m: int, d: int) -> None:
+        try:
+            found.append((span, date(y, m, d)))
+        except ValueError:
+            found.append((span, None))
+
+    for mt in _ISO_DATE.finditer(text):
+        add(mt.group(0), int(mt.group(1)), int(mt.group(2)), int(mt.group(3)))
+    for mt in _SLASH_DATE.finditer(text):
+        y = mt.group(3)
+        year = default_year if y is None else (2000 + int(y) if len(y) == 2 else int(y))
+        add(mt.group(0), year, int(mt.group(1)), int(mt.group(2)))
+    for mt in _MONTH_DATE.finditer(text):
+        add(mt.group(0), default_year, _MONTHS[mt.group(1).lower()], int(mt.group(2)))
+    return found
+
+
+def _strip_dates(text: str) -> str:
+    for pattern in (_ISO_DATE, _SLASH_DATE, _MONTH_DATE):
+        text = pattern.sub(" ", text)
+    return text
 
 
 def _words(text: str) -> int:
@@ -76,6 +134,11 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
     texts = {**got_notes, **got_events}
     designs = {**{k: v["design"] for k, v in planned_notes.items()}}
     designs.update({k: v["design"] for k, v in planned_events.items()})
+    record_dates = {
+        k: datetime.fromisoformat(str(v["occurred_at"])).date()
+        for k, v in {**planned_notes, **planned_events}.items()
+    }
+    all_record_dates = set(record_dates.values())
 
     for rid, text in texts.items():
         low = text.lower()
@@ -89,7 +152,25 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
             issues.append(Issue(rid, "leakage", "error", "mentions an assumption ID"))
         if AGE.search(text) or HONORIFIC_PATIENT.search(text):
             issues.append(Issue(rid, "privacy", "error", "possible patient identifier"))
-        new_numbers = set(DIGITS.findall(text)) - set(DIGITS.findall(designs[rid]))
+        # Dates: allowed if the plan's design text names them (e.g. a booked in-service), or if they
+        # match the date of a record in this history on or before this record's own date. A date
+        # of a *later* record is future leakage; any other date is a likely invented detail.
+        own = record_dates[rid]
+        design_dates = {d for _, d in _find_dates(designs[rid], own.year) if d}
+        for span, d in _find_dates(text, own.year):
+            if d is None:
+                issues.append(Issue(rid, "invented_detail", "warning", f"invalid date '{span}'"))
+            elif d in design_dates or (d in all_record_dates and d <= own):
+                continue
+            elif d in all_record_dates:
+                issues.append(
+                    Issue(rid, "leakage", "error", f"mentions date of a later record: '{span}'")
+                )
+            else:
+                issues.append(
+                    Issue(rid, "invented_detail", "warning", f"date not in history: '{span}'")
+                )
+        new_numbers = set(DIGITS.findall(_strip_dates(text))) - set(DIGITS.findall(designs[rid]))
         if new_numbers:
             issues.append(
                 Issue(
