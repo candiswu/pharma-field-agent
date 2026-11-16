@@ -6,10 +6,9 @@ This is the one-page-at-a-time explanation of the whole project: what PFNA does,
 make it work, how data moves between them, and what is built versus still planned. For detail, follow
 the links to the specification and Kira's synthetic-data guide.
 
-> **Where things live.** `docs/SPEC.md`, `docs/PLAN.md` and `docs/ASSUMPTIONS.md` are on `main`.
-> The reviewed pilot data and Kira's generation guides are on the branch
-> [`kira/pilot-notes-nov15`](https://github.com/candiswu/pharma-field-agent/tree/kira/pilot-notes-nov15),
-> which is **not merged into `main` yet**. Section 13 marks which paths exist where.
+> **Where things live.** Everything referenced here is on `main`, including Kira's reviewed pilot
+> and generation guides (merged from `kira/pilot-notes-nov15` on November 16). Section 14 maps the
+> repository.
 
 ---
 
@@ -142,7 +141,7 @@ an HCP or staff member raises them, using dated facts, with no comparative claim
    record; a person records the final decision and reason in `review_log.csv`.
 7. **Publish.** Approved text goes into `docs/PILOT_NOTES.md`; run folders are kept as evidence.
 
-**Current pilot (Kira's branch).** Eight reviewed histories, **H002–H009**, approved by KJ on
+**Current pilot.** Eight reviewed histories, **H002–H009**, approved by KJ on
 2026-11-15 and pending mentor review. H010 (a second competitor case) is proposed, not approved.
 Coverage includes routine visits, ambiguity, mixed issues, potential safety information, general
 education questions, site-level notes, missing follow-up and conflicting status.
@@ -163,7 +162,7 @@ not decide the action. A general side-effect education question and a reported p
 example, need different handling. Known gaps: H010 approval, and only one hard efficacy case (H003).
 
 Commands, prompt versions, approved run IDs and the review procedure:
-[Kira's synthetic-data guide](https://github.com/candiswu/pharma-field-agent/blob/kira/pilot-notes-nov15/docs/SYNTHETIC_DATA_AGENT.md).
+[Kira's synthetic-data guide](SYNTHETIC_DATA_AGENT.md).
 
 ## 6. Data the recommendation agent receives
 
@@ -291,9 +290,9 @@ Synthetic evaluation supports claims about tested behavior only.
 | Area | Evidence today | Remaining work |
 |---|---|---|
 | Scope and plan | SPEC v1.3, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
-| Synthetic-data agent | Pipeline, checks, AI review, revision, logging, versioned prompts (Kira's branch; earlier version on `main`) | Merge Kira's branch; reconcile with uncommitted local edits on `main` |
+| Synthetic-data agent | Pipeline, checks, AI review, revision, logging, versioned prompts | Confirm which generator prompt is current (approved H005–H009 run used v3; the guide says v4) |
 | Pilot data | H002–H009 approved in separate run folders; `docs/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
-| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 31 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
+| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 39 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
 | Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states |
 | Evaluation | Method defined in SPEC §10 and PLAN | No reference answers yet; baseline; dev/held-out split; frozen answers; metrics |
 | Domain review | Assumptions A1–A6 recorded, all `open` | Record each answer with reviewer, date and rationale |
@@ -317,30 +316,29 @@ separate safety result, labeled assumptions. Quantitative readiness thresholds s
 Record each answer with rationale, reviewer and date, then update scenarios, prompts, tests and
 reference answers together. AI review can find inconsistencies; expert review establishes the domain
 rules. The prepared question list is in
-[`docs/MENTOR_QUESTIONS.md`](https://github.com/candiswu/pharma-field-agent/blob/kira/pilot-notes-nov15/docs/MENTOR_QUESTIONS.md).
+[`docs/MENTOR_QUESTIONS.md`](MENTOR_QUESTIONS.md).
 
 ## 14. Where to look in the repository
 
-| Path | Role | On `main`? |
-|---|---|---|
-| `docs/SPEC.md` | Product scope and design decisions | Yes |
-| `docs/PLAN.md` | Weekly checkpoints and cut lines | Yes |
-| `docs/ASSUMPTIONS.md` | Open domain assumptions A1–A6 | Yes |
-| `docs/MENTOR_DEMO.md` | Demo preparation | Yes (Kira's branch has a newer version) |
-| `docs/SYNTHETIC_DATA_AGENT.md` | Synthetic-data agent: commands, checks, review | Kira's branch only |
-| `docs/PILOT_NOTES.md` | Approved pilot histories, human-readable | Kira's branch only |
-| `docs/MENTOR_QUESTIONS.md` | Questions for the mentor | Kira's branch only |
-| `research/source_register.csv` | Dated sources | Yes (Kira's branch has more rows) |
-| `data/scenarios/` | Scenario plans with hidden intent | `pilot_v1.yaml` yes; `pilot_v2_draft.yaml` Kira's branch only |
-| `prompts/generation/` | Synthetic-data agent prompts | v1 on `main`; v1–v4 generator, v1–v2 reviewer on Kira's branch |
-| `prompts/post_interaction_v0.md`, `prompts/pre_call_v0.md` | Recommendation agent prompts | Yes |
-| `scripts/generate_notes.py`, `src/pfna_gen/` | Synthetic-data agent code | Yes (Kira's branch is newer) |
-| `src/pfna/` | Recommendation agent code and shared model clients | Yes |
-| `data/pilot/` | Runtime input CSVs | Yes (§9 example only) |
-| `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence | Approved runs on Kira's branch |
-| `eval/answers/` | Reference answers, never read by runtime | Yes (empty apart from README) |
-| `tests/` | Invariant, generation and client tests | Yes |
-| `CLAUDE.md`, `.claude/` | Development rules, skills, subagents, hooks | Yes |
+| Path | Role |
+|---|---|
+| `docs/SPEC.md` | Product scope and design decisions |
+| `docs/PLAN.md` | Weekly checkpoints and cut lines |
+| `docs/ASSUMPTIONS.md` | Open domain assumptions A1–A6 |
+| `docs/MENTOR_DEMO.md`, `docs/MENTOR_QUESTIONS.md` | Demo preparation and questions for the mentor |
+| `docs/SYNTHETIC_DATA_AGENT.md` | Synthetic-data agent: commands, checks, review |
+| `docs/PILOT_NOTES.md` | Approved pilot histories, human-readable |
+| `research/source_register.csv` | Dated sources |
+| `data/scenarios/` | Scenario plans with hidden intent (`pilot_v1.yaml`: H002–H004; `pilot_v2_draft.yaml`: H005–H010) |
+| `prompts/generation/` | Synthetic-data agent prompts (generator v1–v4, reviewer v1–v2) |
+| `prompts/post_interaction_v0.md`, `prompts/pre_call_v0.md` | Recommendation agent prompts |
+| `scripts/generate_notes.py`, `src/pfna_gen/` | Synthetic-data agent code |
+| `src/pfna/` | Recommendation agent code and shared model clients |
+| `data/pilot/` | Runtime input CSVs (§9 example only for now) |
+| `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence; approved run IDs are listed in `docs/SYNTHETIC_DATA_AGENT.md` §9 |
+| `eval/answers/` | Reference answers, never read by runtime (empty apart from README) |
+| `tests/` | Invariant, generation and client tests |
+| `CLAUDE.md`, `.claude/` | Development rules, skills, subagents, hooks |
 
 ## 15. How the project can grow
 
@@ -360,7 +358,7 @@ cases, and show improvement on the same cases before expanding further.
 ## Sources for this guide
 
 Synthesized from `docs/SPEC.md` (v1.3), `docs/PLAN.md`, `docs/ASSUMPTIONS.md`, the code on `main`,
-and Kira's branch documents ([synthetic-data guide](https://github.com/candiswu/pharma-field-agent/blob/kira/pilot-notes-nov15/docs/SYNTHETIC_DATA_AGENT.md),
-[pilot notes](https://github.com/candiswu/pharma-field-agent/blob/kira/pilot-notes-nov15/docs/PILOT_NOTES.md)),
+and Kira's documents ([synthetic-data guide](SYNTHETIC_DATA_AGENT.md),
+[pilot notes](PILOT_NOTES.md)),
 plus Candis's scope decisions. It describes intent and recorded progress; it does not certify that
 features work. Update section 12 from test runs, reviewed outputs and reviewer decisions.
