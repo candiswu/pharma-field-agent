@@ -68,7 +68,7 @@ def test_pipeline_runs_through_claude_code(tmp_path, fake_claude):
         assert c["args"][c["args"].index("--model") + 1] == "sonnet"
     m = out["manifest"]
     assert m["backend"] == "claude-code" and m["totals"]["input_tokens"] == 7200
-    summary = (out["export_dir"] / "SUMMARY.md").read_text()
+    summary = out["summary_path"].read_text()
     assert "Claude subscription" in summary and "claude-fake-model" in summary
 
 
