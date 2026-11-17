@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup. The rep judged it beyond what a rep can discuss and offered a medical information request. She agreed and asked for the response in writing. The note documents the rep's offer and her agreement. It does not document that the request was submitted.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She asked a detailed question about NATALEE results in a particular patient subgroup.\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_medical_follow_up\",\n      \"recipient\": \"Dr. Okafor\",\n      \"handled_by\": \"medical_information\",\n      \"timing\": null,\n      \"rationale\": \"This was an unsolicited, detailed scientific question from the physician, and she asked for a written response. The rep only offered to submit a medical information request, and no record shows it was submitted. The rep should not answer the question directly. The subgroup is not specified in the note, so the request should capture her question as she asked it.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"That's beyond what I can discuss, so I offered to put in a medical information request\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She agreed and asked for the response in writing.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A3\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"The specific patient subgroup Dr. Okafor asked about is not recorded in the note. The medical information request will need her question as she asked it.\",\n    \"No record confirms that the medical information request has been submitted.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5001,
+      "output_tokens": 973,
+      "reported_cost_usd": 0.0263443
+    },
+    "latency_s": 8.873376042000018
+  }
+]

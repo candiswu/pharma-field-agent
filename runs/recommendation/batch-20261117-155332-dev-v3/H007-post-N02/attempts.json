@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"In a short visit, Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and open to revisiting later. She made no requests.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context only: the prior visit was an unsuccessful attempt to reach Dr. Vasquez. No requests or open items were documented then, so there is nothing to update or duplicate.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records no request, question, access issue or open item. The physician's openness to revisiting later sets no timing or ask, so any future call is the rep's routine decision. This does not mean the topic is closed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4866,
+      "output_tokens": 742,
+      "reported_cost_usd": 0.04082619999999999
+    },
+    "latency_s": 7.346299333999923
+  }
+]

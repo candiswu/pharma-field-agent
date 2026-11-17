@@ -1,0 +1,90 @@
+{
+  "run_id": "H003-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-05-20T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor reports she received the medical information response to her NATALEE subgroup question and has what she needs. This closes the loop on the request submitted 2026-03-19 (H003-E01).",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "She got the medical information response to her NATALEE subgroup question and has what she needs."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor made no new requests at this check-in.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "No new requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note confirms the medical information request (H003-E01) was addressed: the physician received the response and has what she needs. She made no new requests. Nothing in the current note needs further commercial action.",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "has what she needs. No new requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor reports she received the medical information response to her NATALEE subgroup question and has what she needs. This closes the loop on the request submitted 2026-03-19 (H003-E01).\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"She got the medical information response to her NATALEE subgroup question and has what she needs.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"}]},{\"summary\":\"Dr. Okafor made no new requests at this check-in.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"No new requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note confirms the medical information request (H003-E01) was addressed: the physician received the response and has what she needs. She made no new requests. Nothing in the current note needs further commercial action.\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"has what she needs. No new requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N04",
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5473,
+    "output_tokens": 499,
+    "reported_cost_usd": 0.0170249,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.341,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.335
+}

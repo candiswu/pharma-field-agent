@@ -1,0 +1,90 @@
+{
+  "run_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-02T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz said the front desk has found the patient support program sheet useful. This is positive feedback on a resource the coordinator had asked for in January (H004-N01). The records do not show when or how the sheet was provided, and that does not change what the rep should do next.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "He mentioned the front desk has found the patient support program sheet useful."
+          },
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ortiz made no new requests during this brief in-person chat.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note contains only positive feedback on the patient support program sheet and states there were no new requests, so nothing in it is actionable. The prior authorization status conflict is an older open item that this note does not mention, so the pre-call brief covers it rather than this analysis. That item is the coordinator's April 15 statement that the authorization is still pending (H004-N04) versus the navigator's March 3 statement that it was taken care of (H004-N03). No additional action does not mean that item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Ortiz said the front desk has found the patient support program sheet useful. This is positive feedback on a resource the coordinator had asked for in January (H004-N01). The records do not show when or how the sheet was provided, and that does not change what the rep should do next.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"He mentioned the front desk has found the patient support program sheet useful.\"\n        },\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Ortiz made no new requests during this brief in-person chat.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note contains only positive feedback on the patient support program sheet and states there were no new requests, so nothing in it is actionable. The prior authorization status conflict is an older open item that this note does not mention, so the pre-call brief covers it rather than this analysis. That item is the coordinator's April 15 statement that the authorization is still pending (H004-N04) versus the navigator's March 3 statement that it was taken care of (H004-N03). No additional action does not mean that item is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N05",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5333,
+    "output_tokens": 921,
+    "reported_cost_usd": 0.025402500000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.562,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.559
+}

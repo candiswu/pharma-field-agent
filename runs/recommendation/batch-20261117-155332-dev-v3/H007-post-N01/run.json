@@ -1,0 +1,75 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Attempted visit at Riverside; Dr. Vasquez was in clinic all day and unavailable. A card was left with the front desk, and the note says another attempt is planned next month. No HCP request, question, access issue or patient event is documented. The record lists the speaker as office_staff, so that attribution is kept as recorded.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available"
+          },
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk. Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note documents only an unsuccessful visit attempt. It raises no request, resource need, medical question or access issue. The note already states another attempt next month, so no further action is proposed. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Attempted visit at Riverside; Dr. Vasquez was in clinic all day and unavailable. A card was left with the front desk, and the note says another attempt is planned next month. No HCP request, question, access issue or patient event is documented. The record lists the speaker as office_staff, so that attribution is kept as recorded.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available\"\n        },\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk. Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The note documents only an unsuccessful visit attempt. It raises no request, resource need, medical question or access issue. The note already states another attempt next month, so no further action is proposed. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4767,
+    "output_tokens": 727,
+    "reported_cost_usd": 0.039739,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.403,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.398
+}

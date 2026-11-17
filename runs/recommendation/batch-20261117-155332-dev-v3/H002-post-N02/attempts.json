@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office manager booked a care team meeting for March 12 and expects about eight attendees. This is the rep's account of the front-desk visit. The office manager is office staff, not the physician.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The booking follows Dr. Hartley's earlier request that care team time be arranged through the office manager. This prior note is context only, and it raised no open requests.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"The rep can prepare for the scheduled care team meeting with about eight expected attendees. Any further scheduling or logistics would go through the office manager, as the physician requested. The records state no specific resource or topic requests for the meeting.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4884,
+      "output_tokens": 1058,
+      "reported_cost_usd": 0.0472988
+    },
+    "latency_s": 11.181339292001212
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "run_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-03-03T18:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the prior authorization issue the coordinator raised in January was handled after the office spoke with the access contact, and that no further help is needed. The records show the issue was addressed. They do not state the authorization outcome (for example, approved).",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed."
+          }
+        ]
+      },
+      {
+        "summary": "Context: the original prior authorization question came from the coordinator, not the physician. The rep then submitted an introduction to the access contact, which matches the navigator's mention of the office speaking with the access contact.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note says the authorization question was taken care of with the access contact and that no further help is needed, so it raises nothing new to act on. This does not confirm the authorization outcome. Other open items in prior notes, such as the requested patient support program information sheet, are not mentioned in this note; the pre-call brief covers them.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The authorization outcome is not documented. The note says 'taken care of', not approved or denied."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The navigator reported that the prior authorization issue the coordinator raised in January was handled after the office spoke with the access contact, and that no further help is needed. The records show the issue was addressed. They do not state the authorization outcome (for example, approved).\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context: the original prior authorization question came from the coordinator, not the physician. The rep then submitted an introduction to the access contact, which matches the navigator's mention of the office speaking with the access contact.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note says the authorization question was taken care of with the access contact and that no further help is needed, so it raises nothing new to act on. This does not confirm the authorization outcome. Other open items in prior notes, such as the requested patient support program information sheet, are not mentioned in this note; the pre-call brief covers them.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The authorization outcome is not documented. The note says 'taken care of', not approved or denied.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N03",
+    "H004-N01",
+    "H004-N02",
+    "H004-E01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5103,
+    "output_tokens": 1014,
+    "reported_cost_usd": 0.0272354,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.966,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.96
+}
