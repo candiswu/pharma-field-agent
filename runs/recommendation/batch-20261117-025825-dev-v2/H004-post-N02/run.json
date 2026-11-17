@@ -1,0 +1,81 @@
+{
+  "run_id": "H004-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-02-10T11:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff reported that the practice is moving to a new scheduling system in March. Going forward, all vendor visits must be booked through a new online portal. This is a site-level operational change affecting how the rep schedules visits. It is not a clinical, access or resource request.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "the practice is moving to a new scheduling system in March"
+          },
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Front desk staff said vendor visits will need to be booked through a new online portal once the practice changes its scheduling system in March. The rep may want to plan future Brightwater visits through that portal. The records do not say how to get portal access, the exact start date in March, or whether the current way of booking still applies until then. The rep may want to confirm these details with the office.",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Exact date in March when the new scheduling system takes effect",
+      "How vendors get access to or register for the new online portal (URL, credentials, contact)",
+      "Whether visits before the March changeover are still booked the current way",
+      "Whether the portal requirement applies to all providers at the site, including Dr. Ortiz"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Front desk staff reported that the practice is moving to a new scheduling system in March. Going forward, all vendor visits must be booked through a new online portal. This is a site-level operational change affecting how the rep schedules visits. It is not a clinical, access or resource request.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"the practice is moving to a new scheduling system in March\"\n        },\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"Front desk staff said vendor visits will need to be booked through a new online portal once the practice changes its scheduling system in March. The rep may want to plan future Brightwater visits through that portal. The records do not say how to get portal access, the exact start date in March, or whether the current way of booking still applies until then. The rep may want to confirm these details with the office.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Exact date in March when the new scheduling system takes effect\",\n    \"How vendors get access to or register for the new online portal (URL, credentials, contact)\",\n    \"Whether visits before the March changeover are still booked the current way\",\n    \"Whether the portal requirement applies to all providers at the site, including Dr. Ortiz\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N02",
+    "H004-N01",
+    "H004-E01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4821,
+    "output_tokens": 1006,
+    "reported_cost_usd": 0.0461844,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.175
+}

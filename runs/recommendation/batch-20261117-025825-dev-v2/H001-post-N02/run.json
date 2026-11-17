@@ -1,0 +1,99 @@
+{
+  "run_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact reached the practice's navigator, and the two are working through the outstanding questions together. This documents that contact was made on the access-support introduction submitted earlier (U01) for the N01 request. The coverage request's outcome is not documented and remains unknown.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator said no additional help was requested from the rep. Dr. Chen was unavailable, so nothing in this note comes from the physician.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "Dr. Chen was unavailable."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway for this issue: the introduction was submitted (U01) and contact has been made with the navigator (N02). The coordinator made no new request, so new or duplicate assistance is not warranted. This does not mean the coverage request is resolved; its status and outcome are unknown.",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "the access contact reached their navigator yesterday"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The status and outcome of the pending coverage request with the specialty pharmacy",
+      "What the outstanding questions being worked through by the access contact and the navigator are"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The coordinator reports that the access contact reached the practice's navigator, and the two are working through the outstanding questions together. This documents that contact was made on the access-support introduction submitted earlier (U01) for the N01 request. The coverage request's outcome is not documented and remains unknown.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"Coordinator said the access contact reached their navigator yesterday.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"They're working through the outstanding questions together.\"\n        },\n        {\n          \"record_id\": \"U01\",\n          \"excerpt\": \"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coordinator said no additional help was requested from the rep. Dr. Chen was unavailable, so nothing in this note comes from the physician.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"No additional help requested from me.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"Dr. Chen was unavailable.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"Access support is already underway for this issue: the introduction was submitted (U01) and contact has been made with the navigator (N02). The coordinator made no new request, so new or duplicate assistance is not warranted. This does not mean the coverage request is resolved; its status and outcome are unknown.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"No additional help requested from me.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"the access contact reached their navigator yesterday\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The status and outcome of the pending coverage request with the specialty pharmacy\",\n    \"What the outstanding questions being worked through by the access contact and the navigator are\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N02",
+    "N01",
+    "U01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4810,
+    "output_tokens": 932,
+    "reported_cost_usd": 0.0446164,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.668
+}
