@@ -10,7 +10,7 @@ PFNA has two separate agents:
 |---|---|---|
 | Job | Writes realistic fictional rep notes to build and test with | Reads a history and recommends what the rep should do or prepare |
 | Status | Built; 8 histories approved (H002–H009) | Building blocks on `main`; end-to-end runner and evaluation on branch `candis/recommendation-agent` |
-| Guide | [`docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`](docs/synthetic_data/SYNTHETIC_DATA_AGENT.md) | `docs/RECOMMENDATION_AGENT.md` on that branch |
+| Guide | [`docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`](docs/synthetic_data/SYNTHETIC_DATA_AGENT.md) | `docs/recommendation/RECOMMENDATION_AGENT.md` on that branch |
 
 **Start here:** [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md) explains the whole project, how the
 pieces connect, and what is built versus planned.
