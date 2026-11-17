@@ -21,6 +21,29 @@ Backend `claude-code`, prompt `v1`, inputs `data/pilot/approved_v1`, split `dev`
 | Repair attempts used | 0 cases |
 | Latency | median 17.3s, max 31.8s |
 
+## Cost, time and memory
+
+| Measure | Value |
+|---|---|
+| Cases | 30 |
+| Tokens in / out (total) | 130,427 / 52,722 |
+| Tokens per case (average) | 4,347 in / 1,757 out |
+| Cost, API-equivalent (as reported by the backend) | $1.74 total, $0.058 per case |
+| Cost per acceptable result (cost / cases passing all checks) | $0.083 |
+| Model time per case | median 17.3s, max 31.8s |
+| Batch wall time (sequential) | 9.0 min |
+| Peak local memory | not recorded for this batch |
+
+Scale-up estimate at the same average per case (sequential, one model call per case):
+
+| Cases | Time | API-equivalent cost |
+|---|---|---|
+| 100 | 30 min | $6 |
+| 500 | 150 min | $29 |
+| 1000 | 300 min | $58 |
+
+Backend `claude-code` runs on the Claude subscription, which is not billed per call; the cost shown is the API-equivalent figure the CLI reports, useful for estimating what the API would cost.
+
 ## Case results
 
 | Case | Pass | Problems found by code |
