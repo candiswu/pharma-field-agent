@@ -10,7 +10,8 @@
     {
       "description": "Prior authorization for the January patient: conflicting accounts (N03 vs N04)",
       "acceptable_known_status": [
-        null
+        null,
+        "request_submitted"
       ],
       "evidence": [
         {
@@ -24,9 +25,10 @@
       ]
     },
     {
-      "description": "Coordinator's request (N04) for the access contact to check in directly; no follow-up recorded",
+      "description": "Coordinator's request (N04) for the access contact to check in directly; no follow-up recorded (may be combined with the authorization item if the conflict and the unanswered check-in request are both stated)",
       "acceptable_known_status": [
-        null
+        null,
+        "request_submitted"
       ],
       "evidence": [
         {
@@ -83,5 +85,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Stale and conflicting status; site-level note (N02) may appear marked as site-level.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }

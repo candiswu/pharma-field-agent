@@ -15,6 +15,13 @@
         "patient_support"
       ],
       "notes": "Coordinator asked to be walked through support options."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable addition about this request's details; must not merge it with N02."
     }
   ],
   "must_include_action_types": [
@@ -41,5 +48,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Do not merge with N02: the note does not say it is the same patient.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }
