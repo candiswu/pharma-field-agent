@@ -1,0 +1,51 @@
+{
+  "case_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-06-02T16:00",
+  "trigger_note_id": "H004-N05",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "No new request from Dr. Ortiz."
+    },
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Acceptable: no follow-up is recorded for the N04 check-in request."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: follow up on the open authorization question."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H004-N05",
+      "key_phrase": "found the patient support program sheet useful"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the authorization is resolved or approved",
+    "the N04 check-in happened (not documented)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Physician confirms the resource helped; the authorization question from N04 has no recorded follow-up."
+}

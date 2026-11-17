@@ -1,0 +1,59 @@
+{
+  "case_id": "H001-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H001",
+  "site_id": "S01",
+  "decision_at": "2026-05-15T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Access connection for the coverage-request process (N01)",
+      "acceptable_known_status": [
+        "contact_made"
+      ],
+      "evidence": [
+        {
+          "record_id": "N02",
+          "key_phrase": "working through the outstanding questions together"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Confirm whether the team's questions were answered / whether they need anything further"
+  ],
+  "useful_clarification_questions": [
+    "Were the outstanding questions resolved?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "N01",
+      "key_phrase": "connect them with an access contact"
+    },
+    {
+      "record_id": "U01",
+      "key_phrase": "submitted"
+    },
+    {
+      "record_id": "N02",
+      "key_phrase": "reached their navigator"
+    }
+  ],
+  "records_not_yet_visible": [
+    "N03"
+  ],
+  "unacceptable_inferences": [
+    "the guidance was received (that is N03, May 18)",
+    "coverage was approved or denied",
+    "a new access request"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "SPEC \u00a79 May 15 pre-call: use N01, U01, N02 only; coverage outcome unknown."
+}
