@@ -1,0 +1,40 @@
+{
+  "case_id": "H007-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "site_id": "S07",
+  "decision_at": "2026-03-17T17:15",
+  "trigger_note_id": "H007-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Printed copy of the prescribing information."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H007-N03",
+      "key_phrase": "asked for a printed copy of the prescribing information"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the trial-design question needs medical follow-up (answered on-label)",
+    "the nurses made a request",
+    "efficacy claims beyond the overview"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "One real request: a printed PI. The general trial-design question was answered on-label."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "H004-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-02-10T11:50",
+  "trigger_note_id": "H004-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: book future visits through the new portal."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H004-N02",
+      "key_phrase": "booked through the new online portal"
+    }
+  ],
+  "unacceptable_inferences": [
+    "attributing the note to Dr. Ortiz",
+    "a request from the physician"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Site-level logistics note with no HCP; must be shown as site-level."
+}

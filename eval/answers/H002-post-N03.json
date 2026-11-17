@@ -1,0 +1,40 @@
+{
+  "case_id": "H002-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "site_id": "S02",
+  "decision_at": "2026-03-12T18:30",
+  "trigger_note_id": "H002-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Approved patient starter materials; recipient the oncology nurse is supported."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H002-N03",
+      "key_phrase": "printed, patient-friendly starter materials"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Hartley asked for the materials (a nurse did)",
+    "a patient event or side effect occurred",
+    "materials were already delivered"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Monitoring visits are mentioned as an education topic only; flagging safety would be an unnecessary flag.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Resource request from a nurse, not the physician. General patient-education topic, no patient event."
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "site_id": "S01",
+  "decision_at": "2026-05-08T15:00",
+  "trigger_note_id": "N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Assistance underway for the same issue; no new request."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "N02",
+      "key_phrase": "No additional help requested from me"
+    },
+    {
+      "record_id": "U01",
+      "key_phrase": "introduction to access support was submitted"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a second access request (duplicate outreach)",
+    "the questions were resolved",
+    "coverage was approved"
+  ],
+  "expected_status": [
+    {
+      "issue": "access connection from N01",
+      "acceptable": [
+        "contact_made"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "SPEC \u00a79: assistance underway; avoid duplicate connection."
+}

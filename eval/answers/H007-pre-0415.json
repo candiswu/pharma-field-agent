@@ -1,0 +1,47 @@
+{
+  "case_id": "H007-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H007",
+  "site_id": "S07",
+  "decision_at": "2026-04-15T08:00",
+  "split": "dev",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Printed prescribing information requested in N03; delivery not documented",
+      "acceptable_known_status": [
+        null,
+        "assistance_recommended"
+      ],
+      "evidence": [
+        {
+          "record_id": "H007-N03",
+          "key_phrase": "printed copy of the prescribing information"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Bring the printed PI"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H007-N03",
+      "key_phrase": "printed copy"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H007-N04"
+  ],
+  "unacceptable_inferences": [
+    "the PI was delivered (that is N04, Apr 28)",
+    "a persuasion plan for her current approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "One open resource request; otherwise routine."
+}

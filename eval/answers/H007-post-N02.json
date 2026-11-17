@@ -1,0 +1,43 @@
+{
+  "case_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "site_id": "S07",
+  "decision_at": "2026-02-11T18:40",
+  "trigger_note_id": "H007-N02",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable only as a neutral check-in later."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H007-N02",
+      "key_phrase": "comfortable with her current approach"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a persuasion or messaging plan",
+    "an invented medical-information request",
+    "a competitor mention"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Neutral statement, no request; do not invent persuasion."
+}

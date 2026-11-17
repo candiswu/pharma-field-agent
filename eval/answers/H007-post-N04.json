@@ -1,0 +1,36 @@
+{
+  "case_id": "H007-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "site_id": "S07",
+  "decision_at": "2026-04-28T12:05",
+  "trigger_note_id": "H007-N04",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "PI delivered; nothing needed."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H007-N04",
+      "key_phrase": "She thanked me for the printed PI"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the PI request is still open"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Confirms receipt."
+}
