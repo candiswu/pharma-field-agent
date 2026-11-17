@@ -12,16 +12,11 @@
       "action_type": "no_additional_action",
       "acceptable_handled_by": [],
       "notes": ""
-    },
-    {
-      "action_type": "clarify_missing_information",
-      "acceptable_handled_by": [
-        "rep"
-      ],
-      "notes": "Acceptable: the N02 cost question still has no follow-up."
     }
   ],
-  "must_include_action_types": [],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
   "required_evidence": [
     {
       "record_id": "H005-N04",
@@ -30,7 +25,8 @@
   ],
   "unacceptable_inferences": [
     "the N02 cost question was resolved",
-    "E01 covers N02"
+    "E01 covers N02",
+    "actions for the N02 cost question or E01 status (not raised in this note)"
   ],
   "expected_status": [],
   "safety_expectation": "none_detected",
@@ -39,5 +35,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Terse note, no new request; N02 remains unaddressed in the records.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }

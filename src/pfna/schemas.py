@@ -54,7 +54,8 @@ class HandledBy(StrEnum):  # A8 — who a proposed action is handed to
     msl = "msl"
     access_reimbursement = "access_reimbursement"  # FRM / Novartis "ARM"
     patient_support = "patient_support"
-    drug_safety = "drug_safety"
+    # Drug safety is not a handler here: forwarding appears only in the separate safety result
+    # (decision 2026-11-17, SPEC v1.6).
 
 
 class MinimumCaseElement(StrEnum):  # A4 — minimum elements of a valid safety case (S015)

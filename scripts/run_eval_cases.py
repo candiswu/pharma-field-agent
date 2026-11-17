@@ -50,7 +50,7 @@ def main() -> int:
     ap.add_argument("--backend", choices=["claude-code", "api", "mock"],
                     default=os.environ.get("PFNA_BACKEND", "claude-code"))  # fmt: skip
     ap.add_argument("--data-dir", default=str(ROOT / "data/pilot/approved_v1"))
-    ap.add_argument("--prompt-version", default="v1")
+    ap.add_argument("--prompt-version", default="v2")
     ap.add_argument("--case", action="append", help="run only these case IDs (repeatable)")
     ap.add_argument("--allow-heldout", action="store_true")
     args = ap.parse_args()

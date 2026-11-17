@@ -118,3 +118,12 @@ def test_v1_prompts_carry_the_dr_chen_fixes():
     assert "A2 and A8" in post  # fix 2: cite access assumptions
     for p in (post, pre):  # fix 3: empty safety fields when nothing is detected
         assert "none_detected" in p and "minimum_elements_documented" in p
+
+
+def test_v2_prompts_carry_the_dev_eval_decisions():
+    post = (ROOT / "prompts/post_interaction_v2.md").read_text()
+    pre = (ROOT / "prompts/pre_call_v2.md").read_text()
+    assert "Do NOT propose actions for older open items" in post  # decision 1
+    assert "appears ONLY in the `safety` result" in post  # decision 2
+    assert "A rep's promise is not a submission" in post and "A rep's promise" in pre  # status fix
+    assert "drug_safety`, or `rep`" not in post

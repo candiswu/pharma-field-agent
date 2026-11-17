@@ -36,7 +36,7 @@ def _record_block(sel: Selection) -> str:
     return "\n\n".join(lines) if lines else "(no records available)"
 
 
-def build_prompt(mode: str, sel: Selection, prompt_version: str = "v1") -> tuple[str, str]:
+def build_prompt(mode: str, sel: Selection, prompt_version: str = "v2") -> tuple[str, str]:
     """Return (system, user) strings. Prompt text lives in prompts/<mode>_<version>.md."""
     system = (PROMPT_DIR / f"{mode}_{prompt_version}.md").read_text(encoding="utf-8")
     schema = json.dumps(SCHEMAS[mode].model_json_schema(), indent=1)
