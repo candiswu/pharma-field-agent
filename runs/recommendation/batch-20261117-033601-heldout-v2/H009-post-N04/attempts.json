@@ -1,0 +1,13 @@
+[
+  {
+    "attempt": 1,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Brooks said she received the medical information response to her earlier Kisqali vs. abemaciclib question. The request the rep submitted on 2026-02-25 has therefore been addressed. The record does not show how she viewed the content.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H009-N04\",\n          \"excerpt\": \"She said she received the medical information response.\"\n        },\n        {\n          \"record_id\": \"H009-E01\",\n          \"excerpt\": \"Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Brooks said she plans to keep her current approach for most patients and may consider Kisqali for some. She made no requests at this visit.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H009-N04\",\n          \"excerpt\": \"Plans to keep her current approach for most patients, may consider Kisqali for some. No requests today.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note reports that the earlier medical information request was received and that the physician made no new requests. Nothing actionable is raised, and this does not mean every issue is resolved. The nurse's earlier PI request from H009-N03 is an older open item that the current note does not mention, so it is left to the pre-call brief.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H009-N04\",\n          \"excerpt\": \"No requests today.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether Dr. Brooks has any follow-up questions about the medical information response is not documented.\",\n    \"Which patients she 'may consider Kisqali for' is not specified.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5066,
+      "output_tokens": 824,
+      "reported_cost_usd": 0.0445044
+    },
+    "latency_s": 9.710522457957268
+  }
+]

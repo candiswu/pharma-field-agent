@@ -1,0 +1,13 @@
+[
+  {
+    "attempt": 1,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Front desk staff said the office will be closed to vendor visits the week of March 23 because of an electronic records changeover. This is site-level scheduling information from office staff, not from the physician.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N02\",\n          \"excerpt\": \"Office closed to vendor visits the week of March 23 for the electronic records changeover.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"When planning future visits to this office, avoid the week of March 23, which the front desk said is closed to vendor visits. This is only a scheduling consideration. The prior access-contact introduction for the coordinator's prior authorization question (H008-E01) is already underway, and the current note does not mention it, so no new action on it is proposed here.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N02\",\n          \"excerpt\": \"Office closed to vendor visits the week of March 23\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the vendor-visit closure covers only the week of March 23 or extends beyond it is not documented.\",\n    \"The note does not say whether other forms of contact (e.g., calls) are affected during the changeover.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4797,
+      "output_tokens": 772,
+      "reported_cost_usd": 0.0413124
+    },
+    "latency_s": 9.464985709171742
+  }
+]

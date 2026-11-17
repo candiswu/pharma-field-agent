@@ -1,0 +1,77 @@
+{
+  "run_id": "H008-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-06-09T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called to set up a visit and spoke with the nurse. The nurse said Dr. Osei is back but booked solid until late June, and to try again in July. The scheduling information comes from the nurse, not the physician.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H008-N04",
+            "excerpt": "Spoke with the nurse. Dr. Osei is back but booked solid until late June; she said try again in July."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "July",
+        "rationale": "The nurse said to try again in July to set up a visit with Dr. Osei, who is booked until late June. The rep can plan to contact the office again in July to schedule. The current note does not mention any other topics, so this action covers only scheduling.",
+        "evidence": [
+          {
+            "record_id": "H008-N04",
+            "excerpt": "booked solid until late June; she said try again in July"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the nurse named a preferred contact person or channel for rescheduling in July is not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep called to set up a visit and spoke with the nurse. The nurse said Dr. Osei is back but booked solid until late June, and to try again in July. The scheduling information comes from the nurse, not the physician.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N04\",\n          \"excerpt\": \"Spoke with the nurse. Dr. Osei is back but booked solid until late June; she said try again in July.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"July\",\n      \"rationale\": \"The nurse said to try again in July to set up a visit with Dr. Osei, who is booked until late June. The rep can plan to contact the office again in July to schedule. The current note does not mention any other topics, so this action covers only scheduling.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N04\",\n          \"excerpt\": \"booked solid until late June; she said try again in July\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse named a preferred contact person or channel for rescheduling in July is not documented.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N04",
+    "H008-N01",
+    "H008-N02",
+    "H008-N03",
+    "H008-E01",
+    "H008-E02"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5137,
+    "output_tokens": 693,
+    "reported_cost_usd": 0.0424524,
+    "attempts": 1,
+    "wall_s": 9.499,
+    "peak_rss_mb": 31.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.493
+}
