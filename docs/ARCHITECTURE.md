@@ -58,6 +58,8 @@ flowchart LR
 
 ```
 
+Image version: [`diagrams/system_overview.png`](diagrams/system_overview.png).
+
 **The one rule that holds it together:** the two agents only meet through the approved CSVs. Hidden
 scenario intent (`evaluation_focus`, `hidden_terms`, `use_cases`), `SUMMARY.md` and `eval/answers/` never
 reach the recommendation agent. `tests/test_invariants.py` enforces this.
@@ -68,40 +70,72 @@ reach the recommendation agent. `tests/test_invariants.py` enforces this.
 
 ```mermaid
 flowchart TD
-    IN(["Rep request:<br/>mode · HCP · site · decision_at · trigger note"]) --> SEL
+    START(["Rep request<br/>mode · HCP · decision_at · trigger note"])
 
-    subgraph PY1["Python, deterministic"]
-        SEL["1. Select records · retrieval.py<br/>this HCP + site-level notes (A5)<br/>only available_at ≤ decision_at"]
-        PR["2. Build prompt · prompting.py<br/>system = prompts/mode_v2.md<br/>user = records + JSON schema"]
-        SEL --> PR
-    end
+    S1["① Select records · retrieval.py<br/>this HCP + site-level notes (A5)<br/>only available_at ≤ decision_at · sorted by time"]
+    S2["② Build prompt · prompting.py<br/>system = prompts/mode_v2.md<br/>user = CURRENT / PRIOR / EVENT blocks + JSON schema · ≈5k tokens"]
+    S3["③ Call Claude · one call, tools off<br/>claude -p or API · max_tokens 8000"]
+    D1{"Call<br/>succeeded?"}
+    D2{"Retries left?<br/>(max 2 · wait 2s, 4s)"}
+    S4["④ Validate · validation.py<br/>truncated? · JSON parses? · schema + allowed values (schemas.py)<br/>cited IDs available? · quotes word for word?"]
+    D3{"Valid?"}
+    D4{"Repair left?<br/>(max 1)"}
+    S5["⑤ Repair prompt<br/>same records + previous answer + error list"]
+    OK["⑥ Result: status complete<br/>findings · proposed actions · missing info<br/>or pre-call: recap · open items · ≤3 objectives"]
+    SAFE["SAFETY result · always present<br/>potential / unclear / none detected<br/>evidence · missing details · pathway (A4)"]
+    INC["Incomplete<br/>errors + raw output kept<br/>'analysis incomplete — review required'<br/>never 'no action' · never 'no safety concern'"]
+    S7["⑦ Save run · runner.py<br/>input.json · attempts.json · run.json"]
+    END(["Rep sees result with evidence<br/>dashboard (not built) · scorer for eval"])
 
-    PR --> CALL
-    subgraph LLM["Claude, one call per attempt"]
-        CALL["3. Model call · model_client.py / claude_code_client.py"]
-    end
+    START --> S1 -->|"selected records"| S2 -->|"system + user prompt"| S3 --> D1
+    D1 -->|"No · timeout / rate limit"| D2
+    D2 -->|Yes| S3
+    D2 -->|No| INC
+    D1 -->|"Yes · answer text"| S4 --> D3
+    D3 -->|"No · error list"| D4
+    D4 -->|Yes| S5 -->|"repair prompt"| S3
+    D4 -->|No| INC
+    D3 -->|Yes| OK
+    OK --- SAFE
+    OK -->|"RunRecord"| S7
+    INC -->|"RunRecord (errors)"| S7
+    S7 --> END
 
-    CALL -- "call failed (timeout, rate limit)" --> RETRY{"retries left?<br/>(new)"}
-    RETRY -- "yes, wait 2s · 4s" --> CALL
-    RETRY -- no --> INC
+    DATA[("Approved data · approved_v1/<br/>notes.csv · followup_events.csv · hcps.csv")]
+    PROMPTS[("Prompts · prompts/<br/>post_interaction_v2.md · pre_call_v2.md")]
+    SCHEMA[("Contract · schemas.py<br/>7 action types · handlers · safety values")]
+    LLM["Claude (Opus 5.5)<br/>subscription via claude -p<br/>or Anthropic API"]
+    RUNS[("runs/recommendation/run_id/")]
+    BLOCK["NEVER read at runtime<br/>eval/answers · scenario plans · future records"]
 
-    CALL -- answer --> VAL
-    subgraph PY2["Python, deterministic"]
-        VAL{"4. Validate · validation.py<br/>JSON + allowed values?<br/>cited IDs available?<br/>quotes word for word?<br/>not truncated? (new)"}
-        REP["5. Repair prompt<br/>previous answer + errors"]
-    end
+    DATA -.->|"rows ≤ decision_at"| S1
+    PROMPTS -.->|"system prompt"| S2
+    SCHEMA -.->|"JSON schema"| S2
+    S3 <-.->|"prompt / JSON"| LLM
+    S7 -.->|"span: status · attempts · retried calls · tokens · cost · latency · memory"| RUNS
+    BLOCK -.-x S1
 
-    VAL -- pass --> OK
-    VAL -- "fail, 1st time" --> REP --> CALL
-    VAL -- "fail again" --> INC
-
-    OK["status complete<br/>findings / actions / missing info<br/>+ separate SAFETY result"]
-    INC["status incomplete<br/>'analysis incomplete — review required'<br/>never 'no action', never 'no safety concern'"]
-
-    OK --> SAVE
-    INC --> SAVE
-    SAVE[("6. Save · runner.py<br/>input.json · attempts.json · run.json")]
+    classDef py fill:#d8ecd0,stroke:#5b8a4a,color:#1d2b17
+    classDef llm fill:#e3dcf3,stroke:#6f5aa8,color:#231a3d
+    classDef dec fill:#ffffff,stroke:#888,color:#222
+    classDef bad fill:#f6d5d5,stroke:#b04a4a,color:#3d1414
+    classDef safe fill:#fde3c4,stroke:#c07a26,color:#3d2508
+    classDef res fill:#eeeeee,stroke:#888,color:#222,stroke-dasharray: 4 3
+    classDef never fill:#fff,stroke:#b04a4a,color:#b04a4a,stroke-dasharray: 2 2
+    classDef io fill:#dbe8f6,stroke:#4a6f9a,color:#13243a
+    class S1,S2,S4,S7 py
+    class S3,S5 llm
+    class D1,D2,D3,D4 dec
+    class INC bad
+    class SAFE safe
+    class OK py
+    class DATA,PROMPTS,SCHEMA,LLM,RUNS res
+    class BLOCK never
+    class START,END io
 ```
+
+Image version (for viewers without Mermaid): [`diagrams/recommendation_agent_flow.png`](diagrams/recommendation_agent_flow.png).
+Legend: green = Python (exact, deterministic) · purple = Claude call · white diamond = decision · red = failure state · orange = safety / human step · grey dashed = data, files and services the step uses.
 
 ### 3.2 Inputs and outputs
 
@@ -124,32 +158,72 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    P[("Scenario plan YAML<br/>histories · notes · follow-ups<br/>+ HIDDEN: evaluation_focus, hidden_terms, use_cases")]
-    P --> V["plan.py · validate plan<br/>dates in order · IDs unique · coverage of 5 use cases"]
-    V --> GV["generator_view()<br/>strips every hidden field"]
+    START(["Run request<br/>plan file · history IDs · backend"])
 
-    GV --> G
-    subgraph LOOP["Per history (sequential today)"]
-        G["Generator · Claude<br/>prompts/generation/generate_history_v5.md<br/>writes prose only, as JSON"]
-        C{"checks.py · automatic<br/>structure · leakage · privacy · meals (errors)<br/>invented detail · length · speaker (warnings)"}
-        R["AI reviewer · separate Claude call<br/>review_history_v3.md<br/>sees plan view + output only"]
-        G --> C
-        C -- "errors, attempt 1" --> G
-        C -- "errors after 2 attempts" --> FAIL["failed_checks · not exported"]
-        C -- "no errors" --> R
-        R -- "reviewer errors, round 1" --> G
-    end
+    S1["① Validate plan · plan.py<br/>dates in order · inside Jan–Jun 2026 · IDs unique<br/>follow-up after its note · 5 use cases covered"]
+    S2["② generator_view() · plan.py<br/>strips hidden fields → JSON the model may see<br/>dates · speaker · channel · length · design · must_not_state · facts F1–F4"]
+    S3["③ Generate history · Claude<br/>generate_history_v5.md · prose only, as JSON<br/>max_tokens 4000 (API)"]
+    D1{"Parsed and<br/>no check errors?"}
+    S4["④ Automatic checks · checks.py<br/>errors: structure · leakage · privacy · meals (A7)<br/>warnings: invented detail · length · speaker"]
+    D2{"Attempts left?<br/>(max 2 per round)"}
+    FAIL["failed_checks<br/>not exported · rerun that history"]
+    S5["⑤ AI review · separate Claude call<br/>review_history_v3.md<br/>sees plan view + output only"]
+    D3{"Reviewer<br/>errors?"}
+    D4{"Revision round left?<br/>(max 2 rounds)"}
+    S6["⑥ Status<br/>passed (no warnings, reviewer pass)<br/>or needs_human_review"]
+    S7["⑦ build_records() · plan.py<br/>Python sets IDs · dates · available_at · speakers · links"]
+    S8["⑧ Export + log · pipeline.py"]
+    S9["⑨ data-reviewer subagent<br/>accept / edit / reject per record"]
+    S10{{"⑩ Human decision per row<br/>review_log.csv · reason required for edits"}}
+    END(["Approved → APPROVED.md → build_input_set.py<br/>→ approved_v1 (input to the recommendation agent)"])
+    ERR["model_error / skipped_budget<br/>labeled, never a silent pass"]
 
-    R -- "pass / warnings" --> B["build_records()<br/>Python sets IDs, dates, speakers, links"]
-    B --> EXP[("data/pilot/generated/run_id/<br/>notes.csv · followup_events.csv · hcps.csv · review_log.csv")]
-    B --> LOG[("runs/generation/run_id/<br/>manifest (prompt SHA-256, model, tokens) · raw outputs · SUMMARY.md")]
-    EXP --> DR["data-reviewer subagent<br/>accept / edit / reject"]
-    DR --> H{{"Human decision per row"}}
-    H --> APP[("APPROVED.md → build_input_set.py → approved_v1")]
+    START --> S1 -->|"valid plan"| S2 -->|"generator view JSON"| S3 --> S4 --> D1
+    D1 -->|"No · error list"| D2
+    D2 -->|"Yes · errors appended"| S3
+    D2 -->|No| FAIL
+    D1 -->|Yes| S5 --> D3
+    D3 -->|"Yes · reviewer issues"| D4
+    D4 -->|"Yes · feedback appended"| S3
+    D4 -->|No| S6
+    D3 -->|No| S6
+    S6 --> S7 -->|"notes + events"| S8 --> S9 --> S10 -->|"accept / edit"| END
+    S3 -.->|"call failed / budget hit"| ERR
 
-    BUD["Budget cap<br/>PFNA_MAX_RUN_TOKENS"] -.-> G
-    BUD -.-> R
+    PLAN[("Scenario plan · data/scenarios/*.yaml<br/>+ HIDDEN: evaluation_focus · hidden_terms · use_cases")]
+    FACTS[("facts_allowed F1–F4<br/>research/source_register.csv")]
+    PROMPTS[("prompts/generation/<br/>generate_history_v5 · review_history_v3")]
+    LLM["Claude<br/>subscription via claude -p<br/>or Anthropic API"]
+    BUDGET["Budget cap<br/>PFNA_MAX_RUN_TOKENS = 150k"]
+    CSV[("data/pilot/generated/run_id/<br/>notes.csv · followup_events.csv · hcps.csv · review_log.csv")]
+    LOG[("runs/generation/run_id/<br/>manifest: prompt SHA-256 · model · tokens<br/>raw outputs · SUMMARY.md (hidden intent)")]
+
+    PLAN -.->|"plan"| S1
+    FACTS -.->|"allowed facts"| S2
+    PROMPTS -.->|"system prompts"| S3
+    S3 <-.->|"prompt / JSON"| LLM
+    BUDGET -.->|"checked before every call"| S3
+    S8 -.->|"runtime-shaped CSVs, no hidden fields"| CSV
+    S8 -.->|"span: calls · tokens · statuses · prompts"| LOG
+
+    classDef py fill:#d8ecd0,stroke:#5b8a4a,color:#1d2b17
+    classDef llm fill:#e3dcf3,stroke:#6f5aa8,color:#231a3d
+    classDef dec fill:#ffffff,stroke:#888,color:#222
+    classDef bad fill:#f6d5d5,stroke:#b04a4a,color:#3d1414
+    classDef human fill:#fde3c4,stroke:#c07a26,color:#3d2508
+    classDef res fill:#eeeeee,stroke:#888,color:#222,stroke-dasharray: 4 3
+    classDef io fill:#dbe8f6,stroke:#4a6f9a,color:#13243a
+    class S1,S2,S4,S6,S7,S8 py
+    class S3,S5 llm
+    class D1,D2,D3,D4 dec
+    class FAIL,ERR bad
+    class S9,S10 human
+    class PLAN,FACTS,PROMPTS,LLM,BUDGET,CSV,LOG res
+    class START,END io
 ```
+
+Image version (for viewers without Mermaid): [`diagrams/synthetic_data_agent_flow.png`](diagrams/synthetic_data_agent_flow.png).
+Legend: green = Python (exact, deterministic) · purple = Claude call · white diamond = decision · red = failure state · orange = safety / human step · grey dashed = data, files and services the step uses.
 
 ### 4.2 Inputs and outputs
 
