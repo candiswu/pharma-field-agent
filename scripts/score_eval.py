@@ -147,7 +147,7 @@ def cost_section(rows, meta) -> list[str]:
         f"| Model time per case | median {lat[len(lat) // 2]:.1f}s, max {lat[-1]:.1f}s |"
         if lat
         else "| Model time | — |",
-        f"| Batch wall time (sequential) | {wall / 60:.1f} min |",
+        f"| Batch wall time ({meta.get('workers', 1)} worker(s)) | {wall / 60:.1f} min |",
         f"| Peak local memory (Python process) | {mem} MB |"
         if mem
         else "| Peak local memory | not recorded for this batch |",
