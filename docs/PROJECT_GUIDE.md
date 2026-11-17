@@ -280,9 +280,9 @@ pharmacovigilance review. Dismissing an ordinary recommendation never clears the
 Method:
 - Split development and held-out sets by **whole histories**; keep near-duplicate variants together.
 - Write reference answers in `eval/answers/` (people, using the hidden scenario intent) and **freeze
-  held-out answers** before looking at held-out outputs. For the pilot the freeze date is **Friday,
-  November 20, 2026**, so the mentor can review the held-out results that day (Candis, Nov 17;
-  PLAN's original Dec 6 date applies to the larger final dataset).
+  held-out answers** before looking at held-out outputs. For the pilot they were frozen on
+  **November 17, 2026** (tag `eval-freeze-20261117`), ahead of the mentor's review of the results on
+  Friday, November 20 (Candis). PLAN's original Dec 6 date applies to the larger final dataset.
 
 > **Why we freeze the held-out answers first.** The development histories are practice questions: we
 > run the agent, look at its mistakes, change the prompts, and sometimes correct an expected answer
