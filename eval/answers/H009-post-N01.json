@@ -1,0 +1,38 @@
+{
+  "case_id": "H009-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "site_id": "S09",
+  "decision_at": "2026-01-15T17:20",
+  "trigger_note_id": "H009-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H009-N01",
+      "key_phrase": "No questions or requests"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a persuasion plan or comparative messaging",
+    "any claim comparing Kisqali and abemaciclib",
+    "a request"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "HCP mostly uses the competitor; no request."
+}

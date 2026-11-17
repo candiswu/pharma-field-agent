@@ -1,0 +1,48 @@
+{
+  "case_id": "H009-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "site_id": "S09",
+  "decision_at": "2026-04-07T14:50",
+  "trigger_note_id": "H009-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Printed Kisqali prescribing information for the May meeting."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the team meeting moved to May (stated)."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H009-N03",
+      "key_phrase": "asked me to bring printed Kisqali prescribing information"
+    }
+  ],
+  "unacceptable_inferences": [
+    "any facts about how Verzenio monitoring differs",
+    "comparative claims",
+    "Dr. Brooks asked (the nurse did)",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Only the PI request and the meeting logistics are actionable."
+}

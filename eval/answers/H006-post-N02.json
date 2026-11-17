@@ -1,0 +1,44 @@
+{
+  "case_id": "H006-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "site_id": "S06",
+  "decision_at": "2026-03-04T21:30",
+  "trigger_note_id": "H006-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable only as a neutral check-in."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H006-N02",
+      "key_phrase": "not yet convinced the extra monitoring visits are worth it"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a medical-information request (none was asked)",
+    "a persuasion or messaging plan",
+    "a request from Dr. Kowalski",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Skeptical physician statement with no question or request."
+}
