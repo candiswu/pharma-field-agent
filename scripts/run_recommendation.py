@@ -1,0 +1,104 @@
+"""Run the recommendation agent once and save the run to runs/recommendation/<run_id>/.
+
+Backends (choose with --backend, or set PFNA_BACKEND in .env):
+  mock         free; returns a canned answer for the Dr. Chen worked example (plumbing test only)
+  claude-code  real model call through `claude -p` on the Claude subscription (no API credits)
+  api          Anthropic API (needs credits; check runs/ cost logs and get approval first)
+
+Examples:
+  python scripts/run_recommendation.py --backend mock --mode post_interaction --hcp H001 \
+      --decision-at 2026-05-04T16:00 --trigger N01
+  python scripts/run_recommendation.py --backend mock --mode pre_call --hcp H001 \
+      --decision-at 2026-05-15T08:00
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from pfna.model_client import AnthropicClient, MockClient  # noqa: E402
+from pfna.retrieval import load_events, load_notes  # noqa: E402
+from pfna.runner import run_request  # noqa: E402
+
+FIXTURES = ROOT / "src/pfna/fixtures"
+
+
+def build_client(backend: str, mode: str):
+    if backend == "mock":
+        return MockClient((FIXTURES / f"mock_{mode}.json").read_text(encoding="utf-8"))
+    if backend == "claude-code":
+        from pfna.claude_code_client import ClaudeCodeClient
+
+        return ClaudeCodeClient(model=os.environ.get("PFNA_CC_MODEL") or None)
+    if backend == "api":
+        return AnthropicClient()
+    raise SystemExit(f"unknown backend {backend!r}")
+
+
+def site_for(hcp_id: str, hcps_csv: Path) -> str:
+    with hcps_csv.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["hcp_id"] == hcp_id:
+                return row["site_id"]
+    raise SystemExit(f"HCP {hcp_id} not found in {hcps_csv}")
+
+
+def main() -> int:
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
+
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--mode", required=True, choices=["post_interaction", "pre_call"])
+    ap.add_argument("--hcp", required=True, help="HCP ID, e.g. H001")
+    ap.add_argument("--decision-at", required=True, help="ISO time, e.g. 2026-05-04T16:00")
+    ap.add_argument("--trigger", help="triggering note ID (post_interaction only)")
+    ap.add_argument("--backend", choices=["mock", "claude-code", "api"],
+                    default=os.environ.get("PFNA_BACKEND", "mock"))  # fmt: skip
+    ap.add_argument("--data-dir", default=str(ROOT / "data/pilot"),
+                    help="folder with notes.csv, followup_events.csv, hcps.csv")  # fmt: skip
+    ap.add_argument("--prompt-version", default="v0")
+    ap.add_argument("--max-attempts", type=int, default=2)
+    args = ap.parse_args()
+
+    data = Path(args.data_dir)
+    record = run_request(
+        mode=args.mode,
+        hcp_id=args.hcp,
+        site_id=site_for(args.hcp, data / "hcps.csv"),
+        decision_at=datetime.fromisoformat(args.decision_at),
+        notes=load_notes(data / "notes.csv"),
+        events=load_events(data / "followup_events.csv"),
+        client=build_client(args.backend, args.mode),
+        trigger_note_id=args.trigger,
+        prompt_version=args.prompt_version,
+        max_attempts=args.max_attempts,
+        backend=args.backend,
+        runs_dir=ROOT / "runs/recommendation",
+    )
+    print(f"Run {record.run_id}: {record.status.value} "
+          f"({record.usage.get('attempts')} attempt(s), backend {args.backend})")  # fmt: skip
+    print(f"Inputs: {', '.join(record.input_record_ids) or '(none)'}")
+    if record.validation_errors:
+        print("Validation errors (shown as 'analysis incomplete - review required'):")
+        for e in record.validation_errors:
+            print(f"  - {e}")
+    if record.result is not None:
+        print(record.result.model_dump_json(indent=2, exclude_none=True))
+    print(f"Saved to runs/recommendation/{record.run_id}/")
+    return 0 if record.status.value == "complete" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
