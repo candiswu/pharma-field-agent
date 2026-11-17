@@ -48,7 +48,7 @@ def run_request(
     events: list[FollowUpEvent],
     client: ModelClient,
     trigger_note_id: str | None = None,
-    prompt_version: str = "v0",
+    prompt_version: str = "v1",
     max_attempts: int = 2,
     backend: str = "unknown",
     runs_dir: Path | None = None,
