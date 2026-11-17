@@ -1,0 +1,94 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator at Cedar Hollow reported that paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the right contact. This is a promise only; no record shows that a connection or request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk her through support options for slow paperwork on a new adjuvant start. The rep committed to connecting her with the right contact, but no record shows a referral was made. The rep could arrange for the access/reimbursement team to contact the coordinator. Coverage outcomes should not be promised. The earlier out-of-pocket cost question in H005-N02 is a separate open item and is not addressed here.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which paperwork step is delayed (e.g., benefits verification, prior authorization, enrollment) is not documented.",
+      "Whether this patient is the same one raised in H005-N02 (out-of-pocket cost) is unknown.",
+      "No record shows that the referral to an access/support contact has been made."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The coordinator at Cedar Hollow reported that paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would connect the coordinator with the right contact. This is a promise only; no record shows that a connection or request was made.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": \"coordinator at Cedar Hollow\",\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator asked who could walk her through support options for slow paperwork on a new adjuvant start. The rep committed to connecting her with the right contact, but no record shows a referral was made. The rep could arrange for the access/reimbursement team to contact the coordinator. Coverage outcomes should not be promised. The earlier out-of-pocket cost question in H005-N02 is a separate open item and is not addressed here.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"asked who could walk her through the support options\"\n        },\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Which paperwork step is delayed (e.g., benefits verification, prior authorization, enrollment) is not documented.\",\n    \"Whether this patient is the same one raised in H005-N02 (out-of-pocket cost) is unknown.\",\n    \"No record shows that the referral to an access/support contact has been made.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5106,
+    "output_tokens": 1362,
+    "reported_cost_usd": 0.0546675,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.883,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.877
+}

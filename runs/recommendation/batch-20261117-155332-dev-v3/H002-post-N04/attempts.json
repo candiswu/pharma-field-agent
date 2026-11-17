@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"The rep documents dropping off the approved patient starter brochures the oncology nurse asked for in March, which fulfills the open request from H002-N03. The nurse said nothing else is needed right now.\",\n   \"speaker_role\": \"nurse\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"\n    },\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n    },\n    {\n     \"record_id\": \"H002-N03\",\n     \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The nurse's March request for approved patient starter materials has now been fulfilled by drop-off. She said nothing else is needed right now, so the current note raises no new request. This does not mean the account has no future needs.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5106,
+      "output_tokens": 596,
+      "reported_cost_usd": 0.0398401
+    },
+    "latency_s": 6.5571350839964
+  }
+]

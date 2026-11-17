@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez was in clinic all day and not available at Riverside. The note records no clinical, access or resource discussion and no request.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"A card was left with the front desk, and the note states an intent to try again next month. This is a stated plan, not a scheduled visit.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk. Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records only an unsuccessful visit. It contains no request, question or open issue. A return visit next month is already noted, so no further assistance is needed. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The note is labeled speaker 'office_staff', but its wording ('Stopped by Riverside... Left card with front desk') reads like the rep's own account. Who authored the note, and whether the front desk said Dr. Vasquez was unavailable, is unclear. Findings keep the recorded speaker.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4830,
+      "output_tokens": 1181,
+      "reported_cost_usd": 0.0488865
+    },
+    "latency_s": 11.509804000001168
+  }
+]

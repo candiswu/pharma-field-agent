@@ -1,0 +1,95 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office manager booked time with the care team for March 12. She expects about eight care team members to attend.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ]
+      },
+      {
+        "summary": "The booking follows Dr. Hartley's earlier request that care team time be set up through the office manager. It updates that item: the session is now scheduled.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          },
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Stopped by the front desk and met with the office manager."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "care team",
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "A care team session is booked through the office manager, as the physician asked. The rep may want to plan for this session with about eight attendees. No specific topics or resource requests are documented.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "No topics or agenda requested for the March 12 care team session are documented.",
+      "The roles of the expected attendees are not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office manager booked time with the care team for March 12. She expects about eight care team members to attend.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The booking follows Dr. Hartley's earlier request that care team time be set up through the office manager. It updates that item: the session is now scheduled.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        },\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Stopped by the front desk and met with the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"care team\",\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"A care team session is booked through the office manager, as the physician asked. The rep may want to plan for this session with about eight attendees. No specific topics or resource requests are documented.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"No topics or agenda requested for the March 12 care team session are documented.\",\n    \"The roles of the expected attendees are not documented.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4938,
+    "output_tokens": 1161,
+    "reported_cost_usd": 0.0300774,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.968,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.964
+}

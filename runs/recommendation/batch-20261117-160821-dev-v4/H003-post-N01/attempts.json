@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse asked a general question about how other practices schedule ECG and liver function test visits early in adjuvant therapy. She wants to plan clinic scheduling around them. It was a general operational question, not about a specific patient.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep pointed the nurse to the monitoring section of the Kisqali prescribing information. The rep also offered a connection to medical information if she wants more detail. The note does not record that she accepted the offer or that any request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Pointed her to the monitoring section of the Kisqali prescribing information.\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The rep made a conditional offer to connect the nurse with medical information, and her answer is not recorded. At the next contact, the rep can ask whether she wants that connection. Only if she says yes would a medical information request be appropriate. No request has been submitted, and none should be assumed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse wants the offered connection to medical information (not documented).\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4909,
+      "output_tokens": 1234,
+      "reported_cost_usd": 0.0506123
+    },
+    "latency_s": 11.88511504199414
+  }
+]
