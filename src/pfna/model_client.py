@@ -20,6 +20,7 @@ class ModelResponse:
     usage: dict = field(default_factory=dict)
     latency_s: float = 0.0
     settings: dict = field(default_factory=dict)
+    stop_reason: str | None = None  # "max_tokens" means the answer was cut off
 
 
 class ModelClient(Protocol):
@@ -38,7 +39,7 @@ class MockClient:
 
 class AnthropicClient:
     def __init__(
-        self, model_id: str | None = None, max_tokens: int = 2000, temperature: float | None = None
+        self, model_id: str | None = None, max_tokens: int = 8000, temperature: float | None = None
     ):
         try:
             from dotenv import load_dotenv
@@ -72,4 +73,5 @@ class AnthropicClient:
             },
             latency_s=time.perf_counter() - start,
             settings=self.settings,
+            stop_reason=msg.stop_reason,
         )

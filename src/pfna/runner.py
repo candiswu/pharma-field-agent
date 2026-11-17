@@ -32,6 +32,24 @@ REPAIR_TEMPLATE = (
 )
 
 
+def _complete_with_retries(client, system, user, *, retries, backoff_s, attempts, attempt):
+    """Call the model; retry a *failed call* (timeout, rate limit, network) with backoff.
+
+    This is separate from the repair step: a repair answers a bad *answer*, a retry re-sends
+    the same request when no answer came back. Each failed call is logged; if the last retry
+    fails too, the exception propagates and the run becomes `incomplete`.
+    """
+    for k in range(retries + 1):
+        try:
+            return client.complete(system, user)
+        except Exception as e:
+            if k == retries:
+                raise
+            attempts.append({"attempt": attempt, "retried_call": k + 1, "error": str(e)[:500]})
+            time.sleep(backoff_s * (2**k))
+    raise AssertionError("unreachable")
+
+
 def _sum_usage(usages: list[dict]) -> dict:
     total: dict = {}
     for u in usages:
@@ -53,6 +71,8 @@ def run_request(
     trigger_note_id: str | None = None,
     prompt_version: str = "v2",
     max_attempts: int = 2,
+    call_retries: int = 0,
+    retry_backoff_s: float = 2.0,
     backend: str = "unknown",
     runs_dir: Path | None = None,
     run_id: str | None = None,
@@ -85,7 +105,15 @@ def run_request(
 
     for attempt in range(1, max_attempts + 1):
         try:
-            resp = client.complete(system, prompt_for_attempt)
+            resp = _complete_with_retries(
+                client,
+                system,
+                prompt_for_attempt,
+                retries=call_retries,
+                backoff_s=retry_backoff_s,
+                attempts=attempts,
+                attempt=attempt,
+            )
         except Exception as e:  # model/backend failure is a result, not a crash
             attempts.append({"attempt": attempt, "error": f"model call failed: {e}"})
             record = RunRecord(
@@ -116,9 +144,14 @@ def run_request(
             model_id=model_id,
             model_settings={**settings, "backend": backend},
         )
+        if resp.stop_reason == "max_tokens":
+            # A cut-off answer is usually invalid JSON; name the real cause so it isn't hidden.
+            record.validation_errors.insert(0, "output truncated: model hit max_tokens")
+            record.status, record.result = RunStatus.incomplete, None
         attempts.append(
             {
                 "attempt": attempt,
+                "stop_reason": resp.stop_reason,
                 "raw_output": resp.text,
                 "validation_errors": record.validation_errors,
                 "usage": resp.usage,
@@ -136,7 +169,8 @@ def run_request(
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     record.usage = {
         **_sum_usage(usages),
-        "attempts": len(attempts),
+        "attempts": sum(1 for a in attempts if "retried_call" not in a),
+        "retried_calls": sum(1 for a in attempts if "retried_call" in a),
         "wall_s": round(time.perf_counter() - wall_start, 3),  # whole run incl. validation
         "peak_rss_mb": round(rss / (1024 * 1024 if sys.platform == "darwin" else 1024), 1),
     }
