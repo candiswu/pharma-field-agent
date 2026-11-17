@@ -334,6 +334,10 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F9 | 2026-11-17 | Kira review | Synthetic agent: one call per history will truncate long histories | 🟡 Proposal G2 | Kira; synthetic-data branch |
 | F10 | 2026-11-17 | Kira review | Unclear whether the prototype is outside FDA/GxP scope | ❓ Open question | Mentor; record as an `A#` in ASSUMPTIONS.md |
 | F11 | 2026-11-17 | Kira review | Exact AE intake window and which categories to flag | ❓ Open question (already A4/A6) | Mentor / PV reviewer |
+| F12 | 2026-11-17 | Kira investigation | The 1-in-30 failure moves between runs because the answer keys and scorer use rules the prompt never states (R1–R3, `recommendation/INVESTIGATION_KIRA.md`) | 🟡 v3/v4 proposed | Candis: adopt v4? |
+| F13 | 2026-11-17 | Kira investigation | R1 clarify criterion (SPEC §6) + R2 observation speaker = rep → prompt v4: **30/30 on dev, twice** (v2: 29/30 twice) | 🟡 Proposal, dev only | Team: run held-out once with v4 before adopting |
+| F14 | 2026-11-17 | Kira investigation | R3: clarify should be `handled_by: rep` (all 10 keys), not in prompt; failed once in 4 runs | 🟡 v5 candidate | Kira |
+| F15 | 2026-11-17 | Kira investigation | Process: keep a list of "rules the evaluation expects" next to the prompts, and check every answer-key rule is stated in the prompt | 🟡 Proposal | Team |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

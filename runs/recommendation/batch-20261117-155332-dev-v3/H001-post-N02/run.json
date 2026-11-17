@@ -1,0 +1,108 @@
+{
+  "run_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Update on the access-support connection requested in N01 and submitted per U01: the coordinator reports that the access contact reached the practice's navigator yesterday and that they are working through the outstanding questions together. This documents contact made. It does not document that the questions are resolved or what the outcome of the pending coverage request is.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked for no further help, so access assistance is already underway for this issue and there is no new request.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Chen was unavailable during this visit. No physician statements are recorded.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Dr. Chen was unavailable."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The access contact is already working with the practice's navigator on the issue raised in N01, and the coordinator requested no additional help. Adding new assistance would duplicate what is underway. This does not mean the coverage request is resolved; its outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "What the outstanding questions are and whether they have been resolved",
+      "Status and outcome of the pending coverage request with the specialty pharmacy (unknown; no approval or denial is documented)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Update on the access-support connection requested in N01 and submitted per U01: the coordinator reports that the access contact reached the practice's navigator yesterday and that they are working through the outstanding questions together. This documents contact made. It does not document that the questions are resolved or what the outcome of the pending coverage request is.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"},{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"}]},{\"summary\":\"The coordinator asked for no further help, so access assistance is already underway for this issue and there is no new request.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"}]},{\"summary\":\"Dr. Chen was unavailable during this visit. No physician statements are recorded.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Dr. Chen was unavailable.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The access contact is already working with the practice's navigator on the issue raised in N01, and the coordinator requested no additional help. Adding new assistance would duplicate what is underway. This does not mean the coverage request is resolved; its outcome is unknown.\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"},{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"}],\"assumptions\":[]}],\"missing_information\":[\"What the outstanding questions are and whether they have been resolved\",\"Status and outcome of the pending coverage request with the specialty pharmacy (unknown; no approval or denial is documented)\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N02",
+    "N01",
+    "U01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4996,
+    "output_tokens": 750,
+    "reported_cost_usd": 0.0553984,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.067,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.046
+}

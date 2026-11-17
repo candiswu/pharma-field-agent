@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"During a short visit, Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now. She is open to revisiting later. She made no requests.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context only: the prior visit attempt did not reach the physician, who was in clinic. A card was left with the front desk. The current note is the first documented conversation with Dr. Vasquez, and the prior note leaves no open request.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note raises no request, access issue, medical question or resource need. Her openness to revisiting later is not a request and names no timeframe, so the rep can handle it through normal call planning. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"open to revisiting later\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4866,
+      "output_tokens": 841,
+      "reported_cost_usd": 0.0238101
+    },
+    "latency_s": 7.878366375000041
+  }
+]

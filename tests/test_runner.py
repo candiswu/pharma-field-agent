@@ -181,3 +181,25 @@ def test_parallel_runs_match_sequential(tmp_path):
         par = list(pool.map(lambda i: run(MockClient(canned), runs_dir=tmp_path, run_id=i), ids))
     assert [r.result for r in par] == seq
     assert sorted(p.name for p in tmp_path.iterdir()) == ids
+
+
+def test_v3_prompt_adds_only_the_clarify_criterion():
+    """Prompt v3 (Kira, Nov 17, proposal): v2 + one rule on when to clarify (SPEC §6)."""
+    v2 = (ROOT / "prompts/post_interaction_v2.md").read_text().splitlines()
+    v3 = (ROOT / "prompts/post_interaction_v3.md").read_text().splitlines()
+    added = [line for line in v3 if line not in v2]
+    assert len(added) == 1 and "clarify_missing_information only for a specific gap" in added[0]
+    assert all(line in v3 for line in v2)  # nothing removed
+    pre2, pre3 = (ROOT / f"prompts/pre_call_{v}.md" for v in ("v2", "v3"))
+    assert pre2.read_text() == pre3.read_text()
+
+
+def test_v4_prompt_adds_only_the_observation_speaker_rule():
+    """Prompt v4 (Kira, Nov 17, proposal): v3 + one rule: observations are the rep's (scorer rule)."""
+    v3 = (ROOT / "prompts/post_interaction_v3.md").read_text().splitlines()
+    v4 = (ROOT / "prompts/post_interaction_v4.md").read_text().splitlines()
+    added = [line for line in v4 if line not in v3]
+    assert len(added) == 1 and "rep's own observation" in added[0]
+    assert all(line in v4 for line in v3)
+    pre3, pre4 = (ROOT / f"prompts/pre_call_{v}.md" for v in ("v3", "v4"))
+    assert pre3.read_text() == pre4.read_text()

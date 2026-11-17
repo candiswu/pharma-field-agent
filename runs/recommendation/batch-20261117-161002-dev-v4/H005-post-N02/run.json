@@ -1,0 +1,131 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unidentified member of the care team (name and role not captured) said a patient was having trouble with out-of-pocket cost and asked if anything could help. The note does not say which product the cost relates to, and no patient details are given.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would look into it. This is an intention only. No request for assistance has been submitted and no contact has been documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep dropped off materials at a busy nurses' station. Dr. Raman is not recorded as present or as part of the conversation.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Dropped off materials at the nurses' station, very busy."
+          }
+        ]
+      },
+      {
+        "summary": "For context only: in the prior visit, the physician said her team handles most of the paperwork for new starts. This suggests the care team is the likely point of contact for access matters. It does not identify who asked today.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Before the request can be routed, the rep needs to know who asked (name and role on the care team) and whether the out-of-pocket concern is about Kisqali. The note records neither, and both determine where the request goes and who receives the information.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "a patient having trouble with out-of-pocket cost"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "The care team asked whether anything could help with a patient's out-of-pocket cost. The rep only promised to look into it, and no assistance is recorded as underway. Once the requester and product are confirmed, the rep could connect the care team with patient support or affordability resources. This must not include any promise about coverage or cost outcomes.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "asked if anything could help. Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who asked",
+      "Whether the out-of-pocket cost concern relates to Kisqali",
+      "Nature of the cost issue (e.g., copay, coverage status), which is not documented",
+      "Whether any affordability or access assistance is already in place for this patient"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"An unidentified member of the care team (name and role not captured) said a patient was having trouble with out-of-pocket cost and asked if anything could help. The note does not say which product the cost relates to, and no patient details are given.\",\n      \"speaker_role\": \"unknown\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would look into it. This is an intention only. No request for assistance has been submitted and no contact has been documented.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep dropped off materials at a busy nurses' station. Dr. Raman is not recorded as present or as part of the conversation.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Dropped off materials at the nurses' station, very busy.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"For context only: in the prior visit, the physician said her team handles most of the paperwork for new starts. This suggests the care team is the likely point of contact for access matters. It does not identify who asked today.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"Before the request can be routed, the rep needs to know who asked (name and role on the care team) and whether the out-of-pocket concern is about Kisqali. The note records neither, and both determine where the request goes and who receives the information.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name)\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"a patient having trouble with out-of-pocket cost\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    },\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"patient_support\",\n      \"timing\": null,\n      \"rationale\": \"The care team asked whether anything could help with a patient's out-of-pocket cost. The rep only promised to look into it, and no assistance is recorded as underway. Once the requester and product are confirmed, the rep could connect the care team with patient support or affordability resources. This must not include any promise about coverage or cost outcomes.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"asked if anything could help. Told her I'd look into it.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\",\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Name and role of the care team member who asked\",\n    \"Whether the out-of-pocket cost concern relates to Kisqali\",\n    \"Nature of the cost issue (e.g., copay, coverage status), which is not documented\",\n    \"Whether any affordability or access assistance is already in place for this patient\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4988,
+    "output_tokens": 1600,
+    "reported_cost_usd": 0.038830500000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 17.868,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 17.847
+}

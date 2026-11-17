@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\"findings\":[{\"summary\":\"The care team meeting booked through the office manager took place. Dr. Hartley attended for part of it. This is the rep's own observation of attendance.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"}]},{\"summary\":\"An oncology nurse asked whether printed, patient-friendly starter materials are available. She wants them to explain what to expect early in therapy, including the monitoring visits. The request came from the nurse, not Dr. Hartley.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"}]},{\"summary\":\"The rep said they would check which approved materials are available and get back to the nurse. This is an intention only. No record shows that materials were identified or provided.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"oncology nurse who made the request\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for printed, patient-friendly starter materials about early therapy and monitoring visits. The rep committed to check which approved materials exist and get back to her. The suggested next step is for the rep to identify the approved patient-education materials and provide them to the nurse. No follow-up event shows this has been done yet.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[\"Name of the oncology nurse who requested the materials\",\"Whether approved patient-friendly starter materials covering early therapy and monitoring visits exist (not yet confirmed in records)\",\"Quantity of printed materials requested\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5081,
+      "output_tokens": 843,
+      "reported_cost_usd": 0.023818
+    },
+    "latency_s": 8.020331125000666
+  }
+]

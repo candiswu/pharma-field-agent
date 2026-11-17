@@ -1,0 +1,142 @@
+{
+  "run_id": "H001-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-04T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep spoke with the office coordinator, not Dr. Chen; the physician did not take part in this interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "spoke with the office coordinator, not Dr. Chen"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked who could walk the team through the coverage-request process for adjuvant Kisqali.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "She asked who could walk their team through the coverage-request process for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "According to the coordinator, the office has a pending request with the specialty pharmacy and is not clear on the next step. The note does not say which step is unclear.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked the rep to help connect the team with an access contact. No submission or contact is documented yet.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          }
+        ]
+      },
+      {
+        "summary": "Denial details were not discussed. Whether there is any denial is unknown.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked to be connected with an access contact who can walk the team through the coverage-request process for a pending specialty pharmacy request. No prior records show assistance already underway. Do not promise any coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "She asked who could walk their team through the coverage-request process for adjuvant Kisqali."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The note does not say which step of the pending request is unclear, and the request status is vague. Clarifying this with the coordinator would help the access team route support correctly. Status and denial details are unknown.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "aren't clear on the next step"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed."
+          }
+        ],
+        "assumptions": [
+          "A2"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which step of the pending specialty pharmacy request is unclear",
+      "Current status of the pending request (no denial details discussed; whether there is a denial is unknown)",
+      "Whether the physician is aware of or involved in the request (not documented)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep spoke with the office coordinator, not Dr. Chen; the physician did not take part in this interaction.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"spoke with the office coordinator, not Dr. Chen\"}]},{\"summary\":\"The coordinator asked who could walk the team through the coverage-request process for adjuvant Kisqali.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"She asked who could walk their team through the coverage-request process for adjuvant Kisqali.\"}]},{\"summary\":\"According to the coordinator, the office has a pending request with the specialty pharmacy and is not clear on the next step. The note does not say which step is unclear.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"}]},{\"summary\":\"The coordinator asked the rep to help connect the team with an access contact. No submission or contact is documented yet.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"}]},{\"summary\":\"Denial details were not discussed. Whether there is any denial is unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"No denial details discussed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked to be connected with an access contact who can walk the team through the coverage-request process for a pending specialty pharmacy request. No prior records show assistance already underway. Do not promise any coverage outcome.\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"},{\"record_id\":\"N01\",\"excerpt\":\"She asked who could walk their team through the coverage-request process for adjuvant Kisqali.\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The note does not say which step of the pending request is unclear, and the request status is vague. Clarifying this with the coordinator would help the access team route support correctly. Status and denial details are unknown.\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"aren't clear on the next step\"},{\"record_id\":\"N01\",\"excerpt\":\"No denial details discussed.\"}],\"assumptions\":[\"A2\"]}],\"missing_information\":[\"Which step of the pending specialty pharmacy request is unclear\",\"Current status of the pending request (no denial details discussed; whether there is a denial is unknown)\",\"Whether the physician is aware of or involved in the request (not documented)\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4895,
+    "output_tokens": 1038,
+    "reported_cost_usd": 0.027607700000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.395,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.386
+}

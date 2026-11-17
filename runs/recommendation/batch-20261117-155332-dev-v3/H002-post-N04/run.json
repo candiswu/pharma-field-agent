@@ -1,0 +1,82 @@
+{
+  "run_id": "H002-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-04-22T14:05:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep documents dropping off the approved patient starter brochures the oncology nurse asked for in March, which fulfills the open request from H002-N03. The nurse said nothing else is needed right now.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H002-N04",
+            "excerpt": "Dropped off the approved patient starter brochures the oncology nurse asked for in March."
+          },
+          {
+            "record_id": "H002-N04",
+            "excerpt": "She said thanks and that nothing else is needed right now."
+          },
+          {
+            "record_id": "H002-N03",
+            "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's March request for approved patient starter materials has now been fulfilled by drop-off. She said nothing else is needed right now, so the current note raises no new request. This does not mean the account has no future needs.",
+        "evidence": [
+          {
+            "record_id": "H002-N04",
+            "excerpt": "She said thanks and that nothing else is needed right now."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"The rep documents dropping off the approved patient starter brochures the oncology nurse asked for in March, which fulfills the open request from H002-N03. The nurse said nothing else is needed right now.\",\n   \"speaker_role\": \"nurse\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"\n    },\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n    },\n    {\n     \"record_id\": \"H002-N03\",\n     \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The nurse's March request for approved patient starter materials has now been fulfilled by drop-off. She said nothing else is needed right now, so the current note raises no new request. This does not mean the account has no future needs.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H002-N04\",\n     \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N04",
+    "H002-N01",
+    "H002-N02",
+    "H002-N03"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5106,
+    "output_tokens": 596,
+    "reported_cost_usd": 0.0398401,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.562,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.557
+}
