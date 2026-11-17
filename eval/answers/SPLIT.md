@@ -6,7 +6,7 @@ Decided by Candis, 2026-11-17. Split by **whole HCP history** (write-eval-answer
 |---|---|---|
 | dev | H001 (SPEC §9 worked example, Dr. Chen), H002, H003, H004, H005, H007 | H004 and H005 (both access / unclear) kept together |
 | dev (when approved) | H010 (second competitor case) | gives dev a competitor case |
-| heldout | H006, H008, H009 | do not run the recommendation agent on these until their answers are frozen (tag `eval-freeze-20261120`, Friday Nov 20 — Candis, Nov 17) |
+| heldout | H006, H008, H009 | do not run the recommendation agent on these until their answers are frozen (frozen Nov 17 with tag `eval-freeze-20261117`, ahead of the Fri Nov 20 mentor review — Candis) |
 
 Already run: only H001 (8 runs in `runs/recommendation/`, prompts v0 and v1). Its expected behavior was
 written in SPEC §9 before any run, so it still counts as a dev case with pre-specified answers.
