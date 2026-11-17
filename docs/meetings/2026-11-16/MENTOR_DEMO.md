@@ -1,5 +1,10 @@
 # Mentor demo — synthetic-data pipeline (Mon Nov 16)
 
+> **Archived record of the Nov 16, 2026 mentor meeting.** Kept as written; parts are out of date
+> (e.g. prompt versions and test counts). Current docs: `docs/PROJECT_GUIDE.md` and
+> `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Open questions now live in `docs/ASSUMPTIONS.md`.
+
+
 API credits aren't available yet (new account), so tonight's real run uses **Claude Code headless
 mode on your Claude subscription**. The pipeline, checks and logs are identical; only the backend differs.
 
@@ -37,11 +42,11 @@ Not done: step 9 (commit) — this folder is not yet a git repository.
 4. **Swappable model access** (1 min): the same run works with `--backend claude-code` today and
    `--backend api` once credits are active, with no pipeline changes.
 5. **Live** (2 min, optional): `python scripts/generate_notes.py --history H002`.
-6. **Ask** (2+ min): `docs/MENTOR_QUESTIONS.md`. Start with the five ★ questions.
+6. **Ask** (2+ min): `MENTOR_QUESTIONS.md` (same folder). Start with the five ★ questions.
 
 ## Be upfront about
 - Eight approved histories (40 records) is a pilot to check realism, not a dataset. Size will
-  follow coverage, after review. Final approved text is in `docs/PILOT_NOTES.md`.
+  follow coverage, after review. Final approved text is in `docs/synthetic_data/PILOT_NOTES.md`.
 - Clinical facts are limited to four statements. The abemaciclib fact (S007) is date-verified; the
   Kisqali label sources (S002/S003) still are not.
 - Access and safety handling follow labeled assumptions, not company procedure.

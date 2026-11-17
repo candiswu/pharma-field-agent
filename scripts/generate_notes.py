@@ -8,11 +8,15 @@ Backends (choose with --backend, or set PFNA_BACKEND in .env):
 Examples
   python scripts/generate_notes.py --backend mock
   python scripts/generate_notes.py --backend claude-code --history H002   # one history
-  python scripts/generate_notes.py --backend claude-code                   # all histories
+  python scripts/generate_notes.py --backend claude-code                   # all of pilot_v1 (H002-H004)
+  python scripts/generate_notes.py --backend claude-code \
+      --plan data/scenarios/pilot_v2.yaml --history H010                 # a history from another plan
   python scripts/generate_notes.py --dry-run --history H003               # what the model sees
 
 Outputs: runs/generation/<run_id>/ (raw, manifest, SUMMARY.md with hidden intent) and
-data/pilot/generated/<run_id>/ (runtime CSVs + review_log.csv only).
+data/pilot/generated/<run_id>/ (runtime CSVs + review_log.csv only). A run becomes data only after
+human review; approved runs are listed in data/pilot/generated/APPROVED.md.
+Guide: docs/synthetic_data/SYNTHETIC_DATA_AGENT.md
 """
 
 from __future__ import annotations

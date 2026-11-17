@@ -10,7 +10,7 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
 ## Order of work
 1. **Scenario design** (`data/scenarios/*.yaml`, kept out of runtime inputs): HCP history, intended issues, why the info plausibly reached the rep, source IDs supporting each fact, which assumptions (A#) apply, and evaluation purpose (`routine` or `challenge`).
 2. **Generation** only through `scripts/generate_notes.py`, which logs prompt version, model ID, settings, raw output, usage, and timestamp to `runs/generation/`.
-3. **Review** with the `data-reviewer` subagent, then a human. Record decisions in `data/pilot/review_log.csv`.
+3. **Review** with the `data-reviewer` subagent, then a human. Record decisions in `data/pilot/generated/<run_id>/review_log.csv`, then list approved runs in `data/pilot/generated/APPROVED.md` and move superseded runs to the `archive/` folders. Full workflow: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`.
 
 ## Note content rules
 - Retrospective rep documentation in a rep's voice — not transcripts, not invented dialogue.
