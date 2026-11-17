@@ -48,6 +48,22 @@ class SafetyResult(StrEnum):  # SPEC §7
     none_detected = "none_detected"
 
 
+class HandledBy(StrEnum):  # A8 — who a proposed action is handed to
+    rep = "rep"  # the rep can do it directly (e.g. schedule, deliver an approved resource)
+    medical_information = "medical_information"
+    msl = "msl"
+    access_reimbursement = "access_reimbursement"  # FRM / Novartis "ARM"
+    patient_support = "patient_support"
+    drug_safety = "drug_safety"
+
+
+class MinimumCaseElement(StrEnum):  # A4 — minimum elements of a valid safety case (S015)
+    identifiable_patient = "identifiable_patient"
+    identifiable_reporter = "identifiable_reporter"
+    suspect_product = "suspect_product"
+    adverse_event = "adverse_event"
+
+
 class RunStatus(StrEnum):
     complete = "complete"
     incomplete = "incomplete"  # execution/validation failure — never means "no action"
@@ -109,6 +125,9 @@ class Finding(BaseModel):
 class ProposedAction(BaseModel):
     action_type: ActionType
     recipient: str | None = None  # only when justified
+    handled_by: HandledBy | None = (
+        None  # A8; None when no handoff applies (e.g. no additional action)
+    )
     timing: str | None = None  # only when supported by evidence
     rationale: str
     evidence: list[Evidence] = Field(default_factory=list)
@@ -121,6 +140,10 @@ class SafetyScreen(BaseModel):
     product_or_event_as_documented: str | None = None
     missing_details: list[str] = Field(default_factory=list)
     proposed_pathway: str | None = None
+    minimum_elements_documented: list[MinimumCaseElement] = Field(
+        default_factory=list,
+        description="A4: which minimum case elements the records document; the rest are missing",
+    )
 
     @model_validator(mode="after")
     def _flag_needs_evidence(self):
