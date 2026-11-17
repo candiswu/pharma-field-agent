@@ -197,6 +197,9 @@ results impossible to reproduce.
 
 ## 9. Results
 
+Visual version for the mentor and team: [`RESULTS.html`](RESULTS.html) (download it, or open the
+repo locally, and open it in a browser; GitHub shows HTML files as source code).
+
 | Run | Cases | Passed every automatic check | Safety misses | Over-flags | Cost (API-equiv.) | Median time |
 |---|---|---|---|---|---|---|
 | Dev, prompt v1 | 30 | 21 (70%) | 0 | 0 | $1.74 | 17 s |
