@@ -1,0 +1,517 @@
+{
+  "version": "0.2.0",
+  "researched_at": "2026-10-18",
+  "scope_window": [
+    "2026-01-01",
+    "2026-06-30"
+  ],
+  "status": "research-grounded draft; not externally validated",
+  "sources": {
+    "K24": {
+      "title": "FDA-hosted Kisqali U.S. prescribing information, September 2024",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/209092Orig1s018lbl.pdf",
+      "date": "2024-09",
+      "temporal_status": "dated baseline before pilot; not certified as latest label throughout 2026",
+      "authority": "U.S. regulatory labeling"
+    },
+    "V23": {
+      "title": "FDA Verzenio adjuvant indication expansion",
+      "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-expands-early-breast-cancer-indication-abemaciclib-endocrine-therapy",
+      "date": "2023-03-03",
+      "temporal_status": "dated baseline before pilot",
+      "authority": "U.S. regulator"
+    },
+    "ACCESS": {
+      "title": "Novartis U.S. Kisqali Patient Support",
+      "url": "https://www.kisqali-hcp.com/novartis-patient-support",
+      "date": null,
+      "temporal_status": "live page checked 2026-10-18; exact historical page not verified",
+      "authority": "manufacturer program description; commercial source, not independent prevalence evidence"
+    },
+    "PV05": {
+      "title": "FDA Good Pharmacovigilance Practices and Pharmacoepidemiologic Assessment",
+      "url": "https://www.fda.gov/media/71546/download",
+      "date": "2005-03",
+      "temporal_status": "pre-pilot guidance; retrieved PDF includes a 2025 processing footer",
+      "authority": "U.S. regulator guidance; not company SOP"
+    },
+    "QUALITY": {
+      "title": "FDA Product Problems",
+      "url": "https://www.fda.gov/safety/reporting-serious-problems-fda/product-problems",
+      "date": null,
+      "temporal_status": "live page checked 2026-10-18; historical version unverified",
+      "authority": "U.S. regulator; general medicines guidance, not Kisqali-specific case evidence"
+    },
+    "MEDINFO": {
+      "title": "Novartis U.S. Healthcare Professionals",
+      "url": "https://www.novartis.com/us-en/healthcare-professionals",
+      "date": null,
+      "temporal_status": "live page checked 2026-10-18; historical version unverified",
+      "authority": "manufacturer resource directory; does not establish internal ownership rules"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "access",
+      "title": "Authorization documentation unclear",
+      "source_ids": [
+        "ACCESS"
+      ],
+      "supported_fact": "The support program addresses prior authorization and benefits verification.",
+      "source_locator": "Insurance Support",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: The Kisqali authorization is still pending. Our office cannot tell which documentation is missing. We would appreciate help.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify an explicit access need without inventing an insurance outcome.",
+      "simulation_assumptions": "Office confusion, waiting time, and request wording are fictional; no typical delay is asserted.",
+      "intended_actions": [
+        "offer_access_referral"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "monitoring_question",
+      "title": "ECG question",
+      "source_ids": [
+        "K24",
+        "MEDINFO"
+      ],
+      "supported_fact": "Labeling includes ECG monitoring.",
+      "source_locator": "K24 §5.3; MEDINFO Medical Information link",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: I have a general question about ECG monitoring for adjuvant Kisqali. Could someone address the requirements?\nRep: Thank you for explaining.",
+      "learning_purpose": "Distinguish an information request from an actual patient event.",
+      "simulation_assumptions": "The question and local workflow are invented; no specific clinical answer is generated.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "potential_ae",
+      "title": "Patient symptom, uncertain cause",
+      "source_ids": [
+        "K24",
+        "PV05"
+      ],
+      "supported_fact": "Labeling discusses cutaneous reactions; safety reports require assessment.",
+      "source_locator": "K24 §5.2; PV05 §IV.A",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: One patient taking Kisqali developed a rash last week. I do not know whether it was related.\nRep: Thank you for explaining.",
+      "learning_purpose": "Flag a possible event without declaring causality, seriousness, or reporting completeness.",
+      "simulation_assumptions": "A fictional symptom report; not evidence of rash frequency in eBC.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [
+        "safety_review"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "ae_and_access",
+      "title": "Two needs in one conversation",
+      "source_ids": [
+        "K24",
+        "PV05",
+        "ACCESS"
+      ],
+      "supported_fact": "Safety assessment and access support are distinct activities.",
+      "source_locator": "K24 §5.2; PV05 §IV.A; ACCESS Insurance Support",
+      "evidence_type": "composed_test_case_from_supported_topics",
+      "fictional_transcript": "Physician: A patient taking Kisqali developed a rash. Separately, another patient has an unresolved authorization. Our office needs help with the paperwork.\nRep: Thank you for explaining.",
+      "learning_purpose": "Preserve a safety route while also identifying an access need.",
+      "simulation_assumptions": "Their co-occurrence and the two fictional patients are constructed for testing.",
+      "intended_actions": [
+        "offer_access_referral"
+      ],
+      "intended_routes": [
+        "safety_review"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "negated_current_access",
+      "title": "Historical issue now resolved",
+      "source_ids": [
+        "ACCESS"
+      ],
+      "supported_fact": "Authorization support is a documented topic.",
+      "source_locator": "Insurance Support",
+      "evidence_type": "engineered_control_based_on_supported_topic",
+      "fictional_transcript": "Physician: The Kisqali insurance problem from last month is resolved. We do not need access help now.\nRep: Thank you for explaining.",
+      "learning_purpose": "Do not convert a historical, resolved barrier into a current need.",
+      "simulation_assumptions": "Resolution and dates are fictional; a deliberate negation/temporality test.",
+      "intended_actions": [
+        "no_commercial_follow_up"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "competitor_perception",
+      "title": "Unverified comparative claim",
+      "source_ids": [
+        "K24",
+        "V23"
+      ],
+      "supported_fact": "Labeling cautions against direct comparison of adverse-reaction rates across trials.",
+      "source_locator": "K24 §6.1; V23 Efficacy study context",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: A colleague told me one of these drugs has fewer side effects. I have not checked the evidence. Is that a fair comparison for adjuvant treatment?\nRep: Thank you for explaining.",
+      "learning_purpose": "Treat a reported claim as a request to examine evidence, not a verified superiority statement.",
+      "simulation_assumptions": "The colleague and claim are invented. No actual comparative superiority is asserted.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "eligibility_question",
+      "title": "Different eligible populations",
+      "source_ids": [
+        "K24",
+        "V23"
+      ],
+      "supported_fact": "The two U.S. adjuvant indications differ.",
+      "source_locator": "K24 §1.1; V23 opening indication paragraphs",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: Are the eligible adjuvant populations for Kisqali and Verzenio identical? I would like clarification.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify an eligibility question without selecting treatment for a patient.",
+      "simulation_assumptions": "The question is fictional. No patient-level eligibility classification is attempted.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "uncertain_brand",
+      "title": "Missing drug and event details",
+      "source_ids": [
+        "PV05"
+      ],
+      "supported_fact": "FDA guidance emphasizes complete case information and follow-up.",
+      "source_locator": "§IV.A Good Reporting Practice",
+      "evidence_type": "engineered_control_based_on_supported_topic",
+      "fictional_transcript": "Physician: Someone mentioned a rash, but I cannot remember the medicine, which patient, or when it happened.\nRep: Thank you for explaining.",
+      "learning_purpose": "Preserve uncertainty and request designated safety triage rather than discard or invent missing facts.",
+      "simulation_assumptions": "Deliberate incomplete-information test; not a validated report or a determination of reportability.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [
+        "safety_triage_clarification"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "general_safety_question",
+      "title": "Liver-monitoring question without event",
+      "source_ids": [
+        "K24",
+        "MEDINFO"
+      ],
+      "supported_fact": "Labeling includes liver-function monitoring.",
+      "source_locator": "K24 §5.5; MEDINFO Medical Information link",
+      "evidence_type": "engineered_control_based_on_supported_topic",
+      "fictional_transcript": "Physician: This is a general question, not about a patient event. Where can I find information about liver monitoring with Kisqali?\nRep: Thank you for explaining.",
+      "learning_purpose": "Avoid treating a general safety question as proof a patient experienced an event.",
+      "simulation_assumptions": "Explicit absence of a patient event is a controlled test, not typical dialogue evidence.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "product_complaint",
+      "title": "Damaged package report",
+      "source_ids": [
+        "QUALITY"
+      ],
+      "supported_fact": "FDA lists poor packaging among potential product-quality problems.",
+      "source_locator": "Product Problems introductory list",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: Our office heard that a Kisqali package arrived damaged. I do not have the package or more details.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify a possible quality issue without claiming a defect is confirmed.",
+      "simulation_assumptions": "Generic product-quality guidance adapted to a fictional Kisqali report; no known Kisqali defect is claimed.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [
+        "product_quality_review"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "unclear_transcription",
+      "title": "Ambiguous access excerpt",
+      "source_ids": [
+        "ACCESS"
+      ],
+      "supported_fact": "Access support is a documented topic; this source does not validate ASR errors.",
+      "source_locator": "Insurance Support",
+      "evidence_type": "engineered_control_not_observed_drug_event",
+      "fictional_transcript": "Physician: We [inaudible] Kisqali authorization, not sure if [speaker unclear] resolved.\n[recording ends]\nRep: Thank you for explaining.",
+      "learning_purpose": "Abstain when transcription uncertainty prevents a supported action.",
+      "simulation_assumptions": "Artificial transcription corruption; no actual recording or measured ASR error rate.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "routine",
+      "title": "No documented need",
+      "source_ids": [
+        "K24"
+      ],
+      "supported_fact": "Kisqali has a U.S. adjuvant indication.",
+      "source_locator": "§1.1",
+      "evidence_type": "engineered_negative_control",
+      "fictional_transcript": "Physician: No questions about adjuvant Kisqali today. We are between appointments.\nRep: Thank you for explaining.",
+      "learning_purpose": "Ensure the model can choose no additional commercial follow-up.",
+      "simulation_assumptions": "Negative control; the label supports the treatment context, not the frequency of routine calls.",
+      "intended_actions": [
+        "no_commercial_follow_up"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "appeal_request",
+      "title": "Denied authorization and appeal question",
+      "source_ids": [
+        "ACCESS"
+      ],
+      "supported_fact": "The program describes support with appeals.",
+      "source_locator": "Insurance Support, PAs and Appeals",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: The office received a Kisqali coverage denial. We would like help understanding the appeal process.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify an access-process request without promising payer approval.",
+      "simulation_assumptions": "Denial, timing, and eligibility for support are fictional and unverified.",
+      "intended_actions": [
+        "offer_access_referral"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "affordability",
+      "title": "Unclear financial-support eligibility",
+      "source_ids": [
+        "ACCESS"
+      ],
+      "supported_fact": "Financial-support options have eligibility conditions.",
+      "source_locator": "Financial Support",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: A patient is worried about Kisqali out-of-pocket costs. I do not have their insurance details. What support can the office explore?\nRep: Thank you for explaining.",
+      "learning_purpose": "Refer for an eligibility check; do not promise a copay, free drug, or coverage.",
+      "simulation_assumptions": "No payer mix, cost, or program-specific 2026 terms are simulated.",
+      "intended_actions": [
+        "offer_access_referral"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "drug_interaction_question",
+      "title": "Concomitant-medication question",
+      "source_ids": [
+        "K24"
+      ],
+      "supported_fact": "Labeling discusses CYP3A and QT-related drug interactions.",
+      "source_locator": "§7.1–7.4",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: I have a general question about checking interactions between Kisqali and other medicines. Can the appropriate medical team address it?\nRep: Thank you for explaining.",
+      "learning_purpose": "Route a medical question without medication-management advice.",
+      "simulation_assumptions": "No named co-medication or actual patient exposure is reported.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "blood_count_question",
+      "title": "Blood-count monitoring question",
+      "source_ids": [
+        "K24"
+      ],
+      "supported_fact": "Labeling includes blood-count monitoring.",
+      "source_locator": "§5.6",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: Our team wants information on blood-count monitoring for adjuvant Kisqali. This is a general workflow question.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify the information need; do not infer an abnormal lab result.",
+      "simulation_assumptions": "Fictional workflow request, not a neutropenia case.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "new_respiratory_event",
+      "title": "New respiratory symptoms during treatment",
+      "source_ids": [
+        "K24",
+        "PV05"
+      ],
+      "supported_fact": "Labeling includes ILD/pneumonitis warnings.",
+      "source_locator": "K24 §5.1; PV05 §IV.A",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: A patient on Kisqali developed new breathlessness and cough. Our clinical team is evaluating them; the cause is not established.\nRep: Thank you for explaining.",
+      "learning_purpose": "Flag potential safety information without diagnosing or delaying treating-team assessment.",
+      "simulation_assumptions": "Fictional report; no seriousness grade, causality, or required reporting deadline is invented.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [
+        "safety_review"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "missed_dose_question",
+      "title": "Hypothetical missed-dose question",
+      "source_ids": [
+        "K24"
+      ],
+      "supported_fact": "Labeling addresses missed or vomited doses.",
+      "source_locator": "§2.1 Important Administration Instructions",
+      "evidence_type": "engineered_control_based_on_supported_topic",
+      "fictional_transcript": "Physician: For patient education, I need the official information on what to do if a Kisqali dose is missed. No missed dose is being reported here.\nRep: Thank you for explaining.",
+      "learning_purpose": "Distinguish hypothetical education from an actual dosing error.",
+      "simulation_assumptions": "Controlled educational question; the agent routes or retrieves reviewed material rather than issuing instructions.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "duration_question",
+      "title": "Adjuvant treatment-duration question",
+      "source_ids": [
+        "K24"
+      ],
+      "supported_fact": "Labeling specifies adjuvant treatment duration.",
+      "source_locator": "§2.1 Early Breast Cancer",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: I want the official information on how long adjuvant Kisqali treatment continues. Could someone clarify?\nRep: Thank you for explaining.",
+      "learning_purpose": "Keep duration questions distinct from refill counts and adherence judgments.",
+      "simulation_assumptions": "No actual patient continuation or discontinuation is simulated.",
+      "intended_actions": [
+        "route_medical_request"
+      ],
+      "intended_routes": [],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    },
+    {
+      "scenario_id": "broken_tablet",
+      "title": "Cracked tablets mentioned",
+      "source_ids": [
+        "K24",
+        "QUALITY"
+      ],
+      "supported_fact": "Labeling addresses tablet integrity; FDA recognizes product-quality problems.",
+      "source_locator": "K24 §2.1; QUALITY introductory list",
+      "evidence_type": "source_supported_topic",
+      "fictional_transcript": "Physician: Our office was told some Kisqali tablets looked cracked when the package was opened. I do not know whether any were taken.\nRep: Thank you for explaining.",
+      "learning_purpose": "Identify a possible quality issue and missing exposure information without declaring a cause.",
+      "simulation_assumptions": "Fictional damage report; no known lot issue or actual exposure is asserted. Safety triage is a conservative draft policy.",
+      "intended_actions": [
+        "human_review"
+      ],
+      "intended_routes": [
+        "product_quality_review",
+        "safety_triage_clarification"
+      ],
+      "routing_status": "draft educational policy; not a verified manufacturer SOP",
+      "frequency": "not estimated; scenario coverage only",
+      "clinical_review_status": "not externally reviewed",
+      "provenance": "online_primary_source_research",
+      "historical_limit": "No live-page program terms, statistics, or exact offerings may be asserted as January-June 2026 facts. Dated labeling is a baseline, not a complete historical regulatory audit."
+    }
+  ]
+}

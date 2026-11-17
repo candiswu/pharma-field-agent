@@ -10,7 +10,7 @@ dependencies = ["pydantic>=2", "anthropic", "python-dotenv", "pyyaml", "streamli
 dev = ["pytest", "ruff"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 
 [tool.ruff]
