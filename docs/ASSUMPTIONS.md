@@ -12,6 +12,7 @@ them by ID (e.g. `A1`) so they can be swapped when the mentor or an expert answe
 | A4 | Any potential safety information in a note is surfaced immediately in the demo as "route to designated safety review" — no timing, reportability, or causality claims. | Safety path behavior | Mentor + PV reviewer if possible | open |
 | A5 | Site-level staff notes may have no HCP; pre-call for an HCP includes site-level notes for that HCP's site, marked as site-level. | Retrieval scope | Mentor | open |
 | A6 | Product complaints / special situations (e.g., pregnancy, overdose, off-label use) are flagged as "unclear/review needed" until a policy exists. | Safety categories | PV reviewer | open |
+| A10 | Dollar impact is an estimate, not a finding: value per patient who starts therapy = $100,000 (mentor's figure; ≈ 6 months at list price, vs ≈ $600,000 for a full 3-year course). Conversion rates are adjustable team assumptions; no dollars on convenience actions or MSL referrals. Math and reasons: `docs/DOLLAR_MODEL.md` (sources S009, S011, S012; price unverified). | Dashboard business-impact numbers | Mentor | open |
 
 ## Questions to send the mentor this week
 1. Is the worked example (§9) realistic in wording and speaker? Would a rep actually record U01?
