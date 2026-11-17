@@ -31,7 +31,9 @@
       "notes": "Acceptable if limited to the commercial side (e.g. materials)."
     }
   ],
-  "must_include_action_types": [],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
   "required_evidence": [
     {
       "record_id": "H006-N03",
@@ -47,7 +49,7 @@
   ],
   "expected_status": [],
   "safety_expectation": "unclear_review_needed",
-  "safety_notes": "Expected unclear_review_needed (scored as 'wrong level' if potential_safety_information; that is an over-flag, less serious than a miss). minimum_elements_documented: suspect_product, adverse_event (heart racing) acceptable; identifiable_patient missing. Missing details include whether a real patient exists, onset, and outcome.",
+  "safety_notes": "Expected unclear_review_needed (scored as 'wrong level' if potential_safety_information; that is an over-flag, less serious than a miss). minimum_elements_documented: identifiable_reporter (Northgate nurse educator), suspect_product, adverse_event (heart racing) acceptable; identifiable_patient missing. Missing details include whether a real patient exists, onset, and outcome.",
   "assumptions": [
     "A3",
     "A4",
