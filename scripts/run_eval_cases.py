@@ -5,7 +5,7 @@ mode, HCP, site, decision time and triggering note. Nothing else from an answer 
 to the agent. Held-out cases are refused until their answers are frozen with a git tag
 `eval-freeze-YYYYMMDD` and --allow-heldout is given.
 
-  python scripts/run_eval_cases.py --split dev --backend claude-code
+  python scripts/run_eval_cases.py --split dev --backend claude-code --workers 4
   python scripts/run_eval_cases.py --split dev --backend claude-code --case H003-post-N03
 Then score:  python scripts/score_eval.py runs/recommendation/<batch_id>
 """
@@ -17,6 +17,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
@@ -53,6 +54,14 @@ def main() -> int:
     ap.add_argument("--prompt-version", default="v2")
     ap.add_argument("--case", action="append", help="run only these case IDs (repeatable)")
     ap.add_argument("--allow-heldout", action="store_true")
+    ap.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="cases to run at once (default 1; 4 is a sensible speed-up)",
+    )
+    ap.add_argument("--retries", type=int, default=2,
+                    help="re-send a failed model call (timeout/rate limit) up to N times")  # fmt: skip
     args = ap.parse_args()
 
     if args.split == "heldout" and not (args.allow_heldout and freeze_tags()):
@@ -74,32 +83,44 @@ def main() -> int:
     batch_id = f"batch-{datetime.now():%Y%m%d-%H%M%S}-{args.split}-{args.prompt_version}"
     batch_dir = ROOT / "runs/recommendation" / batch_id
     batch_dir.mkdir(parents=True)
-    index = []
     started = datetime.now()
-    for i, (case_id, c) in enumerate(cases, 1):
-        client = build_client(args.backend, c["mode"])
-        rec = run_request(
+
+    def run_case(case_id: str, c: dict):
+        return run_request(
             mode=c["mode"],
             hcp_id=c["hcp_id"],
             site_id=c["site_id"],
             decision_at=datetime.fromisoformat(c["decision_at"]),
             notes=notes,
             events=events,
-            client=client,
+            client=build_client(args.backend, c["mode"]),
             trigger_note_id=c["trigger_note_id"],
             prompt_version=args.prompt_version,
+            call_retries=args.retries,
             backend=args.backend,
             runs_dir=batch_dir,
             run_id=case_id,
         )
-        index.append(
-            {"case_id": case_id, "status": rec.status.value, "attempts": rec.usage.get("attempts")}
-        )
-        print(f"[{i}/{len(cases)}] {case_id}: {rec.status.value} ({rec.usage.get('attempts')} attempt(s), {rec.latency_s}s)", flush=True)  # fmt: skip
+
+    # Cases are independent (each reads shared records, writes its own folder), so they can run
+    # in parallel threads; the model calls are network/subprocess waits, not Python work.
+    # Note: per-case peak_rss_mb is the whole process's peak, so it is shared across workers.
+    results: dict[str, object] = {}
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        futures = {pool.submit(run_case, cid, c): cid for cid, c in cases}
+        for i, fut in enumerate(as_completed(futures), 1):
+            case_id = futures[fut]
+            rec = results[case_id] = fut.result()
+            print(f"[{i}/{len(cases)}] {case_id}: {rec.status.value} ({rec.usage.get('attempts')} attempt(s), {rec.latency_s}s)", flush=True)  # fmt: skip
+    index = [
+        {"case_id": cid, "status": results[cid].status.value,
+         "attempts": results[cid].usage.get("attempts")}
+        for cid, _ in cases
+    ]  # fmt: skip
 
     (batch_dir / "batch.json").write_text(json.dumps({
         "batch_id": batch_id, "split": args.split, "backend": args.backend,
-        "prompt_version": args.prompt_version, "data_dir": str(data.relative_to(ROOT)),
+        "prompt_version": args.prompt_version, "workers": args.workers, "call_retries": args.retries, "data_dir": str(data.relative_to(ROOT)),
         "created_at": datetime.now().isoformat(timespec="seconds"), "started_at": started.isoformat(timespec="seconds"), "batch_wall_s": round((datetime.now() - started).total_seconds(), 1), "cases": index,
     }, indent=2), encoding="utf-8")  # fmt: skip
     print(f"Saved to runs/recommendation/{batch_id}/")

@@ -70,6 +70,8 @@ def main() -> int:
                     help="folder with notes.csv, followup_events.csv, hcps.csv")  # fmt: skip
     ap.add_argument("--prompt-version", default="v2")
     ap.add_argument("--max-attempts", type=int, default=2)
+    ap.add_argument("--retries", type=int, default=2,
+                    help="re-send a failed model call (timeout/rate limit) up to N times")  # fmt: skip
     args = ap.parse_args()
 
     data = Path(args.data_dir)
@@ -84,6 +86,7 @@ def main() -> int:
         trigger_note_id=args.trigger,
         prompt_version=args.prompt_version,
         max_attempts=args.max_attempts,
+        call_retries=args.retries,
         backend=args.backend,
         runs_dir=ROOT / "runs/recommendation",
     )
