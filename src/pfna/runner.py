@@ -10,6 +10,9 @@ status `incomplete` and its raw output(s) for review.
 from __future__ import annotations
 
 import json
+import resource
+import sys
+import time
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -55,6 +58,7 @@ def run_request(
     run_id: str | None = None,
 ) -> RunRecord:
     """Return the final RunRecord; if runs_dir is given, also save it with every attempt."""
+    wall_start = time.perf_counter()
     if mode == "post_interaction" and not trigger_note_id:
         raise ValueError("post_interaction mode needs the triggering note ID")
     if mode == "pre_call" and trigger_note_id:
@@ -128,7 +132,14 @@ def run_request(
         )
 
     assert record is not None
-    record.usage = {**_sum_usage(usages), "attempts": len(attempts)}
+    # ru_maxrss is bytes on macOS, kilobytes on Linux; this is the local Python process peak.
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    record.usage = {
+        **_sum_usage(usages),
+        "attempts": len(attempts),
+        "wall_s": round(time.perf_counter() - wall_start, 3),  # whole run incl. validation
+        "peak_rss_mb": round(rss / (1024 * 1024 if sys.platform == "darwin" else 1024), 1),
+    }
     record.latency_s = round(latency, 3)
 
     if runs_dir is not None:

@@ -127,3 +127,8 @@ def test_v2_prompts_carry_the_dev_eval_decisions():
     assert "appears ONLY in the `safety` result" in post  # decision 2
     assert "A rep's promise is not a submission" in post and "A rep's promise" in pre  # status fix
     assert "drug_safety`, or `rep`" not in post
+
+
+def test_run_records_wall_time_and_memory():
+    rec = run(MockClient((FIX / "mock_post_interaction.json").read_text()))
+    assert rec.usage["wall_s"] >= 0 and rec.usage["peak_rss_mb"] > 0
