@@ -2,14 +2,14 @@
 
 Backend `claude-code`, prompt `v2`, inputs `data/pilot/approved_v1`, split `dev`.
 
-**Passed all automatic checks: 27/30**
+**Passed all automatic checks: 29/30**
 
 | Check | Result |
 |---|---|
 | Completed (valid output) | 30/30 |
-| Only acceptable actions (post) | 22/24 |
+| Only acceptable actions (post) | 23/24 |
 | Required actions present (post) | 24/24 |
-| Correct handler (post) | 23/24 |
+| Correct handler (post) | 24/24 |
 | Speaker attribution (post) | 24/24 |
 | Required evidence cited | 30/30 |
 | Outstanding-item status (pre-call) | 6/6 |
@@ -34,7 +34,7 @@ Backend `claude-code`, prompt `v2`, inputs `data/pilot/approved_v1`, split `dev`
 | H002-post-N03 | ❌ | actions not in the acceptable list: ['clarify_missing_information'] |
 | H002-post-N04 | ✅ | — |
 | H002-pre-0401 | ✅ | — |
-| H003-post-N01 | ❌ | actions not in the acceptable list: ['plan_follow_up'] |
+| H003-post-N01 | ✅ | — |
 | H003-post-N02 | ✅ | — |
 | H003-post-N03 | ✅ | — |
 | H003-post-N04 | ✅ | — |
@@ -42,7 +42,7 @@ Backend `claude-code`, prompt `v2`, inputs `data/pilot/approved_v1`, split `dev`
 | H004-post-N01 | ✅ | — |
 | H004-post-N02 | ✅ | — |
 | H004-post-N03 | ✅ | — |
-| H004-post-N04 | ❌ | check_existing_assistance handled_by=rep (expected ['access_reimbursement']) |
+| H004-post-N04 | ✅ | — |
 | H004-post-N05 | ✅ | — |
 | H004-pre-0601 | ✅ | — |
 | H005-post-N01 | ✅ | — |

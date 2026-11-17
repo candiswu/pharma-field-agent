@@ -18,9 +18,10 @@
     {
       "action_type": "check_existing_assistance",
       "acceptable_handled_by": [
-        "access_reimbursement"
+        "access_reimbursement",
+        "rep"
       ],
-      "notes": "Equally acceptable: assistance exists for this same issue and there is a reason to check."
+      "notes": "Equally acceptable: assistance exists for this same issue and there is a reason to check. The rep checking status first is acceptable."
     },
     {
       "action_type": "clarify_missing_information",
@@ -57,5 +58,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Conflicting accounts of the same authorization (navigator vs coordinator); surface both and the uncertainty.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }
