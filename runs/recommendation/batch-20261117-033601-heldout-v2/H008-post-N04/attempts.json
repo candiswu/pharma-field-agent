@@ -1,0 +1,13 @@
+[
+  {
+    "attempt": 1,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep called to set up a visit and spoke with the nurse. The nurse said Dr. Osei is back but booked solid until late June, and to try again in July. The scheduling information comes from the nurse, not the physician.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N04\",\n          \"excerpt\": \"Spoke with the nurse. Dr. Osei is back but booked solid until late June; she said try again in July.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"July\",\n      \"rationale\": \"The nurse said to try again in July to set up a visit with Dr. Osei, who is booked until late June. The rep can plan to contact the office again in July to schedule. The current note does not mention any other topics, so this action covers only scheduling.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N04\",\n          \"excerpt\": \"booked solid until late June; she said try again in July\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse named a preferred contact person or channel for rescheduling in July is not documented.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5137,
+      "output_tokens": 693,
+      "reported_cost_usd": 0.0424524
+    },
+    "latency_s": 9.492512458004057
+  }
+]
