@@ -49,7 +49,7 @@ python scripts/run_recommendation.py --backend claude-code --mode pre_call --hcp
     --decision-at 2026-05-15T08:00
 
 # Whole evaluation split, then score it
-python scripts/run_eval_cases.py --split dev --backend claude-code
+python scripts/run_eval_cases.py --split dev --backend claude-code --workers 4   # 4 cases at once
 python scripts/score_eval.py runs/recommendation/<batch_id>
 
 # Tests (53, no model calls)
@@ -61,6 +61,9 @@ Backends: `mock` (free), `claude-code` (subscription), `api` (needs API credits 
 uses Claude Code's default (Opus 5.5 in our runs).
 
 ## 3. What happens in one run
+
+Mermaid diagrams of this flow, the synthetic-data agent and how they connect, plus a scalability
+review, are in [`docs/ARCHITECTURE.md`](../ARCHITECTURE.md) (Kira, Nov 17).
 
 ```text
  Rep request: HCP + decision time + mode (+ triggering note)
@@ -77,6 +80,7 @@ uses Claude Code's default (Opus 5.5 in our runs).
         ▼
  4. Validate            src/pfna/validation.py  valid JSON and values? every quote word-for-word
         │                                       in the cited record? no record from the future?
+        │   (a call that fails outright, e.g. timeout, is re-sent up to 2× first: --retries)
         ├── fails → 5. One repair try: send back the problems, ask again
         │              still fails → status "incomplete" (never "no action")
         ▼
