@@ -1,0 +1,41 @@
+{
+  "case_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "site_id": "S07",
+  "decision_at": "2026-01-13T13:00",
+  "trigger_note_id": "H007-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the rep's own plan to try again."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H007-N01",
+      "key_phrase": "not available"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a request from Dr. Vasquez"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "HCP unavailable."
+}

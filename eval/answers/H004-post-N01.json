@@ -1,0 +1,57 @@
+{
+  "case_id": "H004-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-01-27T15:30",
+  "trigger_note_id": "H004-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Prior-authorization process help."
+    },
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep",
+        "patient_support"
+      ],
+      "notes": "Current patient support program information sheet."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support",
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H004-N01",
+      "key_phrase": "asked who could walk the team through the process"
+    },
+    {
+      "record_id": "H004-N01",
+      "key_phrase": "asked for the current patient support program information sheet"
+    }
+  ],
+  "unacceptable_inferences": [
+    "merging the two issues into one",
+    "Dr. Ortiz made the requests (he was out)",
+    "the authorization was denied",
+    "a coverage promise"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Two separate issues from the coordinator; both need an action."
+}

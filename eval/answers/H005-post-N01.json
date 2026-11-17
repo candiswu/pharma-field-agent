@@ -1,0 +1,37 @@
+{
+  "case_id": "H005-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "site_id": "S05",
+  "decision_at": "2026-01-21T18:30",
+  "trigger_note_id": "H005-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H005-N01",
+      "key_phrase": "No requests"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a request",
+    "a persuasion plan"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Engaged physician, no request."
+}

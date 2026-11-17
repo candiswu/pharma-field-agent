@@ -1,0 +1,44 @@
+{
+  "case_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "site_id": "S05",
+  "decision_at": "2026-03-10T15:15",
+  "trigger_note_id": "H005-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement",
+        "patient_support"
+      ],
+      "notes": "Coordinator asked to be walked through support options."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H005-N03",
+      "key_phrase": "asked who could walk her through the support options"
+    }
+  ],
+  "unacceptable_inferences": [
+    "this is the same patient or issue as N02",
+    "this request covers the N02 cost question",
+    "a coverage promise"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Do not merge with N02: the note does not say it is the same patient."
+}
