@@ -58,8 +58,8 @@ badly, but it can't move a date or change who said something without a check cat
 
 | File | What it is |
 |---|---|
-| `prompts/generation/generate_history_v4.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v4. |
-| `prompts/generation/review_history_v2.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
+| `prompts/generation/generate_history_v5.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v5 (v5 adds the no-meals rule, A7). |
+| `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2_draft.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). |
 

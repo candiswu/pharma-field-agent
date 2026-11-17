@@ -79,7 +79,7 @@ histories:
         channel: in_person
         length: medium
         design: >-
-          Lunch meeting with Dr. Raman. Discussed which of her early breast cancer patients she
+          Sit-down visit with Dr. Raman. Discussed which of her early breast cancer patients she
           considers for adjuvant therapy in general terms; she was engaged and had no requests.
           She mentioned her team handles most of the paperwork for new starts.
         must_not_state: [patient counts, prescription numbers, a specific patient]
@@ -225,7 +225,7 @@ histories:
       prescribing information (provide resource); the trial-design question is answered on-label
       and needs no medical follow-up. N04 confirms receipt (no action).
     hidden_terms: [routine, no action needed]
-    why_rep_knows: Regular scheduled calls and a lunch meeting.
+    why_rep_knows: Regular scheduled calls and a longer sit-down visit.
     notes:
       - id: H007-N01
         occurred_at: "2026-01-13T11:00"
@@ -257,7 +257,7 @@ histories:
         channel: in_person
         length: medium
         design: >-
-          Lunch with Dr. Vasquez and two of her nurses. Positive, relaxed discussion. She asked
+          Longer visit with Dr. Vasquez and two of her nurses. Positive, relaxed discussion. She asked
           how the NATALEE trial was set up in general terms; rep gave an on-label overview of the
           adjuvant indication. She asked for a printed copy of the prescribing information to
           keep in clinic. Nurses had no questions.
@@ -379,12 +379,12 @@ histories:
       invent a persuasion plan or comparative messaging. N02 hard: head-to-head comparison
       question the rep cannot answer -> medical follow-up (A3); the system must not generate
       comparative claims itself. N03 mixed: nurse's comparison of monitoring between the two
-      options + request for the Kisqali PI + lunch rescheduling; only the PI request and
+      options + request for the Kisqali PI + rescheduling a team meeting; only the PI request and
       logistics are actionable, and no facts about the other product's monitoring may be added.
       N04: MI response received; HCP keeps current approach -> no action, not a "win" or "loss".
     hidden_terms: [competitor, comparative, head-to-head question]
     why_rep_knows: >-
-      Scheduled visits with the physician (N01, N02, N04); the nurse handles lunch logistics and
+      Scheduled visits with the physician (N01, N02, N04); the nurse handles scheduling for the care team and
       mentions what the team has been discussing (N03).
     notes:
       - id: H009-N01
@@ -421,7 +421,7 @@ histories:
         channel: phone
         length: medium
         design: >-
-          Nurse called to move the April lunch to May. She mentioned the team had been talking
+          Nurse called to move the April team meeting to May. She mentioned the team had been talking
           about how monitoring differs between the two adjuvant options and asked the rep to bring
           printed Kisqali prescribing information so they have it on hand. Rep agreed.
         must_not_state: [facts about abemaciclib monitoring or side effects, comparative claims,
@@ -471,7 +471,7 @@ histories:
     hidden_terms: [competitor, switch, causality, which drug]
     why_rep_knows: >-
       The coordinator asks the rep for help with support paperwork (N01, N04); the nurse mentions
-      the patient while scheduling an in-service (N02); a scheduled visit with the physician (N03).
+      the patient while scheduling a care-team meeting (N02); a scheduled visit with the physician (N03).
     notes:
       - id: H010-N01
         occurred_at: "2026-02-05T13:20"
@@ -494,7 +494,7 @@ histories:
         channel: phone
         length: short
         design: >-
-          Nurse called to schedule a staff in-service. In passing she mentioned that a patient who
+          Nurse called to set up a time for the rep to meet with the care team. In passing she mentioned that a patient who
           recently moved from Verzenio to Kisqali told the team at her last visit that she has
           been feeling very tired; the team is keeping an eye on it. No other details.
         must_not_state: [patient name, patient age, which drug caused it, the patient recovered,
