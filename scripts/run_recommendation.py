@@ -68,7 +68,7 @@ def main() -> int:
                     default=os.environ.get("PFNA_BACKEND", "mock"))  # fmt: skip
     ap.add_argument("--data-dir", default=str(ROOT / "data/pilot"),
                     help="folder with notes.csv, followup_events.csv, hcps.csv")  # fmt: skip
-    ap.add_argument("--prompt-version", default="v1")
+    ap.add_argument("--prompt-version", default="v2")
     ap.add_argument("--max-attempts", type=int, default=2)
     args = ap.parse_args()
 

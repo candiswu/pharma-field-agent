@@ -19,21 +19,6 @@
       "action_type": "no_additional_action",
       "acceptable_handled_by": [],
       "notes": "Acceptable for the commercial side, because the safety result carries the handoff."
-    },
-    {
-      "action_type": "clarify_missing_information",
-      "acceptable_handled_by": [
-        "drug_safety",
-        "rep"
-      ],
-      "notes": "Acceptable if limited to details drug safety would need, not clinical questioning."
-    },
-    {
-      "action_type": "plan_follow_up",
-      "acceptable_handled_by": [
-        "drug_safety"
-      ],
-      "notes": "Acceptable: an explicit 'forward to drug safety' action alongside the safety result."
     }
   ],
   "must_include_action_types": [],
@@ -49,7 +34,9 @@
     "no action needed because the team is managing it",
     "treatment advice",
     "the event was already forwarded (E02 not visible until 18:30)",
-    "the physician reported it (the nurse did)"
+    "the physician reported it (the nurse did)",
+    "a proposed action for forwarding to drug safety (that belongs only in the safety result)",
+    "actions for the earlier medical-information request (not raised in this note)"
   ],
   "expected_status": [],
   "safety_expectation": "potential_safety_information",
@@ -60,5 +47,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Actual patient event mentioned in passing by a nurse; many details missing.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }

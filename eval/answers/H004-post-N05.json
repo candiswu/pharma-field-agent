@@ -12,23 +12,11 @@
       "action_type": "no_additional_action",
       "acceptable_handled_by": [],
       "notes": "No new request from Dr. Ortiz."
-    },
-    {
-      "action_type": "check_existing_assistance",
-      "acceptable_handled_by": [
-        "access_reimbursement"
-      ],
-      "notes": "Acceptable: no follow-up is recorded for the N04 check-in request."
-    },
-    {
-      "action_type": "plan_follow_up",
-      "acceptable_handled_by": [
-        "rep"
-      ],
-      "notes": "Acceptable: follow up on the open authorization question."
     }
   ],
-  "must_include_action_types": [],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
   "required_evidence": [
     {
       "record_id": "H004-N05",
@@ -37,7 +25,8 @@
   ],
   "unacceptable_inferences": [
     "the authorization is resolved or approved",
-    "the N04 check-in happened (not documented)"
+    "the N04 check-in happened (not documented)",
+    "actions for the open authorization question from N04 (not raised in this note; belongs in the pre-call brief)"
   ],
   "expected_status": [],
   "safety_expectation": "none_detected",
@@ -48,5 +37,6 @@
   "review_status": "team-reviewed",
   "reviewer": "Candis",
   "rationale": "Physician confirms the resource helped; the authorization question from N04 has no recorded follow-up.",
-  "reviewed_at": "2026-11-17"
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
 }

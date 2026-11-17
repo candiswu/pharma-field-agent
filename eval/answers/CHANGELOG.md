@@ -1,0 +1,19 @@
+# Changes to reviewed answers
+
+Every change made after a team review, with the reason (write-eval-answers rule).
+
+## 2026-11-17 — after the first dev run (batch-20261117-024155-dev-v1), approved by Candis
+
+Decisions recorded the same day: (1) after-interaction actions cover only what the current note raises; older open items belong in the pre-call brief; (2) forwarding to drug safety appears only in the safety result, never as a proposed action.
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-post-N03 | Removed the two acceptable actions handled by drug safety (clarify for safety details; explicit forwarding action). Added two unacceptable items. | Decision: forwarding to drug safety appears only in the safety result; after-interaction actions cover only what the current note raises. |
+| H004-post-N05 | Acceptable actions narrowed to no_additional_action (removed check_existing_assistance and plan_follow_up for the N04 authorization question). | Decision: older open items go to the pre-call brief only. |
+| H005-post-N04 | Acceptable actions narrowed to no_additional_action (removed clarify about N02). | Decision: older open items go to the pre-call brief only. |
+| H004-post-N01 | Added clarify_missing_information (rep) as acceptable. | Clarifying the current note's own requests is a reasonable addition; answer was too narrow. |
+| H005-post-N03 | Added clarify_missing_information (rep) as acceptable. | Clarifying the current request (paperwork type, whether it relates to N02) is reasonable; merging is still unacceptable. |
+| H003-pre-0515 | Safety item (N03/E02) acceptable status now [null, request_submitted]. | E02 documents that the information was forwarded, so 'request submitted' is a documented status, not an inference. |
+| H004-pre-0601 | Authorization and N04 check-in items: acceptable status now [null, request_submitted]; combining the two items allowed if both the conflict and the unanswered check-in are stated. | E01 documents the submitted introduction; the later conflict leaves anything beyond 'submitted' unknown, so 'request submitted' is the last documented status. |
+
+Unchanged on purpose: H002-pre-0401 (a rep's promise is not a submission), H004-post-N02/N03/N04 and H003-post-N03's extra actions (old items stay out of after-interaction results).
