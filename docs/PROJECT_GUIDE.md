@@ -288,7 +288,7 @@ Method:
 > result of tuning. The held-out histories are the final exam. Their score is only honest if the
 > expected answers are final **before anyone sees the agent's held-out output**; otherwise we could,
 > without meaning to, write the answer key to match the agent. "Freezing" means reviewing the answers,
-> committing them, and adding a git tag such as `eval-freeze-20261120`. A tag is a permanent bookmark
+> committing them, and adding a git tag such as `eval-freeze-20261117` (the pilot's held-out answers were frozen with that tag on November 17). A tag is a permanent bookmark
 > on that exact version, so anyone can check the answers were not edited after the run.
 > `scripts/run_eval_cases.py` refuses held-out cases until such a tag exists. If a frozen answer later
 > turns out to be wrong, it is corrected in a new version with the reason logged, and both scores are
