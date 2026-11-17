@@ -278,7 +278,21 @@ pharmacovigilance review. Dismissing an ordinary recommendation never clears the
 Method:
 - Split development and held-out sets by **whole histories**; keep near-duplicate variants together.
 - Write reference answers in `eval/answers/` (people, using the hidden scenario intent) and **freeze
-  held-out answers by December 6**, before looking at held-out outputs.
+  held-out answers** before looking at held-out outputs. For the pilot the freeze date is **Friday,
+  November 20, 2026**, so the mentor can review the held-out results that day (Candis, Nov 17;
+  PLAN's original Dec 6 date applies to the larger final dataset).
+
+> **Why we freeze the held-out answers first.** The development histories are practice questions: we
+> run the agent, look at its mistakes, change the prompts, and sometimes correct an expected answer
+> (every change logged in `eval/answers/CHANGELOG.md`). That makes the development score partly a
+> result of tuning. The held-out histories are the final exam. Their score is only honest if the
+> expected answers are final **before anyone sees the agent's held-out output**; otherwise we could,
+> without meaning to, write the answer key to match the agent. "Freezing" means reviewing the answers,
+> committing them, and adding a git tag such as `eval-freeze-20261120`. A tag is a permanent bookmark
+> on that exact version, so anyone can check the answers were not edited after the run.
+> `scripts/run_eval_cases.py` refuses held-out cases until such a tag exists. If a frozen answer later
+> turns out to be wrong, it is corrected in a new version with the reason logged, and both scores are
+> reported.
 - Allow justified alternative actions and wording; review ambiguous answers before scoring them.
 - Compare with a simple rule-based baseline. A second-model comparison and a timed human exercise
   are optional and are the first things cut if time runs short.
@@ -292,9 +306,9 @@ Synthetic evaluation supports claims about tested behavior only.
 | Scope and plan | SPEC v1.3, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
 | Synthetic-data agent | Pipeline, checks, AI review, revision, logging, versioned prompts | Confirm which generator prompt is current (approved H005–H009 run used v3; the guide says v4) |
 | Pilot data | H002–H009 approved in separate run folders; `docs/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
-| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 43 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
-| Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states |
-| Evaluation | Method defined in SPEC §10 and PLAN | No reference answers yet; baseline; dev/held-out split; frozen answers; metrics |
+| Recommendation agent | End-to-end runner for both modes (`src/pfna/runner.py`, `scripts/run_recommendation.py`), prompts v0–v2, cost/time/memory tracking; 53 tests pass. Branch `candis/recommendation-agent` | Held-out run after the Nov 20 freeze; speed and cost steps in §15 |
+| Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states, dollar view |
+| Evaluation | 30 dev answers (team-reviewed), 15 held-out answers (draft); batch runner and scorer; dev score 29/30 with prompt v2, about $0.05 and 13 s per case | Freeze held-out answers Nov 20, run and score them; rule-based baseline; manual check of unacceptable inferences |
 | Domain review | Assumptions A1–A10 recorded; A7 confirmed, A4 and A6 revised as interim (Nov 17), the rest `open` | Record each answer with reviewer, date and rationale |
 
 **Never cut** (PLAN): date filtering, hidden-answer exclusion, evidence validation, incomplete states,
@@ -308,7 +322,7 @@ separate safety result, labeled assumptions. Quantitative readiness thresholds s
 | What access help can a rep offer? | A2: connect the office to an access/reimbursement contact; no coverage promises | Mentor / access expert |
 | Where do medical questions go? | A3: medical-information pathway, not automatically an MSL | Medical / workflow reviewer |
 | How are safety cases and special situations handled? | A4, A6: forward to drug safety within 1 business day, list the four minimum case elements; special situations "unclear"; product complaints separate | Mentor (Friday), pharmacovigilance reviewer |
-| Who handles each action? | A8: medical information, MSL, access & reimbursement, patient support, drug safety; no dollars on MSL referrals | Mentor |
+| Who handles each action? | A8: medical information, MSL, access & reimbursement, patient support, or the rep; drug safety only through the safety result; no dollars on MSL referrals | Mentor |
 | What brand data does a rep see? | A9: monthly prescriber-level prescriptions, a few weeks delayed | Mentor |
 | How are dollars estimated? | A10: labeled, adjustable model (`docs/DOLLAR_MODEL.md`) | Mentor and team |
 | Do site-wide notes enter HCP results? | A5: yes, marked as site-level | Mentor and team |
@@ -334,12 +348,15 @@ rules. The prepared question list is in
 | `research/source_register.csv` | Dated sources |
 | `data/scenarios/` | Scenario plans with hidden intent (`pilot_v1.yaml`: H002–H004; `pilot_v2_draft.yaml`: H005–H010) |
 | `prompts/generation/` | Synthetic-data agent prompts (generator v1–v4, reviewer v1–v2) |
-| `prompts/post_interaction_v0.md`, `prompts/pre_call_v0.md` | Recommendation agent prompts |
+| `prompts/post_interaction_v*.md`, `prompts/pre_call_v*.md` | Recommendation agent prompts (v2 current; v0 and v1 kept because saved runs used them) |
+| `scripts/run_recommendation.py`, `scripts/run_eval_cases.py`, `scripts/score_eval.py` | Run one request; run a whole split; score a batch (quality, cost, time, memory) |
+| `data/pilot/approved_v1/` | Approved records gathered for the agent (`scripts/build_input_set.py`) |
+| `runs/recommendation/` | Saved runs and scored batches |
 | `scripts/generate_notes.py`, `src/pfna_gen/` | Synthetic-data agent code |
 | `src/pfna/` | Recommendation agent code and shared model clients |
 | `data/pilot/` | Runtime input CSVs (§9 example only for now) |
 | `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence; approved run IDs are listed in `docs/SYNTHETIC_DATA_AGENT.md` §9 |
-| `eval/answers/` | Reference answers, never read by runtime (empty apart from README) |
+| `eval/answers/` | Reference answers, never read by runtime; `SPLIT.md` (dev vs held-out), `CHANGELOG.md` (every change after review) |
 | `tests/` | Invariant, generation and client tests |
 | `CLAUDE.md`, `.claude/` | Development rules, skills, subagents, hooks |
 
@@ -370,6 +387,36 @@ still follows the no-future-leakage rule (`usable_from` in the source register).
 
 For each extension, name the user benefit, the data it needs, its assumptions and its evaluation
 cases, and show improvement on the same cases before expanding further.
+
+### Future work checklist: speed and cost
+
+A rep uses the agent once per note or per visit, so 13–30 seconds per request is acceptable in real
+use. The waits we see come from evaluation batches, which run every case. Order of work, agreed
+November 17 (Candis): make it reliable first, then faster and cheaper, and prove each saving on the
+same frozen cases.
+
+- [ ] **Run batch cases in parallel** (several model calls at once) in `scripts/run_eval_cases.py`.
+  Same results, about 7 minutes → 1–2 minutes for 30 cases. Safe to do now.
+- [ ] **Compare a faster, cheaper model** (Sonnet, Haiku) against Opus on the same frozen held-out
+  cases, with the same prompt and backend, and report quality alongside cost per acceptable result.
+  Do this after the held-out run shows the agent is reliable.
+- [ ] **Shorten the output.** Time grows with the length of the answer (about 1,300 output tokens per
+  case today). Trim repeated findings and long rationales, then check the score does not drop.
+- [ ] **Use the API backend for timing and cost figures** once credits are available: no CLI start-up
+  time, real per-call billing, prompt caching for the repeated instructions, and the Batch API for
+  cheaper evaluation runs that don't need instant answers.
+- [ ] **Report the business numbers** from every scored batch (`SCORE.md`, "Cost, time and memory"):
+  cost per case, cost per acceptable result, time per case, and the 100/500/1,000-case estimate.
+- [ ] **Don't optimize before reliability is proven.** A fast agent that gives wrong recommendations
+  has no value to a commercial team.
+
+### Other unfinished items
+
+- [ ] Dashboard (after-interaction, before-visit, safety and incomplete states) and the dollar view.
+- [ ] Rule-based baseline for comparison.
+- [ ] More histories in small batches: adherence, stopping treatment after a side effect, a nurse
+  practitioner, new starts, H010 (second competitor case).
+- [ ] Brand and claims data (A9), and HCP public-activity context (approved-publication list).
 
 ## Sources for this guide
 
