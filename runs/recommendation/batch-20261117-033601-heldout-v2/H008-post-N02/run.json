@@ -1,0 +1,77 @@
+{
+  "run_id": "H008-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-02-24T10:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff said the office will be closed to vendor visits the week of March 23 because of an electronic records changeover. This is site-level scheduling information from office staff, not from the physician.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23 for the electronic records changeover."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "When planning future visits to this office, avoid the week of March 23, which the front desk said is closed to vendor visits. This is only a scheduling consideration. The prior access-contact introduction for the coordinator's prior authorization question (H008-E01) is already underway, and the current note does not mention it, so no new action on it is proposed here.",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the vendor-visit closure covers only the week of March 23 or extends beyond it is not documented.",
+      "The note does not say whether other forms of contact (e.g., calls) are affected during the changeover."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Front desk staff said the office will be closed to vendor visits the week of March 23 because of an electronic records changeover. This is site-level scheduling information from office staff, not from the physician.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N02\",\n          \"excerpt\": \"Office closed to vendor visits the week of March 23 for the electronic records changeover.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"When planning future visits to this office, avoid the week of March 23, which the front desk said is closed to vendor visits. This is only a scheduling consideration. The prior access-contact introduction for the coordinator's prior authorization question (H008-E01) is already underway, and the current note does not mention it, so no new action on it is proposed here.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H008-N02\",\n          \"excerpt\": \"Office closed to vendor visits the week of March 23\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the vendor-visit closure covers only the week of March 23 or extends beyond it is not documented.\",\n    \"The note does not say whether other forms of contact (e.g., calls) are affected during the changeover.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N02",
+    "H008-N01",
+    "H008-E01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4797,
+    "output_tokens": 772,
+    "reported_cost_usd": 0.0413124,
+    "attempts": 1,
+    "wall_s": 9.471,
+    "peak_rss_mb": 31.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.465
+}
