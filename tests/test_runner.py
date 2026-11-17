@@ -132,3 +132,52 @@ def test_v2_prompts_carry_the_dev_eval_decisions():
 def test_run_records_wall_time_and_memory():
     rec = run(MockClient((FIX / "mock_post_interaction.json").read_text()))
     assert rec.usage["wall_s"] >= 0 and rec.usage["peak_rss_mb"] > 0
+
+
+# ---- Kira, Nov 17: call retries, truncation, parallel batches (see docs/recommendation/CHANGES_KIRA.md)
+
+
+def test_failed_call_is_retried_then_succeeds(tmp_path):
+    good = (FIX / "mock_post_interaction.json").read_text()
+    client = SequenceClient([TimeoutError("slow"), good])
+    rec = run(client, call_retries=2, retry_backoff_s=0, runs_dir=tmp_path, run_id="r")
+    assert rec.status == RunStatus.complete
+    assert rec.usage["attempts"] == 1 and rec.usage["retried_calls"] == 1
+    logged = json.loads((tmp_path / "r" / "attempts.json").read_text())
+    assert logged[0]["retried_call"] == 1 and "slow" in logged[0]["error"]
+
+
+def test_retries_exhausted_is_incomplete_not_no_action():
+    rec = run(FailingClient(), call_retries=2, retry_backoff_s=0)
+    assert rec.status == RunStatus.incomplete and rec.result is None
+    assert rec.usage["retried_calls"] == 2
+
+
+def test_no_retries_by_default():
+    client = SequenceClient([TimeoutError("slow"), "unused"])
+    rec = run(client)
+    assert rec.status == RunStatus.incomplete and len(client.prompts) == 1
+
+
+class TruncatingClient:
+    def complete(self, system, user):
+        text = (FIX / "mock_post_interaction.json").read_text()
+        return ModelResponse(text=text, model_id="fake", stop_reason="max_tokens")
+
+
+def test_truncated_output_is_incomplete_with_reason():
+    rec = run(TruncatingClient(), max_attempts=1)
+    assert rec.status == RunStatus.incomplete and rec.result is None
+    assert rec.validation_errors[0].startswith("output truncated")
+
+
+def test_parallel_runs_match_sequential(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    canned = (FIX / "mock_post_interaction.json").read_text()
+    ids = [f"c{i}" for i in range(6)]
+    seq = [run(MockClient(canned), run_id=i).result for i in ids]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        par = list(pool.map(lambda i: run(MockClient(canned), runs_dir=tmp_path, run_id=i), ids))
+    assert [r.result for r in par] == seq
+    assert sorted(p.name for p in tmp_path.iterdir()) == ids
