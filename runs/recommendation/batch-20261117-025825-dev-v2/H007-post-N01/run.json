@@ -1,0 +1,85 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Attempted visit at Riverside did not result in an interaction with Dr. Vasquez, who was unavailable. A card was left with the front desk. No clinical, access, resource or medical-information request was raised. The note is recorded with speaker 'office_staff', and that attribution is kept as recorded.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available."
+          },
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk."
+          }
+        ]
+      },
+      {
+        "summary": "The note states an intention to try again next month. This is a stated plan, not a scheduled or completed contact.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "next month",
+        "rationale": "The visit did not take place because the HCP was unavailable. The note itself states a plan to retry next month. The rep may want to keep that return visit on the calendar. No other request was raised that would call for further assistance.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "No specific date or appointment for the next attempt is documented; only 'next month' is stated.",
+      "The records do not show whether the front desk indicated a preferred time or channel for future contact."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Attempted visit at Riverside did not result in an interaction with Dr. Vasquez, who was unavailable. A card was left with the front desk. No clinical, access, resource or medical-information request was raised. The note is recorded with speaker 'office_staff', and that attribution is kept as recorded.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available.\"\n        },\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The note states an intention to try again next month. This is a stated plan, not a scheduled or completed contact.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"next month\",\n      \"rationale\": \"The visit did not take place because the HCP was unavailable. The note itself states a plan to retry next month. The rep may want to keep that return visit on the calendar. No other request was raised that would call for further assistance.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"No specific date or appointment for the next attempt is documented; only 'next month' is stated.\",\n    \"The records do not show whether the front desk indicated a preferred time or channel for future contact.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4584,
+    "output_tokens": 1100,
+    "reported_cost_usd": 0.0461684,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.089
+}

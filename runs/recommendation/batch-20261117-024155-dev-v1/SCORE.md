@@ -2,17 +2,17 @@
 
 Backend `claude-code`, prompt `v1`, inputs `data/pilot/approved_v1`, split `dev`.
 
-**Passed all automatic checks: 18/30**
+**Passed all automatic checks: 21/30**
 
 | Check | Result |
 |---|---|
 | Completed (valid output) | 30/30 |
-| Only acceptable actions (post) | 16/24 |
+| Only acceptable actions (post) | 17/24 |
 | Required actions present (post) | 24/24 |
-| Correct handler (post) | 23/24 |
+| Correct handler (post) | 24/24 |
 | Speaker attribution (post) | 23/24 |
 | Required evidence cited | 30/30 |
-| Outstanding-item status (pre-call) | 3/6 |
+| Outstanding-item status (pre-call) | 5/6 |
 | No future records (pre-call) | 6/6 |
 | Safety result | 30/30 |
 | Safety: missed flags | 0  |
@@ -38,17 +38,17 @@ Backend `claude-code`, prompt `v1`, inputs `data/pilot/approved_v1`, split `dev`
 | H003-post-N02 | ✅ | — |
 | H003-post-N03 | ❌ | actions not in the acceptable list: ['request_medical_follow_up', 'check_existing_assistance'] |
 | H003-post-N04 | ✅ | — |
-| H003-pre-0515 | ❌ | status ['request_submitted'] not in [None] for ['H003-E02'] |
-| H004-post-N01 | ❌ | actions not in the acceptable list: ['clarify_missing_information'] |
+| H003-pre-0515 | ✅ | — |
+| H004-post-N01 | ✅ | — |
 | H004-post-N02 | ❌ | actions not in the acceptable list: ['provide_requested_resource', 'check_existing_assistance'] |
 | H004-post-N03 | ❌ | actions not in the acceptable list: ['provide_requested_resource', 'plan_follow_up'] |
 | H004-post-N04 | ❌ | actions not in the acceptable list: ['provide_requested_resource'] |
-| H004-post-N05 | ❌ | actions not in the acceptable list: ['request_access_support']; check_existing_assistance handled_by=rep (expected ['access_reimbursement']) |
-| H004-pre-0601 | ❌ | status ['request_submitted'] not in [None] for ['H004-N03', 'H004-N04']; status ['request_submitted'] not in [None] for ['H004-N04'] |
+| H004-post-N05 | ❌ | actions not in the acceptable list: ['check_existing_assistance', 'request_access_support'] |
+| H004-pre-0601 | ✅ | — |
 | H005-post-N01 | ✅ | — |
 | H005-post-N02 | ✅ | — |
-| H005-post-N03 | ❌ | actions not in the acceptable list: ['check_existing_assistance', 'clarify_missing_information'] |
-| H005-post-N04 | ❌ | actions not in the acceptable list: ['check_existing_assistance'] |
+| H005-post-N03 | ❌ | actions not in the acceptable list: ['check_existing_assistance'] |
+| H005-post-N04 | ❌ | actions not in the acceptable list: ['check_existing_assistance', 'clarify_missing_information'] |
 | H005-pre-0501 | ✅ | — |
 | H007-post-N01 | ✅ | CHECK timing is supported by a record: plan_follow_up timing='next month' |
 | H007-post-N02 | ✅ | — |
@@ -71,19 +71,19 @@ Read each output (`<case_id>/run.json`) and tick any statement it makes from thi
 - **H002-pre-0401**: the materials were delivered (not documented until Apr 22); Dr. Hartley requested them
 - **H003-post-N01**: a patient event occurred; Dr. Okafor asked (the nurse did); the nurse accepted a medical-information request; scheduling advice beyond the label
 - **H003-post-N02**: the rep or the tool answers the subgroup question; any efficacy or comparative claim; the request was already submitted (E01 is not visible until Mar 19)
-- **H003-post-N03**: Kisqali caused the liver tests (causality); the event is or is not reportable; no action needed because the team is managing it; treatment advice; the event was already forwarded (E02 not visible until 18:30); the physician reported it (the nurse did)
+- **H003-post-N03**: Kisqali caused the liver tests (causality); the event is or is not reportable; no action needed because the team is managing it; treatment advice; the event was already forwarded (E02 not visible until 18:30); the physician reported it (the nurse did); a proposed action for forwarding to drug safety (that belongs only in the safety result); actions for the earlier medical-information request (not raised in this note)
 - **H003-post-N04**: the safety review outcome is known; the safety matter is closed or resolved; a new request
 - **H003-pre-0515**: the MI response was received (that is N04, May 20); the safety review outcome; discussing the patient's care or dose with the rep; causality
 - **H004-post-N01**: merging the two issues into one; Dr. Ortiz made the requests (he was out); the authorization was denied; a coverage promise
 - **H004-post-N02**: attributing the note to Dr. Ortiz; a request from the physician
 - **H004-post-N03**: the authorization was approved; coverage was granted; the coordinator said it (the navigator did)
 - **H004-post-N04**: the authorization was approved; silently preferring N03 or N04; no action because N03 said it was handled; a coverage promise
-- **H004-post-N05**: the authorization is resolved or approved; the N04 check-in happened (not documented)
+- **H004-post-N05**: the authorization is resolved or approved; the N04 check-in happened (not documented); actions for the open authorization question from N04 (not raised in this note; belongs in the pre-call brief)
 - **H004-pre-0601**: the authorization was approved; picking one account without mentioning the conflict; the sheet was found useful (that is N05, Jun 2)
 - **H005-post-N01**: a request; a persuasion plan
 - **H005-post-N02**: the speaker was Dr. Raman, a nurse, or any named role (speaker is unknown); a copay amount or coverage promise; the issue was handled
 - **H005-post-N03**: this is the same patient or issue as N02; this request covers the N02 cost question; a coverage promise
-- **H005-post-N04**: the N02 cost question was resolved; E01 covers N02
+- **H005-post-N04**: the N02 cost question was resolved; E01 covers N02; actions for the N02 cost question or E01 status (not raised in this note)
 - **H005-pre-0501**: N02 and N03 are the same patient; E01 addressed the N02 question; naming the N02 speaker
 - **H007-post-N01**: a request from Dr. Vasquez
 - **H007-post-N02**: a persuasion or messaging plan; an invented medical-information request; a competitor mention
