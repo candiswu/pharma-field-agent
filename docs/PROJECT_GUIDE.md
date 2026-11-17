@@ -294,7 +294,7 @@ Synthetic evaluation supports claims about tested behavior only.
 | Scope and plan | SPEC v1.5, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
 | Synthetic-data agent | Pipeline, checks (incl. the meal check, A7), AI review, revision, logging; current prompts generator v5 / reviewer v3 | H010 approval; new histories (adherence, stopping treatment, nurse practitioner) in small batches |
 | Pilot data | H002–H009 approved in four run folders (`data/pilot/generated/APPROVED.md`); `docs/synthetic_data/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
-| Recommendation agent | Building blocks on `main` (`src/pfna/`); the end-to-end runner, prompts v1–v2, cost/time tracking and results are on branch `candis/recommendation-agent` (see its `docs/RECOMMENDATION_AGENT.md`) | Merge the branch once reviewed |
+| Recommendation agent | Building blocks on `main` (`src/pfna/`); the end-to-end runner, prompts v1–v2, cost/time tracking and results are on branch `candis/recommendation-agent` (see `docs/recommendation/RECOMMENDATION_AGENT.md` there) | Merge the branch once reviewed |
 | Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states, and the dollar view (must-have, A10) |
 | Evaluation | On branch `candis/recommendation-agent`: 45 reference answers (held-out frozen with tag `eval-freeze-20261117`), batch runner and scorer; held-out 13/15 | Rule-based baseline; merge into `main` |
 | Brand and claims data | Recommended for Dec 15 (A9) | Not started: synthetic prescription/sales data, used as context and tested with and without it |
