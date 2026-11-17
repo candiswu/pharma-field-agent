@@ -311,8 +311,11 @@ All tested (58 tests pass), committed separately, and logged in
 | Parallel evaluation | `scripts/run_eval_cases.py` | Sequential → **`--workers N`** (default 1, recommended 4). Results are written per case, so order doesn't matter; `batch.json` records `workers` |
 
 Not changed: prompts, schemas, validation rules, eval answers, scores. No model was called. The
-published dev/held-out scores still stand. Verify that `--workers 4` gives the same pass rate on the
-next real dev run before quoting new timing figures.
+published dev/held-out scores still stand. **Verified Nov 17** (`runs/recommendation/batch-20261117-143211-dev-v2`):
+`--workers 4` ran the 30 dev cases in **1.6 min** (≈7 min one at a time), **29/30** passed (same as
+the published run), 0 safety misses, 0 repairs, $0.052 per case API-equivalent. The one failing case
+differs between runs (H002-post-N03 before, H004-post-N02 now): both times the model added an extra
+`clarify_missing_information`. That's run-to-run model variation, not an effect of running in parallel.
 
 ## 8. Feedback log
 
@@ -320,7 +323,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 
 | # | Date | From | Feedback | Status | Owner / next step |
 |---|---|---|---|---|---|
-| F1 | 2026-11-17 | Kira review | Batch evaluation is sequential and slow | ✅ Fixed (`--workers`) | Confirm on next dev run |
+| F1 | 2026-11-17 | Kira review | Batch evaluation is sequential and slow | ✅ Fixed and verified: dev v2 with `--workers 4` took 1.6 min (was ≈7 min), same 29/30 | — |
 | F2 | 2026-11-17 | Kira review | A temporary model failure ends the run with no retry | ✅ Fixed | — |
 | F3 | 2026-11-17 | Kira review | API backend would truncate 20% of answers (2,000-token limit) | ✅ Fixed | — |
 | F4 | 2026-11-17 | Kira review | Model input grows without limit as history grows | 🟡 Proposal P1 | Team; needs long-history test cases |

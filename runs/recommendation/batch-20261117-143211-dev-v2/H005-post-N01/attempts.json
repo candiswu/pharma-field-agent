@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"General, non-product-specific discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy. The note documents no question, resource request or access issue.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy.\"\n        },\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Raman said her team handles most of the paperwork for new starts. This describes the practice workflow. It is not a request for access or reimbursement help, and no specific patient, barrier or pending request is documented.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records a general discussion and explicitly states no requests. No question, resource need, access barrier or follow-up commitment is documented, and no prior notes or follow-up events are on record for H005. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"No requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Which team members handle new-start paperwork at Cedar Hollow (roles or names) is not documented.\",\n    \"Whether Kisqali specifically was discussed is not documented; the note says the discussion was in general terms.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4699,
+      "output_tokens": 830,
+      "reported_cost_usd": 0.0421892
+    },
+    "latency_s": 8.183355791996291
+  }
+]
