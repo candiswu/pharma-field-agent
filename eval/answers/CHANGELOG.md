@@ -17,3 +17,12 @@ Decisions recorded the same day: (1) after-interaction actions cover only what t
 | H004-pre-0601 | Authorization and N04 check-in items: acceptable status now [null, request_submitted]; combining the two items allowed if both the conflict and the unanswered check-in are stated. | E01 documents the submitted introduction; the later conflict leaves anything beyond 'submitted' unknown, so 'request submitted' is the last documented status. |
 
 Unchanged on purpose: H002-pre-0401 (a rep's promise is not a submission), H004-post-N02/N03/N04 and H003-post-N03's extra actions (old items stay out of after-interaction results).
+
+## 2026-11-17 — after the v2 dev run (batch-20261117-025825-dev-v2), approved by Candis
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-post-N01 | Added plan_follow_up (rep) as acceptable. | Same substance as the already-accepted clarify option: confirm whether the nurse wants the offered medical-information connection. |
+| H004-post-N04 | check_existing_assistance may be handled by the rep as well as access & reimbursement. | The rep confirming the status of the existing introduction before routing the new check-in request is reasonable. |
+
+Kept strict: H002-post-N03 (the extra 'clarify the nurse's name, copies, contact method' action is filler).
