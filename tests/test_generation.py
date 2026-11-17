@@ -82,7 +82,9 @@ def test_runtime_retrieval_on_generated_history(tmp_path):
 
 def test_leakage_triggers_retry_then_pass(tmp_path):
     bad = with_text(
-        "H002", "H002-N02", "Routine scenario: office manager booked lunch for March 12."
+        "H002",
+        "H002-N02",
+        "Routine scenario: office manager booked time with the team for March 12.",
     )
     gen = MockGenerator(responses=[bad])  # first call bad, then fixture
     out = run(tmp_path, gen=gen, history_ids=["H002"])
@@ -105,9 +107,17 @@ def test_patient_age_is_a_privacy_error():
     assert any(i.check == "privacy" and i.severity == "error" for i in issues)
 
 
+def test_meal_or_in_service_mention_is_an_error():
+    # Reps log meals in CRM expense fields, not call notes (A7).
+    for text in ("Lunch in-service held with the care team.", "Brought coffee for the nurses."):
+        bad = json.loads(with_text("H002", "H002-N03", text))
+        issues = check_history(PLAN, HIST["H002"], bad)
+        assert any(i.check == "realism" and i.severity == "error" for i in issues), text
+
+
 def test_staff_words_attributed_to_physician_is_flagged(tmp_path):
     text = (
-        "In-service today. Afterwards Dr. Hartley said he wants printed starter materials on what "
+        "Met with the care team today. Afterwards Dr. Hartley said he wants printed starter materials on what "
         "to expect early in therapy, including monitoring visits, for new patients. Told the team "
         "I'd check which approved materials are available and bring them by next time I visit."
     )
