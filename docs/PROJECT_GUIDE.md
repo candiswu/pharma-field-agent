@@ -171,7 +171,7 @@ Commands, prompt versions, approved run IDs and the review procedure:
 | HCP and site directory | Link records to the selected person and practice | Practice-level context is kept |
 | Rep notes | What happened and who asked for what | Actual speaker, free text, record ID |
 | Follow-up events | What the rep did or learned afterwards | Link to the originating note only where a real workflow would record it |
-| Decision guide and references | Allowed actions and applicable facts | Dated, versioned; unconfirmed rules tagged A1–A6 |
+| Decision guide and references | Allowed actions and applicable facts | Dated, versioned; unconfirmed rules tagged A1–A10 |
 
 **Two timestamps per record.** `occurred_at` is when the interaction happened; `available_at` is when
 it reached the CRM. A Monday visit entered on Tuesday becomes usable on Tuesday. Runtime selects only
@@ -292,10 +292,10 @@ Synthetic evaluation supports claims about tested behavior only.
 | Scope and plan | SPEC v1.3, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
 | Synthetic-data agent | Pipeline, checks, AI review, revision, logging, versioned prompts | Confirm which generator prompt is current (approved H005–H009 run used v3; the guide says v4) |
 | Pilot data | H002–H009 approved in separate run folders; `docs/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
-| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 39 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
+| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 43 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
 | Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states |
 | Evaluation | Method defined in SPEC §10 and PLAN | No reference answers yet; baseline; dev/held-out split; frozen answers; metrics |
-| Domain review | Assumptions A1–A6 recorded, all `open` | Record each answer with reviewer, date and rationale |
+| Domain review | Assumptions A1–A10 recorded; A7 confirmed, A4 and A6 revised as interim (Nov 17), the rest `open` | Record each answer with reviewer, date and rationale |
 
 **Never cut** (PLAN): date filtering, hidden-answer exclusion, evidence validation, incomplete states,
 separate safety result, labeled assumptions. Quantitative readiness thresholds still need agreement.
@@ -307,7 +307,10 @@ separate safety result, labeled assumptions. Quantitative readiness thresholds s
 | Which follow-up records can a rep see? | A1: only the rep's own notes, follow-ups they recorded, and what the office tells them | Mentor / field-workflow expert |
 | What access help can a rep offer? | A2: connect the office to an access/reimbursement contact; no coverage promises | Mentor / access expert |
 | Where do medical questions go? | A3: medical-information pathway, not automatically an MSL | Medical / workflow reviewer |
-| How are safety cases and special situations handled? | A4, A6: route to designated review; special situations "unclear" | Pharmacovigilance reviewer |
+| How are safety cases and special situations handled? | A4, A6: forward to drug safety within 1 business day, list the four minimum case elements; special situations "unclear"; product complaints separate | Mentor (Friday), pharmacovigilance reviewer |
+| Who handles each action? | A8: medical information, MSL, access & reimbursement, patient support, drug safety; no dollars on MSL referrals | Mentor |
+| What brand data does a rep see? | A9: monthly prescriber-level prescriptions, a few weeks delayed | Mentor |
+| How are dollars estimated? | A10: labeled, adjustable model (`docs/DOLLAR_MODEL.md`) | Mentor and team |
 | Do site-wide notes enter HCP results? | A5: yes, marked as site-level | Mentor and team |
 | Are sources and facts historically valid? | Dated register; allowed-fact lists | Research owner, qualified reviewer |
 | Dataset size, acceptance criteria, rubric | Coverage-driven pilot; PLAN | Team, mentor, course |
@@ -324,7 +327,7 @@ rules. The prepared question list is in
 |---|---|
 | `docs/SPEC.md` | Product scope and design decisions |
 | `docs/PLAN.md` | Weekly checkpoints and cut lines |
-| `docs/ASSUMPTIONS.md` | Open domain assumptions A1–A6 |
+| `docs/ASSUMPTIONS.md` | Domain assumptions A1–A10 and questions for the mentor |
 | `docs/MENTOR_DEMO.md`, `docs/MENTOR_QUESTIONS.md` | Demo preparation and questions for the mentor |
 | `docs/SYNTHETIC_DATA_AGENT.md` | Synthetic-data agent: commands, checks, review |
 | `docs/PILOT_NOTES.md` | Approved pilot histories, human-readable |
