@@ -352,6 +352,19 @@ broader histories, and more automated research and packaging for the synthetic-d
 longer-term goal: a reusable agent that takes a scope and scenario configuration and produces
 reviewed histories).
 
+**Extending the simulated period and scaling up.** v1 keeps January 1–June 30, 2026: the approved
+histories are built and reviewed against that window, and six months covers the needed cases (stale
+requests, conflicting status, a side effect around month 6). Later versions could:
+- extend the period (for example into the second half of 2026) to add variety, such as longer
+  adherence stories, repeat requests and changes in prescribing over time;
+- use newer sources only from their own dates, such as the Kisqali label revised July 2026 and
+  NATALEE follow-up results presented in October 2026 (check first what each actually changed);
+- scale to more HCPs, practices and histories once generation, review and evaluation hold up at
+  pilot size, keeping the coverage-driven approach rather than a fixed note count.
+
+Extending the period means re-checking approved histories and source dates, and every new source
+still follows the no-future-leakage rule (`usable_from` in the source register).
+
 For each extension, name the user benefit, the data it needs, its assumptions and its evaluation
 cases, and show improvement on the same cases before expanding further.
 
