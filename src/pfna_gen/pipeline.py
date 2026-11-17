@@ -351,7 +351,7 @@ def _summary(plan: dict, results: list[HistoryResult], manifest: dict) -> str:
         f"# Synthetic pilot `{manifest['run_id']}` — {plan['scenario_set']}",
         "",
         "> **Provisional, fictional data for mentor review.** Not validated; clinical facts limited to "
-        "`facts_allowed` (sources unverified); domain rules use labeled prototype assumptions (A1–A6).",
+        "`facts_allowed` (sources unverified); domain rules use labeled prototype assumptions (A1–A10, docs/ASSUMPTIONS.md).",
     ]
     if manifest["is_mock"]:
         lines += ["", "> ⚠️ **MOCK RUN** — text came from a hand-written fixture, not a model call."]

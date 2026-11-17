@@ -13,7 +13,7 @@ Check each note/event and report problems as `record_id | issue type | evidence 
 - **Time**: facts or events that couldn't be known by `available_at`; `available_at` before `occurred_at`.
 - **Speaker**: statements attributed to the physician that came from staff, or unclear speakers.
 - **Anachronism / setting**: metastatic or non-US facts, invented policies, market trends, or company SOPs.
-- **Realism**: dialogue-style transcripts, jargon stuffing, every note actionable, identical structure.
+- **Realism**: dialogue-style transcripts, jargon stuffing, every note actionable, identical structure, mentions of lunches/meals/in-services (A7).
 - **Privacy**: patient-identifying details or copied forum narratives.
 - **Eval answers**: unsupported "acceptable" actions, missing no-action option, safety expectation inconsistent with note.
 
