@@ -116,6 +116,59 @@ def score_pre(ans, run):
     return checks, notes
 
 
+def cost_section(rows, meta) -> list[str]:
+    """Tokens, cost, time and memory: what one batch costs and what scaling up would cost."""
+    n = len(rows)
+    tin = sum(r["input_tokens"] or 0 for r in rows)
+    tout = sum(r["output_tokens"] or 0 for r in rows)
+    cost = [r["cost_usd"] for r in rows if r["cost_usd"] is not None]
+    lat = sorted(r["latency_s"] for r in rows if r["latency_s"])
+    wall = meta.get("batch_wall_s") or sum(r["wall_s"] or r["latency_s"] or 0 for r in rows)
+    passed = sum(r["pass"] for r in rows)
+    mem = max((r["peak_rss_mb"] or 0) for r in rows) or None
+    total_cost = sum(cost) if cost else None
+    per_case = (wall / n) if n else 0
+    out = [
+        "",
+        "## Cost, time and memory",
+        "",
+        "| Measure | Value |",
+        "|---|---|",
+        f"| Cases | {n} |",
+        f"| Tokens in / out (total) | {tin:,} / {tout:,} |",
+        f"| Tokens per case (average) | {tin // max(n, 1):,} in / {tout // max(n, 1):,} out |",
+    ]
+    if total_cost is not None:
+        out += [
+            f"| Cost, API-equivalent (as reported by the backend) | ${total_cost:.2f} total, ${total_cost / n:.3f} per case |",
+            f"| Cost per acceptable result (cost / cases passing all checks) | ${total_cost / max(passed, 1):.3f} |",
+        ]
+    out += [
+        f"| Model time per case | median {lat[len(lat) // 2]:.1f}s, max {lat[-1]:.1f}s |"
+        if lat
+        else "| Model time | — |",
+        f"| Batch wall time (sequential) | {wall / 60:.1f} min |",
+        f"| Peak local memory (Python process) | {mem} MB |"
+        if mem
+        else "| Peak local memory | not recorded for this batch |",
+        "",
+        "Scale-up estimate at the same average per case (sequential, one model call per case):",
+        "",
+        "| Cases | Time | API-equivalent cost |",
+        "|---|---|---|",
+    ]
+    for k in (100, 500, 1000):
+        c = f"${total_cost / n * k:.0f}" if total_cost is not None else "—"
+        out.append(f"| {k} | {per_case * k / 60:.0f} min | {c} |")
+    if meta.get("backend") == "claude-code":
+        out += [
+            "",
+            "Backend `claude-code` runs on the Claude subscription, which is not billed per call; the cost shown is the "
+            "API-equivalent figure the CLI reports, useful for estimating what the API would cost.",
+        ]
+    return out
+
+
 def main() -> int:
     batch = Path(sys.argv[1])
     meta = json.loads((batch / "batch.json").read_text())
@@ -162,7 +215,9 @@ def main() -> int:
                      **{k: checks.get(k, "") for k in sorted(set(CHECKS_POST + CHECKS_PRE))},
                      "attempts": run["usage"].get("attempts"), "latency_s": run["latency_s"],
                      "input_tokens": run["usage"].get("input_tokens"),
-                     "output_tokens": run["usage"].get("output_tokens")})  # fmt: skip
+                     "output_tokens": run["usage"].get("output_tokens"),
+                     "cost_usd": run["usage"].get("reported_cost_usd"),
+                     "wall_s": run["usage"].get("wall_s"), "peak_rss_mb": run["usage"].get("peak_rss_mb")})  # fmt: skip
         details.append((cid, passed, notes, ans["unacceptable_inferences"], res))
 
     with (batch / "score.csv").open("w", newline="") as f:
@@ -195,6 +250,7 @@ def main() -> int:
           f"| Safety: wrong level | {len(safety_conf['wrong_level'])} {safety_conf['wrong_level'] or ''} |",
           f"| Repair attempts used | {sum((r['attempts'] or 1) > 1 for r in rows)} cases |",
           f"| Latency | median {sorted(lat)[len(lat)//2]:.1f}s, max {max(lat):.1f}s |" if lat else "| Latency | — |",
+          *cost_section(rows, meta),
           "", "## Case results", "", "| Case | Pass | Problems found by code |", "|---|---|---|"]  # fmt: skip
     for cid, passed, notes, _, _ in details:
         md.append(f"| {cid} | {'✅' if passed else '❌'} | {'; '.join(notes) or '—'} |")

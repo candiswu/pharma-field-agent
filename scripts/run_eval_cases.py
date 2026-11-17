@@ -75,6 +75,7 @@ def main() -> int:
     batch_dir = ROOT / "runs/recommendation" / batch_id
     batch_dir.mkdir(parents=True)
     index = []
+    started = datetime.now()
     for i, (case_id, c) in enumerate(cases, 1):
         client = build_client(args.backend, c["mode"])
         rec = run_request(
@@ -99,7 +100,7 @@ def main() -> int:
     (batch_dir / "batch.json").write_text(json.dumps({
         "batch_id": batch_id, "split": args.split, "backend": args.backend,
         "prompt_version": args.prompt_version, "data_dir": str(data.relative_to(ROOT)),
-        "created_at": datetime.now().isoformat(timespec="seconds"), "cases": index,
+        "created_at": datetime.now().isoformat(timespec="seconds"), "started_at": started.isoformat(timespec="seconds"), "batch_wall_s": round((datetime.now() - started).total_seconds(), 1), "cases": index,
     }, indent=2), encoding="utf-8")  # fmt: skip
     print(f"Saved to runs/recommendation/{batch_id}/")
     return 0
