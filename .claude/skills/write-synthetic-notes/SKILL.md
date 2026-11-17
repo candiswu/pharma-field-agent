@@ -17,6 +17,7 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
 - Record the **actual speaker role** (physician, nurse, coordinator, navigator, office staff). Never move a staff member's view onto the physician.
 - Vary length, specificity, and tone. Include routine, neutral and positive notes, and notes that need no action. Not every note is a textbook case.
 - No patient-identifying detail; keep it a field note, not a medical record.
+- Record the substance of the visit, not the hospitality. **Never mention lunches, meals, food, coffee, catering, or in-service/lunch-and-learn events**, not in note text and not in scenario `design` text (the generator copies designs). Reps log meals in CRM expense fields, not call notes (A7, team feedback 2026-11-16). For a team meeting, write "met with the care team" / "booked time with the nurses". `checks.py` (`MEAL`) rejects these words automatically.
 - Facts must be US, adjuvant setting, and available by the note's `available_at` date (check the register's `usable_from`).
 - Don't invent market-share trends, competitor launches, coverage policies, or company SOPs.
 - Don't use the mentor's "5 in 100" as a frequency.
