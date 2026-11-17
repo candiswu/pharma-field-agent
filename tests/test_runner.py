@@ -109,3 +109,12 @@ def test_mode_and_trigger_must_match():
         run(MockClient("{}"), trigger=None)
     with pytest.raises(ValueError):
         run(MockClient("{}"), mode="pre_call", when="2026-05-15T08:00", trigger="N01")
+
+
+def test_v1_prompts_carry_the_dr_chen_fixes():
+    post = (ROOT / "prompts/post_interaction_v1.md").read_text()
+    pre = (ROOT / "prompts/pre_call_v1.md").read_text()
+    assert "Never propose your own deadline" in post  # fix 1: no invented timing
+    assert "A2 and A8" in post  # fix 2: cite access assumptions
+    for p in (post, pre):  # fix 3: empty safety fields when nothing is detected
+        assert "none_detected" in p and "minimum_elements_documented" in p

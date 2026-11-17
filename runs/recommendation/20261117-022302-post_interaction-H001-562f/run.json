@@ -1,0 +1,134 @@
+{
+  "run_id": "20261117-022302-post_interaction-H001-562f",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-18T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator (not the physician) asked for an introduction to access support for the coverage-request process for a pending specialty pharmacy request. No denial details were discussed.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "spoke with the office coordinator, not Dr. Chen"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed"
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that the requested introduction to access support was submitted. This means a request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted for the request originating in N01"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported that the access contact reached the practice navigator and that they are working through the open questions together. This means contact was made. She asked for no further help.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "the access contact reached their navigator yesterday"
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator confirmed the team got the process guidance they needed and does not need another introduction. This means the request was addressed. The outcome of the coverage decision is still unknown.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "confirmed the team got the process guidance they needed and doesn't need another introduction"
+          },
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The access-support request from N01 was submitted (U01), contact was made (N02), and the coordinator says the team got the process guidance it needed (N03). She explicitly declined another introduction, and there is no new request. This does not mean the coverage decision is resolved; its outcome is unknown. The rep may decide on any routine follow-up.",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "doesn't need another introduction"
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me"
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The outcome of the coverage decision for the pending specialty pharmacy request is not documented.",
+      "None of the records show whether a denial occurred.",
+      "None of the records document any conversation with Dr. Chen."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [
+        {
+          "record_id": "N03",
+          "excerpt": "got the process guidance they needed"
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The coordinator (not the physician) asked for an introduction to access support for the coverage-request process for a pending specialty pharmacy request. No denial details were discussed.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\"record_id\": \"N01\", \"excerpt\": \"spoke with the office coordinator, not Dr. Chen\"},\n        {\"record_id\": \"N01\", \"excerpt\": \"Asked me to help connect them with an access contact\"},\n        {\"record_id\": \"N01\", \"excerpt\": \"No denial details discussed\"}\n      ]\n    },\n    {\n      \"summary\": \"The rep recorded that the requested introduction to access support was submitted. This means a request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\"record_id\": \"U01\", \"excerpt\": \"the requested introduction to access support was submitted for the request originating in N01\"}\n      ]\n    },\n    {\n      \"summary\": \"The coordinator reported that the access contact reached the practice navigator and that they are working through the open questions together. This means contact was made. She asked for no further help.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\"record_id\": \"N02\", \"excerpt\": \"the access contact reached their navigator yesterday\"},\n        {\"record_id\": \"N02\", \"excerpt\": \"No additional help requested from me\"}\n      ]\n    },\n    {\n      \"summary\": \"The coordinator confirmed the team got the process guidance they needed and does not need another introduction. This means the request was addressed. The outcome of the coverage decision is still unknown.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\"record_id\": \"N03\", \"excerpt\": \"confirmed the team got the process guidance they needed and doesn't need another introduction\"},\n        {\"record_id\": \"N03\", \"excerpt\": \"She did not provide an update on the coverage decision\"}\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The access-support request from N01 was submitted (U01), contact was made (N02), and the coordinator says the team got the process guidance it needed (N03). She explicitly declined another introduction, and there is no new request. This does not mean the coverage decision is resolved; its outcome is unknown. The rep may decide on any routine follow-up.\",\n      \"evidence\": [\n        {\"record_id\": \"N03\", \"excerpt\": \"doesn't need another introduction\"},\n        {\"record_id\": \"N02\", \"excerpt\": \"No additional help requested from me\"},\n        {\"record_id\": \"U01\", \"excerpt\": \"the requested introduction to access support was submitted\"}\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The outcome of the coverage decision for the pending specialty pharmacy request is not documented.\",\n    \"None of the records show whether a denial occurred.\",\n    \"None of the records document any conversation with Dr. Chen.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [\n      {\"record_id\": \"N03\", \"excerpt\": \"got the process guidance they needed\"}\n    ],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N03",
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v0",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4338,
+    "output_tokens": 1150,
+    "reported_cost_usd": 0.0496152,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.351
+}
