@@ -1,0 +1,13 @@
+[
+  {
+    "attempt": 1,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep dropped off the approved patient starter brochures that the oncology nurse asked for in March. This fulfills the rep's earlier commitment to check which approved materials were available and get back to her. The nurse said nothing else is needed right now.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"\n        },\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n        },\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits.\"\n        },\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The nurse's request for materials was addressed by dropping off the approved brochures, and she said nothing else is needed right now. The current note raises no new request or open item. This does not confirm how the materials will be used or any other outcome.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The records do not say whether the oncology nurse in H002-N04 is the same nurse who made the March request in H002-N03 (the note implies it but does not name her).\",\n    \"The records do not say which specific approved brochures were dropped off or how many.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4921,
+      "output_tokens": 751,
+      "reported_cost_usd": 0.0418844
+    },
+    "latency_s": 9.491054582875222
+  }
+]
