@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/pilot/approved_v1"
 
-# Approved run per history (docs/SYNTHETIC_DATA_AGENT.md §9).
+# Approved run per history (data/pilot/generated/APPROVED.md).
 APPROVED_RUNS = {
     "H002": "20261115-162605",
     "H003": "20261115-162747",
