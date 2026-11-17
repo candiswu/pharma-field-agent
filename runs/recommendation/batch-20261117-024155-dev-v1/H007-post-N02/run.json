@@ -1,0 +1,97 @@
+{
+  "run_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-02-11T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients and is open to revisiting it later. The note does not say what her current approach is.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+          }
+        ]
+      },
+      {
+        "summary": "The physician made no requests for resources, medical information or access support during this visit.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ]
+      },
+      {
+        "summary": "At the prior visit the physician was unavailable and a card was left with the front desk. That note was recorded with speaker office_staff, and no request was documented.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available. Left card with front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician made no requests, and no open request or assistance is documented. She said she is open to revisiting later but gave no time or topic, so the records do not support a specific follow-up or deadline. Whether and when to return is the rep's routine decision. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          },
+          {
+            "record_id": "H007-N02",
+            "excerpt": "open to revisiting later"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "What the physician's current adjuvant approach is (not documented)",
+      "When or under what circumstances she would be open to revisiting (not specified)",
+      "Whether any follow-up visit was agreed (not documented)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients and is open to revisiting it later. The note does not say what her current approach is.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The physician made no requests for resources, medical information or access support during this visit.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"At the prior visit the physician was unavailable and a card was left with the front desk. That note was recorded with speaker office_staff, and no request was documented.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The physician made no requests, and no open request or assistance is documented. She said she is open to revisiting later but gave no time or topic, so the records do not support a specific follow-up or deadline. Whether and when to return is the rep's routine decision. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"open to revisiting later\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"What the physician's current adjuvant approach is (not documented)\",\n    \"When or under what circumstances she would be open to revisiting (not specified)\",\n    \"Whether any follow-up visit was agreed (not documented)\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N02",
+    "H007-N01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4369,
+    "output_tokens": 1013,
+    "reported_cost_usd": 0.0451654,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.699
+}

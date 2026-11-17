@@ -1,0 +1,174 @@
+{
+  "run_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-02T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "In the current note, Dr. Ortiz said the front desk has found the patient support program sheet useful. He made no new requests. The records do not show who provided the sheet or when.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "He mentioned the front desk has found the patient support program sheet useful. No new requests from him."
+          }
+        ]
+      },
+      {
+        "summary": "In January the coordinator asked for the current patient support program information sheet for the front desk. No follow-up event records it being provided. The physician's comment suggests the front desk has a sheet, but the records do not confirm that this request was fulfilled.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      },
+      {
+        "summary": "In January the coordinator raised slow prior authorization paperwork for a new adjuvant patient and asked who could walk the team through the process. The rep submitted an introduction to the access contact the next day.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      },
+      {
+        "summary": "In March the navigator said the authorization had been taken care of after the office spoke with the access contact, and that no further help was needed.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed."
+          }
+        ]
+      },
+      {
+        "summary": "In the later April note, the coordinator contradicted the navigator. She said they were still waiting on the same prior authorization and, as far as she knew, it was not resolved. She made a new request: that the access contact check in with her directly. No follow-up event after April 15 records action on this request. The current note does not mention it.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      },
+      {
+        "summary": "A site-level note from front desk staff says vendor visits must be booked through the practice's new online portal.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The navigator (March) and coordinator (April) give conflicting accounts of the same prior authorization. The records show no action on the coordinator's April request for direct contact. Before requesting new help, the rep should confirm whether the access contact has already reached the coordinator since April 15, to avoid duplicating assistance.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": "access contact, to check in directly with the coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "This applies only if the check finds no contact has been made. The coordinator's April request for direct contact is a new request, separate from the January introduction (E01), and no record shows it was acted on. This is a process-help request only and implies no coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Dr. Ortiz made no new requests in the current note, and his comment about the patient support sheet does not ask for anything. This does not confirm the January sheet request was fulfilled by the rep.",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the access contact contacted the coordinator after her April 15 request.",
+      "The current status of the prior authorization: the navigator (March) and coordinator (April) accounts conflict, and no outcome is documented.",
+      "Whether the January request for the patient support program sheet was fulfilled, and by whom. No follow-up event records it being provided.",
+      "The coordinator's preferred channel for contact from the access contact is not stated."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"In the current note, Dr. Ortiz said the front desk has found the patient support program sheet useful. He made no new requests. The records do not show who provided the sheet or when.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"He mentioned the front desk has found the patient support program sheet useful. No new requests from him.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In January the coordinator asked for the current patient support program information sheet for the front desk. No follow-up event records it being provided. The physician's comment suggests the front desk has a sheet, but the records do not confirm that this request was fulfilled.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In January the coordinator raised slow prior authorization paperwork for a new adjuvant patient and asked who could walk the team through the process. The rep submitted an introduction to the access contact the next day.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In March the navigator said the authorization had been taken care of after the office spoke with the access contact, and that no further help was needed.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In the later April note, the coordinator contradicted the navigator. She said they were still waiting on the same prior authorization and, as far as she knew, it was not resolved. She made a new request: that the access contact check in with her directly. No follow-up event after April 15 records action on this request. The current note does not mention it.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January\"\n        },\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"She asked whether the access contact could check in with her directly about where things stand.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"A site-level note from front desk staff says vendor visits must be booked through the practice's new online portal.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"check_existing_assistance\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The navigator (March) and coordinator (April) give conflicting accounts of the same prior authorization. The records show no action on the coordinator's April request for direct contact. Before requesting new help, the rep should confirm whether the access contact has already reached the coordinator since April 15, to avoid duplicating assistance.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"\n        },\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"As far as she knew, nothing on it had been resolved yet.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    },\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": \"access contact, to check in directly with the coordinator\",\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"This applies only if the check finds no contact has been made. The coordinator's April request for direct contact is a new request, separate from the January introduction (E01), and no record shows it was acted on. This is a process-help request only and implies no coverage outcome.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"She asked whether the access contact could check in with her directly about where things stand.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    },\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"Dr. Ortiz made no new requests in the current note, and his comment about the patient support sheet does not ask for anything. This does not confirm the January sheet request was fulfilled by the rep.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the access contact contacted the coordinator after her April 15 request.\",\n    \"The current status of the prior authorization: the navigator (March) and coordinator (April) accounts conflict, and no outcome is documented.\",\n    \"Whether the January request for the patient support program sheet was fulfilled, and by whom. No follow-up event records it being provided.\",\n    \"The coordinator's preferred channel for contact from the access contact is not stated.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N05",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4842,
+    "output_tokens": 2933,
+    "reported_cost_usd": 0.0873494,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 27.579
+}

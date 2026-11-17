@@ -1,0 +1,109 @@
+"""Run the recommendation agent on every evaluation case of one split.
+
+This is evaluation harness code, not runtime: it reads eval/answers/*.json ONLY for each case's
+mode, HCP, site, decision time and triggering note. Nothing else from an answer file is passed
+to the agent. Held-out cases are refused until their answers are frozen with a git tag
+`eval-freeze-YYYYMMDD` and --allow-heldout is given.
+
+  python scripts/run_eval_cases.py --split dev --backend claude-code
+  python scripts/run_eval_cases.py --split dev --backend claude-code --case H003-post-N03
+Then score:  python scripts/score_eval.py runs/recommendation/<batch_id>
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from run_recommendation import build_client  # noqa: E402
+
+from pfna.retrieval import load_events, load_notes  # noqa: E402
+from pfna.runner import run_request  # noqa: E402
+
+RUN_FIELDS = ("mode", "hcp_id", "site_id", "decision_at", "trigger_note_id")
+
+
+def freeze_tags() -> list[str]:
+    out = subprocess.run(["git", "tag", "--list", "eval-freeze-*"], cwd=ROOT,
+                         capture_output=True, text=True)  # fmt: skip
+    return out.stdout.split()
+
+
+def main() -> int:
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--split", required=True, choices=["dev", "heldout"])
+    ap.add_argument("--backend", choices=["claude-code", "api", "mock"],
+                    default=os.environ.get("PFNA_BACKEND", "claude-code"))  # fmt: skip
+    ap.add_argument("--data-dir", default=str(ROOT / "data/pilot/approved_v1"))
+    ap.add_argument("--prompt-version", default="v1")
+    ap.add_argument("--case", action="append", help="run only these case IDs (repeatable)")
+    ap.add_argument("--allow-heldout", action="store_true")
+    args = ap.parse_args()
+
+    if args.split == "heldout" and not (args.allow_heldout and freeze_tags()):
+        raise SystemExit(
+            "Held-out cases are locked: freeze their answers first (git tag eval-freeze-YYYYMMDD), "
+            "then pass --allow-heldout."
+        )
+
+    cases = []
+    for p in sorted((ROOT / "eval/answers").glob("*.json")):
+        a = json.loads(p.read_text(encoding="utf-8"))
+        if a.get("split") == args.split and (not args.case or a["case_id"] in args.case):
+            cases.append((a["case_id"], {k: a.get(k) for k in RUN_FIELDS}))
+    if not cases:
+        raise SystemExit("no matching cases")
+
+    data = Path(args.data_dir)
+    notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
+    batch_id = f"batch-{datetime.now():%Y%m%d-%H%M%S}-{args.split}-{args.prompt_version}"
+    batch_dir = ROOT / "runs/recommendation" / batch_id
+    batch_dir.mkdir(parents=True)
+    index = []
+    for i, (case_id, c) in enumerate(cases, 1):
+        client = build_client(args.backend, c["mode"])
+        rec = run_request(
+            mode=c["mode"],
+            hcp_id=c["hcp_id"],
+            site_id=c["site_id"],
+            decision_at=datetime.fromisoformat(c["decision_at"]),
+            notes=notes,
+            events=events,
+            client=client,
+            trigger_note_id=c["trigger_note_id"],
+            prompt_version=args.prompt_version,
+            backend=args.backend,
+            runs_dir=batch_dir,
+            run_id=case_id,
+        )
+        index.append(
+            {"case_id": case_id, "status": rec.status.value, "attempts": rec.usage.get("attempts")}
+        )
+        print(f"[{i}/{len(cases)}] {case_id}: {rec.status.value} ({rec.usage.get('attempts')} attempt(s), {rec.latency_s}s)", flush=True)  # fmt: skip
+
+    (batch_dir / "batch.json").write_text(json.dumps({
+        "batch_id": batch_id, "split": args.split, "backend": args.backend,
+        "prompt_version": args.prompt_version, "data_dir": str(data.relative_to(ROOT)),
+        "created_at": datetime.now().isoformat(timespec="seconds"), "cases": index,
+    }, indent=2), encoding="utf-8")  # fmt: skip
+    print(f"Saved to runs/recommendation/{batch_id}/")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

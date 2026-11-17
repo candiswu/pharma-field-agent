@@ -1,0 +1,104 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office manager booked time with the care team for March 12 and expects about eight attendees. This was recorded as an office staff interaction, not a physician statement.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "met with the office manager. Booked time with the care team for March 12"
+          },
+          {
+            "record_id": "H002-N02",
+            "excerpt": "she expects roughly eight of them to attend"
+          }
+        ]
+      },
+      {
+        "summary": "In the prior interaction, Dr. Hartley asked that future care team time be set up through the office manager. The current booking was made through that channel.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Hartley had no questions for the rep in the prior interaction, so no open request is on record.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "No questions for me."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "care team",
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "A care team meeting on March 12 was booked through the office manager, as the physician requested. The rep may prepare for and hold this scheduled interaction. The agenda, format and time of day are not documented.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Time of day, location and format of the March 12 care team meeting",
+      "Roles of the roughly eight expected attendees",
+      "Any topics or resources the care team or office manager requested for the meeting",
+      "Whether the physician will attend"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office manager booked time with the care team for March 12 and expects about eight attendees. This was recorded as an office staff interaction, not a physician statement.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"met with the office manager. Booked time with the care team for March 12\"\n        },\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"she expects roughly eight of them to attend\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In the prior interaction, Dr. Hartley asked that future care team time be set up through the office manager. The current booking was made through that channel.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Hartley had no questions for the rep in the prior interaction, so no open request is on record.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"No questions for me.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"care team\",\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"A care team meeting on March 12 was booked through the office manager, as the physician requested. The rep may prepare for and hold this scheduled interaction. The agenda, format and time of day are not documented.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Time of day, location and format of the March 12 care team meeting\",\n    \"Roles of the roughly eight expected attendees\",\n    \"Any topics or resources the care team or office manager requested for the meeting\",\n    \"Whether the physician will attend\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4386,
+    "output_tokens": 1297,
+    "reported_cost_usd": 0.050981399999999996,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.005
+}
