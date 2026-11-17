@@ -28,9 +28,18 @@
         "rep"
       ],
       "notes": "Acceptable: whether she wants the medical-information follow-up she might take up later."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Acceptable only framed as re-offering the follow-up; not accepted or submitted."
     }
   ],
-  "must_include_action_types": [],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
   "required_evidence": [
     {
       "record_id": "H006-N01",
