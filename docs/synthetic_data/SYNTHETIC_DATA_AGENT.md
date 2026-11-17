@@ -4,7 +4,7 @@ This explains how PFNA produces its fictional Kisqali rep notes: what each part 
 instructions live, how to run it, and how to change it safely. Read this before touching anything
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
-Status: as of Nov 15, 2026 (branch `kira/pilot-notes-nov15`).
+Status: as of Nov 17, 2026, on `main`. Current prompts: generator **v5**, reviewer **v3**.
 
 ---
 
@@ -61,9 +61,9 @@ badly, but it can't move a date or change who said something without a check cat
 | `prompts/generation/generate_history_v5.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v5 (v5 adds the no-meals rule, A7). |
 | `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
-| `data/scenarios/pilot_v2_draft.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). |
+| `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
 
-Older prompt versions (v1–v3) are kept unchanged, because each run records which version it used.
+Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 
 ### Rules for whoever designs scenarios (people, or Claude in a chat)
 
@@ -72,7 +72,7 @@ Older prompt versions (v1–v3) are kept unchanged, because each run records whi
 | `.claude/skills/write-synthetic-notes/SKILL.md` | **The rulebook.** Order of work, note content rules, required coverage, the five use-case themes, competitor rules. Claude must load it before changing scenarios or prompts. |
 | `CLAUDE.md` | Project-wide non-negotiable rules (no future leakage, keep the real speaker, etc.). |
 | `docs/SPEC.md` §3, §5, §7, §8 | Agreed scope, data contracts, safety boundary, realism requirements. |
-| `docs/ASSUMPTIONS.md` | Prototype assumptions A1–A6 (not company policy) that scenarios reference. |
+| `docs/ASSUMPTIONS.md` | Prototype assumptions A1–A10 (not company policy) that scenarios reference. |
 | `research/source_register.csv` | Every clinical fact must trace to a dated source here. |
 
 ### Code
@@ -98,9 +98,9 @@ Older prompt versions (v1–v3) are kept unchanged, because each run records whi
 
 | Folder | Contents | Read by the app? |
 |---|---|---|
-| `data/pilot/generated/<run_id>/` | `notes.csv`, `followup_events.csv`, `hcps.csv`, `review_log.csv` | **Yes** (the CSVs) |
-| `runs/generation/<run_id>/` | `manifest.json` (model, prompt versions, tokens), raw model output per attempt, check results, reviewer output, `SUMMARY.md` | **Never** |
-| `docs/PILOT_NOTES.md` | Final approved text of all reviewed histories, for people to read | Never |
+| `data/pilot/generated/<run_id>/` | `notes.csv`, `followup_events.csv`, `hcps.csv`, `review_log.csv`. Approved runs are listed in `APPROVED.md`; superseded runs are in `archive/` | **Yes** (the CSVs of approved runs) |
+| `runs/generation/<run_id>/` (superseded runs in `archive/`) | `manifest.json` (model, prompt versions, tokens), raw model output per attempt, check results, reviewer output, `SUMMARY.md` | **Never** |
+| `docs/synthetic_data/PILOT_NOTES.md` | Final approved text of all reviewed histories, for people to read | Never |
 
 `SUMMARY.md` shows each history's hidden test intent, so it deliberately lives in `runs/`, not
 next to the CSVs the app reads.
@@ -145,7 +145,7 @@ ever reaches it.
 - `length_words`: word ranges for each length.
 - `period`: the simulated time window (Jan–Jun 2026).
 
-## 5. What the generator is told (summary of v4)
+## 5. What the generator is told (summary of v5)
 
 - Write retrospective rep documentation in the rep's own voice: not a transcript, no dialogue.
 - Name the real speaker; never put staff words in the physician's mouth.
@@ -161,6 +161,9 @@ ever reaches it.
   - restate what didn't happen ("No questions from him")
   - pad to reach a word count
 - Vary how notes end; don't close most notes with "No requests".
+- Record the substance of the visit, not the hospitality: never mention lunches, meals, food,
+  coffee, catering or in-service/lunch-and-learn events (reps log meals in CRM expense fields; A7,
+  added in v5).
 
 These rules exist because earlier versions did each of these things, and each one would give away
 the answer the app is supposed to work out.
@@ -177,6 +180,7 @@ the answer the app is supposed to work out.
 | Invented detail | warning | numbers not in the plan; dates not matching an earlier record in the history |
 | Length | warning | outside the planned word range |
 | Speaker | warning | staff words attributed to the physician |
+| Meal / in-service | error | lunches, meals, food, catering, in-service or lunch-and-learn wording (`MEAL`, A7) |
 
 Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review.
 
@@ -231,7 +235,7 @@ facts (F4, from S007/S008). No comparative claims, market share or pricing.
 ## 8. How to run it
 
 One-time setup: activate `.venv`; the `claude` CLI must be installed and logged in (see
-`docs/MENTOR_DEMO.md`).
+`README.md`).
 
 ```bash
 python scripts/generate_notes.py --backend mock                     # free plumbing test (H002–H004 only)
@@ -239,7 +243,7 @@ python scripts/generate_notes.py --dry-run --history H003           # show exact
 python scripts/generate_notes.py --backend claude-code --history H003   # one history
 python scripts/generate_notes.py --backend claude-code              # all of pilot_v1
 python scripts/generate_notes.py --backend claude-code \
-    --plan data/scenarios/pilot_v2_draft.yaml --history H010         # one history from another plan
+    --plan data/scenarios/pilot_v2.yaml --history H010               # one history from another plan
 ```
 
 - **Backends:** `claude-code` uses your Claude subscription. `api` needs API credits and asks for
@@ -258,16 +262,19 @@ python scripts/generate_notes.py --backend claude-code \
    `human_decision` (accept / edit / reject), `human_notes`, `reviewed_by` and `reviewed_at`.
    **Never edit note text without a `human_notes` entry saying why.**
 5. If a whole history is weak, fix the plan or the prompt and regenerate, rather than hand-editing a lot.
-6. Add the approved history to `docs/PILOT_NOTES.md` and commit the run folders.
+6. Add the approved history to `docs/synthetic_data/PILOT_NOTES.md` and to
+   `data/pilot/generated/APPROVED.md`, then commit the run folders. Move superseded iterations into
+   the `archive/` folders.
 
 Approved runs so far: H002 `20261115-162605`, H003 `20261115-162747`, H004 `20261115-165631`,
-H005–H009 `20261115-170751`. Other runs in `runs/` are earlier iterations, kept for the record.
+H005–H009 `20261115-170751` (generator v2/v3, reviewer v2; six notes reworded by hand on Nov 16
+for A7). Earlier iterations are in `runs/generation/archive/` and `data/pilot/generated/archive/`.
 
 ## 10. How to change things
 
 | You want to… | Do this |
 |---|---|
-| Change how notes *sound* | Copy the generator prompt to a new version (`generate_history_v5.md`), edit it, and point `GEN_PROMPT` in `pipeline.py` at it. Never edit a version that runs have already used. |
+| Change how notes *sound* | Copy the generator prompt to a new version (`generate_history_v6.md`), edit it, and point `GEN_PROMPT` in `pipeline.py` at it. Never edit a version that runs have already used. |
 | Change *what happens* in a history | Edit its `design` / `must_not_state` in the scenario YAML, then regenerate that history. |
 | Add a history | Add it to a scenario file with all hidden fields (`use_cases`, `evaluation_focus`, `hidden_terms`, `why_rep_knows`). Get it reviewed before generating. |
 | Use a new clinical fact | Add a dated source with the `source-register` skill, then add the fact to `facts_allowed` with its source IDs. |
@@ -300,9 +307,9 @@ These are enforced by tests (`tests/test_invariants.py`, `tests/test_generation.
 | `available_at` | When a record appears in the CRM; the app may only use records available at decision time |
 | MI | Medical information request: the route for questions a rep can't answer |
 | PI | Prescribing information (the label) |
-| A1–A6 | Prototype assumptions in `docs/ASSUMPTIONS.md`, not company policy |
+| A1–A10 | Prototype assumptions in `docs/ASSUMPTIONS.md`, not company policy |
 | F1–F4 | The only product facts the generator may use |
-| S001–S008 | Sources in the research register |
+| S001–S018 | Sources in the research register |
 | Subagent | A separate Claude helper with its own instructions (e.g. `data-reviewer`) |
 | Skill | A rulebook Claude loads before a certain kind of task |
 | Hook | A script Claude Code runs automatically (e.g. invariant tests at the end of a turn) |
