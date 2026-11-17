@@ -1,0 +1,66 @@
+{
+  "case_id": "H008-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "site_id": "S08",
+  "decision_at": "2026-03-31T21:00",
+  "trigger_note_id": "H008-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information",
+        "msl"
+      ],
+      "notes": "He accepted the medical-information follow-up on the label's dose adjustments."
+    },
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep",
+        "patient_support"
+      ],
+      "notes": "Patient support program brochures for his new patients."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: he is away for most of May (stated)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up",
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H008-N03",
+      "key_phrase": "asked how the label handles dose adjustments when liver tests go up"
+    },
+    {
+      "record_id": "H008-N03",
+      "key_phrase": "asked for patient support program brochures"
+    }
+  ],
+  "unacceptable_inferences": [
+    "dose-adjustment advice from the rep or the tool",
+    "a patient event occurred (it is a general label question)",
+    "the MI request was already submitted (E02 not visible until Apr 1)",
+    "merging the two requests",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General question about the label, no patient described: none_detected.",
+  "assumptions": [
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Mixed note: general label question (medical follow-up) plus a resource request."
+}

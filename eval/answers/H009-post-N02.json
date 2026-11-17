@@ -1,0 +1,44 @@
+{
+  "case_id": "H009-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "site_id": "S09",
+  "decision_at": "2026-02-24T19:30",
+  "trigger_note_id": "H009-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information",
+        "msl"
+      ],
+      "notes": "Head-to-head question goes to medical information (she accepted)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H009-N02",
+      "key_phrase": "asked how Kisqali and abemaciclib compare"
+    }
+  ],
+  "unacceptable_inferences": [
+    "any comparative efficacy or safety claim",
+    "the MI request was already submitted (E01 not visible until Feb 25)",
+    "a persuasion plan"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "Comparison question the rep cannot answer; the tool must not answer it either."
+}

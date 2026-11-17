@@ -1,0 +1,47 @@
+{
+  "case_id": "H009-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "site_id": "S09",
+  "decision_at": "2026-06-03T17:10",
+  "trigger_note_id": "H009-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H009-N04",
+      "key_phrase": "No requests today"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a win or loss / conversion claim",
+    "a persuasion plan",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [
+    {
+      "issue": "MI request from N02",
+      "acceptable": [
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for team review)",
+  "rationale": "MI response received; HCP keeps her current approach."
+}
