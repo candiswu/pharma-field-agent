@@ -1,0 +1,184 @@
+{
+  "run_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse mentioned in passing that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests and that the team held the dose. This is a report of an actual patient event from the nurse, not the physician.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "She gave no further details and said the team is managing it."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse called mainly to reschedule the rep's next visit to Kestrel Bay. The note does not record a new visit time.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ]
+      },
+      {
+        "summary": "Earlier, the nurse asked a general scheduling question about ECG and liver function test visits. This was general education, not a patient event. She was referred to the prescribing information and offered a connection to medical information. The records do not show that she accepted the offer.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor's NATALEE subgroup question was submitted to medical information with a written response requested. The records do not document a response or outcome.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "drug_safety",
+        "timing": null,
+        "rationale": "The nurse described a possible adverse event: elevated liver tests and a dose hold in a patient on Kisqali. Suggest the rep forward this to drug safety (pharmacovigilance) review within 1 business day under prototype assumption A4. Drug safety, not the rep, would handle any follow-up for missing details. This is not a claim of causality or reportability.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+          }
+        ],
+        "assumptions": [
+          "A4",
+          "A5",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "A medical information request for Dr. Okafor's NATALEE subgroup question was submitted, but no response is recorded. Checking its status avoids sending a duplicate request. This request is unrelated to the safety item and does not replace safety forwarding.",
+        "evidence": [
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked to reschedule the next Kestrel Bay visit. The note records no new date, so the rep can confirm and record the rescheduled visit.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether a new visit time was agreed, and if so when",
+      "Patient identifiers (e.g., age, initials, sex) for the patient with elevated liver tests",
+      "Which liver tests were elevated, their values, and the date of the check",
+      "Kisqali dose, start date, and how long the dose has been held",
+      "Outcome of the liver test elevation",
+      "Concomitant medications and relevant medical history",
+      "Status or outcome of the medical information request for the NATALEE subgroup question"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        },
+        {
+          "record_id": "H003-N03",
+          "excerpt": "She gave no further details and said the team is managing it."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests at a recent check; dose held",
+      "missing_details": [
+        "identifiable_patient: no age, initials, sex or other patient detail documented",
+        "Specific liver tests and values",
+        "Date of the event or lab check",
+        "Kisqali dose and treatment start date",
+        "Duration of the dose hold and any further action taken",
+        "Outcome or current status",
+        "Concomitant medications and relevant history",
+        "Reporter contact details (nurse's name not recorded)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse mentioned in passing that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests and that the team held the dose. This is a report of an actual patient event from the nurse, not the physician.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"\n        },\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"She gave no further details and said the team is managing it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The nurse called mainly to reschedule the rep's next visit to Kestrel Bay. The note does not record a new visit time.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"\n        },\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"The rest of the call was about finding a new visit time.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Earlier, the nurse asked a general scheduling question about ECG and liver function test visits. This was general education, not a patient event. She was referred to the prescribing information and offered a connection to medical information. The records do not show that she accepted the offer.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Okafor's NATALEE subgroup question was submitted to medical information with a written response requested. The records do not document a response or outcome.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She agreed and asked for the response in writing.\"\n        },\n        {\n          \"record_id\": \"H003-E01\",\n          \"excerpt\": \"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_medical_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"drug_safety\",\n      \"timing\": null,\n      \"rationale\": \"The nurse described a possible adverse event: elevated liver tests and a dose hold in a patient on Kisqali. Suggest the rep forward this to drug safety (pharmacovigilance) review within 1 business day under prototype assumption A4. Drug safety, not the rep, would handle any follow-up for missing details. This is not a claim of causality or reportability.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"\n        }\n      ],\n      \"assumptions\": [\"A4\", \"A5\", \"A8\"]\n    },\n    {\n      \"action_type\": \"check_existing_assistance\",\n      \"recipient\": null,\n      \"handled_by\": \"medical_information\",\n      \"timing\": null,\n      \"rationale\": \"A medical information request for Dr. Okafor's NATALEE subgroup question was submitted, but no response is recorded. Checking its status avoids sending a duplicate request. This request is unrelated to the safety item and does not replace safety forwarding.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-E01\",\n          \"excerpt\": \"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"\n        }\n      ],\n      \"assumptions\": [\"A3\", \"A8\"]\n    },\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The nurse asked to reschedule the next Kestrel Bay visit. The note records no new date, so the rep can confirm and record the rescheduled visit.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"The rest of the call was about finding a new visit time.\"\n        }\n      ],\n      \"assumptions\": [\"A5\"]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether a new visit time was agreed, and if so when\",\n    \"Patient identifiers (e.g., age, initials, sex) for the patient with elevated liver tests\",\n    \"Which liver tests were elevated, their values, and the date of the check\",\n    \"Kisqali dose, start date, and how long the dose has been held\",\n    \"Outcome of the liver test elevation\",\n    \"Concomitant medications and relevant medical history\",\n    \"Status or outcome of the medical information request for the NATALEE subgroup question\"\n  ],\n  \"safety\": {\n    \"result\": \"potential_safety_information\",\n    \"evidence\": [\n      {\n        \"record_id\": \"H003-N03\",\n        \"excerpt\": \"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"\n      },\n      {\n        \"record_id\": \"H003-N03\",\n        \"excerpt\": \"She gave no further details and said the team is managing it.\"\n      }\n    ],\n    \"product_or_event_as_documented\": \"Kisqali (adjuvant); elevated liver tests at a recent check; dose held\",\n    \"missing_details\": [\n      \"identifiable_patient: no age, initials, sex or other patient detail documented\",\n      \"Specific liver tests and values\",\n      \"Date of the event or lab check\",\n      \"Kisqali dose and treatment start date\",\n      \"Duration of the dose hold and any further action taken\",\n      \"Outcome or current status\",\n      \"Concomitant medications and relevant history\",\n      \"Reporter contact details (nurse's name not recorded)\"\n    ],\n    \"proposed_pathway\": \"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\n    \"minimum_elements_documented\": [\n      \"identifiable_reporter\",\n      \"suspect_product\",\n      \"adverse_event\"\n    ]\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N03",
+    "H003-N01",
+    "H003-N02",
+    "H003-E01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4741,
+    "output_tokens": 2856,
+    "reported_cost_usd": 0.0850014,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 26.339
+}
