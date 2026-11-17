@@ -21,7 +21,7 @@ pieces connect, and what is built versus planned.
 docs/                 PROJECT_GUIDE (start here) · SPEC (decisions) · PLAN (schedule) ·
                       ASSUMPTIONS (A1–A10, open questions) · DOLLAR_MODEL (business-impact estimate)
   synthetic_data/     how the synthetic-data agent works · approved pilot notes
-  recommendation/     how the recommendation agent works, how to run it · RESULTS.html (visual results page)
+  recommendation/     how the recommendation agent works, how to run it · RESULTS.md (results with charts)
   meetings/           records of mentor meetings
 research/             dated source register (S001–S018)
 data/scenarios/       hidden scenario plans (pilot_v1.yaml, pilot_v2.yaml) — never read by the app
