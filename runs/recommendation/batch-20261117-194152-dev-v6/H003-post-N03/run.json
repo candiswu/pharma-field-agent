@@ -1,0 +1,110 @@
+{
+  "run_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay. Most of the call was spent finding a new time. The records do not show whether a new time was agreed.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ]
+      },
+      {
+        "summary": "In passing, the nurse said that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. This is the nurse's report, not the physician's.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "She gave no further details and said the team is managing it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked to reschedule the rep's next visit to Kestrel Bay. The rep should confirm and record the new visit time. The note does not document an agreed time. The safety report is handled only through the separate safety screen.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether a new visit time was agreed, and if so, when"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+      "missing_details": [
+        "Identifiable patient details (e.g. age, sex, initials)",
+        "Specific liver test values and dates",
+        "Date Kisqali started and dose",
+        "Date of the event and current status or outcome",
+        "Concomitant medications and relevant medical history",
+        "Reporter contact details (nurse's name)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay. Most of the call was spent finding a new time. The records do not show whether a new time was agreed.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"\n        },\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"The rest of the call was about finding a new visit time.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In passing, the nurse said that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. This is the nurse's report, not the physician's.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"\n        },\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"She gave no further details and said the team is managing it.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The nurse asked to reschedule the rep's next visit to Kestrel Bay. The rep should confirm and record the new visit time. The note does not document an agreed time. The safety report is handled only through the separate safety screen.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N03\",\n          \"excerpt\": \"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether a new visit time was agreed, and if so, when\"\n  ],\n  \"safety\": {\n    \"result\": \"potential_safety_information\",\n    \"evidence\": [\n      {\n        \"record_id\": \"H003-N03\",\n        \"excerpt\": \"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"\n      }\n    ],\n    \"product_or_event_as_documented\": \"Kisqali (adjuvant); elevated liver tests at a recent check, dose held\",\n    \"missing_details\": [\n      \"Identifiable patient details (e.g. age, sex, initials)\",\n      \"Specific liver test values and dates\",\n      \"Date Kisqali started and dose\",\n      \"Date of the event and current status or outcome\",\n      \"Concomitant medications and relevant medical history\",\n      \"Reporter contact details (nurse's name)\"\n    ],\n    \"proposed_pathway\": \"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\n    \"minimum_elements_documented\": [\n      \"identifiable_reporter\",\n      \"suspect_product\",\n      \"adverse_event\"\n    ]\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N03",
+    "H003-N01",
+    "H003-N02",
+    "H003-E01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5358,
+    "output_tokens": 1532,
+    "reported_cost_usd": 0.037690600000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.302,
+    "peak_rss_mb": 38.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.298
+}

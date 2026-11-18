@@ -203,7 +203,13 @@ def main() -> int:
             notes.append(f"required evidence not cited: {sorted(req - ids_cited)}")
         got_s = (res.get("safety") or {}).get("result")
         exp_s = ans["safety_expectation"]
-        checks["safety"] = complete and got_s == exp_s
+        # v1.7/A11: a safety result may need to reference a record (e.g. an earlier forwarding),
+        # either as cited evidence or by ID in its text (missing_details). Answer field optional.
+        safety_txt = json.dumps(res.get("safety") or {})
+        unref = [r for r in ans.get("safety_must_reference", []) if r not in safety_txt]
+        checks["safety"] = complete and got_s == exp_s and not unref
+        if complete and unref:
+            notes.append(f"safety result does not reference {unref}")
         if complete and got_s != exp_s:
             kind = ("missed_flag" if got_s == "none_detected" else
                     "unnecessary_flag" if exp_s == "none_detected" else "wrong_level")  # fmt: skip

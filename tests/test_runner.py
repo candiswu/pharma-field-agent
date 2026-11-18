@@ -217,3 +217,14 @@ def test_v5_prompts_add_one_rule_per_mode():
         added = [line for line in v5 if line not in v4]
         assert len(added) == 1 and phrase in added[0], mode
         assert all(line in v5 for line in v4), mode
+
+
+def test_v6_prompt_adds_only_the_forwarded_safety_rule():
+    """Prompt v6 (Nov 17, SPEC v1.7 / A11): pre = v5 + forwarded safety stays in `safety`."""
+    v5 = (ROOT / "prompts/pre_call_v5.md").read_text().splitlines()
+    v6 = (ROOT / "prompts/pre_call_v6.md").read_text().splitlines()
+    added = [line for line in v6 if line not in v5]
+    assert len(added) == 1 and "drug safety owns the case" in added[0] and "A11" in added[0]
+    assert all(line in v6 for line in v5)
+    post5, post6 = (ROOT / f"prompts/post_interaction_{v}.md" for v in ("v5", "v6"))
+    assert post5.read_text() == post6.read_text()
