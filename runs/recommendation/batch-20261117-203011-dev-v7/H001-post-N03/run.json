@@ -1,0 +1,100 @@
+{
+  "run_id": "H001-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-18T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator gave no update on the coverage decision. The outcome of the pending request is unknown and should not be inferred as approved or denied.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision."
+          }
+        ]
+      },
+      {
+        "summary": "Context: the access-support introduction requested in N01 was submitted, and the access contact reached the office navigator. The current note says the process-guidance request was addressed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator confirmed the process-guidance need was met and declined another introduction. The note makes no new request. The coverage decision is still unknown and is not resolved by this action, but no request about it was raised.",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "doesn't need another introduction"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Outcome of the pending coverage request with the specialty pharmacy (not provided; unknown)."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"}]},{\"summary\":\"The coordinator gave no update on the coverage decision. The outcome of the pending request is unknown and should not be inferred as approved or denied.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"She did not provide an update on the coverage decision.\"}]},{\"summary\":\"Context: the access-support introduction requested in N01 was submitted, and the access contact reached the office navigator. The current note says the process-guidance request was addressed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"},{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The coordinator confirmed the process-guidance need was met and declined another introduction. The note makes no new request. The coverage decision is still unknown and is not resolved by this action, but no request about it was raised.\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"doesn't need another introduction\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome of the pending coverage request with the specialty pharmacy (not provided; unknown).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N03",
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5387,
+    "output_tokens": 642,
+    "reported_cost_usd": 0.0563574,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.55,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.542
+}

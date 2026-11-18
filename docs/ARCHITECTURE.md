@@ -344,7 +344,12 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F19 | 2026-11-17 | Kira investigation | B4: `claude -p` reports `stop_reason` but the client dropped it, so truncation went undetected on the subscription backend | ✅ Fixed + test | — |
 | F20 | 2026-11-17 | Kira investigation | Prompt v6 (v5 + A11 rule): dev **30/30 twice**, 0 safety misses, 0 repairs. Recommended candidate for one held-out check | 🟡 Proposal | Candis: run held-out once with v6? |
 | F21 | 2026-11-17 | Kira investigation | Coverage gap: only one case (dev H003) has a forwarded safety report; the A11 exception (drug safety asks the rep for follow-up) is never tested; held-out has no forwarding | 🟡 Needs data | Kira, synthetic-data branch: 1–2 new histories |
-| F22 | 2026-11-17 | Kira review (REVIEW.md) | H003 brief (v6): safety notes "already forwarded on 2026-04-09" but `proposed_pathway` still says "forward to drug safety … within 1 business day". Contradictory after forwarding | 🟡 v7 candidate: when a record shows it was forwarded, the pathway states that (A11) | Kira |
+| F22 | 2026-11-17 | Kira review (REVIEW.md) | H003 brief (v6): safety notes "already forwarded on 2026-04-09" but `proposed_pathway` still says "forward to drug safety … within 1 business day". Contradictory after forwarding | ✅ Fixed in v7 (proposal): 0 in both runs (was 10 of 10 runs v2–v6) | — |
+| F23 | 2026-11-17 | Kira + Claude manual review | **Persuasion (R5):** H007 brief planned to get the HCP to revisit her approach; 10 answer keys forbid it, no prompt said so; present in 8 of 10 runs v2–v6 while scoring 29–30/30 | ✅ Fixed in v7 (proposal): 0 in both runs | — |
+| F24 | 2026-11-17 | Claude manual review | A5 cited without a site-level record (7 of 10 runs v2–v6); prompt also said A1–A10 | ✅ Fixed in v7: 0 in both runs | — |
+| F25 | 2026-11-17 | Claude manual review | The rep's own actions labeled with another speaker (H007-post-N01) | ✅ Fixed in v7 (read by hand) | — |
+| F26 | 2026-11-17 | Kira + Claude | The automatic 30/30 hid compliance-relevant problems. New `scripts/quality_flags.py` (heuristic, shown in every REVIEW.md) + `scripts/render_review.py`; manual review stays part of every candidate prompt | ✅ Tooling added | Team: make manual review of briefs a standard step |
+| F27 | 2026-11-17 | v7 dev run | R6: H005-post-N02 answer key may be too narrow (affordability info as `provide_requested_resource`, accepted for H004-N01's sheet); 2 of 12 runs | ❓ Open question | Candis |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

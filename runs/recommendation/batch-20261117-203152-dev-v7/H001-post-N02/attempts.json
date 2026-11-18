@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Coordinator reported that the access contact reached the office's navigator yesterday and they are working through the outstanding questions together. This is a status update on the access-support introduction submitted after N01 (U01). The ultimate outcome of the coverage request is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"},{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"}]},{\"summary\":\"Coordinator did not request any additional help from the rep.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"}]},{\"summary\":\"Dr. Chen was unavailable during this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Dr. Chen was unavailable.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"Access support is already underway for this issue: the introduction was submitted (U01), and the coordinator reports that the access contact has reached the navigator and they are working through the questions. No new request was made. This does not mean the coverage request is resolved; its outcome remains unknown.\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome of the pending coverage request with the specialty pharmacy (unknown; not documented).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5303,
+      "output_tokens": 684,
+      "reported_cost_usd": 0.020689500000000003
+    },
+    "latency_s": 11.854011707997415
+  }
+]

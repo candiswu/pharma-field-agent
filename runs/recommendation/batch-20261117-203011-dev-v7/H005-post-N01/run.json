@@ -1,0 +1,91 @@
+{
+  "run_id": "H005-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-01-21T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged throughout.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Raman mentioned that her team handles most of the paperwork for new starts. This is context only; no access issue or request was raised.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during the interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a general discussion and states no requests, questions or logistics issues that need follow-up. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged throughout.\",\n   \"speaker_role\": \"physician\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"Dr. Raman mentioned that her team handles most of the paperwork for new starts. This is context only; no access issue or request was raised.\",\n   \"speaker_role\": \"physician\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"The rep recorded that no requests were made during the interaction.\",\n   \"speaker_role\": \"rep\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The current note records a general discussion and states no requests, questions or logistics issues that need follow-up. This does not mean any issue is resolved.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5121,
+    "output_tokens": 650,
+    "reported_cost_usd": 0.0386469,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.501,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.497
+}
