@@ -1,0 +1,86 @@
+{
+  "run_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-02T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz said the front desk has found the patient support program sheet useful. This is feedback, not a request. The records do not document when or how the sheet was provided.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "He mentioned the front desk has found the patient support program sheet useful."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that Dr. Ortiz made no new requests during the brief in-person chat.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note contains only positive feedback on the patient support program sheet and states there were no new requests, so nothing in it is actionable. The prior authorization status conflict (N03 says it was taken care of; N04 says it was unresolved, and the coordinator asked for a direct check-in) is an older open item that the current note does not mention. The pre-call brief covers it, so no action is proposed here. Choosing no additional action does not mean that item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Ortiz said the front desk has found the patient support program sheet useful. This is feedback, not a request. The records do not document when or how the sheet was provided.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"He mentioned the front desk has found the patient support program sheet useful.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep recorded that Dr. Ortiz made no new requests during the brief in-person chat.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note contains only positive feedback on the patient support program sheet and states there were no new requests, so nothing in it is actionable. The prior authorization status conflict (N03 says it was taken care of; N04 says it was unresolved, and the coordinator asked for a direct check-in) is an older open item that the current note does not mention. The pre-call brief covers it, so no action is proposed here. Choosing no additional action does not mean that item is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N05",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5461,
+    "output_tokens": 787,
+    "reported_cost_usd": 0.0227982,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.786,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.78
+}

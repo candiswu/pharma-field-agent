@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The office coordinator, not Dr. Chen, asked who could walk their team through the coverage-request process for adjuvant Kisqali.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"She asked who could walk their team through the coverage-request process for adjuvant Kisqali.\"}]},{\"summary\":\"Per the coordinator, the office has a pending request with the specialty pharmacy and is unclear on the next step.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"}]},{\"summary\":\"The coordinator asked the rep to help connect the office with an access contact.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"}]},{\"summary\":\"The rep spoke with the coordinator, not the physician. No denial details were discussed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"spoke with the office coordinator, not Dr. Chen\"},{\"record_id\":\"N01\",\"excerpt\":\"No denial details discussed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help connecting with an access contact who can explain the coverage-request process and next steps for a pending specialty pharmacy request. The rep should route this to the access/reimbursement team. The rep should not promise any coverage outcome. No prior records show assistance already underway.\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"},{\"record_id\":\"N01\",\"excerpt\":\"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Which step of the pending specialty pharmacy request is unclear or stuck\",\"Current status of the pending request (no denial details were discussed; whether there is any denial is unknown)\",\"Whether any access support has already been requested or is underway for this office\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4950,
+      "output_tokens": 817,
+      "reported_cost_usd": 0.023144400000000002
+    },
+    "latency_s": 8.662905874996795
+  }
+]

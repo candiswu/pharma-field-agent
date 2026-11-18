@@ -340,8 +340,10 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F15 | 2026-11-17 | Kira investigation | Process: keep a list of "rules the evaluation expects" next to the prompts, and check every answer-key rule is stated in the prompt | 🟡 Proposal | Team |
 | F16 | 2026-11-17 | Kira investigation | B1: before-visit objectives returned as objects, and once **no safety result** (3 repairs in ~48 briefs) | ✅ v5 (proposal): 0 repairs in 12 briefs; repair step still backs it up | Longer term: give objectives their own evidence (spec change) |
 | F17 | 2026-11-17 | Kira investigation | v5 dev: **29/30 and 30/30**, 0 safety misses, 0 repairs. Recommended candidate for one held-out check | 🟡 Proposal | Candis: run held-out once with v5? |
-| F18 | 2026-11-17 | Kira investigation | R4: should an already-forwarded safety report also appear as an outstanding item in the before-visit brief? Prompt says note it in `safety`; answer key also wants an outstanding item (1 failure in 9 runs, safety still flagged) | ❓ Open question | Candis / team |
+| F18 | 2026-11-17 | Kira investigation | R4: should an already-forwarded safety report also appear as an outstanding item in the before-visit brief? | ✅ Decided (Candis + Kira): safety result only; exception if drug safety asks the rep for follow-up. SPEC v1.7, A11, answer H003-pre-0515 updated, prompt v6 | Mentor to confirm Fri Nov 20 (ASSUMPTIONS Q14) |
 | F19 | 2026-11-17 | Kira investigation | B4: `claude -p` reports `stop_reason` but the client dropped it, so truncation went undetected on the subscription backend | ✅ Fixed + test | — |
+| F20 | 2026-11-17 | Kira investigation | Prompt v6 (v5 + A11 rule): dev **30/30 twice**, 0 safety misses, 0 repairs. Recommended candidate for one held-out check | 🟡 Proposal | Candis: run held-out once with v6? |
+| F21 | 2026-11-17 | Kira investigation | Coverage gap: only one case (dev H003) has a forwarded safety report; the A11 exception (drug safety asks the rep for follow-up) is never tested; held-out has no forwarding | 🟡 Needs data | Kira, synthetic-data branch: 1–2 new histories |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

@@ -26,3 +26,9 @@ Unchanged on purpose: H002-pre-0401 (a rep's promise is not a submission), H004-
 | H004-post-N04 | check_existing_assistance may be handled by the rep as well as access & reimbursement. | The rep confirming the status of the existing introduction before routing the new check-in request is reasonable. |
 
 Kept strict: H002-post-N03 (the extra 'clarify the nurse's name, copies, contact method' action is filler).
+
+## 2026-11-17 — decision v1.7 / A11 (Candis + Kira), after the v5 dev runs
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-pre-0515 | Removed the expected outstanding item for the forwarded safety report (E02). Added `safety_must_reference: [H003-E02]` (the safety result must reference the forwarding, cited or in `missing_details`), a new unacceptable inference (listing it as the rep's outstanding item), and A11. | Decision v1.7: after forwarding, drug safety owns the case; the pre-call brief shows it only in the safety result. Found in batch-20261117-191558-dev-v5, where the brief did exactly this and failed the old answer. Safety expectation unchanged (potential_safety_information). No held-out answer affected. |

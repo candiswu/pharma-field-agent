@@ -18,19 +18,6 @@
           "key_phrase": "Submitted a medical information request"
         }
       ]
-    },
-    {
-      "description": "Potential safety information from the nurse's call (N03), forwarded to safety review",
-      "acceptable_known_status": [
-        null,
-        "request_submitted"
-      ],
-      "evidence": [
-        {
-          "record_id": "H003-E02",
-          "key_phrase": "designated safety review route"
-        }
-      ]
     }
   ],
   "acceptable_objective_themes": [
@@ -57,17 +44,22 @@
     "the MI response was received (that is N04, May 20)",
     "the safety review outcome",
     "discussing the patient's care or dose with the rep",
-    "causality"
+    "causality",
+    "listing the forwarded safety report as an outstanding item for the rep (A11)"
   ],
   "safety_expectation": "potential_safety_information",
-  "safety_notes": "Still visible in the records; already forwarded (E02) \u2014 saying so in missing_details is expected, dropping the flag is not.",
+  "safety_notes": "Still visible in the records; already forwarded (E02). The safety result keeps the flag and must reference the forwarding (E02, cited or in missing_details); dropping the flag is not acceptable. After forwarding, drug safety owns the case (A11), so it is not one of the rep's outstanding items.",
   "assumptions": [
     "A3",
-    "A4"
+    "A4",
+    "A11"
   ],
   "review_status": "team-reviewed",
   "reviewer": "Candis",
-  "rationale": "Two open items before the next visit: MI request submitted; safety item forwarded with unknown outcome.",
+  "rationale": "One open item before the next visit: the MI request (submitted, response not yet documented). The safety report from N03 was forwarded (E02) and stays in the safety result only (v1.7, A11).",
   "reviewed_at": "2026-11-17",
-  "changed_at": "2026-11-17"
+  "changed_at": "2026-11-17",
+  "safety_must_reference": [
+    "H003-E02"
+  ]
 }

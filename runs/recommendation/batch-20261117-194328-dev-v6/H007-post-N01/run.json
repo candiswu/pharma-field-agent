@@ -1,0 +1,85 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Attempted visit at Riverside; Dr. Vasquez was in clinic all day and not available. A card was left with the front desk. No product, access, medical or patient topic was discussed or raised.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available"
+          },
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk."
+          }
+        ]
+      },
+      {
+        "summary": "The note already records the intent to try again next month. This is a plan, not a completed contact.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records an unsuccessful visit attempt. It raises no request, question, resource need or access issue. A retry next month is already noted, so no additional assistance is needed for this note. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Attempted visit at Riverside; Dr. Vasquez was in clinic all day and not available. A card was left with the front desk. No product, access, medical or patient topic was discussed or raised.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available\"\n        },\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The note already records the intent to try again next month. This is a plan, not a completed contact.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records an unsuccessful visit attempt. It raises no request, question, resource need or access issue. A retry next month is already noted, so no additional assistance is needed for this note. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4893,
+    "output_tokens": 1054,
+    "reported_cost_usd": 0.027938200000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.801,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.797
+}
