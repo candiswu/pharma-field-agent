@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"An unnamed care team member asked whether anything could help a patient having trouble with out-of-pocket cost.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep dropped off materials and said they would look into it; nothing has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep does not know who asked, so it is unclear who should get the affordability help information. Confirm the requester's name and role with the office.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"didn't catch her name\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"patient_support\",\"timing\":null,\"rationale\":\"The office asked for help with a patient's out-of-pocket cost, and the rep's promise to look into it is not yet a submission. Route this to patient support for affordability resources, without promising coverage or cost outcomes.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"a patient having trouble with out-of-pocket cost and asked if anything could help\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Name and role of the care team member who asked about out-of-pocket cost help\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4515,
+      "output_tokens": 1118,
+      "reported_cost_usd": 0.041865900000000004
+    },
+    "latency_s": 10.66540458300733
+  }
+]

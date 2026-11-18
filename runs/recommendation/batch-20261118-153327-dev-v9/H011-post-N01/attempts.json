@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist reported that her adjuvant patients started on Kisqali are keeping up with their monitoring visits on schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule\"}]},{\"summary\":\"Dr. Lindqvist requested a few printed copies of the prescribing information for the nurses' station.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"}]},{\"summary\":\"The rep said they would bring the copies on the next visit; the records do not show this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurses' station at Willow Creek (requested by Dr. Lindqvist)\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"Dr. Lindqvist asked for printed prescribing information copies for the nurses' station, and the rep committed to bring them. Nothing in the records shows they have been delivered yet.\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station so the team has them on hand\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4426,
+      "output_tokens": 881,
+      "reported_cost_usd": 0.036445000000000005
+    },
+    "latency_s": 8.729175333006424
+  }
+]

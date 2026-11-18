@@ -284,3 +284,14 @@ def test_v8_schema_is_compact_without_titles_and_complete():
         v7 = (ROOT / f"prompts/{mode}_v7.md").read_text()
         v8 = (ROOT / f"prompts/{mode}_v8.md").read_text()
         assert "Be brief" in v8 and "compact on a single line" in v8 and "Be brief" not in v7
+
+
+def test_v9_prompt_adds_the_after_visit_pathway_rule():
+    """Prompt v9 (Kira, Nov 18): post = v8 + pathway after forwarding (A11, F22); pre = v8."""
+    v8 = (ROOT / "prompts/post_interaction_v8.md").read_text().splitlines()
+    v9 = (ROOT / "prompts/post_interaction_v9.md").read_text().splitlines()
+    added = [line for line in v9 if line not in v8]
+    assert len(added) == 1 and "already forwarded" in added[0] and "A11" in added[0]
+    assert all(line in v9 for line in v8)
+    pre8, pre9 = (ROOT / f"prompts/pre_call_{v}.md" for v in ("v8", "v9"))
+    assert pre8.read_text() == pre9.read_text()

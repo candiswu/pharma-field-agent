@@ -1,0 +1,97 @@
+{
+  "run_id": "H011-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-02-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist reported that her adjuvant patients started on Kisqali are keeping up with monitoring visits on schedule.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Lindqvist requested a few printed copies of the prescribing information for the nurses' station.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station"
+          }
+        ]
+      },
+      {
+        "summary": "The rep committed to bringing the copies on the next visit; no record shows they have been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Told her I would bring copies on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurses' station",
+        "handled_by": "rep",
+        "timing": "next visit",
+        "rationale": "The physician requested printed prescribing information copies for the nurses' station, and the rep said they would bring them on the next visit. The rep can provide approved prescribing information directly.",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station"
+          },
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Told her I would bring copies on my next visit."
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist reported that her adjuvant patients started on Kisqali are keeping up with monitoring visits on schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule\"}]},{\"summary\":\"Dr. Lindqvist requested a few printed copies of the prescribing information for the nurses' station.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"}]},{\"summary\":\"The rep committed to bringing the copies on the next visit; no record shows they have been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurses' station\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"The physician requested printed prescribing information copies for the nurses' station, and the rep said they would bring them on the next visit. The rep can provide approved prescribing information directly.\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4423,
+    "output_tokens": 619,
+    "reported_cost_usd": 0.019041,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.131,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.126
+}
