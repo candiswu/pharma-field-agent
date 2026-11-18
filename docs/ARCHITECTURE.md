@@ -350,6 +350,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F25 | 2026-11-17 | Claude manual review | The rep's own actions labeled with another speaker (H007-post-N01) | ✅ Fixed in v7 (read by hand) | — |
 | F26 | 2026-11-17 | Kira + Claude | The automatic 30/30 hid compliance-relevant problems. New `scripts/quality_flags.py` (heuristic, shown in every REVIEW.md) + `scripts/render_review.py`; manual review stays part of every candidate prompt | ✅ Tooling added | Team: make manual review of briefs a standard step |
 | F27 | 2026-11-17 | v7 dev run | R6: H005-post-N02 answer key may be too narrow (affordability info as `provide_requested_resource`, accepted for H004-N01's sheet); 2 of 12 runs | ❓ Open question | Candis |
+| F28 | 2026-11-17 | Kira (option c) | Speed/cost: output length drives time (r=0.97); 91% of input is fixed instructions + schema. Prompt v8 (brevity, compact JSON) + compact schema: −15% input, −23% output, −22% cost, 30/30 twice, 0 flags | ✅ Proposal (with v7) | Caching + Batch API when API credits arrive (P2) |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 
