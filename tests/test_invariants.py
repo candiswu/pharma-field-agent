@@ -199,3 +199,49 @@ def test_precall_max_three_objectives():
         json.dumps(brief), mode="pre_call", selection=sel("2026-05-15T08:00"), hcp_id="H001"
     )
     assert rec.status == RunStatus.incomplete
+
+
+# ---- A8 routing and A4 minimum case elements (SPEC v1.5) ----
+
+
+def _action(**extra):
+    return {
+        "action_type": "request_access_support",
+        "rationale": "Explicit request.",
+        "evidence": [{"record_id": "N01", "excerpt": "Asked me to help connect them"}],
+        "assumptions": ["A2", "A8"],
+        **extra,
+    }
+
+
+def test_handled_by_accepts_known_route():
+    rec = validate_output(
+        post_output(proposed_actions=[_action(handled_by="access_reimbursement")]),
+        mode="post_interaction",
+        selection=sel("2026-05-04T16:00", "N01"),
+        hcp_id="H001",
+    )
+    assert rec.status == RunStatus.complete, rec.validation_errors
+
+
+def test_unknown_handled_by_is_incomplete():
+    rec = validate_output(
+        post_output(proposed_actions=[_action(handled_by="sales_manager")]),
+        mode="post_interaction",
+        selection=sel("2026-05-04T16:00", "N01"),
+        hcp_id="H001",
+    )
+    assert rec.status == RunStatus.incomplete
+
+
+def test_unknown_minimum_case_element_is_incomplete():
+    bad = post_output(
+        safety={
+            "result": "none_detected",
+            "minimum_elements_documented": ["patient_phone_number"],
+        }
+    )
+    rec = validate_output(
+        bad, mode="post_interaction", selection=sel("2026-05-04T16:00", "N01"), hcp_id="H001"
+    )
+    assert rec.status == RunStatus.incomplete

@@ -1,6 +1,6 @@
 # Pharma Field Note Assistant (PFNA) — project guide
 
-Working guide · November 16, 2026 · Student prototype; not a validated pharmaceutical procedure.
+Working guide · November 17, 2026 · Student prototype; not a validated pharmaceutical procedure.
 
 This is the one-page-at-a-time explanation of the whole project: what PFNA does, the two agents that
 make it work, how data moves between them, and what is built versus still planned. For detail, follow
@@ -128,18 +128,20 @@ an HCP or staff member raises them, using dated facts, with no comparative claim
 
 ## 5. Synthetic-data agent, step by step
 
-1. **Research.** Record dated sources in `research/source_register.csv` (S001–S008). Turn them into
+1. **Research.** Record dated sources in `research/source_register.csv` (S001–S018). Turn them into
    the short list of facts the generator may use (`facts_allowed`, F1–F4).
 2. **Design a history.** Write a scenario plan: HCP, dates, speakers, what happens in each note and
    follow-up event, and hidden fields describing what it tests.
 3. **Generate.** Python sends Claude only the visible fields (`generator_view()`); Claude writes note
    prose; Python supplies IDs, dates, speakers and links.
 4. **Check automatically.** Structure, leaked hidden terms or later dates, patient-identifying detail
-   (errors → retry); invented numbers, length, speaker attribution (warnings → human review).
+   or meal/in-service wording (A7) (errors → retry); invented numbers, length, speaker attribution
+   (warnings → human review).
 5. **AI review.** A separate Claude call compares notes with the plan; errors get one revision round.
 6. **Independent and human review.** The `data-reviewer` subagent proposes accept / edit / reject per
    record; a person records the final decision and reason in `review_log.csv`.
-7. **Publish.** Approved text goes into `docs/PILOT_NOTES.md`; run folders are kept as evidence.
+7. **Publish.** Approved text goes into `docs/synthetic_data/PILOT_NOTES.md` and the run is listed in
+   `data/pilot/generated/APPROVED.md`; superseded runs move to `archive/` folders.
 
 **Current pilot.** Eight reviewed histories, **H002–H009**, approved by KJ on
 2026-11-15 and pending mentor review. H010 (a second competitor case) is proposed, not approved.
@@ -162,7 +164,7 @@ not decide the action. A general side-effect education question and a reported p
 example, need different handling. Known gaps: H010 approval, and only one hard efficacy case (H003).
 
 Commands, prompt versions, approved run IDs and the review procedure:
-[Kira's synthetic-data guide](SYNTHETIC_DATA_AGENT.md).
+[Kira's synthetic-data guide](synthetic_data/SYNTHETIC_DATA_AGENT.md).
 
 ## 6. Data the recommendation agent receives
 
@@ -171,7 +173,7 @@ Commands, prompt versions, approved run IDs and the review procedure:
 | HCP and site directory | Link records to the selected person and practice | Practice-level context is kept |
 | Rep notes | What happened and who asked for what | Actual speaker, free text, record ID |
 | Follow-up events | What the rep did or learned afterwards | Link to the originating note only where a real workflow would record it |
-| Decision guide and references | Allowed actions and applicable facts | Dated, versioned; unconfirmed rules tagged A1–A6 |
+| Decision guide and references | Allowed actions and applicable facts | Dated, versioned; unconfirmed rules tagged A1–A10 |
 
 **Two timestamps per record.** `occurred_at` is when the interaction happened; `available_at` is when
 it reached the CRM. A Monday visit entered on Tuesday becomes usable on Tuesday. Runtime selects only
@@ -289,13 +291,14 @@ Synthetic evaluation supports claims about tested behavior only.
 
 | Area | Evidence today | Remaining work |
 |---|---|---|
-| Scope and plan | SPEC v1.3, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
-| Synthetic-data agent | Pipeline, checks, AI review, revision, logging, versioned prompts | Confirm which generator prompt is current (approved H005–H009 run used v3; the guide says v4) |
-| Pilot data | H002–H009 approved in separate run folders; `docs/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
-| Recommendation agent | `src/pfna/` schemas, retrieval with date and site filtering, prompt builder, validation, API and Claude Code clients, v0 prompts; 39 tests pass | A script that runs one request end to end and saves the run; first run on the §9 example; pre-call mode |
-| Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states |
-| Evaluation | Method defined in SPEC §10 and PLAN | No reference answers yet; baseline; dev/held-out split; frozen answers; metrics |
-| Domain review | Assumptions A1–A6 recorded, all `open` | Record each answer with reviewer, date and rationale |
+| Scope and plan | SPEC v1.5, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
+| Synthetic-data agent | Pipeline, checks (incl. the meal check, A7), AI review, revision, logging; current prompts generator v5 / reviewer v3 | H010 approval; new histories (adherence, stopping treatment, nurse practitioner) in small batches |
+| Pilot data | H002–H009 approved in four run folders (`data/pilot/generated/APPROVED.md`); `docs/synthetic_data/PILOT_NOTES.md` | Mentor feedback; H010; combine approved runs into the single input set the app reads (`data/pilot/` currently holds only the §9 example) |
+| Recommendation agent | Building blocks on `main` (`src/pfna/`); the end-to-end runner, prompts v1–v2, cost/time tracking and results are on branch `candis/recommendation-agent` (see `docs/recommendation/RECOMMENDATION_AGENT.md` there) | Merge the branch once reviewed |
+| Dashboard | Streamlit chosen as the reversible default | Not started: post-interaction view, pre-call view, incomplete and safety states, and the dollar view (must-have, A10) |
+| Evaluation | On branch `candis/recommendation-agent`: 45 reference answers (held-out frozen with tag `eval-freeze-20261117`), batch runner and scorer; held-out 13/15 | Rule-based baseline; merge into `main` |
+| Brand and claims data | Recommended for Dec 15 (A9) | Not started: synthetic prescription/sales data, used as context and tested with and without it |
+| Domain review | Assumptions A1–A10 recorded; A7 confirmed, A4 and A6 revised as interim (Nov 17), the rest `open` | Record each answer with reviewer, date and rationale |
 
 **Never cut** (PLAN): date filtering, hidden-answer exclusion, evidence validation, incomplete states,
 separate safety result, labeled assumptions. Quantitative readiness thresholds still need agreement.
@@ -307,7 +310,10 @@ separate safety result, labeled assumptions. Quantitative readiness thresholds s
 | Which follow-up records can a rep see? | A1: only the rep's own notes, follow-ups they recorded, and what the office tells them | Mentor / field-workflow expert |
 | What access help can a rep offer? | A2: connect the office to an access/reimbursement contact; no coverage promises | Mentor / access expert |
 | Where do medical questions go? | A3: medical-information pathway, not automatically an MSL | Medical / workflow reviewer |
-| How are safety cases and special situations handled? | A4, A6: route to designated review; special situations "unclear" | Pharmacovigilance reviewer |
+| How are safety cases and special situations handled? | A4, A6: forward to drug safety within 1 business day, list the four minimum case elements; special situations "unclear"; product complaints separate | Mentor (Friday), pharmacovigilance reviewer |
+| Who handles each action? | A8: medical information, MSL, access & reimbursement, patient support, drug safety; no dollars on MSL referrals | Mentor |
+| What brand data does a rep see? | A9: monthly prescriber-level prescriptions, a few weeks delayed | Mentor |
+| How are dollars estimated? | A10: labeled, adjustable model (`docs/DOLLAR_MODEL.md`) | Mentor and team |
 | Do site-wide notes enter HCP results? | A5: yes, marked as site-level | Mentor and team |
 | Are sources and facts historically valid? | Dated register; allowed-fact lists | Research owner, qualified reviewer |
 | Dataset size, acceptance criteria, rubric | Coverage-driven pilot; PLAN | Team, mentor, course |
@@ -315,8 +321,8 @@ separate safety result, labeled assumptions. Quantitative readiness thresholds s
 
 Record each answer with rationale, reviewer and date, then update scenarios, prompts, tests and
 reference answers together. AI review can find inconsistencies; expert review establishes the domain
-rules. The prepared question list is in
-[`docs/MENTOR_QUESTIONS.md`](MENTOR_QUESTIONS.md).
+rules. Open questions for the mentor are listed at the end of
+[`docs/ASSUMPTIONS.md`](ASSUMPTIONS.md); the Nov 16 meeting record is in `docs/meetings/2026-11-16/`.
 
 ## 14. Where to look in the repository
 
@@ -324,18 +330,19 @@ rules. The prepared question list is in
 |---|---|
 | `docs/SPEC.md` | Product scope and design decisions |
 | `docs/PLAN.md` | Weekly checkpoints and cut lines |
-| `docs/ASSUMPTIONS.md` | Open domain assumptions A1–A6 |
-| `docs/MENTOR_DEMO.md`, `docs/MENTOR_QUESTIONS.md` | Demo preparation and questions for the mentor |
-| `docs/SYNTHETIC_DATA_AGENT.md` | Synthetic-data agent: commands, checks, review |
-| `docs/PILOT_NOTES.md` | Approved pilot histories, human-readable |
+| `docs/ASSUMPTIONS.md` | Domain assumptions A1–A10 and questions for the mentor |
+| `docs/DOLLAR_MODEL.md` | How the dashboard estimates business impact (A10) |
+| `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md` | Synthetic-data agent: commands, checks, review |
+| `docs/synthetic_data/PILOT_NOTES.md` | Approved pilot histories, human-readable |
+| `docs/meetings/2026-11-16/` | Record of the first mentor meeting (demo plan and questions) |
 | `research/source_register.csv` | Dated sources |
-| `data/scenarios/` | Scenario plans with hidden intent (`pilot_v1.yaml`: H002–H004; `pilot_v2_draft.yaml`: H005–H010) |
-| `prompts/generation/` | Synthetic-data agent prompts (generator v1–v4, reviewer v1–v2) |
-| `prompts/post_interaction_v0.md`, `prompts/pre_call_v0.md` | Recommendation agent prompts |
+| `data/scenarios/` | Scenario plans with hidden intent (`pilot_v1.yaml`: H002–H004; `pilot_v2.yaml`: H005–H010) |
+| `prompts/generation/` | Synthetic-data agent prompts (generator v1–v5, reviewer v1–v3; current v5 / v3) |
+| `prompts/post_interaction_v0.md`, `prompts/pre_call_v0.md` | Recommendation agent prompts (newer versions on branch `candis/recommendation-agent`) |
 | `scripts/generate_notes.py`, `src/pfna_gen/` | Synthetic-data agent code |
-| `src/pfna/` | Recommendation agent code and shared model clients |
+| `src/pfna/` | Recommendation agent code and shared model clients (the end-to-end runner is on branch `candis/recommendation-agent`) |
 | `data/pilot/` | Runtime input CSVs (§9 example only for now) |
-| `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence; approved run IDs are listed in `docs/SYNTHETIC_DATA_AGENT.md` §9 |
+| `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence: the 4 approved runs (see `APPROVED.md`) plus `archive/` for superseded iterations |
 | `eval/answers/` | Reference answers, never read by runtime (empty apart from README) |
 | `tests/` | Invariant, generation and client tests |
 | `CLAUDE.md`, `.claude/` | Development rules, skills, subagents, hooks |
@@ -347,18 +354,31 @@ automatic referrals, manual action tracking, HCP targeting or ranking, fine-tuni
 ticket management.
 
 Possible extensions: manual follow-up recording, constrained questions about the displayed history,
-drafts based on approved resources, authorized execution integrations, brand-performance context,
+drafts based on approved resources, authorized execution integrations,
 broader histories, and more automated research and packaging for the synthetic-data agent (Candis's
 longer-term goal: a reusable agent that takes a scope and scenario configuration and produces
 reviewed histories).
+
+**Extending the simulated period and scaling up.** v1 keeps January 1–June 30, 2026: the approved
+histories are built and reviewed against that window, and six months covers the needed cases (stale
+requests, conflicting status, a side effect around month 6). Later versions could:
+- extend the period (for example into the second half of 2026) to add variety, such as longer
+  adherence stories, repeat requests and changes in prescribing over time;
+- use newer sources only from their own dates, such as the Kisqali label revised July 2026 and
+  NATALEE follow-up results presented in October 2026 (check first what each actually changed);
+- scale to more HCPs, practices and histories once generation, review and evaluation hold up at
+  pilot size, keeping the coverage-driven approach rather than a fixed note count.
+
+Extending the period means re-checking approved histories and source dates, and every new source
+still follows the no-future-leakage rule (`usable_from` in the source register).
 
 For each extension, name the user benefit, the data it needs, its assumptions and its evaluation
 cases, and show improvement on the same cases before expanding further.
 
 ## Sources for this guide
 
-Synthesized from `docs/SPEC.md` (v1.3), `docs/PLAN.md`, `docs/ASSUMPTIONS.md`, the code on `main`,
-and Kira's documents ([synthetic-data guide](SYNTHETIC_DATA_AGENT.md),
-[pilot notes](PILOT_NOTES.md)),
+Synthesized from `docs/SPEC.md` (v1.5), `docs/PLAN.md`, `docs/ASSUMPTIONS.md`, the code on `main`,
+and Kira's documents ([synthetic-data guide](synthetic_data/SYNTHETIC_DATA_AGENT.md),
+[pilot notes](synthetic_data/PILOT_NOTES.md)),
 plus Candis's scope decisions. It describes intent and recorded progress; it does not certify that
 features work. Update section 12 from test runs, reviewed outputs and reviewer decisions.

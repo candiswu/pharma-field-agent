@@ -162,7 +162,7 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
             issues.append(
                 Issue(rid, "realism", "error", f"mentions a meal/in-service ('{m.group(0)}')")
             )
-        # Dates: allowed if the plan's design text names them (e.g. a booked in-service), or if they
+        # Dates: allowed if the plan's design text names them (e.g. a booked team meeting), or if they
         # match the date of a record in this history on or before this record's own date. A date
         # of a *later* record is future leakage; any other date is a likely invented detail.
         own = record_dates[rid]

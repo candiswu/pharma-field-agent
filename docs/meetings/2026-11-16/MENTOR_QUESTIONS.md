@@ -1,5 +1,10 @@
 # Mentor questions — Mon Nov 16
 
+> **Archived record of the Nov 16, 2026 mentor meeting.** Kept as written; parts are out of date
+> (e.g. prompt versions and test counts). Current docs: `docs/PROJECT_GUIDE.md` and
+> `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Open questions now live in `docs/ASSUMPTIONS.md`.
+
+
 Goal: get answers we can act on this week. Each question points at a real output to show, so the
 mentor judges something concrete instead of answering in general. Write the answer next to each
 question during the meeting; we'll turn answers into spec/assumption updates afterwards.
@@ -7,7 +12,7 @@ question during the meeting; we'll turn answers into spec/assumption updates aft
 **If time is short, ask the five ★ questions first.**
 
 ## What to show first (1 min)
-- Open **`docs/PILOT_NOTES.md`**: all approved notes in one place (final text after human review).
+- Open **`docs/synthetic_data/PILOT_NOTES.md`**: all approved notes in one place (final text after human review).
 - Where we are: 8 histories (H002–H009, 40 notes and follow-ups) generated, checked by an AI
   reviewer and an independent review agent, and human-approved. All five use-case themes are
   covered (safety, access, competitors, unclear, efficacy). H010 (a second competitor case) is drafted.
@@ -64,6 +69,6 @@ question during the meeting; we'll turn answers into spec/assumption updates aft
 20. "Is there anything in scope we should cut, or anything missing that a reviewer would expect?"
 
 ## After the meeting
-- Assumption answers (A1–A6) → `update-spec` skill: bump the spec version and mark each `confirmed`/`revised`.
+- Assumption answers (A1–A6 at the time; now A1–A10) → `update-spec` skill: bump the spec version and mark each `confirmed`/`revised`.
 - Realism feedback → edits to `data/scenarios/*.yaml` designs and the generator prompt.
 - Answers to 15–17 → evaluation metrics in SPEC §10.

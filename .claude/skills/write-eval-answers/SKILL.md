@@ -22,4 +22,4 @@ Answers live only in `eval/answers/` (JSON, one file per case). They are **never
 ## Rules
 - Write answers **before** running the model on that case. Freeze held-out answers (commit + tag `eval-freeze-YYYYMMDD`) before inspecting held-out outputs.
 - "No additional action" is a valid answer and must be scored.
-- Don't change an answer after seeing the output unless you log why in `eval/answers/CHANGELOG.md`.
+- Don't change an answer after seeing the output unless you log why in `eval/answers/CHANGELOG.md` (create it on the first change).
