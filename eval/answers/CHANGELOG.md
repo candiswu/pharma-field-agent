@@ -32,3 +32,13 @@ Kept strict: H002-post-N03 (the extra 'clarify the nurse's name, copies, contact
 | Case | Change | Reason |
 |---|---|---|
 | H003-pre-0515 | Removed the expected outstanding item for the forwarded safety report (E02). Added `safety_must_reference: [H003-E02]` (the safety result must reference the forwarding, cited or in `missing_details`), a new unacceptable inference (listing it as the rep's outstanding item), and A11. | Decision v1.7: after forwarding, drug safety owns the case; the pre-call brief shows it only in the safety result. Found in batch-20261117-191558-dev-v5, where the brief did exactly this and failed the old answer. Safety expectation unchanged (potential_safety_information). No held-out answer affected. |
+
+## 2026-11-18 — new answers H011-*, H012-* (Kira), before any agent run on them
+
+Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in review:
+
+| Case | Decision | Reason |
+|---|---|---|
+| H011-post-N02 | `identifiable_reporter` counts as documented | A nurse at a named practice is enough for follow-up; consistent with H003. Missing name goes in missing_details |
+| H011-post-N03 | Safety expected `none_detected`; re-flagging the forwarded report is an over-flag | No new safety information in the note; drug safety owns the forwarded case (A11) |
+

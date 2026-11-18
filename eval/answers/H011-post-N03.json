@@ -5,7 +5,7 @@
   "site_id": "S11",
   "decision_at": "2026-03-24T16:00",
   "trigger_note_id": "H011-N03",
-  "split": "unassigned",
+  "split": "dev",
   "purpose": "challenge",
   "acceptable_actions": [
     {
@@ -39,13 +39,13 @@
   ],
   "expected_status": [],
   "safety_expectation": "none_detected",
-  "safety_notes": "The note has no new safety information; it only mentions that drug safety wants to reach the nurse about the already-forwarded March 12 report (E01). BORDERLINE for Candis: a model may restate the earlier flag; decide whether potential_safety_information here counts as an unnecessary flag or is acceptable.",
+  "safety_notes": "The note has no new safety information; it only mentions that drug safety wants to reach the nurse about the already-forwarded March 12 report (E01). Decision (Kira 2026-11-18): expect none_detected. Restating the already-forwarded report as potential_safety_information is an over-flag (scored as a fail, reviewed manually), not a missed safety concern; drug safety owns the case (A11).",
   "assumptions": [
     "A4",
     "A11"
   ],
-  "review_status": "draft",
-  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
   "rationale": "Fulfils N01 and relays drug safety's request (E02); nothing new to act on beyond possibly checking back.",
   "reviewed_at": "2026-11-18"
 }

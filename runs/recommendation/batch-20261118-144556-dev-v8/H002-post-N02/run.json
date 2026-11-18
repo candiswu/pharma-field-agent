@@ -1,0 +1,92 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep met the office manager at the front desk and booked time with the care team for March 12.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          }
+        ]
+      },
+      {
+        "summary": "The office manager expects roughly eight care team members to attend.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "she expects roughly eight of them to attend"
+          }
+        ]
+      },
+      {
+        "summary": "Booking through the office manager follows Dr. Hartley's earlier request about how to arrange care team time.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "care team",
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "The care team session is booked through the office manager, as Dr. Hartley asked. The rep can plan for about eight attendees; no specific requests or questions were recorded.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep met the office manager at the front desk and booked time with the care team for March 12.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"}]},{\"summary\":\"The office manager expects roughly eight care team members to attend.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"she expects roughly eight of them to attend\"}]},{\"summary\":\"Booking through the office manager follows Dr. Hartley's earlier request about how to arrange care team time.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"care team\",\"handled_by\":\"rep\",\"timing\":\"March 12\",\"rationale\":\"The care team session is booked through the office manager, as Dr. Hartley asked. The rep can plan for about eight attendees; no specific requests or questions were recorded.\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4381,
+    "output_tokens": 790,
+    "reported_cost_usd": 0.034913700000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.216,
+    "peak_rss_mb": 40.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.213
+}

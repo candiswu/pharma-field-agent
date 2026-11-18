@@ -15,11 +15,9 @@ New histories generated later get assigned here **before** the agent sees them.
 
 Why freeze first: the held-out score is only honest if the expected answers are final before anyone sees the agent's held-out output. See `docs/PROJECT_GUIDE.md` §11.
 
-## Pending (2026-11-18): H011, H012
+## Added 2026-11-18: H011, H012 → dev (Kira)
 
-Draft answers (11 cases, `review_status: draft`, `split: unassigned`) written by Claude at Kira's request **before**
-the recommendation agent has run on these histories. `run_eval_cases.py` selects only `dev`/`heldout`, so these can't
-run by accident. **Candis decides the split.** Recommendation: H011 → dev (its drug-safety relay event H011-E02 has no
-source; mentor question Q14). H012 → dev, or held-out with a new freeze tag. The data lives on `kira/pilot-notes-nov15`
-(run `20261118-091800`) and must be added to `APPROVED_RUNS` in `scripts/build_input_set.py` once the branches meet.
-
+Kira reviewed and approved the 11 answers (`team-reviewed`, reviewer Kira) and put both histories in **dev**. Adding
+to dev doesn't touch the frozen held-out set. H011 stays dev-only while its drug-safety relay event (H011-E02) has no
+source (mentor question Q14). H012 could move to held-out later only with Candis's agreement and a new freeze tag.
+Data: run `20261118-091800` from `kira/pilot-notes-nov15`, built into `data/pilot/approved_v2/`.

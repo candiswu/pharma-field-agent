@@ -4,20 +4,23 @@ Copies rows only; the approved run folders stay unchanged. A record is included 
 review_log.csv row says human_decision = accept or edit (the CSV already holds the edited text).
 The worked example (H001, data/pilot/*.csv) is included as well.
 
-Output: data/pilot/approved_v1/{notes,followup_events,hcps}.csv + MANIFEST.md
+Output: data/pilot/approved_<set>/{notes,followup_events,hcps}.csv + MANIFEST.md
+Sets: v1 = H001-H009 (frozen; every run up to Nov 18 used it). v2 = v1 + H011-H012 (A11 test
+histories, approved by Kira 2026-11-18; run copied from kira/pilot-notes-nov15).
 Held-out histories are included so later held-out runs use the same inputs; the batch runner
 (scripts/run_eval_cases.py) refuses held-out cases until their answers are frozen.
 
-  python scripts/build_input_set.py
+  python scripts/build_input_set.py            # rebuilds v1 (same rows)
+  python scripts/build_input_set.py --set v2
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data/pilot/approved_v1"
 
 # Approved run per history (data/pilot/generated/APPROVED.md).
 APPROVED_RUNS = {
@@ -30,6 +33,10 @@ APPROVED_RUNS = {
     "H008": "20261115-170751",
     "H009": "20261115-170751",
 }
+SETS = {
+    "v1": APPROVED_RUNS,
+    "v2": {**APPROVED_RUNS, "H011": "20261118-091800", "H012": "20261118-091800"},
+}
 FILES = {"notes.csv": "note_id", "followup_events.csv": "event_id"}
 
 
@@ -40,8 +47,13 @@ def read(path: Path) -> tuple[list[str], list[dict]]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--set", default="v1", choices=sorted(SETS))
+    args = ap.parse_args()
+    runs = SETS[args.set]
+    OUT = ROOT / f"data/pilot/approved_{args.set}"
     OUT.mkdir(parents=True, exist_ok=True)
-    manifest = ["# Approved input set v1", "", "Built by `scripts/build_input_set.py`. Do not edit by hand.", "",
+    manifest = [f"# Approved input set {args.set}", "", "Built by `scripts/build_input_set.py`. Do not edit by hand.", "",
                 "| History | Source | Records included | Excluded (not accepted/edited) |", "|---|---|---|---|"]  # fmt: skip
     out_rows: dict[str, list[dict]] = {name: [] for name in [*FILES, "hcps.csv"]}
     headers: dict[str, list[str]] = {}
@@ -52,7 +64,7 @@ def main() -> int:
         out_rows[name].extend(rows)
     manifest.append("| H001 | data/pilot (SPEC §9 worked example) | all | — |")
 
-    for hist, run in APPROVED_RUNS.items():
+    for hist, run in runs.items():
         d = ROOT / "data/pilot/generated" / run
         _, log = read(d / "review_log.csv")
         decisions = {r["record_id"]: r["human_decision"].strip().lower() for r in log}

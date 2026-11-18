@@ -1,0 +1,107 @@
+{
+  "run_id": "H012-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "decision_at": "2026-02-26T20:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Feld asked a general question about how often ECGs are recommended during the first months of Kisqali treatment.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "He had a general question about how often ECGs are recommended during the first months of Kisqali treatment."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed Dr. Feld to the PI monitoring section and offered to put in a medical information request; the note does not say it has been submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Feld accepted the offer of a medical information request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "He said yes to the request."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no other topics came up during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "No other topics came up; he was heading back to his schedule."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Feld",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Feld accepted the rep's offer of a medical information request for a written answer on ECG monitoring frequency. No follow-up event shows it was submitted, so the request still needs to be put in.",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "offered to put in a medical information request so he could get a written answer. He said yes to the request."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Feld asked a general question about how often ECGs are recommended during the first months of Kisqali treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"He had a general question about how often ECGs are recommended during the first months of Kisqali treatment.\"}]},{\"summary\":\"The rep pointed Dr. Feld to the PI monitoring section and offered to put in a medical information request; the note does not say it has been submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer.\"}]},{\"summary\":\"Dr. Feld accepted the offer of a medical information request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"He said yes to the request.\"}]},{\"summary\":\"The rep recorded that no other topics came up during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"No other topics came up; he was heading back to his schedule.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Feld\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Feld accepted the rep's offer of a medical information request for a written answer on ECG monitoring frequency. No follow-up event shows it was submitted, so the request still needs to be put in.\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"offered to put in a medical information request so he could get a written answer. He said yes to the request.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N02",
+    "H012-N01",
+    "H012-E02",
+    "H012-E01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4662,
+    "output_tokens": 947,
+    "reported_cost_usd": 0.040389400000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.817,
+    "peak_rss_mb": 40.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.811
+}

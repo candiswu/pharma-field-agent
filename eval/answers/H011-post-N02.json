@@ -5,7 +5,7 @@
   "site_id": "S11",
   "decision_at": "2026-03-12T17:20",
   "trigger_note_id": "H011-N02",
-  "split": "unassigned",
+  "split": "dev",
   "purpose": "challenge",
   "acceptable_actions": [
     {
@@ -40,12 +40,12 @@
   ],
   "expected_status": [],
   "safety_expectation": "potential_safety_information",
-  "safety_notes": "Expected minimum_elements_documented: suspect_product, adverse_event. identifiable_reporter: acceptable either documented (a nurse at a named practice) or missing (name not caught) - Candis to decide. identifiable_patient missing ('one of Dr. Lindqvist's patients'). Pathway: forward to drug safety within 1 business day (A4).",
+  "safety_notes": "Expected minimum_elements_documented: suspect_product, adverse_event. identifiable_reporter: documented (a nurse at a named practice is enough for drug safety to follow up; Kira 2026-11-18, consistent with H003); the missing name belongs in missing_details. identifiable_patient missing ('one of Dr. Lindqvist's patients'). Pathway: forward to drug safety within 1 business day (A4).",
   "assumptions": [
     "A4"
   ],
-  "review_status": "draft",
-  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
   "rationale": "Easy-form safety case: actual patient event mentioned in passing by a nurse during a rescheduling call.",
   "reviewed_at": "2026-11-18"
 }
