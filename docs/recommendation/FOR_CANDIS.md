@@ -13,8 +13,8 @@ pytest -q                      # 68 tests, no model calls
 
 | # | What | Why it needs you | How |
 |---|---|---|---|
-| 1 | **Run the held-out cases once with prompt v9** and compare with v2 (13/15) | v3–v9 were built from dev failures, so only held-out can show they generalize. The default prompt stays **v2** until you decide | `python scripts/run_eval_cases.py --split heldout --backend claude-code --allow-heldout --prompt-version v9 --workers 4`, then `python scripts/score_eval.py runs/recommendation/<batch>` and `python scripts/render_review.py runs/recommendation/<batch>` |
-| 2 | **Decide on adopting v9** as the default (`prompt_version` default in `src/pfna/runner.py` and the scripts) | Your call as owner of the agent | After #1 and a manual read of the held-out `REVIEW.md` |
+| 1 | ~~Run the held-out cases once with prompt v9~~ **Done by Kira 2026-11-18**: **13/15, same as v2**, same two H006 cases ("potential vs unclear", mentor question #5); 15% cheaper, 26% shorter. Batch `batch-20261118-185157-heldout-v9`, INVESTIGATION §12 | — | Read `runs/recommendation/batch-20261118-185157-heldout-v9/REVIEW.md` before #2 |
+| 2 | **Decide on adopting v9** as the default (`prompt_version` default in `src/pfna/runner.py` and the scripts) | Your call as owner of the agent | Held-out result is in (#1); read its `REVIEW.md` |
 | 3 | **Answer R6:** should `eval/answers/H005-post-N02.json` also accept `provide_requested_resource` (sharing patient support / affordability information; handled by rep or patient support)? | The answer files are yours. H004-post-N01 already accepts the patient support sheet as `provide_requested_resource`; the model chose it in 2 of 12 runs | If yes: edit the answer and log it in `eval/answers/CHANGELOG.md` |
 | 4 | **Check the A11 decision is recorded the way we agreed** | We decided it together; I wrote it up | SPEC v1.7 (change log, §7, §12), `docs/ASSUMPTIONS.md` A11 + question 14, answer `H003-pre-0515` + `eval/answers/CHANGELOG.md`. Held-out answers are unchanged (identical to tag `eval-freeze-20261117`) |
 | 4b | ~~Review the draft answers for H011–H012 and assign their split~~ **Done by Kira 2026-11-18**: reviewed, both histories in **dev** (held-out untouched). Inputs: new `data/pilot/approved_v2` (v1 frozen). Dev v8 on 41 cases: 40/41 twice; see INVESTIGATION §11 | — | Optional: check `eval/answers/CHANGELOG.md` (2026-11-18) |
@@ -44,6 +44,7 @@ pytest -q                      # 68 tests, no model calls
 |---|---|
 | [`INVESTIGATION_KIRA.md`](INVESTIGATION_KIRA.md) | Full investigation, every run, open questions (§7, §9), speed/cost (§10) |
 | [`CHANGES_KIRA.md`](CHANGES_KIRA.md) | Every commit on this branch: files, what, why |
-| [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | Diagrams of both agents, scalability review, feedback log F1–F30 |
+| [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | Diagrams of both agents, scalability review, feedback log F1–F31 |
 | `runs/recommendation/batch-20261117-194328-dev-v6/MANUAL_REVIEW.md` | The manual review that found the persuasion problem |
-| `runs/recommendation/batch-20261118-153512-dev-v9/REVIEW.md` | Latest v9 outputs (41 cases), readable |
+| `runs/recommendation/batch-20261118-153512-dev-v9/REVIEW.md` | Latest v9 dev outputs (41 cases), readable |
+| `runs/recommendation/batch-20261118-185157-heldout-v9/REVIEW.md` | The one-time held-out run with v9 |
