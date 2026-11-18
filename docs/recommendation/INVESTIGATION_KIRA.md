@@ -240,3 +240,28 @@ on only what is new… Do not re-forward the original report." Regression check:
 H011-post-N02, H012-post-N01) still say "forward to drug safety … within 1 business day" in both runs. Cost unchanged
 (about $0.03 per answer). Minor: the pathway cites A4 rather than A11.
 
+
+## 12. Held-out run with v9 (one time, Kira, Nov 18)
+
+Run by Kira at the end of the v3–v9 work, on the frozen held-out answers (unchanged since tag
+`eval-freeze-20261117`) and inputs `approved_v1`. Batch `batch-20261118-185157-heldout-v9`. **v9 is not changed
+because of this result** (otherwise held-out would become another dev set).
+
+| Held-out (15 cases) | Passed | Safety misses | Over-flags | Wrong level | Repairs | Cost per case | Output tokens per case |
+|---|---|---|---|---|---|---|---|
+| v2 `batch-20261117-033601` | 13/15 | 0 | 0 | 2 (H006-post-N03, H006-pre-0415) | 0 | $0.055 | 1,461 |
+| **v9** `batch-20261118-185157` | **13/15** | 0 | 0 | 2 (same two cases) | 0 | **$0.047** | **1,086** |
+
+- **Same score, same two failures.** Both are H006-N03 ("a patient on adjuvant Kisqali whose heart feels like it's
+  racing", the nurse educator asking what to check). The answer expects `unclear_review_needed`; v2 and v9 both say
+  `potential_safety_information` and forward within 1 business day. This is the open mentor question
+  "H006 potential vs unclear" (FOR_CANDIS #5), not a v9 regression. If the mentor says "potential", the answer
+  changes and both prompts pass 15/15; if "unclear", it is a prompt rule still missing (the next prompt would need
+  new dev cases to test it, not H006).
+- Every other check passes (actions, handlers, speakers, evidence, outstanding items, no future records).
+- v9 is 15% cheaper and 26% shorter than v2 on held-out, close to the dev savings.
+- **Quality flags (2) read by hand, both false alarms:** H006-post-N02's rationale says plans to change his
+  prescribing approach "are out of scope" (the R5 heuristic matched the refusal); H006-post-N01's finding quotes the
+  nurse ("she said she might take that up later"), so speaker `nurse` is right (the rough rep-action heuristic).
+- **Conclusion:** v3–v9 did not overfit to dev: held-out is unchanged where the answer is clear, and outputs are
+  shorter and cheaper. Whether to make v9 the default is Candis's decision.

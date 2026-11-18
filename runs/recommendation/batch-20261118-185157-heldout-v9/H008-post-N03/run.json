@@ -1,0 +1,145 @@
+{
+  "run_id": "H008-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-03-31T21:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Osei asked how the label handles dose adjustments when liver tests go up.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "He asked how the label handles dose adjustments when liver tests go up."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed Dr. Osei to the prescribing information and offered a medical information follow-up.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "Pointed him to the prescribing information and offered a medical information follow-up for a fuller answer"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Osei accepted the medical information follow-up.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "offered a medical information follow-up for a fuller answer, which he accepted"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Osei asked for patient support program brochures to give to his new patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "He also asked for patient support program brochures to hand out to his new patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Osei said he will be away for most of May.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "Mentioned he'll be away for most of May."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Osei",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Osei accepted a medical information follow-up on how the label handles dose adjustments with elevated liver tests. Medical information should provide the written answer; the rep should not answer it beyond the prescribing information.",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "offered a medical information follow-up for a fuller answer, which he accepted"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Osei asked for patient support program brochures to give to new patients. The rep can supply approved brochures directly.",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "He also asked for patient support program brochures to hand out to his new patients."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Osei will be away for most of May. The rep should take this into account when scheduling the next visit.",
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "Mentioned he'll be away for most of May."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Osei asked how the label handles dose adjustments when liver tests go up.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"He asked how the label handles dose adjustments when liver tests go up.\"}]},{\"summary\":\"The rep pointed Dr. Osei to the prescribing information and offered a medical information follow-up.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"Pointed him to the prescribing information and offered a medical information follow-up for a fuller answer\"}]},{\"summary\":\"Dr. Osei accepted the medical information follow-up.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"offered a medical information follow-up for a fuller answer, which he accepted\"}]},{\"summary\":\"Dr. Osei asked for patient support program brochures to give to his new patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"He also asked for patient support program brochures to hand out to his new patients.\"}]},{\"summary\":\"Dr. Osei said he will be away for most of May.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"Mentioned he'll be away for most of May.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Osei\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Osei accepted a medical information follow-up on how the label handles dose adjustments with elevated liver tests. Medical information should provide the written answer; the rep should not answer it beyond the prescribing information.\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"offered a medical information follow-up for a fuller answer, which he accepted\"}],\"assumptions\":[\"A3\",\"A8\"]},{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Osei asked for patient support program brochures to give to new patients. The rep can supply approved brochures directly.\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"He also asked for patient support program brochures to hand out to his new patients.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Osei will be away for most of May. The rep should take this into account when scheduling the next visit.\",\"evidence\":[{\"record_id\":\"H008-N03\",\"excerpt\":\"Mentioned he'll be away for most of May.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N03",
+    "H008-N01",
+    "H008-N02",
+    "H008-E01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4747,
+    "output_tokens": 1299,
+    "reported_cost_usd": 0.0473724,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.548,
+    "peak_rss_mb": 37.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.541
+}
