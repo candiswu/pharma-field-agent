@@ -80,6 +80,8 @@ def main() -> int:
     ap.add_argument("--mock", action="store_true", help="shortcut for --backend mock")
     ap.add_argument("--dry-run", action="store_true", help="print generator input and exit")
     ap.add_argument("--max-attempts", type=int, default=2)
+    ap.add_argument("--workers", type=int, default=1,
+                    help="histories to generate at once (default 1; 3-4 speeds up multi-history plans)")  # fmt: skip
     args = ap.parse_args()
     backend = "mock" if args.mock else args.backend
 
@@ -96,7 +98,7 @@ def main() -> int:
     print(f"Backend: {backend}. Generating...")
     out = run_pipeline(
         Path(args.plan), gen, rev, history_ids=args.history, max_attempts=args.max_attempts,
-        is_mock=backend == "mock", backend=backend,
+        is_mock=backend == "mock", backend=backend, workers=args.workers,
     )  # fmt: skip
     print(f"Run {out['run_id']}")
     for hid, h in out["manifest"]["histories"].items():

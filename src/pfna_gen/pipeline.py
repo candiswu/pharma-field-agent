@@ -11,6 +11,8 @@ import csv
 import json
 import os
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -93,10 +95,15 @@ def _parse_json(raw: str):
     return json.loads(m.group(1) if m else raw)
 
 
+_BUDGET_LOCK = threading.Lock()  # histories may run in parallel (workers > 1)
+
+
 def _call(client: ModelClient, system: str, user: str, budget: Budget, log: list, label: str):
-    budget.check()
+    with _BUDGET_LOCK:
+        budget.check()
     resp = client.complete(system, user)
-    budget.add(resp.usage)
+    with _BUDGET_LOCK:
+        budget.add(resp.usage)
     log.append(
         {"call": label, "model_id": resp.model_id, "settings": resp.settings, "usage": resp.usage,
          "latency_s": round(resp.latency_s, 2), "at": datetime.now().isoformat(timespec="seconds")}
@@ -118,6 +125,7 @@ def run_pipeline(
     run_id: str | None = None,
     is_mock: bool = False,
     backend: str = "api",
+    workers: int = 1,
 ) -> dict:
     plan = load_plan(plan_path)
     budget = budget or Budget.from_env()
@@ -127,15 +135,14 @@ def run_pipeline(
     gen_system = GEN_PROMPT.read_text(encoding="utf-8")
     review_system = REVIEW_PROMPT.read_text(encoding="utf-8")
     calls: list[dict] = []
-    results: list[HistoryResult] = []
 
     histories = [h for h in plan["histories"] if not history_ids or h["history_id"] in history_ids]
     if history_ids and len(histories) != len(history_ids):
         raise ValueError(f"unknown history id in {history_ids}")
 
-    for h in histories:
+    def process(h: dict) -> HistoryResult:
+        """One history: generate -> checks -> retry -> review -> revise. Writes only its own folder."""
         res = HistoryResult(h["history_id"])
-        results.append(res)
         hdir = run_dir / h["history_id"]
         hdir.mkdir(exist_ok=True)
         view = generator_view(plan, h)
@@ -160,14 +167,21 @@ def run_pipeline(
                     (hdir / f"generator_raw_attempt{attempt}.txt").write_text(
                         resp.text, encoding="utf-8"
                     )
-                    try:
-                        parsed = _parse_json(resp.text)
-                        res.issues = check_history(plan, h, parsed)
-                    except json.JSONDecodeError as e:
+                    if getattr(resp, "stop_reason", None) == "max_tokens":
+                        # A cut-off answer can't be complete JSON; say why instead of "invalid JSON".
                         parsed = None
-                        res.issues = [
-                            Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
-                        ]
+                        res.issues = [Issue(h["history_id"], "structure", "error",
+                                            "output truncated: the model hit max_tokens (history may "
+                                            "be too long for one call)")]  # fmt: skip
+                    else:
+                        try:
+                            parsed = _parse_json(resp.text)
+                            res.issues = check_history(plan, h, parsed)
+                        except json.JSONDecodeError as e:
+                            parsed = None
+                            res.issues = [
+                                Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
+                            ]
                     errors = [i for i in res.issues if i.severity == "error"]
                     if not errors:
                         res.parsed = parsed
@@ -245,6 +259,16 @@ def run_pipeline(
                 res.status = "model_error"
             res.issues.append(Issue(h["history_id"], "model_error", "error", str(e)[:500]))
             (hdir / "error.txt").write_text(repr(e), encoding="utf-8")
+        return res
+
+    # Histories are independent (own folder, own prompts), so they can run in parallel threads; the
+    # model calls are waits, not Python work. Results keep plan order. With workers > 1 the budget
+    # cap is checked before each call, so in-flight calls can overshoot it by up to `workers` calls.
+    if workers > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(process, histories))
+    else:
+        results = [process(h) for h in histories]
 
     manifest = {
         "run_id": run_id,
@@ -262,6 +286,7 @@ def run_pipeline(
         },
         "max_attempts": max_attempts,
         "review_rounds": review_rounds,
+        "workers": workers,
         "calls": calls,
         "totals": {
             "calls": budget.calls,
