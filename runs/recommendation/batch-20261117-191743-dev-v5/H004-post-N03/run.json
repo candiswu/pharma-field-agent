@@ -1,0 +1,92 @@
+{
+  "run_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-03-03T18:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the prior authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. This updates the prior authorization issue from H004-N01, for which the rep had already submitted an introduction to the access contact (H004-E01). The ultimate outcome is as reported by the navigator; the records give no further details.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          },
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected"
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question"
+          }
+        ]
+      },
+      {
+        "summary": "The navigator stated that no further help is needed on this item.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note reports that the prior authorization issue was taken care of and that no further help is needed. Access support was already connected (H004-E01), and the current note raises no new request. Older open items not mentioned in the current note, such as the front-desk patient support information sheet from H004-N01, are left for the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The navigator reported that the prior authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. This updates the prior authorization issue from H004-N01, for which the rep had already submitted an introduction to the access contact (H004-E01). The ultimate outcome is as reported by the navigator; the records give no further details.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"\n        },\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The navigator stated that no further help is needed on this item.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note reports that the prior authorization issue was taken care of and that no further help is needed. Access support was already connected (H004-E01), and the current note raises no new request. Older open items not mentioned in the current note, such as the front-desk patient support information sheet from H004-N01, are left for the pre-call brief.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N03",
+    "H004-N01",
+    "H004-N02",
+    "H004-E01"
+  ],
+  "prompt_version": "v5",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5222,
+    "output_tokens": 899,
+    "reported_cost_usd": 0.024919100000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.949,
+    "peak_rss_mb": 39.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.883
+}

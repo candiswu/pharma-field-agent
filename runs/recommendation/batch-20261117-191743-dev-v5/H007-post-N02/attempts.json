@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The visit was short and no requests for resources, medical information or access support were documented.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Short visit with Dr. Vasquez.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The current note is the first documented conversation with Dr. Vasquez. The prior attempt on 2026-01-13 did not reach her, so there is no earlier open request to update.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The physician made no requests and raised no questions, access issues or safety concerns. Her openness to revisiting later has no stated timing or topic, so routine follow-up stays with the rep's normal call planning. This does not mean the topic is closed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"open to revisiting later\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"No timeframe or specific topic is recorded for when Dr. Vasquez would be open to revisiting.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4979,
+      "output_tokens": 997,
+      "reported_cost_usd": 0.0268508
+    },
+    "latency_s": 10.333549666996987
+  }
+]

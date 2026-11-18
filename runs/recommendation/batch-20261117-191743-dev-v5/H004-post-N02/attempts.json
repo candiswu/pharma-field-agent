@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Front desk staff said the practice is moving to a new scheduling system in March, and all vendor visits will need to be booked through a new online portal from then on. This is a site-level logistics change for how the rep books visits.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"the practice is moving to a new scheduling system in March\"\n        },\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The current note raises only a change in how visits are scheduled. The rep should plan to book future Brightwater visits through the new online portal once the new system starts. Getting portal access or registration details is routine and can be sorted out in the normal course of the work. Earlier open items from H004-N01 are not raised in this note and are left to the pre-call brief.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5134,
+      "output_tokens": 840,
+      "reported_cost_usd": 0.023838800000000004
+    },
+    "latency_s": 9.887435249998816
+  }
+]

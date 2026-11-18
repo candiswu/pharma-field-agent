@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\"findings\":[{\"summary\":\"Physician was not available during the visit; the rep spoke with the coordinator instead.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"Dr. Ortiz out. Spoke with the coordinator\"}]},{\"summary\":\"Coordinator reported that prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process. The records do not say which step is delayed or whether anything has been submitted or denied.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"}]},{\"summary\":\"Coordinator asked for the current patient support program information sheet to keep at the front desk.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk the team through the prior authorization process. Access/reimbursement support can explain the process to the office. This involves no coverage promise and no assumption about the PA's status.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked who could walk the team through the process\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator asked for the current patient support program information sheet for the front desk. The rep can provide the approved material directly.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}],\"assumptions\":[\"A2\"]}],\"missing_information\":[\"Which step of the prior authorization is delayed and its current status (submitted, pending, denied) is not documented.\",\"Whether any access support is already in progress for this office is not documented; no prior notes or follow-up events are available.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4955,
+      "output_tokens": 815,
+      "reported_cost_usd": 0.0421397
+    },
+    "latency_s": 8.572235708001244
+  }
+]

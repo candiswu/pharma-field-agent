@@ -336,8 +336,12 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F11 | 2026-11-17 | Kira review | Exact AE intake window and which categories to flag | ❓ Open question (already A4/A6) | Mentor / PV reviewer |
 | F12 | 2026-11-17 | Kira investigation | The 1-in-30 failure moves between runs because the answer keys and scorer use rules the prompt never states (R1–R3, `recommendation/INVESTIGATION_KIRA.md`) | 🟡 v3/v4 proposed | Candis: adopt v4? |
 | F13 | 2026-11-17 | Kira investigation | R1 clarify criterion (SPEC §6) + R2 observation speaker = rep → prompt v4: **30/30 on dev, twice** (v2: 29/30 twice) | 🟡 Proposal, dev only | Team: run held-out once with v4 before adopting |
-| F14 | 2026-11-17 | Kira investigation | R3: clarify should be `handled_by: rep` (all 10 keys), not in prompt; failed once in 4 runs | 🟡 v5 candidate | Kira |
+| F14 | 2026-11-17 | Kira investigation | R3: clarify should be `handled_by: rep` (all 10 keys), not in prompt; failed once in 4 runs | ✅ Fixed in v5 (proposal): all clarify → rep in 2 runs | — |
 | F15 | 2026-11-17 | Kira investigation | Process: keep a list of "rules the evaluation expects" next to the prompts, and check every answer-key rule is stated in the prompt | 🟡 Proposal | Team |
+| F16 | 2026-11-17 | Kira investigation | B1: before-visit objectives returned as objects, and once **no safety result** (3 repairs in ~48 briefs) | ✅ v5 (proposal): 0 repairs in 12 briefs; repair step still backs it up | Longer term: give objectives their own evidence (spec change) |
+| F17 | 2026-11-17 | Kira investigation | v5 dev: **29/30 and 30/30**, 0 safety misses, 0 repairs. Recommended candidate for one held-out check | 🟡 Proposal | Candis: run held-out once with v5? |
+| F18 | 2026-11-17 | Kira investigation | R4: should an already-forwarded safety report also appear as an outstanding item in the before-visit brief? Prompt says note it in `safety`; answer key also wants an outstanding item (1 failure in 9 runs, safety still flagged) | ❓ Open question | Candis / team |
+| F19 | 2026-11-17 | Kira investigation | B4: `claude -p` reports `stop_reason` but the client dropped it, so truncation went undetected on the subscription backend | ✅ Fixed + test | — |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

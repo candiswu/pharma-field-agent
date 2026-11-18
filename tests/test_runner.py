@@ -203,3 +203,17 @@ def test_v4_prompt_adds_only_the_observation_speaker_rule():
     assert all(line in v4 for line in v3)
     pre3, pre4 = (ROOT / f"prompts/pre_call_{v}.md" for v in ("v3", "v4"))
     assert pre3.read_text() == pre4.read_text()
+
+
+def test_v5_prompts_add_one_rule_per_mode():
+    """Prompt v5 (Kira, Nov 17, proposal): post = v4 + clarify is the rep's (R3);
+    pre = v4 + objectives are plain strings (B1)."""
+    for mode, phrase in (
+        ("post_interaction", "its `handled_by` is `rep`"),
+        ("pre_call", "one plain sentence (a JSON string, not an object)"),
+    ):
+        v4 = (ROOT / f"prompts/{mode}_v4.md").read_text().splitlines()
+        v5 = (ROOT / f"prompts/{mode}_v5.md").read_text().splitlines()
+        added = [line for line in v5 if line not in v4]
+        assert len(added) == 1 and phrase in added[0], mode
+        assert all(line in v5 for line in v4), mode
