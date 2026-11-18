@@ -105,4 +105,5 @@ class ClaudeCodeClient:
             usage=usage,
             latency_s=latency,
             settings=self.settings,
+            stop_reason=envelope.get("stop_reason"),  # "max_tokens" = answer was cut off
         )

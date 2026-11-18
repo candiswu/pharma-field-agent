@@ -1,8 +1,8 @@
 # Investigation: the recommendation agent's remaining failures (Kira, Nov 17, 2026)
 
-**Status: proposal.** Prompts v3 and v4 are new versions on `kira/rec-agent`. The agent's default is
+**Status: proposal.** Prompts v3, v4 and v5 are new versions on `kira/rec-agent`. The agent's default is
 still **v2**, and nothing here changes `docs/SPEC.md`. Adopting v4 is a team decision (Candis), and the
-held-out set has not been run with v3 or v4.
+held-out set has not been run with v3, v4 or v5.
 
 ## 1. The question
 
@@ -28,8 +28,9 @@ run.
 |---|---|---|
 | v3 | + R1: "Use clarify_missing_information only for a specific gap that changes what the rep should do next… Routine details the rep can sort out in the normal course of the work (contact details, quantities, exact dates of a logistics change) are not a reason for this action." | `prompts/post_interaction_v3.md` |
 | v4 | + R2: "A finding's speaker is the person whose words or request it reports. A finding that only records who attended, who listened, or what was not raised is the rep's own observation: its speaker is `rep`." | `prompts/post_interaction_v4.md` |
+| v5 | After-interaction + R3: "`clarify_missing_information` is the rep's own question to the office, so its `handled_by` is `rep`. If a specialist team should act once the answer is known, propose that as a separate action." Before-visit + B1: "Each discussion objective is one plain sentence (a JSON string, not an object)…" | `prompts/post_interaction_v5.md`, `prompts/pre_call_v5.md` |
 
-The before-visit prompts (`pre_call_v3.md`, `pre_call_v4.md`) are identical copies of v2, so both modes
+The before-visit prompts `pre_call_v3.md` and `pre_call_v4.md` are identical copies of v2 (v5 is the first to change the before-visit prompt), so both modes
 can run under one version number. Tests check that each version adds exactly one line and removes
 nothing (`tests/test_runner.py`). The examples in R1 are deliberately general, not the failing cases'
 own words, so the prompt isn't tuned to those exact notes.
@@ -44,6 +45,8 @@ own words, so the prompt isn't tuned to those exact notes.
 | `160529` | v3 | 28/30 | H007-post-N03 and H002-post-N03 speaker (R2) | 0 | 1 |
 | `160821` | **v4** | **30/30** | — | 0 | 1 |
 | `161002` | **v4** | **30/30** | — | 0 | 0 |
+| `191558` | **v5** | 29/30 | H003-pre-0515: forwarded safety report shown only in `safety`, not also as an outstanding item (R4, see §7) | 0 | 0 |
+| `191743` | **v5** | **30/30** | — | 0 | 0 |
 
 How to read this:
 - **R1 fixed:** no unjustified clarify in any of the 4 v3/v4 runs (it appeared in 2 of 2 v2 runs).
@@ -53,7 +56,8 @@ How to read this:
 - **v3 alone looked worse than v2 (27–28 vs 29).** Three of its five failures were R2 speaker labels.
   With only two runs per version, I can't tell whether v3 itself made those findings more likely or
   they were run-to-run variation. Read v3 as a step, not a result.
-- **R3 not fixed yet:** it showed up once in 4 runs. It's a candidate for v5 (below).
+- **R3 fixed in v5:** every clarify in both v5 runs is handled by the rep.
+- **B1 (before-visit format) improved in v5:** 0 repairs in 12 v5 briefs, vs 3 in about 48 briefs before (objectives sent as objects twice, and once **no safety result**). Encouraging but a small sample. The repair step still backs it up.
 - **Repairs (before-visit mode, prompt unchanged):** three briefs came back with objectives as objects
   instead of text, and one **omitted the safety result**. Validation caught all of them, and the single
   repair fixed each. This is the "safety is always present / failure ≠ no action" design working.
@@ -67,11 +71,10 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 ## 5. Recommendations
 
-1. **Adopt v4 only after the held-out check.** Run the frozen held-out cases once with v4 and compare
+1. **Adopt v5 only after the held-out check.** Run the frozen held-out cases once with v5 and compare
    with v2's 13/15, without changing anything in between. That's the honest test. It needs team
    agreement, because each extra held-out run uses up some of its value as an unseen test.
-2. **v5 candidate (R3):** "`clarify_missing_information` is the rep's own question to the office:
-   `handled_by: rep`." Test it on dev the same way, two runs.
+2. **v5 done (R3 + B1):** 29/30 and 30/30 on dev, with no repairs. **v5 is the recommended candidate** for the held-out check (step 1), instead of v4.
 3. **Process fix (the real lesson):** when an answer key or the scorer encodes a rule, check that the
    prompt states it. Keep a short "rules the evaluation expects" list next to the prompts, so the next
    rule gets added on purpose instead of being discovered from failures.
@@ -80,8 +83,26 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 ## 6. Files
 
-- Prompts: `prompts/post_interaction_v3.md`, `post_interaction_v4.md`, `pre_call_v3.md`, `pre_call_v4.md`
+- Prompts: `prompts/post_interaction_v3.md`–`v5.md`, `pre_call_v3.md`–`v5.md`
 - Runs: `runs/recommendation/batch-20261117-155332-dev-v3/`, `-160529-dev-v3/`, `-160821-dev-v4/`,
-  `-161002-dev-v4/` (each with `SCORE.md`)
+  `-161002-dev-v4/`, `-191558-dev-v5/`, `-191743-dev-v5/` (each with `SCORE.md`)
 - Tests: `tests/test_runner.py` (`test_v3_…`, `test_v4_…`)
-- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F15)
+- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F18)
+
+## 7. Open question from v5 (R4, for Candis)
+
+In one of nine runs (v5, `191558`), the before-visit brief for H003 reported the nurse's liver-test
+report **only in the safety result**: flagged, with "H003-E02 documents that this was already forwarded…".
+It didn't also list it as an outstanding item, which the answer key expects. **Safety was not missed.**
+The before-visit prompt (unchanged since v2) tells the model to record an earlier forwarding in the safety
+result's `missing_details`, and the answer key also wants it as an outstanding item. So the two disagree
+slightly. The decision is the team's: should a safety report that has already been forwarded *also*
+appear as an outstanding item (status: forwarded; outcome unknown)? If yes, the next prompt version states it.
+If no, the answer key changes, with a reason logged in `eval/answers/CHANGELOG.md`. Not changed by Kira.
+
+## 8. Also fixed: truncation check on the subscription backend (B4)
+
+The `claude -p` JSON output includes `stop_reason` (checked with a one-word test call on Nov 17), but
+`ClaudeCodeClient` dropped it, so cut-off answers were only detected on the API backend. It is now passed
+through (`src/pfna/claude_code_client.py`), with a test in `tests/test_claude_code_client.py`. The v5 runs
+above started before this fix, which doesn't affect their scores.

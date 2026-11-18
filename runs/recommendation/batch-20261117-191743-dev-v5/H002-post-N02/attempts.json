@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office manager booked time with the care team for March 12 and expects about eight attendees.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The booking went through the office manager, which matches Dr. Hartley's earlier request for how care-team time should be set up.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"care team\",\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"The office manager has booked a care-team session for March 12 with about eight expected attendees. The rep can plan and prepare for this scheduled session through the office manager, as Dr. Hartley asked. The records do not show any specific topics or materials requested for the session.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The time of day and format of the March 12 session are not documented.\",\n    \"No topics or materials have been requested for the session.\",\n    \"The roles of the roughly eight expected care-team attendees are not documented.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5006,
+      "output_tokens": 1062,
+      "reported_cost_usd": 0.028176100000000003
+    },
+    "latency_s": 12.115481665998232
+  }
+]

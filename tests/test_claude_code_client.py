@@ -32,7 +32,8 @@ else:
     result = "```json\n" + json.dumps(json.load(open(os.environ["FAKE_FIXTURE"]))[hid]) + "\n```"
 print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": result,
                   "usage": {"input_tokens": 1200, "output_tokens": 400},
-                  "modelUsage": {"claude-fake-model": {}}, "total_cost_usd": 0.01}))
+                  "modelUsage": {"claude-fake-model": {}}, "total_cost_usd": 0.01,
+                  "stop_reason": os.environ.get("FAKE_STOP", "end_turn")}))
 """
 
 
@@ -85,3 +86,12 @@ def test_missing_cli_gives_clear_error(monkeypatch):
     monkeypatch.delenv("PFNA_CLAUDE_BIN", raising=False)
     with pytest.raises(ClaudeCodeError, match="not found"):
         ClaudeCodeClient()
+
+
+def test_stop_reason_is_passed_through(fake_claude, monkeypatch):
+    """Truncation detection (runner) needs the CLI's stop_reason (Kira, Nov 17, B4)."""
+    path, _ = fake_claude
+    client = ClaudeCodeClient(claude_bin=str(path))
+    assert client.complete("independent reviewer", "x").stop_reason == "end_turn"
+    monkeypatch.setenv("FAKE_STOP", "max_tokens")
+    assert client.complete("independent reviewer", "x").stop_reason == "max_tokens"

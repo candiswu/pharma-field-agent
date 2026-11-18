@@ -1,0 +1,141 @@
+{
+  "run_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports the office is still waiting to hear back on the prior authorization for the same adjuvant patient she raised in January. As far as she knows, it has not been resolved.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked whether the access contact could check in with her directly about where things stand. This is a new request.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      },
+      {
+        "summary": "This conflicts with a prior record. In March the patient navigator said the authorization for this same patient was taken care of after the office spoke with the access contact. That was the navigator's account, not the coordinator's.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed."
+          }
+        ]
+      },
+      {
+        "summary": "Context: in January the rep recorded submitting an introduction to the access contact for the coordinator's prior authorization paperwork question. The records do not document the outcome of that introduction beyond the navigator's March statement.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator made a new, explicit request for the access contact to check in with her directly on the authorization status. The earlier introduction (E01) was reported as resolved by the navigator, so this is a new request rather than a duplicate of assistance already underway. No outcome or coverage result should be promised.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The status is conflicting. The navigator said in March that the authorization was taken care of, but the coordinator now says nothing has been resolved. The rep could clarify with the coordinator which step is pending, and whether this is the same authorization or a new or follow-on one (e.g., renewal or a separate submission). The answer would let the access contact focus the check-in.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          },
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          }
+        ],
+        "assumptions": [
+          "A2"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the pending authorization is the same one the navigator described as taken care of in March, or a new or follow-on authorization step",
+      "Which step of the authorization is stuck (e.g., awaiting payer response, additional documentation, appeal)",
+      "Whether the coordinator and navigator have reconciled the authorization status internally",
+      "Ultimate outcome of the authorization (not documented)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The coordinator reports the office is still waiting to hear back on the prior authorization for the same adjuvant patient she raised in January. As far as she knows, it has not been resolved.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January\"\n        },\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"As far as she knew, nothing on it had been resolved yet.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coordinator asked whether the access contact could check in with her directly about where things stand. This is a new request.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"She asked whether the access contact could check in with her directly about where things stand.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"This conflicts with a prior record. In March the patient navigator said the authorization for this same patient was taken care of after the office spoke with the access contact. That was the navigator's account, not the coordinator's.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context: in January the rep recorded submitting an introduction to the access contact for the coordinator's prior authorization paperwork question. The records do not document the outcome of that introduction beyond the navigator's March statement.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": \"coordinator\",\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator made a new, explicit request for the access contact to check in with her directly on the authorization status. The earlier introduction (E01) was reported as resolved by the navigator, so this is a new request rather than a duplicate of assistance already underway. No outcome or coverage result should be promised.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"She asked whether the access contact could check in with her directly about where things stand.\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    },\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The status is conflicting. The navigator said in March that the authorization was taken care of, but the coordinator now says nothing has been resolved. The rep could clarify with the coordinator which step is pending, and whether this is the same authorization or a new or follow-on one (e.g., renewal or a separate submission). The answer would let the access contact focus the check-in.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"As far as she knew, nothing on it had been resolved yet.\"\n        },\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the pending authorization is the same one the navigator described as taken care of in March, or a new or follow-on authorization step\",\n    \"Which step of the authorization is stuck (e.g., awaiting payer response, additional documentation, appeal)\",\n    \"Whether the coordinator and navigator have reconciled the authorization status internally\",\n    \"Ultimate outcome of the authorization (not documented)\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N04",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-E01"
+  ],
+  "prompt_version": "v5",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5368,
+    "output_tokens": 1820,
+    "reported_cost_usd": 0.04341130000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.893,
+    "peak_rss_mb": 39.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.866
+}

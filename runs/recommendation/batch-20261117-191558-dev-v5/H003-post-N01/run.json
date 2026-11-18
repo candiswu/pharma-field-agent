@@ -1,0 +1,87 @@
+{
+  "run_id": "H003-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-02-05T18:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse asked a general question about how other practices schedule the ECG and liver function test visits early in adjuvant therapy. She is planning clinic scheduling. No specific patient was mentioned.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the monitoring section of the prescribing information. The rep also offered a medical information connection if she wants more detail. The note does not record that she accepted or that any request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Pointed her to the monitoring section of the Kisqali prescribing information."
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep addressed the nurse's general scheduling question in the visit by pointing her to the prescribing information's monitoring section. The medical information offer depended on whether she wants more detail, and the note does not record that she asked for it. If she later accepts, the rep can then submit a medical information request. This does not mean the issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the nurse wants to be connected with medical information for more detail; the note does not record her response to the offer."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse asked a general question about how other practices schedule the ECG and liver function test visits early in adjuvant therapy. She is planning clinic scheduling. No specific patient was mentioned.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep pointed the nurse to the monitoring section of the prescribing information. The rep also offered a medical information connection if she wants more detail. The note does not record that she accepted or that any request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Pointed her to the monitoring section of the Kisqali prescribing information.\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The rep addressed the nurse's general scheduling question in the visit by pointing her to the prescribing information's monitoring section. The medical information offer depended on whether she wants more detail, and the note does not record that she asked for it. If she later accepts, the rep can then submit a medical information request. This does not mean the issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse wants to be connected with medical information for more detail; the note does not record her response to the offer.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01"
+  ],
+  "prompt_version": "v5",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4973,
+    "output_tokens": 1058,
+    "reported_cost_usd": 0.0470555,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.949,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.942
+}
