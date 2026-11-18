@@ -1,0 +1,98 @@
+{
+  "run_id": "H008-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-01-20T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that a new adjuvant patient's prior authorization needs supporting paperwork from the office and asked if someone could walk her through what is usually needed.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "A new adjuvant patient's prior authorization needs supporting paperwork from the office, and she wanted to know if someone could walk her through what's usually needed."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the coordinator they would connect her with the access contact; no submission or contact is documented yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Told her I'd connect her with our access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The physician did not take part in the call.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Dr. Osei wasn't on the call."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for a walkthrough of the supporting paperwork usually needed for a prior authorization, and the rep agreed to connect her with the access contact. No record shows the connection has been made yet.",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "she wanted to know if someone could walk her through what's usually needed"
+          },
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Told her I'd connect her with our access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that a new adjuvant patient's prior authorization needs supporting paperwork from the office and asked if someone could walk her through what is usually needed.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"A new adjuvant patient's prior authorization needs supporting paperwork from the office, and she wanted to know if someone could walk her through what's usually needed.\"}]},{\"summary\":\"The rep told the coordinator they would connect her with the access contact; no submission or contact is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"Told her I'd connect her with our access contact.\"}]},{\"summary\":\"The physician did not take part in the call.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"Dr. Osei wasn't on the call.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for a walkthrough of the supporting paperwork usually needed for a prior authorization, and the rep agreed to connect her with the access contact. No record shows the connection has been made yet.\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"she wanted to know if someone could walk her through what's usually needed\"},{\"record_id\":\"H008-N01\",\"excerpt\":\"Told her I'd connect her with our access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4418,
+    "output_tokens": 616,
+    "reported_cost_usd": 0.0310323,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.796,
+    "peak_rss_mb": 37.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.789
+}

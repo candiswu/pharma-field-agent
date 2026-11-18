@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked to move the April team meeting at Summit Valley to May.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}]},{\"summary\":\"The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio, and asked for printed Kisqali prescribing information to keep on hand.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand\"}]},{\"summary\":\"The rep agreed to bring the PI to the May meeting; this is a plan, not yet a delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}]},{\"summary\":\"A separate medical information request was already submitted for Dr. Brooks's own Kisqali vs. abemaciclib question; the nurse's request is for the PI only, so it does not duplicate that request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Summit Valley team\",\"handled_by\":\"rep\",\"timing\":\"May meeting\",\"rationale\":\"The nurse asked for printed Kisqali prescribing information for the team, and the rep agreed to bring it to the May meeting.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"asked me to bring printed Kisqali prescribing information so they have copies on hand\"},{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May\",\"rationale\":\"The nurse moved the April team meeting to May. The rep can confirm the rescheduled meeting in the normal course of scheduling.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4744,
+      "output_tokens": 1464,
+      "reported_cost_usd": 0.0507396
+    },
+    "latency_s": 14.684832084007212
+  }
+]
