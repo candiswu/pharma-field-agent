@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Brief hallway greeting with Dr. Raman, who was running late; the rep recorded nothing new. The note raises no request, question or issue.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N04\",\"excerpt\":\"Brief hallway hello w/ Dr. Raman, she was running late. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note documents only a brief greeting and states 'Nothing new.' It raises nothing actionable. The earlier open items (the unnamed care team member's out-of-pocket cost question in H005-N02, and the coordinator introduction submitted in H005-E01 with its outcome unknown) are not mentioned in this note. They belong to the pre-call brief, not to this note's actions. This does not mean those items are resolved.\",\"evidence\":[{\"record_id\":\"H005-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5314,
+      "output_tokens": 433,
+      "reported_cost_usd": 0.0157136
+    },
+    "latency_s": 5.655141499999445
+  }
+]

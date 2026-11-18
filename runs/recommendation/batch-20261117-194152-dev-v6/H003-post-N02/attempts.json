@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup. The rep recorded it as beyond what the rep can discuss. The specific subgroup is not documented.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She asked a detailed question about NATALEE results in a particular patient subgroup.\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"That's beyond what I can discuss\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Okafor agreed to the rep's offer of a medical information request and asked for the response in writing. The rep offered to submit the request, but no record shows it was submitted.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_medical_follow_up\",\n      \"recipient\": \"Dr. Okafor\",\n      \"handled_by\": \"medical_information\",\n      \"timing\": null,\n      \"rationale\": \"The physician agreed to a medical information request about NATALEE subgroup results and asked for a written response. The records show only the rep's offer, not a submission. The rep should not answer the question directly; Medical Information gives the written response. The rep may want to record the physician's exact question wording in the request.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"I offered to put in a medical information request so she gets a response from the medical team.\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She agreed and asked for the response in writing.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A3\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"The specific patient subgroup and the exact wording of Dr. Okafor's NATALEE question are not documented.\",\n    \"No record confirms that the medical information request has been submitted.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5123,
+      "output_tokens": 1085,
+      "reported_cost_usd": 0.028642
+    },
+    "latency_s": 10.745263709002757
+  }
+]
