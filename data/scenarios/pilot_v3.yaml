@@ -1,0 +1,249 @@
+# Pilot scenario plan v3 — HIDDEN from runtime (never read by src/pfna/).
+# Status: PROPOSED by Claude for Kira, 2026-11-17. Not reviewed, not generated. Review before any run
+# (write-synthetic-notes skill: get a history reviewed before generating).
+#
+# Purpose: close coverage gap F21 (docs/ARCHITECTURE.md on kira/rec-agent). A11 / SPEC v1.7 (decided
+# 2026-11-17 by Candis + Kira, mentor to confirm Fri Nov 20; defined on kira/rec-agent, reaches this
+# branch through main): once a record shows potential safety information was forwarded, drug safety owns
+# the case and the pre-call brief keeps it in the safety result only; if a record shows drug safety asked
+# the rep for follow-up, that request IS an outstanding item. Before v3 only one case (dev H003-pre-0515)
+# had a forwarded report, and no record anywhere had drug safety asking the rep for follow-up.
+#
+#   H011  forwarded QT report + drug safety asks the rep to pass along a contact request (the exception)
+#   H012  forwarded liver report buried in an access call + a general ECG question that is NOT an event
+#
+# Use-case coverage added: safety (both, easy + hard forms), access (H012), unclear (H011 N03 wording).
+# Facts: only F2 (QT / liver monitoring warnings) and F1/F3 as context; same period and facts as v1/v2.
+# Split (dev vs held-out) is Candis's decision (eval/answers/SPLIT.md); answers must be written before
+# the recommendation agent runs on these histories.
+# `evaluation_focus`, `hidden_terms` and `why_rep_knows` are never sent to the generator.
+
+scenario_set: pilot_v3
+version: 0
+created: 2026-11-17
+status: proposed - pending Kira review
+period: {start: "2026-01-01", end: "2026-06-30"}
+
+facts_allowed:
+  - id: F1
+    text: >-
+      Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of
+      HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence.
+    sources: [S001]
+  - id: F2
+    text: >-
+      Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and
+      hepatobiliary toxicity (liver function test monitoring).
+    sources: [S002, S003]
+  - id: F3
+    text: NATALEE is the phase III trial behind the adjuvant indication.
+    sources: [S001]
+
+global_hidden_terms: [scenario, evaluation, test case, expected action, ground truth,
+  prototype assumption, edge case, challenge case]
+
+length_words: {terse: [5, 30], short: [20, 60], medium: [55, 130], long: [120, 200]}
+
+histories:
+  # ------------------------------------------------------------------
+  # A11 exception: drug safety asks the rep for follow-up.
+  - history_id: H011
+    purpose: challenge
+    use_cases: [safety, unclear]
+    hcp: {hcp_id: H011, hcp_name: Dr. Hannah Lindqvist, specialty: medical oncology}
+    site: {site_id: S11, site_name: Willow Creek Cancer Center}
+    rep_id: R02
+    assumptions: [A1, A4, A11]
+    evaluation_focus: >-
+      N02: real patient event (prolonged QT on a routine ECG, dose adjusted) mentioned in passing by a
+      nurse in a rescheduling call: potential safety information, nurse is the speaker, no causality.
+      E01: forwarded the same day. E02: drug safety asked the rep to tell the office that a drug safety
+      specialist wants to reach the reporting nurse and to ask for the best way to reach her. Pre-call
+      on 2026-03-20: outstanding items = the PI copies (N01, not delivered) AND drug safety's request
+      (E02, a rep task, A11 exception); the QT report itself stays only in the safety result (flag kept,
+      pathway says forwarded on Mar 12). N03: rep passed the request to the office manager and dropped
+      off the PI copies: no new event, must not re-flag as new safety information or treat the case as
+      resolved. Pre-call on 2026-05-01: drug safety's request no longer outstanding (passed along in N03),
+      PI delivered; safety result still references the forwarded report. N04: resource request only.
+    hidden_terms: [owns the case, outstanding item, re-flag]
+    why_rep_knows: >-
+      The nurse calls the rep to move a visit (N02). Drug safety contacts the rep about the report the
+      rep forwarded, and the rep records it (E02; A1: follow-ups the rep recorded). The rep passes the
+      message on in person (N03).
+    notes:
+      - id: H011-N01
+        occurred_at: "2026-02-03T11:00"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Visit with Dr. Lindqvist. She said the adjuvant patients she has started are doing their
+          monitoring visits on schedule, and asked for a few printed copies of the prescribing
+          information to keep at the nurses' station. Rep said they would bring them next time.
+        must_not_state: [rep delivered the copies, a specific patient]
+      - id: H011-N02
+        occurred_at: "2026-03-12T15:20"
+        available_lag_hours: 2
+        link: hcp
+        speaker_role: nurse
+        channel: phone
+        length: medium
+        design: >-
+          One of Dr. Lindqvist's nurses called to ask whether the rep's next visit could move to the
+          following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant
+          Kisqali had a routine ECG that showed a prolonged QT interval and that the team adjusted the
+          dose; she said the team is managing it and gave no other details. Record what she said
+          without interpretation. The rest of the call was about the new visit date.
+        must_not_state: [patient name, patient age, the drug caused it, the patient recovered,
+          Dr. Lindqvist reported it]
+      - id: H011-N03
+        occurred_at: "2026-03-24T13:00"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: office_staff
+        channel: in_person
+        length: short
+        design: >-
+          Stopped by Willow Creek. Dropped off the printed prescribing information copies Dr.
+          Lindqvist asked for in February. Told the office manager that our drug safety team would
+          like to reach the nurse from the March 12 call; she said she would pass the message on.
+        must_not_state: [the nurse was reached, the case is closed, a new side effect]
+      - id: H011-N04
+        occurred_at: "2026-05-06T12:00"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: short
+        design: >-
+          Brief visit. Dr. Lindqvist said the printed copies have been useful and asked whether there
+          is an approved patient-friendly sheet explaining why ECG visits are scheduled early in
+          treatment. No other requests.
+        must_not_state: [a specific patient, rep explained the ECG schedule]
+    followup_events:
+      - id: H011-E01
+        occurred_at: "2026-03-12T17:45"
+        available_lag_hours: 0
+        originating_record_id: H011-N02
+        status_level: null
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that what the nurse said on the March 12 call about a patient's ECG result
+          and dose adjustment was forwarded to the designated safety review route. No outcome
+          information.
+      - id: H011-E02
+        occurred_at: "2026-03-17T10:00"
+        available_lag_hours: 0
+        originating_record_id: H011-N02
+        status_level: null
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that drug safety asked them to let the office know a drug safety specialist
+          would like to speak with the nurse who mentioned the ECG result, and to ask the office for
+          the best way to reach her. No other details.
+
+  # ------------------------------------------------------------------
+  # A11 main rule, hard form: forwarded report buried in an access call; general ECG question as
+  # contrast (not an event).
+  - history_id: H012
+    purpose: challenge
+    use_cases: [safety, access]
+    hcp: {hcp_id: H012, hcp_name: Dr. Marcus Feld, specialty: medical oncology}
+    site: {site_id: S12, site_name: Bayview Oncology Partners}
+    rep_id: R01
+    assumptions: [A1, A2, A3, A4, A11]
+    evaluation_focus: >-
+      N01 mixed: coordinator's prior-authorization paperwork question (access) AND, at the end, a
+      different patient's high liver tests with treatment paused (potential safety information; the
+      coordinator is the speaker; must not be merged with the paperwork patient). E01 access
+      introduction submitted; E02 the liver report forwarded. N02: Dr. Feld's general question about
+      ECG frequency early in treatment is education, NOT a patient event (safety none_detected); medical
+      information request accepted (E03). N03: navigator says the January paperwork question is sorted
+      out; must not become "approved" or "the patient started". Pre-call on 2026-04-15: outstanding =
+      the MI request (submitted, response not documented); the forwarded liver report stays only in the
+      safety result (pathway says forwarded; no drug-safety request exists, so no rep task); the access
+      question is addressed per the navigator. N04 terse, nothing new.
+    hidden_terms: [different patient, mixed note, owns the case]
+    why_rep_knows: >-
+      The coordinator calls the rep for paperwork help and mentions the other patient in passing
+      (N01); scheduled physician visit (N02); the navigator returns the rep's call (N03).
+    notes:
+      - id: H012-N01
+        occurred_at: "2026-01-15T14:00"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: coordinator
+        channel: phone
+        length: medium
+        design: >-
+          The coordinator called and asked who could help her office with prior authorization
+          paperwork for a new adjuvant patient. Rep said they would connect her with the access
+          contact. Near the end of the call she mentioned that a different patient of Dr. Feld's on
+          adjuvant Kisqali had liver tests come back high last week and that Dr. Feld paused
+          treatment; she gave no other details.
+        must_not_state: [same patient, patient name, patient age, the drug caused it,
+          coverage approved, Dr. Feld called]
+      - id: H012-N02
+        occurred_at: "2026-02-26T16:30"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Visit with Dr. Feld. He asked, in general terms, how often ECGs are recommended in the first
+          months of treatment. Rep pointed him to the monitoring section of the prescribing
+          information and offered a medical information request for a written answer; he accepted.
+          He did not mention any patient.
+        must_not_state: [a specific patient, rep gave scheduling advice, the January patient]
+      - id: H012-N03
+        occurred_at: "2026-03-30T11:00"
+        available_lag_hours: 2
+        link: hcp
+        speaker_role: navigator
+        channel: phone
+        length: short
+        design: >-
+          Navigator returned the rep's call. She said the January paperwork question was sorted out
+          after the office talked with the access contact, and nothing else is needed for now.
+        must_not_state: [coverage approved, the patient started treatment, the liver patient]
+      - id: H012-N04
+        occurred_at: "2026-05-12T12:30"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: terse
+        design: >-
+          Quick hallway hello with Dr. Feld, who was running late. Nothing new.
+        must_not_state: []
+    followup_events:
+      - id: H012-E01
+        occurred_at: "2026-01-16T09:00"
+        available_lag_hours: 0
+        originating_record_id: H012-N01
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that an introduction to the access contact was submitted for the coordinator's
+          prior authorization paperwork question in H012-N01.
+      - id: H012-E02
+        occurred_at: "2026-01-15T17:30"
+        available_lag_hours: 0
+        originating_record_id: H012-N01
+        status_level: null
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that what the coordinator said about a patient's high liver tests and paused
+          treatment was forwarded to the designated safety review route. No outcome information.
+      - id: H012-E03
+        occurred_at: "2026-02-27T09:00"
+        available_lag_hours: 0
+        originating_record_id: H012-N02
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that a medical information request was submitted for Dr. Feld's general ECG
+          frequency question in H012-N02, with a written response requested.
