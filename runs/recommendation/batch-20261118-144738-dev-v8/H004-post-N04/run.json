@@ -1,0 +1,137 @@
+{
+  "run_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported they are still waiting on the prior authorization for the same adjuvant patient she raised in January, and as far as she knew it was not resolved.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ]
+      },
+      {
+        "summary": "This conflicts with the navigator's March report that the authorization had been taken care of after the office spoke with the access contact.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          }
+        ]
+      },
+      {
+        "summary": "The rep submitted an introduction to the access contact for this prior authorization question in January.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked whether the access contact could check in with her directly about the status.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator made a new request for the access contact to check in with her directly on the prior authorization status. An introduction was submitted in January, but this direct check-in request is new and the status is now disputed.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator says the authorization is unresolved, while the navigator said in March it was taken care of. The rep could ask the office which step is still pending so the access contact has an accurate picture.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          },
+          {
+            "record_id": "H004-N03",
+            "excerpt": "was taken care of after the office spoke with the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the prior authorization is actually still pending or was resolved, given the conflicting coordinator and navigator reports",
+      "Which step of the authorization process the coordinator is waiting on"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported they are still waiting on the prior authorization for the same adjuvant patient she raised in January, and as far as she knew it was not resolved.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January\"},{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"}]},{\"summary\":\"This conflicts with the navigator's March report that the authorization had been taken care of after the office spoke with the access contact.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"}]},{\"summary\":\"The rep submitted an introduction to the access contact for this prior authorization question in January.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question\"}]},{\"summary\":\"The coordinator asked whether the access contact could check in with her directly about the status.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator made a new request for the access contact to check in with her directly on the prior authorization status. An introduction was submitted in January, but this direct check-in request is new and the status is now disputed.\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"},{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator says the authorization is unresolved, while the navigator said in March it was taken care of. The rep could ask the office which step is still pending so the access contact has an accurate picture.\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"},{\"record_id\":\"H004-N03\",\"excerpt\":\"was taken care of after the office spoke with the access contact\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the prior authorization is actually still pending or was resolved, given the conflicting coordinator and navigator reports\",\"Which step of the authorization process the coordinator is waiting on\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N04",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-E01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4748,
+    "output_tokens": 1371,
+    "reported_cost_usd": 0.0342148,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.662,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.656
+}

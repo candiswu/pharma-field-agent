@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Feld asked a general question about how often ECGs are recommended during the first months of Kisqali treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"He had a general question about how often ECGs are recommended during the first months of Kisqali treatment.\"}]},{\"summary\":\"The rep pointed Dr. Feld to the PI monitoring section and offered to put in a medical information request for a written answer; no follow-up event shows it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer.\"}]},{\"summary\":\"Dr. Feld accepted the offer of a medical information request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"He said yes to the request.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Feld agreed to a medical information request for a written answer on ECG monitoring frequency, and no record shows it was submitted. The rep can submit it so Medical Information can provide the written response.\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"offered to put in a medical information request so he could get a written answer. He said yes to the request.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4658,
+      "output_tokens": 788,
+      "reported_cost_usd": 0.022603699999999997
+    },
+    "latency_s": 7.101850959006697
+  }
+]

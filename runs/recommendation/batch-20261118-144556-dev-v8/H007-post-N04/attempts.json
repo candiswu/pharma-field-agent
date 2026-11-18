@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez thanked the rep for the printed PI, which indicates the March request for a printed copy of the prescribing information was fulfilled.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the printed PI.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for a printed copy of the prescribing information to keep in clinic\"}]},{\"summary\":\"Dr. Vasquez stated nothing was needed today.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}]},{\"summary\":\"The rep had a brief interaction with Dr. Vasquez between patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Quick hello with Dr. Vasquez between patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records that the prior PI request was received and that the physician needed nothing today. No new request or question needs follow-up.\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4605,
+      "output_tokens": 502,
+      "reported_cost_usd": 0.031035399999999998
+    },
+    "latency_s": 5.025344415989821
+  }
+]
