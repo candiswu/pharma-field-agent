@@ -62,7 +62,7 @@ badly, but it can't move a date or change who said something without a check cat
 | `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
-| `data/scenarios/pilot_v3.yaml` | **Proposed** (Nov 17, not reviewed or generated): H011–H012, test histories for A11 (forwarded safety report; drug safety asking the rep for follow-up). Review before generating. |
+| `data/scenarios/pilot_v3.yaml` | **Approved for generation by Kira Nov 18; generated (run `20261118-091800`), human review pending**: H011–H012, test histories for A11 (forwarded safety report; drug safety asking the rep for follow-up). Review before generating. |
 
 Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 

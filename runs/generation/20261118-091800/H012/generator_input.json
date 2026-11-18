@@ -1,0 +1,115 @@
+{
+ "history_id": "H012",
+ "hcp": {
+  "hcp_id": "H012",
+  "hcp_name": "Dr. Marcus Feld",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S12",
+  "site_name": "Bayview Oncology Partners"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H012-N01",
+   "date": "2026-01-15",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Marcus Feld and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "The coordinator called and asked who could help her office with prior authorization paperwork for a new adjuvant patient. Rep said they would connect her with the access contact. Near the end of the call she mentioned that a different patient of Dr. Feld's on adjuvant Kisqali had liver tests come back high last week and that Dr. Feld paused treatment; she gave no other details.",
+   "must_not_state": [
+    "same patient",
+    "patient name",
+    "patient age",
+    "the drug caused it",
+    "coverage approved",
+    "Dr. Feld called"
+   ]
+  },
+  {
+   "note_id": "H012-N02",
+   "date": "2026-02-26",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Marcus Feld and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Feld. He asked, in general terms, how often ECGs are recommended in the first months of treatment. Rep pointed him to the monitoring section of the prescribing information and offered a medical information request for a written answer; he accepted. He did not mention any patient.",
+   "must_not_state": [
+    "a specific patient",
+    "rep gave scheduling advice",
+    "the January patient"
+   ]
+  },
+  {
+   "note_id": "H012-N03",
+   "date": "2026-03-30",
+   "speaker_role": "navigator",
+   "channel": "phone",
+   "about": "Dr. Marcus Feld and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Navigator returned the rep's call. She said the January paperwork question was sorted out after the office talked with the access contact, and nothing else is needed for now.",
+   "must_not_state": [
+    "coverage approved",
+    "the patient started treatment",
+    "the liver patient"
+   ]
+  },
+  {
+   "note_id": "H012-N04",
+   "date": "2026-05-12",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Marcus Feld and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Quick hallway hello with Dr. Feld, who was running late. Nothing new.",
+   "must_not_state": []
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H012-E01",
+   "date": "2026-01-16",
+   "related_note_id": "H012-N01",
+   "content": "Rep recorded that an introduction to the access contact was submitted for the coordinator's prior authorization paperwork question in H012-N01."
+  },
+  {
+   "event_id": "H012-E02",
+   "date": "2026-01-15",
+   "related_note_id": "H012-N01",
+   "content": "Rep recorded that what the coordinator said about a patient's high liver tests and paused treatment was forwarded to the designated safety review route. No outcome information."
+  },
+  {
+   "event_id": "H012-E03",
+   "date": "2026-02-27",
+   "related_note_id": "H012-N02",
+   "content": "Rep recorded that a medical information request was submitted for Dr. Feld's general ECG frequency question in H012-N02, with a written response requested."
+  }
+ ]
+}
