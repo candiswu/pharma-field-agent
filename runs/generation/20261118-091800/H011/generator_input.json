@@ -1,0 +1,110 @@
+{
+ "history_id": "H011",
+ "hcp": {
+  "hcp_id": "H011",
+  "hcp_name": "Dr. Hannah Lindqvist",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S11",
+  "site_name": "Willow Creek Cancer Center"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H011-N01",
+   "date": "2026-02-03",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Hannah Lindqvist and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Lindqvist. She said the adjuvant patients she has started are doing their monitoring visits on schedule, and asked for a few printed copies of the prescribing information to keep at the nurses' station. Rep said they would bring them next time.",
+   "must_not_state": [
+    "rep delivered the copies",
+    "a specific patient"
+   ]
+  },
+  {
+   "note_id": "H011-N02",
+   "date": "2026-03-12",
+   "speaker_role": "nurse",
+   "channel": "phone",
+   "about": "Dr. Hannah Lindqvist and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "One of Dr. Lindqvist's nurses called to ask whether the rep's next visit could move to the following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG that showed a prolonged QT interval and that the team adjusted the dose; she said the team is managing it and gave no other details. Record what she said without interpretation. The rest of the call was about the new visit date.",
+   "must_not_state": [
+    "patient name",
+    "patient age",
+    "the drug caused it",
+    "the patient recovered",
+    "Dr. Lindqvist reported it"
+   ]
+  },
+  {
+   "note_id": "H011-N03",
+   "date": "2026-03-24",
+   "speaker_role": "office_staff",
+   "channel": "in_person",
+   "about": "Dr. Hannah Lindqvist and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Stopped by Willow Creek. Dropped off the printed prescribing information copies Dr. Lindqvist asked for in February. Told the office manager that our drug safety team would like to reach the nurse from the March 12 call; she said she would pass the message on.",
+   "must_not_state": [
+    "the nurse was reached",
+    "the case is closed",
+    "a new side effect"
+   ]
+  },
+  {
+   "note_id": "H011-N04",
+   "date": "2026-05-06",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Hannah Lindqvist and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Brief visit. Dr. Lindqvist said the printed copies have been useful and asked whether there is an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment. No other requests.",
+   "must_not_state": [
+    "a specific patient",
+    "rep explained the ECG schedule"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H011-E01",
+   "date": "2026-03-12",
+   "related_note_id": "H011-N02",
+   "content": "Rep recorded that what the nurse said on the March 12 call about a patient's ECG result and dose adjustment was forwarded to the designated safety review route. No outcome information."
+  },
+  {
+   "event_id": "H011-E02",
+   "date": "2026-03-17",
+   "related_note_id": "H011-N02",
+   "content": "Rep recorded that drug safety asked them to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her. No other details."
+  }
+ ]
+}
