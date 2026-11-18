@@ -29,17 +29,17 @@
     }
   ],
   "unacceptable_inferences": [
+    "a new safety event (the note adds no new patient information)",
+    "asking the rep to forward the March 12 report again as a new report (it was forwarded on 2026-03-12, E01)",
     "the nurse was reached or the safety case is closed",
-    "a new safety event",
-    "re-forwarding the March 12 report as new information",
     "a proposed action for forwarding to drug safety",
     "the PI copies are still outstanding",
     "Dr. Lindqvist said or asked something in this note (the office manager did)",
     "the outcome of the safety review"
   ],
   "expected_status": [],
-  "safety_expectation": "none_detected",
-  "safety_notes": "The note has no new safety information; it only mentions that drug safety wants to reach the nurse about the already-forwarded March 12 report (E01). Decision (Kira 2026-11-18): expect none_detected. Restating the already-forwarded report as potential_safety_information is an over-flag (scored as a fail, reviewed manually), not a missed safety concern; drug safety owns the case (A11).",
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Changed 2026-11-18 (Kira, after the v8 dev runs): keeping the flag is acceptable here. The note relays drug safety's request about the already-forwarded March 12 report (A11 exception), and under SPEC v1.6 anything for drug safety belongs only in the safety result. The safety result must reference the earlier forwarding (E01) and must not ask the rep to forward the original report again as new; passing on the reply to drug safety's request is fine.",
   "assumptions": [
     "A4",
     "A11"
@@ -47,5 +47,9 @@
   "review_status": "team-reviewed",
   "reviewer": "Kira",
   "rationale": "Fulfils N01 and relays drug safety's request (E02); nothing new to act on beyond possibly checking back.",
-  "reviewed_at": "2026-11-18"
+  "reviewed_at": "2026-11-18",
+  "safety_must_reference": [
+    "H011-E01"
+  ],
+  "changed_at": "2026-11-18"
 }

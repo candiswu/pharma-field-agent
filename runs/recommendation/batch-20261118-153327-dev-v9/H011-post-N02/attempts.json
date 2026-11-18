@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"A nurse from Dr. Lindqvist's office, name not recorded, asked to move the rep's next visit to the following week, and a new date was settled on the call.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"Remainder of the call was spent settling the new visit date\"}]},{\"summary\":\"The nurse said in passing that a patient of Dr. Lindqvist's on adjuvant Kisqali had a prolonged QT interval on a routine ECG and that the team adjusted the dose.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"She said the team is managing it and gave no other details\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"the following week\",\"rationale\":\"The office asked to move the next visit to the following week, and a new date was settled. Update the call plan to match the rescheduled visit.\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); routine ECG showing a prolonged QT interval, dose adjusted by the team\",\"missing_details\":[\"patient identifiers (e.g., age, initials)\",\"reporting nurse's name and contact details\",\"date of the ECG and event onset\",\"QT values and Kisqali dose before and after the adjustment\",\"concomitant medications and relevant history\",\"event outcome\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4600,
+      "output_tokens": 1277,
+      "reported_cost_usd": 0.0457
+    },
+    "latency_s": 11.573433875004412
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "run_id": "H002-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H002",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 Dr. Hartley had no questions and asked that future care-team time be arranged through the office manager. The office manager booked a care-team session for March 12, expecting roughly eight attendees. At the 2026-03-12 session Dr. Hartley stayed for part of it, and afterward an oncology nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits.",
+    "recap_evidence": [
+      {
+        "record_id": "H002-N01",
+        "excerpt": "Asked that future time with the care team be set up through the office manager."
+      },
+      {
+        "record_id": "H002-N02",
+        "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+      },
+      {
+        "record_id": "H002-N03",
+        "excerpt": "Met with the care team. Dr. Hartley stayed for part of it."
+      },
+      {
+        "record_id": "H002-N03",
+        "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "An oncology nurse requested printed, patient-friendly starter materials on early therapy and monitoring visits; rep said they would check which approved materials are available and get back to her; not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record shows the rep checked availability, followed up, or delivered any materials; the nurse is not named.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Follow up with the oncology nurse on her request for approved, printed patient-friendly starter materials about what to expect early in therapy, including monitoring visits.",
+      "Coordinate any further care-team time through the office manager, as Dr. Hartley requested."
+    ],
+    "clarification_questions": [
+      "Did you confirm which approved patient-friendly starter materials are available, and were any provided to the nurse since March 12?",
+      "What is the name of the oncology nurse who asked for the materials, so the follow-up reaches the right person?",
+      "Is this visit with Dr. Hartley or with the care team, and was it arranged through the office manager?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 Dr. Hartley had no questions and asked that future care-team time be arranged through the office manager. The office manager booked a care-team session for March 12, expecting roughly eight attendees. At the 2026-03-12 session Dr. Hartley stayed for part of it, and afterward an oncology nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits.\",\"recap_evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits.\"}],\"outstanding_items\":[{\"description\":\"An oncology nurse requested printed, patient-friendly starter materials on early therapy and monitoring visits; rep said they would check which approved materials are available and get back to her; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record shows the rep checked availability, followed up, or delivered any materials; the nurse is not named.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"discussion_objectives\":[\"Follow up with the oncology nurse on her request for approved, printed patient-friendly starter materials about what to expect early in therapy, including monitoring visits.\",\"Coordinate any further care-team time through the office manager, as Dr. Hartley requested.\"],\"clarification_questions\":[\"Did you confirm which approved patient-friendly starter materials are available, and were any provided to the nurse since March 12?\",\"What is the name of the oncology nurse who asked for the materials, so the follow-up reaches the right person?\",\"Is this visit with Dr. Hartley or with the care team, and was it arranged through the office manager?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N01",
+    "H002-N02",
+    "H002-N03"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3461,
+    "output_tokens": 800,
+    "reported_cost_usd": 0.022519400000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.332,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.327
+}

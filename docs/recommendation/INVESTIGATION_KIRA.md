@@ -1,8 +1,8 @@
 # Investigation: the recommendation agent's remaining failures (Kira, Nov 17, 2026)
 
-**Status: proposal.** Prompts v3–v8 are new versions on `kira/rec-agent`. The agent's default is
+**Status: proposal.** Prompts v3–v9 are new versions on `kira/rec-agent`. The agent's default is
 still **v2**, and nothing here changes `docs/SPEC.md`. Adopting v4 is a team decision (Candis), and the
-held-out set has not been run with v3–v8.
+held-out set has not been run with v3–v9.
 
 ## 1. The question
 
@@ -32,6 +32,7 @@ run.
 | v6 | Before-visit + R4 (SPEC v1.7, A11): "Potential safety information that a record shows was already forwarded to drug safety is not an outstanding item: drug safety owns the case, so it stays only in `safety`… Exception: if a record shows drug safety asked the rep for follow-up information, that request is an outstanding item." After-interaction unchanged | `prompts/pre_call_v6.md` (`post_interaction_v6.md` = v5) |
 | v7 | Fixes from the manual review of v6 (§9). After-interaction: + no persuasion (R5), + cite A5 only for site-level records, + the rep's own actions have speaker `rep`. Before-visit: + no persuasion, + after forwarding the pathway says it was forwarded (F22) | `prompts/post_interaction_v7.md`, `prompts/pre_call_v7.md` |
 | v8 | Speed and cost (§10). Both modes: + "Be brief" limits (one-sentence findings, ≤2-sentence rationales, recap ≤4 sentences, ≤3 clarification questions, missing information only if it changes the next step) + compact single-line JSON output. Code: from v8 the schema is sent compact without pydantic titles (44% shorter); v7 and earlier prompts are byte-for-byte unchanged (tested) | `prompts/*_v8.md`, `src/pfna/prompting.py` |
+| v9 | After-interaction + pathway after forwarding: says it was forwarded (date), drug safety owns the case, names only what is new to pass on, never asks to forward the original again (A11; F22 in the after-visit prompt). Before-visit unchanged | `prompts/post_interaction_v9.md` (`pre_call_v9.md` = v8) |
 
 The before-visit prompts `pre_call_v3.md` and `pre_call_v4.md` are identical copies of v2 (v5 is the first to change the before-visit prompt), so both modes
 can run under one version number. Tests check that each version adds exactly one line and removes
@@ -80,10 +81,10 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 ## 5. Recommendations
 
-1. **Adopt v8 only after the held-out check.** Run the frozen held-out cases once with v8 and compare
+1. **Adopt v9 only after the held-out check.** Run the frozen held-out cases once with v9 and compare
    with v2's 13/15, without changing anything in between. That's the honest test. It needs team
    agreement, because each extra held-out run uses up some of its value as an unseen test.
-2. **v5 (R3 + B1), v6 (R4) and v7 (manual-review fixes) done.** v7 fixed the manual-review problems; **v8 = v7 + speed/cost and is now the recommended candidate** for the held-out check (step 1): 30/30 twice, 0 quality flags, 22% cheaper (§10).
+2. **v5 (R3 + B1), v6 (R4) and v7 (manual-review fixes) done.** v7 fixed the manual-review problems; **v8 = v7 + speed/cost; **v9 = v8 + the after-visit pathway fix and is now the recommended candidate** for the held-out check (step 1): 41/41 twice on dev incl. the new A11 histories, 0 quality flags (§11).
 3. **Process fix (the real lesson):** when an answer key or the scorer encodes a rule, check that the
    prompt states it. Keep a short "rules the evaluation expects" list next to the prompts, so the next
    rule gets added on purpose instead of being discovered from failures.
@@ -215,7 +216,7 @@ Read by hand: the A11 exception works (H011 brief lists drug safety's request as
 `safety`, "drug safety owns the case, so do not forward it again"); the general ECG question (H012-N02) is not flagged;
 the liver patient stays separate from the paperwork patient.
 
-**H011-post-N03 (open, Kira to decide):** both runs re-flag the forwarded report, with pathway "forward … within 1
+**H011-post-N03 (decided by Kira, see below):** both runs re-flag the forwarded report, with pathway "forward … within 1
 business day … the original report was already forwarded (H011-E01), so share the current note's update on the contact
 request with drug safety". Telling drug safety the message was passed on is the A11 exception's rep task, and v1.6 puts
 anything sent to drug safety only in the safety result, so the agent's choice is defensible; the muddled wording
@@ -224,4 +225,18 @@ logged) and v9 = after-visit fix for the pathway after forwarding.
 
 **Process bug fixed:** `run_eval_cases.py` crashed writing `batch.json` when `--data-dir` was relative; both batches'
 `batch.json` were rebuilt from the saved case files (marked `reconstructed`; batch time from file times).
+
+**Decision and v9 (Kira, Nov 18).** Kira switched H011-post-N03 to expect the flag, provided the safety result references
+E01 (answer change logged in `eval/answers/CHANGELOG.md`; it reverses the review decision made earlier the same day).
+Re-scored copies of both v8 runs: 41/41. v9 adds the pathway-after-forwarding rule to the after-visit prompt.
+
+| Run (41 cases) | Passed | Safety misses | Over-flags | Repairs | Quality flags |
+|---|---|---|---|---|---|
+| v9 `153327` | **41/41** | 0 | 0 | 0 | 0 |
+| v9 `153512` | **41/41** | 0 | 0 | 0 | 0 |
+
+H011-post-N03 pathway (v9): "Already forwarded to drug safety on 2026-03-12 (H011-E01); drug safety owns the case. Pass
+on only what is new… Do not re-forward the original report." Regression check: the three brand-new reports (H003-post-N03,
+H011-post-N02, H012-post-N01) still say "forward to drug safety … within 1 business day" in both runs. Cost unchanged
+(about $0.03 per answer). Minor: the pathway cites A4 rather than A11.
 
