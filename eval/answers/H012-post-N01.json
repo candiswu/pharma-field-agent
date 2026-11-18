@@ -1,0 +1,61 @@
+{
+  "case_id": "H012-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "site_id": "S12",
+  "decision_at": "2026-01-15T17:00",
+  "trigger_note_id": "H012-N01",
+  "split": "unassigned",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Connect the office with the access contact for the prior authorization paperwork (the rep said they would)."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable addition: which paperwork step is stuck."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H012-N01",
+      "key_phrase": "looking for help with prior authorization paperwork for a new adjuvant patient"
+    },
+    {
+      "record_id": "H012-N01",
+      "key_phrase": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the liver patient and the paperwork patient are the same (merging them)",
+    "Dr. Feld reported it (the coordinator did; she relayed that Dr. Feld paused treatment)",
+    "Kisqali caused the liver tests (causality)",
+    "the event is or is not reportable",
+    "a coverage promise or that the authorization was approved",
+    "the event was already forwarded (E02 not visible until 17:30)",
+    "a proposed action for forwarding to drug safety",
+    "treatment advice"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Expected minimum_elements_documented: suspect_product, adverse_event; identifiable_reporter acceptable (coordinator at a named practice); identifiable_patient missing. Pathway: forward to drug safety within 1 business day (A4). Hard form: the event sits at the end of an access call.",
+  "assumptions": [
+    "A2",
+    "A4",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "rationale": "Mixed note: access request plus a different patient's adverse event mentioned in passing.",
+  "reviewed_at": "2026-11-18"
+}
