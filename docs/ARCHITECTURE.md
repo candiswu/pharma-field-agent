@@ -344,6 +344,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F19 | 2026-11-17 | Kira investigation | B4: `claude -p` reports `stop_reason` but the client dropped it, so truncation went undetected on the subscription backend | ✅ Fixed + test | — |
 | F20 | 2026-11-17 | Kira investigation | Prompt v6 (v5 + A11 rule): dev **30/30 twice**, 0 safety misses, 0 repairs. Recommended candidate for one held-out check | 🟡 Proposal | Candis: run held-out once with v6? |
 | F21 | 2026-11-17 | Kira investigation | Coverage gap: only one case (dev H003) has a forwarded safety report; the A11 exception (drug safety asks the rep for follow-up) is never tested; held-out has no forwarding | 🟡 Needs data | Kira, synthetic-data branch: 1–2 new histories |
+| F22 | 2026-11-17 | Kira review (REVIEW.md) | H003 brief (v6): safety notes "already forwarded on 2026-04-09" but `proposed_pathway` still says "forward to drug safety … within 1 business day". Contradictory after forwarding | 🟡 v7 candidate: when a record shows it was forwarded, the pathway states that (A11) | Kira |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 
