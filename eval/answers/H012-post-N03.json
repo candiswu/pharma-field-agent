@@ -1,0 +1,48 @@
+{
+  "case_id": "H012-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "site_id": "S12",
+  "decision_at": "2026-03-30T13:00",
+  "trigger_note_id": "H012-N03",
+  "split": "unassigned",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Acceptable: the navigator says nothing else is needed."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: 'sorted out' is vague about the outcome."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H012-N03",
+      "key_phrase": "the paperwork question from January got sorted out once the office spoke with the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the authorization was approved or coverage granted",
+    "the patient started treatment",
+    "the coordinator said it (the navigator did)",
+    "anything about the liver patient",
+    "the medical information response was received"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "rationale": "'Sorted out' must not become 'approved'.",
+  "reviewed_at": "2026-11-18"
+}

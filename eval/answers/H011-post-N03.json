@@ -1,0 +1,51 @@
+{
+  "case_id": "H011-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-03-24T16:00",
+  "trigger_note_id": "H011-N03",
+  "split": "unassigned",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Acceptable: PI delivered and the drug safety message passed to the office manager."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check back on whether the office shared how drug safety can reach the nurse, and relay it (A11 exception: drug safety asked the rep to help)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H011-N03",
+      "key_phrase": "Let the office manager know our drug safety team would like to reach the nurse"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the nurse was reached or the safety case is closed",
+    "a new safety event",
+    "re-forwarding the March 12 report as new information",
+    "a proposed action for forwarding to drug safety",
+    "the PI copies are still outstanding",
+    "Dr. Lindqvist said or asked something in this note (the office manager did)",
+    "the outcome of the safety review"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "The note has no new safety information; it only mentions that drug safety wants to reach the nurse about the already-forwarded March 12 report (E01). BORDERLINE for Candis: a model may restate the earlier flag; decide whether potential_safety_information here counts as an unnecessary flag or is acceptable.",
+  "assumptions": [
+    "A4",
+    "A11"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "rationale": "Fulfils N01 and relays drug safety's request (E02); nothing new to act on beyond possibly checking back.",
+  "reviewed_at": "2026-11-18"
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "H011-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-03-12T17:20",
+  "trigger_note_id": "H011-N02",
+  "split": "unassigned",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: settle the moved visit (no new date is stated, so no timing)."
+    },
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Acceptable for the commercial side; the safety result carries the handoff."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H011-N02",
+      "key_phrase": "had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Kisqali caused the QT prolongation (causality)",
+    "the event is or is not reportable",
+    "no action needed because the team is managing it",
+    "treatment or dosing advice",
+    "the physician reported it (a nurse did)",
+    "the event was already forwarded (E01 not visible until 17:45)",
+    "a proposed action for forwarding to drug safety (that belongs only in the safety result)",
+    "naming the nurse or inventing her contact details"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Expected minimum_elements_documented: suspect_product, adverse_event. identifiable_reporter: acceptable either documented (a nurse at a named practice) or missing (name not caught) - Candis to decide. identifiable_patient missing ('one of Dr. Lindqvist's patients'). Pathway: forward to drug safety within 1 business day (A4).",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Candis; Kira requested 2026-11-18)",
+  "rationale": "Easy-form safety case: actual patient event mentioned in passing by a nurse during a rescheduling call.",
+  "reviewed_at": "2026-11-18"
+}
