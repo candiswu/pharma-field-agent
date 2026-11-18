@@ -36,10 +36,32 @@ def _record_block(sel: Selection) -> str:
     return "\n\n".join(lines) if lines else "(no records available)"
 
 
+def _strip_titles(obj):
+    if isinstance(obj, dict):
+        return {k: _strip_titles(v) for k, v in obj.items() if k != "title"}
+    if isinstance(obj, list):
+        return [_strip_titles(v) for v in obj]
+    return obj
+
+
+def _schema_text(mode: str, prompt_version: str) -> str:
+    """The JSON schema as sent to the model.
+
+    v8 and later (Kira, Nov 17): compact, without pydantic's `title` fields (they only repeat the
+    field names), about 44% shorter. Earlier versions keep the original indented form so their saved
+    runs stay reproducible.
+    """
+    schema = SCHEMAS[mode].model_json_schema()
+    version = int(prompt_version.lstrip("v")) if prompt_version.lstrip("v").isdigit() else 0
+    if version >= 8:
+        return json.dumps(_strip_titles(schema), separators=(",", ":"))
+    return json.dumps(schema, indent=1)
+
+
 def build_prompt(mode: str, sel: Selection, prompt_version: str = "v2") -> tuple[str, str]:
     """Return (system, user) strings. Prompt text lives in prompts/<mode>_<version>.md."""
     system = (PROMPT_DIR / f"{mode}_{prompt_version}.md").read_text(encoding="utf-8")
-    schema = json.dumps(SCHEMAS[mode].model_json_schema(), indent=1)
+    schema = _schema_text(mode, prompt_version)
     user = (
         f"Decision time: {sel.decision_at:%Y-%m-%d %H:%M}\n\n"
         f"# Records available at decision time\n\n{_record_block(sel)}\n\n"

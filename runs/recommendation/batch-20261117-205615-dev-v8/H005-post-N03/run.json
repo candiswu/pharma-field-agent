@@ -1,0 +1,109 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the right contact; this is a stated intention, and no record shows the connection has been made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk her through the support options for slow paperwork on a new adjuvant start. Connecting her with the access and reimbursement team would fulfill the rep's stated plan; no record shows this has happened.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The note does not say which paperwork step is slow (for example, prior authorization, benefits verification, or patient cost-support enrollment). That detail decides whether access/reimbursement or patient support is the right contact.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which paperwork step is delayed (e.g., prior authorization, benefits verification, cost-support enrollment), which determines the correct support team."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options\"}]},{\"summary\":\"The rep said they would connect the coordinator with the right contact; this is a stated intention, and no record shows the connection has been made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator at Cedar Hollow\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk her through the support options for slow paperwork on a new adjuvant start. Connecting her with the access and reimbursement team would fulfill the rep's stated plan; no record shows this has happened.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"asked who could walk her through the support options\"},{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":\"coordinator at Cedar Hollow\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The note does not say which paperwork step is slow (for example, prior authorization, benefits verification, or patient cost-support enrollment). That detail decides whether access/reimbursement or patient support is the right contact.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Which paperwork step is delayed (e.g., prior authorization, benefits verification, cost-support enrollment), which determines the correct support team.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4547,
+    "output_tokens": 1184,
+    "reported_cost_usd": 0.030443200000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.871,
+    "peak_rss_mb": 38.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.867
+}
