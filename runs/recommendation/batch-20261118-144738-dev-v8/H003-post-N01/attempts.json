@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked in general terms how other practices organize ECG and liver function test visits early in adjuvant therapy, to plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"}]},{\"summary\":\"The rep pointed the nurse to the monitoring section of the Kisqali prescribing information and offered a connection to medical information if she wants more detail.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The rep already answered the nurse's general scheduling question by pointing her to the prescribing information. The medical information connection was only an offer, and the records do not show that she accepted it or made a request.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the nurse wants the offered connection to medical information.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4354,
+      "output_tokens": 968,
+      "reported_cost_usd": 0.0260831
+    },
+    "latency_s": 9.73410779099504
+  }
+]

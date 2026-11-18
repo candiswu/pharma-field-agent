@@ -1,0 +1,126 @@
+{
+  "run_id": "H011-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-03-24T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off the printed PI copies that Dr. Lindqvist requested in February, which addresses that request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N03",
+            "excerpt": "dropped off the printed PI copies Dr. Lindqvist requested in February"
+          },
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station"
+          }
+        ]
+      },
+      {
+        "summary": "The rep passed drug safety's contact request to the office manager, as drug safety had asked.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N03",
+            "excerpt": "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her."
+          },
+          {
+            "record_id": "H011-E02",
+            "excerpt": "Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result"
+          }
+        ]
+      },
+      {
+        "summary": "The office manager said she would pass the message along, and the records do not document how to reach the nurse.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H011-N03",
+            "excerpt": "She said she'd pass the message along."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The PI request was fulfilled at this visit, and the safety contact relay belongs to the safety pathway, not to a commercial action. The current note raises no other request or logistics.",
+        "evidence": [
+          {
+            "record_id": "H011-N03",
+            "excerpt": "dropped off the printed PI copies Dr. Lindqvist requested in February"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N03",
+          "excerpt": "our drug safety team would like to reach the nurse from the March 12 call"
+        },
+        {
+          "record_id": "H011-N02",
+          "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+        },
+        {
+          "record_id": "H011-E01",
+          "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); routine ECG showing a prolonged QT interval, dose adjusted (reported by nurse on 2026-03-12)",
+      "missing_details": [
+        "patient identifiers (e.g., age, initials)",
+        "reporter name and contact details (nurse's name not captured; office manager will pass message along, no response documented)",
+        "event onset date and ECG values",
+        "dose before and after adjustment",
+        "event outcome",
+        "whether drug safety has reached the nurse"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); the original report was already forwarded (H011-E01), so share the current note's update on the contact request with drug safety",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the printed PI copies that Dr. Lindqvist requested in February, which addresses that request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the printed PI copies Dr. Lindqvist requested in February\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"}]},{\"summary\":\"The rep passed drug safety's contact request to the office manager, as drug safety had asked.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N03\",\"excerpt\":\"Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her.\"},{\"record_id\":\"H011-E02\",\"excerpt\":\"Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result\"}]},{\"summary\":\"The office manager said she would pass the message along, and the records do not document how to reach the nurse.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H011-N03\",\"excerpt\":\"She said she'd pass the message along.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The PI request was fulfilled at this visit, and the safety contact relay belongs to the safety pathway, not to a commercial action. The current note raises no other request or logistics.\",\"evidence\":[{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the printed PI copies Dr. Lindqvist requested in February\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N03\",\"excerpt\":\"our drug safety team would like to reach the nurse from the March 12 call\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"},{\"record_id\":\"H011-E01\",\"excerpt\":\"Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); routine ECG showing a prolonged QT interval, dose adjusted (reported by nurse on 2026-03-12)\",\"missing_details\":[\"patient identifiers (e.g., age, initials)\",\"reporter name and contact details (nurse's name not captured; office manager will pass message along, no response documented)\",\"event onset date and ECG values\",\"dose before and after adjustment\",\"event outcome\",\"whether drug safety has reached the nurse\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); the original report was already forwarded (H011-E01), so share the current note's update on the contact request with drug safety\",\"minimum_elements_documented\":[\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N03",
+    "H011-N01",
+    "H011-N02",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4830,
+    "output_tokens": 1758,
+    "reported_cost_usd": 0.042020199999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.106,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.102
+}

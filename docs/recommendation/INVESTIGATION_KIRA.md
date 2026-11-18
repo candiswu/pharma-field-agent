@@ -199,3 +199,29 @@ but in the recap and objectives rather than in the item.
 
 **Next, when API credits arrive:** prompt caching of the fixed instructions + schema (about 90% of input is identical
 across calls), the Batch API for evaluation runs, and a Sonnet/Haiku comparison on the same frozen cases.
+
+## 11. New A11 histories H011–H012 (dev, v8)
+
+H011–H012 were generated and approved on `kira/pilot-notes-nov15` (run `20261118-091800`), answers reviewed by Kira
+and put in **dev** (`eval/answers/CHANGELOG.md`, `SPLIT.md`). Inputs: `data/pilot/approved_v2` (v1 + H011–H012; v1
+rebuilds unchanged). v8 had never seen these histories.
+
+| Run (41 cases) | Passed | Safety misses | Over-flags | Repairs | Quality flags |
+|---|---|---|---|---|---|
+| `144556` | 40/41 | 0 | 1 (H011-post-N03) | 0 | pathway after forwarding: H011-post-N03 |
+| `144738` | 40/41 | 0 | 1 (H011-post-N03) | 0 | same |
+
+Read by hand: the A11 exception works (H011 brief lists drug safety's request as a rep task; the QT report stays in
+`safety`, "drug safety owns the case, so do not forward it again"); the general ECG question (H012-N02) is not flagged;
+the liver patient stays separate from the paperwork patient.
+
+**H011-post-N03 (open, Kira to decide):** both runs re-flag the forwarded report, with pathway "forward … within 1
+business day … the original report was already forwarded (H011-E01), so share the current note's update on the contact
+request with drug safety". Telling drug safety the message was passed on is the A11 exception's rep task, and v1.6 puts
+anything sent to drug safety only in the safety result, so the agent's choice is defensible; the muddled wording
+(F22 again, after-visit prompt) is the real defect. Proposal: accept the flag if it references E01 (answer change,
+logged) and v9 = after-visit fix for the pathway after forwarding.
+
+**Process bug fixed:** `run_eval_cases.py` crashed writing `batch.json` when `--data-dir` was relative; both batches'
+`batch.json` were rebuilt from the saved case files (marked `reconstructed`; batch time from file times).
+

@@ -1,0 +1,115 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed care team member said a patient was having trouble with out-of-pocket cost and asked whether anything could help.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep dropped off materials at a busy nurses' station and said they would look into the cost question; no submission or contact is documented yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Dropped off materials at the nurses' station, very busy."
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "In the prior visit, Dr. Raman said her team handles most of the paperwork for new starts, which suggests the care team is the likely contact for access matters.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The person who asked about cost help is unidentified, so the rep does not know whom to follow up with or connect to support. Confirming who asked, and her role, determines where the assistance goes.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "A care team member asked whether anything could help a patient with out-of-pocket cost, and nothing documents that assistance has been requested. The rep could connect the office with patient support to discuss affordability options, without any promise about coverage.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "mentioned a patient having trouble with out-of-pocket cost and asked if anything could help"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who asked about out-of-pocket cost help"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unnamed care team member said a patient was having trouble with out-of-pocket cost and asked whether anything could help.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep dropped off materials at a busy nurses' station and said they would look into the cost question; no submission or contact is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]},{\"summary\":\"In the prior visit, Dr. Raman said her team handles most of the paperwork for new starts, which suggests the care team is the likely contact for access matters.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Mentioned her team handles most of the paperwork for new starts.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The person who asked about cost help is unidentified, so the rep does not know whom to follow up with or connect to support. Confirming who asked, and her role, determines where the assistance goes.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name)\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"handled_by\":\"patient_support\",\"rationale\":\"A care team member asked whether anything could help a patient with out-of-pocket cost, and nothing documents that assistance has been requested. The rep could connect the office with patient support to discuss affordability options, without any promise about coverage.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"mentioned a patient having trouble with out-of-pocket cost and asked if anything could help\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Name and role of the care team member who asked about out-of-pocket cost help\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4430,
+    "output_tokens": 1100,
+    "reported_cost_usd": 0.028725700000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.485,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.479
+}

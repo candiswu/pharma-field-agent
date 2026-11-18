@@ -78,7 +78,7 @@ def main() -> int:
     if not cases:
         raise SystemExit("no matching cases")
 
-    data = Path(args.data_dir)
+    data = Path(args.data_dir).resolve()  # relative paths (e.g. data/pilot/approved_v2) work too
     notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
     batch_id = f"batch-{datetime.now():%Y%m%d-%H%M%S}-{args.split}-{args.prompt_version}"
     batch_dir = ROOT / "runs/recommendation" / batch_id
