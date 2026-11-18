@@ -4,6 +4,9 @@ This is the guide to the part of PFNA that reads a rep's field history and recom
 next. It explains what the agent does, every file involved, how to run and reproduce it, and the
 results so far.
 
+> **On branch `kira/rec-agent`:** Kira's investigation and prompt v3–v7 proposals. Candis, start with
+> [`FOR_CANDIS.md`](FOR_CANDIS.md): it lists what needs your decision (held-out run with v7, R6).
+
 Status: November 17, 2026 · branch `candis/recommendation-agent` (not yet merged into `main`) ·
 built by Candis with Claude Code · prompt **v2** is current.
 
