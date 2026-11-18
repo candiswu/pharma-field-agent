@@ -3,6 +3,8 @@
 Prepared November 14, 2026. Status: agreed product direction; implementation and domain rules still require the reviews identified below. This document is the initial context for Claude Code. It is not a validated pharmaceutical operating procedure.
 
 ### Change log
+- **v1.5.1 — 2026-11-17 (housekeeping, no decisions changed).** Docs reorganized: synthetic-data docs in `docs/synthetic_data/`, the Nov 16 meeting record in `docs/meetings/2026-11-16/`, `pilot_v2_draft.yaml` renamed `pilot_v2.yaml`, superseded generation runs moved to `archive/` folders (approved runs in `data/pilot/generated/APPROVED.md`). §11 aligned with v1.3 (Claude Code backend) and v1.5 (brand context recommended); §14 marked historical.
+- **v1.5 — 2026-11-17 (Candis, after the Nov 16 mentor meeting).** December 15 scope: **must have** both modes, held-out evaluation and a **dollar dashboard** (labeled estimate model, A10, `docs/DOLLAR_MODEL.md`); **recommended** brand and claims data (A9); trial research and HCP public-activity context (approved-publication list, no live social-media monitoring) pending a team decision; anything unfinished becomes future work. Pre-call brief kept (mentor supports it). Safety path made concrete: A4 revised (1-business-day forwarding convention, minimum case elements), A6 revised (special situations vs product complaints), both interim until the mentor confirms. A7 confirmed. New A8 (who handles each action: medical information, MSL, access & reimbursement, patient support, drug safety; no dollar value on MSL referrals). Schema: `ProposedAction.handled_by` and `SafetyScreen.minimum_elements_documented`. Sources S013–S018 added.
 - **v1.4 — 2026-11-16 (Kira, team feedback on pilot notes).** Synthetic call notes no longer mention lunches, meals, food or in-service/lunch-and-learn events: reps record the substance of an interaction, and meals go in separate CRM expense fields (assumption **A7**, open, mentor to confirm). Rule added to §8, the `write-synthetic-notes` skill, generator prompt v5, reviewer prompt v3 and a deterministic check (`MEAL` in `src/pfna_gen/checks.py`). Six approved pilot notes (H002-N01–N03, H005-N01, H007-N03, H009-N03) and their scenario designs were reworded; what each note tests is unchanged.
 - **v1.3 — 2026-11-15 (Candis).** API credits are not yet available on the account (new-account waiting period), so model calls can also run through **Claude Code headless mode (`claude -p`) on the Claude subscription** (`src/pfna/claude_code_client.py`). Same pipeline, checks and logging; backend recorded in every manifest. Differences: no temperature control and no per-call billing figures. The API backend stays for later runs and model comparisons (§10), which should not mix backends.
 - **v1.2 — 2026-11-15 (Candis).** Synthetic-data pipeline built for the Nov 16 mentor review: a **3-history pilot** (`data/scenarios/pilot_v1.yaml`: routine; general question vs. actual patient event + medical question; mixed issues, site-level note, conflicting status). Python fixes IDs, dates, speakers and links; the model writes only note prose; deterministic checks → one retry → separate reviewer call → human review log. Demo: pre-generated run plus an optional live single-history run. Output is provisional pending mentor review.
@@ -36,7 +38,9 @@ The first interface is a dashboard. It does not need a chatbot. Build the post-i
 
 First version excludes: automatic email or referral execution, email drafting, patient treatment advice, HCP targeting/ranking, fine-tuning, claims of prescribing or patient-outcome improvement, and a full ticket-management application. Acceptance of a recommendation never proves execution.
 
-Optional later extensions: manually recording actions, constrained questions about the displayed HCP history, draft messages from an appropriate content library, authorized execution integrations, brand-performance context, wider simulation periods. Add these only after evaluating the baseline.
+For December 15 (v1.5): a dollar dashboard showing estimated business impact from a labeled, adjustable model (A10) is required; synthetic brand and claims data (A9) is recommended, added as separate inputs and evaluated on the same cases with and without it.
+
+Optional later extensions: manually recording actions, constrained questions about the displayed HCP history, draft messages from an appropriate content library, authorized execution integrations, wider simulation periods. Add these only after evaluating the baseline.
 
 ## 3. Drug, geography, time, and people — agreed
 
@@ -198,11 +202,11 @@ Before expansion, demonstrate date filtering, hidden-answer exclusion, evidence 
 1. Resolve blocking domain assumptions; prepare a dated source register and provisional decision guide.
 2. Design a small coverage-driven set of histories, including ordinary, ambiguous, mixed-issue, and safety-related examples. Review before scaling.
 3. Finalize schemas from worked examples; save reviewed answers separately.
-4. Build one end-to-end post-interaction path: retrieval, Claude API call, validation, saved output, dashboard.
+4. Build one end-to-end post-interaction path: retrieval, Claude call (API or Claude Code backend, v1.3), validation, saved output, dashboard.
 5. Test and refine on development cases; add pre-call mode using the same records.
 6. Freeze the evaluation setup, run held-out tests, and compare candidate models under a capped budget.
 7. Expand histories only after generation and review checks work. Prepare a reproducible demo and mentor-facing overview.
-8. Optional brand context: evaluate the same cases with/without it. Do not assume added metrics help or reveal causes. Access rights, metric definitions, reporting lag, and incremental value require validation.
+8. Brand context (recommended for Dec 15 since v1.5; the dollar dashboard is required): evaluate the same cases with/without it. Do not assume added metrics help or reveal causes. Access rights, metric definitions, reporting lag, and incremental value require validation.
 
 Keep retrieval, model access, decision policy, validation, evaluation, and UI responsibilities distinct in code so models and extensions can change independently. This does not require a separate file or service for every function. Pin dependencies and record versions when implementing. Keep secrets outside Git; avoid uploading datasets or files without the user's requested repository workflow. The intended repository is private, under candiswu; verify the actual remote before any push.
 
@@ -217,7 +221,12 @@ Keep retrieval, model access, decision policy, validation, evaluation, and UI re
 | Category taxonomy and scenario coverage | Determines generation and scoring | Next design stage; do not inherit old labels automatically |
 | HCP count, notes per history, scenario proportions | Determines scale and diversity | After pilot coverage and budget estimate |
 | Site-only notes and ambiguous issue matching | Determines retrieval scope | Before generating those cases; retain unknown associations |
-| Do reps ever mention meals/in-services in call-note text? | Affects note realism | Interim: never (A7); ask mentor |
+| Do reps ever mention meals/in-services in call-note text? | Affects note realism | Never (A7, confirmed by Candis 2026-11-17) |
+| Real-world safety handling by a rep | Determines the safety output and evaluation | Interim A4/A6 (v1.5); mentor to confirm Friday; PV reviewer if available |
+| Who handles each action (MI, MSL, access & reimbursement) | Routing detail and dashboard counts | Interim A8; mentor to confirm |
+| Which brand data a rep sees, and its lag | Shapes synthetic brand data and pre-call context | Interim A9; mentor to confirm |
+| Price basis and value per patient for the dollar model | Dashboard dollar figures | $100,000 default, adjustable (A10); replace unverified price (S012) with a dated official price |
+| Trial research and HCP public-activity context | Realism, pre-call usefulness, compliance | Team decision pending; no live social-media monitoring at runtime |
 | Conflicting/stale status records | Affects summaries and actions | Design explicit test cases; do not silently choose a convenient status |
 | Dashboard stack and feedback capture | Affects implementation effort | Choose a simple local-first stack; execution tracking remains deferred |
 | Model availability, budget, retry limits | Controls spend and reproducibility | Verify before paid runs; no purchase assumed |
@@ -245,7 +254,7 @@ These sources informed planning. Listing them is not proof that every current pa
 - Care-coordination discussion (date eligibility needs verification): https://www.onclive.com/view/practical-care-coordination-adherence-and-toxicity-management
 - Public patient-theme leads, not medical evidence (verify dates, setting, and corroboration): https://www.reddit.com/r/breastcancer/comments/1ua3v7x/kisquali_and_side_effects/ and https://www.reddit.com/r/breastcancer/comments/1soyxi9/kisquali_for_early_stage/
 
-## 14. Instructions for Claude's first session
+## 14. Instructions for Claude's first session (historical, Nov 14; completed)
 
 Read this specification before generating data or changing code. Briefly explain the two product modes and the development-versus-runtime distinction back to Candis. Inspect existing work only to identify reusable infrastructure and preserve experiments—not to inherit old dataset assumptions. Identify contradictions or blocking questions, distinguish them from routine implementation choices, and propose the smallest next deliverable.
 
