@@ -1,8 +1,8 @@
 # Investigation: the recommendation agent's remaining failures (Kira, Nov 17, 2026)
 
-**Status: proposal.** Prompts v3–v7 are new versions on `kira/rec-agent`. The agent's default is
+**Status: proposal.** Prompts v3–v8 are new versions on `kira/rec-agent`. The agent's default is
 still **v2**, and nothing here changes `docs/SPEC.md`. Adopting v4 is a team decision (Candis), and the
-held-out set has not been run with v3–v7.
+held-out set has not been run with v3–v8.
 
 ## 1. The question
 
@@ -31,6 +31,7 @@ run.
 | v5 | After-interaction + R3: "`clarify_missing_information` is the rep's own question to the office, so its `handled_by` is `rep`. If a specialist team should act once the answer is known, propose that as a separate action." Before-visit + B1: "Each discussion objective is one plain sentence (a JSON string, not an object)…" | `prompts/post_interaction_v5.md`, `prompts/pre_call_v5.md` |
 | v6 | Before-visit + R4 (SPEC v1.7, A11): "Potential safety information that a record shows was already forwarded to drug safety is not an outstanding item: drug safety owns the case, so it stays only in `safety`… Exception: if a record shows drug safety asked the rep for follow-up information, that request is an outstanding item." After-interaction unchanged | `prompts/pre_call_v6.md` (`post_interaction_v6.md` = v5) |
 | v7 | Fixes from the manual review of v6 (§9). After-interaction: + no persuasion (R5), + cite A5 only for site-level records, + the rep's own actions have speaker `rep`. Before-visit: + no persuasion, + after forwarding the pathway says it was forwarded (F22) | `prompts/post_interaction_v7.md`, `prompts/pre_call_v7.md` |
+| v8 | Speed and cost (§10). Both modes: + "Be brief" limits (one-sentence findings, ≤2-sentence rationales, recap ≤4 sentences, ≤3 clarification questions, missing information only if it changes the next step) + compact single-line JSON output. Code: from v8 the schema is sent compact without pydantic titles (44% shorter); v7 and earlier prompts are byte-for-byte unchanged (tested) | `prompts/*_v8.md`, `src/pfna/prompting.py` |
 
 The before-visit prompts `pre_call_v3.md` and `pre_call_v4.md` are identical copies of v2 (v5 is the first to change the before-visit prompt), so both modes
 can run under one version number. Tests check that each version adds exactly one line and removes
@@ -53,6 +54,8 @@ own words, so the prompt isn't tuned to those exact notes.
 | `194328` | **v6** | **30/30** | — (scored with the v1.7 answer) | 0 | 0 |
 | `203011` | **v7** | 29/30 | H005-post-N02: affordability help labeled `provide_requested_resource` (also once in v3; answer-key question R6, §9) | 0 | 0 |
 | `203152` | **v7** | **30/30** | — | 0 | 0 |
+| `205444` | **v8** | **30/30** | — | 0 | 0 |
+| `205615` | **v8** | **30/30** | — | 0 | 0 |
 
 How to read this:
 - **R1 fixed:** no unjustified clarify in any of the 4 v3/v4 runs (it appeared in 2 of 2 v2 runs).
@@ -77,10 +80,10 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 ## 5. Recommendations
 
-1. **Adopt v7 only after the held-out check.** Run the frozen held-out cases once with v7 and compare
+1. **Adopt v8 only after the held-out check.** Run the frozen held-out cases once with v8 and compare
    with v2's 13/15, without changing anything in between. That's the honest test. It needs team
    agreement, because each extra held-out run uses up some of its value as an unseen test.
-2. **v5 (R3 + B1), v6 (R4) and v7 (manual-review fixes) done.** **v7 is the recommended candidate** for the held-out check (step 1): automatic 29/30 and 30/30, and 0 quality flags in both runs, where every earlier version had the persuasion or pathway problem in most runs.
+2. **v5 (R3 + B1), v6 (R4) and v7 (manual-review fixes) done.** v7 fixed the manual-review problems; **v8 = v7 + speed/cost and is now the recommended candidate** for the held-out check (step 1): 30/30 twice, 0 quality flags, 22% cheaper (§10).
 3. **Process fix (the real lesson):** when an answer key or the scorer encodes a rule, check that the
    prompt states it. Keep a short "rules the evaluation expects" list next to the prompts, so the next
    rule gets added on purpose instead of being discovered from failures.
@@ -91,9 +94,9 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 - Prompts: `prompts/post_interaction_v3.md`–`v6.md`, `pre_call_v3.md`–`v6.md`
 - Runs: `runs/recommendation/batch-20261117-155332-dev-v3/`, `-160529-dev-v3/`, `-160821-dev-v4/`,
-  `-161002-dev-v4/`, `-191558-dev-v5/`, `-191743-dev-v5/`, `-194152-dev-v6/`, `-194328-dev-v6/`, `-203011-dev-v7/`, `-203152-dev-v7/` (each with `SCORE.md` and `REVIEW.md`; manual review of v6 in `-194328-dev-v6/MANUAL_REVIEW.md`)
+  `-161002-dev-v4/`, `-191558-dev-v5/`, `-191743-dev-v5/`, `-194152-dev-v6/`, `-194328-dev-v6/`, `-203011-dev-v7/`, `-203152-dev-v7/`, `-205444-dev-v8/`, `-205615-dev-v8/` (each with `SCORE.md` and `REVIEW.md`; manual review of v6 in `-194328-dev-v6/MANUAL_REVIEW.md`)
 - Tests: `tests/test_runner.py` (`test_v3_…`, `test_v4_…`)
-- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F27)
+- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F28)
 
 ## 7. R4: an already-forwarded safety report in the before-visit brief (decided)
 
@@ -163,3 +166,36 @@ H005-post-N02 accept it too (handled by rep or patient support)? Not changed by 
 
 **Lesson:** a perfect automatic score is not a quality verdict. Manual review of the briefs found the most
 compliance-sensitive problem (persuasion), and it had been present since v2.
+
+## 10. Speed and cost: prompt v8
+
+**Where the tokens went (v7, 60 answers).** Response time tracks output length almost exactly (correlation 0.97).
+Output: findings 30%, proposed actions 23%, verbatim quotes 30% of all output characters, and 11% only whitespace
+(indented JSON). Input: the instructions were 49% and the JSON schema 40%; the notes and events themselves were only
+9%. So most of each call is the same fixed text.
+
+**v8 changes:** (1) "Be brief" limits in both prompts; (2) compact single-line JSON output; (3) from v8 on, the schema
+is sent compact and without pydantic's `title` fields, which only repeat field names (44% shorter). v7 and older
+prompts are rebuilt byte for byte (test `test_v7_prompt_text_is_unchanged_by_the_v8_schema_change`).
+
+| Per answer (dev, 2 runs each, 60 answers) | v7 | **v8** | Change |
+|---|---|---|---|
+| Automatic score | 29, 30 | **30, 30** | — |
+| Safety misses / repairs / quality flags | 0 / 0 / 0 | 0 / 0 / 0 | — |
+| Input tokens (mean) | 5,098 | **4,328** | **−15%** |
+| Output tokens (mean) | 1,099 | **841** | **−23%** |
+| Response time (median) | 11.2 s | **9.9 s** | −12% |
+| Cost, API-equivalent | $0.040 | **$0.031** | **−22%** |
+| 30-case batch, 4 workers | ~99 s | ~90 s | −9% |
+
+Time falls less than output length because each `claude -p` call has a fixed start-up cost. The API backend won't.
+
+**Read by hand (v8 `205615`):** H003-post-N03 safety intact (same flag, evidence and missing details). H004-post-N04
+shows both conflicting accounts. H005-post-N02 clarifies first and promises nothing. The H004 and H007 briefs have the
+right open items and no persuasion; H007 asks 2 focused questions instead of 4. What disappeared is mostly repeated
+disclaimers ("No coverage outcome is implied"); the rule is to make no promise, and none is made. Borderline: the H004
+brief merges the authorization and check-in items; the answer allows that only if the conflict is stated, which it is,
+but in the recap and objectives rather than in the item.
+
+**Next, when API credits arrive:** prompt caching of the fixed instructions + schema (about 90% of input is identical
+across calls), the Batch API for evaluation runs, and a Sonnet/Haiku comparison on the same frozen cases.

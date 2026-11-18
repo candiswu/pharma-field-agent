@@ -1,0 +1,81 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep visited Riverside, but Dr. Vasquez was in clinic all day and not available, so no discussion took place.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available"
+          }
+        ]
+      },
+      {
+        "summary": "The rep left a card with the front desk and plans to try again next month.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk. Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question or logistics issue from the office. The rep's own plan to return next month is already noted.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep visited Riverside, but Dr. Vasquez was in clinic all day and not available, so no discussion took place.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Dr. Vasquez in clinic all day, not available\"}]},{\"summary\":\"The rep left a card with the front desk and plans to try again next month.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Left card with front desk. Will try again next month.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request, question or logistics issue from the office. The rep's own plan to return next month is already noted.\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Will try again next month.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4267,
+    "output_tokens": 578,
+    "reported_cost_usd": 0.018191699999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.319,
+    "peak_rss_mb": 38.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.313
+}

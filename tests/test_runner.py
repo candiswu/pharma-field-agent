@@ -234,7 +234,11 @@ def test_v7_prompts_add_the_manual_review_fixes():
     """Prompt v7 (Kira, Nov 17, proposal): fixes from the manual review of v6 (MANUAL_REVIEW.md).
     post = v6 + no persuasion (R5), A5 scope, rep's own actions; pre = v6 + no persuasion, F22."""
     expected = {
-        "post_interaction": ["No persuasion", "Cite A5 only when", "The rep's own actions and plans"],
+        "post_interaction": [
+            "No persuasion",
+            "Cite A5 only when",
+            "The rep's own actions and plans",
+        ],
         "pre_call": ["No persuasion", "says that it was forwarded"],
     }
     for mode, phrases in expected.items():
@@ -244,3 +248,39 @@ def test_v7_prompts_add_the_manual_review_fixes():
         assert len(added) == len(phrases), mode
         assert all(any(p in a for a in added) for p in phrases), mode
         assert all(line in v7 for line in v6), mode
+
+
+def test_v7_prompt_text_is_unchanged_by_the_v8_schema_change():
+    """Reproducibility: a saved v7 run's exact prompts are rebuilt byte for byte."""
+    from pfna.prompting import build_prompt
+    from pfna.retrieval import select_records
+
+    run_dir = ROOT / "runs/recommendation/batch-20261117-203152-dev-v7/H004-post-N04"
+    saved = json.loads((run_dir / "input.json").read_text())
+    data = ROOT / "data/pilot/approved_v1"
+    sel = select_records(
+        hcp_id=saved["hcp_id"],
+        site_id=saved["site_id"],
+        decision_at=datetime.fromisoformat(saved["decision_at"]),
+        notes=load_notes(data / "notes.csv"),
+        events=load_events(data / "followup_events.csv"),
+        trigger_note_id=saved["trigger_note_id"],
+    )
+    system, user = build_prompt("post_interaction", sel, "v7")
+    assert (system, user) == (saved["system_prompt"], saved["user_prompt"])
+
+
+def test_v8_schema_is_compact_without_titles_and_complete():
+    """Prompt v8 (Kira, Nov 17, speed/cost): compact schema, no pydantic titles, same fields."""
+    from pfna.prompting import SCHEMAS, _schema_text
+
+    for mode, model in SCHEMAS.items():
+        v7, v8 = _schema_text(mode, "v7"), _schema_text(mode, "v8")
+        assert len(v8) < 0.6 * len(v7) and "\n" not in v8 and '"title"' not in v8
+        full = model.model_json_schema()
+        assert json.loads(v8)["properties"].keys() == full["properties"].keys()
+        assert json.loads(v8)["required"] == full["required"]
+    for mode in ("post_interaction", "pre_call"):
+        v7 = (ROOT / f"prompts/{mode}_v7.md").read_text()
+        v8 = (ROOT / f"prompts/{mode}_v8.md").read_text()
+        assert "Be brief" in v8 and "compact on a single line" in v8 and "Be brief" not in v7
