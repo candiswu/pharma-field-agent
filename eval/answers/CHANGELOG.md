@@ -42,3 +42,9 @@ Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in r
 | H011-post-N02 | `identifiable_reporter` counts as documented | A nurse at a named practice is enough for follow-up; consistent with H003. Missing name goes in missing_details |
 | H011-post-N03 | Safety expected `none_detected`; re-flagging the forwarded report is an over-flag | No new safety information in the note; drug safety owns the forwarded case (A11) |
 
+## 2026-11-18 — after the v8 dev runs on approved_v2 (batch-20261118-144556, -144738), Kira
+
+| Case | Change | Reason |
+|---|---|---|
+| H011-post-N03 | Safety expectation `none_detected` → `potential_safety_information`, with `safety_must_reference: [H011-E01]`; unacceptable inferences now name re-forwarding the original report as new and a new event. **Reverses the review decision made earlier the same day.** | Both v8 runs kept the flag and routed the reply to drug safety's request through the safety result. That is the A11 exception's rep task, and v1.6 allows anything for drug safety only in the safety result, so the earlier answer was too strict. The real defect (pathway wording after forwarding, F22 in the after-visit prompt) is addressed by prompt v9. Changed after seeing outputs; dev case only. |
+

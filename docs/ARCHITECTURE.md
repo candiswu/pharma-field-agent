@@ -351,6 +351,8 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F26 | 2026-11-17 | Kira + Claude | The automatic 30/30 hid compliance-relevant problems. New `scripts/quality_flags.py` (heuristic, shown in every REVIEW.md) + `scripts/render_review.py`; manual review stays part of every candidate prompt | ✅ Tooling added | Team: make manual review of briefs a standard step |
 | F27 | 2026-11-17 | v7 dev run | R6: H005-post-N02 answer key may be too narrow (affordability info as `provide_requested_resource`, accepted for H004-N01's sheet); 2 of 12 runs | ❓ Open question | Candis |
 | F28 | 2026-11-17 | Kira (option c) | Speed/cost: output length drives time (r=0.97); 91% of input is fixed instructions + schema. Prompt v8 (brevity, compact JSON) + compact schema: −15% input, −23% output, −22% cost, 30/30 twice, 0 flags | ✅ Proposal (with v7) | Caching + Batch API when API credits arrive (P2) |
+| F29 | 2026-11-18 | Kira | New A11 histories H011–H012 in dev (input set v2): v8 handled the exception on unseen data; one answer (H011-post-N03) was too strict and was changed by Kira (logged) | ✅ Done | — |
+| F30 | 2026-11-18 | v8 runs on v2 | After-visit pathway after forwarding still said "forward within 1 business day" (F22, after-visit prompt) | ✅ Fixed in v9 (proposal): 41/41 twice, 0 flags; new reports still forwarded | Candis: held-out with v9 |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

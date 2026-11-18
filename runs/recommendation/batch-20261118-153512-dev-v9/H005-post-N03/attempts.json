@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The Cedar Hollow coordinator said paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options\"}]},{\"summary\":\"The rep said they would connect the coordinator with the right contact; no record shows a referral or contact has been made yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The note does not say which paperwork step is delayed, such as prior authorization, benefits verification or enrollment. That detail decides which support team should walk the coordinator through her options.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk her through support options for slow paperwork on a new start, and the rep said they would connect her. No follow-up event shows a referral has been submitted, and no coverage outcome should be implied.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"asked who could walk her through the support options\"},{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Which paperwork step is delayed (e.g., prior authorization, benefits verification, program enrollment).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4634,
+      "output_tokens": 1122,
+      "reported_cost_usd": 0.0291872
+    },
+    "latency_s": 9.991081708998536
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "run_id": "H012-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "decision_at": "2026-01-15T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Bayview coordinator asked for help with prior authorization paperwork for a new adjuvant patient.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the office with the access contact; no record shows this has been done yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Told her I'd connect her office with our access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported that another of Dr. Feld's patients on adjuvant Kisqali had high liver tests and that Dr. Feld paused treatment.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Bayview office (coordinator)",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for prior authorization paperwork help, and the rep has only promised to connect the office with the access contact. No record shows that a request has been submitted.",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "looking for help with prior authorization paperwork for a new adjuvant patient"
+          },
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Told her I'd connect her office with our access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H012-N01",
+          "excerpt": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment"
+        },
+        {
+          "record_id": "H012-N01",
+          "excerpt": "She didn't share anything further on that patient."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); liver tests came back high, treatment paused by Dr. Feld",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials)",
+        "Specific liver test values and dates",
+        "Kisqali dose and start date",
+        "Concomitant medications and relevant history",
+        "Outcome and current status of the patient",
+        "Reporter contact details (coordinator's name)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Bayview coordinator asked for help with prior authorization paperwork for a new adjuvant patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; no record shows this has been done yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}]},{\"summary\":\"The coordinator reported that another of Dr. Feld's patients on adjuvant Kisqali had high liver tests and that Dr. Feld paused treatment.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Bayview office (coordinator)\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for prior authorization paperwork help, and the rep has only promised to connect the office with the access contact. No record shows that a request has been submitted.\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"looking for help with prior authorization paperwork for a new adjuvant patient\"},{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"},{\"record_id\":\"H012-N01\",\"excerpt\":\"She didn't share anything further on that patient.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); liver tests came back high, treatment paused by Dr. Feld\",\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials)\",\"Specific liver test values and dates\",\"Kisqali dose and start date\",\"Concomitant medications and relevant history\",\"Outcome and current status of the patient\",\"Reporter contact details (coordinator's name)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4446,
+    "output_tokens": 1222,
+    "reported_cost_usd": 0.0311668,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.439,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.434
+}
