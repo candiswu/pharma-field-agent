@@ -1,6 +1,12 @@
 # Pilot scenario plan v3 — HIDDEN from runtime (never read by src/pfna/).
-# Status: PROPOSED by Claude for Kira, 2026-11-17. Not reviewed, not generated. Review before any run
-# (write-synthetic-notes skill: get a history reviewed before generating).
+# Status: plan APPROVED by Kira 2026-11-18 for generation. Realism of rep-written AE mentions in call
+# notes and of H011-E02 (drug safety asking the rep to relay a request) researched 2026-11-18:
+#   - AE details in rep call notes: plausible. Vendors monitor call notes for AE wording (S019, S020, S023);
+#     no evidence that a "marker only" note is the norm. Mentor/PV reviewer to confirm.
+#   - H011-E02: NO source shows drug safety using a rep for follow-up; sources describe the safety function
+#     contacting the reporter directly (S022). H011 tests the A11 exception as a possible but unconfirmed
+#     case: keep it out of the held-out set until the mentor answers ASSUMPTIONS Q14 (kira/rec-agent).
+# Generated output still needs data-reviewer + human review.
 #
 # Purpose: close coverage gap F21 (docs/ARCHITECTURE.md on kira/rec-agent). A11 / SPEC v1.7 (decided
 # 2026-11-17 by Candis + Kira, mentor to confirm Fri Nov 20; defined on kira/rec-agent, reaches this
@@ -21,7 +27,7 @@
 scenario_set: pilot_v3
 version: 0
 created: 2026-11-17
-status: proposed - pending Kira review
+status: approved by Kira 2026-11-18 for generation; realism research pending
 period: {start: "2026-01-01", end: "2026-06-30"}
 
 facts_allowed:
