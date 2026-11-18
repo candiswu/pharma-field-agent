@@ -18,6 +18,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import quality_flags  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -56,7 +59,13 @@ def score_notes(batch: Path) -> dict[str, tuple[bool, str]]:
 
 
 def ev(evidence: list[dict]) -> str:
-    return "; ".join(f'{e["record_id"]}: "{e.get("excerpt") or e.get("key_phrase", "")}"' for e in evidence or []) or "—"
+    return (
+        "; ".join(
+            f'{e["record_id"]}: "{e.get("excerpt") or e.get("key_phrase", "")}"'
+            for e in evidence or []
+        )
+        or "—"
+    )
 
 
 def esc(s) -> str:
@@ -152,6 +161,9 @@ def main() -> int:
         'Fictional data. Read each output against its reference answer and the "Must NOT say" list; '
         "the automatic score can't judge wording, filler or tone.",
         "",
+    ]
+    out += quality_flags.markdown(quality_flags.flag_batch(batch)) + [
+        "",
         "| Case | Mode | Result | Safety | Score notes |",
         "|---|---|---|---|---|",
     ]
@@ -175,25 +187,26 @@ def main() -> int:
             f"{run.get('latency_s')} s"
         )
         trigger = ans.get("trigger_note_id") if ans else None
-        if trigger and trigger in recs:
+        others = [i for i in run["input_record_ids"] if i != trigger]
+        out += ["", "### What the agent read", ""]
+        if run["mode"] == "post_interaction" and trigger in recs:
             r = recs[trigger]
             out += [
+                f"**CURRENT NOTE {trigger}** ({r['date']}, speaker: {r['who']}): the note to act on",
                 "",
-                f"**Current note {trigger}** ({r['date']}, speaker: {r['who']})",
-                "",
-                f"> {r['text']}",
             ]
-        others = [i for i in run["input_record_ids"] if i != trigger]
-        if others:
+            out += [f"> {r['text']}", ""]
+            if others:
+                out += [f"Earlier records, used only as context ({len(others)}):", ""]
+        elif run["mode"] == "pre_call":
             out += [
-                "",
-                f"<details><summary>Other records the agent was given ({len(others)})</summary>",
+                f"Before-visit brief: no single current note. The agent read the whole history up to "
+                f"the decision time ({len(others)} records):",
                 "",
             ]
-            for i in others:
-                r = recs.get(i, {"kind": "?", "date": "?", "who": "?", "text": "(not found)"})
-                out.append(f"- **{i}** · {r['kind']} · {r['date']} · {r['who']}: {r['text']}")
-            out += ["", "</details>"]
+        for i in others:
+            r = recs.get(i, {"kind": "?", "date": "?", "who": "?", "text": "(not found)"})
+            out.append(f"- **{i}** · {r['kind']} · {r['date']} · {r['who']}: {r['text']}")
         out += ["", "### Agent output", ""]
         res = run.get("result")
         if not res:

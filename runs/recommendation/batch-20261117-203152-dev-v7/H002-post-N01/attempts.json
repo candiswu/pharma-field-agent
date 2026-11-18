@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Hartley said he has been discussing adjuvant options with appropriate patients. He made no specific request about this.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"He mentioned he has been discussing adjuvant options with appropriate patients.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"No questions were raised during the brief hallway interaction.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"No questions for me.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Hartley asked that future time with the care team be arranged through the office manager.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"office manager\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The physician asked that future time with the care team be scheduled through the office manager. The rep can arrange any future care-team time through that contact, as requested.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5102,
+      "output_tokens": 927,
+      "reported_cost_usd": 0.0255026
+    },
+    "latency_s": 12.471096207998926
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "run_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-03-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup; the rep judged it beyond what the rep can discuss.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "That's beyond what I can discuss"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor agreed to a medical information request and asked for the response in writing.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request. This is the rep's stated intent; no record documents that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Okafor",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited, detailed question about NATALEE subgroup results that the rep cannot address. She agreed to a medical information request and asked for a written response. Submitting it to Medical Information carries out the rep's offer. No submission is documented yet, and the rep should not discuss the content.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which specific patient subgroup Dr. Okafor asked about is not documented; Medical Information will need the exact question.",
+      "Whether the medical information request has been submitted is not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup; the rep judged it beyond what the rep can discuss.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"That's beyond what I can discuss\"}]},{\"summary\":\"Dr. Okafor agreed to a medical information request and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]},{\"summary\":\"The rep offered to submit a medical information request. This is the rep's stated intent; no record documents that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited, detailed question about NATALEE subgroup results that the rep cannot address. She agreed to a medical information request and asked for a written response. Submitting it to Medical Information carries out the rep's offer. No submission is documented yet, and the rep should not discuss the content.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Which specific patient subgroup Dr. Okafor asked about is not documented; Medical Information will need the exact question.\",\"Whether the medical information request has been submitted is not documented.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N02",
+    "H003-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5307,
+    "output_tokens": 745,
+    "reported_cost_usd": 0.0420426,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.169,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.164
+}

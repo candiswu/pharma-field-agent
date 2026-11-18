@@ -1,0 +1,111 @@
+{
+  "run_id": "H004-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-01-27T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep visited Brightwater. Dr. Ortiz was out, so the rep spoke with the coordinator. The physician did not take part in the interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator said prior authorization paperwork for a new adjuvant patient is taking longer than expected. She asked who could walk the team through the process. No submission, denial or outcome is documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked for the current patient support program information sheet to keep at the front desk.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk the team through the prior authorization process for a new adjuvant patient. The rep could connect the office with the access and reimbursement team for process support. No coverage outcome is implied, and no existing assistance for this issue is documented.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked who could walk the team through the process"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator asked for the current patient support program information sheet for the front desk. The rep can provide the approved current version directly.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Which step of the prior authorization is delayed (paperwork preparation, submission, or payer response) is not documented.",
+      "Whether the prior authorization has been submitted to the payer is unknown."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep visited Brightwater. Dr. Ortiz was out, so the rep spoke with the coordinator. The physician did not take part in the interaction.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coordinator said prior authorization paperwork for a new adjuvant patient is taking longer than expected. She asked who could walk the team through the process. No submission, denial or outcome is documented.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coordinator asked for the current patient support program information sheet to keep at the front desk.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator asked who could walk the team through the prior authorization process for a new adjuvant patient. The rep could connect the office with the access and reimbursement team for process support. No coverage outcome is implied, and no existing assistance for this issue is documented.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked who could walk the team through the process\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    },\n    {\n      \"action_type\": \"provide_requested_resource\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator asked for the current patient support program information sheet for the front desk. The rep can provide the approved current version directly.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Which step of the prior authorization is delayed (paperwork preparation, submission, or payer response) is not documented.\",\n    \"Whether the prior authorization has been submitted to the payer is unknown.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5140,
+    "output_tokens": 1036,
+    "reported_cost_usd": 0.04657700000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.524,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.518
+}
