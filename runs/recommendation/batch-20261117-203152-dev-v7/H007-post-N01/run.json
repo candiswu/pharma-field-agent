@@ -1,0 +1,81 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep visited Riverside, but Dr. Vasquez was in clinic all day and not available. No interaction with the HCP took place.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Stopped by Riverside. Dr. Vasquez in clinic all day, not available."
+          }
+        ]
+      },
+      {
+        "summary": "Rep left a card with the front desk and plans to try again next month. This is the rep's own intended plan; no follow-up has been scheduled or completed yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk. Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records an unsuccessful visit. No request, question, access issue or logistics item was raised by the HCP or office staff. The rep has already stated their own plan to return next month. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Rep visited Riverside, but Dr. Vasquez was in clinic all day and not available. No interaction with the HCP took place.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Stopped by Riverside. Dr. Vasquez in clinic all day, not available.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Rep left a card with the front desk and plans to try again next month. This is the rep's own intended plan; no follow-up has been scheduled or completed yet.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk. Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The note records an unsuccessful visit. No request, question, access issue or logistics item was raised by the HCP or office staff. The rep has already stated their own plan to return next month. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5077,
+    "output_tokens": 981,
+    "reported_cost_usd": 0.026534500000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.207,
+    "peak_rss_mb": 36.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.201
+}

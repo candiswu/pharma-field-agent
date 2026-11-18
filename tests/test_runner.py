@@ -228,3 +228,19 @@ def test_v6_prompt_adds_only_the_forwarded_safety_rule():
     assert all(line in v6 for line in v5)
     post5, post6 = (ROOT / f"prompts/post_interaction_{v}.md" for v in ("v5", "v6"))
     assert post5.read_text() == post6.read_text()
+
+
+def test_v7_prompts_add_the_manual_review_fixes():
+    """Prompt v7 (Kira, Nov 17, proposal): fixes from the manual review of v6 (MANUAL_REVIEW.md).
+    post = v6 + no persuasion (R5), A5 scope, rep's own actions; pre = v6 + no persuasion, F22."""
+    expected = {
+        "post_interaction": ["No persuasion", "Cite A5 only when", "The rep's own actions and plans"],
+        "pre_call": ["No persuasion", "says that it was forwarded"],
+    }
+    for mode, phrases in expected.items():
+        v6 = (ROOT / f"prompts/{mode}_v6.md").read_text().splitlines()
+        v7 = (ROOT / f"prompts/{mode}_v7.md").read_text().splitlines()
+        added = [line for line in v7 if line not in v6]
+        assert len(added) == len(phrases), mode
+        assert all(any(p in a for a in added) for p in phrases), mode
+        assert all(line in v7 for line in v6), mode

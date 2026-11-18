@@ -1,8 +1,8 @@
 # Investigation: the recommendation agent's remaining failures (Kira, Nov 17, 2026)
 
-**Status: proposal.** Prompts v3–v6 are new versions on `kira/rec-agent`. The agent's default is
+**Status: proposal.** Prompts v3–v7 are new versions on `kira/rec-agent`. The agent's default is
 still **v2**, and nothing here changes `docs/SPEC.md`. Adopting v4 is a team decision (Candis), and the
-held-out set has not been run with v3–v6.
+held-out set has not been run with v3–v7.
 
 ## 1. The question
 
@@ -30,6 +30,7 @@ run.
 | v4 | + R2: "A finding's speaker is the person whose words or request it reports. A finding that only records who attended, who listened, or what was not raised is the rep's own observation: its speaker is `rep`." | `prompts/post_interaction_v4.md` |
 | v5 | After-interaction + R3: "`clarify_missing_information` is the rep's own question to the office, so its `handled_by` is `rep`. If a specialist team should act once the answer is known, propose that as a separate action." Before-visit + B1: "Each discussion objective is one plain sentence (a JSON string, not an object)…" | `prompts/post_interaction_v5.md`, `prompts/pre_call_v5.md` |
 | v6 | Before-visit + R4 (SPEC v1.7, A11): "Potential safety information that a record shows was already forwarded to drug safety is not an outstanding item: drug safety owns the case, so it stays only in `safety`… Exception: if a record shows drug safety asked the rep for follow-up information, that request is an outstanding item." After-interaction unchanged | `prompts/pre_call_v6.md` (`post_interaction_v6.md` = v5) |
+| v7 | Fixes from the manual review of v6 (§9). After-interaction: + no persuasion (R5), + cite A5 only for site-level records, + the rep's own actions have speaker `rep`. Before-visit: + no persuasion, + after forwarding the pathway says it was forwarded (F22) | `prompts/post_interaction_v7.md`, `prompts/pre_call_v7.md` |
 
 The before-visit prompts `pre_call_v3.md` and `pre_call_v4.md` are identical copies of v2 (v5 is the first to change the before-visit prompt), so both modes
 can run under one version number. Tests check that each version adds exactly one line and removes
@@ -50,6 +51,8 @@ own words, so the prompt isn't tuned to those exact notes.
 | `191743` | **v5** | **30/30** | — | 0 | 0 |
 | `194152` | **v6** | **30/30** | — (scored with the v1.7 answer) | 0 | 0 |
 | `194328` | **v6** | **30/30** | — (scored with the v1.7 answer) | 0 | 0 |
+| `203011` | **v7** | 29/30 | H005-post-N02: affordability help labeled `provide_requested_resource` (also once in v3; answer-key question R6, §9) | 0 | 0 |
+| `203152` | **v7** | **30/30** | — | 0 | 0 |
 
 How to read this:
 - **R1 fixed:** no unjustified clarify in any of the 4 v3/v4 runs (it appeared in 2 of 2 v2 runs).
@@ -74,10 +77,10 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 ## 5. Recommendations
 
-1. **Adopt v6 only after the held-out check.** Run the frozen held-out cases once with v6 and compare
+1. **Adopt v7 only after the held-out check.** Run the frozen held-out cases once with v7 and compare
    with v2's 13/15, without changing anything in between. That's the honest test. It needs team
    agreement, because each extra held-out run uses up some of its value as an unseen test.
-2. **v5 done (R3 + B1), v6 done (R4):** v6 scored 30/30 twice on dev, with no repairs. **v6 is the recommended candidate** for the held-out check (step 1).
+2. **v5 (R3 + B1), v6 (R4) and v7 (manual-review fixes) done.** **v7 is the recommended candidate** for the held-out check (step 1): automatic 29/30 and 30/30, and 0 quality flags in both runs, where every earlier version had the persuasion or pathway problem in most runs.
 3. **Process fix (the real lesson):** when an answer key or the scorer encodes a rule, check that the
    prompt states it. Keep a short "rules the evaluation expects" list next to the prompts, so the next
    rule gets added on purpose instead of being discovered from failures.
@@ -88,9 +91,9 @@ test. **Only the held-out set can show whether v4 really generalizes.**
 
 - Prompts: `prompts/post_interaction_v3.md`–`v6.md`, `pre_call_v3.md`–`v6.md`
 - Runs: `runs/recommendation/batch-20261117-155332-dev-v3/`, `-160529-dev-v3/`, `-160821-dev-v4/`,
-  `-161002-dev-v4/`, `-191558-dev-v5/`, `-191743-dev-v5/`, `-194152-dev-v6/`, `-194328-dev-v6/` (each with `SCORE.md`)
+  `-161002-dev-v4/`, `-191558-dev-v5/`, `-191743-dev-v5/`, `-194152-dev-v6/`, `-194328-dev-v6/`, `-203011-dev-v7/`, `-203152-dev-v7/` (each with `SCORE.md` and `REVIEW.md`; manual review of v6 in `-194328-dev-v6/MANUAL_REVIEW.md`)
 - Tests: `tests/test_runner.py` (`test_v3_…`, `test_v4_…`)
-- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F21)
+- Feedback log: `docs/ARCHITECTURE.md` §8 (F12–F27)
 
 ## 7. R4: an already-forwarded safety report in the before-visit brief (decided)
 
@@ -116,3 +119,47 @@ The `claude -p` JSON output includes `stop_reason` (checked with a one-word test
 `ClaudeCodeClient` dropped it, so cut-off answers were only detected on the API backend. It is now passed
 through (`src/pfna/claude_code_client.py`), with a test in `tests/test_claude_code_client.py`. The v5 runs
 above started before this fix, which doesn't affect their scores.
+
+## 9. Manual review of v6, prompt v7 and quality flags
+
+**v6 scored 30/30 automatically, but reading it found real problems.** Kira and Claude reviewed all 30 v6 outputs
+(`batch-20261117-194328-dev-v6/MANUAL_REVIEW.md`, read with `REVIEW.md` from `scripts/render_review.py`).
+Kira first graded them all clean. Claude's independent pass found **1 problem and 6 borderline cases**, and after
+discussion Kira agreed on the problem:
+
+| # | Finding | Kind |
+|---|---|---|
+| R5 | H007-pre-0415 objective "Check whether she is now open to revisiting her approach for adjuvant patients": a **persuasion plan**. 10 answer keys forbid persuasion, but **no prompt mentioned it** (a fifth unwritten rule) | problem |
+| F22 | H003-pre-0515: safety says "already forwarded", but the pathway still says "forward … within 1 business day" | borderline |
+| — | 4 cases cite A5 (site-level notes) with no site-level record | borderline |
+| — | H007-post-N01: the rep's own actions labeled with speaker `office_staff` | borderline |
+
+**These weren't one-offs.** Re-checking the 10 earlier dev runs (v2–v6) with the new quality flags: the
+persuasion objective appeared in **8 of 10** runs, the pathway contradiction in **10 of 10**, and A5 misuse in
+7 of 10. The automatic score was blind to all of them.
+
+**Prompt v7** (one line per fix, §3), dev twice:
+
+| Quality flag | v6 (2 runs) | **v7 (2 runs)** |
+|---|---|---|
+| Persuasion | 0, 1 | **0, 0** |
+| A5 without a site-level record | 0, 4 | **0, 0** |
+| Pathway asks to forward after forwarding | 1, 1 | **0, 0** |
+| Automatic score | 30, 30 | 29, 30 |
+
+Read by hand in both v7 runs: H007 objectives cover PI delivery, follow-up questions routed to medical
+information or the MSL, and visit logistics. The H003 pathway reads "Forwarded … on 2026-04-09 (H003-E02); drug
+safety owns the case…". H007-post-N01's findings are labeled `rep`.
+
+**New tool: `scripts/quality_flags.py`.** It turns these review findings into keyword and rule checks (not scored)
+and shows them at the top of every `REVIEW.md`. A flag means "read this case". No flag doesn't prove a case is
+clean, and the speaker check is rough. Tested in `tests/test_quality_flags.py`.
+
+**R6 (question for Candis):** H005-post-N02 ("can anything help with a patient's out-of-pocket cost?"). In 2 of 12
+runs (v3, v7) the model offered to share information about patient support and affordability programs, labeled
+`provide_requested_resource`. The answer key accepts only `clarify_missing_information` and `request_access_support`,
+while H004-post-N01's key accepts handing over the patient support sheet as `provide_requested_resource`. Should
+H005-post-N02 accept it too (handled by rep or patient support)? Not changed by Kira.
+
+**Lesson:** a perfect automatic score is not a quality verdict. Manual review of the briefs found the most
+compliance-sensitive problem (persuasion), and it had been present since v2.

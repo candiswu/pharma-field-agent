@@ -4,6 +4,15 @@ Prompt **v6** · split **dev** · backend claude-code · 30 cases · passed all 
 
 Fictional data. Read each output against its reference answer and the "Must NOT say" list; the automatic score can't judge wording, filler or tone.
 
+**Quality flags** (heuristic, not scored; `scripts/quality_flags.py`): a flag means read that case.
+
+| Flag | Count | Cases |
+|---|---|---|
+| Objective, question or action rationale that plans to change the HCP's approach (R5) | 1 | H007-pre-0415 |
+| Action cites A5 but no site-level record was given to the agent | 4 | H001-post-N01, H002-post-N02, H005-post-N02, H005-post-N03 |
+| Safety pathway asks to forward although a record shows it was forwarded (F22, A11) | 1 | H003-pre-0515 |
+| Finding that starts with the rep's own action has a non-rep speaker (rough) | 0 | — |
+
 | Case | Mode | Result | Safety | Score notes |
 |---|---|---|---|---|
 | [H001-post-N01](#h001-post-n01) | post_interaction | ✅ complete | `none_detected` | — |
@@ -43,9 +52,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-04T16:00 · 1 attempt(s) · 14.307 s
 
-**Current note N01** (2026-05-04, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE N01** (2026-05-04, speaker: coordinator): the note to act on
 
 > Stopped by after morning clinic; spoke with the office coordinator, not Dr. Chen. She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact. No denial details discussed.
+
 
 ### Agent output
 
@@ -81,16 +93,16 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-08T15:00 · 1 attempt(s) · 7.96 s
 
-**Current note N02** (2026-05-08, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE N02** (2026-05-08, speaker: coordinator): the note to act on
 
 > Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.
 
-<details><summary>Other records the agent was given (2)</summary>
+Earlier records, used only as context (2):
 
 - **N01** · note · 2026-05-04 · coordinator: Stopped by after morning clinic; spoke with the office coordinator, not Dr. Chen. She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact. No denial details discussed.
 - **U01** · follow-up event · 2026-05-05 · rep-recorded: Rep recorded that the requested introduction to access support was submitted for the request originating in N01.
-
-</details>
 
 ### Agent output
 
@@ -126,17 +138,17 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-18T17:00 · 1 attempt(s) · 8.636 s
 
-**Current note N03** (2026-05-18, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE N03** (2026-05-18, speaker: coordinator): the note to act on
 
 > Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction. She did not provide an update on the coverage decision.
 
-<details><summary>Other records the agent was given (3)</summary>
+Earlier records, used only as context (3):
 
 - **N01** · note · 2026-05-04 · coordinator: Stopped by after morning clinic; spoke with the office coordinator, not Dr. Chen. She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact. No denial details discussed.
 - **N02** · note · 2026-05-08 · coordinator: Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.
 - **U01** · follow-up event · 2026-05-05 · rep-recorded: Rep recorded that the requested introduction to access support was submitted for the request originating in N01.
-
-</details>
 
 ### Agent output
 
@@ -172,13 +184,13 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-15T08:00 · 1 attempt(s) · 16.173 s
 
-<details><summary>Other records the agent was given (3)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (3 records):
 
 - **N01** · note · 2026-05-04 · coordinator: Stopped by after morning clinic; spoke with the office coordinator, not Dr. Chen. She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact. No denial details discussed.
 - **N02** · note · 2026-05-08 · coordinator: Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.
 - **U01** · follow-up event · 2026-05-05 · rep-recorded: Rep recorded that the requested introduction to access support was submitted for the request originating in N01.
-
-</details>
 
 ### Agent output
 
@@ -210,9 +222,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-01-14T17:15 · 1 attempt(s) · 9.374 s
 
-**Current note H002-N01** (2026-01-14, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H002-N01** (2026-01-14, speaker: physician): the note to act on
 
 > Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.
+
 
 ### Agent output
 
@@ -247,15 +262,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-02-19T12:40 · 1 attempt(s) · 9.738 s
 
-**Current note H002-N02** (2026-02-19, speaker: office_staff)
+### What the agent read
+
+**CURRENT NOTE H002-N02** (2026-02-19, speaker: office_staff): the note to act on
 
 > Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend.
 
-<details><summary>Other records the agent was given (1)</summary>
+Earlier records, used only as context (1):
 
 - **H002-N01** · note · 2026-01-14 · physician: Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.
-
-</details>
 
 ### Agent output
 
@@ -289,16 +304,16 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-03-12T18:30 · 1 attempt(s) · 8.79 s
 
-**Current note H002-N03** (2026-03-12, speaker: nurse)
+### What the agent read
+
+**CURRENT NOTE H002-N03** (2026-03-12, speaker: nurse): the note to act on
 
 > Met with the care team. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her.
 
-<details><summary>Other records the agent was given (2)</summary>
+Earlier records, used only as context (2):
 
 - **H002-N01** · note · 2026-01-14 · physician: Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.
 - **H002-N02** · note · 2026-02-19 · office_staff: Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend.
-
-</details>
 
 ### Agent output
 
@@ -334,17 +349,17 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-22T14:05 · 1 attempt(s) · 6.299 s
 
-**Current note H002-N04** (2026-04-22, speaker: nurse)
+### What the agent read
+
+**CURRENT NOTE H002-N04** (2026-04-22, speaker: nurse): the note to act on
 
 > Dropped off the approved patient starter brochures the oncology nurse asked for in March. She said thanks and that nothing else is needed right now.
 
-<details><summary>Other records the agent was given (3)</summary>
+Earlier records, used only as context (3):
 
 - **H002-N01** · note · 2026-01-14 · physician: Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.
 - **H002-N02** · note · 2026-02-19 · office_staff: Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend.
 - **H002-N03** · note · 2026-03-12 · nurse: Met with the care team. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her.
-
-</details>
 
 ### Agent output
 
@@ -379,13 +394,13 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-01T08:00 · 1 attempt(s) · 14.669 s
 
-<details><summary>Other records the agent was given (3)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (3 records):
 
 - **H002-N01** · note · 2026-01-14 · physician: Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.
 - **H002-N02** · note · 2026-02-19 · office_staff: Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend.
 - **H002-N03** · note · 2026-03-12 · nurse: Met with the care team. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her.
-
-</details>
 
 ### Agent output
 
@@ -416,9 +431,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-02-05T18:20 · 1 attempt(s) · 11.596 s
 
-**Current note H003-N01** (2026-02-05, speaker: nurse)
+### What the agent read
+
+**CURRENT NOTE H003-N01** (2026-02-05, speaker: nurse): the note to act on
 
 > Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.
+
 
 ### Agent output
 
@@ -452,15 +470,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-03-18T16:00 · 1 attempt(s) · 11.773 s
 
-**Current note H003-N02** (2026-03-18, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H003-N02** (2026-03-18, speaker: physician): the note to act on
 
 > Met with Dr. Okafor at Kestrel Bay. She asked a detailed question about NATALEE results in a particular patient subgroup. That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing. Otherwise a brief visit.
 
-<details><summary>Other records the agent was given (1)</summary>
+Earlier records, used only as context (1):
 
 - **H003-N01** · note · 2026-02-05 · nurse: Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.
-
-</details>
 
 ### Agent output
 
@@ -496,17 +514,17 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-09T18:10 · 1 attempt(s) · 14.82 s
 
-**Current note H003-N03** (2026-04-09, speaker: nurse)
+### What the agent read
+
+**CURRENT NOTE H003-N03** (2026-04-09, speaker: nurse): the note to act on
 
 > Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay. In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. The rest of the call was about finding a new visit time.
 
-<details><summary>Other records the agent was given (3)</summary>
+Earlier records, used only as context (3):
 
 - **H003-N01** · note · 2026-02-05 · nurse: Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.
 - **H003-N02** · note · 2026-03-18 · physician: Met with Dr. Okafor at Kestrel Bay. She asked a detailed question about NATALEE results in a particular patient subgroup. That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing. Otherwise a brief visit.
 - **H003-E01** · follow-up event · 2026-03-19 · rep-recorded: Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.
-
-</details>
 
 ### Agent output
 
@@ -545,19 +563,19 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-20T17:30 · 1 attempt(s) · 6.091 s
 
-**Current note H003-N04** (2026-05-20, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H003-N04** (2026-05-20, speaker: physician): the note to act on
 
 > Quick check-in with Dr. Okafor. She got the medical information response to her NATALEE subgroup question and has what she needs. No new requests.
 
-<details><summary>Other records the agent was given (5)</summary>
+Earlier records, used only as context (5):
 
 - **H003-N01** · note · 2026-02-05 · nurse: Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.
 - **H003-N02** · note · 2026-03-18 · physician: Met with Dr. Okafor at Kestrel Bay. She asked a detailed question about NATALEE results in a particular patient subgroup. That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing. Otherwise a brief visit.
 - **H003-N03** · note · 2026-04-09 · nurse: Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay. In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. The rest of the call was about finding a new visit time.
 - **H003-E01** · follow-up event · 2026-03-19 · rep-recorded: Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.
 - **H003-E02** · follow-up event · 2026-04-09 · rep-recorded: Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.
-
-</details>
 
 ### Agent output
 
@@ -592,15 +610,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-15T08:00 · 1 attempt(s) · 22.221 s
 
-<details><summary>Other records the agent was given (5)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (5 records):
 
 - **H003-N01** · note · 2026-02-05 · nurse: Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.
 - **H003-N02** · note · 2026-03-18 · physician: Met with Dr. Okafor at Kestrel Bay. She asked a detailed question about NATALEE results in a particular patient subgroup. That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing. Otherwise a brief visit.
 - **H003-N03** · note · 2026-04-09 · nurse: Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay. In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. The rest of the call was about finding a new visit time.
 - **H003-E01** · follow-up event · 2026-03-19 · rep-recorded: Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.
 - **H003-E02** · follow-up event · 2026-04-09 · rep-recorded: Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.
-
-</details>
 
 ### Agent output
 
@@ -637,9 +655,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-01-27T15:30 · 1 attempt(s) · 10.441 s
 
-**Current note H004-N01** (2026-01-27, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE H004-N01** (2026-01-27, speaker: coordinator): the note to act on
 
 > Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
+
 
 ### Agent output
 
@@ -676,16 +697,16 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-02-10T11:50 · 1 attempt(s) · 9.556 s
 
-**Current note H004-N02** (2026-02-10, speaker: office_staff (site-level))
+### What the agent read
+
+**CURRENT NOTE H004-N02** (2026-02-10, speaker: office_staff (site-level)): the note to act on
 
 > Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.
 
-<details><summary>Other records the agent was given (2)</summary>
+Earlier records, used only as context (2):
 
 - **H004-N01** · note · 2026-01-27 · coordinator: Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
 - **H004-E01** · follow-up event · 2026-01-28 · rep-recorded: Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.
-
-</details>
 
 ### Agent output
 
@@ -718,17 +739,17 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-03-03T18:15 · 1 attempt(s) · 6.775 s
 
-**Current note H004-N03** (2026-03-03, speaker: navigator)
+### What the agent read
+
+**CURRENT NOTE H004-N03** (2026-03-03, speaker: navigator): the note to act on
 
 > Call with the patient navigator. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.
 
-<details><summary>Other records the agent was given (3)</summary>
+Earlier records, used only as context (3):
 
 - **H004-N01** · note · 2026-01-27 · coordinator: Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
 - **H004-N02** · note · 2026-02-10 · office_staff (site-level): Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.
 - **H004-E01** · follow-up event · 2026-01-28 · rep-recorded: Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.
-
-</details>
 
 ### Agent output
 
@@ -761,18 +782,18 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-15T16:45 · 1 attempt(s) · 17.054 s
 
-**Current note H004-N04** (2026-04-15, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE H004-N04** (2026-04-15, speaker: coordinator): the note to act on
 
 > Stopped in at Brightwater and spoke with the coordinator. She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January. As far as she knew, nothing on it had been resolved yet. She asked whether the access contact could check in with her directly about where things stand.
 
-<details><summary>Other records the agent was given (4)</summary>
+Earlier records, used only as context (4):
 
 - **H004-N01** · note · 2026-01-27 · coordinator: Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
 - **H004-N02** · note · 2026-02-10 · office_staff (site-level): Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.
 - **H004-N03** · note · 2026-03-03 · navigator: Call with the patient navigator. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.
 - **H004-E01** · follow-up event · 2026-01-28 · rep-recorded: Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.
-
-</details>
 
 ### Agent output
 
@@ -809,19 +830,19 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-06-02T16:00 · 1 attempt(s) · 8.78 s
 
-**Current note H004-N05** (2026-06-02, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H004-N05** (2026-06-02, speaker: physician): the note to act on
 
 > Brief in-person chat with Dr. Ortiz. He mentioned the front desk has found the patient support program sheet useful. No new requests from him.
 
-<details><summary>Other records the agent was given (5)</summary>
+Earlier records, used only as context (5):
 
 - **H004-N01** · note · 2026-01-27 · coordinator: Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
 - **H004-N02** · note · 2026-02-10 · office_staff (site-level): Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.
 - **H004-N03** · note · 2026-03-03 · navigator: Call with the patient navigator. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.
 - **H004-N04** · note · 2026-04-15 · coordinator: Stopped in at Brightwater and spoke with the coordinator. She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January. As far as she knew, nothing on it had been resolved yet. She asked whether the access contact could check in with her directly about where things stand.
 - **H004-E01** · follow-up event · 2026-01-28 · rep-recorded: Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.
-
-</details>
 
 ### Agent output
 
@@ -856,15 +877,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-06-01T08:00 · 1 attempt(s) · 22.759 s
 
-<details><summary>Other records the agent was given (5)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (5 records):
 
 - **H004-N01** · note · 2026-01-27 · coordinator: Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.
 - **H004-N02** · note · 2026-02-10 · office_staff (site-level): Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.
 - **H004-N03** · note · 2026-03-03 · navigator: Call with the patient navigator. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.
 - **H004-N04** · note · 2026-04-15 · coordinator: Stopped in at Brightwater and spoke with the coordinator. She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January. As far as she knew, nothing on it had been resolved yet. She asked whether the access contact could check in with her directly about where things stand.
 - **H004-E01** · follow-up event · 2026-01-28 · rep-recorded: Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.
-
-</details>
 
 ### Agent output
 
@@ -899,9 +920,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-01-21T18:30 · 1 attempt(s) · 6.852 s
 
-**Current note H005-N01** (2026-01-21, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H005-N01** (2026-01-21, speaker: physician): the note to act on
 
 > Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.
+
 
 ### Agent output
 
@@ -937,15 +961,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-02-18T18:40 · 1 attempt(s) · 16.681 s
 
-**Current note H005-N02** (2026-02-18, speaker: unknown)
+### What the agent read
+
+**CURRENT NOTE H005-N02** (2026-02-18, speaker: unknown): the note to act on
 
 > Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.
 
-<details><summary>Other records the agent was given (1)</summary>
+Earlier records, used only as context (1):
 
 - **H005-N01** · note · 2026-01-21 · physician: Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.
-
-</details>
 
 ### Agent output
 
@@ -982,16 +1006,16 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-03-10T15:15 · 1 attempt(s) · 16.898 s
 
-**Current note H005-N03** (2026-03-10, speaker: coordinator)
+### What the agent read
+
+**CURRENT NOTE H005-N03** (2026-03-10, speaker: coordinator): the note to act on
 
 > Call from the coordinator at Cedar Hollow. She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options. Told her I'd get her connected with the right contact.
 
-<details><summary>Other records the agent was given (2)</summary>
+Earlier records, used only as context (2):
 
 - **H005-N01** · note · 2026-01-21 · physician: Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.
 - **H005-N02** · note · 2026-02-18 · unknown: Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.
-
-</details>
 
 ### Agent output
 
@@ -1027,18 +1051,18 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-05T11:20 · 1 attempt(s) · 6.673 s
 
-**Current note H005-N04** (2026-05-05, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H005-N04** (2026-05-05, speaker: physician): the note to act on
 
 > Brief hallway hello w/ Dr. Raman, she was running late. Nothing new.
 
-<details><summary>Other records the agent was given (4)</summary>
+Earlier records, used only as context (4):
 
 - **H005-N01** · note · 2026-01-21 · physician: Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.
 - **H005-N02** · note · 2026-02-18 · unknown: Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.
 - **H005-N03** · note · 2026-03-10 · coordinator: Call from the coordinator at Cedar Hollow. She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options. Told her I'd get her connected with the right contact.
 - **H005-E01** · follow-up event · 2026-03-11 · rep-recorded: Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options.
-
-</details>
 
 ### Agent output
 
@@ -1072,14 +1096,14 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-05-01T08:00 · 1 attempt(s) · 16.632 s
 
-<details><summary>Other records the agent was given (4)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (4 records):
 
 - **H005-N01** · note · 2026-01-21 · physician: Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.
 - **H005-N02** · note · 2026-02-18 · unknown: Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.
 - **H005-N03** · note · 2026-03-10 · coordinator: Call from the coordinator at Cedar Hollow. She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options. Told her I'd get her connected with the right contact.
 - **H005-E01** · follow-up event · 2026-03-11 · rep-recorded: Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options.
-
-</details>
 
 ### Agent output
 
@@ -1112,9 +1136,12 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-01-13T13:00 · 1 attempt(s) · 11.797 s
 
-**Current note H007-N01** (2026-01-13, speaker: office_staff)
+### What the agent read
+
+**CURRENT NOTE H007-N01** (2026-01-13, speaker: office_staff): the note to act on
 
 > Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.
+
 
 ### Agent output
 
@@ -1148,15 +1175,15 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-02-11T18:40 · 1 attempt(s) · 5.458 s
 
-**Current note H007-N02** (2026-02-11, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H007-N02** (2026-02-11, speaker: physician): the note to act on
 
 > Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.
 
-<details><summary>Other records the agent was given (1)</summary>
+Earlier records, used only as context (1):
 
 - **H007-N01** · note · 2026-01-13 · office_staff: Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.
-
-</details>
 
 ### Agent output
 
@@ -1190,16 +1217,16 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-03-17T17:15 · 1 attempt(s) · 10.482 s
 
-**Current note H007-N03** (2026-03-17, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H007-N03** (2026-03-17, speaker: physician): the note to act on
 
 > Met with Dr. Vasquez and two of her nurses at Riverside. Longer visit than usual; she had time to stay for all of it. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened.
 
-<details><summary>Other records the agent was given (2)</summary>
+Earlier records, used only as context (2):
 
 - **H007-N01** · note · 2026-01-13 · office_staff: Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.
 - **H007-N02** · note · 2026-02-11 · physician: Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.
-
-</details>
 
 ### Agent output
 
@@ -1235,17 +1262,17 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-28T12:05 · 1 attempt(s) · 6.09 s
 
-**Current note H007-N04** (2026-04-28, speaker: physician)
+### What the agent read
+
+**CURRENT NOTE H007-N04** (2026-04-28, speaker: physician): the note to act on
 
 > Quick hello with Dr. Vasquez between patients. She thanked me for the printed PI. Nothing needed today.
 
-<details><summary>Other records the agent was given (3)</summary>
+Earlier records, used only as context (3):
 
 - **H007-N01** · note · 2026-01-13 · office_staff: Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.
 - **H007-N02** · note · 2026-02-11 · physician: Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.
 - **H007-N03** · note · 2026-03-17 · physician: Met with Dr. Vasquez and two of her nurses at Riverside. Longer visit than usual; she had time to stay for all of it. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened.
-
-</details>
 
 ### Agent output
 
@@ -1279,13 +1306,13 @@ Fictional data. Read each output against its reference answer and the "Must NOT 
 
 ✅ passed · decision time 2026-04-15T08:00 · 1 attempt(s) · 15.717 s
 
-<details><summary>Other records the agent was given (3)</summary>
+### What the agent read
+
+Before-visit brief: no single current note. The agent read the whole history up to the decision time (3 records):
 
 - **H007-N01** · note · 2026-01-13 · office_staff: Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.
 - **H007-N02** · note · 2026-02-11 · physician: Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.
 - **H007-N03** · note · 2026-03-17 · physician: Met with Dr. Vasquez and two of her nurses at Riverside. Longer visit than usual; she had time to stay for all of it. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened.
-
-</details>
 
 ### Agent output
 

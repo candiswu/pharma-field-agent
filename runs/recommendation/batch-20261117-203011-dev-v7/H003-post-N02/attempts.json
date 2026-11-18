@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup; the rep judged it beyond what the rep can discuss.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"That's beyond what I can discuss\"}]},{\"summary\":\"Dr. Okafor agreed to a medical information request and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]},{\"summary\":\"The rep offered to submit a medical information request. This is the rep's stated intent; no record documents that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited, detailed question about NATALEE subgroup results that the rep cannot address. She agreed to a medical information request and asked for a written response. Submitting it to Medical Information carries out the rep's offer. No submission is documented yet, and the rep should not discuss the content.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Which specific patient subgroup Dr. Okafor asked about is not documented; Medical Information will need the exact question.\",\"Whether the medical information request has been submitted is not documented.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5307,
+      "output_tokens": 745,
+      "reported_cost_usd": 0.0420426
+    },
+    "latency_s": 8.163665041996865
+  }
+]

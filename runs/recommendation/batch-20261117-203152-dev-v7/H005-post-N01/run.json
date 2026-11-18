@@ -1,0 +1,95 @@
+{
+  "run_id": "H005-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-01-21T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep met with Dr. Raman for a general discussion of how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged throughout.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy."
+          },
+          {
+            "record_id": "H005-N01",
+            "excerpt": "She was engaged throughout."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Raman mentioned that her team handles most of the paperwork for new starts. This is context only; no request was made.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      },
+      {
+        "summary": "The note records no requests from the interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no requests, questions or logistics needing action. The physician's mention of her team handling new-start paperwork is context, not a request for access support. This does not mean every issue is resolved; the rep decides on any routine next steps.",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"Rep met with Dr. Raman for a general discussion of how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged throughout.\",\n   \"speaker_role\": \"rep\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy.\"\n    },\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"She was engaged throughout.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"Dr. Raman mentioned that her team handles most of the paperwork for new starts. This is context only; no request was made.\",\n   \"speaker_role\": \"physician\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"The note records no requests from the interaction.\",\n   \"speaker_role\": \"rep\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The current note raises no requests, questions or logistics needing action. The physician's mention of her team handling new-start paperwork is context, not a request for access support. This does not mean every issue is resolved; the rep decides on any routine next steps.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5119,
+    "output_tokens": 713,
+    "reported_cost_usd": 0.0212187,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.867,
+    "peak_rss_mb": 36.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.861
+}
