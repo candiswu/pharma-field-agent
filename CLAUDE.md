@@ -2,7 +2,8 @@
 
 Student decision-support prototype: turns fictional Kisqali (adjuvant HR+/HER2- eBC, US) rep notes into
 evidence-backed follow-up recommendations (post-interaction mode) and visit prep (pre-call mode).
-Full spec: `docs/SPEC.md`. Open assumptions: `docs/ASSUMPTIONS.md`. Schedule: `docs/PLAN.md`.
+Start with `docs/PROJECT_GUIDE.md` (whole project). Full spec: `docs/SPEC.md`. Open assumptions: `docs/ASSUMPTIONS.md`.
+Schedule: `docs/PLAN.md`. Synthetic-data agent: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Dollar estimate: `docs/DOLLAR_MODEL.md`.
 The team is learning agent development — explain unfamiliar concepts briefly as they come up.
 
 ## Non-negotiable rules (tests in tests/test_invariants.py enforce most of these)
@@ -19,14 +20,14 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 ## Commands
 - Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
 - Lint/format: `ruff check . && ruff format .`
-- Dashboard: `streamlit run app/dashboard.py` (not built yet)
+- Dashboard: `streamlit run app/dashboard.py` (not built yet; must include the dollar view, A10)
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
 - Paid API scripts live in `scripts/` and always require approval — check `runs/` cost logs first.
 
 ## Layout
-- `src/pfna/` runtime: `schemas` (contracts + enums) · `retrieval` (date/HCP filter) · `prompting` · `validation` · `model_client`
+- `src/pfna/` runtime: `schemas` (contracts + enums) · `retrieval` (date/HCP filter) · `prompting` · `validation` · `model_client` · `claude_code_client` (shared with `pfna_gen`)
 - `src/pfna_gen/` synthetic-data pipeline (Workflow A only; runtime never imports it) · `data/scenarios/` hidden scenario plans
-- `data/pilot/` versioned synthetic inputs (CSV); generated runs in `data/pilot/generated/<run_id>/` · `eval/answers/` reviewed reference answers (separate!)
+- `data/pilot/` versioned synthetic inputs (CSV); generated runs in `data/pilot/generated/<run_id>/` (approved ones in `APPROVED.md`, superseded in `archive/`) · `eval/answers/` reviewed reference answers (separate!)
 - `research/source_register.csv` dated sources · `prompts/` versioned prompt files · `runs/` saved outputs + usage
 
 ## Workflow

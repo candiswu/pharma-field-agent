@@ -1,0 +1,90 @@
+{
+ "run_id": "20261115-163411-mock",
+ "is_mock": true,
+ "backend": "mock",
+ "created_at": "2026-11-15T16:34:11",
+ "scenario_file": "data/scenarios/pilot_v1.yaml",
+ "scenario_sha256": "0a5e323e34c76573",
+ "scenario_status": "provisional - pending mentor review",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v1.md",
+   "sha256": "0f543157885cdaeb"
+  },
+  "reviewer": {
+   "file": "review_history_v1.md",
+   "sha256": "6fc213275a66ab83"
+  }
+ },
+ "max_attempts": 2,
+ "calls": [
+  {
+   "call": "H002:gen1",
+   "model_id": "mock-generator",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  },
+  {
+   "call": "H002:review",
+   "model_id": "mock-reviewer",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  },
+  {
+   "call": "H003:gen1",
+   "model_id": "mock-generator",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  },
+  {
+   "call": "H003:review",
+   "model_id": "mock-reviewer",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  },
+  {
+   "call": "H004:gen1",
+   "model_id": "mock-generator",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  },
+  {
+   "call": "H004:review",
+   "model_id": "mock-reviewer",
+   "settings": {},
+   "usage": {},
+   "latency_s": 0.0,
+   "at": "2026-11-15T16:34:11"
+  }
+ ],
+ "totals": {
+  "calls": 6,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H002": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H003": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H004": {
+   "status": "passed",
+   "attempts": 1
+  }
+ }
+}

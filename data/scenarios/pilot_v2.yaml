@@ -1,6 +1,7 @@
-# Pilot scenario plan v2 — DRAFT PROPOSAL, HIDDEN from runtime (never read by src/pfna/).
-# Status: DRAFT 2026-11-15, written by Claude to close gaps found by the data-reviewer in the
-# H002-H004 pilot. NOT agreed — needs team + mentor review before any generation.
+# Pilot scenario plan v2 — HIDDEN from runtime (never read by src/pfna/).
+# Status: H005–H009 reviewed by KJ 2026-11-15 and approved (run 20261115-170751); H010 proposed,
+# not yet approved. Shown to the mentor 2026-11-16. Renamed from pilot_v2_draft.yaml 2026-11-17.
+# Written by Claude to close gaps found by the data-reviewer in the H002-H004 pilot.
 # Gaps addressed: (1) ambiguous speaker/issue, (2) general side-effect education question,
 # (4) uniform/cooperative notes (terse style, unavailable HCP, skeptical HCP).
 # Also adds: unclear-safety case, stale access status, second mixed-issue and site-level note.
@@ -18,7 +19,7 @@
 # `evaluation_focus`, `hidden_terms` and `why_rep_knows` are never sent to the generator
 # (generator_view in src/pfna_gen/plan.py only forwards whitelisted fields).
 
-scenario_set: pilot_v2_draft
+scenario_set: pilot_v2
 version: 0
 created: 2026-11-15
 status: reviewed by KJ 2026-11-15 - pending mentor review
