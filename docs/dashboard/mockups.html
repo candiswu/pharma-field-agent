@@ -177,8 +177,8 @@ footer { margin-block: 28px 40px; font-size: 12px; color: var(--muted); }
     </div>
     <div class="live" aria-live="polite">
       <span class="dot" aria-hidden="true"></span>
-      <span>Auto-refresh · updated <b id="last-ref">just now</b> · next in <span id="countdown">60</span>s</span>
-      <button id="refresh-now" type="button">Refresh now</button>
+      <span>Updates when new data is saved · last data update <b id="last-ref">just now</b></span>
+      <button id="refresh-now" type="button" title="Mockup only: pretend a new agent run was saved">Simulate new data</button>
     </div>
   </div>
 </div>
@@ -412,11 +412,11 @@ footer { margin-block: 28px 40px; font-size: 12px; color: var(--muted); }
     </div>
 
     <div class="panel" style="margin-top:14px">
-      <div class="panel-head"><h2>How auto-refresh would work</h2><span class="tag prop">Proposal</span></div>
+      <div class="panel-head"><h2>How updates would work</h2><span class="tag prop">Proposal</span></div>
       <ol class="list small">
-        <li>The dashboard reads only saved run files (<span class="mono">runs/recommendation/*/run.json</span>) and approved inputs. It never calls Claude itself, so refreshing costs nothing.</li>
-        <li>A small timer (Streamlit <span class="mono">st.fragment(run_every="60s")</span>) checks the newest file time in those folders. If nothing changed, nothing redraws.</li>
-        <li>When a new run is saved, the cached tables reload and the KPIs, charts and feed update. A safety flag also shows a banner.</li>
+        <li>The dashboard reads only saved run files (<span class="mono">runs/recommendation/*/run.json</span>) and approved inputs. It never calls Claude itself, so updating costs nothing.</li>
+        <li>There is no fixed refresh timer. The dashboard changes only when the data changes: its cached tables are keyed to the newest saved file, so they reload only when a new run or approved input appears.</li>
+        <li>When new data is saved, the KPIs, charts and feed update and the "last data update" time changes. A safety flag also shows a banner.</li>
         <li>Incomplete runs show as "analysis incomplete, review required". They are never counted as "no action" or "no safety concern".</li>
       </ol>
     </div>
@@ -662,13 +662,12 @@ renderFeed(false);
   bindTips($("#routing"));
 })();
 
-// ---------- auto-refresh (simulated) ----------
-let left = 60, lastRef = new Date();
+// ---------- update on new data (simulated; no timer) ----------
+let lastRef = new Date();
 function doRefresh() {
-  lastRef = new Date(); left = 60; renderFeed(true);
+  lastRef = new Date(); renderFeed(true);
   $("#last-ref").textContent = lastRef.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", second: "2-digit"});
 }
-setInterval(() => { left--; if (left <= 0) doRefresh(); $("#countdown").textContent = left; }, 1000);
 $("#refresh-now").onclick = doRefresh;
 $("#last-ref").textContent = lastRef.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", second: "2-digit"});
 
