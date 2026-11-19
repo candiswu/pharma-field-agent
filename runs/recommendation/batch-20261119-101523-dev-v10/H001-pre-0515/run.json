@@ -1,0 +1,89 @@
+{
+  "run_id": "H001-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-05-04 the office coordinator (not Dr. Chen) asked the rep for help connecting the team with an access contact for a pending adjuvant Kisqali coverage request with the specialty pharmacy. The rep recorded that the introduction to access support was submitted on 2026-05-05. On 2026-05-08 the coordinator said the access contact had reached their navigator, that they were working through the outstanding questions together, and that no more help was requested. Dr. Chen was unavailable at both visits, and the coverage outcome has not been reported.",
+    "recap_evidence": [
+      {
+        "record_id": "N01",
+        "excerpt": "She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step."
+      },
+      {
+        "record_id": "U01",
+        "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+      },
+      {
+        "record_id": "N02",
+        "excerpt": "Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The coordinator asked for help connecting with an access contact on a pending coverage request. The introduction was submitted, and the access contact has reached the office navigator.",
+        "known_status": "contact_made",
+        "uncertainty": "No record shows whether the outstanding questions were resolved or what the coverage outcome was. The coordinator requested no further help as of 2026-05-08.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted"
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together. No additional help requested from me."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the connection with the access contact has met the team's needs, without assuming any coverage outcome.",
+      "Confirm whether the office needs any further help from the rep, and if so, route access questions to the access contact.",
+      "Confirm with the office whether Dr. Chen will be available at this visit, since the last two contacts were with the coordinator only."
+    ],
+    "clarification_questions": [
+      "Has the office or the access contact reported any update on the pending coverage request since 2026-05-08?",
+      "Is this visit planned with Dr. Chen or with the coordinator?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-05-04 the office coordinator (not Dr. Chen) asked the rep for help connecting the team with an access contact for a pending adjuvant Kisqali coverage request with the specialty pharmacy. The rep recorded that the introduction to access support was submitted on 2026-05-05. On 2026-05-08 the coordinator said the access contact had reached their navigator, that they were working through the outstanding questions together, and that no more help was requested. Dr. Chen was unavailable at both visits, and the coverage outcome has not been reported.\",\"recap_evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step.\"},{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"},{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.\"}],\"outstanding_items\":[{\"description\":\"The coordinator asked for help connecting with an access contact on a pending coverage request. The introduction was submitted, and the access contact has reached the office navigator.\",\"known_status\":\"contact_made\",\"uncertainty\":\"No record shows whether the outstanding questions were resolved or what the coverage outcome was. The coordinator requested no further help as of 2026-05-08.\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"},{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together. No additional help requested from me.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the connection with the access contact has met the team's needs, without assuming any coverage outcome.\",\"Confirm whether the office needs any further help from the rep, and if so, route access questions to the access contact.\",\"Confirm with the office whether Dr. Chen will be available at this visit, since the last two contacts were with the coordinator only.\"],\"clarification_questions\":[\"Has the office or the access contact reported any update on the pending coverage request since 2026-05-08?\",\"Is this visit planned with Dr. Chen or with the coordinator?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3571,
+    "output_tokens": 1052,
+    "reported_cost_usd": 0.02747,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.604,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.582
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The Bayview coordinator asked for help with prior authorization paperwork for a new adjuvant patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"called looking for help with prior authorization paperwork for a new adjuvant patient\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; no record shows that this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}]},{\"summary\":\"The coordinator reported that another of Dr. Feld's patients on adjuvant Kisqali had high liver tests and that treatment was paused.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with prior authorization paperwork, and the rep's promise to connect the office has not been documented as done. Route the request to the access and reimbursement team.\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"looking for help with prior authorization paperwork for a new adjuvant patient\"},{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); liver tests came back high, and treatment was paused\",\"missing_details\":[\"patient identifiers (age, sex, initials)\",\"specific liver test values and dates\",\"onset date and timeline relative to Kisqali start\",\"dose and duration of therapy\",\"concomitant medications and relevant history\",\"outcome and follow-up\",\"reporter contact details for drug safety follow-up\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4565,
+      "output_tokens": 871,
+      "reported_cost_usd": 0.0241671,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.39886345800187
+  }
+]

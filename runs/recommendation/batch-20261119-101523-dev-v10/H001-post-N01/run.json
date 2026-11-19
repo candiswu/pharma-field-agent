@@ -1,0 +1,102 @@
+{
+  "run_id": "H001-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-04T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office coordinator asked who could walk their team through the coverage-request process for adjuvant Kisqali and asked the rep to connect them with an access contact.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "She asked who could walk their team through the coverage-request process for adjuvant Kisqali."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported a pending request with the specialty pharmacy where the office is unclear on the next step.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ]
+      },
+      {
+        "summary": "The rep spoke with the coordinator rather than Dr. Chen, and no denial details were discussed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "spoke with the office coordinator, not Dr. Chen"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator explicitly asked to be connected with an access contact who can walk the team through the coverage-request process. No record shows a referral already underway.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The office coordinator asked who could walk their team through the coverage-request process for adjuvant Kisqali and asked the rep to connect them with an access contact.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"She asked who could walk their team through the coverage-request process for adjuvant Kisqali.\"},{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"}]},{\"summary\":\"The coordinator reported a pending request with the specialty pharmacy where the office is unclear on the next step.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"}]},{\"summary\":\"The rep spoke with the coordinator rather than Dr. Chen, and no denial details were discussed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"spoke with the office coordinator, not Dr. Chen\"},{\"record_id\":\"N01\",\"excerpt\":\"No denial details discussed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator explicitly asked to be connected with an access contact who can walk the team through the coverage-request process. No record shows a referral already underway.\",\"evidence\":[{\"record_id\":\"N01\",\"excerpt\":\"Asked me to help connect them with an access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N01"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4542,
+    "output_tokens": 615,
+    "reported_cost_usd": 0.0189332,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.182,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.173
+}

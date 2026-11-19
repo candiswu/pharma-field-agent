@@ -1,0 +1,90 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Following the physician's earlier request to arrange care-team time through the office manager, the rep met the office manager and booked time with the care team for March 12.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      },
+      {
+        "summary": "The office manager expects roughly eight care team members to attend.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "she expects roughly eight of them to attend"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "care team",
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "Care-team time is booked for March 12 with about eight attendees expected, so the rep can plan logistics for that meeting.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          },
+          {
+            "record_id": "H002-N02",
+            "excerpt": "she expects roughly eight of them to attend"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Following the physician's earlier request to arrange care-team time through the office manager, the rep met the office manager and booked time with the care team for March 12.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"},{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]},{\"summary\":\"The office manager expects roughly eight care team members to attend.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"she expects roughly eight of them to attend\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"care team\",\"handled_by\":\"rep\",\"timing\":\"March 12\",\"rationale\":\"Care-team time is booked for March 12 with about eight attendees expected, so the rep can plan logistics for that meeting.\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"she expects roughly eight of them to attend\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4601,
+    "output_tokens": 821,
+    "reported_cost_usd": 0.035703,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.667,
+    "peak_rss_mb": 38.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.664
+}
