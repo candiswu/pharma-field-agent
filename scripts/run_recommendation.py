@@ -31,15 +31,20 @@ from pfna.runner import run_request  # noqa: E402
 FIXTURES = ROOT / "src/pfna/fixtures"
 
 
-def build_client(backend: str, mode: str):
+# Pinned model for the subscription backend (P7): without --model the CLI uses its own default,
+# which can change between runs and silently break comparisons. Change it on purpose, in one place.
+DEFAULT_CC_MODEL = "claude-opus-5-5"
+
+
+def build_client(backend: str, mode: str, model: str | None = None):
     if backend == "mock":
         return MockClient((FIXTURES / f"mock_{mode}.json").read_text(encoding="utf-8"))
     if backend == "claude-code":
         from pfna.claude_code_client import ClaudeCodeClient
 
-        return ClaudeCodeClient(model=os.environ.get("PFNA_CC_MODEL") or None)
+        return ClaudeCodeClient(model=model or os.environ.get("PFNA_CC_MODEL") or DEFAULT_CC_MODEL)
     if backend == "api":
-        return AnthropicClient()
+        return AnthropicClient(model_id=model)  # None = PFNA_MODEL from .env
     raise SystemExit(f"unknown backend {backend!r}")
 
 
@@ -72,6 +77,8 @@ def main() -> int:
     ap.add_argument("--max-attempts", type=int, default=2)
     ap.add_argument("--retries", type=int, default=2,
                     help="re-send a failed model call (timeout/rate limit) up to N times")  # fmt: skip
+    ap.add_argument("--model", help=f"exact model ID (claude-code default: {DEFAULT_CC_MODEL}; "
+                    "api default: PFNA_MODEL)")  # fmt: skip
     args = ap.parse_args()
 
     data = Path(args.data_dir)
@@ -82,7 +89,7 @@ def main() -> int:
         decision_at=datetime.fromisoformat(args.decision_at),
         notes=load_notes(data / "notes.csv"),
         events=load_events(data / "followup_events.csv"),
-        client=build_client(args.backend, args.mode),
+        client=build_client(args.backend, args.mode, args.model),
         trigger_note_id=args.trigger,
         prompt_version=args.prompt_version,
         max_attempts=args.max_attempts,
