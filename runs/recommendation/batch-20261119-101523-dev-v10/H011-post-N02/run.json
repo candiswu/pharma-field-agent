@@ -1,0 +1,121 @@
+{
+  "run_id": "H011-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-03-12T17:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "A nurse from Dr. Lindqvist's office asked to move the rep's next visit to the following week, and the new date was settled on the call.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "asking to push my next visit to the following week"
+          },
+          {
+            "record_id": "H011-N02",
+            "excerpt": "Remainder of the call was spent settling the new visit date."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse said a patient of Dr. Lindqvist on adjuvant Kisqali had a routine ECG showing a prolonged QT interval, the dose was adjusted, and the team is managing it.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+          },
+          {
+            "record_id": "H011-N02",
+            "excerpt": "She said the team is managing it and gave no other details."
+          }
+        ]
+      },
+      {
+        "summary": "The rep did not get the nurse's name.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "didn't catch her name"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "following week",
+        "rationale": "The nurse asked to move the next visit to the following week, and the new date was settled on the call. Update the visit plan to match.",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "asking to push my next visit to the following week"
+          },
+          {
+            "record_id": "H011-N02",
+            "excerpt": "settling the new visit date"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N02",
+          "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); prolonged QT interval on routine ECG; dose adjusted",
+      "missing_details": [
+        "Patient identifiers (age, sex, initials)",
+        "Nurse reporter's name and contact details (only known as a nurse in Dr. Lindqvist's office)",
+        "Date of the ECG and event onset",
+        "QT measurement values",
+        "Kisqali dose before and after the adjustment, and start date",
+        "Concomitant medications and relevant medical history",
+        "Current status and outcome of the event"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"A nurse from Dr. Lindqvist's office asked to move the rep's next visit to the following week, and the new date was settled on the call.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"Remainder of the call was spent settling the new visit date.\"}]},{\"summary\":\"The nurse said a patient of Dr. Lindqvist on adjuvant Kisqali had a routine ECG showing a prolonged QT interval, the dose was adjusted, and the team is managing it.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"She said the team is managing it and gave no other details.\"}]},{\"summary\":\"The rep did not get the nurse's name.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"didn't catch her name\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"following week\",\"rationale\":\"The nurse asked to move the next visit to the following week, and the new date was settled on the call. Update the visit plan to match.\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"settling the new visit date\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); prolonged QT interval on routine ECG; dose adjusted\",\"missing_details\":[\"Patient identifiers (age, sex, initials)\",\"Nurse reporter's name and contact details (only known as a nurse in Dr. Lindqvist's office)\",\"Date of the ECG and event onset\",\"QT measurement values\",\"Kisqali dose before and after the adjustment, and start date\",\"Concomitant medications and relevant medical history\",\"Current status and outcome of the event\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N02",
+    "H011-N01"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4730,
+    "output_tokens": 1353,
+    "reported_cost_usd": 0.0338059,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.695,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.689
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez thanked the rep for the printed PI, which indicates the PI she requested on 2026-03-17 has reached her.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the printed PI.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for a printed copy of the prescribing information to keep in clinic\"}]},{\"summary\":\"Dr. Vasquez said nothing was needed at this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no new request, question or logistics issue, and the earlier PI request appears fulfilled. This does not mean every topic with this HCP is closed.\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4838,
+      "output_tokens": 517,
+      "reported_cost_usd": 0.0314471,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.652607041993178
+  }
+]

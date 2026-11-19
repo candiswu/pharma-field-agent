@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked in general terms how other practices organize ECG and liver function test visits early in adjuvant therapy so she can plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"she is trying to plan clinic scheduling around them\"}]},{\"summary\":\"The rep pointed the nurse to the monitoring section of the prescribing information and offered a medical information connection; the record does not show she accepted it.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep offered a medical information connection, but the record does not show whether the nurse wants it. At the next contact, the rep can ask whether she wants that connection for more detail on monitoring scheduling.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether the nurse wants to be connected with medical information for more detail.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4563,
+      "output_tokens": 868,
+      "reported_cost_usd": 0.024174900000000003,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.318386209008167
+  }
+]

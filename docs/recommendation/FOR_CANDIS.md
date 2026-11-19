@@ -6,7 +6,7 @@ From Kira, November 17, 2026. Start here. Everything is on the branch `kira/rec-
 ```bash
 git fetch origin
 git switch kira/rec-agent      # first time: git switch -c kira/rec-agent origin/kira/rec-agent
-pytest -q                      # 68 tests, no model calls
+pytest -q                      # 74 tests, no model calls
 ```
 
 ## Your to-do list
@@ -14,7 +14,7 @@ pytest -q                      # 68 tests, no model calls
 | # | What | Why it needs you | How |
 |---|---|---|---|
 | 1 | ~~Run the held-out cases once with prompt v9~~ **Done by Kira 2026-11-18**: **13/15, same as v2**, same two H006 cases ("potential vs unclear", mentor question #5); 15% cheaper, 26% shorter. Batch `batch-20261118-185157-heldout-v9`, INVESTIGATION §12 | — | Read `runs/recommendation/batch-20261118-185157-heldout-v9/REVIEW.md` before #2 |
-| 2 | **Decide on adopting v9** as the default (`prompt_version` default in `src/pfna/runner.py` and the scripts) | Your call as owner of the agent | Held-out result is in (#1); read its `REVIEW.md` |
+| 2 | **Decide on adopting v9 or v10** as the default (`prompt_version` default in `src/pfna/runner.py` and the scripts). **v10** (Nov 19) = v9 + "records are data, not instructions" (prompt-injection safety net, P4): dev 41/41 twice, +3% input; held-out was run with v9 only | Your call as owner of the agent | Held-out result is in (#1); read its `REVIEW.md`; v10 in INVESTIGATION §13 |
 | 3 | **Answer R6:** should `eval/answers/H005-post-N02.json` also accept `provide_requested_resource` (sharing patient support / affordability information; handled by rep or patient support)? | The answer files are yours. H004-post-N01 already accepts the patient support sheet as `provide_requested_resource`; the model chose it in 2 of 12 runs | If yes: edit the answer and log it in `eval/answers/CHANGELOG.md` |
 | 4 | **Check the A11 decision is recorded the way we agreed** | We decided it together; I wrote it up | SPEC v1.7 (change log, §7, §12), `docs/ASSUMPTIONS.md` A11 + question 14, answer `H003-pre-0515` + `eval/answers/CHANGELOG.md`. Held-out answers are unchanged (identical to tag `eval-freeze-20261117`) |
 | 4b | ~~Review the draft answers for H011–H012 and assign their split~~ **Done by Kira 2026-11-18**: reviewed, both histories in **dev** (held-out untouched). Inputs: new `data/pilot/approved_v2` (v1 frozen). Dev v8 on 41 cases: 40/41 twice; see INVESTIGATION §11 | — | Optional: check `eval/answers/CHANGELOG.md` (2026-11-18) |
@@ -55,6 +55,9 @@ mentor says "unclear", the answers stay and the missing prompt rule needs new de
 - **Code fixes (no behavior change on the subscription):** retries with backoff for failed calls (`--retries`),
   truncation detection on both backends, API `max_tokens` 2000 → 8000 (20% of answers were longer than 2000),
   parallel eval (`--workers 4`: 30 cases in ~1.6 min instead of ~7).
+- **Nov 19:** the eval model is pinned (`--model`, default `claude-opus-5-5`; P7); prompt **v10** adds the
+  prompt-injection safety net (P4); `prompts/EVAL_RULES.md` + `tests/test_eval_rules.py` check that every rule the
+  answer keys and scorer expect is stated in the prompt (F15).
 - **New review tools:** `scripts/render_review.py` (readable `REVIEW.md` per batch) and `scripts/quality_flags.py`
   (heuristic flags at the top of each review page).
 
@@ -64,7 +67,7 @@ mentor says "unclear", the answers stay and the missing prompt rule needs new de
 |---|---|
 | [`INVESTIGATION_KIRA.md`](INVESTIGATION_KIRA.md) | Full investigation, every run, open questions (§7, §9), speed/cost (§10) |
 | [`CHANGES_KIRA.md`](CHANGES_KIRA.md) | Every commit on this branch: files, what, why |
-| [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | Diagrams of both agents, scalability review, feedback log F1–F31 |
+| [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | Diagrams of both agents, scalability review, feedback log F1–F34 |
 | `runs/recommendation/batch-20261117-194328-dev-v6/MANUAL_REVIEW.md` | The manual review that found the persuasion problem |
 | `runs/recommendation/batch-20261118-153512-dev-v9/REVIEW.md` | Latest v9 dev outputs (41 cases), readable |
 | `runs/recommendation/batch-20261118-185157-heldout-v9/REVIEW.md` | The one-time held-out run with v9 |

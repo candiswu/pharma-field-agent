@@ -1,0 +1,90 @@
+{
+  "run_id": "H003-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-05-20T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor confirmed she received the medical information response to her NATALEE subgroup question and has what she needs, which closes the request submitted on 2026-03-19.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "She got the medical information response to her NATALEE subgroup question and has what she needs."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no new requests were raised during the check-in.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "No new requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician confirmed the medical information request was answered, and the note raises no new request. This does not imply any other open item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "has what she needs. No new requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor confirmed she received the medical information response to her NATALEE subgroup question and has what she needs, which closes the request submitted on 2026-03-19.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"She got the medical information response to her NATALEE subgroup question and has what she needs.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"}]},{\"summary\":\"The rep recorded that no new requests were raised during the check-in.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"No new requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician confirmed the medical information request was answered, and the note raises no new request. This does not imply any other open item is resolved.\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"has what she needs. No new requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N04",
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5151,
+    "output_tokens": 610,
+    "reported_cost_usd": 0.019140499999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.437,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.418
+}
