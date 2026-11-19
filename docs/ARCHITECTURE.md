@@ -294,7 +294,7 @@ more **reps and requests** in production.
 | **P4** | Wrap each record in clear data markers and tell the model that text inside records is data, never instructions | Protects against a note that contains instructions (prompt injection) | Part of v3 dev run |
 | **P5** | Keep a summary index of runs (status, scores, cost) in git; archive bulky raw runs elsewhere | Repo stays small and searchable | None |
 | **P6** | **Independent safety screen**: a second, safety-only call that does not see the commercial instructions, plus a keyword backstop that can only *raise* a flag to `unclear_review_needed`, never lower it. SPEC §4 step 4 says to separate calls "only if tests justify them"; the held-out set has only 15 cases, too few to prove recall | A missed adverse event matters most in pharma; one combined call means one point of failure | Needs a labeled safety set and mentor or pharmacovigilance sign-off (A4/A6). **Don't invent policy** |
-| **P7** | Pin the exact model version for evaluation runs (`PFNA_CC_MODEL` / `PFNA_MODEL`) | The CLI default can change silently between runs | None |
+| **P7** | ✅ *Done Nov 19:* pin the exact model version for evaluation runs (`--model`, default `claude-opus-5-5` in `scripts/run_recommendation.py`; `PFNA_CC_MODEL` / `PFNA_MODEL` still override) | The CLI default can change silently between runs | None |
 | **P8** | Screen runtime input for patient identifiers (the generator's privacy check, reused) | Real rep notes may contain patient details | Small |
 | **G1–G6** | Synthetic-agent changes in §6.2 | — | Belong on a synthetic-data branch, not `kira/rec-agent` |
 
@@ -354,6 +354,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F29 | 2026-11-18 | Kira | New A11 histories H011–H012 in dev (input set v2): v8 handled the exception on unseen data; one answer (H011-post-N03) was too strict and was changed by Kira (logged) | ✅ Done | — |
 | F30 | 2026-11-18 | v8 runs on v2 | After-visit pathway after forwarding still said "forward within 1 business day" (F22, after-visit prompt) | ✅ Fixed in v9 (proposal): 41/41 twice, 0 flags; new reports still forwarded | Held-out v9 run by Kira: 13/15 = v2 (§12) |
 | F31 | 2026-11-18 | held-out v9 | Quality flags gave 2 false alarms: R5 matched a rationale that *refuses* persuasion ("out of scope"); rep-action heuristic matched a finding that quotes the nurse | Open (low): flags are only prompts to read; could skip sentences with "out of scope" | — |
+| F32 | 2026-11-19 | P7 work | Every run since `batch-20261117-143211` records two models (Haiku + Opus): the CLI's own small helper call (~1k tokens), not the answer. Model name was a mixed string in random order, and the eval model was never pinned | ✅ P7: model pinned (`--model`), answering model recorded separately from helpers, `batch.json` has `model_requested`, SCORE.md shows the model and warns on a mismatch. With the model pinned the CLI made no helper call | — |
 
 ## 9. What a pharma company would expect (and what a prototype lacks)
 

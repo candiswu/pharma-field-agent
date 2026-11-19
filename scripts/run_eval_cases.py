@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from run_recommendation import build_client  # noqa: E402
+from run_recommendation import DEFAULT_CC_MODEL, build_client  # noqa: E402
 
 from pfna.retrieval import load_events, load_notes  # noqa: E402
 from pfna.runner import run_request  # noqa: E402
@@ -62,6 +62,8 @@ def main() -> int:
     )
     ap.add_argument("--retries", type=int, default=2,
                     help="re-send a failed model call (timeout/rate limit) up to N times")  # fmt: skip
+    ap.add_argument("--model", help=f"exact model ID (claude-code default: {DEFAULT_CC_MODEL}; "
+                    "api default: PFNA_MODEL)")  # fmt: skip
     args = ap.parse_args()
 
     if args.split == "heldout" and not (args.allow_heldout and freeze_tags()):
@@ -93,7 +95,7 @@ def main() -> int:
             decision_at=datetime.fromisoformat(c["decision_at"]),
             notes=notes,
             events=events,
-            client=build_client(args.backend, c["mode"]),
+            client=build_client(args.backend, c["mode"], args.model),
             trigger_note_id=c["trigger_note_id"],
             prompt_version=args.prompt_version,
             call_retries=args.retries,
@@ -120,7 +122,9 @@ def main() -> int:
 
     (batch_dir / "batch.json").write_text(json.dumps({
         "batch_id": batch_id, "split": args.split, "backend": args.backend,
-        "prompt_version": args.prompt_version, "workers": args.workers, "call_retries": args.retries, "data_dir": str(data.relative_to(ROOT)),
+        "prompt_version": args.prompt_version,
+        "model_requested": args.model or (DEFAULT_CC_MODEL if args.backend == "claude-code" else os.environ.get("PFNA_MODEL")),
+        "workers": args.workers, "call_retries": args.retries, "data_dir": str(data.relative_to(ROOT)),
         "created_at": datetime.now().isoformat(timespec="seconds"), "started_at": started.isoformat(timespec="seconds"), "batch_wall_s": round((datetime.now() - started).total_seconds(), 1), "cases": index,
     }, indent=2), encoding="utf-8")  # fmt: skip
     print(f"Saved to runs/recommendation/{batch_id}/")
