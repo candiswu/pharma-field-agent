@@ -258,6 +258,8 @@ because of this result** (otherwise held-out would become another dev set).
   "H006 potential vs unclear" (FOR_CANDIS #5), not a v9 regression. If the mentor says "potential", the answer
   changes and both prompts pass 15/15; if "unclear", it is a prompt rule still missing (the next prompt would need
   new dev cases to test it, not H006).
+  **Kira's view (Nov 19): potential safety information** (specific current patient, symptom tied to the QT warning,
+  "if in doubt, forward"); recorded for the mentor in FOR_CANDIS ("H006: Kira's view"). Held-out answers not changed.
 - Every other check passes (actions, handlers, speakers, evidence, outstanding items, no future records).
 - v9 is 15% cheaper and 26% shorter than v2 on held-out, close to the dev savings.
 - **Quality flags (2) read by hand, both false alarms:** H006-post-N02's rationale says plans to change his
