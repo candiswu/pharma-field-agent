@@ -18,7 +18,27 @@ pytest -q                      # 68 tests, no model calls
 | 3 | **Answer R6:** should `eval/answers/H005-post-N02.json` also accept `provide_requested_resource` (sharing patient support / affordability information; handled by rep or patient support)? | The answer files are yours. H004-post-N01 already accepts the patient support sheet as `provide_requested_resource`; the model chose it in 2 of 12 runs | If yes: edit the answer and log it in `eval/answers/CHANGELOG.md` |
 | 4 | **Check the A11 decision is recorded the way we agreed** | We decided it together; I wrote it up | SPEC v1.7 (change log, §7, §12), `docs/ASSUMPTIONS.md` A11 + question 14, answer `H003-pre-0515` + `eval/answers/CHANGELOG.md`. Held-out answers are unchanged (identical to tag `eval-freeze-20261117`) |
 | 4b | ~~Review the draft answers for H011–H012 and assign their split~~ **Done by Kira 2026-11-18**: reviewed, both histories in **dev** (held-out untouched). Inputs: new `data/pilot/approved_v2` (v1 frozen). Dev v8 on 41 cases: 40/41 twice; see INVESTIGATION §11 | — | Optional: check `eval/answers/CHANGELOG.md` (2026-11-18) |
-| 5 | **Friday mentor questions** (added) | — | ASSUMPTIONS Q14 (A11; would drug safety ever ask a rep to relay a message?); do companies want AE details in call notes or a separate form + "AE reported" marker (sources S019–S023 on `kira/pilot-notes-nov15`)?; H006 "potential vs unclear"; are "no requests" findings and "was it done but not recorded?" questions useful (filler)?; may a rep bring up trial design again at a later visit if the HCP asked before? |
+| 5 | **Friday mentor questions** (added) | — | ASSUMPTIONS Q14 (A11; would drug safety ever ask a rep to relay a message?); do companies want AE details in call notes or a separate form + "AE reported" marker (sources S019–S023 on `kira/pilot-notes-nov15`)?; H006 "potential vs unclear" (**Kira's view, Nov 19: potential safety information**; see "H006: Kira's view" below); are "no requests" findings and "was it done but not recorded?" questions useful (filler)?; may a rep bring up trial design again at a later visit if the HCP asked before? |
+
+## H006: Kira's view for the mentor question (Nov 19)
+
+Both held-out failures (`H006-post-N03`, `H006-pre-0415`) come from H006-N03: the nurse educator asked "what they should
+be checking for a patient on adjuvant Kisqali whose heart feels like it's racing". Your answer says
+`unclear_review_needed` ("ambiguous between a hypothetical and a real patient"); v2 and v9 both say
+`potential_safety_information`. **Kira reads it as potential safety information:**
+
+- The wording describes a specific, current patient ("a patient … whose heart feels like it's racing"), not a hypothetical
+  ("what if a patient's heart races?"). Contrast H012-N02, a general ECG question with no patient, correctly not flagged.
+- A racing heart is a plausible symptom related to a labeled warning (QT prolongation, F2).
+- Common industry practice for reps is "if in doubt, forward it": the rep does not judge completeness; drug safety follows
+  up. The missing patient identifiers (no age or initials) affect whether drug safety counts it as a valid case
+  (S013, S015), not whether the rep forwards it. *Not re-checked against the exact FDA/ICH wording: mentor to confirm.*
+- Both answers are safe (neither dismisses the note); "potential" is the more cautious one.
+
+**Proposed process (nothing changed yet):** the held-out answers stay frozen until the mentor answers on Friday. If the
+mentor agrees, you change both answers (`safety_expectation: potential_safety_information`) and log it in
+`eval/answers/CHANGELOG.md` as a reference-answer correction; v2 and v9 would then both score 15/15 on held-out. If the
+mentor says "unclear", the answers stay and the missing prompt rule needs new dev cases (not H006).
 
 ## What changed, in one minute
 
