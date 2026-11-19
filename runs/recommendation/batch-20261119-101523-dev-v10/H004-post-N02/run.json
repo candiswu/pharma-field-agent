@@ -1,0 +1,79 @@
+{
+  "run_id": "H004-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-02-10T11:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff said the practice is moving to a new scheduling system in March, and all vendor visits will then need to be booked through a new online portal.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "the practice is moving to a new scheduling system in March"
+          },
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "March",
+        "rationale": "Under the office's stated new process, visits to this practice from March will need to be booked through the new online portal. The rep can plan to schedule future visits there.",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff said the practice is moving to a new scheduling system in March, and all vendor visits will then need to be booked through a new online portal.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H004-N02\",\"excerpt\":\"the practice is moving to a new scheduling system in March\"},{\"record_id\":\"H004-N02\",\"excerpt\":\"All vendor visits will need to be booked through the new online portal going forward.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"March\",\"rationale\":\"Under the office's stated new process, visits to this practice from March will need to be booked through the new online portal. The rep can plan to schedule future visits there.\",\"evidence\":[{\"record_id\":\"H004-N02\",\"excerpt\":\"All vendor visits will need to be booked through the new online portal going forward.\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N02",
+    "H004-N01",
+    "H004-E01"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4731,
+    "output_tokens": 567,
+    "reported_cost_usd": 0.0181676,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.861,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.857
+}

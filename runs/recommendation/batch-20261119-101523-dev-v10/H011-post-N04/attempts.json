@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist said the printed PI copies the rep dropped off in March have been useful.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the printed PI copies have been useful\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the printed PI copies Dr. Lindqvist requested in February\"}]},{\"summary\":\"Dr. Lindqvist asked whether an approved patient-friendly sheet exists that explains why ECG visits are scheduled early in treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]},{\"summary\":\"The note records no other requests from Dr. Lindqvist at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Lindqvist asked whether an approved patient-friendly sheet on early ECG visits exists, so the rep can check approved materials and share one if available. If none exists, the rep tells her so and does not create or improvise content.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5179,
+      "output_tokens": 944,
+      "reported_cost_usd": 0.0258138,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.263274874989293
+  }
+]

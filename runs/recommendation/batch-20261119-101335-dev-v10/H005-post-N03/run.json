@@ -1,0 +1,118 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the right contact, which is a stated intention; no record shows a connection or request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      },
+      {
+        "summary": "The note does not say which paperwork step is delayed or which product the paperwork concerns.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk her through support options for paperwork that is taking a while. Connecting her with the access and reimbursement contact would act on the rep's stated intention, which no record shows has happened yet.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Asking the coordinator which paperwork step is delayed would let the right support team be engaged and briefed.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which paperwork step is delayed (e.g., benefits verification, prior authorization, enrollment)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options\"}]},{\"summary\":\"The rep said they would connect the coordinator with the right contact, which is a stated intention; no record shows a connection or request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}]},{\"summary\":\"The note does not say which paperwork step is delayed or which product the paperwork concerns.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk her through support options for paperwork that is taking a while. Connecting her with the access and reimbursement contact would act on the rep's stated intention, which no record shows has happened yet.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"asked who could walk her through the support options\"},{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Asking the coordinator which paperwork step is delayed would let the right support team be engaged and briefed.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[\"Which paperwork step is delayed (e.g., benefits verification, prior authorization, enrollment)\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4771,
+    "output_tokens": 1232,
+    "reported_cost_usd": 0.045312399999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.938,
+    "peak_rss_mb": 38.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.932
+}

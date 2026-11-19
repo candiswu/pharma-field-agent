@@ -101,12 +101,13 @@ def test_answer_model_is_separated_from_the_cli_helper_model():
     """P7: `claude -p` also makes a small helper call (Haiku), so modelUsage lists two models."""
     from pfna.claude_code_client import answer_model
 
-    usage = {"claude-haiku-5-5": {"outputTokens": 16}, "claude-opus-5-5": {"outputTokens": 900}}
-    assert answer_model(usage) == ("claude-opus-5-5", ["claude-haiku-5-5"])
-    assert answer_model({"claude-fake-model": {}}) == (
-        "claude-fake-model",
-        [],
-    )  # no counts: as before
+    # Real shape from H012-post-N04 (Nov 19): the helper wrote MORE tokens than the short answer.
+    usage = {"claude-haiku-5-5": {"outputTokens": 384}, "claude-opus-5-5": {"outputTokens": 309}}
+    expected = ("claude-opus-5-5", ["claude-haiku-5-5"])
+    assert answer_model(usage, requested="claude-opus-5-5") == expected
+    assert answer_model(usage, answer_output_tokens=309) == expected  # not pinned: match the answer
+    assert answer_model(usage) == ("claude-haiku-5-5, claude-opus-5-5", [])  # undecided: as before
+    assert answer_model({"claude-fake-model": {}}) == ("claude-fake-model", [])
     assert answer_model({}) == (None, [])
 
 

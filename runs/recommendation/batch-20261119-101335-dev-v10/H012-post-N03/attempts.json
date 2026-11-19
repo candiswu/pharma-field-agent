@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The navigator reports that the January prior authorization paperwork question was sorted out after the office spoke with the access contact; this matches the introduction submitted on 2026-01-16, but the authorization outcome itself is not documented.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"the paperwork question from January got sorted out once the office spoke with the access contact\"},{\"record_id\":\"H012-E01\",\"excerpt\":\"Submitted introduction to the access contact for the coordinator's prior authorization paperwork question.\"}]},{\"summary\":\"The navigator says the office needs nothing else for now.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The navigator reports the paperwork question was addressed and nothing else is needed for now, so the current note raises no new request. This does not confirm the prior authorization outcome.\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5055,
+      "output_tokens": 784,
+      "reported_cost_usd": 0.0386749,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.07688545799465
+  }
+]

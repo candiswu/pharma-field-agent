@@ -27,19 +27,31 @@ class ClaudeCodeError(RuntimeError):
     pass
 
 
-def answer_model(model_usage: dict) -> tuple[str | None, list[str]]:
+def answer_model(
+    model_usage: dict, requested: str | None = None, answer_output_tokens: int | None = None
+) -> tuple[str | None, list[str]]:
     """Split the CLI's per-model usage into the model that wrote the answer and helper models.
 
-    `claude -p` also makes a small call of its own (seen: Haiku, ~1k tokens), so modelUsage lists two
-    models. The answer comes from the model with the most output tokens. Without token counts
-    (older CLI), all names are returned joined, as before.
+    `claude -p` also makes a small call of its own (seen: Haiku, ~3k tokens in, 200-400 out), so
+    modelUsage lists two models. The answering model is the requested one if it is listed; otherwise
+    the one whose output tokens equal the answer's (`usage.output_tokens`). Output size alone is not
+    enough: on a very short answer the helper can write more (seen Nov 19, H012-post-N04). If neither
+    rule decides, all names are returned joined, as before P7.
     """
     if not model_usage:
         return None, []
     names = list(model_usage)
-    if not all(isinstance(v, dict) and "outputTokens" in v for v in model_usage.values()):
-        return ", ".join(names), []
-    main = max(names, key=lambda n: model_usage[n]["outputTokens"])
+    main = requested if requested in model_usage else None
+    if main is None and answer_output_tokens is not None:
+        hits = [
+            n
+            for n in names
+            if isinstance(model_usage[n], dict)
+            and model_usage[n].get("outputTokens") == answer_output_tokens
+        ]
+        main = hits[0] if len(hits) == 1 else None
+    if main is None:
+        return (names[0], []) if len(names) == 1 else (", ".join(names), [])
     return main, sorted(n for n in names if n != main)
 
 
@@ -113,7 +125,9 @@ class ClaudeCodeClient:
             # notional figure reported by the CLI; a subscription is not billed per call
             "reported_cost_usd": envelope.get("total_cost_usd"),
         }
-        model_id, helpers = answer_model(envelope.get("modelUsage") or {})
+        model_id, helpers = answer_model(
+            envelope.get("modelUsage") or {}, self.model, usage["output_tokens"]
+        )
         model_id = model_id or self.model or "claude-code-default"
         if helpers:  # the CLI's own small helper call (e.g. Haiku), not the answer
             usage["helper_models"] = helpers
