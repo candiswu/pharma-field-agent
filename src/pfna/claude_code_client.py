@@ -27,6 +27,22 @@ class ClaudeCodeError(RuntimeError):
     pass
 
 
+def answer_model(model_usage: dict) -> tuple[str | None, list[str]]:
+    """Split the CLI's per-model usage into the model that wrote the answer and helper models.
+
+    `claude -p` also makes a small call of its own (seen: Haiku, ~1k tokens), so modelUsage lists two
+    models. The answer comes from the model with the most output tokens. Without token counts
+    (older CLI), all names are returned joined, as before.
+    """
+    if not model_usage:
+        return None, []
+    names = list(model_usage)
+    if not all(isinstance(v, dict) and "outputTokens" in v for v in model_usage.values()):
+        return ", ".join(names), []
+    main = max(names, key=lambda n: model_usage[n]["outputTokens"])
+    return main, sorted(n for n in names if n != main)
+
+
 class ClaudeCodeClient:
     def __init__(
         self, model: str | None = None, claude_bin: str | None = None, timeout_s: int = 300
@@ -97,8 +113,10 @@ class ClaudeCodeClient:
             # notional figure reported by the CLI; a subscription is not billed per call
             "reported_cost_usd": envelope.get("total_cost_usd"),
         }
-        models = list((envelope.get("modelUsage") or {}).keys())
-        model_id = ", ".join(models) or self.model or "claude-code-default"
+        model_id, helpers = answer_model(envelope.get("modelUsage") or {})
+        model_id = model_id or self.model or "claude-code-default"
+        if helpers:  # the CLI's own small helper call (e.g. Haiku), not the answer
+            usage["helper_models"] = helpers
         return ModelResponse(
             text=str(envelope.get("result", "")),
             model_id=model_id,

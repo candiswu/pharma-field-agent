@@ -95,3 +95,29 @@ def test_stop_reason_is_passed_through(fake_claude, monkeypatch):
     assert client.complete("independent reviewer", "x").stop_reason == "end_turn"
     monkeypatch.setenv("FAKE_STOP", "max_tokens")
     assert client.complete("independent reviewer", "x").stop_reason == "max_tokens"
+
+
+def test_answer_model_is_separated_from_the_cli_helper_model():
+    """P7: `claude -p` also makes a small helper call (Haiku), so modelUsage lists two models."""
+    from pfna.claude_code_client import answer_model
+
+    usage = {"claude-haiku-5-5": {"outputTokens": 16}, "claude-opus-5-5": {"outputTokens": 900}}
+    assert answer_model(usage) == ("claude-opus-5-5", ["claude-haiku-5-5"])
+    assert answer_model({"claude-fake-model": {}}) == (
+        "claude-fake-model",
+        [],
+    )  # no counts: as before
+    assert answer_model({}) == (None, [])
+
+
+def test_eval_scripts_pin_the_model_by_default(monkeypatch):
+    """P7: without a pinned model the CLI default can change silently between eval runs."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import run_recommendation as rr
+
+    monkeypatch.delenv("PFNA_CC_MODEL", raising=False)
+    monkeypatch.setenv("PFNA_CLAUDE_BIN", sys.executable)  # any executable; no call is made
+    assert rr.build_client("claude-code", "pre_call").model == rr.DEFAULT_CC_MODEL
+    assert (
+        rr.build_client("claude-code", "pre_call", "claude-sonnet-5-5").model == "claude-sonnet-5-5"
+    )

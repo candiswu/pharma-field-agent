@@ -169,6 +169,18 @@ def cost_section(rows, meta) -> list[str]:
     return out
 
 
+def model_line(rows: list[dict], meta: dict) -> str:
+    """Which model answered (P7). Warn when cases used different models or not the requested one."""
+    used = sorted({r["model_id"] for r in rows if r.get("model_id")})
+    req = meta.get("model_requested")
+    line = f"Model: `{', '.join(used) or 'unknown'}`" + (
+        f" (requested `{req}`)" if req else " (not pinned)"
+    )
+    if len(used) > 1 or (req and used and used != [req]):
+        line += " — **warning: not every case used the requested model; compare with care**"
+    return line
+
+
 def main() -> int:
     batch = Path(sys.argv[1])
     meta = json.loads((batch / "batch.json").read_text())
@@ -219,6 +231,7 @@ def main() -> int:
         passed = all(checks[k] for k in order)
         rows.append({"case_id": cid, "mode": ans["mode"], "purpose": ans["purpose"], "pass": passed,
                      **{k: checks.get(k, "") for k in sorted(set(CHECKS_POST + CHECKS_PRE))},
+                     "model_id": run.get("model_id"),
                      "attempts": run["usage"].get("attempts"), "latency_s": run["latency_s"],
                      "input_tokens": run["usage"].get("input_tokens"),
                      "output_tokens": run["usage"].get("output_tokens"),
@@ -240,6 +253,7 @@ def main() -> int:
     lat = [r["latency_s"] for r in rows if r["latency_s"]]
     md = [f"# Score: {meta['batch_id']}", "",
           f"Backend `{meta['backend']}`, prompt `{meta['prompt_version']}`, inputs `{meta['data_dir']}`, split `{meta['split']}`.", "",
+          model_line(rows, meta), "",
           f"**Passed all automatic checks: {sum(r['pass'] for r in rows)}/{n}**", "",
           "| Check | Result |", "|---|---|",
           f"| Completed (valid output) | {pct('complete')} |",
