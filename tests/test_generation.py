@@ -268,3 +268,40 @@ def test_reviewer_errors_trigger_one_revision_round(tmp_path):
     assert "independent reviewer" in gen.users[1] and "Kept to the label." in gen.users[1]
     assert out["results"][0].status == "passed"
     assert (out["run_dir"] / "H003/review_raw_round2.txt").exists()
+
+
+# ---- Kira, Nov 17: parallel histories and truncation detection (docs/ARCHITECTURE.md G1, G2)
+
+
+def test_parallel_run_matches_sequential(tmp_path):
+    """Same statuses, same exported records, same plan order, whether 1 or 3 workers."""
+    seq = run(tmp_path / "seq")
+    par = run(tmp_path / "par", workers=3)
+    assert [r.history_id for r in par["results"]] == [r.history_id for r in seq["results"]]
+    assert [r.status for r in par["results"]] == [r.status for r in seq["results"]]
+    for name in ("notes.csv", "followup_events.csv"):
+        assert (par["export_dir"] / name).read_text() == (seq["export_dir"] / name).read_text()
+    assert par["manifest"]["workers"] == 3
+    assert par["manifest"]["totals"]["calls"] == seq["manifest"]["totals"]["calls"]
+
+
+class _TruncatedOnce:
+    """First answer is cut off (stop_reason max_tokens); then the normal fixture."""
+
+    def __init__(self):
+        self.inner, self.cut = MockGenerator(), True
+
+    def complete(self, system, user):
+        resp = self.inner.complete(system, user)
+        if self.cut:
+            self.cut = False
+            return ModelResponse(text=resp.text[:200], model_id="mock", stop_reason="max_tokens")
+        return resp
+
+
+def test_truncated_output_is_named_and_retried(tmp_path):
+    out = run(tmp_path, gen=_TruncatedOnce(), history_ids=["H003"])
+    res = out["results"][0]
+    assert res.status == "passed" and res.attempts == 2
+    first = (out["run_dir"] / "H003/generator_raw_attempt1.txt").read_text()
+    assert len(first) == 200
