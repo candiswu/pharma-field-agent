@@ -17,6 +17,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
+from .budget import BudgetStop
 from .model_client import ModelClient
 from .prompting import build_prompt
 from .retrieval import select_records
@@ -32,7 +33,9 @@ REPAIR_TEMPLATE = (
 )
 
 
-def _complete_with_retries(client, system, user, *, retries, backoff_s, attempts, attempt):
+def _complete_with_retries(
+    client, system, user, *, retries, backoff_s, attempts, attempt, label=None
+):
     """Call the model; retry a *failed call* (timeout, rate limit, network) with backoff.
 
     This is separate from the repair step: a repair answers a bad *answer*, a retry re-sends
@@ -41,7 +44,11 @@ def _complete_with_retries(client, system, user, *, retries, backoff_s, attempts
     """
     for k in range(retries + 1):
         try:
+            if getattr(client, "accepts_label", False):
+                return client.complete(system, user, label=label)
             return client.complete(system, user)
+        except BudgetStop:
+            raise  # budget/uncertain outcome: stop the run; the budgeted client does its own retries
         except Exception as e:
             if k == retries:
                 raise
@@ -69,7 +76,7 @@ def run_request(
     events: list[FollowUpEvent],
     client: ModelClient,
     trigger_note_id: str | None = None,
-    prompt_version: str = "v2",
+    prompt_version: str = "v11",
     max_attempts: int = 2,
     call_retries: int = 0,
     retry_backoff_s: float = 2.0,
@@ -113,7 +120,10 @@ def run_request(
                 backoff_s=retry_backoff_s,
                 attempts=attempts,
                 attempt=attempt,
+                label=f"{run_id}:attempt{attempt}",
             )
+        except BudgetStop:
+            raise  # never turned into an ordinary "incomplete" result; the caller stops the batch
         except Exception as e:  # model/backend failure is a result, not a crash
             attempts.append({"attempt": attempt, "error": f"model call failed: {e}"})
             record = RunRecord(

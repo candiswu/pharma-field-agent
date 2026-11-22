@@ -149,7 +149,7 @@ def main() -> int:
         p.stem: json.loads(p.read_text(encoding="utf-8"))
         for p in (ROOT / "eval/answers").glob("H*.json")
     }
-    cases = [c["case_id"] for c in meta["cases"]]
+    cases = [c["case_id"] for c in meta["cases"] if c.get("status") != "not_run"]
     passed = sum(1 for c in cases if scores.get(c, (False,))[0])
 
     out = [

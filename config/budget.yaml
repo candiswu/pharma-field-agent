@@ -1,0 +1,43 @@
+# Budget for paid Claude API calls made through this app (docs/BUDGET.md).
+#
+# Fail-closed: while `allocation_usd` is null, every paid API call is refused. Fill these in only
+# after the project owner confirms the real remaining allocation (not the advertised credit amount)
+# and approves a cap. Values here are limits, not permission to spend.
+#
+# Only calls routed through this app are counted. Teammates' keys, the Console playground and Claude
+# Code itself can draw on the same organization's credit pool without appearing here; use a dedicated
+# workspace with its own spend limit in the Console as the second layer.
+
+allocation_usd: null          # total USD this project may spend through this app (all phases)
+
+phases:                       # limit per phase; reserved phases are protected from the others
+  generation_smoke:
+    limit_usd: null           # proposed: 2.00 (smoke test: 2 histories), pending approval
+  generation:
+    limit_usd: null
+  recommendation_eval:
+    limit_usd: null
+    protected_reserve_usd: null   # kept back for later recommendation-agent evaluations
+
+run_limit_usd: null           # cap for any single run (a run is one command invocation)
+
+# Per-call bounds. Every request is sent with these output caps; the reservation assumes the model
+# uses all of them (on Opus 5.5 thinking counts toward max_tokens and is billed as output).
+calls:
+  generation:
+    model: claude-opus-5-5
+    max_tokens: 6000
+    effort: medium
+  generation_review:
+    model: claude-opus-5-5
+    max_tokens: 4000
+    effort: medium
+  recommendation:
+    model: claude-opus-5-5
+    max_tokens: 8000
+    effort: medium
+
+limits:
+  max_retries_not_processed: 2   # only for errors where the API did not process the request
+  max_tool_uses: 0               # web search and other paid tools are off
+  request_timeout_s: 300

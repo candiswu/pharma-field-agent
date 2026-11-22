@@ -191,6 +191,8 @@ def main() -> int:
     safety_conf = {"missed_flag": [], "unnecessary_flag": [], "wrong_level": []}
     for c in meta["cases"]:
         cid = c["case_id"]
+        if c.get("status") == "not_run":  # batch stopped by the budget controls before this case
+            continue
         ans = json.loads((ROOT / "eval/answers" / f"{cid}.json").read_text())
         run = json.loads((batch / cid / "run.json").read_text())
         complete = run["status"] == "complete"
