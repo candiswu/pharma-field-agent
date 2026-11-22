@@ -62,6 +62,7 @@ badly, but it can't move a date or change who said something without a check cat
 | `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
+| `data/scenarios/pilot_v3.yaml` | **Approved for generation by Kira Nov 18; generated (run `20261118-091800`), human review pending**: H011–H012, test histories for A11 (forwarded safety report; drug safety asking the rep for follow-up). Review before generating. |
 
 Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 
@@ -182,7 +183,10 @@ the answer the app is supposed to work out.
 | Speaker | warning | staff words attributed to the physician |
 | Meal / in-service | error | lunches, meals, food, catering, in-service or lunch-and-learn wording (`MEAL`, A7) |
 
-Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review.
+Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review. A cut-off answer
+(the model hit its output limit) is reported as "output truncated" and retried, instead of a confusing
+"invalid JSON" error (Nov 17). If a history keeps getting truncated, it is too long for one call: split it
+or raise the generator's `max_tokens`.
 
 ### Plan validation (`plan.py`), before any model call
 
@@ -241,6 +245,7 @@ One-time setup: activate `.venv`; the `claude` CLI must be installed and logged 
 python scripts/generate_notes.py --backend mock                     # free plumbing test (H002–H004 only)
 python scripts/generate_notes.py --dry-run --history H003           # show exactly what the model sees
 python scripts/generate_notes.py --backend claude-code --history H003   # one history
+python scripts/generate_notes.py --backend claude-code --workers 3       # several histories at once
 python scripts/generate_notes.py --backend claude-code              # all of pilot_v1
 python scripts/generate_notes.py --backend claude-code \
     --plan data/scenarios/pilot_v2.yaml --history H010               # one history from another plan
@@ -250,6 +255,9 @@ python scripts/generate_notes.py --backend claude-code \
   approval (check the `runs/` cost logs first). `mock` is free.
 - **Cost:** about 7k input tokens per call; 2–4 calls per history.
 - **Budget cap:** `PFNA_MAX_RUN_TOKENS` in `.env` (default 150,000).
+- **Parallel (`--workers N`, Nov 17):** histories are independent, so N of them run at once (results keep plan
+  order; same output as one at a time, tested). The budget cap is checked before each call, so with N workers
+  a run can overshoot it by up to N calls.
 - **Model:** set `PFNA_CC_MODEL` (for example `sonnet` or `opus`); blank uses Claude Code's default.
 
 ## 9. The review workflow
