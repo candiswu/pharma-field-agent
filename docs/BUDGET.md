@@ -40,6 +40,36 @@ Every ledger entry records run, phase, stage, case label, model, time, reservati
 bound, `max_tokens`, pricing version, and on settle the request ID, usage (with cache tokens),
 latency, stop reason and actual cost.
 
+## A $5 cap for everyone, from anywhere (set in the Console)
+
+The app's ledger (`config/budget.yaml`, $5 total) only sees calls made through this repo on one
+machine. To cap **every** API call in the organization (every teammate, every API key, every machine,
+the Console playground, Claude Code signed in with a Console account) the limit has to be set on
+Anthropic's side. Only an organization admin can do this, in the Console:
+
+1. **Organization spend limit: $5.** Console → Settings → Spend limits
+   (`platform.claude.com/settings/spend-limits`) → Monthly spend limit → Set limit → `5`.
+   When usage reaches it, every API request in the organization returns HTTP 400 ("You have reached
+   your specified API usage limits") until the limit is raised or the month ends.
+2. **Auto-reload off** (Console → Billing). With prepaid credits and no auto-reload, the credit
+   balance is a second ceiling.
+3. **Only the people and keys that need it.** Console → API keys: remove keys nobody uses; each
+   teammate who makes paid calls uses a key in this organization (keys in someone's *personal*
+   organization are billed and capped there, not here).
+4. Optional: a dedicated workspace for this project with its own spend limit, for per-project
+   tracking. The organization limit above still applies to everything.
+
+What it does **not** cover, and why that's fine or needs care:
+- **It's a monthly limit.** It resets at 00:00 UTC on the 1st, so on December 1 another $5 becomes
+  available. Lower or remove it then if the project shouldn't spend more.
+- **The Claude subscription** (`--backend claude-code`, claude.ai) is billed separately and costs no
+  API credits; the API limit doesn't apply to it.
+- **Other organizations.** A teammate using their own Anthropic account is capped by their own
+  account's settings, not this one.
+- **Timing.** The docs don't say how quickly a spend limit is enforced relative to in-flight requests,
+  so treat it as the backstop and keep the app's own cap (`config/budget.yaml`), which reserves each
+  call's worst case before sending it, as the first layer.
+
 ## Before any paid run
 
 1. **Confirm the real remaining allocation** in the Console (Billing). The advertised credit amount
