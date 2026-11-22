@@ -52,8 +52,11 @@ class HandledBy(StrEnum):  # A8 — who a proposed action is handed to
     rep = "rep"  # the rep can do it directly (e.g. schedule, deliver an approved resource)
     medical_information = "medical_information"
     msl = "msl"
-    access_reimbursement = "access_reimbursement"  # FRM / Novartis "ARM"
-    patient_support = "patient_support"
+    access_reimbursement = "access_reimbursement"  # FRM-type field role; includes financial needs
+    # Hypothetical prototype pathway (A12, SPEC v1.8): practical oral-therapy education for office
+    # staff. Not verified for Novartis/Kisqali; awaiting mentor review.
+    clinical_educator = "clinical_educator"
+    # "patient_support" removed (SPEC v1.8): financial patient support routes to access_reimbursement.
     # Drug safety is not a handler here: forwarding appears only in the separate safety result
     # (decision 2026-11-17, SPEC v1.6).
 

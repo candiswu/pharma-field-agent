@@ -7,8 +7,6 @@ Verify model IDs and prices in the Anthropic Console before paid runs.
 
 from __future__ import annotations
 
-import os
-import time
 from dataclasses import dataclass, field
 from typing import Protocol
 
@@ -38,40 +36,14 @@ class MockClient:
 
 
 class AnthropicClient:
-    def __init__(
-        self, model_id: str | None = None, max_tokens: int = 8000, temperature: float | None = None
-    ):
-        try:
-            from dotenv import load_dotenv
+    """Retired: paid API calls must go through `pfna.budgeted_client.BudgetedAnthropicClient`.
 
-            load_dotenv()
-        except ImportError:
-            pass
-        import anthropic  # imported lazily so tests don't need it
+    The old client let the SDK retry failed requests on its own (uncounted), had no per-request
+    budget reservation, and sent `temperature`, which Opus 5.5 rejects (docs/BUDGET.md).
+    """
 
-        self.model_id = model_id or os.environ["PFNA_MODEL"]
-        self.settings: dict = {"max_tokens": max_tokens}
-        if temperature is not None:  # omitted = model default; always recorded in the run log
-            self.settings["temperature"] = temperature
-        self._client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
-
-    def complete(self, system: str, user: str) -> ModelResponse:
-        start = time.perf_counter()
-        msg = self._client.messages.create(
-            model=self.model_id,
-            system=system,
-            messages=[{"role": "user", "content": user}],
-            **self.settings,
-        )
-        text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
-        return ModelResponse(
-            text=text,
-            model_id=msg.model,
-            usage={
-                "input_tokens": msg.usage.input_tokens,
-                "output_tokens": msg.usage.output_tokens,
-            },
-            latency_s=time.perf_counter() - start,
-            settings=self.settings,
-            stop_reason=msg.stop_reason,
+    def __init__(self, *args, **kwargs):
+        raise RuntimeError(
+            "AnthropicClient is retired: use pfna.budgeted_client.BudgetedAnthropicClient so every "
+            "paid call is reserved, logged and capped (docs/BUDGET.md)"
         )

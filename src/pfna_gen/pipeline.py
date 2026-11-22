@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from pfna.budget import BudgetStop
 from pfna.model_client import ModelClient
 
 from .checks import Issue, check_history
@@ -83,7 +84,9 @@ class Budget:
 @dataclass
 class HistoryResult:
     history_id: str
-    status: str = "pending"  # passed | needs_human_review | failed_checks | skipped_budget
+    # passed | needs_human_review | failed_checks | skipped_budget | model_error | stopped_budget
+    # | not_started. "stopped_budget" = a paid call was refused or its outcome was uncertain.
+    status: str = "pending"
     attempts: int = 0
     issues: list[Issue] = field(default_factory=list)
     review: dict = field(default_factory=dict)
@@ -101,7 +104,10 @@ _BUDGET_LOCK = threading.Lock()  # histories may run in parallel (workers > 1)
 def _call(client: ModelClient, system: str, user: str, budget: Budget, log: list, label: str):
     with _BUDGET_LOCK:
         budget.check()
-    resp = client.complete(system, user)
+    if getattr(client, "accepts_label", False):  # budgeted API client: label goes to the ledger
+        resp = client.complete(system, user, label=label)
+    else:
+        resp = client.complete(system, user)
     with _BUDGET_LOCK:
         budget.add(resp.usage)
     log.append(
@@ -126,8 +132,15 @@ def run_pipeline(
     is_mock: bool = False,
     backend: str = "api",
     workers: int = 1,
+    resume: bool = False,
 ) -> dict:
+    """Run the pipeline. With `resume=True` and an existing `run_id`, histories that already
+    finished (their `result.json` checkpoint says so) are loaded instead of regenerated."""
     plan = load_plan(plan_path)
+    if getattr(gen_client, "accepts_label", False) or getattr(
+        review_client, "accepts_label", False
+    ):
+        workers = 1  # paid API calls are always sequential (docs/BUDGET.md)
     budget = budget or Budget.from_env()
     run_id = run_id or datetime.now().strftime("%Y%m%d-%H%M%S") + ("-mock" if is_mock else "")
     run_dir = runs_root / run_id
@@ -135,6 +148,8 @@ def run_pipeline(
     gen_system = GEN_PROMPT.read_text(encoding="utf-8")
     review_system = REVIEW_PROMPT.read_text(encoding="utf-8")
     calls: list[dict] = []
+    if resume and (run_dir / "manifest.json").exists():
+        calls = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8")).get("calls", [])
 
     histories = [h for h in plan["histories"] if not history_ids or h["history_id"] in history_ids]
     if history_ids and len(histories) != len(history_ids):
@@ -248,6 +263,11 @@ def run_pipeline(
                         for i in review_errors
                     )
                 )
+        except BudgetStop as e:
+            # Refused or uncertain paid call: stop this history and the run; nothing is retried.
+            res.status = "stopped_budget"
+            res.issues.append(Issue(h["history_id"], "budget", "error", f"{type(e).__name__}: {e}"))
+            (hdir / "error.txt").write_text(repr(e), encoding="utf-8")
         except BudgetExceeded as e:
             res.status = "skipped_budget"
             res.issues.append(Issue(h["history_id"], "budget", "error", str(e)))
@@ -268,7 +288,20 @@ def run_pipeline(
         with ThreadPoolExecutor(max_workers=workers) as pool:
             results = list(pool.map(process, histories))
     else:
-        results = [process(h) for h in histories]
+        results = []
+        stopped = False
+        for h in histories:
+            done = _load_checkpoint(run_dir / h["history_id"]) if resume else None
+            if done is not None:
+                results.append(done)  # finished in an earlier invocation: not regenerated
+                continue
+            if stopped:
+                results.append(HistoryResult(h["history_id"], status="not_started"))
+                continue
+            res = process(h)
+            _save_checkpoint(run_dir / h["history_id"], res)
+            results.append(res)
+            stopped = res.status == "stopped_budget"
 
     manifest = {
         "run_id": run_id,
@@ -304,6 +337,32 @@ def run_pipeline(
     summary_path.write_text(_summary(plan, results, manifest), encoding="utf-8")
     return {"run_id": run_id, "run_dir": run_dir, "export_dir": export_dir, "manifest": manifest,
             "summary_path": summary_path, "results": results}  # fmt: skip
+
+
+DONE_STATUSES = {"passed", "needs_human_review", "failed_checks"}
+
+
+def _save_checkpoint(hdir: Path, res: HistoryResult) -> None:
+    hdir.mkdir(parents=True, exist_ok=True)
+    (hdir / "result.json").write_text(json.dumps({
+        "history_id": res.history_id, "status": res.status, "attempts": res.attempts,
+        "issues": [i.as_dict() for i in res.issues], "review": res.review, "parsed": res.parsed,
+    }, indent=1, ensure_ascii=False), encoding="utf-8")  # fmt: skip
+
+
+def _load_checkpoint(hdir: Path) -> HistoryResult | None:
+    """A finished history from an earlier invocation, or None if it must (re)run."""
+    path = hdir / "result.json"
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d.get("status") not in DONE_STATUSES:
+        return None
+    return HistoryResult(
+        d["history_id"], status=d["status"], attempts=d.get("attempts", 0),
+        issues=[Issue(**i) for i in d.get("issues", [])], review=d.get("review") or {},
+        parsed=d.get("parsed"),
+    )  # fmt: skip
 
 
 def _export(plan: dict, results: list[HistoryResult], out: Path) -> Path:
