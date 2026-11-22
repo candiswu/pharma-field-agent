@@ -133,10 +133,27 @@ def test_no_allocation_means_no_paid_calls(tmp_path):
         )
 
 
-def test_shipped_config_is_fail_closed():
+def test_shipped_config_caps_total_spend_at_five_dollars():
+    # Candis, 2026-11-22: "make sure the run is under 5 dollars". Only data generation is on.
     shipped = BudgetConfig.load()
-    assert shipped.allocation_usd is None
-    assert all(p.get("limit_usd") is None for p in shipped.phases.values())
+    assert shipped.allocation_usd == 5.0 and shipped.run_limit_usd <= 5.0
+    assert all(
+        p["limit_usd"] is None or p["limit_usd"] <= shipped.allocation_usd
+        for p in shipped.phases.values()
+    )
+    assert shipped.phases["recommendation_eval"]["limit_usd"] is None  # no paid evals yet
+
+
+def test_spend_never_passes_the_cap_even_with_worst_case_calls(tmp_path):
+    g = guard(tmp_path, allocation_usd=5.0, run_limit_usd=5.0,
+              phases={"generation_smoke": {"limit_usd": 5.0}})  # fmt: skip
+    sdk = FakeSDK([message(output_tokens=6000, input_tokens=10_000) for _ in range(60)])
+    c = client(g, sdk)
+    with pytest.raises(BudgetRefused):
+        for i in range(60):
+            c.complete("s", "u", label=f"H{i}:gen1")
+    st = g.ledger.state()
+    assert st.spent() + st.held() <= 5.0
 
 
 def test_reservation_refused_when_it_would_exceed_the_phase_limit(tmp_path):
