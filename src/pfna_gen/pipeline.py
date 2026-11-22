@@ -24,8 +24,8 @@ from .checks import Issue, check_history
 from .plan import build_records, file_sha256, generator_view, load_plan
 
 ROOT = Path(__file__).resolve().parents[2]
-GEN_PROMPT = ROOT / "prompts/generation/generate_history_v5.md"
-REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v3.md"
+GEN_PROMPT = ROOT / "prompts/generation/generate_history_v6.md"
+REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v4.md"
 
 NOTE_COLS = ["note_id", "hcp_id", "site_id", "rep_id", "speaker_role", "occurred_at",
              "available_at", "channel", "text"]  # fmt: skip
