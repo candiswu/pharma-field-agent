@@ -1,0 +1,34 @@
+# Claude API list prices used by the budget ledger (USD per million tokens).
+# Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-22).
+# These are first-party list prices: they say nothing about discounts, promotional credits or what is
+# charged to a card. Check the Console's Usage and Billing pages for those (docs/BUDGET.md).
+# If prices change, add a new version below and point `current` at it; never edit a version that a
+# ledger entry already used (each entry records `pricing_version`).
+
+current: "2026-11-22"
+
+versions:
+  "2026-11-22":
+    source: https://platform.claude.com/docs/en/about-claude/pricing
+    checked_on: "2026-11-22"
+    web_search_per_1000: 10.00     # web fetch has no extra charge; code execution is free alongside them
+    models:
+      claude-opus-5-5:
+        input: 4.00
+        output: 20.00              # thinking is always on for this model and is billed as output
+        cache_write_5m: 5.00
+        cache_write_1h: 8.00
+        cache_read: 0.20
+      claude-sonnet-5-5:
+        input: 2.00
+        output: 10.00
+        cache_write_5m: 2.50
+        cache_write_1h: 4.00
+        cache_read: 0.10
+      claude-haiku-5-5:            # prompts up to 100,000 tokens; longer prompts cost 5x (refused below)
+        input: 0.10
+        output: 0.50
+        cache_write_5m: 0.125
+        cache_write_1h: 0.20
+        cache_read: 0.01
+        max_input_tokens_at_this_price: 100000

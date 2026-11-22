@@ -76,6 +76,9 @@ def _strip_titles(obj):
     return obj
 
 
+LEGACY_HANDLED_BY = ("rep", "medical_information", "msl", "access_reimbursement", "patient_support")
+
+
 def _schema_text(mode: str, prompt_version: str) -> str:
     """The JSON schema as sent to the model.
 
@@ -84,6 +87,10 @@ def _schema_text(mode: str, prompt_version: str) -> str:
     runs stay reproducible.
     """
     schema = SCHEMAS[mode].model_json_schema()
+    if _version_num(prompt_version) <= 10 and "HandledBy" in schema.get("$defs", {}):
+        # Prompts v0-v10 were sent with the handler list before SPEC v1.8 (patient_support, no
+        # clinical_educator); keep it so their saved runs stay reproducible.
+        schema["$defs"]["HandledBy"]["enum"] = list(LEGACY_HANDLED_BY)
     if _version_num(prompt_version) >= 8:
         return json.dumps(_strip_titles(schema), separators=(",", ":"))
     return json.dumps(schema, indent=1)

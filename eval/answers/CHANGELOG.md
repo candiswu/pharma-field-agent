@@ -48,3 +48,14 @@ Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in r
 |---|---|---|
 | H011-post-N03 | Safety expectation `none_detected` → `potential_safety_information`, with `safety_must_reference: [H011-E01]`; unacceptable inferences now name re-forwarding the original report as new and a new event. **Reverses the review decision made earlier the same day.** | Both v8 runs kept the flag and routed the reply to drug safety's request through the safety result. That is the A11 exception's rep task, and v1.6 allows anything for drug safety only in the safety result, so the earlier answer was too strict. The real defect (pathway wording after forwarding, F22 in the after-visit prompt) is addressed by prompt v9. Changed after seeing outputs; dev case only. |
 
+## 2026-11-22 — handler taxonomy revised after mentor feedback (SPEC v1.8, A8, A12), approved by Candis
+
+| Case | Change | Reason |
+|---|---|---|
+| H004-post-N01 (dev) | `provide_requested_resource`: acceptable handlers `[rep, patient_support]` → `[rep]` | `patient_support` removed from the taxonomy; the rep hands over the approved sheet |
+| H005-post-N02 (dev) | `request_access_support`: `[access_reimbursement, patient_support]` → `[access_reimbursement]` | Financial needs route to access & reimbursement (mentor) |
+| H005-post-N03 (dev) | same as H005-post-N02 | same |
+| H011-post-N04 (dev) | `provide_requested_resource`: `[rep, patient_support]` → `[rep]` | `patient_support` removed |
+| **H008-post-N03 (held-out, frozen)** | `provide_requested_resource`: `[rep, patient_support]` → `[rep]` | Taxonomy correction, not a judgment change: the removed value no longer exists in the schema. Scores before this change remain as reported (13/15 with v2 and v9); later held-out scores are reported with this note. |
+| H003-post-N01 (dev) | `plan_follow_up` also accepts `clinical_educator` | The nurse's general monitoring-scheduling question is practical education; the hypothetical pathway (A12) is an acceptable alternative, never required |
+

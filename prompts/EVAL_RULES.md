@@ -9,7 +9,7 @@ enforced but no prompt stated (INVESTIGATION_KIRA §1–§11). This list keeps t
   word for word in the version named under "Checked against".
 - A rule with no prompt phrase goes under "Not stated yet", with who decides.
 
-**Checked against:** `v10`
+**Checked against:** `v11`
 
 ## After a visit (`post_interaction`)
 
