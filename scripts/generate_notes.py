@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from pfna_gen.pipeline import run_pipeline  # noqa: E402
-from pfna_gen.plan import generator_view, load_plan, missing_use_cases  # noqa: E402
+from pfna_gen.plan import generator_view, load_plan, missing_use_cases, plan_warnings  # noqa: E402
 
 
 def build_clients(backend: str, run_id: str | None = None, phase: str | None = None):
@@ -97,6 +97,8 @@ def main() -> int:
     plan = load_plan(Path(args.plan))  # validates the plan before anything else
     if gaps := missing_use_cases(plan):
         print(f"Note: this plan has no history tagged for use case(s): {', '.join(gaps)}")
+    for w in plan_warnings(plan):
+        print(f"Note: {w}")
     if args.dry_run:
         for h in plan["histories"]:
             if not args.history or h["history_id"] in args.history:

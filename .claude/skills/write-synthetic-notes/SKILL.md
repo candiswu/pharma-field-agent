@@ -22,6 +22,25 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
 - Don't invent market-share trends, competitor launches, coverage policies, or company SOPs.
 - Don't use the mentor's "5 in 100" as a frequency.
 
+## Mentor feedback (2026-11-20; SPEC v1.8, A8, A12)
+- **Oral therapy only.** Kisqali is a tablet taken at home: no infusion, IV, injection, chair-time or
+  "office administers the drug" scenarios, in designs or notes. `checks.py` (`INFUSION`) rejects them and
+  plan validation refuses a design that contains them.
+- **Physician-centered.** Most notes in a plan should have the physician as speaker; keep staff notes only
+  where they serve a clear, realistic purpose (scheduling, paperwork, a nurse's practical question).
+  `plan_warnings()` flags histories or plans where under half the notes are physician notes.
+- **Financial needs are plain requests.** Write cost or affordability concerns as the office raised them
+  ("asked what help exists with out-of-pocket cost"); the rep connects the office with the access contact.
+  No program names, amounts, eligibility or outcomes unless a dated source and the plan provide them.
+- **Practical education, not treatment decisions.** Office staff may ask how the oral schedule or
+  monitoring visits are usually organized; the rep points to the PI or approved materials. The rep never
+  says what to do for a specific patient, and scientific questions go to medical information.
+- **No invented company roles.** Don't name a company clinical educator, reimbursement manager, co-pay or
+  bridge program, or foundation unless the design names it (the educator pathway is hypothetical, A12).
+  A practice's own staff (e.g. "the nurse educator on Dr. X's team") are fine.
+- **Mixed needs keep safety visible.** Include notes where a financial or education need and incidental
+  potential safety information appear together; the safety part must still read as the speaker said it.
+
 ## Keep hidden things hidden
 Scenario intent, issue links, and expected answers go in `data/scenarios/` or `eval/answers/`, **never** in note text or in `data/pilot/*.csv` columns the runtime reads.
 
