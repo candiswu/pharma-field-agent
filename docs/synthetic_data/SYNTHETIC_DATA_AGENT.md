@@ -4,7 +4,7 @@ This explains how PFNA produces its fictional Kisqali rep notes: what each part 
 instructions live, how to run it, and how to change it safely. Read this before touching anything
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
-Status: as of Nov 17, 2026, on `main`. Current prompts: generator **v5**, reviewer **v3**.
+Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
 
 ---
 
@@ -58,11 +58,12 @@ badly, but it can't move a date or change who said something without a check cat
 
 | File | What it is |
 |---|---|
-| `prompts/generation/generate_history_v5.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v5 (v5 adds the no-meals rule, A7). |
-| `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
+| `prompts/generation/generate_history_v6.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v6 (v5 added the no-meals rule, A7; v6 adds the mentor's Nov 20 rules: oral therapy only, no invented company roles or programs, practical questions recorded without patient-specific advice, cost raised in plain words). |
+| `prompts/generation/review_history_v4.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. v4 adds `oral_route`, `invented_role`, `treatment_advice`, `financial_detail` (all errors). |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
 | `data/scenarios/pilot_v3.yaml` | **Approved for generation by Kira Nov 18; generated (run `20261118-091800`), human review pending**: H011–H012, test histories for A11 (forwarded safety report; drug safety asking the rep for follow-up). Review before generating. |
+| `data/scenarios/pilot_v4.yaml` | **Proposed Nov 22, not approved**: H013–H014 for the paid smoke test, written for the mentor's feedback (physician-centered; financial need → access; practical education vs a scientific question; a financial request and an incidental side effect in one call). |
 
 Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 
@@ -146,7 +147,7 @@ ever reaches it.
 - `length_words`: word ranges for each length.
 - `period`: the simulated time window (Jan–Jun 2026).
 
-## 5. What the generator is told (summary of v5)
+## 5. What the generator is told (summary of v6)
 
 - Write retrospective rep documentation in the rep's own voice: not a transcript, no dialogue.
 - Name the real speaker; never put staff words in the physician's mouth.
@@ -182,6 +183,8 @@ the answer the app is supposed to work out.
 | Length | warning | outside the planned word range |
 | Speaker | warning | staff words attributed to the physician |
 | Meal / in-service | error | lunches, meals, food, catering, in-service or lunch-and-learn wording (`MEAL`, A7) |
+| Infusion / administration | error | infusion, IV line/bag/drip, injection, chair time (`INFUSION`; Kisqali is oral; mentor, Nov 20) |
+| Company role or program | warning | a company educator, reimbursement manager, co-pay or bridge program, foundation that the note's design doesn't name (`COMPANY_ROLE`; A12 is hypothetical) |
 
 Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review. A cut-off answer
 (the model hit its output limit) is reported as "output truncated" and retried, instead of a confusing
@@ -194,6 +197,8 @@ or raise the generator's `max_tokens`.
 - A follow-up can't happen, or become visible, before its note.
 - IDs are unique, and `use_cases` tags are valid.
 - The script prints a warning if a plan doesn't cover all five use cases.
+- A design that mentions meals or infusion/administration is rejected (the generator copies designs).
+- `plan_warnings()` prints a warning when under half of a history's (or the plan's) notes have the physician as speaker (mentor, Nov 20: keep physician interactions prominent).
 
 ### AI reviewer
 

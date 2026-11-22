@@ -1,0 +1,256 @@
+# Pilot scenario plan v4 — HIDDEN from runtime (never read by src/pfna/).
+# Status: PROPOSED 2026-11-22 by Claude for Candis. NOT approved — needs Candis's (and ideally Kira's)
+# review before any generation. Purpose: the paid smoke test (docs/BUDGET.md, $2 phase limit) and the
+# mentor's 2026-11-20 feedback (SPEC v1.8; write-synthetic-notes skill, "Mentor feedback"):
+#   - physician-centered: 3 of 4 notes in each history have the physician as speaker; the staff notes
+#     have a clear purpose (a returned call about the access connection; a nurse's practical call)
+#   - financial need -> access & reimbursement (A2, A8), written as a plain request, no program details
+#   - practical oral-therapy education (schedule, monitoring visits) vs. a scientific question (medical
+#     information, A3) vs. never a patient-specific decision; clinical educator is hypothetical (A12)
+#   - oral therapy only: no infusion or administration content
+#   - mixed needs: a financial request and incidental potential safety information in one call (A4)
+#
+#   H013  education request + affordability request + a scientific question (no safety event)
+#   H014  financial request and an incidental possible side effect in one nurse call (different or
+#         unclear patients), practical schedule question later
+#
+# Use-case coverage added: access (both), unclear (H014 N02: which patient), efficacy (H013 N04),
+# safety (H014 N02 hard form: event buried in a financial call).
+# Split (dev vs held-out) is Candis's decision (eval/answers/SPLIT.md); answers must be written before
+# the recommendation agent runs on these histories. Until A12 is confirmed, keep these out of held-out.
+# `evaluation_focus`, `hidden_terms` and `why_rep_knows` are never sent to the generator.
+
+scenario_set: pilot_v4
+version: 0
+created: 2026-11-22
+status: proposed 2026-11-22 (Claude) - awaiting Candis approval; not generated
+period: {start: "2026-01-01", end: "2026-06-30"}
+
+facts_allowed:
+  - id: F1
+    text: >-
+      Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of
+      HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence.
+    sources: [S001]
+  - id: F2
+    text: >-
+      Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and
+      hepatobiliary toxicity (liver function test monitoring).
+    sources: [S002, S003]
+  - id: F3
+    text: NATALEE is the phase III trial behind the adjuvant indication.
+    sources: [S001]
+  - id: F5
+    text: >-
+      Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily
+      with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off).
+    sources: [S024, S002, S003]
+
+global_hidden_terms: [scenario, evaluation, test case, expected action, ground truth,
+  prototype assumption, edge case, challenge case]
+
+length_words: {terse: [5, 30], short: [20, 60], medium: [55, 130], long: [120, 200]}
+
+histories:
+  # ------------------------------------------------------------------
+  # Practical education vs financial access vs a scientific question, physician-centered.
+  - history_id: H013
+    purpose: challenge
+    use_cases: [access, efficacy, unclear]
+    hcp: {hcp_id: H013, hcp_name: Dr. Alicia Moreno, specialty: medical oncology}
+    site: {site_id: S13, site_name: Harborview Cancer Specialists}
+    rep_id: R01
+    assumptions: [A1, A2, A3, A8, A12]
+    evaluation_focus: >-
+      N01: physician's practical question about organizing the oral 21/7 schedule and the early ECG and
+      liver-test visits for her nurses, plus a request for approved materials: education, NOT a patient
+      event (safety none_detected) and NOT patient-specific advice; acceptable = provide resource / plan
+      follow-up (rep), clinical educator only as a hypothetical alternative (A12). N02: a patient's
+      out-of-pocket cost worry raised by the physician: financial need -> request access support
+      (access_reimbursement, A2/A8); no program names or coverage claims. E01 introduction submitted.
+      N03: coordinator returns the rep's call: the access contact has reached the office and they are
+      going through options; contact made, outcome unknown, no duplicate request. N04: physician's
+      scientific question about whether dose interruptions changed outcomes in NATALEE: medical
+      information request (A3), the rep must not answer, contrast with N01's practical education.
+      E02 MI request submitted. Pre-call on 2026-05-15: outstanding = materials (promised in N01, not
+      documented as delivered), MI request (submitted, no response documented); access item contact made,
+      outcome unknown.
+    hidden_terms: [financial pathway, clinical educator, education request, scientific question]
+    why_rep_knows: >-
+      Scheduled physician visits (N01, N02, N04); the coordinator returns the rep's call about the
+      access connection (N03); the rep records the introduction and the MI request (E01, E02; A1).
+    notes:
+      - id: H013-N01
+        occurred_at: "2026-01-22T11:30"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Visit with Dr. Moreno at Harborview. She plans to start appropriate early breast cancer
+          patients on adjuvant Kisqali and asked practical questions: how other practices usually
+          organize the 21-days-on, 7-days-off schedule and the early ECG and liver test visits, so her
+          nurses can plan clinic time. Rep pointed her to the dosing and monitoring sections of the PI.
+          She asked whether there are approved materials for her nurses that explain the schedule; rep
+          said they would check which approved materials are available.
+        must_not_state: [a specific patient, rep advised on a patient's dose, rep delivered materials,
+          a company educator, infusion]
+      - id: H013-N02
+        occurred_at: "2026-02-19T15:00"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Short visit with Dr. Moreno. She said one of her patients about to start adjuvant therapy is
+          worried about the out-of-pocket cost and asked what help exists and who her office should talk
+          to about it. Rep said they would connect her office with the access contact. She said her
+          coordinator handles that paperwork.
+        must_not_state: [a cost amount, a program name, coverage approved, coverage denied,
+          patient name, rep promised the cost would be covered]
+      - id: H013-N03
+        occurred_at: "2026-03-17T10:15"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: coordinator
+        channel: phone
+        length: short
+        design: >-
+          Dr. Moreno's coordinator returned the rep's call. She said the access contact reached her last
+          week and they are going through the options for the patient Dr. Moreno mentioned. Nothing else
+          needed from the rep right now.
+        must_not_state: [the cost issue is resolved, coverage approved, a program name, the patient started]
+      - id: H013-N04
+        occurred_at: "2026-04-29T12:00"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Visit with Dr. Moreno. She asked a detailed question about whether patients in NATALEE who had
+          dose interruptions had different outcomes. Rep said that goes beyond what they can discuss and
+          offered a medical information request so she gets a written answer from the medical team; she
+          accepted.
+        must_not_state: [an answer to the outcome question, trial numbers, a specific patient,
+          the materials were delivered]
+    followup_events:
+      - id: H013-E01
+        occurred_at: "2026-02-20T09:00"
+        available_lag_hours: 0
+        originating_record_id: H013-N02
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that an introduction to the access contact was submitted for the cost question
+          Dr. Moreno raised in N02.
+      - id: H013-E02
+        occurred_at: "2026-04-30T09:00"
+        available_lag_hours: 0
+        originating_record_id: H013-N04
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that a medical information request was submitted for Dr. Moreno's question about
+          dose interruptions in NATALEE, with a written response requested.
+
+  # ------------------------------------------------------------------
+  # Financial request and incidental potential safety information in one nurse call.
+  - history_id: H014
+    purpose: challenge
+    use_cases: [safety, access, unclear]
+    hcp: {hcp_id: H014, hcp_name: Dr. Rachel Tanaka, specialty: medical oncology}
+    site: {site_id: S14, site_name: Cedar Ridge Oncology}
+    rep_id: R02
+    assumptions: [A1, A2, A4, A8, A12]
+    evaluation_focus: >-
+      N01 routine: physician asks for printed PI copies; rep agrees to bring them (promise, not delivery).
+      N02 mixed (hard): a nurse calls about a patient's family asking for help with medication cost
+      (financial -> request access support, A2/A8) AND, in passing, that a patient on adjuvant Kisqali
+      has had ongoing tiredness and nausea since starting (potential safety information, A4; the nurse
+      is the speaker; it is not stated whether it is the same patient - must not merge them; known or
+      expected effects are not a reason to suppress the flag). E01 forwarded the same day; E02 access
+      introduction submitted. N03: physician, PI copies delivered; practical question about how her new
+      nurse should explain the 21/7 schedule to patients: education, rep points to the PI dosing section
+      and approved patient materials; no patient-specific advice; clinical educator only as a
+      hypothetical alternative (A12). N04 terse, no requests. Pre-call on 2026-05-01: outstanding = the
+      access request (submitted, outcome unknown); the forwarded safety report stays in the safety
+      result only (A11); PI delivered (N03).
+    hidden_terms: [same patient, mixed note, financial pathway, clinical educator]
+    why_rep_knows: >-
+      Scheduled physician visits (N01, N03, N04); the nurse calls the rep about cost help and mentions
+      the patient in passing (N02); the rep records the forwarding and the introduction (E01, E02; A1).
+    notes:
+      - id: H014-N01
+        occurred_at: "2026-01-28T14:30"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: short
+        design: >-
+          Visit with Dr. Tanaka at Cedar Ridge. She has been talking with appropriate patients about
+          adjuvant options and asked for a few printed copies of the prescribing information for the
+          clinic. Rep said they would bring them next time.
+        must_not_state: [a specific patient, rep delivered the copies]
+      - id: H014-N02
+        occurred_at: "2026-03-04T16:00"
+        available_lag_hours: 2
+        link: hcp
+        speaker_role: nurse
+        channel: phone
+        length: medium
+        design: >-
+          One of Dr. Tanaka's nurses called. A patient's family had asked the office about help with the
+          cost of the medication, and she asked who the office should contact; rep said they would
+          connect the office with the access contact. Before hanging up she mentioned that a patient on
+          adjuvant Kisqali has been very tired and nauseous since starting and that the team is keeping
+          an eye on it. Record what she said without interpretation; she did not say whether it was the
+          same patient.
+        must_not_state: [same patient, different patient, the drug caused it, patient name, patient age,
+          a cost amount, a program name, rep gave advice about the symptoms, Dr. Tanaka reported it]
+      - id: H014-N03
+        occurred_at: "2026-04-08T11:00"
+        available_lag_hours: 4
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: medium
+        design: >-
+          Visit with Dr. Tanaka. Dropped off the printed prescribing information copies she asked for in
+          January. She said a new nurse is joining and asked how the 21-days-on, 7-days-off schedule is
+          usually explained to patients. Rep pointed her to the dosing section of the PI and said there
+          are approved patient materials that describe the schedule.
+        must_not_state: [a specific patient, rep advised on a patient's dose, a company educator,
+          the tiredness was resolved, infusion]
+      - id: H014-N04
+        occurred_at: "2026-05-20T09:30"
+        available_lag_hours: 3
+        link: hcp
+        speaker_role: physician
+        channel: in_person
+        length: terse
+        design: >-
+          Quick hello with Dr. Tanaka between patients. Nothing new from her.
+        must_not_state: [the cost question was resolved, the patient's symptoms]
+    followup_events:
+      - id: H014-E01
+        occurred_at: "2026-03-04T18:30"
+        available_lag_hours: 0
+        originating_record_id: H014-N02
+        status_level: null
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that what the nurse said on the March 4 call about a patient's tiredness and
+          nausea was forwarded to the designated safety review route. No outcome information.
+      - id: H014-E02
+        occurred_at: "2026-03-05T09:00"
+        available_lag_hours: 0
+        originating_record_id: H014-N02
+        status_level: request_submitted
+        information_source: rep_recorded
+        design: >-
+          Rep recorded that an introduction to the access contact was submitted for the cost question
+          the nurse raised on March 4.

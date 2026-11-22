@@ -53,8 +53,14 @@ def validate_plan(plan: dict) -> list[str]:
     start = _dt(plan["period"]["start"])
     end = _dt(plan["period"]["end"]) + timedelta(days=1)
     seen: set[str] = set()
+    from .checks import INFUSION, MEAL  # the generator copies designs, so they must be clean too
+
     for h in plan["histories"]:
         hid = h["history_id"]
+        for rec in [*h["notes"], *h.get("followup_events", [])]:
+            for name, rx in (("meal/in-service", MEAL), ("infusion/administration", INFUSION)):
+                if m := rx.search(rec.get("design", "")):
+                    errs.append(f"{rec['id']}: design mentions {name} ('{m.group(0)}')")
         for u in h.get("use_cases", []):
             if u not in USE_CASES:
                 errs.append(f"{hid}: unknown use case '{u}' (allowed: {', '.join(USE_CASES)})")
@@ -91,6 +97,25 @@ def validate_plan(plan: dict) -> list[str]:
                 # that caused it is not — a quiet form of future leakage.
                 errs.append(f"{e['id']}: becomes available before its originating note")
     return errs
+
+
+def plan_warnings(plan: dict) -> list[str]:
+    """Non-blocking design checks (mentor, 2026-11-20): keep physician-centered interactions
+    prominent; staff notes stay only where they serve a clear purpose."""
+    warnings: list[str] = []
+    total = physician = 0
+    for h in plan["histories"]:
+        notes = h["notes"]
+        doc = sum(n["speaker_role"] == "physician" for n in notes)
+        total += len(notes)
+        physician += doc
+        if notes and doc * 2 < len(notes):
+            warnings.append(
+                f"{h['history_id']}: only {doc}/{len(notes)} notes have the physician as speaker"
+            )
+    if total and physician * 2 < total:
+        warnings.append(f"plan: only {physician}/{total} notes have the physician as speaker")
+    return warnings
 
 
 def generator_view(plan: dict, history: dict) -> dict:
