@@ -426,6 +426,8 @@ def _summary(plan: dict, results: list[HistoryResult], manifest: dict) -> str:
     t = manifest["totals"]
     if manifest.get("backend") == "claude-code":
         cost = "Claude subscription via Claude Code (no per-call API billing)"
+    elif manifest.get("backend") == "api":
+        cost = "tracked in the budget ledger; see COST_REPORT.md (`scripts/budget.py report`)"
     elif t["estimated_cost_usd"] is not None:
         cost = f"${t['estimated_cost_usd']:.4f}"
     else:

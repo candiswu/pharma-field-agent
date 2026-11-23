@@ -305,3 +305,14 @@ def test_truncated_output_is_named_and_retried(tmp_path):
     assert res.status == "passed" and res.attempts == 2
     first = (out["run_dir"] / "H003/generator_raw_attempt1.txt").read_text()
     assert len(first) == 200
+
+
+def test_staff_referring_back_to_physician_is_not_flagged(tmp_path):
+    # A coordinator mentioning "the patient Dr. X mentioned" refers to an earlier visit (smoke-1 H013-N03).
+    text = (
+        "Dr. Hartley's coordinator called back. The access contact reached her last week and they are "
+        "working through the options for the patient Dr. Hartley mentioned. Nothing needed from me for now."
+    )
+    gen = MockGenerator(responses=[with_text("H002", "H002-N03", text)])
+    out = run(tmp_path, gen=gen, history_ids=["H002"])
+    assert not any(i.check == "speaker" for i in out["results"][0].issues)

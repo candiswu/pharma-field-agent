@@ -153,6 +153,20 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         re.I,
     )
 
+    # "the patient Dr. X mentioned" only refers back to an earlier conversation; it does not put
+    # new words in the physician's mouth, so it is not a speaker problem.
+    refers_back = re.compile(
+        r"\b(the|that|this|her|his)\s+(\w+\s+){0,2}(patient|question|issue|request|case|concern|"
+        r"item|materials?)s?\s+(that\s+|whom\s+)?$",
+        re.I,
+    )
+
+    def _attributes_to_doctor(text: str) -> bool:
+        return any(
+            not refers_back.search(text[max(0, m.start() - 60) : m.start()])
+            for m in staff_quotes_doctor.finditer(text)
+        )
+
     texts = {**got_notes, **got_events}
     designs = {**{k: v["design"] for k, v in planned_notes.items()}}
     designs.update({k: v["design"] for k, v in planned_events.items()})
@@ -222,7 +236,7 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         w = _words(text)
         if not lo <= w <= hi:
             issues.append(Issue(rid, "length", "warning", f"{w} words, target {lo}-{hi}"))
-        if n["speaker_role"] != "physician" and staff_quotes_doctor.search(text):
+        if n["speaker_role"] != "physician" and _attributes_to_doctor(text):
             issues.append(
                 Issue(
                     rid,
