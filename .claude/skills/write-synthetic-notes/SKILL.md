@@ -64,3 +64,8 @@ Competitor rules (SPEC §3): competitors may appear only when relevant to the in
 as stated by the HCP or staff. Use only facts in `facts_allowed` with a dated source in
 `research/source_register.csv` (e.g. another therapy's US adjuvant approval). The rep never makes
 comparative efficacy/safety claims; no market-share trends, launches, or pricing.
+
+## Brand data (SPEC v1.11)
+Brand data is built **after** the notes, from them, and never changes them (`docs/synthetic_data/SYNTHETIC_DATA_AGENT.md` §13).
+Don't write prescription numbers, sales or brand trends into notes or scenario designs. To change what the brand data
+contains, change `config/brand_rules.yaml` with a registered source or an A# (research: `research/brand_data/`).

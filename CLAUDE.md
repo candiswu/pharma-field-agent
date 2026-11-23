@@ -22,6 +22,7 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 - Lint/format: `ruff check . && ruff format .`
 - Dashboard: `streamlit run app/dashboard.py` (not built yet; must include the dollar view, A10)
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
+- Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v2 --backend claude-code` · rules in `config/brand_rules.yaml`, research in `research/brand_data/`
 - Paid API scripts live in `scripts/` and always require approval. `--backend api` is budget-controlled (docs/BUDGET.md):
   estimate first with `python scripts/budget.py estimate ...`, check `python scripts/budget.py status`; never raise limits in
   `config/budget.yaml` or reconcile uncertain spend without the project owner's explicit approval.

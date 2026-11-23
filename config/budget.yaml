@@ -35,6 +35,10 @@ calls:
     model: claude-opus-5-5
     max_tokens: 4000
     effort: medium
+  brand_anchors:               # brand step 1: read one HCP's notes, list prescribing statements
+    model: claude-opus-5-5
+    max_tokens: 3000
+    effort: low
   recommendation:
     model: claude-opus-5-5
     max_tokens: 8000
