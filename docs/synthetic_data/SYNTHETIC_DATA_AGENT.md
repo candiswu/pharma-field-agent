@@ -5,7 +5,7 @@ instructions live, how to run it, and how to change it safely. Read this before 
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
 Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
-Brand data: planned only, see §13 (proposal, Nov 23).
+Brand data: built Nov 23 (`scripts/generate_brand.py`, §13); not yet used by the recommendation agent.
 
 ---
 
@@ -330,11 +330,12 @@ These are enforced by tests (`tests/test_invariants.py`, `tests/test_generation.
 
 ---
 
-## 13. Brand data: plan (PROPOSED 2026-11-23, not built, not agreed in the spec)
+## 13. Brand data (built 2026-11-23, SPEC v1.10)
 
-> **Status: proposal by Claude for Candis and the team.** Nothing below is implemented. It becomes a
-> decision only after Candis approves it (then `update-spec`, SPEC §11.8 and A9). The mentor still has to
-> confirm what a rep actually sees (ASSUMPTIONS question 12).
+> **Status: approved by Candis and built on 2026-11-23 (SPEC v1.10).** Steps 1–3 below are done:
+> `data/scenarios/brand_v1.yaml`, `src/pfna_gen/brand.py`, `scripts/generate_brand.py`, `tests/test_brand.py`,
+> output in `data/pilot/brand/brand_v1/`. Step 4–5 (retrieval + prompt v12, with/without evaluation) are not
+> built yet. A9 stays open: the mentor still has to confirm what a rep actually sees (ASSUMPTIONS question 12).
 
 ### Why and what
 SPEC v1.5 recommends brand context for Dec 15: monthly prescription figures a rep would see before a
@@ -361,7 +362,9 @@ competitor volumes (the skill forbids invented market-share trends), dollars, an
   numbers, so it is free, repeatable and needs no API budget.
 - Input: a hidden brand plan, `data/scenarios/brand_v1.yaml`, giving each HCP a **pattern**, not numbers:
   `no_data`, `flat_low`, `flat_steady`, `new_writer`, `rising`, `declining`, `noisy` (small counts that
-  jump around), `lagged` (latest month not yet available at the decision date).
+  jump around). The reporting lag is the same for everyone (21 days), so the latest month is naturally
+  missing at many decision dates. Refills: patients already on therapy refill monthly and 10% stop each
+  month (a simple labeled assumption).
 - Output: `data/pilot/brand/brand_v1/brand_metrics.csv` with columns
   `record_id, hcp_id, site_id, month, measure, value, available_at, source_label`
   (`source_label` = "synthetic, IQVIA-style (A9)").
