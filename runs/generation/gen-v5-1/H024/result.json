@@ -1,0 +1,66 @@
+{
+ "history_id": "H024",
+ "status": "needs_human_review",
+ "attempts": 2,
+ "issues": [
+  {
+   "record_id": "H024-N01",
+   "check": "invented_detail",
+   "severity": "warning",
+   "message": "numbers not in plan: ['2']"
+  },
+  {
+   "record_id": "H024-N04",
+   "check": "length",
+   "severity": "warning",
+   "message": "15 words, target 20-60"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H024-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Asked how he is approaching adjuvant treatment for his HR+/HER2- early breast cancer patients.",
+    "suggested_fix": "The plan does not include a rep question. Either drop it or keep it neutral and brief, and avoid any implication that the rep prompted a debate."
+   },
+   {
+    "record_id": "H024-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "and is still working out where it fits for that group",
+    "suggested_fix": "This elaboration goes slightly beyond the planned content. Consider trimming to the planned statement."
+   },
+   {
+    "record_id": "H024-N04",
+    "issue_type": "realism",
+    "severity": "warning",
+    "evidence": "Dr. Pierce said his view hasn't changed. Still weighing it patient by patient. No requests.",
+    "suggested_fix": "The note is about 15 words, below the 20-word target. It also does not say this was an in-person visit, and \"it\" has no clear referent. Add a brief visit context, e.g. \"Visit with Dr. Pierce,\" and name what he is weighing (adding a CDK4/6 inhibitor)."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H024-N01",
+    "text": "Visit with Dr. Pierce at Highland Cancer Associates. Asked how he is approaching adjuvant treatment for his HR+/HER2- early breast cancer patients. He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits for that group. Listened to his reasoning. He didn't ask for anything."
+   },
+   {
+    "note_id": "H024-N02",
+    "text": "Saw Dr. Pierce in the office. He mentioned some colleagues in his group use abemaciclib in the adjuvant setting. Didn't ask for anything."
+   },
+   {
+    "note_id": "H024-N03",
+    "text": "Spoke with Dr. Pierce's navigator. She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some."
+   },
+   {
+    "note_id": "H024-N04",
+    "text": "Dr. Pierce said his view hasn't changed. Still weighing it patient by patient. No requests."
+   }
+  ],
+  "followup_events": []
+ }
+}

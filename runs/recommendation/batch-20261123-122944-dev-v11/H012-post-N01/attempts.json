@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator asked for help with prior authorization paperwork for a new adjuvant patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"looking for help with prior authorization paperwork for a new adjuvant patient\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; no record shows this connection or a request has been made yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}]},{\"summary\":\"The coordinator reported that another of Dr. Feld's patients on adjuvant Kisqali had high liver tests last week and that treatment was paused.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for prior authorization paperwork help, and the rep's promise to connect the office has not yet been documented as done. The rep could route this to the access and reimbursement team; no coverage outcome is implied.\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"looking for help with prior authorization paperwork for a new adjuvant patient\"},{\"record_id\":\"H012-N01\",\"excerpt\":\"Told her I'd connect her office with our access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver tests, treatment paused\",\"missing_details\":[\"patient identifiers (age, initials, sex)\",\"specific liver test values and dates\",\"onset timing relative to Kisqali start\",\"dose and duration\",\"concomitant medications\",\"outcome/current status\",\"reporter contact details for follow-up (coordinator name not recorded)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4709,
+      "output_tokens": 877,
+      "reported_cost_usd": 0.0356494
+    },
+    "latency_s": 10.811932084150612
+  }
+]
