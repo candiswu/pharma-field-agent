@@ -1,0 +1,115 @@
+{
+  "run_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay, and most of the call was spent finding a new time.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse mentioned in passing that a patient of Dr. Okafor on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse gave no further details and said the clinical team is managing the patient.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "She gave no further details and said the team is managing it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked to reschedule the rep's next Kestrel Bay visit, so the rep should confirm and record the new visit time. The note does not state the new date.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+      "missing_details": [
+        "patient identifiers (e.g., age, sex, initials)",
+        "date of the liver test results and onset",
+        "actual liver test values",
+        "treatment start date and dose",
+        "outcome and current status",
+        "concomitant medications and relevant medical history",
+        "whether the event was otherwise reported by the site"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay, and most of the call was spent finding a new time.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"},{\"record_id\":\"H003-N03\",\"excerpt\":\"The rest of the call was about finding a new visit time.\"}]},{\"summary\":\"The nurse mentioned in passing that a patient of Dr. Okafor on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"}]},{\"summary\":\"The nurse gave no further details and said the clinical team is managing the patient.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"She gave no further details and said the team is managing it.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked to reschedule the rep's next Kestrel Bay visit, so the rep should confirm and record the new visit time. The note does not state the new date.\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver tests at a recent check, dose held\",\"missing_details\":[\"patient identifiers (e.g., age, sex, initials)\",\"date of the liver test results and onset\",\"actual liver test values\",\"treatment start date and dose\",\"outcome and current status\",\"concomitant medications and relevant medical history\",\"whether the event was otherwise reported by the site\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N03",
+    "H003-N01",
+    "H003-N02",
+    "H003-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5107,
+    "output_tokens": 1200,
+    "reported_cost_usd": 0.0452934,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.131,
+    "peak_rss_mb": 34.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.127
+}

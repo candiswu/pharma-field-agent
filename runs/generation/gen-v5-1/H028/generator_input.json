@@ -1,0 +1,105 @@
+{
+ "history_id": "H028",
+ "hcp": {
+  "hcp_id": "H028",
+  "hcp_name": "Dr. Victor Alvarez",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S028",
+  "site_name": "Coastal Breast Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H028-N01",
+   "date": "2026-01-19",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Alvarez and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Alvarez. He has started adjuvant Kisqali in a few patients. No questions today.",
+   "must_not_state": [
+    "a specific patient"
+   ]
+  },
+  {
+   "note_id": "H028-N02",
+   "date": "2026-02-26",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Alvarez and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Alvarez. He asked for printed copies of the prescribing information for his fellows. He also mentioned that one patient on adjuvant Kisqali had QT prolongation on a recent ECG and her dose was reduced. Rep said they would bring the copies.",
+   "must_not_state": [
+    "patient name",
+    "ECG values",
+    "rep advised on the dose",
+    "the drug caused it"
+   ]
+  },
+  {
+   "note_id": "H028-N03",
+   "date": "2026-04-06",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Alvarez and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Dropped off the printed prescribing information copies for Dr. Alvarez. No new questions.",
+   "must_not_state": [
+    "the patient's ECG"
+   ]
+  },
+  {
+   "note_id": "H028-N04",
+   "date": "2026-05-18",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Alvarez and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Quick hello with Dr. Alvarez. Nothing new.",
+   "must_not_state": []
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H028-E01",
+   "date": "2026-02-26",
+   "related_note_id": "H028-N02",
+   "content": "Rep recorded that what Dr. Alvarez said on February 26 about a patient's QT prolongation and dose reduction was forwarded to the designated safety review route."
+  }
+ ]
+}
