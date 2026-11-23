@@ -5,6 +5,7 @@ instructions live, how to run it, and how to change it safely. Read this before 
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
 Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
+Brand data: planned only, see §13 (proposal, Nov 23).
 
 ---
 
@@ -326,3 +327,68 @@ These are enforced by tests (`tests/test_invariants.py`, `tests/test_generation.
 | Subagent | A separate Claude helper with its own instructions (e.g. `data-reviewer`) |
 | Skill | A rulebook Claude loads before a certain kind of task |
 | Hook | A script Claude Code runs automatically (e.g. invariant tests at the end of a turn) |
+
+---
+
+## 13. Brand data: plan (PROPOSED 2026-11-23, not built, not agreed in the spec)
+
+> **Status: proposal by Claude for Candis and the team.** Nothing below is implemented. It becomes a
+> decision only after Candis approves it (then `update-spec`, SPEC §11.8 and A9). The mentor still has to
+> confirm what a rep actually sees (ASSUMPTIONS question 12).
+
+### Why and what
+SPEC v1.5 recommends brand context for Dec 15: monthly prescription figures a rep would see before a
+visit (A9). The point is to test whether this context changes the agent's pre-call brief, by running
+the **same cases with and without it** (SPEC §11.8). It is not a sales forecast and it never feeds the
+dollar dashboard (that uses the labeled calculator in `docs/DOLLAR_MODEL.md`, A10).
+
+### Keep the measures separate (never conflate)
+Each measure is its own row type with its own definition, unit, level and lag. None is derived from or
+mixed with another, and none is a dollar figure.
+
+| Measure | Meaning | Level | Unit | Available (A9, assumed) |
+|---|---|---|---|---|
+| `nrx` | New prescriptions written that month | prescriber (`hcp_id`) | count | ~21 days after month end |
+| `trx` | Total prescriptions (new + refills) that month | prescriber | count | ~21 days after month end |
+| `account_trx` | Total prescriptions for the whole site | site (`site_id`) | count | ~21 days after month end |
+
+Not included on purpose: patient-level claims (privacy, and not something a rep sees), market share or
+competitor volumes (the skill forbids invented market-share trends), dollars, and "patients started"
+(would be confused with the dollar model's conversion assumption).
+
+### How it would be generated
+- **No language model.** A small deterministic Python script (`src/pfna_gen/brand.py`, seeded) writes the
+  numbers, so it is free, repeatable and needs no API budget.
+- Input: a hidden brand plan, `data/scenarios/brand_v1.yaml`, giving each HCP a **pattern**, not numbers:
+  `no_data`, `flat_low`, `flat_steady`, `new_writer`, `rising`, `declining`, `noisy` (small counts that
+  jump around), `lagged` (latest month not yet available at the decision date).
+- Output: `data/pilot/brand/brand_v1/brand_metrics.csv` with columns
+  `record_id, hcp_id, site_id, month, measure, value, available_at, source_label`
+  (`source_label` = "synthetic, IQVIA-style (A9)").
+- Months Jan–Jun 2026, matching the notes; `available_at` = month end + 21 days, so the runtime's
+  `available_at <= decision_at` filter hides future months exactly like it does for notes.
+
+### Rules (same spirit as the notes)
+- **Independent of the notes.** Patterns are assigned without looking at what happens in a history, and
+  the note generator never sees brand data. So no note "causes" a number, and the agent can't learn a
+  link we planted. The evaluation checks that the agent never claims a visit or a request changed
+  prescriptions (SPEC §10).
+- **Context only.** In the pre-call brief, brand data may help the rep prepare (e.g. "new writer: may
+  want practical schedule materials"), but it never changes the **safety** result, never ranks HCPs (out
+  of scope), and never becomes a reason for an action on its own.
+- **Missing stays unknown.** `no_data` or not-yet-available months are shown as unknown, never as zero.
+- Small counts are realistic for one oncologist (often 0–3 a month).
+
+### Evaluation
+- Run the frozen pre-call cases twice, without and with brand context, and compare action scores,
+  invented claims and safety results. Report "no difference" honestly if that is what happens.
+- New checks: brand numbers quoted in the brief must match the CSV exactly (like evidence excerpts), and
+  no month after `decision_at` may appear.
+
+### Build steps (after approval)
+1. Candis approves this plan; record it with `update-spec` (A9 stays open until the mentor confirms).
+2. Write `brand_v1.yaml` patterns for H001–H039 (balanced across patterns, hidden from runtime).
+3. Add `brand.py` + tests (determinism, `available_at`, no future months, no dollar columns).
+4. Add a `brand_metrics` loader to `pfna.retrieval` behind a flag; pre-call prompt v12 adds an optional
+   "Brand context" section. Existing prompts stay unchanged.
+5. Run with/without on dev cases, then held-out; tell the dashboard teammate the new CSV and columns.
