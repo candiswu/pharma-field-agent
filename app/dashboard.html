@@ -1,0 +1,2815 @@
+<title>Kisqali Field Impact</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: navy brand band holding tabs + KPI strip (big numbers with monthly sparklines), then compact panels per function: access journey, handoffs, territory scorecard, safety last. Panels size to content. */
+:root {
+  --bg: #f2f4f7; --surface: #ffffff; --surface-2: #f0f3f6; --ink: #13202b; --ink-2: #46535f; --muted: #67737f;
+  --line: #dde3e9; --accent: #1d5c86; --accent-soft: #e3eef6;
+  --hero: #0f2a44; --hero-2: #173a5c; --hero-ink: #ffffff; --hero-ink-2: #b9cadb; --hero-line: #2a4c70;
+  --crit: #b8322e; --crit-soft: #fbeceb; --warn: #9a5b00; --warn-soft: #fdf3e2; --good: #2c7a3a; --good-soft: #e8f4ea;
+  --s-access: #eb6834; --s-med: #2a78d6; --s-assist: #1baf7a; --spark: #8fc1ea;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151b; --surface: #172029; --surface-2: #1d2832; --ink: #e8edf1; --ink-2: #b4c0ca; --muted: #8f9ca8;
+  --line: #2a3742; --accent: #6cb1e0; --accent-soft: #1b3346;
+  --hero: #0b1d2f; --hero-2: #12304d; --hero-ink: #f1f5f9; --hero-ink-2: #a3b7cb; --hero-line: #22425f;
+  --crit: #f07a74; --crit-soft: #3a1e1f; --warn: #e3a74a; --warn-soft: #362a17; --good: #6cc27a; --good-soft: #1b3221;
+  --s-access: #d95926; --s-med: #3987e5; --s-assist: #199e70; --spark: #7db5e3; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #172029; --surface-2: #1d2832; --ink: #e8edf1; --ink-2: #b4c0ca; --muted: #8f9ca8;
+  --line: #2a3742; --accent: #6cb1e0; --accent-soft: #1b3346;
+  --hero: #0b1d2f; --hero-2: #12304d; --hero-ink: #f1f5f9; --hero-ink-2: #a3b7cb; --hero-line: #22425f;
+  --crit: #f07a74; --crit-soft: #3a1e1f; --warn: #e3a74a; --warn-soft: #362a17; --good: #6cc27a; --good-soft: #1b3221;
+  --s-access: #d95926; --s-med: #3987e5; --s-assist: #199e70; --spark: #7db5e3; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--hero); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; text-wrap: balance; line-height: 1.25; }
+h2 { font-size: 15px; font-weight: 600; }
+h3 { font-size: 14px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 600; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* brand band */
+.hero { background: linear-gradient(180deg, var(--hero), var(--hero-2)); color: var(--hero-ink); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding-block: 12px; border-bottom: 1px solid var(--hero-line); }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 28px; height: 28px; border-radius: 7px; background: var(--hero-ink); color: var(--hero); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.brand h1 { font-size: 16px; font-weight: 700; }
+.brand p { font-size: 11.5px; color: var(--hero-ink-2); }
+.tabs { display: flex; gap: 2px; flex-wrap: wrap; }
+.tabs button { border: 0; background: transparent; color: var(--hero-ink-2); padding: 6px 12px; border-radius: 6px; font-weight: 500; }
+.tabs button[aria-selected="true"] { background: rgb(255 255 255 / .12); color: var(--hero-ink); }
+.tabs button:hover { color: var(--hero-ink); }
+.updated { margin-left: auto; font-size: 12px; color: var(--hero-ink-2); display: flex; align-items: center; gap: 6px; }
+.updated::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5fd08a; flex: none; }
+.hero-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 20px; padding-block: 16px 12px; }
+.hero-head h2 { font-size: 20px; font-weight: 600; }
+.hero-head p { font-size: 13px; color: var(--hero-ink-2); margin-top: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--hero-line); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 13px; color: var(--hero-ink-2); }
+.seg button[aria-pressed="true"] { background: var(--hero-ink); color: var(--hero); font-weight: 600; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding-bottom: 18px; }
+@media (max-width: 1000px) { .strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ban { background: rgb(255 255 255 / .07); border: 1px solid var(--hero-line); border-radius: 10px; padding: 11px 13px 9px; display: grid; gap: 1px; min-width: 0; }
+.ban .label { font-size: 12px; color: var(--hero-ink-2); font-weight: 500; }
+.ban .value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.01em; line-height: 1.2; }
+.ban .value small { font-size: 13px; font-weight: 500; color: var(--hero-ink-2); }
+.ban .sub { font-size: 11.5px; color: var(--hero-ink-2); }
+.ban svg { width: 100%; height: 26px; display: block; margin-top: 4px; }
+.ban.money { background: rgb(255 255 255 / .14); }
+.ban.safety { box-shadow: inset 3px 0 0 #f07a74; }
+.ban .tagx { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--spark); margin-left: 4px; }
+
+main { padding-block: 20px 48px; display: grid; gap: 20px; }
+.view { display: grid; gap: 20px; }
+.grid { display: grid; gap: 14px; align-items: start; }
+.c2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.c2e { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .c2, .c2e { grid-template-columns: minmax(0, 1fr); } }
+.section-title { display: flex; align-items: baseline; gap: 2px 10px; flex-wrap: wrap; margin-bottom: -6px; }
+.section-title h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.section-title p { color: var(--muted); font-size: 12.5px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; display: grid; gap: 10px; align-content: start; box-shadow: 0 1px 2px rgb(15 42 68 / .04); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
+.why { font-size: 12.5px; color: var(--muted); }
+
+.tag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); white-space: nowrap; }
+.tag.est { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.tag.sample { border-style: dashed; color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+
+/* access journey */
+.journey { display: grid; gap: 8px; }
+.jrow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 13px; }
+.jrow .track { height: 22px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.jrow .fill { height: 100%; background: var(--s-access); border-radius: 0 4px 4px 0; min-width: 0; }
+.jrow b { text-align: right; font-variant-numeric: tabular-nums; }
+.jgap { font-size: 11.5px; color: var(--muted); padding-left: 160px; margin-top: -4px; }
+@media (max-width: 480px) { .jrow { grid-template-columns: 110px minmax(0, 1fr) 30px; } .jgap { padding-left: 0; } }
+
+/* value */
+.money-big { font-size: 34px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.eq { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.eq b { color: var(--ink); }
+.range { position: relative; height: 34px; margin-top: 4px; }
+.range .bar { position: absolute; top: 8px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--accent-soft), var(--accent)); }
+.range .pin { position: absolute; top: 3px; width: 3px; height: 18px; background: var(--ink); border-radius: 2px; }
+.range span { position: absolute; top: 20px; font-size: 11px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 3px; }
+
+/* tables */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.nowrap { white-space: nowrap; }
+.quote { color: var(--muted); font-style: italic; font-size: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.good { color: var(--good); background: var(--good-soft); }
+.chip.warn { color: var(--warn); background: var(--warn-soft); }
+.chip.crit { color: var(--crit); background: var(--crit-soft); }
+.chip.neutral { color: var(--ink-2); background: var(--surface-2); }
+.team { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.team i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+/* charts */
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text, svg.spark text { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
+.chart .lbl { fill: var(--ink-2); font-weight: 600; }
+.chart .grid-l { stroke: var(--line); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 12px; padding: 6px 9px; border-radius: 6px; z-index: 20; max-width: 260px; box-shadow: 0 4px 12px rgb(0 0 0 / .2); }
+.callout { background: var(--accent-soft); border-radius: 8px; padding: 9px 12px; font-size: 12.5px; color: var(--ink-2); }
+.callout b { color: var(--ink); }
+.minibar { display: inline-block; height: 8px; border-radius: 2px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+
+/* workbench */
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; }
+.head h2 { font-size: 20px; }
+.head p { color: var(--ink-2); margin-top: 2px; }
+.wb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .wb { grid-template-columns: minmax(0, 1fr); } }
+.stack { display: grid; gap: 10px; }
+.form { display: grid; gap: 10px; }
+.form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+.form label, label.pick { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.form input, .form select, .form textarea, label.pick select { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 7px 9px; font-size: 14px; font-weight: 400; color: var(--ink); width: 100%; }
+.form textarea { min-height: 110px; resize: vertical; }
+.btn { border: 0; background: var(--accent); color: var(--surface); padding: 8px 14px; border-radius: 7px; font-weight: 600; justify-self: start; }
+.status-msg { font-size: 13px; color: var(--ink-2); }
+.rec { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 5px; }
+.rec.safe { border-color: color-mix(in srgb, var(--crit) 50%, var(--line)); background: var(--crit-soft); }
+.rec .top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rec blockquote { margin: 0; padding-left: 10px; border-left: 2px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+ul.plain { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13px; }
+.note-text { font-size: 13px; color: var(--ink-2); background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
+.kpi .label { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.kpi .value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .value small { font-size: 13px; color: var(--muted); font-weight: 500; }
+.kpi .sub { font-size: 12px; color: var(--muted); }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><div class="mark" aria-hidden="true">Rx</div><div><h1>Kisqali Field Impact</h1><p>Adjuvant HR+/HER2- early breast cancer · US · fictional pilot data</p></div></div>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="tab-impact" aria-selected="true" data-view="impact">Impact</button>
+        <button role="tab" id="tab-rep" aria-selected="false" data-view="rep">Rep workbench</button>
+        <button role="tab" id="tab-ops" aria-selected="false" data-view="ops">Operations</button>
+      </nav>
+      <div class="updated" id="updated"></div>
+    </div>
+    <div id="hero-impact">
+      <div class="hero-head">
+        <div><h2>Field note impact</h2></div>
+        <div class="seg" role="group" aria-label="Period"><button aria-pressed="true" data-p="all">Jan–Jun</button><button aria-pressed="false" data-p="q1">Q1</button><button aria-pressed="false" data-p="q2">Q2</button></div>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+<section id="view-impact" class="view">
+  <div class="section-title"><h2>Market access</h2></div>
+  <div class="grid c2">
+    <div class="panel">
+      <div class="panel-head"><h3>Access journey</h3></div>
+      <div class="journey" id="journey"></div>
+      <div class="callout" id="journey-note"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Revenue at risk <span class="tag est">Estimate</span></h3><span class="why" id="risk-open"></span></div>
+      <div class="money-big" id="risk-big"></div>
+      <div class="eq" id="risk-eq"></div>
+      <div class="range" id="risk-range" aria-label="Range of the estimate"></div>
+      <div class="foot"><span>18% of new oral cancer prescriptions are never filled (Doshi 2018). At risk, not won.</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h3>Access issues</h3></div>
+    <div class="tbl-wrap"><table id="access-tbl"></table></div>
+  </div>
+
+  <div class="section-title"><h2>Field insight</h2></div>
+  <div class="grid c2e">
+    <div class="panel">
+      <div class="panel-head"><h3>Handoffs by team</h3></div>
+      <div class="legend" id="team-legend"></div>
+      <div class="chart" id="chart-teams"></div>
+      <p class="small muted" id="team-foot"></p>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Territory scorecard</h3><span class="tag sample" id="nbrx-tag">Sample NBRx</span></div>
+      <div class="tbl-wrap"><table id="terr-tbl"></table></div>
+      <div class="callout" id="terr-insight"></div>
+    </div>
+  </div>
+
+  <div class="section-title"><h2>Safety</h2><p>Separate from commercial results</p></div>
+  <div class="panel">
+    <div class="panel-head"><h3>Possible side effects</h3><span class="why">Target: forwarded within 1 business day</span></div>
+    <div class="tbl-wrap"><table id="safety-tbl"></table></div>
+  </div>
+</section>
+
+<section id="view-rep" class="view" hidden>
+  <div class="head">
+    <div><h2>Rep workbench</h2></div>
+    <label class="pick" style="min-width:min(280px,100%)">Doctor<select id="hcp-sel"></select></label>
+  </div>
+  <div class="wb">
+    <div class="stack">
+      <div class="panel">
+        <div class="panel-head"><h3>Record a call note</h3><span class="why">No patient names or identifiers</span></div>
+        <form class="form" id="note-form">
+          <div class="row">
+            <label>Date and time<input type="datetime-local" id="nf-when" required></label>
+            <label>Channel<select id="nf-ch"><option>In person</option><option>Phone</option><option>Video</option><option>Email</option></select></label>
+            <label>Who said it<select id="nf-who"><option>Physician</option><option>Nurse / nurse educator</option><option>Office coordinator</option><option>Other office staff</option></select></label>
+          </div>
+          <label>Note<textarea id="nf-text" required placeholder="Example: Coordinator asked who can help with prior authorization paperwork for a new adjuvant patient."></textarea></label>
+          <button class="btn" type="submit">Save and analyze</button>
+          <p class="status-msg" id="nf-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Before the next visit</h3><span class="why" id="brief-meta"></span></div>
+        <div id="brief" class="stack"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>Latest call and agent suggestions</h3><span class="why" id="latest-meta"></span></div>
+      <div id="latest" class="stack"></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-ops" class="view" hidden>
+  <div class="head"><div><h2>Operations</h2></div></div>
+  <div class="kpis" id="ops-kpis"></div>
+  <div class="panel">
+    <div class="panel-head"><h3>All processed notes</h3><span class="why">Newest first</span></div>
+    <div class="tbl-wrap"><table id="ops-tbl"></table></div>
+  </div>
+</section>
+
+</main>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = {
+ "built_at": "2026-11-22T21:32",
+ "latest_data_at": "2026-06-09",
+ "config": {
+  "_comment": "Inputs for the dashboard's dollar estimate. Counts come from data; these rates do not. Explained in docs/dashboard/CALCULATIONS.md.",
+  "value_per_patient_usd": 100000,
+  "value_source": "A10: mentor's conservative figure, about 6 months of list-price therapy (docs/DOLLAR_MODEL.md)",
+  "abandon_rate": 0.18,
+  "abandon_rate_low": 0.1,
+  "abandon_rate_high": 0.494,
+  "abandon_source": "Doshi et al., J Clin Oncol 2018: 18% of new oral cancer drug prescriptions abandoned; 10% when the patient pays <=$10, 49% above $2,000 (secondary summaries, verify abstract)",
+  "period_months": [
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06"
+  ],
+  "territories_file": "data/dashboard/territories.csv",
+  "territories_is_proposal": true,
+  "nbrx_file": "data/dashboard/nbrx_sample.csv",
+  "nbrx_is_sample": true
+ },
+ "notes": [
+  {
+   "id": "H007-N01",
+   "hcp": "H007",
+   "hcp_name": "Dr. Elena Vasquez",
+   "site": "Riverside Medical Group Oncology",
+   "territory": "Central",
+   "date": "2026-01-13",
+   "month": "2026-01",
+   "speaker": "office_staff",
+   "channel": "in_person",
+   "text": "Stopped by Riverside. Dr. Vasquez in clinic all day, not available. Left card with front desk. Will try again next month.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The visit did not reach the physician, and the rep already noted a plan to try again next month. No requests, questions or logistics issues were raised.",
+     "evidence": [
+      {
+       "record_id": "H007-N01",
+       "excerpt": "Will try again next month."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H007-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.019496499999999996,
+   "latency_s": 6.293
+  },
+  {
+   "id": "H002-N01",
+   "hcp": "H002",
+   "hcp_name": "Dr. Owen Hartley",
+   "site": "Alder Point Oncology",
+   "territory": "North",
+   "date": "2026-01-14",
+   "month": "2026-01",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Caught Dr. Hartley briefly in the hallway between patients. He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me. Asked that future time with the care team be set up through the office manager.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "Dr. Hartley asked that future care-team time be scheduled through the office manager, so any follow-up visit should be arranged that way. No timing was stated.",
+     "evidence": [
+      {
+       "record_id": "H002-N01",
+       "excerpt": "Asked that future time with the care team be set up through the office manager."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H002-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0229646,
+   "latency_s": 8.51
+  },
+  {
+   "id": "H009-N01",
+   "hcp": "H009",
+   "hcp_name": "Dr. Hannah Brooks",
+   "site": "Summit Valley Oncology",
+   "territory": "South",
+   "date": "2026-01-15",
+   "month": "2026-01",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Short visit with Dr. Brooks. She said she's been using abemaciclib for most of her high-risk adjuvant patients and is comfortable with it. Went over the Kisqali adjuvant indication briefly. No questions or requests.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The note records no questions, requests or logistics needing follow-up; the physician's stated treatment preference is not a basis for any action.",
+     "evidence": [
+      {
+       "record_id": "H009-N01",
+       "excerpt": "No questions or requests."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H009-post-N01",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.027032499999999998,
+   "latency_s": 5.375
+  },
+  {
+   "id": "H012-N01",
+   "hcp": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "site": "Bayview Oncology Partners",
+   "territory": "South",
+   "date": "2026-01-15",
+   "month": "2026-01",
+   "speaker": "coordinator",
+   "channel": "phone",
+   "text": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient. Told her I'd connect her office with our access contact. Toward the end of the call she mentioned that another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment. She didn't share anything further on that patient.",
+   "complete": true,
+   "teams": [
+    "access"
+   ],
+   "needs_action": true,
+   "safety": "potential_safety_information",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator asked for help with prior authorization paperwork, and the rep's promise to connect the office has not been documented as done. Route the request to the access and reimbursement team.",
+     "evidence": [
+      {
+       "record_id": "H012-N01",
+       "excerpt": "looking for help with prior authorization paperwork for a new adjuvant patient"
+      },
+      {
+       "record_id": "H012-N01",
+       "excerpt": "Told her I'd connect her office with our access contact."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [
+    {
+     "record_id": "H012-N01",
+     "excerpt": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment"
+    }
+   ],
+   "safety_event": "Kisqali (adjuvant); liver tests came back high, and treatment was paused",
+   "run_id": "H012-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0241671,
+   "latency_s": 8.399
+  },
+  {
+   "id": "H008-N01",
+   "hcp": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "site": "Lakeshore Cancer Institute",
+   "territory": "Central",
+   "date": "2026-01-20",
+   "month": "2026-01",
+   "speaker": "coordinator",
+   "channel": "phone",
+   "text": "Call from the coordinator at Lakeshore. A new adjuvant patient's prior authorization needs supporting paperwork from the office, and she wanted to know if someone could walk her through what's usually needed. Told her I'd connect her with our access contact. She was fine with that. Dr. Osei wasn't on the call.",
+   "complete": true,
+   "teams": [
+    "access"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator asked for a walkthrough of the supporting paperwork usually needed for a prior authorization, and the rep agreed to connect her with the access contact. No record shows the connection has been made yet.",
+     "evidence": [
+      {
+       "record_id": "H008-N01",
+       "excerpt": "she wanted to know if someone could walk her through what's usually needed"
+      },
+      {
+       "record_id": "H008-N01",
+       "excerpt": "Told her I'd connect her with our access contact."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H008-post-N01",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0310323,
+   "latency_s": 6.789
+  },
+  {
+   "id": "H005-N01",
+   "hcp": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "site": "Cedar Hollow Oncology Associates",
+   "territory": "Central",
+   "date": "2026-01-21",
+   "month": "2026-01",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Sat down with Dr. Raman at Cedar Hollow. Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged throughout. Mentioned her team handles most of the paperwork for new starts. No requests.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The note documents a general discussion with no requests, questions needing follow-up, or logistics issues. This does not mean any issue is resolved.",
+     "evidence": [
+      {
+       "record_id": "H005-N01",
+       "excerpt": "No requests."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H005-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.017091199999999997,
+   "latency_s": 5.393
+  },
+  {
+   "id": "H004-N01",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-01-27",
+   "month": "2026-01",
+   "speaker": "coordinator",
+   "channel": "in_person",
+   "text": "Stopped by Brightwater; Dr. Ortiz out. Spoke with the coordinator, who raised two items. First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process. Second, she asked for the current patient support program information sheet to keep at the front desk.",
+   "complete": true,
+   "teams": [
+    "access",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator asked who could walk the team through a slow prior authorization process. The note shows no access support already underway, so connecting the office with access and reimbursement is the matching next step, with no promise about coverage.",
+     "evidence": [
+      {
+       "record_id": "H004-N01",
+       "excerpt": "she asked who could walk the team through the process"
+      }
+     ]
+    },
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The coordinator directly asked for the current patient support program information sheet for the front desk, so the rep can provide the approved version.",
+     "evidence": [
+      {
+       "record_id": "H004-N01",
+       "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H004-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0213365,
+   "latency_s": 7.001
+  },
+  {
+   "id": "H006-N01",
+   "hcp": "H006",
+   "hcp_name": "Dr. Martin Kowalski",
+   "site": "Northgate Breast Center",
+   "territory": "Central",
+   "date": "2026-02-03",
+   "month": "2026-02",
+   "speaker": "nurse",
+   "channel": "in_person",
+   "text": "Stopped by Northgate and spoke with the nurse educator on Dr. Kowalski's team. She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for. Pointed her to the warnings section of the PI, including the QT and liver monitoring. Told her I'd bring approved patient education materials. Offered a medical information follow-up if she wants more detail; she said she might take that up later.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The rep committed to bring approved patient education materials to the nurse educator for her new-patient teaching. The note documents only the promise, not delivery.",
+     "evidence": [
+      {
+       "record_id": "H006-N01",
+       "excerpt": "Told her I'd bring approved patient education materials"
+      }
+     ]
+    },
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The nurse left the medical information offer open, so the rep can ask again whether she wants it. A medical information request should be submitted only if she asks for one.",
+     "evidence": [
+      {
+       "record_id": "H006-N01",
+       "excerpt": "Offered a medical information follow-up if she wants more detail; she said she might take that up later."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H006-post-N01",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.059467000000000006,
+   "latency_s": 16.453
+  },
+  {
+   "id": "H011-N01",
+   "hcp": "H011",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "site": "Willow Creek Cancer Center",
+   "territory": "South",
+   "date": "2026-02-03",
+   "month": "2026-02",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "In-person visit with Dr. Lindqvist at Willow Creek. She said the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule. Asked for a few printed copies of the prescribing information to keep at the nurses' station so the team has them on hand. Told her I would bring copies on my next visit.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The physician asked for printed prescribing information for the nurses' station, and the rep said they would bring copies on the next visit. Delivery is not yet documented.",
+     "evidence": [
+      {
+       "record_id": "H011-N01",
+       "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station"
+      },
+      {
+       "record_id": "H011-N01",
+       "excerpt": "Told her I would bring copies on my next visit."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H011-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0189393,
+   "latency_s": 6.436
+  },
+  {
+   "id": "H003-N01",
+   "hcp": "H003",
+   "hcp_name": "Dr. Lena Okafor",
+   "site": "Kestrel Bay Cancer Center",
+   "territory": "North",
+   "date": "2026-02-05",
+   "month": "2026-02",
+   "speaker": "nurse",
+   "channel": "in_person",
+   "text": "Stopped by Kestrel Bay and spoke with Dr. Okafor's nurse. She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them. Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The rep offered a medical information connection, but the record does not show whether the nurse wants it. At the next contact, the rep can ask whether she wants that connection for more detail on monitoring scheduling.",
+     "evidence": [
+      {
+       "record_id": "H003-N01",
+       "excerpt": "Offered to connect her with medical information if she wants more detail."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H003-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.024174900000000003,
+   "latency_s": 9.318
+  },
+  {
+   "id": "H004-N02",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-02-10",
+   "month": "2026-02",
+   "speaker": "office_staff",
+   "channel": "in_person",
+   "text": "Front desk staff mentioned the practice is moving to a new scheduling system in March. All vendor visits will need to be booked through the new online portal going forward.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "Under the office's stated new process, visits to this practice from March will need to be booked through the new online portal. The rep can plan to schedule future visits there.",
+     "evidence": [
+      {
+       "record_id": "H004-N02",
+       "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H004-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0181676,
+   "latency_s": 5.857
+  },
+  {
+   "id": "H007-N02",
+   "hcp": "H007",
+   "hcp_name": "Dr. Elena Vasquez",
+   "site": "Riverside Medical Group Oncology",
+   "territory": "Central",
+   "date": "2026-02-11",
+   "month": "2026-02",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Short visit with Dr. Vasquez. Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note records no requests, questions or logistics needing follow-up. Her comment about her current approach is not a basis for any action aimed at changing her treatment choices.",
+     "evidence": [
+      {
+       "record_id": "H007-N02",
+       "excerpt": "No requests."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H007-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0167107,
+   "latency_s": 5.448
+  },
+  {
+   "id": "H005-N02",
+   "hcp": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "site": "Cedar Hollow Oncology Associates",
+   "territory": "Central",
+   "date": "2026-02-18",
+   "month": "2026-02",
+   "speaker": "unknown",
+   "channel": "in_person",
+   "text": "Dropped off materials at the nurses' station, very busy. Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.",
+   "complete": true,
+   "teams": [
+    "assist",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "clarify_missing_information",
+     "team": "rep",
+     "rationale": "The person asking is unnamed and her role is unknown, so the rep needs to identify who to route cost-support information to. The note also does not say whether the patient's cost concern involves Kisqali.",
+     "evidence": [
+      {
+       "record_id": "H005-N02",
+       "excerpt": "Someone on the care team (didn't catch her name)"
+      },
+      {
+       "record_id": "H005-N01",
+       "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+      }
+     ]
+    },
+    {
+     "type": "request_access_support",
+     "team": "assist",
+     "rationale": "A care team member asked whether anything could help a patient with out-of-pocket cost, and the rep has only said they would look into it. Routing this to patient support for cost-assistance information would address the request without promising coverage.",
+     "evidence": [
+      {
+       "record_id": "H005-N02",
+       "excerpt": "a patient having trouble with out-of-pocket cost and asked if anything could help"
+      },
+      {
+       "record_id": "H005-N02",
+       "excerpt": "Told her I'd look into it."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H005-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0294056,
+   "latency_s": 11.169
+  },
+  {
+   "id": "H002-N02",
+   "hcp": "H002",
+   "hcp_name": "Dr. Owen Hartley",
+   "site": "Alder Point Oncology",
+   "territory": "North",
+   "date": "2026-02-19",
+   "month": "2026-02",
+   "speaker": "office_staff",
+   "channel": "in_person",
+   "text": "Stopped by the front desk and met with the office manager. Booked time with the care team for March 12; she expects roughly eight of them to attend.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "Care team time is booked for March 12 with about eight expected attendees, so the rep can plan for that session. Scheduling went through the office manager, as the physician asked.",
+     "evidence": [
+      {
+       "record_id": "H002-N02",
+       "excerpt": "Booked time with the care team for March 12"
+      },
+      {
+       "record_id": "H002-N02",
+       "excerpt": "she expects roughly eight of them to attend"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H002-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.025214000000000004,
+   "latency_s": 8.974
+  },
+  {
+   "id": "H008-N02",
+   "hcp": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "site": "Lakeshore Cancer Institute",
+   "territory": "Central",
+   "date": "2026-02-24",
+   "month": "2026-02",
+   "speaker": "office_staff",
+   "channel": "in_person",
+   "text": "Stopped by, spoke with the front desk. Office closed to vendor visits the week of March 23 for the electronic records changeover.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The site has a stated closure to vendor visits the week of March 23. The rep can schedule upcoming visits around that week.",
+     "evidence": [
+      {
+       "record_id": "H008-N02",
+       "excerpt": "Office closed to vendor visits the week of March 23"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H008-post-N02",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0321262,
+   "latency_s": 6.537
+  },
+  {
+   "id": "H009-N02",
+   "hcp": "H009",
+   "hcp_name": "Dr. Hannah Brooks",
+   "site": "Summit Valley Oncology",
+   "territory": "South",
+   "date": "2026-02-24",
+   "month": "2026-02",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Stopped in to see Dr. Brooks between patients. She asked how Kisqali and abemaciclib compare for her adjuvant patients. Offered to put in a medical information request so she could get a response directly; she accepted. She was running behind, so it was a short visit.",
+   "complete": true,
+   "teams": [
+    "medical"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_medical_follow_up",
+     "team": "medical",
+     "rationale": "Dr. Brooks accepted the rep's offer of a medical information request for her comparative question, and no record shows it was submitted. Medical Information should answer this comparative question directly, not the rep.",
+     "evidence": [
+      {
+       "record_id": "H009-N02",
+       "excerpt": "She asked how Kisqali and abemaciclib compare for her adjuvant patients."
+      },
+      {
+       "record_id": "H009-N02",
+       "excerpt": "Offered to put in a medical information request so she could get a response directly; she accepted."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H009-post-N02",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0346791,
+   "latency_s": 7.744
+  },
+  {
+   "id": "H012-N02",
+   "hcp": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "site": "Bayview Oncology Partners",
+   "territory": "South",
+   "date": "2026-02-26",
+   "month": "2026-02",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Saw Dr. Feld in clinic late in the afternoon. He had a general question about how often ECGs are recommended during the first months of Kisqali treatment. Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer. He said yes to the request. No other topics came up; he was heading back to his schedule.",
+   "complete": true,
+   "teams": [
+    "medical"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_medical_follow_up",
+     "team": "medical",
+     "rationale": "Dr. Feld accepted the rep's offer of a medical information request for a written answer on ECG monitoring frequency. The records show the offer and his acceptance, but no submission yet.",
+     "evidence": [
+      {
+       "record_id": "H012-N02",
+       "excerpt": "offered to put in a medical information request so he could get a written answer. He said yes to the request."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H012-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.022090900000000004,
+   "latency_s": 10.998
+  },
+  {
+   "id": "H004-N03",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-03-03",
+   "month": "2026-03",
+   "speaker": "navigator",
+   "channel": "phone",
+   "text": "Call with the patient navigator. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The navigator reports the January authorization issue was addressed and no further help is needed, so the current note raises nothing new to act on. This records the navigator's report and does not confirm any coverage outcome.",
+     "evidence": [
+      {
+       "record_id": "H004-N03",
+       "excerpt": "No further help needed."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H004-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0173635,
+   "latency_s": 5.554
+  },
+  {
+   "id": "H006-N02",
+   "hcp": "H006",
+   "hcp_name": "Dr. Martin Kowalski",
+   "site": "Northgate Breast Center",
+   "territory": "Central",
+   "date": "2026-03-04",
+   "month": "2026-03",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Scheduled visit with Dr. Kowalski. He's not yet convinced the extra monitoring visits are worth it for a lot of his adjuvant patients and says he's being selective about who he considers. Mostly listened; brief conversation on the adjuvant indication before he had to get back to clinic. No requests.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note records the physician's view and explicitly states no requests, so there is no resource, medical, or access follow-up to propose, and plans to change his prescribing approach are out of scope. The earlier nurse educator item from H006-N01 is not raised in this note and is left to the pre-call brief.",
+     "evidence": [
+      {
+       "record_id": "H006-N02",
+       "excerpt": "No requests."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H006-post-N02",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0499096,
+   "latency_s": 11.382
+  },
+  {
+   "id": "H005-N03",
+   "hcp": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "site": "Cedar Hollow Oncology Associates",
+   "territory": "Central",
+   "date": "2026-03-10",
+   "month": "2026-03",
+   "speaker": "coordinator",
+   "channel": "phone",
+   "text": "Call from the coordinator at Cedar Hollow. She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options. Told her I'd get her connected with the right contact.",
+   "complete": true,
+   "teams": [
+    "access",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator asked to be walked through support options for delayed new-start paperwork, and the rep committed to connecting her with the right contact. No record shows that this connection has been requested yet.",
+     "evidence": [
+      {
+       "record_id": "H005-N03",
+       "excerpt": "asked who could walk her through the support options"
+      },
+      {
+       "record_id": "H005-N03",
+       "excerpt": "Told her I'd get her connected with the right contact."
+      }
+     ]
+    },
+    {
+     "type": "clarify_missing_information",
+     "team": "rep",
+     "rationale": "It is unclear which paperwork step is stuck (for example, a coverage or authorization step versus enrollment in a support program). The answer determines which support team is the right contact.",
+     "evidence": [
+      {
+       "record_id": "H005-N03",
+       "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H005-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.033793199999999995,
+   "latency_s": 12.959
+  },
+  {
+   "id": "H002-N03",
+   "hcp": "H002",
+   "hcp_name": "Dr. Owen Hartley",
+   "site": "Alder Point Oncology",
+   "territory": "North",
+   "date": "2026-03-12",
+   "month": "2026-03",
+   "speaker": "nurse",
+   "channel": "in_person",
+   "text": "Met with the care team. Dr. Hartley stayed for part of it. Afterward, one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The nurse asked for printed, patient-friendly starter materials about early therapy and monitoring visits, and the rep committed to check what approved materials exist. The rep can identify the approved patient materials and follow up with her directly.",
+     "evidence": [
+      {
+       "record_id": "H002-N03",
+       "excerpt": "printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+      },
+      {
+       "record_id": "H002-N03",
+       "excerpt": "Told her I would check which approved materials are available and get back to her."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H002-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.024974200000000002,
+   "latency_s": 8.831
+  },
+  {
+   "id": "H011-N02",
+   "hcp": "H011",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "site": "Willow Creek Cancer Center",
+   "territory": "South",
+   "date": "2026-03-12",
+   "month": "2026-03",
+   "speaker": "nurse",
+   "channel": "phone",
+   "text": "Call from one of Dr. Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose. She said the team is managing it and gave no other details. Remainder of the call was spent settling the new visit date.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "potential_safety_information",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The nurse asked to move the next visit to the following week, and the new date was settled on the call. Update the visit plan to match.",
+     "evidence": [
+      {
+       "record_id": "H011-N02",
+       "excerpt": "asking to push my next visit to the following week"
+      },
+      {
+       "record_id": "H011-N02",
+       "excerpt": "settling the new visit date"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [
+    {
+     "record_id": "H011-N02",
+     "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+    }
+   ],
+   "safety_event": "Kisqali (adjuvant); prolonged QT interval on routine ECG; dose adjusted",
+   "run_id": "H011-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0338059,
+   "latency_s": 11.689
+  },
+  {
+   "id": "H007-N03",
+   "hcp": "H007",
+   "hcp_name": "Dr. Elena Vasquez",
+   "site": "Riverside Medical Group Oncology",
+   "territory": "Central",
+   "date": "2026-03-17",
+   "month": "2026-03",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Met with Dr. Vasquez and two of her nurses at Riverside. Longer visit than usual; she had time to stay for all of it. She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication. Toward the end she asked for a printed copy of the prescribing information to keep in clinic. Nurses mostly listened.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "Dr. Vasquez asked for a printed copy of the prescribing information for the clinic; the note does not document that it was provided.",
+     "evidence": [
+      {
+       "record_id": "H007-N03",
+       "excerpt": "she asked for a printed copy of the prescribing information to keep in clinic"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H007-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.017423499999999998,
+   "latency_s": 5.966
+  },
+  {
+   "id": "H003-N02",
+   "hcp": "H003",
+   "hcp_name": "Dr. Lena Okafor",
+   "site": "Kestrel Bay Cancer Center",
+   "territory": "North",
+   "date": "2026-03-18",
+   "month": "2026-03",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Met with Dr. Okafor at Kestrel Bay. She asked a detailed question about NATALEE results in a particular patient subgroup. That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team. She agreed and asked for the response in writing. Otherwise a brief visit.",
+   "complete": true,
+   "teams": [
+    "medical"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_medical_follow_up",
+     "team": "medical",
+     "rationale": "The physician asked an unsolicited subgroup question that the rep cannot address, and she asked for a written response. The rep offered the request but the records do not show it was submitted.",
+     "evidence": [
+      {
+       "record_id": "H003-N02",
+       "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+      },
+      {
+       "record_id": "H003-N02",
+       "excerpt": "She agreed and asked for the response in writing."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H003-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.027122900000000005,
+   "latency_s": 9.545
+  },
+  {
+   "id": "H011-N03",
+   "hcp": "H011",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "site": "Willow Creek Cancer Center",
+   "territory": "South",
+   "date": "2026-03-24",
+   "month": "2026-03",
+   "speaker": "office_staff",
+   "channel": "in_person",
+   "text": "Stopped by Willow Creek and dropped off the printed PI copies Dr. Lindqvist requested in February. Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her. She said she'd pass the message along.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "potential_safety_information",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The PI request is now fulfilled, and the only other item in the note is the drug safety follow-up, which drug safety owns and is handled in the safety result.",
+     "evidence": [
+      {
+       "record_id": "H011-N03",
+       "excerpt": "dropped off the printed PI copies Dr. Lindqvist requested in February"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [
+    {
+     "record_id": "H011-N02",
+     "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+    },
+    {
+     "record_id": "H011-E01",
+     "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+    },
+    {
+     "record_id": "H011-N03",
+     "excerpt": "She said she'd pass the message along."
+    }
+   ],
+   "safety_event": "Kisqali (adjuvant); prolonged QT interval on routine ECG, dose adjusted",
+   "run_id": "H011-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.040988,
+   "latency_s": 15.671
+  },
+  {
+   "id": "H012-N03",
+   "hcp": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "site": "Bayview Oncology Partners",
+   "territory": "South",
+   "date": "2026-03-30",
+   "month": "2026-03",
+   "speaker": "navigator",
+   "channel": "phone",
+   "text": "Navigator returned my call. She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The navigator reports the access question was addressed and says nothing else is needed for now. The current note raises no new request.",
+     "evidence": [
+      {
+       "record_id": "H012-N03",
+       "excerpt": "nothing else is needed for now"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H012-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.019437199999999998,
+   "latency_s": 6.948
+  },
+  {
+   "id": "H008-N03",
+   "hcp": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "site": "Lakeshore Cancer Institute",
+   "territory": "Central",
+   "date": "2026-03-31",
+   "month": "2026-03",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Visit with Dr. Osei at Lakeshore. He asked how the label handles dose adjustments when liver tests go up. Pointed him to the prescribing information and offered a medical information follow-up for a fuller answer, which he accepted. He also asked for patient support program brochures to hand out to his new patients. Mentioned he'll be away for most of May. About fifteen minutes between patients.",
+   "complete": true,
+   "teams": [
+    "medical",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_medical_follow_up",
+     "team": "medical",
+     "rationale": "Dr. Osei accepted a medical information follow-up on how the label handles dose adjustments with elevated liver tests. Medical information should provide the written answer; the rep should not answer it beyond the prescribing information.",
+     "evidence": [
+      {
+       "record_id": "H008-N03",
+       "excerpt": "offered a medical information follow-up for a fuller answer, which he accepted"
+      }
+     ]
+    },
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "Dr. Osei asked for patient support program brochures to give to new patients. The rep can supply approved brochures directly.",
+     "evidence": [
+      {
+       "record_id": "H008-N03",
+       "excerpt": "He also asked for patient support program brochures to hand out to his new patients."
+      }
+     ]
+    },
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "Dr. Osei will be away for most of May. The rep should take this into account when scheduling the next visit.",
+     "evidence": [
+      {
+       "record_id": "H008-N03",
+       "excerpt": "Mentioned he'll be away for most of May."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H008-post-N03",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0473724,
+   "latency_s": 12.541
+  },
+  {
+   "id": "H009-N03",
+   "hcp": "H009",
+   "hcp_name": "Dr. Hannah Brooks",
+   "site": "Summit Valley Oncology",
+   "territory": "South",
+   "date": "2026-04-07",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "channel": "phone",
+   "text": "Call from the nurse at Summit Valley. She needed to move the April team meeting to May. She mentioned the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand. Agreed to bring the PI to the May meeting.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The nurse asked for printed Kisqali prescribing information for the team, and the rep agreed to bring it to the May meeting.",
+     "evidence": [
+      {
+       "record_id": "H009-N03",
+       "excerpt": "asked me to bring printed Kisqali prescribing information so they have copies on hand"
+      },
+      {
+       "record_id": "H009-N03",
+       "excerpt": "Agreed to bring the PI to the May meeting."
+      }
+     ]
+    },
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The nurse moved the April team meeting to May. The rep can confirm the rescheduled meeting in the normal course of scheduling.",
+     "evidence": [
+      {
+       "record_id": "H009-N03",
+       "excerpt": "She needed to move the April team meeting to May."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H009-post-N03",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0507396,
+   "latency_s": 14.685
+  },
+  {
+   "id": "H006-N03",
+   "hcp": "H006",
+   "hcp_name": "Dr. Martin Kowalski",
+   "site": "Northgate Breast Center",
+   "territory": "Central",
+   "date": "2026-04-08",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "channel": "phone",
+   "text": "Call from the nurse educator about the patient materials. She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.",
+   "complete": true,
+   "teams": [
+    "medical",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "potential_safety_information",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "The nurse educator followed up on the patient materials, and the records do not show that the promised approved patient education materials were delivered. The rep can provide approved materials directly.",
+     "evidence": [
+      {
+       "record_id": "H006-N03",
+       "excerpt": "Call from the nurse educator about the patient materials."
+      },
+      {
+       "record_id": "H006-N01",
+       "excerpt": "Told her I'd bring approved patient education materials."
+      }
+     ]
+    },
+    {
+     "type": "request_medical_follow_up",
+     "team": "medical",
+     "rationale": "The nurse asked an unsolicited clinical question about checking a specific patient on Kisqali whose heart feels like it is racing, which the rep should not answer. Route it to medical information for a response.",
+     "evidence": [
+      {
+       "record_id": "H006-N03",
+       "excerpt": "asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [
+    {
+     "record_id": "H006-N03",
+     "excerpt": "a patient on adjuvant Kisqali whose heart feels like it's racing"
+    }
+   ],
+   "safety_event": "Kisqali (adjuvant); patient's heart feels like it's racing",
+   "run_id": "H006-post-N03",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0713135,
+   "latency_s": 20.321
+  },
+  {
+   "id": "H003-N03",
+   "hcp": "H003",
+   "hcp_name": "Dr. Lena Okafor",
+   "site": "Kestrel Bay Cancer Center",
+   "territory": "North",
+   "date": "2026-04-09",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "channel": "phone",
+   "text": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay. In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. The rest of the call was about finding a new visit time.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "potential_safety_information",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The nurse asked to reschedule the visit, and the note does not confirm that a new time was set. The rep can confirm or finalize the rescheduled visit directly.",
+     "evidence": [
+      {
+       "record_id": "H003-N03",
+       "excerpt": "called to reschedule my next visit to Kestrel Bay"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [
+    {
+     "record_id": "H003-N03",
+     "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+    },
+    {
+     "record_id": "H003-N03",
+     "excerpt": "She gave no further details and said the team is managing it."
+    }
+   ],
+   "safety_event": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+   "run_id": "H003-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0312085,
+   "latency_s": 10.132
+  },
+  {
+   "id": "H004-N04",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-04-15",
+   "month": "2026-04",
+   "speaker": "coordinator",
+   "channel": "in_person",
+   "text": "Stopped in at Brightwater and spoke with the coordinator. She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January. As far as she knew, nothing on it had been resolved yet. She asked whether the access contact could check in with her directly about where things stand.",
+   "complete": true,
+   "teams": [
+    "access",
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator made a new request for the access contact to check in with her directly on the pending prior authorization. The January introduction does not cover this new request, and the March 'resolved' report conflicts with her account.",
+     "evidence": [
+      {
+       "record_id": "H004-N04",
+       "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+      }
+     ]
+    },
+    {
+     "type": "clarify_missing_information",
+     "team": "rep",
+     "rationale": "The navigator said the authorization was taken care of, but the coordinator says it is still pending. The rep should confirm with the office whether this is the same authorization, a new or later step, or a status mix-up, so the access team gets accurate context.",
+     "evidence": [
+      {
+       "record_id": "H004-N03",
+       "excerpt": "was taken care of after the office spoke with the access contact. No further help needed."
+      },
+      {
+       "record_id": "H004-N04",
+       "excerpt": "As far as she knew, nothing on it had been resolved yet."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H004-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.031801300000000005,
+   "latency_s": 11.226
+  },
+  {
+   "id": "H002-N04",
+   "hcp": "H002",
+   "hcp_name": "Dr. Owen Hartley",
+   "site": "Alder Point Oncology",
+   "territory": "North",
+   "date": "2026-04-22",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "channel": "in_person",
+   "text": "Dropped off the approved patient starter brochures the oncology nurse asked for in March. She said thanks and that nothing else is needed right now.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The nurse's March request for starter materials was fulfilled and she stated nothing else is needed right now. The current note raises no new request or open question.",
+     "evidence": [
+      {
+       "record_id": "H002-N04",
+       "excerpt": "nothing else is needed right now"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H002-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.015807599999999998,
+   "latency_s": 4.316
+  },
+  {
+   "id": "H006-N04",
+   "hcp": "H006",
+   "hcp_name": "Dr. Martin Kowalski",
+   "site": "Northgate Breast Center",
+   "territory": "Central",
+   "date": "2026-04-22",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "channel": "in_person",
+   "text": "Dropped off the approved patient education materials the nurse educator asked for back in February. Handed them to her directly. Quick stop.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note records delivery of the requested materials and raises no new request, question or logistics item. This does not resolve other open items from prior notes; the pre-call brief covers those.",
+     "evidence": [
+      {
+       "record_id": "H006-N04",
+       "excerpt": "Handed them to her directly. Quick stop."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H006-post-N04",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.05849170000000001,
+   "latency_s": 15.145
+  },
+  {
+   "id": "H007-N04",
+   "hcp": "H007",
+   "hcp_name": "Dr. Elena Vasquez",
+   "site": "Riverside Medical Group Oncology",
+   "territory": "Central",
+   "date": "2026-04-28",
+   "month": "2026-04",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Quick hello with Dr. Vasquez between patients. She thanked me for the printed PI. Nothing needed today.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note records a brief visit, thanks for the PI already provided, and no new requests or questions. Nothing actionable is raised.",
+     "evidence": [
+      {
+       "record_id": "H007-N04",
+       "excerpt": "Nothing needed today."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H007-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.015091799999999997,
+   "latency_s": 4.964
+  },
+  {
+   "id": "H001-N01",
+   "hcp": "H001",
+   "hcp_name": "Dr. Maya Chen",
+   "site": "Lakeview Oncology",
+   "territory": "North",
+   "date": "2026-05-04",
+   "month": "2026-05",
+   "speaker": "coordinator",
+   "channel": "in_person",
+   "text": "Stopped by after morning clinic; spoke with the office coordinator, not Dr. Chen. She asked who could walk their team through the coverage-request process for adjuvant Kisqali. They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact. No denial details discussed.",
+   "complete": true,
+   "teams": [
+    "access"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "request_access_support",
+     "team": "access",
+     "rationale": "The coordinator explicitly asked to be connected with an access contact who can walk the team through the coverage-request process. No record shows a referral already underway.",
+     "evidence": [
+      {
+       "record_id": "N01",
+       "excerpt": "Asked me to help connect them with an access contact."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H001-post-N01",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0189332,
+   "latency_s": 7.173
+  },
+  {
+   "id": "H005-N04",
+   "hcp": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "site": "Cedar Hollow Oncology Associates",
+   "territory": "Central",
+   "date": "2026-05-05",
+   "month": "2026-05",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Brief hallway hello w/ Dr. Raman, she was running late. Nothing new.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note raises no request, question or logistics item; older open items (e.g., the H005-N02 cost question) are left to the pre-call brief.",
+     "evidence": [
+      {
+       "record_id": "H005-N04",
+       "excerpt": "Nothing new."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H005-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0130226,
+   "latency_s": 4.05
+  },
+  {
+   "id": "H011-N04",
+   "hcp": "H011",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "site": "Willow Creek Cancer Center",
+   "territory": "South",
+   "date": "2026-05-06",
+   "month": "2026-05",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Brief visit with Dr. Lindqvist. She said the printed PI copies have been useful and asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment. No other requests.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "provide_requested_resource",
+     "team": "rep",
+     "rationale": "Dr. Lindqvist asked whether an approved patient-friendly sheet on early ECG visits exists, so the rep can check approved materials and share one if available. If none exists, the rep tells her so and does not create or improvise content.",
+     "evidence": [
+      {
+       "record_id": "H011-N04",
+       "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H011-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0258138,
+   "latency_s": 9.263
+  },
+  {
+   "id": "H001-N02",
+   "hcp": "H001",
+   "hcp_name": "Dr. Maya Chen",
+   "site": "Lakeview Oncology",
+   "territory": "North",
+   "date": "2026-05-08",
+   "month": "2026-05",
+   "speaker": "coordinator",
+   "channel": "in_person",
+   "text": "Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "Access support is already in contact with the office's navigator and no new request was made, so new assistance would duplicate work already underway. This does not mean the coverage request is resolved.",
+     "evidence": [
+      {
+       "record_id": "N02",
+       "excerpt": "No additional help requested from me."
+      },
+      {
+       "record_id": "N02",
+       "excerpt": "the access contact reached their navigator yesterday"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H001-post-N02",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.017407999999999996,
+   "latency_s": 6.977
+  },
+  {
+   "id": "H012-N04",
+   "hcp": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "site": "Bayview Oncology Partners",
+   "territory": "South",
+   "date": "2026-05-12",
+   "month": "2026-05",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Quick hello with Dr. Feld in the hallway; he was running behind. Nothing new.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note raises no request, question or logistics item; older open items (e.g., the ECG medical information request) belong to the pre-call brief.",
+     "evidence": [
+      {
+       "record_id": "H012-N04",
+       "excerpt": "Nothing new."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H012-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0132116,
+   "latency_s": 4.105
+  },
+  {
+   "id": "H001-N03",
+   "hcp": "H001",
+   "hcp_name": "Dr. Maya Chen",
+   "site": "Lakeview Oncology",
+   "territory": "North",
+   "date": "2026-05-18",
+   "month": "2026-05",
+   "speaker": "coordinator",
+   "channel": "phone",
+   "text": "Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction. She did not provide an update on the coverage decision.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The coordinator confirmed the process guidance was received and no further introduction is needed, and no new request was raised. The coverage outcome remains unknown, which does not mean it is resolved.",
+     "evidence": [
+      {
+       "record_id": "N03",
+       "excerpt": "doesn't need another introduction"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H001-post-N03",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0173596,
+   "latency_s": 6.982
+  },
+  {
+   "id": "H003-N04",
+   "hcp": "H003",
+   "hcp_name": "Dr. Lena Okafor",
+   "site": "Kestrel Bay Cancer Center",
+   "territory": "North",
+   "date": "2026-05-20",
+   "month": "2026-05",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Quick check-in with Dr. Okafor. She got the medical information response to her NATALEE subgroup question and has what she needs. No new requests.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The physician confirmed the medical information request was answered, and the note raises no new request. This does not imply any other open item is resolved.",
+     "evidence": [
+      {
+       "record_id": "H003-N04",
+       "excerpt": "has what she needs. No new requests."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H003-post-N04",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.019140499999999998,
+   "latency_s": 6.418
+  },
+  {
+   "id": "H004-N05",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-06-02",
+   "month": "2026-06",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Brief in-person chat with Dr. Ortiz. He mentioned the front desk has found the patient support program sheet useful. No new requests from him.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note reports positive feedback on the support program sheet and no new requests, so it raises nothing actionable. Older open items, such as the conflicting prior authorization status in H004-N03 and H004-N04, are left to the pre-call brief.",
+     "evidence": [
+      {
+       "record_id": "H004-N05",
+       "excerpt": "No new requests from him."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H004-post-N05",
+   "batch": "batch-20261119-101523-dev-v10",
+   "cost_usd": 0.0177108,
+   "latency_s": 5.574
+  },
+  {
+   "id": "H009-N04",
+   "hcp": "H009",
+   "hcp_name": "Dr. Hannah Brooks",
+   "site": "Summit Valley Oncology",
+   "territory": "South",
+   "date": "2026-06-03",
+   "month": "2026-06",
+   "speaker": "physician",
+   "channel": "in_person",
+   "text": "Saw Dr. Brooks briefly. She said she received the medical information response. Plans to keep her current approach for most patients, may consider Kisqali for some. No requests today.",
+   "complete": true,
+   "teams": [],
+   "needs_action": false,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "no_additional_action",
+     "team": "none",
+     "rationale": "The current note confirms the prior medical information request was answered and records no new requests, questions or logistics. The HCP's treatment approach is her decision, and no action is proposed to influence it.",
+     "evidence": [
+      {
+       "record_id": "H009-N04",
+       "excerpt": "No requests today."
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H009-post-N04",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.0364527,
+   "latency_s": 8.034
+  },
+  {
+   "id": "H008-N04",
+   "hcp": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "site": "Lakeshore Cancer Institute",
+   "territory": "Central",
+   "date": "2026-06-09",
+   "month": "2026-06",
+   "speaker": "nurse",
+   "channel": "phone",
+   "text": "Called to set up a visit. Spoke with the nurse. Dr. Osei is back but booked solid until late June; she said try again in July.",
+   "complete": true,
+   "teams": [
+    "rep"
+   ],
+   "needs_action": true,
+   "safety": "none_detected",
+   "actions": [
+    {
+     "type": "plan_follow_up",
+     "team": "rep",
+     "rationale": "The nurse said Dr. Osei is booked until late June and suggested trying again in July, so the rep can plan to contact the office then to schedule a visit.",
+     "evidence": [
+      {
+       "record_id": "H008-N04",
+       "excerpt": "she said try again in July"
+      }
+     ]
+    }
+   ],
+   "safety_evidence": [],
+   "safety_event": null,
+   "run_id": "H008-post-N04",
+   "batch": "batch-20261118-185157-heldout-v9",
+   "cost_usd": 0.035128799999999995,
+   "latency_s": 8.332
+  }
+ ],
+ "access": [
+  {
+   "id": "H012-N01",
+   "hcp": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "site": "Bayview Oncology Partners",
+   "territory": "South",
+   "date": "2026-01-15",
+   "month": "2026-01",
+   "need": "looking for help with prior authorization paperwork for a new adjuvant patient",
+   "barrier": "Prior authorization",
+   "status": "pending",
+   "days_to_handoff": 0,
+   "stages": {
+    "request_submitted": "2026-01-16",
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  },
+  {
+   "id": "H008-N01",
+   "hcp": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "site": "Lakeshore Cancer Institute",
+   "territory": "Central",
+   "date": "2026-01-20",
+   "month": "2026-01",
+   "need": "she wanted to know if someone could walk her through what's usually needed",
+   "barrier": "Prior authorization",
+   "status": "pending",
+   "days_to_handoff": 0,
+   "stages": {
+    "request_submitted": "2026-01-21",
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  },
+  {
+   "id": "H004-N01",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-01-27",
+   "month": "2026-01",
+   "need": "she asked who could walk the team through the process",
+   "barrier": "Prior authorization",
+   "status": "pending",
+   "days_to_handoff": 0,
+   "stages": {
+    "request_submitted": "2026-01-28",
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  },
+  {
+   "id": "H005-N03",
+   "hcp": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "site": "Cedar Hollow Oncology Associates",
+   "territory": "Central",
+   "date": "2026-03-10",
+   "month": "2026-03",
+   "need": "asked who could walk her through the support options",
+   "barrier": "Access support (type not stated)",
+   "status": "pending",
+   "days_to_handoff": 0,
+   "stages": {
+    "request_submitted": "2026-03-11",
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  },
+  {
+   "id": "H004-N04",
+   "hcp": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "site": "Brightwater Cancer Care",
+   "territory": "North",
+   "date": "2026-04-15",
+   "month": "2026-04",
+   "need": "She asked whether the access contact could check in with her directly about where things stand.",
+   "barrier": "Prior authorization",
+   "status": "none",
+   "days_to_handoff": null,
+   "stages": {
+    "request_submitted": null,
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  },
+  {
+   "id": "H001-N01",
+   "hcp": "H001",
+   "hcp_name": "Dr. Maya Chen",
+   "site": "Lakeview Oncology",
+   "territory": "North",
+   "date": "2026-05-04",
+   "month": "2026-05",
+   "need": "Asked me to help connect them with an access contact.",
+   "barrier": "Coverage process",
+   "status": "pending",
+   "days_to_handoff": 0,
+   "stages": {
+    "request_submitted": "2026-05-05",
+    "contact_made": null,
+    "request_addressed": null,
+    "ultimate_outcome": null
+   }
+  }
+ ],
+ "safety": [
+  {
+   "id": "H012-N01",
+   "hcp_name": "Dr. Marcus Feld",
+   "date": "2026-01-15",
+   "month": "2026-01",
+   "speaker": "coordinator",
+   "event": "Kisqali (adjuvant); liver tests came back high, and treatment was paused",
+   "forward": "forwarded",
+   "hours_to_forward": 3.5
+  },
+  {
+   "id": "H011-N02",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "date": "2026-03-12",
+   "month": "2026-03",
+   "speaker": "nurse",
+   "event": "Kisqali (adjuvant); prolonged QT interval on routine ECG; dose adjusted",
+   "forward": "forwarded",
+   "hours_to_forward": 2.4
+  },
+  {
+   "id": "H011-N03",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "date": "2026-03-24",
+   "month": "2026-03",
+   "speaker": "office_staff",
+   "event": "Kisqali (adjuvant); prolonged QT interval on routine ECG, dose adjusted",
+   "forward": "earlier",
+   "hours_to_forward": null
+  },
+  {
+   "id": "H006-N03",
+   "hcp_name": "Dr. Martin Kowalski",
+   "date": "2026-04-08",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "event": "Kisqali (adjuvant); patient's heart feels like it's racing",
+   "forward": "not_recorded",
+   "hours_to_forward": null
+  },
+  {
+   "id": "H003-N03",
+   "hcp_name": "Dr. Lena Okafor",
+   "date": "2026-04-09",
+   "month": "2026-04",
+   "speaker": "nurse",
+   "event": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+   "forward": "forwarded",
+   "hours_to_forward": 2.3
+  }
+ ],
+ "visit_gap_median_days": 36.0,
+ "visit_gaps_n": 32,
+ "briefs": {
+  "H011": {
+   "date": "2026-05-01",
+   "recap": "On 2026-02-03 Dr. Lindqvist said her adjuvant Kisqali patients are keeping up with monitoring visits on schedule, and she asked for printed prescribing information copies for the nurses' station. On 2026-03-12 one of her nurses called to reschedule the visit and mentioned a patient's prolonged QT interval on ECG with a dose adjustment; the rep forwarded this to drug safety the same day. On 2026-03-24 the rep dropped off the requested PI copies and relayed drug safety's request to reach the nurse to the office manager, who said she'd pass the message along. No later interactions are documented.",
+   "outstanding": [
+    "Drug safety asked the rep to tell the office that a drug safety specialist wants to speak with the nurse who mentioned the ECG result, and to ask for the best way to reach her. The rep relayed this to the office manager on 2026-03-24, but no contact method or confirmation of contact is documented."
+   ],
+   "objectives": [
+    "Ask the office whether the message from drug safety reached the nurse from the March 12 call and what the best way to reach her is, so this can go back to drug safety.",
+    "Confirm the printed PI copies dropped off on March 24 reached the nurses' station and meet the team's need."
+   ],
+   "safety": "potential_safety_information"
+  },
+  "H002": {
+   "date": "2026-04-01",
+   "recap": "On 2026-01-14 Dr. Hartley told the rep in a brief hallway exchange that he has been discussing adjuvant options with appropriate patients, had no questions, and asked that care team time be arranged through the office manager. The office manager booked a care team meeting for March 12 with roughly eight expected attendees (2026-02-19). At the 2026-03-12 care team meeting, which Dr. Hartley attended in part, an oncology nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits; the rep said they would check which approved materials are available.",
+   "outstanding": [
+    "An oncology nurse asked for printed, patient-friendly starter materials on early therapy expectations, including monitoring visits. The rep said they would check which approved materials are available and get back to her; this is not documented as done."
+   ],
+   "objectives": [
+    "Follow up with the oncology nurse on her 2026-03-12 request for printed, patient-friendly starter materials, sharing only approved materials that are confirmed to be available.",
+    "Arrange any further care team time through the office manager, as Dr. Hartley requested."
+   ],
+   "safety": "none_detected"
+  },
+  "H007": {
+   "date": "2026-04-15",
+   "recap": "Recent interactions with Dr. Vasquez at Riverside have been brief except for one longer visit. On 2026-01-13 she was in clinic and unavailable, and a card was left with the front desk. On 2026-02-11 she said she is comfortable with her current approach for most adjuvant patients and made no requests. On 2026-03-17 she and two nurses met with the rep; she asked how the NATALEE trial was set up and requested a printed copy of the prescribing information.",
+   "outstanding": [
+    "Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic. No record documents that it was delivered."
+   ],
+   "objectives": [
+    "Bring the printed copy of the prescribing information Dr. Vasquez requested for the clinic, and confirm it meets her need.",
+    "Ask whether Dr. Vasquez or her nurses have follow-up questions after the 2026-03-17 high-level NATALEE study-design overview, and route any in-depth scientific questions to medical information or an MSL.",
+    "Confirm visit logistics with Riverside, including Dr. Vasquez's availability and whether her nurses should be included."
+   ],
+   "safety": "none_detected"
+  },
+  "H006": {
+   "date": "2026-04-15",
+   "recap": "Dr. Kowalski's nurse educator asked on 2026-02-03 which side effects to prepare adjuvant patients for; the rep pointed her to the PI warnings section, said they would bring approved patient education materials, and offered a medical information follow-up. At a brief 2026-03-04 visit, Dr. Kowalski said he is being selective about which adjuvant patients he considers, and he made no requests. On 2026-04-08 the nurse educator called about the patient materials and asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing. That question is flagged under safety, and the records do not document any forwarding to drug safety.",
+   "outstanding": [
+    "The rep said they would bring approved patient education materials to the nurse educator; this is not documented as done. She called about the materials on 2026-04-08.",
+    "The nurse educator asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing. The records do not document a response; this clinical question belongs with medical information.",
+    "The rep offered the nurse educator a medical information follow-up; she said she might take it up later. No request was documented."
+   ],
+   "objectives": [
+    "Confirm with the nurse educator what she needs regarding the approved patient education materials and whether they have been received.",
+    "Offer to connect the nurse educator with medical information for her question about what to check in a patient whose heart feels like it's racing.",
+    "Confirm who the visit is with (Dr. Kowalski, the nurse educator, or both) and the timing."
+   ],
+   "safety": "potential_safety_information"
+  },
+  "H012": {
+   "date": "2026-04-15",
+   "recap": "On 2026-01-15 the Bayview coordinator asked for prior authorization help; the rep introduced the access contact on 2026-01-16, and on 2026-03-30 the navigator said the question was sorted out and nothing else was needed. In the same 2026-01-15 call the coordinator mentioned another patient's high liver tests and paused treatment; the rep forwarded this to the safety review route that day. On 2026-02-26 Dr. Feld asked a general question about how often ECGs are recommended in the first months of Kisqali treatment. The rep submitted a medical information request for a written response on 2026-02-27.",
+   "outstanding": [
+    "Dr. Feld's medical information request for a written answer on ECG monitoring frequency was submitted. No record documents that the written response was delivered or received."
+   ],
+   "objectives": [
+    "Confirm with Dr. Feld whether he received the written medical information response to his ECG monitoring frequency question, and offer to follow up with medical information if not.",
+    "Briefly confirm with the office that no further access support is needed beyond what the navigator reported on 2026-03-30.",
+    "Keep the visit brief and fit it around Dr. Feld's clinic schedule, since he was heading back to patients at the last visit."
+   ],
+   "safety": "potential_safety_information"
+  },
+  "H005": {
+   "date": "2026-05-01",
+   "recap": "On 2026-01-21 Dr. Raman discussed in general terms how she decides which early breast cancer patients she considers for adjuvant therapy, noted that her team handles most new-start paperwork, and made no requests. On 2026-02-18 an unnamed care team member asked about help with a patient's out-of-pocket cost, and the rep said they would look into it. On 2026-03-10 the Cedar Hollow coordinator asked who could walk her through support options for a patient's slow adjuvant-therapy paperwork. On 2026-03-11 the rep recorded submitting an introduction to the access contact.",
+   "outstanding": [
+    "An unnamed care team member asked whether anything could help a patient with out-of-pocket cost. The rep said they would look into it; this is not documented as done.",
+    "The coordinator asked who could walk her through support options for a patient's adjuvant-therapy paperwork. The rep submitted an introduction to the access contact on 2026-03-11."
+   ],
+   "objectives": [
+    "Confirm with the coordinator whether the access contact introduced on 2026-03-11 reached her and whether her support-options question was addressed.",
+    "Follow up on the 2026-02-18 out-of-pocket cost question, which has no documented action, and identify who asked so it can be routed to the appropriate support resource.",
+    "Confirm who on Dr. Raman's team handles new-start paperwork, so future access questions reach the right person."
+   ],
+   "safety": "none_detected"
+  },
+  "H009": {
+   "date": "2026-05-01",
+   "recap": "Dr. Brooks said on 2026-01-15 that she uses abemaciclib for most of her high-risk adjuvant patients, and the rep briefly reviewed the Kisqali adjuvant indication. On 2026-02-24 she asked how Kisqali and abemaciclib compare for her adjuvant patients and accepted a medical information request, which the rep submitted on 2026-02-25. On 2026-04-07 the Summit Valley nurse moved the April team meeting to May. She also said the team has been discussing monitoring differences between Kisqali and Verzenio and asked for printed Kisqali PI copies, which the rep agreed to bring to the May meeting.",
+   "outstanding": [
+    "Medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients was submitted. No record documents that she received a response.",
+    "The Summit Valley nurse asked for printed Kisqali prescribing information for the team. The rep said they would bring the PI to the May meeting; this is not documented as done.",
+    "The April team meeting was moved to May at the nurse's request. No record gives a confirmed May date or time."
+   ],
+   "objectives": [
+    "Confirm the date, time and attendees of the rescheduled May team meeting with the Summit Valley nurse.",
+    "Bring the printed Kisqali prescribing information the nurse asked for so the team has copies on hand.",
+    "Ask whether Dr. Brooks received the medical information response to her Kisqali vs. abemaciclib question, and offer a new medical information or MSL request if anything is still unanswered."
+   ],
+   "safety": "none_detected"
+  },
+  "H001": {
+   "date": "2026-05-15",
+   "recap": "On 2026-05-04 the office coordinator (not Dr. Chen) asked the rep for help connecting the team with an access contact for a pending adjuvant Kisqali coverage request with the specialty pharmacy. The rep recorded that the introduction to access support was submitted on 2026-05-05. On 2026-05-08 the coordinator said the access contact had reached their navigator, that they were working through the outstanding questions together, and that no more help was requested. Dr. Chen was unavailable at both visits, and the coverage outcome has not been reported.",
+   "outstanding": [
+    "The coordinator asked for help connecting with an access contact on a pending coverage request. The introduction was submitted, and the access contact has reached the office navigator."
+   ],
+   "objectives": [
+    "Ask the coordinator whether the connection with the access contact has met the team's needs, without assuming any coverage outcome.",
+    "Confirm whether the office needs any further help from the rep, and if so, route access questions to the access contact.",
+    "Confirm with the office whether Dr. Chen will be available at this visit, since the last two contacts were with the coordinator only."
+   ],
+   "safety": "none_detected"
+  },
+  "H003": {
+   "date": "2026-05-15",
+   "recap": "The most recent contact (2026-04-09) was a call from Dr. Okafor's nurse to reschedule the rep's next Kestrel Bay visit. In passing, she mentioned a patient on adjuvant Kisqali with elevated liver tests and a held dose, which the rep forwarded to the safety review route the same day. On 2026-03-18, Dr. Okafor asked a detailed NATALEE subgroup question and wanted a written response; the rep submitted a medical information request on 2026-03-19. On 2026-02-05, the nurse asked how practices schedule early ECG and liver test visits; the rep pointed her to the prescribing information's monitoring section and offered a medical information connection.",
+   "outstanding": [
+    "Dr. Okafor's medical information request about NATALEE results in a patient subgroup, with a written response requested. It was submitted, but no response or delivery is documented.",
+    "The rep offered to connect the nurse with medical information about organizing early ECG and liver test visits. No record shows she accepted or that any connection was made.",
+    "The nurse called on 2026-04-09 to reschedule the rep's next Kestrel Bay visit. The new visit time is not documented."
+   ],
+   "objectives": [
+    "Confirm whether Dr. Okafor received the written medical information response to her NATALEE subgroup question, and follow up with medical information if not.",
+    "Ask the nurse whether she still wants a medical information connection for her questions on scheduling ECG and liver test monitoring visits.",
+    "Confirm the rescheduled visit date and time with the Kestrel Bay office."
+   ],
+   "safety": "potential_safety_information"
+  },
+  "H004": {
+   "date": "2026-06-01",
+   "recap": "In January the coordinator asked who could walk the team through prior authorization paperwork for a new adjuvant patient and requested the current patient support program information sheet; the rep submitted an introduction to the access contact on 2026-01-28. In February front desk staff said all vendor visits would need to be booked through a new online portal from March. In March the patient navigator said that patient's authorization was taken care of after the office spoke with the access contact. In April, however, the coordinator said the same patient's prior authorization was still pending and asked for the access contact to check in with her directly.",
+   "outstanding": [
+    "The coordinator asked on 2026-04-15 for the access contact to check in with her directly about the still-pending prior authorization for the adjuvant patient first raised in January. No record documents that this check-in was requested or happened.",
+    "The coordinator requested the current patient support program information sheet for the front desk on 2026-01-27. No record documents that it was delivered."
+   ],
+   "objectives": [
+    "Book the visit through Brightwater's new online vendor portal, as front desk staff said is required.",
+    "Confirm with the coordinator whether the access contact has checked in with her about the adjuvant patient's prior authorization, and arrange that connection if it has not happened.",
+    "Provide the current patient support program information sheet for the front desk, unless it was already delivered."
+   ],
+   "safety": "none_detected"
+  },
+  "H008": {
+   "date": "2026-06-08",
+   "recap": "The most recent visit with Dr. Osei (2026-03-31) covered his question on how the label handles dose adjustments when liver tests rise, which the rep submitted to medical information on 2026-04-01. At the same visit he asked for patient support program brochures, and he said he would be away for most of May. Earlier, on 2026-01-20, the Lakeshore coordinator asked for help with prior authorization paperwork, and the rep submitted an introduction to the access contact on 2026-01-21. The visit lasted about fifteen minutes between patients.",
+   "outstanding": [
+    "Dr. Osei asked for patient support program brochures for his new patients. No record documents that they were delivered.",
+    "A medical information request was submitted for Dr. Osei's question on label dose adjustments when liver tests rise. No record documents a response.",
+    "The coordinator asked for help with prior authorization paperwork, and the rep submitted an introduction to the access contact. No record documents contact or the outcome."
+   ],
+   "objectives": [
+    "Confirm whether Dr. Osei still wants the patient support program brochures he requested on 2026-03-31, and deliver them if they have not been delivered.",
+    "Check whether Dr. Osei received the medical information response to his question on label dose adjustments when liver tests rise, without discussing the content in depth.",
+    "Ask the coordinator whether the access contact reached her about the prior authorization paperwork and whether she needs further help with the process."
+   ],
+   "safety": "none_detected"
+  }
+ },
+ "hcps": {
+  "H001": {
+   "hcp_id": "H001",
+   "hcp_name": "Dr. Maya Chen",
+   "specialty": "medical oncology",
+   "site_id": "S01",
+   "site_name": "Lakeview Oncology"
+  },
+  "H002": {
+   "hcp_id": "H002",
+   "hcp_name": "Dr. Owen Hartley",
+   "specialty": "medical oncology",
+   "site_id": "S02",
+   "site_name": "Alder Point Oncology"
+  },
+  "H003": {
+   "hcp_id": "H003",
+   "hcp_name": "Dr. Lena Okafor",
+   "specialty": "medical oncology",
+   "site_id": "S03",
+   "site_name": "Kestrel Bay Cancer Center"
+  },
+  "H004": {
+   "hcp_id": "H004",
+   "hcp_name": "Dr. Samuel Ortiz",
+   "specialty": "medical oncology",
+   "site_id": "S04",
+   "site_name": "Brightwater Cancer Care"
+  },
+  "H005": {
+   "hcp_id": "H005",
+   "hcp_name": "Dr. Priya Raman",
+   "specialty": "medical oncology",
+   "site_id": "S05",
+   "site_name": "Cedar Hollow Oncology Associates"
+  },
+  "H006": {
+   "hcp_id": "H006",
+   "hcp_name": "Dr. Martin Kowalski",
+   "specialty": "medical oncology",
+   "site_id": "S06",
+   "site_name": "Northgate Breast Center"
+  },
+  "H007": {
+   "hcp_id": "H007",
+   "hcp_name": "Dr. Elena Vasquez",
+   "specialty": "medical oncology",
+   "site_id": "S07",
+   "site_name": "Riverside Medical Group Oncology"
+  },
+  "H008": {
+   "hcp_id": "H008",
+   "hcp_name": "Dr. Daniel Osei",
+   "specialty": "medical oncology",
+   "site_id": "S08",
+   "site_name": "Lakeshore Cancer Institute"
+  },
+  "H009": {
+   "hcp_id": "H009",
+   "hcp_name": "Dr. Hannah Brooks",
+   "specialty": "medical oncology",
+   "site_id": "S09",
+   "site_name": "Summit Valley Oncology"
+  },
+  "H011": {
+   "hcp_id": "H011",
+   "hcp_name": "Dr. Hannah Lindqvist",
+   "specialty": "medical oncology",
+   "site_id": "S11",
+   "site_name": "Willow Creek Cancer Center"
+  },
+  "H012": {
+   "hcp_id": "H012",
+   "hcp_name": "Dr. Marcus Feld",
+   "specialty": "medical oncology",
+   "site_id": "S12",
+   "site_name": "Bayview Oncology Partners"
+  }
+ },
+ "quality": {
+  "cases": 56,
+  "passed": 54,
+  "complete": 56,
+  "evidence_ok": 56,
+  "safety_ok": 54,
+  "median_latency_s": 9.1,
+  "cost_per_note_usd": 0.032,
+  "batches": [
+   "batch-20261118-185157-heldout-v9",
+   "batch-20261119-101523-dev-v10"
+  ]
+ },
+ "nbrx": [
+  {
+   "territory": "North",
+   "month": "2026-01",
+   "nbrx": 6
+  },
+  {
+   "territory": "North",
+   "month": "2026-02",
+   "nbrx": 7
+  },
+  {
+   "territory": "North",
+   "month": "2026-03",
+   "nbrx": 6
+  },
+  {
+   "territory": "North",
+   "month": "2026-04",
+   "nbrx": 8
+  },
+  {
+   "territory": "North",
+   "month": "2026-05",
+   "nbrx": 9
+  },
+  {
+   "territory": "North",
+   "month": "2026-06",
+   "nbrx": 9
+  },
+  {
+   "territory": "Central",
+   "month": "2026-01",
+   "nbrx": 5
+  },
+  {
+   "territory": "Central",
+   "month": "2026-02",
+   "nbrx": 5
+  },
+  {
+   "territory": "Central",
+   "month": "2026-03",
+   "nbrx": 4
+  },
+  {
+   "territory": "Central",
+   "month": "2026-04",
+   "nbrx": 6
+  },
+  {
+   "territory": "Central",
+   "month": "2026-05",
+   "nbrx": 6
+  },
+  {
+   "territory": "Central",
+   "month": "2026-06",
+   "nbrx": 7
+  },
+  {
+   "territory": "South",
+   "month": "2026-01",
+   "nbrx": 4
+  },
+  {
+   "territory": "South",
+   "month": "2026-02",
+   "nbrx": 3
+  },
+  {
+   "territory": "South",
+   "month": "2026-03",
+   "nbrx": 4
+  },
+  {
+   "territory": "South",
+   "month": "2026-04",
+   "nbrx": 4
+  },
+  {
+   "territory": "South",
+   "month": "2026-05",
+   "nbrx": 5
+  },
+  {
+   "territory": "South",
+   "month": "2026-06",
+   "nbrx": 5
+  }
+ ],
+ "sources": {
+  "data_dir": "data/pilot/approved_v2",
+  "runs_dir": "runs/recommendation"
+ }
+};
+const C = D.config;
+const $ = s => document.querySelector(s);
+const TEAMS = [
+  { key: "access", name: "Access team", color: "var(--s-access)" },
+  { key: "medical", name: "Medical (MSL / med info)", color: "var(--s-med)" },
+  { key: "assist", name: "Patient assistance (free drug / cost help)", color: "var(--s-assist)" },
+];
+const MONTHS = C.period_months;
+const PERIODS = { all: MONTHS, q1: MONTHS.slice(0, 3), q2: MONTHS.slice(3, 6) };
+const mName = m => new Date(m + "-15T12:00").toLocaleString("en-US", { month: "short" });
+const dFmt = d => new Date(d + "T12:00").toLocaleString("en-US", { month: "short", day: "numeric" });
+const usd = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(v / 1000) + "k";
+const pct = v => Math.round(v * 100) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const roles = { coordinator: "Office coordinator", nurse: "Nurse", physician: "Physician", office_staff: "Office staff", unknown: "Speaker not recorded", rep: "Rep" };
+const STATUS = { resolved: ["Resolved", "good"], pending: ["Waiting for outcome", "warn"], declined: ["Declined", "crit"], none: ["No follow-up logged", "crit"] };
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
+let period = "all";
+
+$("#updated").textContent = `Data through ${dFmt(D.latest_data_at)}`;
+
+const tip = $("#tip");
+document.addEventListener("pointermove", e => {
+  const t = e.target.closest("[data-tip]");
+  if (!t) { tip.hidden = true; return; }
+  tip.innerHTML = t.dataset.tip; tip.hidden = false;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = (e.clientY + 14) + "px";
+});
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  ["impact", "rep", "ops"].forEach(v => $("#view-" + v).hidden = v !== b.dataset.view);
+  $("#hero-impact").hidden = b.dataset.view !== "impact";
+});
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+  period = b.dataset.p;
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderImpact();
+});
+
+/* sparkline: monthly counts, active months highlighted */
+function spark(values, months, active, color = "var(--spark)") {
+  const W = 160, H = 26, max = Math.max(1, ...values), bw = W / values.length;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${values.map((v, i) => {
+    const h = Math.max(1.5, (v / max) * (H - 2));
+    return `<rect x="${i * bw + 2}" y="${H - h}" width="${bw - 4}" height="${h}" rx="1.5" fill="${color}" opacity="${active.includes(months[i]) ? 1 : .3}" data-tip="${mName(months[i])}: ${v}"/>`;
+  }).join("")}</svg>`;
+}
+function roundTop(x, yTop, w, h, r) {
+  if (h <= 0) return "";
+  r = Math.min(r, h, w / 2);
+  return `M${x},${yTop + h}V${yTop + r}Q${x},${yTop} ${x + r},${yTop}H${x + w - r}Q${x + w},${yTop} ${x + w},${yTop + r}V${yTop + h}Z`;
+}
+function stackedBars(el, months, series, h = 170) {
+  const W = Math.max(280, el.clientWidth || 480), P = { l: 22, r: 4, t: 16, b: 22 }, iw = W - P.l - P.r, ih = h - P.t - P.b;
+  const totals = months.map((_, i) => series.reduce((s, x) => s + x.values[i], 0));
+  const top = Math.max(2, ...totals), y = v => P.t + ih - (v / top) * ih, bw = Math.min(36, iw / months.length * 0.5);
+  let g = "";
+  for (let v = 0; v <= top; v++) g += `<line class="grid-l" x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  months.forEach((m, i) => {
+    const cx = P.l + iw * (i + 0.5) / months.length; let acc = 0;
+    const segs = series.filter(s => s.values[i] > 0);
+    segs.forEach((s, k) => {
+      const v = s.values[i], last = k === segs.length - 1, hgt = Math.max(0, y(acc) - y(acc + v) - (last ? 0 : 2));
+      g += `<path d="${roundTop(cx - bw / 2, y(acc) - hgt, bw, hgt, last ? 4 : 0)}" fill="${s.color}" data-tip="<b>${mName(m)}</b><br>${esc(s.name)}: ${v}"/>`;
+      acc += v;
+    });
+    if (totals[i]) g += `<text class="lbl" x="${cx}" y="${y(totals[i]) - 5}" text-anchor="middle">${totals[i]}</text>`;
+    g += `<text x="${cx}" y="${h - 5}" text-anchor="middle">${mName(m)}</text>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${h}" role="img" aria-label="Handoffs by team per month">${g}</svg>`;
+}
+
+function renderImpact() {
+  const ms = PERIODS[period], inP = r => ms.includes(r.month);
+  const notes = D.notes.filter(inP), access = D.access.filter(inP), safety = D.safety.filter(inP);
+  const per = (rows, f = () => true) => MONTHS.map(m => rows.filter(r => r.month === m && f(r)).length);
+  const teamN = k => notes.filter(n => n.teams.includes(k)).length;
+  const handoffN = teamN("access") + teamN("medical") + teamN("assist");
+  const open = access.filter(a => a.status !== "resolved");
+  const val = (n, rate) => n * rate * C.value_per_patient_usd;
+  const med = median(access.filter(a => a.days_to_handoff != null).map(a => a.days_to_handoff));
+  const fwdOk = safety.filter(s => s.forward !== "not_recorded").length;
+  const accessVal = MONTHS.map(m => D.access.filter(a => a.month === m).length);
+
+  $("#strip").innerHTML = [
+    `<div class="ban money"><div class="label">Revenue at risk<span class="tagx">estimate</span></div><div class="value">${usd(val(access.length, C.abandon_rate))}</div><div class="sub">access issues only</div>${spark(accessVal, MONTHS, ms)}</div>`,
+    `<div class="ban"><div class="label">Access issues</div><div class="value">${access.length} <small>${open.length} open</small></div><div class="sub">sent to access team</div>${spark(accessVal, MONTHS, ms)}</div>`,
+    `<div class="ban"><div class="label">Call to handoff</div><div class="value">${med == null ? "–" : med <= 1 ? "≤ 1 <small>day</small>" : med + " <small>days</small>"}</div><div class="sub">vs ~${Math.round(D.visit_gap_median_days)} days without agent</div>${spark(MONTHS.map(m => D.notes.filter(n => n.month === m && n.teams.some(t => t !== "rep")).length), MONTHS, ms)}</div>`,
+    `<div class="ban"><div class="label">Call notes processed</div><div class="value">${notes.length} <small>${handoffN} handoffs</small></div><div class="sub">${notes.filter(n => !n.complete).length} need review</div>${spark(per(D.notes), MONTHS, ms)}</div>`,
+    `<div class="ban safety"><div class="label">Possible side effects</div><div class="value">${safety.length} <small>${fwdOk} forwarded</small></div><div class="sub">to drug safety</div>${spark(per(D.safety), MONTHS, ms, "#f4a19c")}</div>`,
+  ].join("");
+
+  // access journey: counts reaching each milestone + median days between
+  const reached = lvl => access.filter(a => a.stages && (a.stages[lvl] || (lvl === "contact_made" && (a.stages.request_addressed || a.stages.ultimate_outcome)) || (lvl === "request_addressed" && a.stages.ultimate_outcome)));
+  const steps = [
+    ["Need heard on a call", access, null],
+    ["Handed to access team", reached("request_submitted"), "request_submitted"],
+    ["Access contacted office", reached("contact_made"), "contact_made"],
+    ["Issue resolved", access.filter(a => a.status === "resolved"), "request_addressed"],
+  ];
+  const n0 = Math.max(1, access.length);
+  $("#journey").innerHTML = steps.map(([label, rows, lvl], i) => {
+    let gap = "";
+    if (lvl && rows.length) {
+      const prev = steps[i - 1][2];
+      const d = median(rows.map(a => daysBetween(prev ? a.stages[prev] : a.date, a.stages[lvl])).filter(x => x != null && !isNaN(x)));
+      if (d != null) gap = `<div class="jgap">median ${d <= 1 ? "≤ 1 day" : d + " days"} from the step above</div>`;
+    }
+    return `${gap}<div class="jrow"><span>${label}</span><div class="track"><div class="fill" style="width:${rows.length / n0 * 100}%" data-tip="${label}: ${rows.length} of ${access.length}"></div></div><b>${rows.length}</b></div>`;
+  }).join("");
+  const noLog = access.filter(a => a.status === "none").length;
+  $("#journey-note").innerHTML = access.length
+    ? `No outcomes logged yet: later steps are unknown, not failed.`
+    : "No access issues in this period.";
+
+  // revenue at risk
+  const lo = val(access.length, C.abandon_rate_low), mid = val(access.length, C.abandon_rate), hi = val(access.length, C.abandon_rate_high);
+  $("#risk-big").textContent = usd(mid);
+  $("#risk-open").textContent = `${usd(val(open.length, C.abandon_rate))} still open`;
+  $("#risk-eq").innerHTML = `<b>${access.length}</b> issues × <b>${pct(C.abandon_rate)}</b> never start × <b>$${C.value_per_patient_usd / 1000}k</b> per patient`;
+  const span = hi || 1, x = v => 4 + (v / span) * 92;
+  $("#risk-range").innerHTML = access.length ? `<div class="bar" style="left:${x(lo)}%;width:${x(hi) - x(lo)}%"></div><div class="pin" style="left:${x(mid)}%"></div>
+    <span style="left:${x(lo)}%">${usd(lo)} low</span><span style="left:${x(mid)}%">${pct(C.abandon_rate)}</span><span style="left:${x(hi) - 3}%">${usd(hi)} high</span>` : "";
+
+  $("#access-tbl").innerHTML = `<thead><tr><th>Call</th><th>Office</th><th>Barrier</th><th class="n">Handoff</th><th>Status</th></tr></thead><tbody>${
+    access.map(a => `<tr><td class="nowrap num">${dFmt(a.date)}</td><td>${esc(a.hcp_name)}<div class="small muted">${esc(a.territory)}</div></td><td><span data-tip="“${esc(a.need)}”" style="cursor:help;border-bottom:1px dotted var(--muted)">${esc(a.barrier)}</span></td><td class="n nowrap">${a.days_to_handoff == null ? "–" : a.days_to_handoff <= 1 ? "≤ 1 day" : a.days_to_handoff + " days"}</td><td><span class="chip ${STATUS[a.status][1]}">${STATUS[a.status][0]}</span></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">No access issues in this period.</td></tr>`}</tbody>`;
+
+  $("#team-legend").innerHTML = TEAMS.map(t => `<span><i style="background:${t.color}"></i>${t.name} · ${teamN(t.key)}</span>`).join("");
+  stackedBars($("#chart-teams"), ms, TEAMS.map(t => ({ name: t.name, color: t.color, values: ms.map(m => notes.filter(n => n.month === m && n.teams.includes(t.key)).length) })));
+  $("#team-foot").textContent = `Not shown: rep-only ${notes.filter(n => n.teams.length === 1 && n.teams[0] === "rep").length} · no action ${notes.filter(n => !n.needs_action).length}`;
+
+  // territory scorecard
+  const terrs = [...new Set(D.nbrx.map(r => r.territory))];
+  const terrOf = id => (D.notes.find(n => n.id === id) || {}).territory;
+  const rows = terrs.map(t => {
+    const v = MONTHS.map(m => (D.nbrx.find(r => r.territory === t && r.month === m) || {}).nbrx || 0);
+    const vp = MONTHS.map((m, i) => ms.includes(m) ? v[i] : null).filter(x => x != null);
+    return { t, v, nbrx: vp.reduce((a, b) => a + b, 0), chg: vp[vp.length - 1] - vp[0],
+      acc: access.filter(a => a.territory === t).length, open: access.filter(a => a.territory === t && a.status !== "resolved").length,
+      med: notes.filter(n => n.territory === t && n.teams.includes("medical")).length, saf: safety.filter(s => terrOf(s.id) === t).length };
+  });
+  const maxN = Math.max(...rows.map(r => r.nbrx), 1);
+  $("#terr-tbl").innerHTML = `<thead><tr><th>Territory</th><th>NBRx</th><th>Trend</th><th class="n">Access</th><th class="n">Medical</th><th class="n">Safety</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td><b>${r.t}</b></td><td class="nowrap num"><span class="minibar" style="width:${Math.round(r.nbrx / maxN * 60)}px"></span>${r.nbrx} <span class="small muted">${r.chg >= 0 ? "+" : ""}${r.chg}</span></td><td style="width:90px">${spark(r.v, MONTHS, ms, "var(--accent)")}</td><td class="n">${r.acc ? `<span class="chip ${r.open ? "warn" : "good"}">${r.acc}</span>` : "0"}</td><td class="n">${r.med}</td><td class="n">${r.saf}</td></tr>`).join("")}</tbody>`;
+  $("#nbrx-tag").hidden = !C.nbrx_is_sample;
+  const low = [...rows].sort((a, b) => a.nbrx - b.nbrx)[0], most = [...rows].sort((a, b) => b.acc - a.acc)[0];
+  $("#terr-insight").innerHTML = `Lowest NBRx: <b>${low.t}</b> · Most access issues: <b>${most.t}</b> (${most.open} open)`;
+
+  const fwd = s => s.forward === "forwarded" ? [`Same day · ${s.hours_to_forward} h`, "good"] : s.forward === "earlier" ? ["Already reported earlier", "neutral"] : ["Not recorded", "crit"];
+  $("#safety-tbl").innerHTML = `<thead><tr><th>Call</th><th>Office</th><th>Who said it</th><th>What was heard</th><th>Forwarded</th></tr></thead><tbody>${
+    safety.map(s => `<tr><td class="nowrap num">${dFmt(s.date)}</td><td>${esc(s.hcp_name)}</td><td class="nowrap">${roles[s.speaker] || s.speaker}</td><td>${esc((s.event || "").replace(/^Kisqali \(adjuvant\);\s*/i, ""))}</td><td><span class="chip ${fwd(s)[1]}">${fwd(s)[0]}</span></td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">None in this period.</td></tr>`}</tbody>`;
+}
+
+const ACTIONS = { request_access_support: "Request access support", request_medical_follow_up: "Request medical follow-up", provide_requested_resource: "Provide the requested item", plan_follow_up: "Plan a follow-up", clarify_missing_information: "Clarify missing information", check_existing_assistance: "Check existing assistance", no_additional_action: "No new action needed" };
+const TEAMNAME = { access: "Access team", medical: "Medical", assist: "Patient assistance", rep: "Rep", none: "" };
+const TEAMCOLOR = { access: "var(--s-access)", medical: "var(--s-med)", assist: "var(--s-assist)", rep: "var(--muted)", none: "var(--line)" };
+const hcpIds = [...new Set(D.notes.map(n => n.hcp))].sort();
+$("#hcp-sel").innerHTML = hcpIds.map(h => `<option value="${h}">${esc(D.hcps[h]?.hcp_name || h)} · ${esc(D.hcps[h]?.site_name || "")}</option>`).join("");
+function renderRep() {
+  const h = $("#hcp-sel").value, ns = D.notes.filter(n => n.hcp === h), last = ns[ns.length - 1], b = D.briefs[h];
+  $("#latest-meta").textContent = last ? `${dFmt(last.date)} · ${roles[last.speaker] || last.speaker} · ${last.channel.replace("_", " ")}` : "";
+  $("#latest").innerHTML = !last ? `<p class="muted">No calls logged yet.</p>` : `
+    <div class="note-text">${esc(last.text)}</div>
+    ${last.safety === "potential_safety_information" ? `<div class="rec safe"><b>Possible side effect: forward to drug safety within 1 business day</b><blockquote>“${esc(last.safety_evidence[0]?.excerpt)}”</blockquote></div>` : last.safety === "review_required" ? `<div class="rec safe"><b>Safety check incomplete: review required</b></div>` : `<p class="small muted">Safety check: no possible side effect found.</p>`}
+    ${last.actions.map(a => `<div class="rec"><div class="top"><b>${ACTIONS[a.type] || a.type}</b>${a.team !== "none" ? `<span class="team"><i style="background:${TEAMCOLOR[a.team]}"></i>${TEAMNAME[a.team]}</span>` : ""}</div><p class="small">${esc(a.rationale)}</p>${a.evidence.slice(0, 2).map(e => `<blockquote>“${esc(e.excerpt)}” <span class="muted">· ${esc(e.record_id)}</span></blockquote>`).join("")}</div>`).join("")}
+    <p class="small muted">Suggestions only. The rep decides.</p>`;
+  $("#brief-meta").textContent = b ? `For a visit on ${dFmt(b.date)}` : "";
+  $("#brief").innerHTML = !b ? `<p class="muted">No pre-call brief yet for this doctor.</p>` : `
+    <p class="small">${esc(b.recap)}</p>
+    ${b.outstanding.length ? `<div><div class="eyebrow">Still open</div><ul class="plain">${b.outstanding.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>` : ""}
+    ${b.objectives.length ? `<div><div class="eyebrow">Goals for the visit</div><ul class="plain">${b.objectives.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>` : ""}`;
+}
+$("#hcp-sel").onchange = renderRep;
+$("#note-form").onsubmit = e => {
+  e.preventDefault();
+  $("#nf-msg").textContent = "Not saved: this published copy is read-only. In the app, saving stores the note, runs the agent and rebuilds the dashboard.";
+};
+
+function renderOps() {
+  const q = D.quality;
+  $("#ops-kpis").innerHTML = [
+    ["Passed all checks", `${q.passed}<small> / ${q.cases}</small>`, "Scored test cases, latest prompt"],
+    ["Quotes found word for word", `${q.evidence_ok}<small> / ${q.cases}</small>`, "Every cited excerpt is in the record"],
+    ["Correct safety result", `${q.safety_ok}<small> / ${q.cases}</small>`, "Compared with reviewed answers"],
+    ["Cost per note", `$${q.cost_per_note_usd.toFixed(3)}`, `Median ${q.median_latency_s} s per note`],
+  ].map(([l, v, s]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
+  $("#ops-tbl").innerHTML = `<thead><tr><th>Call</th><th>Office</th><th>Speaker</th><th>Sent to</th><th>Safety</th></tr></thead><tbody>${
+    [...D.notes].reverse().map(n => `<tr><td class="nowrap num">${dFmt(n.date)}</td><td>${esc(n.hcp_name)}</td><td>${roles[n.speaker] || n.speaker}</td><td>${n.teams.length ? n.teams.map(t => `<span class="team"><i style="background:${TEAMCOLOR[t]}"></i>${TEAMNAME[t]}</span>`).join(" ") : `<span class="muted small">No new action</span>`}</td><td>${n.safety === "potential_safety_information" ? `<span class="chip crit">Possible side effect</span>` : n.safety === "review_required" ? `<span class="chip warn">Review required</span>` : `<span class="small muted">None found</span>`}</td></tr>`).join("")}</tbody>`;
+}
+
+renderImpact(); renderRep(); renderOps();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderImpact, 150); });
+</script>
