@@ -21,3 +21,17 @@ Kira reviewed and approved the 11 answers (`team-reviewed`, reviewer Kira) and p
 to dev doesn't touch the frozen held-out set. H011 stays dev-only while its drug-safety relay event (H011-E02) has no
 source (mentor question Q14). H012 could move to held-out later only with Candis's agreement and a new freeze tag.
 Data: run `20261118-091800` from `kira/pilot-notes-nov15`, built into `data/pilot/approved_v2/`.
+
+## Added 2026-11-23: pilot_v5 (H015–H039) split (Candis)
+
+Decided by Candis on 2026-11-23, before the recommendation agent has seen any of these histories. Similar
+histories were paired so that each skill appears on both sides.
+
+| Split | Histories |
+|---|---|
+| dev (12) | H015, H017, H018, H019, H023, H029, H030, H031, H033, H036, H037, H039 |
+| heldout (13) | H016, H020, H021, H022, H024, H025, H026, H027, H028, H032, H034, H035, H038 |
+
+Answers are not written yet. They will be drafted, reviewed by Candis and then the mentor, and the held-out set
+frozen with a new `eval-freeze-YYYYMMDD` tag **before** the agent runs on any of these histories. Data:
+run `gen-v5-1` (`data/pilot/generated/gen-v5-1/`), not yet approved.
