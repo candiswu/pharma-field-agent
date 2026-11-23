@@ -89,6 +89,11 @@ def main() -> int:
     ap.add_argument("--run-id", help="run ID (needed with --resume); default: a timestamp")
     ap.add_argument("--resume", action="store_true",
                     help="continue --run-id; finished histories are kept, not regenerated")  # fmt: skip
+    ap.add_argument(
+        "--no-brand",
+        action="store_true",
+        help="skip the brand step (by default brand data is built on top of the new notes)",
+    )
     ap.add_argument("--workers", type=int, default=1,
                     help="histories to generate at once (default 1; 3-4 speeds up multi-history plans)")  # fmt: skip
     args = ap.parse_args()
@@ -133,6 +138,18 @@ def main() -> int:
     t = out["manifest"]["totals"]
     print(f"  calls={t['calls']} tokens in/out={t['input_tokens']}/{t['output_tokens']}")
     print(f"Summary: {out['summary_path']}")
+    stopped = any(h["status"] == "stopped_budget" for h in out["manifest"]["histories"].values())
+    if not args.no_brand and not stopped:
+        # Brand step (SPEC v1.11): read the new notes, then build aligned brand data on top of them.
+        import subprocess
+
+        brand_backend = {"mock": "rules"}.get(backend, backend)
+        cmd = [sys.executable, str(ROOT / "scripts/generate_brand.py"), "--set", f"brand-{out['run_id']}",
+               "--notes", f"data/pilot/generated/{out['run_id']}", "--backend", brand_backend,
+               "--phase", args.phase]  # fmt: skip
+        print("Brand step: " + " ".join(cmd[1:]))
+        if subprocess.run(cmd, cwd=ROOT).returncode != 0:
+            print("Brand step FAILED; the notes are saved. Rerun the command above after fixing.")
     if any(h["status"] == "stopped_budget" for h in out["manifest"]["histories"].values()):
         print(
             "STOPPED by the budget controls (see error.txt in the stopped history). Finished "
