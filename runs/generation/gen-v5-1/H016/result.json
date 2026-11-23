@@ -1,0 +1,58 @@
+{
+ "history_id": "H016",
+ "status": "needs_human_review",
+ "attempts": 1,
+ "issues": [
+  {
+   "record_id": "H016-N01",
+   "check": "invented_detail",
+   "severity": "warning",
+   "message": "numbers not in plan: ['2']"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H016-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "it fits how his practice runs at the moment",
+    "suggested_fix": "Remove the added rationale. The plan only says he is comfortable with abemaciclib."
+   },
+   {
+    "record_id": "H016-N03",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting",
+    "suggested_fix": "Drop the extra confirmation step, or shorten it so the note records only the offer and his agreement."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H016-N01",
+    "text": "Stopped in at Granite Falls Oncology and saw Dr. Bell in his office before afternoon clinic. Asked how he is currently approaching treatment for his adjuvant HR+/HER2- patients. He said that for now he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients. He said he is comfortable with it and it fits how his practice runs at the moment. Thanked him for the time. No requests."
+   },
+   {
+    "note_id": "H016-N02",
+    "text": "Dr. Bell's coordinator called to book the next visit with him for late March."
+   },
+   {
+    "note_id": "H016-N03",
+    "text": "In-person visit with Dr. Bell at Granite Falls Oncology. While we were talking through the adjuvant setting, he asked whether ribociclib works better than abemaciclib there. Told him I can't compare the two. Offered to submit a medical information request so he could get a written response to his question. He agreed, and I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting."
+   },
+   {
+    "note_id": "H016-N04",
+    "text": "Quick visit with Dr. Bell. He said he hadn't seen a written response to his medical information question yet. Nothing else he wanted to raise today."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H016-E01",
+    "description": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+   }
+  ]
+ }
+}

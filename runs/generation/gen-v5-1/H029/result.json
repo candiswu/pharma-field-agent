@@ -1,0 +1,46 @@
+{
+ "history_id": "H029",
+ "status": "passed",
+ "attempts": 1,
+ "issues": [],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H029-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Brief visit; she headed back to clinic after.",
+    "suggested_fix": "Add the planned 'No requests.' so the note records that nothing was asked for."
+   },
+   {
+    "record_id": "H029-N02",
+    "issue_type": "realism",
+    "severity": "warning",
+    "evidence": "between patients before going back to clinic",
+    "suggested_fix": "Vary the closing. N01 also ends with her returning to clinic, so the two notes read as templated."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H029-N01",
+    "text": "Stopped in to see Dr. Laurent at Ridgeway Oncology. She mentioned she currently uses abemaciclib for her node-positive adjuvant patients. Brief visit; she headed back to clinic after."
+   },
+   {
+    "note_id": "H029-N02",
+    "text": "In-person visit with Dr. Laurent at Ridgeway Oncology. She asked which early breast cancer patients the Kisqali adjuvant indication covers. Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly. She looked it over for a few minutes between patients before going back to clinic."
+   },
+   {
+    "note_id": "H029-N03",
+    "text": "Brief hello with Dr. Laurent. Nothing new."
+   },
+   {
+    "note_id": "H029-N04",
+    "text": "Caught Dr. Laurent at Ridgeway Oncology for a few minutes at the end of her morning clinic. General conversation. No requests."
+   }
+  ],
+  "followup_events": []
+ }
+}
