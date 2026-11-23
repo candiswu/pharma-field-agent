@@ -5,7 +5,7 @@ instructions live, how to run it, and how to change it safely. Read this before 
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
 Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
-Brand data: built Nov 23 (`scripts/generate_brand.py`, §13); not yet used by the recommendation agent.
+Brand data: built on top of the notes (research → anchors → build, §13); not yet used by the recommendation agent.
 
 ---
 
@@ -330,68 +330,65 @@ These are enforced by tests (`tests/test_invariants.py`, `tests/test_generation.
 
 ---
 
-## 13. Brand data (built 2026-11-23, SPEC v1.10)
+## 13. Brand data (SPEC v1.11, built 2026-11-23)
 
-> **Status: approved by Candis and built on 2026-11-23 (SPEC v1.10).** Steps 1–3 below are done:
-> `data/scenarios/brand_v1.yaml`, `src/pfna_gen/brand.py`, `scripts/generate_brand.py`, `tests/test_brand.py`,
-> output in `data/pilot/brand/brand_v1/`. Step 4–5 (retrieval + prompt v12, with/without evaluation) are not
-> built yet. A9 stays open: the mentor still has to confirm what a rep actually sees (ASSUMPTIONS question 12).
+Brand data is a **separate dataset built on top of the notes**. It never changes a note, and notes are
+never regenerated for it. It is linked to the notes only by `hcp_id` and `site_id`.
 
-### Why and what
-SPEC v1.5 recommends brand context for Dec 15: monthly prescription figures a rep would see before a
-visit (A9). The point is to test whether this context changes the agent's pre-call brief, by running
-the **same cases with and without it** (SPEC §11.8). It is not a sales forecast and it never feeds the
-dollar dashboard (that uses the labeled calculator in `docs/DOLLAR_MODEL.md`, A10).
+```
+0. Research (when the rules need updating)   researcher subagent -> research/brand_data/BRAND_DATA_RESEARCH.md
+                                              + rows in research/source_register.csv -> config/brand_rules.yaml
+1. Anchors (per HCP, reads the notes)        model or free rules -> checked anchors (quotes verbatim)
+2. Build (no model)                          rules + anchors + seed -> brand_metrics.csv, alignment check
+```
 
-### Keep the measures separate (never conflate)
-Each measure is its own row type with its own definition, unit, level and lag. None is derived from or
-mixed with another, and none is a dollar figure.
+**Running it.** `scripts/generate_notes.py` runs steps 1–2 automatically after every note run
+(`--no-brand` to skip): notes first, then `data/pilot/brand/brand-<run_id>/` from that run's notes, with
+the same backend (mock → free rules; claude-code → subscription; api → budget-controlled stage
+`brand_anchors`). For notes that already exist: `python scripts/generate_brand.py --set <name>
+--backend claude-code [--notes <dir> ...]`. The current set, `brand_v2`, covers every HCP in
+`approved_v2`, `smoke-1` and `gen-v5-1` (anchors by Claude Opus 5.5 via the subscription, free).
 
-| Measure | Meaning | Level | Unit | Available (A9, assumed) |
+**Step 0, research.** The `researcher` subagent answers: what brand data a rep sees, definitions,
+frequency, lag, specialty-pharmacy limits, account orders, claims/hub limits. Findings are dated and
+registered (S024–S033). They change only `config/brand_rules.yaml`, where every rule names its source or
+assumption (A9, A13). Research is not repeated on every run; rerun it when a rule is questioned (e.g. after
+the mentor answers). Summary and rejected ideas: `research/brand_data/BRAND_DATA_RESEARCH.md`.
+
+**Step 1, anchors** (`src/pfna_gen/brand_anchors.py`, prompt `prompts/generation/brand_anchors_v1.md`).
+For each HCP, a model reads only that HCP's notes and follow-ups and lists statements about prescribing:
+`has_patients_on_therapy`, `patient_on_therapy_event`, `patient_about_to_start`, `coverage_obtained`,
+`mainly_uses_other_therapy`, `uses_both_options`, `not_yet_convinced`, each `stated` or `uncertain`
+(hedged, secondhand or contradicted). Code rejects any anchor whose quote is not word for word in the
+named record, whose record belongs to another HCP, or whose fact is not on the list. Saved per HCP in
+`data/pilot/brand/<set>/anchors/`; raw model output in `runs/brand/<set>/`.
+
+**Step 2, build** (`src/pfna_gen/brand.py`). For each prescriber, a seeded script picks a pattern
+(occasional, steady, new writer, rising, declining, noisy, or not reported) that its **stated** anchors
+allow, simulates patients on therapy, and writes the measures below. Uncertain anchors never constrain
+anything, so deliberate ambiguities in the notes (e.g. conflicting coverage reports) stay unresolved.
+
+| Anchor (stated) | Rule |
+|---|---|
+| has patients on therapy / a patient on therapy had an event | prescriber is reported, total prescriptions ≥ 1 that month (hard) |
+| mainly uses another therapy | pattern occasional or new writer (hard) |
+| not yet convinced | pattern occasional, new writer or rising (hard) |
+| patient about to start / coverage came through | a new-to-brand patient soon after, if possible (soft: aggregate data never confirms one patient) |
+
+An independent check re-reads the final rows; the build writes nothing if any hard rule is broken.
+
+| Family | Measure | Entity | Unit | Meaning |
 |---|---|---|---|---|
-| `nrx` | New prescriptions written that month | prescriber (`hcp_id`) | count | ~21 days after month end |
-| `trx` | Total prescriptions (new + refills) that month | prescriber | count | ~21 days after month end |
-| `account_trx` | Total prescriptions for the whole site | site (`site_id`) | count | ~21 days after month end |
+| B | `nbrx` | prescriber | patients | new-to-brand patients |
+| B | `nrx` | prescriber | prescriptions | new scripts incl. renewals (not patient starts) |
+| B | `trx` | prescriber | prescriptions | new prescriptions + refills |
+| A | `account_cartons` | practice | cartons, by NDC | shipped to a practice's own pharmacy (in-office dispensing only); never split between prescribers |
 
-Not included on purpose: patient-level claims (privacy, and not something a rep sees), market share or
-competitor volumes (the skill forbids invented market-share trends), dollars, and "patients started"
-(would be confused with the dollar model's conversion assumption).
+Each month is available 14 days after month end (A13). A prescriber that is `not_reported` has no rows:
+unknown, never zero. No dollars, market share, deciles, competitor volumes, claims or patient-level data.
+Which pattern each HCP got, and why, is in `runs/brand/<set>/patterns.json` (hidden; never runtime input).
 
-### How it would be generated
-- **No language model.** A small deterministic Python script (`src/pfna_gen/brand.py`, seeded) writes the
-  numbers, so it is free, repeatable and needs no API budget.
-- Input: a hidden brand plan, `data/scenarios/brand_v1.yaml`, giving each HCP a **pattern**, not numbers:
-  `no_data`, `flat_low`, `flat_steady`, `new_writer`, `rising`, `declining`, `noisy` (small counts that
-  jump around). The reporting lag is the same for everyone (21 days), so the latest month is naturally
-  missing at many decision dates. Refills: patients already on therapy refill monthly and 10% stop each
-  month (a simple labeled assumption).
-- Output: `data/pilot/brand/brand_v1/brand_metrics.csv` with columns
-  `record_id, hcp_id, site_id, month, measure, value, available_at, source_label`
-  (`source_label` = "synthetic, IQVIA-style (A9)").
-- Months Jan–Jun 2026, matching the notes; `available_at` = month end + 21 days, so the runtime's
-  `available_at <= decision_at` filter hides future months exactly like it does for notes.
-
-### Rules (same spirit as the notes)
-- **Independent of the notes.** Patterns are assigned without looking at what happens in a history, and
-  the note generator never sees brand data. So no note "causes" a number, and the agent can't learn a
-  link we planted. The evaluation checks that the agent never claims a visit or a request changed
-  prescriptions (SPEC §10).
-- **Context only.** In the pre-call brief, brand data may help the rep prepare (e.g. "new writer: may
-  want practical schedule materials"), but it never changes the **safety** result, never ranks HCPs (out
-  of scope), and never becomes a reason for an action on its own.
-- **Missing stays unknown.** `no_data` or not-yet-available months are shown as unknown, never as zero.
-- Small counts are realistic for one oncologist (often 0–3 a month).
-
-### Evaluation
-- Run the frozen pre-call cases twice, without and with brand context, and compare action scores,
-  invented claims and safety results. Report "no difference" honestly if that is what happens.
-- New checks: brand numbers quoted in the brief must match the CSV exactly (like evidence excerpts), and
-  no month after `decision_at` may appear.
-
-### Build steps (after approval)
-1. Candis approves this plan; record it with `update-spec` (A9 stays open until the mentor confirms).
-2. Write `brand_v1.yaml` patterns for H001–H039 (balanced across patterns, hidden from runtime).
-3. Add `brand.py` + tests (determinism, `available_at`, no future months, no dollar columns).
-4. Add a `brand_metrics` loader to `pfna.retrieval` behind a flag; pre-call prompt v12 adds an optional
-   "Brand context" section. Existing prompts stay unchanged.
-5. Run with/without on dev cases, then held-out; tell the dashboard teammate the new CSV and columns.
+**Not built yet:** the recommendation agent does not read brand data. Next: a retrieval loader with the
+`available_at` filter, a pre-call prompt v12 with an optional "Brand context" section, trends computed in
+code (never by the model), and paired evaluation cases with and without brand context, including cases
+where it should not change the answer (SPEC §11.8). Publications (family D) are a separate future dataset.
