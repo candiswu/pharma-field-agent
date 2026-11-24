@@ -53,7 +53,7 @@ Each line is a rule the real industry runs on. If a feature breaks one, stop and
 | R4 | Hub/claims data is patient-level, HIPAA-protected, walled off from sales | Reps never see PA status per patient; access issues go to FRMs/access & reimbursement | S033 (low confidence), config/brand_rules.yaml |
 | R5 | Medical/MSL is firewalled from sales and not measured on revenue | No dollars on MSL/medical-information referrals | A8, DOLLAR_MODEL.md |
 | R6 | Reps may only use MLR-approved (medical-legal-regulatory) materials and claims | PFNA **never writes new messaging to HCPs**; it can point to an approved resource by name only | [to source] |
-| R7 | The company must report serious, unexpected adverse experiences to FDA within 15 calendar days of first receiving them, from any source, under written procedures (21 CFR 314.80). The common internal rule that reps forward within 24 hours / 1 business day is a **company SOP convention, not regulation** (no public source found) | Safety result is separate, same-day, never hidden by a commercial action | 21 CFR 314.80 [to register]; A4 stays an assumption |
+| R7 | The company must report serious, unexpected adverse experiences to FDA within 15 calendar days of first receiving them, from any source, under written procedures (21 CFR 314.80). The common internal rule that reps forward within 24 hours / 1 business day is a **company SOP convention, not regulation** (no public source found) | Safety result is separate, same-day, never hidden by a commercial action | S013; A4 stays an assumption |
 | R8 | Call notes are discoverable company records reviewed by compliance | Treat notes as sparse and strategic; value must not depend on reps writing more | Professor, Nov 2026 |
 | R9 | Synthetic data cannot prove sales lift | Impact is shown as counts PFNA produced × labeled assumptions; "estimate" on every dollar | SPEC §10, A10 |
 
@@ -75,10 +75,10 @@ Big vendors already ship parts of what PFNA does. We must say this ourselves bef
 
 | Vendor product (vendor claims, snippet-level) | Overlaps with PFNA | Source |
 |---|---|---|
-| Veeva Vault CRM AI agents (from Dec 2025): Pre-call Agent, Voice Agent (dictation → draft call report the rep reviews), Free Text Agent (flags compliance issues in notes) | Pre-call brief, voice debrief, note screening | Veeva help pages and announcement [to register] |
-| IQVIA NBA and Field Force Agent: recommendations, call prep, territory planning from CRM and notes | Pre-call brief, today's follow-ups | IQVIA fact sheet 2025 [to register] |
-| IQVIA Vigilance Detect: AI flags adverse events, product complaints and off-label use in CRM logs, with human validation | Safety screen | IQVIA product page [to register] |
-| Aktana (acquired by PharmaForceIQ, Jan 2026): NBA suggestions | Today's follow-ups | Press release [to register] |
+| Veeva Vault CRM AI agents (from Dec 2025): Pre-call Agent, Voice Agent (dictation → draft call report the rep reviews), Free Text Agent (flags compliance issues in notes) | Pre-call brief, voice debrief, note screening | S047, S048, S049, S020 |
+| IQVIA NBA and Field Force Agent: recommendations, call prep, territory planning from CRM and notes | Pre-call brief, today's follow-ups | S050 |
+| IQVIA Vigilance Detect: AI flags adverse events, product complaints and off-label use in CRM logs, with human validation | Safety screen | S023 |
+| Aktana (acquired by PharmaForceIQ, Jan 2026): NBA suggestions | Today's follow-ups | S051 |
 
 **What this means:** the market has validated the need. Novartis-size companies are buying this now, which is the
 strongest possible "why." So PFNA's contribution is **not** "AI pre-call briefs exist." It is how to make them
@@ -117,7 +117,7 @@ The last row is the pitch: we complement the other group's approach instead of c
 - Patient treatment advice, HCP ranking, or rep ranking (SPEC v1 out of scope; R2).
 - Any company policy not sourced or tagged `A#`.
 
-## 8a. Research status (Nov 24 run; raw notes to be registered with `source-register`)
+## 8a. Research status (Nov 24 run; registered as S034–S056, raw notes in research/notes/)
 
 | Claim | Result |
 |---|---|
