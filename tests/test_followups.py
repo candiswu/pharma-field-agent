@@ -1,0 +1,349 @@
+"""Today's follow-ups (ROADMAP_V2 B1): ordering, as-of filtering, rep isolation, evidence integrity.
+
+No model calls: uses small in-memory datasets and the saved runs already in runs/recommendation.
+"""
+
+from __future__ import annotations
+
+import inspect
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+from pfna import followups as fu
+from pfna.schemas import FollowUpEvent, Note
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def dt(s: str) -> datetime:
+    return datetime.fromisoformat(s)
+
+
+def note(nid, hcp, rep, text, when, speaker="coordinator", site=None):
+    return Note(
+        note_id=nid,
+        hcp_id=hcp,
+        site_id=site or f"S{hcp[1:]}",
+        rep_id=rep,
+        speaker_role=speaker,
+        occurred_at=when,
+        available_at=when,
+        channel="in_person",
+        text=text,
+    )
+
+
+def event(eid, hcp, origin, desc, when, status=None):
+    return FollowUpEvent(
+        event_id=eid,
+        hcp_id=hcp,
+        site_id=f"S{hcp[1:]}",
+        originating_record_id=origin,
+        description=desc,
+        status_level=status,
+        occurred_at=when,
+        available_at=when,
+        information_source="rep_recorded",
+    )
+
+
+def hcp_row(hid):
+    return {"hcp_id": hid, "hcp_name": f"Dr. {hid}", "site_id": f"S{hid[1:]}", "site_name": "X"}
+
+
+@pytest.fixture
+def ds():
+    notes = [
+        # rep A: an access request from the coordinator, submitted, no later status
+        note(
+            "A1-N1",
+            "H101",
+            "RA",
+            "Coordinator asked me to help connect them with an access contact.",
+            "2026-03-01T10:00",
+        ),
+        # rep A: a physician request for printed PI, never logged, newer
+        note(
+            "A2-N1",
+            "H102",
+            "RA",
+            "Dr. asked for a printed copy of the prescribing information.",
+            "2026-03-20T10:00",
+            "physician",
+        ),
+        # rep A: safety follow-up request from drug safety (newest of all)
+        note(
+            "A3-N1",
+            "H103",
+            "RA",
+            "Nurse mentioned a patient had an ECG change.",
+            "2026-03-25T10:00",
+            "nurse",
+        ),
+        # rep B: an old request; must never show up for rep A
+        note(
+            "B1-N1",
+            "H201",
+            "RB",
+            "Coordinator asked me to send the support program sheet.",
+            "2026-01-05T10:00",
+        ),
+        # rep A: a request that only becomes available AFTER the decision date
+        note(
+            "A4-N1",
+            "H104",
+            "RA",
+            "Coordinator asked me to bring the dosing guide.",
+            "2026-04-10T10:00",
+        ),
+    ]
+    events = [
+        event(
+            "A1-E1",
+            "H101",
+            "A1-N1",
+            "Submitted an introduction to the access contact.",
+            "2026-03-02T09:00",
+            "request_submitted",
+        ),
+        event(
+            "A3-E1",
+            "H103",
+            "A3-N1",
+            "Forwarded the nurse's comments to the designated safety review route.",
+            "2026-03-25T17:00",
+        ),
+        event(
+            "A3-E2",
+            "H103",
+            "A3-N1",
+            "Drug safety asked me to ask the office for the best way to reach the nurse.",
+            "2026-03-28T09:00",
+        ),
+    ]
+    hcps = {h: hcp_row(h) for h in ["H101", "H102", "H103", "H104", "H201"]}
+    return fu.Dataset(notes=notes, events=events, hcps=hcps, data_dir=Path("."))
+
+
+@pytest.fixture
+def plan(ds):
+    return fu.CallPlan(fu.derive_call_plan_from_notes(ds), "temporary_adapter")
+
+
+DECISION = dt("2026-04-01T08:00")
+
+
+# ---------- ordering ----------
+
+
+def test_order_is_documented_urgency_then_age(ds, plan):
+    rows = fu.todays_followups("RA", DECISION, ds, plan, runs=[])
+    assert [r.hcp_id for r in rows] == ["H103", "H101", "H102"]
+    assert rows[0].top_urgency == fu.Urgency.safety  # drug-safety request first, though newest
+    assert rows[1].oldest_age == 31 and rows[2].oldest_age == 12  # then older before newer
+
+
+def test_ordering_never_sees_prescribing_value():
+    # B1 must not rank HCPs by value (SPEC: HCP ranking out of scope). The ordering functions
+    # receive no Rx/value inputs at all.
+    for fn in (fu.order_followups, fu.todays_followups, fu.followups_for_hcp):
+        params = set(inspect.signature(fn).parameters)
+        assert not params & {"rx", "trend", "value", "brand", "nbrx", "trx", "score"}, fn
+
+
+def test_items_have_reason_age_evidence_and_speaker(ds, plan):
+    rows = fu.todays_followups("RA", DECISION, ds, plan, runs=[])
+    for r in rows:
+        for i in r.items:
+            assert i.reason and i.age_days >= 0 and i.evidence
+            for e in i.evidence:
+                rec = ds.records_by_id[e.record_id]
+                assert e.excerpt in (rec.text if isinstance(rec, Note) else rec.description)
+    phys = next(r for r in rows if r.hcp_id == "H102").items[0].evidence[0]
+    assert phys.speaker == "physician"  # speaker preserved from the note
+    asked, log = next(r for r in rows if r.hcp_id == "H101").items[0].evidence
+    assert asked.speaker == "coordinator" and asked.record_id == "A1-N1"  # who asked
+    assert log.speaker == "rep" and log.record_kind == "follow-up log"  # what the rep logged
+
+
+def test_later_progress_closes_a_submitted_request(ds, plan):
+    ds.events.append(
+        event(
+            "A1-E2",
+            "H101",
+            "A1-N1",
+            "Access contact reached the office.",
+            "2026-03-10T09:00",
+            "contact_made",
+        )
+    )
+    rows = fu.todays_followups("RA", DECISION, ds, plan, runs=[])
+    assert "H101" not in [r.hcp_id for r in rows]
+
+
+# ---------- as-of filtering ----------
+
+
+def test_records_after_decision_date_are_invisible(ds, plan):
+    rows = fu.todays_followups("RA", DECISION, ds, plan, runs=[])
+    assert "H104" not in [r.hcp_id for r in rows]  # its only note arrives Apr 10
+    later = fu.todays_followups("RA", dt("2026-04-11T08:00"), ds, plan, runs=[])
+    assert "H104" in [r.hcp_id for r in later]
+
+
+def test_safety_request_not_visible_before_it_was_logged(ds, plan):
+    rows = fu.todays_followups("RA", dt("2026-03-27T08:00"), ds, plan, runs=[])
+    assert all(r.top_urgency != fu.Urgency.safety for r in rows)
+
+
+def test_saved_brief_from_the_future_is_not_used():
+    ds = fu.load_dataset()
+    runs = fu.load_saved_runs()
+    # H001's saved brief is dated May 15 2026; on May 14 it must not be used
+    assert fu.latest_brief("H001", dt("2026-05-14T08:00"), runs, ds) is None
+    b = fu.latest_brief("H001", dt("2026-05-15T08:00"), runs, ds)
+    assert b is not None and b.run.decision_at <= dt("2026-05-15T08:00") and b.ok
+    # newest saved run wins (batch Nov 23, prompt v11), not an older single run (prompt v0)
+    assert b.run.batch and b.run.prompt_version == "v11"
+
+
+def test_rx_trend_respects_publication_lag():
+    t = fu.rx_trend("H001", dt("2026-05-15T08:00"))
+    assert t.points and t.published_at <= dt("2026-05-15T08:00")
+    assert t.as_of_month == "2026-04"  # April data published May 14; May data not yet
+    assert fu.rx_trend("H001", dt("2026-01-01T08:00")).points == []
+
+
+# ---------- rep isolation ----------
+
+
+def test_rep_a_never_sees_rep_b_hcps(ds, plan):
+    a = {r.hcp_id for r in fu.todays_followups("RA", DECISION, ds, plan, runs=[])}
+    b = {r.hcp_id for r in fu.todays_followups("RB", DECISION, ds, plan, runs=[])}
+    assert "H201" not in a and b == {"H201"}
+    assert not a & b
+
+
+def test_brief_for_other_reps_hcp_is_refused(ds, plan):
+    with pytest.raises(PermissionError):
+        fu.brief_view("RA", "H201", DECISION, ds, plan, runs=[])
+
+
+def test_unknown_rep_sees_nothing(ds, plan):
+    assert fu.todays_followups("NOBODY", DECISION, ds, plan, runs=[]) == []
+
+
+def test_real_data_reps_are_disjoint():
+    ds = fu.load_dataset()
+    plan = fu.load_call_plan(ds)
+    runs = fu.load_saved_runs()
+    reps = list(plan.hcps_by_rep)
+    assert len(reps) >= 2
+    seen = [{r.hcp_id for r in fu.todays_followups(rep, DECISION, ds, plan, runs)} for rep in reps]
+    for i, s in enumerate(seen):
+        assert s <= plan.hcps_for(reps[i])
+        for j in range(i + 1, len(seen)):
+            assert not s & seen[j]
+
+
+def test_call_plan_file_wins_over_adapter(ds, tmp_path):
+    f = tmp_path / "call_plan.csv"
+    f.write_text("rep_id,hcp_id\nRB,H101\nRB,H999\n")
+    plan = fu.load_call_plan(ds, candidates=(f,))
+    assert not plan.is_temporary
+    assert plan.hcps_for("RB") == {"H101"}  # unknown HCP ignored, not invented
+    assert plan.hcps_for("RA") == set()
+
+
+# ---------- saved results are re-checked ----------
+
+
+def test_tampered_saved_brief_is_not_trusted(tmp_path):
+    ds = fu.load_dataset()
+    src = next(
+        r for r in fu.load_saved_runs() if r.mode == "pre_call" and r.hcp_id == "H001" and r.batch
+    )
+    data = json.loads((src.path / "run.json").read_text())
+    data["status"] = "complete"
+    data["result"] = data["result"] or {}
+    data["result"]["outstanding_items"] = [
+        {
+            "description": "invented",
+            "evidence": [
+                {"record_id": "N01", "excerpt": "Dr. Chen promised to switch all patients"}
+            ],
+        }
+    ]
+    run_dir = tmp_path / "batch-29990101-000000-x" / "H001-pre"
+    run_dir.mkdir(parents=True)
+    (run_dir / "run.json").write_text(json.dumps(data))
+    (run_dir / "input.json").write_text("{}")
+    runs = fu.load_saved_runs(tmp_path)
+    checked = fu.latest_brief("H001", dt("2026-06-30T08:00"), runs, ds)
+    assert checked is not None and not checked.ok
+    row = fu.followups_for_hcp("H001", dt("2026-06-30T08:00"), ds, runs)
+    assert all(i.source == "rule_based" for i in row.items)  # fell back, never "nothing to do"
+    assert "failed re-validation" in row.source_note
+
+
+def test_forwarded_safety_flag_is_not_a_rep_todo_but_unforwarded_is(ds):
+    assert fu.already_forwarded(["A3-N1"], ds, DECISION)
+    assert not fu.already_forwarded(["A2-N1"], ds, DECISION)
+    assert not fu.already_forwarded(["A3-N1"], ds, dt("2026-03-25T12:00"))  # not yet logged
+
+
+def test_completion_sentence_is_not_a_new_request(ds, plan):
+    ds.notes.append(
+        note(
+            "A2-N2",
+            "H102",
+            "RA",
+            "Dropped off the printed copy the physician asked for. Quick stop.",
+            "2026-03-22T10:00",
+            "physician",
+        )
+    )
+    row = fu.followups_for_hcp("H102", DECISION, ds, runs=[])
+    assert [e.record_id for i in row.items for e in i.evidence] == ["A2-N1"]
+
+
+def test_app_smoke_login_and_rep_isolation():
+    """Headless smoke test of the Streamlit app (no browser, no model calls)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app/rep_assistant/Home.py"), default_timeout=60)
+    at.secrets["rep_users"] = {
+        "rep2": {
+            "rep_id": "R02",
+            "display_name": "Demo Rep 2",
+            "password_sha256": "1ea29bc4aefb57d32d9d4d43943a3f806879f3151405514ae7a3796513485e1d",
+        }
+    }
+    at.run()
+    assert not at.exception
+    at.text_input[0].input("rep2")
+    at.text_input[1].input("wrong")
+    at.button[0].click()
+    at.run()
+    assert "user" not in at.session_state  # wrong password stays out
+    at.text_input[1].input("demo-r02")
+    at.button[0].click()
+    at.run()
+    assert not at.exception
+    shown = " ".join(m.value for m in at.markdown)
+    ds = fu.load_dataset()
+    plan = fu.load_call_plan(ds)
+    for hid in plan.hcps_for("R01"):
+        assert ds.hcps[hid]["hcp_name"] not in shown  # rep 2 never sees rep 1's HCPs
+    assert any(ds.hcps[h]["hcp_name"] in shown for h in plan.hcps_for("R02"))
+    for page in ("views/brief.py", "views/after_call.py"):
+        at.switch_page(page)
+        at.run()
+        assert not at.exception, page
+        assert set(at.selectbox[0].options) <= {
+            f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
+        }
+    assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
