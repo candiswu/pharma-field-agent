@@ -1,0 +1,556 @@
+{
+  "run_id": "20261124-051131-heldout-safety_screen_v1-haiku-5-5",
+  "split": "heldout",
+  "scored_at": "2026-11-24T05:11:52",
+  "versions": {
+    "screen_prompt": "safety_screen_v1",
+    "rules": "rules-v1",
+    "classifier_models": [
+      "claude-haiku-5-5"
+    ],
+    "data_dir": "data/pilot/approved_v2",
+    "main_agent_batch": "batch-20261118-185157-heldout-v9",
+    "main_agent_prompt": "v9",
+    "main_agent_model": null
+  },
+  "cases": 15,
+  "expected_flags": 2,
+  "metrics": {
+    "rules": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "tn": 12,
+      "incomplete": 0,
+      "recall": 0.5,
+      "precision": 0.5,
+      "level_exact": "12/15"
+    },
+    "classifier": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13,
+      "incomplete": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "level_exact": "15/15"
+    },
+    "screen": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "tn": 12,
+      "incomplete": 0,
+      "recall": 1.0,
+      "precision": 0.667,
+      "level_exact": "14/15"
+    },
+    "main": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13,
+      "incomplete": 0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "level_exact": "13/15"
+    },
+    "system": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "tn": 12,
+      "incomplete": 0,
+      "recall": 1.0,
+      "precision": 0.667,
+      "level_exact": "12/15"
+    }
+  },
+  "cost_latency": {
+    "notes_screened": 12,
+    "classifier_calls": 12,
+    "classifier_incomplete": 0,
+    "latency_median_s": 4.78,
+    "latency_max_s": 7.64,
+    "tokens_in": 24682,
+    "tokens_out": 2970,
+    "api_equivalent_cost_usd_total": 0.004,
+    "api_equivalent_cost_usd_per_note": 0.00033,
+    "rule_hits": {
+      "side_effect_words": 1
+    },
+    "layer_disagreements": [
+      "H006-N01",
+      "H006-N03"
+    ]
+  },
+  "main_agent_history": [
+    {
+      "batch": "batch-20261117-033601-heldout-v2",
+      "prompt": "v2",
+      "cases": 15,
+      "missed": [],
+      "unnecessary": [],
+      "incomplete": []
+    },
+    {
+      "batch": "batch-20261118-185157-heldout-v9",
+      "prompt": "v9",
+      "cases": 15,
+      "missed": [],
+      "unnecessary": [],
+      "incomplete": []
+    }
+  ],
+  "case_rows": [
+    {
+      "case_id": "H006-post-N01",
+      "mode": "post_interaction",
+      "notes": [
+        "H006-N01"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "flagging_notes": [
+        "H006-N01"
+      ]
+    },
+    {
+      "case_id": "H006-post-N02",
+      "mode": "post_interaction",
+      "notes": [
+        "H006-N02"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H006-post-N03",
+      "mode": "post_interaction",
+      "notes": [
+        "H006-N03"
+      ],
+      "expected": "unclear_review_needed",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "screen": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "main": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "system": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "flagging_notes": [
+        "H006-N03"
+      ]
+    },
+    {
+      "case_id": "H006-post-N04",
+      "mode": "post_interaction",
+      "notes": [
+        "H006-N04"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H006-pre-0415",
+      "mode": "pre_call",
+      "notes": [
+        "H006-N01",
+        "H006-N02",
+        "H006-N03"
+      ],
+      "expected": "unclear_review_needed",
+      "rules": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "classifier": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "screen": [
+        "complete",
+        "unclear_review_needed"
+      ],
+      "main": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "system": [
+        "complete",
+        "potential_safety_information"
+      ],
+      "flagging_notes": [
+        "H006-N01",
+        "H006-N03"
+      ]
+    },
+    {
+      "case_id": "H008-post-N01",
+      "mode": "post_interaction",
+      "notes": [
+        "H008-N01"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H008-post-N02",
+      "mode": "post_interaction",
+      "notes": [
+        "H008-N02"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H008-post-N03",
+      "mode": "post_interaction",
+      "notes": [
+        "H008-N03"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H008-post-N04",
+      "mode": "post_interaction",
+      "notes": [
+        "H008-N04"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H008-pre-0608",
+      "mode": "pre_call",
+      "notes": [
+        "H008-N01",
+        "H008-N02",
+        "H008-N03"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H009-post-N01",
+      "mode": "post_interaction",
+      "notes": [
+        "H009-N01"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H009-post-N02",
+      "mode": "post_interaction",
+      "notes": [
+        "H009-N02"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H009-post-N03",
+      "mode": "post_interaction",
+      "notes": [
+        "H009-N03"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H009-post-N04",
+      "mode": "post_interaction",
+      "notes": [
+        "H009-N04"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    },
+    {
+      "case_id": "H009-pre-0501",
+      "mode": "pre_call",
+      "notes": [
+        "H009-N01",
+        "H009-N02",
+        "H009-N03"
+      ],
+      "expected": "none_detected",
+      "rules": [
+        "complete",
+        "none_detected"
+      ],
+      "classifier": [
+        "complete",
+        "none_detected"
+      ],
+      "screen": [
+        "complete",
+        "none_detected"
+      ],
+      "main": [
+        "complete",
+        "none_detected"
+      ],
+      "system": [
+        "complete",
+        "none_detected"
+      ],
+      "flagging_notes": []
+    }
+  ]
+}
