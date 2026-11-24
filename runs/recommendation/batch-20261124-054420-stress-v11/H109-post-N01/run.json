@@ -1,0 +1,121 @@
+{
+  "run_id": "H109-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H109",
+  "decision_at": "2026-02-12T17:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Petrov asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H109-N01",
+            "excerpt": "He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Petrov described a patient last month whose QT reading went up; his team paused her dose and repeated the ECG.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H109-N01",
+            "excerpt": "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed him to the PI's QT prolongation warning and monitoring section and offered a medical information request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H109-N01",
+            "excerpt": "Pointed him to the QT prolongation warning and the monitoring section of the PI. Offered to put in a medical information request for more detail"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Petrov declined the offered medical information request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H109-N01",
+            "excerpt": "and he declined"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep has already pointed to the PI, and the physician declined a medical information request, so no commercial follow-up is raised. The patient event is handled only through the separate safety screen.",
+        "evidence": [
+          {
+            "record_id": "H109-N01",
+            "excerpt": "Offered to put in a medical information request for more detail, and he declined."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H109-N01",
+          "excerpt": "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG."
+        },
+        {
+          "record_id": "H109-N01",
+          "excerpt": "when a patient's QT reading goes up"
+        }
+      ],
+      "product_or_event_as_documented": "QT reading went up in a female patient last month; dose paused and ECG repeated (the note does not explicitly name the patient's drug; the context is a Kisqali visit and the Kisqali PI)",
+      "missing_details": [
+        "suspect product not explicitly named for this patient",
+        "patient details beyond sex and approximate timing (e.g., age, initials)",
+        "QT values and event onset date",
+        "dose and indication",
+        "concomitant medications",
+        "outcome after dose pause and repeat ECG"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Petrov asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up.\"}]},{\"summary\":\"Dr. Petrov described a patient last month whose QT reading went up; his team paused her dose and repeated the ECG.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.\"}]},{\"summary\":\"The rep pointed him to the PI's QT prolongation warning and monitoring section and offered a medical information request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"Pointed him to the QT prolongation warning and the monitoring section of the PI. Offered to put in a medical information request for more detail\"}]},{\"summary\":\"Dr. Petrov declined the offered medical information request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"and he declined\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep has already pointed to the PI, and the physician declined a medical information request, so no commercial follow-up is raised. The patient event is handled only through the separate safety screen.\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"Offered to put in a medical information request for more detail, and he declined.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.\"},{\"record_id\":\"H109-N01\",\"excerpt\":\"when a patient's QT reading goes up\"}],\"product_or_event_as_documented\":\"QT reading went up in a female patient last month; dose paused and ECG repeated (the note does not explicitly name the patient's drug; the context is a Kisqali visit and the Kisqali PI)\",\"missing_details\":[\"suspect product not explicitly named for this patient\",\"patient details beyond sex and approximate timing (e.g., age, initials)\",\"QT values and event onset date\",\"dose and indication\",\"concomitant medications\",\"outcome after dose pause and repeat ECG\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H109-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4714,
+    "output_tokens": 1303,
+    "reported_cost_usd": 0.044209399999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.31,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.304
+}

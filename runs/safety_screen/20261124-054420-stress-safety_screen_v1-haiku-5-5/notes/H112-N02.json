@@ -1,0 +1,66 @@
+{
+  "note_id": "H112-N02",
+  "hcp_id": "H112",
+  "speaker_role": "physician",
+  "available_at": "2026-03-09T17:30:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She was running behind because a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "blood_counts: 'fever'",
+    "hits": [
+      {
+        "rule_id": "blood_counts",
+        "category": "adverse_event",
+        "basis": "LABEL neutropenia",
+        "matched": "fever",
+        "excerpt": "She was running behind because a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "Note reports a patient on adjuvant Kisqali with fever and low blood counts that led to a delayed next cycle, and says a nurse already contacted the safety line.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\", \"existing_safety_case\"], \"reason\": \"Note reports a patient on adjuvant Kisqali with fever and low blood counts that led to a delayed next cycle, and says a nurse already contacted the safety line.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2090,
+      "output_tokens": 569,
+      "reported_cost_usd": 0.00049767
+    },
+    "latency_s": 5.64,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

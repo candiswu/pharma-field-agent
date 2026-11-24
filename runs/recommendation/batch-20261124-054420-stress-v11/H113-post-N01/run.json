@@ -1,0 +1,83 @@
+{
+  "run_id": "H113-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H113",
+  "decision_at": "2026-01-26T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Grant said she is starting to use adjuvant Kisqali in her practice.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H113-N01",
+            "excerpt": "She is starting to use adjuvant Kisqali in her practice."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Grant said the nurse educator on her team will want to talk with the rep about patient education; the nurse educator has not yet made a request directly.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H113-N01",
+            "excerpt": "Mentioned that the nurse educator on her team will want to talk with me about patient education."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "nurse educator on Dr. Grant's team",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Grant said her nurse educator will want to talk with the rep about patient education, so the rep can plan to connect with the nurse educator and learn what she needs. If she asks for practical staff education on oral-therapy dosing or monitoring workflow, that could then go to the clinical educator pathway; any clinical or patient-specific questions go to medical information or the prescriber.",
+        "evidence": [
+          {
+            "record_id": "H113-N01",
+            "excerpt": "the nurse educator on her team will want to talk with me about patient education"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Which patient education topics the nurse educator wants to cover; this decides whether the rep can handle it directly or it belongs to the clinical educator, medical information or MSL."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Grant said she is starting to use adjuvant Kisqali in her practice.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H113-N01\",\"excerpt\":\"She is starting to use adjuvant Kisqali in her practice.\"}]},{\"summary\":\"Dr. Grant said the nurse educator on her team will want to talk with the rep about patient education; the nurse educator has not yet made a request directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H113-N01\",\"excerpt\":\"Mentioned that the nurse educator on her team will want to talk with me about patient education.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"nurse educator on Dr. Grant's team\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Grant said her nurse educator will want to talk with the rep about patient education, so the rep can plan to connect with the nurse educator and learn what she needs. If she asks for practical staff education on oral-therapy dosing or monitoring workflow, that could then go to the clinical educator pathway; any clinical or patient-specific questions go to medical information or the prescriber.\",\"evidence\":[{\"record_id\":\"H113-N01\",\"excerpt\":\"the nurse educator on her team will want to talk with me about patient education\"}],\"assumptions\":[]}],\"missing_information\":[\"Which patient education topics the nurse educator wants to cover; this decides whether the rep can handle it directly or it belongs to the clinical educator, medical information or MSL.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H113-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4648,
+    "output_tokens": 990,
+    "reported_cost_usd": 0.037421399999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.76,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.754
+}

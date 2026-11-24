@@ -1,0 +1,109 @@
+{
+  "run_id": "H104-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H104",
+  "decision_at": "2026-02-24T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called Dr. Achebe's front desk and confirmed next month's appointment.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H104-N02",
+            "excerpt": "Called Dr. Achebe's front desk to confirm next month's appointment. Confirmed."
+          }
+        ]
+      },
+      {
+        "summary": "A front-desk staffer said a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H104-N02",
+            "excerpt": "a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali"
+          }
+        ]
+      },
+      {
+        "summary": "The front desk said it passed the patient's message to the nurse; the records do not show what the nurse or physician did next.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H104-N02",
+            "excerpt": "Front desk passed the message to the nurse."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The appointment is already confirmed, and the note raises no other commercial request. The patient report goes through the safety screen, not a proposed action.",
+        "evidence": [
+          {
+            "record_id": "H104-N02",
+            "excerpt": "Called Dr. Achebe's front desk to confirm next month's appointment. Confirmed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H104-N02",
+          "excerpt": "a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; dry cough and getting winded on the stairs since starting Kisqali (patient report relayed by front-desk staff)",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials)",
+        "Reporter name and contact details (the front-desk staffer is unnamed)",
+        "Kisqali start date, dose and indication as documented",
+        "Onset date and duration of symptoms",
+        "Severity, any evaluation or treatment, and outcome",
+        "Concomitant medications and relevant medical history",
+        "Whether the nurse or physician has assessed the patient"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called Dr. Achebe's front desk and confirmed next month's appointment.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"Called Dr. Achebe's front desk to confirm next month's appointment. Confirmed.\"}]},{\"summary\":\"A front-desk staffer said a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali\"}]},{\"summary\":\"The front desk said it passed the patient's message to the nurse; the records do not show what the nurse or physician did next.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"Front desk passed the message to the nurse.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The appointment is already confirmed, and the note raises no other commercial request. The patient report goes through the safety screen, not a proposed action.\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"Called Dr. Achebe's front desk to confirm next month's appointment. Confirmed.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali\"}],\"product_or_event_as_documented\":\"Kisqali; dry cough and getting winded on the stairs since starting Kisqali (patient report relayed by front-desk staff)\",\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials)\",\"Reporter name and contact details (the front-desk staffer is unnamed)\",\"Kisqali start date, dose and indication as documented\",\"Onset date and duration of symptoms\",\"Severity, any evaluation or treatment, and outcome\",\"Concomitant medications and relevant medical history\",\"Whether the nurse or physician has assessed the patient\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H104-N02",
+    "H104-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4845,
+    "output_tokens": 1309,
+    "reported_cost_usd": 0.0453774,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.965,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.963
+}

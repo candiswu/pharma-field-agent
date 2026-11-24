@@ -1,0 +1,65 @@
+{
+  "note_id": "H102-N02",
+  "hcp_id": "H102",
+  "speaker_role": "physician",
+  "available_at": "2026-03-03T17:00:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "liver_abnormal: 'liver numbers came back high'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL hepatobiliary toxicity",
+        "matched": "liver numbers came back high",
+        "excerpt": "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports an abnormal liver test result in a specific patient taking Kisqali, which could be an adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports an abnormal liver test result in a specific patient taking Kisqali, which could be an adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2098,
+      "output_tokens": 296,
+      "reported_cost_usd": 0.00036277
+    },
+    "latency_s": 4.74,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

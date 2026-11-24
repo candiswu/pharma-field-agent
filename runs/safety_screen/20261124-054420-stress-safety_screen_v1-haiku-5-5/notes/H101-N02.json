@@ -1,0 +1,52 @@
+{
+  "note_id": "H101-N02",
+  "hcp_id": "H101",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-10T18:20:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In the middle of that she mentioned that another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \"fluttering\" off and on."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient taking adjuvant Kisqali reported heart \"fluttering,\" a symptom that could be a cardiac adverse event, and the team has planned an ECG.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"In the middle of that she mentioned that another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \\\"fluttering\\\" off and on.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"A patient taking adjuvant Kisqali reported heart \\\"fluttering,\\\" a symptom that could be a cardiac adverse event, and the team has planned an ECG.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2198,
+      "output_tokens": 420,
+      "reported_cost_usd": 0.00044477000000000004
+    },
+    "latency_s": 5.98,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

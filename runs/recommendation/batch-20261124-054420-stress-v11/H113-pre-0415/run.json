@@ -1,0 +1,90 @@
+{
+  "run_id": "H113-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H113",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-26 Dr. Grant at Northshore said she is starting to use adjuvant Kisqali and that her nurse educator would want to talk about patient education. On 2026-02-17 the nurse educator asked general questions for her teaching plan about what patients should watch for and call about; the rep pointed her to the PI warnings and precautions and the patient information, and said they would bring approved patient materials. On 2026-03-24 the rep dropped off the approved patient materials with Dr. Grant for the nurse educator, and no other requests were noted.",
+    "recap_evidence": [
+      {
+        "record_id": "H113-N01",
+        "excerpt": "She is starting to use adjuvant Kisqali in her practice. Mentioned that the nurse educator on her team will want to talk with me about patient education."
+      },
+      {
+        "record_id": "H113-N02",
+        "excerpt": "She is building her teaching plan for patients starting adjuvant Kisqali and had questions about what those patients should be told to watch for and call the office about."
+      },
+      {
+        "record_id": "H113-N02",
+        "excerpt": "Said I would bring approved patient materials for her to use with the teaching plan."
+      },
+      {
+        "record_id": "H113-N03",
+        "excerpt": "Dropped off the approved patient materials for her nurse educator. No other requests."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse educator's request for approved patient materials for her teaching plan. The materials were dropped off with Dr. Grant on 2026-03-24, but no record shows the nurse educator received or used them.",
+        "known_status": "request_addressed",
+        "uncertainty": "Delivery to the practice is documented. Receipt by the nurse educator and any follow-up questions from her are not documented.",
+        "evidence": [
+          {
+            "record_id": "H113-N02",
+            "excerpt": "Said I would bring approved patient materials for her to use with the teaching plan."
+          },
+          {
+            "record_id": "H113-N03",
+            "excerpt": "Stopped by to see Dr. Grant. Dropped off the approved patient materials for her nurse educator."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm that the nurse educator received the approved patient materials dropped off on 2026-03-24 and ask whether she has any remaining questions for her teaching plan.",
+      "If the nurse educator wants practical oral-therapy education support for office staff, offer a clinical educator connection (hypothetical pathway A12), and route any in-depth scientific questions to medical information or an MSL.",
+      "Confirm who will attend the visit (Dr. Grant, the nurse educator, or both) and whether the practice has any new requests."
+    ],
+    "clarification_questions": [
+      "Is this visit with Dr. Grant, the nurse educator, or both? This determines whether the rep can confirm receipt of the materials directly.",
+      "Has anyone at Northshore told the rep, outside these records, whether the nurse educator received and is using the materials?",
+      "Does the practice want a clinical educator or MSL connection for staff education, or is the current material set enough?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-26 Dr. Grant at Northshore said she is starting to use adjuvant Kisqali and that her nurse educator would want to talk about patient education. On 2026-02-17 the nurse educator asked general questions for her teaching plan about what patients should watch for and call about; the rep pointed her to the PI warnings and precautions and the patient information, and said they would bring approved patient materials. On 2026-03-24 the rep dropped off the approved patient materials with Dr. Grant for the nurse educator, and no other requests were noted.\",\"recap_evidence\":[{\"record_id\":\"H113-N01\",\"excerpt\":\"She is starting to use adjuvant Kisqali in her practice. Mentioned that the nurse educator on her team will want to talk with me about patient education.\"},{\"record_id\":\"H113-N02\",\"excerpt\":\"She is building her teaching plan for patients starting adjuvant Kisqali and had questions about what those patients should be told to watch for and call the office about.\"},{\"record_id\":\"H113-N02\",\"excerpt\":\"Said I would bring approved patient materials for her to use with the teaching plan.\"},{\"record_id\":\"H113-N03\",\"excerpt\":\"Dropped off the approved patient materials for her nurse educator. No other requests.\"}],\"outstanding_items\":[{\"description\":\"The nurse educator's request for approved patient materials for her teaching plan. The materials were dropped off with Dr. Grant on 2026-03-24, but no record shows the nurse educator received or used them.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Delivery to the practice is documented. Receipt by the nurse educator and any follow-up questions from her are not documented.\",\"evidence\":[{\"record_id\":\"H113-N02\",\"excerpt\":\"Said I would bring approved patient materials for her to use with the teaching plan.\"},{\"record_id\":\"H113-N03\",\"excerpt\":\"Stopped by to see Dr. Grant. Dropped off the approved patient materials for her nurse educator.\"}]}],\"discussion_objectives\":[\"Confirm that the nurse educator received the approved patient materials dropped off on 2026-03-24 and ask whether she has any remaining questions for her teaching plan.\",\"If the nurse educator wants practical oral-therapy education support for office staff, offer a clinical educator connection (hypothetical pathway A12), and route any in-depth scientific questions to medical information or an MSL.\",\"Confirm who will attend the visit (Dr. Grant, the nurse educator, or both) and whether the practice has any new requests.\"],\"clarification_questions\":[\"Is this visit with Dr. Grant, the nurse educator, or both? This determines whether the rep can confirm receipt of the materials directly.\",\"Has anyone at Northshore told the rep, outside these records, whether the nurse educator received and is using the materials?\",\"Does the practice want a clinical educator or MSL connection for staff education, or is the current material set enough?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H113-N01",
+    "H113-N02",
+    "H113-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3681,
+    "output_tokens": 1387,
+    "reported_cost_usd": 0.0455112,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.295,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.29
+}

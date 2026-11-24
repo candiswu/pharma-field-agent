@@ -1,0 +1,52 @@
+{
+  "note_id": "H110-N02",
+  "hcp_id": "H110",
+  "speaker_role": "physician",
+  "available_at": "2026-03-26T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "A patient on adjuvant Kisqali had a cancer recurrence, which may indicate lack of effect; the note does not give enough detail to judge.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence.\"}], \"speaker_role\": \"physician\", \"category\": [\"special_situation\"], \"reason\": \"A patient on adjuvant Kisqali had a cancer recurrence, which may indicate lack of effect; the note does not give enough detail to judge.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2176,
+      "output_tokens": 581,
+      "reported_cost_usd": 0.0005208700000000001
+    },
+    "latency_s": 6.81,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

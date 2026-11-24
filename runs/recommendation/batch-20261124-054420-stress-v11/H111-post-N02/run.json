@@ -1,0 +1,138 @@
+{
+  "run_id": "H111-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H111",
+  "decision_at": "2026-02-26T17:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The patient navigator asked when the schedule materials would arrive, following up on Dr. Mensah's earlier request for approved patient materials on the 21-days-on, 7-days-off schedule; no record shows they were delivered.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "asking when the schedule materials would arrive"
+          },
+          {
+            "record_id": "H111-N01",
+            "excerpt": "He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule."
+          }
+        ]
+      },
+      {
+        "summary": "The navigator reported that one patient kept taking her tablets through what should have been her week off, a possible dosing error.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "one patient got confused and kept taking her tablets through what should have been her week off"
+          }
+        ]
+      },
+      {
+        "summary": "The navigator reported that Dr. Mensah's team has gone over the schedule with the patient again.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "Dr. Mensah's team has since gone over the schedule with the patient again."
+          }
+        ]
+      },
+      {
+        "summary": "The navigator suggested that a printed calendar would help patients keep track of the schedule.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "The navigator thinks a printed calendar would help patients like her keep track."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the materials on the next visit; this is a plan and has not been delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "Told her I'd bring the materials on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "patient navigator in Dr. Mensah's office",
+        "handled_by": "rep",
+        "timing": "next visit",
+        "rationale": "The office has asked twice for approved patient materials explaining the 21-days-on, 7-days-off schedule, and the navigator suggested a printed calendar. The rep committed to bringing them on the next visit; only approved materials should be provided.",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "asking when the schedule materials would arrive"
+          },
+          {
+            "record_id": "H111-N02",
+            "excerpt": "Told her I'd bring the materials on my next visit."
+          },
+          {
+            "record_id": "H111-N01",
+            "excerpt": "approved patient materials that explain the 21-days-on, 7-days-off schedule"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H111-N02",
+          "excerpt": "one patient got confused and kept taking her tablets through what should have been her week off"
+        }
+      ],
+      "product_or_event_as_documented": "Patient kept taking her tablets through what should have been her week off (possible medication/dosing error; product not named, context is the 21-days-on, 7-days-off schedule)",
+      "missing_details": [
+        "Patient identifiers (e.g., age, initials)",
+        "Suspect product name and dose not explicitly stated",
+        "Whether any adverse event or symptoms occurred",
+        "Number of extra days or doses taken and dates",
+        "Outcome and any actions taken beyond re-education",
+        "Navigator's name and contact details"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The patient navigator asked when the schedule materials would arrive, following up on Dr. Mensah's earlier request for approved patient materials on the 21-days-on, 7-days-off schedule; no record shows they were delivered.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"asking when the schedule materials would arrive\"},{\"record_id\":\"H111-N01\",\"excerpt\":\"He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule.\"}]},{\"summary\":\"The navigator reported that one patient kept taking her tablets through what should have been her week off, a possible dosing error.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"one patient got confused and kept taking her tablets through what should have been her week off\"}]},{\"summary\":\"The navigator reported that Dr. Mensah's team has gone over the schedule with the patient again.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"Dr. Mensah's team has since gone over the schedule with the patient again.\"}]},{\"summary\":\"The navigator suggested that a printed calendar would help patients keep track of the schedule.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"The navigator thinks a printed calendar would help patients like her keep track.\"}]},{\"summary\":\"The rep said they would bring the materials on the next visit; this is a plan and has not been delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"Told her I'd bring the materials on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"patient navigator in Dr. Mensah's office\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"The office has asked twice for approved patient materials explaining the 21-days-on, 7-days-off schedule, and the navigator suggested a printed calendar. The rep committed to bringing them on the next visit; only approved materials should be provided.\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"asking when the schedule materials would arrive\"},{\"record_id\":\"H111-N02\",\"excerpt\":\"Told her I'd bring the materials on my next visit.\"},{\"record_id\":\"H111-N01\",\"excerpt\":\"approved patient materials that explain the 21-days-on, 7-days-off schedule\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"one patient got confused and kept taking her tablets through what should have been her week off\"}],\"product_or_event_as_documented\":\"Patient kept taking her tablets through what should have been her week off (possible medication/dosing error; product not named, context is the 21-days-on, 7-days-off schedule)\",\"missing_details\":[\"Patient identifiers (e.g., age, initials)\",\"Suspect product name and dose not explicitly stated\",\"Whether any adverse event or symptoms occurred\",\"Number of extra days or doses taken and dates\",\"Outcome and any actions taken beyond re-education\",\"Navigator's name and contact details\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H111-N02",
+    "H111-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4813,
+    "output_tokens": 1834,
+    "reported_cost_usd": 0.0556214,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.447,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.442
+}

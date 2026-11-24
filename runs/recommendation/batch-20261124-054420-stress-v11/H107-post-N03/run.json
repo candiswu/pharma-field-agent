@@ -1,0 +1,111 @@
+{
+  "run_id": "H107-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H107",
+  "decision_at": "2026-05-04T18:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Odum said the patient whose rash was previously reported has cleared up and is back on Kisqali, which is follow-up information on an already-forwarded safety report.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H107-N03",
+            "excerpt": "the patient with the rash from February has cleared up and is back on Kisqali"
+          },
+          {
+            "record_id": "H107-E01",
+            "excerpt": "Forwarded Dr. Odum's February 9 report of a patient's rash with blistering to the designated safety review route."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were raised during the quick stop.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H107-N03",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no commercial request, question or logistics item. The safety follow-up is handled only in the safety result.",
+        "evidence": [
+          {
+            "record_id": "H107-N03",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H107-N03",
+          "excerpt": "the patient with the rash from February has cleared up and is back on Kisqali"
+        },
+        {
+          "record_id": "H107-N01",
+          "excerpt": "a patient on adjuvant Kisqali developed a rash with some blistering on her arms"
+        },
+        {
+          "record_id": "H107-E01",
+          "excerpt": "Forwarded Dr. Odum's February 9 report of a patient's rash with blistering to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); rash with some blistering on the arms, now reported as cleared up, with the patient back on Kisqali",
+      "missing_details": [
+        "identifiable patient details (e.g., age or initials)",
+        "date the rash resolved and date Kisqali was restarted",
+        "dermatology findings or diagnosis",
+        "whether the dose changed on restart",
+        "any treatment given for the rash"
+      ],
+      "proposed_pathway": "Already forwarded to drug safety on 2026-02-09 (H107-E01), and drug safety owns the case. Do not re-forward the original report. Pass on only the new follow-up information, that the rash has cleared up and the patient is back on Kisqali, to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4).",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Odum said the patient whose rash was previously reported has cleared up and is back on Kisqali, which is follow-up information on an already-forwarded safety report.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H107-N03\",\"excerpt\":\"the patient with the rash from February has cleared up and is back on Kisqali\"},{\"record_id\":\"H107-E01\",\"excerpt\":\"Forwarded Dr. Odum's February 9 report of a patient's rash with blistering to the designated safety review route.\"}]},{\"summary\":\"The rep recorded that no requests were raised during the quick stop.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H107-N03\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no commercial request, question or logistics item. The safety follow-up is handled only in the safety result.\",\"evidence\":[{\"record_id\":\"H107-N03\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H107-N03\",\"excerpt\":\"the patient with the rash from February has cleared up and is back on Kisqali\"},{\"record_id\":\"H107-N01\",\"excerpt\":\"a patient on adjuvant Kisqali developed a rash with some blistering on her arms\"},{\"record_id\":\"H107-E01\",\"excerpt\":\"Forwarded Dr. Odum's February 9 report of a patient's rash with blistering to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); rash with some blistering on the arms, now reported as cleared up, with the patient back on Kisqali\",\"missing_details\":[\"identifiable patient details (e.g., age or initials)\",\"date the rash resolved and date Kisqali was restarted\",\"dermatology findings or diagnosis\",\"whether the dose changed on restart\",\"any treatment given for the rash\"],\"proposed_pathway\":\"Already forwarded to drug safety on 2026-02-09 (H107-E01), and drug safety owns the case. Do not re-forward the original report. Pass on only the new follow-up information, that the rash has cleared up and the patient is back on Kisqali, to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4).\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H107-N03",
+    "H107-N01",
+    "H107-N02",
+    "H107-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4978,
+    "output_tokens": 1184,
+    "reported_cost_usd": 0.0439414,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.058,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.055
+}

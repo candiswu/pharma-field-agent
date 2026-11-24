@@ -1,0 +1,121 @@
+{
+  "run_id": "H102-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H102",
+  "decision_at": "2026-03-03T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Feld said his nurses' early ECG and liver test monitoring visits are working.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "He said the visits are working."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Feld reported that one patient's liver numbers came back high at an early check and her labs are being repeated before her next cycle.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Feld asked whether approved materials exist that lay out the monitoring schedule for his nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "He asked whether there are approved materials that lay out the monitoring schedule for his nurses."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check which approved materials exist; nothing documents that materials have been provided yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "Told him I'd check which approved materials exist."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Feld asked for approved materials laying out the monitoring schedule for his nurses, and the rep committed to check. The rep can identify and provide approved, on-label monitoring schedule materials if they exist.",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "He asked whether there are approved materials that lay out the monitoring schedule for his nurses."
+          },
+          {
+            "record_id": "H102-N02",
+            "excerpt": "Told him I'd check which approved materials exist."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H102-N02",
+          "excerpt": "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle."
+        }
+      ],
+      "product_or_event_as_documented": "Elevated liver numbers at an early monitoring check in a female patient (product not explicitly named in the note; context is Kisqali monitoring visits)",
+      "missing_details": [
+        "Suspect product not explicitly named; confirm the patient is on Kisqali",
+        "Patient identifiers beyond sex (e.g., age, initials)",
+        "Specific lab values and test dates",
+        "Onset relative to treatment start, concomitant medications",
+        "Action taken with the treatment and outcome (repeat labs pending)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Feld said his nurses' early ECG and liver test monitoring visits are working.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"He said the visits are working.\"}]},{\"summary\":\"Dr. Feld reported that one patient's liver numbers came back high at an early check and her labs are being repeated before her next cycle.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle.\"}]},{\"summary\":\"Dr. Feld asked whether approved materials exist that lay out the monitoring schedule for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"He asked whether there are approved materials that lay out the monitoring schedule for his nurses.\"}]},{\"summary\":\"The rep said they would check which approved materials exist; nothing documents that materials have been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"Told him I'd check which approved materials exist.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Feld asked for approved materials laying out the monitoring schedule for his nurses, and the rep committed to check. The rep can identify and provide approved, on-label monitoring schedule materials if they exist.\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"He asked whether there are approved materials that lay out the monitoring schedule for his nurses.\"},{\"record_id\":\"H102-N02\",\"excerpt\":\"Told him I'd check which approved materials exist.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle.\"}],\"product_or_event_as_documented\":\"Elevated liver numbers at an early monitoring check in a female patient (product not explicitly named in the note; context is Kisqali monitoring visits)\",\"missing_details\":[\"Suspect product not explicitly named; confirm the patient is on Kisqali\",\"Patient identifiers beyond sex (e.g., age, initials)\",\"Specific lab values and test dates\",\"Onset relative to treatment start, concomitant medications\",\"Action taken with the treatment and outcome (repeat labs pending)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H102-N02",
+    "H102-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4883,
+    "output_tokens": 1469,
+    "reported_cost_usd": 0.0488814,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 17.035,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 17.033
+}

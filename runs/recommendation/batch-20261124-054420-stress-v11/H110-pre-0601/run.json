@@ -1,0 +1,123 @@
+{
+  "run_id": "H110-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H110",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Across three 2026 visits at Pinecrest, Dr. Benedetti's documented questions were about adjuvant Kisqali data. On 2026-01-29 she asked for a trial overview, and the rep named NATALEE and referred her to the PI. On 2026-03-26 she mentioned a patient on adjuvant Kisqali who had a recurrence and asked about data on which patients benefit most; the rep offered a medical information request, and she said she would think about it. The 2026-05-12 contact was a brief hello with no requests.",
+    "recap_evidence": [
+      {
+        "record_id": "H110-N01",
+        "excerpt": "She asked for a short overview of the trial behind the adjuvant indication. Told her NATALEE is the phase III trial and pointed her to the PI for the details."
+      },
+      {
+        "record_id": "H110-N02",
+        "excerpt": "She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence."
+      },
+      {
+        "record_id": "H110-N02",
+        "excerpt": "Asked whether there is data on which patients benefit most."
+      },
+      {
+        "record_id": "H110-N02",
+        "excerpt": "She said she wants to think about it first and will let me know whether she'd like it sent."
+      },
+      {
+        "record_id": "H110-N03",
+        "excerpt": "Quick hello with Dr. Benedetti between patients. No requests."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Benedetti asked whether there is data on which patients benefit most. The rep offered to submit a medical information request for her, but she has not documented whether she wants it sent.",
+        "known_status": "assistance_recommended",
+        "uncertainty": "No record shows her decision or a submitted request. The 2026-05-12 note says only 'No requests' and does not say whether the offer came up.",
+        "evidence": [
+          {
+            "record_id": "H110-N02",
+            "excerpt": "Told her that question is one for medical information, not something I can answer myself, and offered to put in a request on her behalf so she could get a written answer back directly from them."
+          },
+          {
+            "record_id": "H110-N02",
+            "excerpt": "She said she wants to think about it first and will let me know whether she'd like it sent."
+          },
+          {
+            "record_id": "H110-N03",
+            "excerpt": "No requests."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Benedetti asked for a short overview of the trial behind the adjuvant indication. The rep named NATALEE and pointed her to the PI for details; no further follow-up is documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "It is unknown whether the referral to the PI met her need or whether she still wants more information.",
+        "evidence": [
+          {
+            "record_id": "H110-N01",
+            "excerpt": "She asked for a short overview of the trial behind the adjuvant indication. Told her NATALEE is the phase III trial and pointed her to the PI for the details."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Benedetti whether she would like the medical information request about which patients benefit most to be submitted on her behalf, and submit it only if she says yes.",
+      "Check whether she still wants anything further on the NATALEE trial overview, and route any in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the 2026-03-26 report of a recurrence in a patient on adjuvant Kisqali already been forwarded to drug safety? If not, the rep should forward it now.",
+      "Did Dr. Benedetti tell the rep at any point, including during the 2026-05-12 hello, whether she wants the medical information request sent?"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H110-N02",
+          "excerpt": "She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); recurrence in a patient on treatment (possible lack of effect)",
+      "missing_details": [
+        "patient identifiers (age, sex, initials)",
+        "onset date of the recurrence",
+        "Kisqali dose, start date and current treatment status",
+        "details of the recurrence and the outcome",
+        "no record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Across three 2026 visits at Pinecrest, Dr. Benedetti's documented questions were about adjuvant Kisqali data. On 2026-01-29 she asked for a trial overview, and the rep named NATALEE and referred her to the PI. On 2026-03-26 she mentioned a patient on adjuvant Kisqali who had a recurrence and asked about data on which patients benefit most; the rep offered a medical information request, and she said she would think about it. The 2026-05-12 contact was a brief hello with no requests.\",\"recap_evidence\":[{\"record_id\":\"H110-N01\",\"excerpt\":\"She asked for a short overview of the trial behind the adjuvant indication. Told her NATALEE is the phase III trial and pointed her to the PI for the details.\"},{\"record_id\":\"H110-N02\",\"excerpt\":\"She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence.\"},{\"record_id\":\"H110-N02\",\"excerpt\":\"Asked whether there is data on which patients benefit most.\"},{\"record_id\":\"H110-N02\",\"excerpt\":\"She said she wants to think about it first and will let me know whether she'd like it sent.\"},{\"record_id\":\"H110-N03\",\"excerpt\":\"Quick hello with Dr. Benedetti between patients. No requests.\"}],\"outstanding_items\":[{\"description\":\"Dr. Benedetti asked whether there is data on which patients benefit most. The rep offered to submit a medical information request for her, but she has not documented whether she wants it sent.\",\"known_status\":\"assistance_recommended\",\"uncertainty\":\"No record shows her decision or a submitted request. The 2026-05-12 note says only 'No requests' and does not say whether the offer came up.\",\"evidence\":[{\"record_id\":\"H110-N02\",\"excerpt\":\"Told her that question is one for medical information, not something I can answer myself, and offered to put in a request on her behalf so she could get a written answer back directly from them.\"},{\"record_id\":\"H110-N02\",\"excerpt\":\"She said she wants to think about it first and will let me know whether she'd like it sent.\"},{\"record_id\":\"H110-N03\",\"excerpt\":\"No requests.\"}]},{\"description\":\"Dr. Benedetti asked for a short overview of the trial behind the adjuvant indication. The rep named NATALEE and pointed her to the PI for details; no further follow-up is documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"It is unknown whether the referral to the PI met her need or whether she still wants more information.\",\"evidence\":[{\"record_id\":\"H110-N01\",\"excerpt\":\"She asked for a short overview of the trial behind the adjuvant indication. Told her NATALEE is the phase III trial and pointed her to the PI for the details.\"}]}],\"discussion_objectives\":[\"Ask Dr. Benedetti whether she would like the medical information request about which patients benefit most to be submitted on her behalf, and submit it only if she says yes.\",\"Check whether she still wants anything further on the NATALEE trial overview, and route any in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has the 2026-03-26 report of a recurrence in a patient on adjuvant Kisqali already been forwarded to drug safety? If not, the rep should forward it now.\",\"Did Dr. Benedetti tell the rep at any point, including during the 2026-05-12 hello, whether she wants the medical information request sent?\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H110-N02\",\"excerpt\":\"She brought up a patient she started on adjuvant Kisqali last year who has since had a recurrence.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); recurrence in a patient on treatment (possible lack of effect)\",\"missing_details\":[\"patient identifiers (age, sex, initials)\",\"onset date of the recurrence\",\"Kisqali dose, start date and current treatment status\",\"details of the recurrence and the outcome\",\"no record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H110-N01",
+    "H110-N02",
+    "H110-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3678,
+    "output_tokens": 2047,
+    "reported_cost_usd": 0.05868720000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 22.943,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 22.936
+}

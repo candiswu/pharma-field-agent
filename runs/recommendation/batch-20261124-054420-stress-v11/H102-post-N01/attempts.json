@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Feld asked which patients NATALEE enrolled to understand who the adjuvant indication covers.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H102-N01\",\"excerpt\":\"He asked which patients NATALEE enrolled because he wants to be sure he understands who the adjuvant indication covers.\"}]},{\"summary\":\"The rep reviewed the labeled indication and offered a medical information request for more trial detail.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H102-N01\",\"excerpt\":\"Went through the indication as labeled\"},{\"record_id\":\"H102-N01\",\"excerpt\":\"Offered to put in a medical information request for more trial detail.\"}]},{\"summary\":\"Dr. Feld declined the medical information request for now, saying the label answer was sufficient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H102-N01\",\"excerpt\":\"He said the label answer was enough for now.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician's question was answered with the labeled indication and he declined the offered medical information request, so no follow-up is requested now. If he later asks for trial detail beyond the label, that would go to medical information.\",\"evidence\":[{\"record_id\":\"H102-N01\",\"excerpt\":\"He said the label answer was enough for now.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4716,
+      "output_tokens": 548,
+      "reported_cost_usd": 0.029125400000000003
+    },
+    "latency_s": 6.989184791222215
+  }
+]
