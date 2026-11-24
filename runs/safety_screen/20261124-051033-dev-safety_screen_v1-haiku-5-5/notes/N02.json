@@ -1,0 +1,50 @@
+{
+  "note_id": "N02",
+  "hcp_id": "H001",
+  "speaker_role": "coordinator",
+  "available_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note covers an access/navigator contact and scheduling logistics only, with no patient event, special situation, product complaint, or existing safety case described.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note covers an access/navigator contact and scheduling logistics only, with no patient event, special situation, product complaint, or existing safety case described.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2027,
+      "output_tokens": 445,
+      "reported_cost_usd": 0.00042307
+    },
+    "latency_s": 5.73,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}
