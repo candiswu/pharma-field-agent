@@ -1,6 +1,7 @@
 """Command Center integration (apps-integration): goal gap from the data spine, Quality (C5) and
 Lineage (C6) pages. No model calls; reads only saved files."""
 
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -108,8 +109,6 @@ def test_quality_page_states_heldout_caveat_and_baseline_gap():
     ho = cc_data.safety_screen_scores()["heldout"]
     assert f"{ho['expected_flags']} expected safety flags" in text
     assert "weak evidence" in text
-    if not cc_data.rule_baseline():
-        assert "No rule-based baseline has been scored yet" in text
     assert "Gate PASSED" in text
 
 
@@ -163,3 +162,117 @@ def test_lineage_page_shows_source_rows_for_every_role():
     text = _text(at)
     title = cc_data.source_register()["S025"]["title"]
     assert title in text  # expanders render their content in AppTest
+
+
+# ---------- cc-polish: drug-safety queue shows both independent checks ----------
+
+P, U, N = "potential_safety_information", "unclear_review_needed", "none_detected"
+
+
+def _run(result=None, status="complete"):
+    return {
+        "mode": "post_interaction",
+        "status": status,
+        "result": {"safety": {"result": result}} if result else None,
+        "_batch": "b",
+    }
+
+
+def _screen(result, status="complete", rules=None, clf=None):
+    return {
+        "note_id": "X",
+        "status": status,
+        "result": result,
+        "disagreement": rules != clf,
+        "rules": {"result": rules or result, "reason": "r", "excerpts": []},
+        "classifier": {"status": status, "result": clf or result, "excerpts": []},
+        "_split": "dev",
+    }
+
+
+@pytest.mark.parametrize(
+    "main, screen, decision, disagree",
+    [
+        (N, _screen(P, rules=P, clf=P), U, True),  # one flags, one doesn't -> a person decides
+        (P, _screen(N), U, True),
+        (P, _screen(U, rules=P, clf=N), P, False),  # both flag, different level -> higher
+        (N, _screen(N), N, False),
+        ("incomplete", _screen(N), "incomplete", False),  # failure is never "no concern"
+        (N, _screen(None, status="incomplete", rules=N, clf=None), "incomplete", False),
+    ],
+)
+def test_dual_check_decision(main, screen, decision, disagree):
+    runs = {"H003-post-N03": _run(None, "incomplete") if main == "incomplete" else _run(main)}
+    row = next(
+        r for r in cc_data.dual_check(runs, {"H003-N03": screen}) if r["note_id"] == "H003-N03"
+    )
+    assert row["decision"] == decision
+    assert row["checks_disagree"] is disagree
+    assert row["needs_review"] is (decision != N)
+
+
+def test_dual_check_partial_when_main_not_run():
+    row = cc_data.dual_check({}, {"H003-N03": _screen(N)})[0]
+    assert row["partial"] and row["main"] == "not run" and row["decision"] == N
+
+
+def test_dual_check_on_saved_runs_covers_every_note():
+    rows = cc_data.dual_check(cc_data.latest_case_runs())
+    assert len(rows) == len(cc_data.notes_meta())
+    by = {r["note_id"]: r for r in rows}
+    assert by["N01"]["main"] != "not run"  # H001 notes carry no HCP prefix
+    # held-out: rules over-flag an education question; main agent and small model say none
+    assert by["H006-N01"]["decision"] == U and by["H006-N01"]["fired"] == ["keyword rules"]
+
+
+def test_screen_notes_never_carry_answer_key_fields():
+    for d in cc_data.screen_notes().values():
+        assert "expected" not in json.dumps(d)
+
+
+def test_safety_page_shows_both_checks_and_heldout_caveat():
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Two independent checks per note" in [s.value for s in at.subheader]
+    assert "2 cases with an expected safety flag" in text
+    assert any("keyword rules" in str(df.value.columns.tolist()) for df in at.dataframe)
+
+
+# ---------- cc-polish: rule baseline on the Quality page ----------
+
+
+def test_baseline_comparison_has_both_splits_and_model_adds():
+    comp = cc_data.baseline_comparison()
+    top = {r["split"]: r for r in comp if r["check"] == "Passed every check"}
+    assert set(top) == {"dev", "heldout"}
+    for r in top.values():
+        assert r["model"] > r["rule baseline"]
+    assert top["heldout"]["model batch"] == "batch-20261118-185157-heldout-v9"
+
+
+def test_quality_page_shows_baseline_gap():
+    text = _text(_page("5_Quality.py"))
+    assert "How much does the model add" in text or "rule-based baseline" in text
+    assert "No rule-based baseline has been scored yet" not in text
+
+
+# ---------- cc-polish: RN keys resolve to registered sources ----------
+
+
+def test_every_rn_key_resolves_to_a_registered_source():
+    keymap = cc_data.citation_key_map()
+    sources = cc_data.source_register()
+    for _, path in cc_data.LINEAGE_FILES:
+        for r in cc_data.rules_lineage(path, key_map=keymap):
+            assert not r["unresolved_notes"], f"{path.name}:{r['rule']}"
+            for sid in r["all_sources"]:
+                assert sid in sources, f"{path.name}:{r['rule']} -> {sid}"
+    assert keymap["RN1-11"]["sources"] == ["S039"] and "unconfirmed" in keymap["RN1-11"]["note"]
+
+
+def test_lineage_page_shows_rn_as_source():
+    at = _page("6_Lineage.py")
+    at.selectbox[0].select("Payers and PA policies (ctx_v1 formulary)").run()
+    text = _text(at)
+    assert "S039:" in text and "cited as `RN1-11`" in text
+    assert "not yet in the source register" not in text

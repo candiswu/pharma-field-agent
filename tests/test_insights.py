@@ -288,3 +288,37 @@ def test_login_flow_reads_namespaced_secrets(user, pw, ok):
     at.text_input[1].input(pw)
     at.button[0].click().run()
     assert (at.session_state["cc_role"] == "brand") if ok else ("cc_role" not in at.session_state)
+
+
+# ---------- cc-polish: insights regions = the data spine's alignment ----------
+
+
+def _run_insights_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("run_insights", ROOT / "scripts/run_insights.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_insights_territory_map_uses_ctx_v1_as_of():
+    mod = _run_insights_module()
+    data = ROOT / "data/pilot/approved_v2"
+    ctx = mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2026, 6, 30, 23, 59))
+    assert ctx == cc_data.territory_of(datetime(2026, 6, 30, 23, 59))
+    assert ctx["H003"] == "Central"  # Kira's older file put H003 in North
+    assert mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2025, 12, 1)) == {}
+
+
+def test_default_insights_run_agrees_with_field_leadership_regions():
+    from pfna.insights import latest_run, load_run
+
+    run = load_run(latest_run(cc_data.INSIGHTS_RUNS))
+    m = run["manifest"]
+    assert m["territories_source"].startswith("ctx_v1")
+    terr = cc_data.territory_of(datetime.fromisoformat(m["as_of"]))
+    for t in run["themes"]:
+        assert t["territory"] == terr.get(t["hcp_id"] or "", terr.get(t["site_id"])), t["note_id"]
+    # the previous run (older mapping) is kept for comparison, not deleted
+    assert (cc_data.INSIGHTS_RUNS / "20261124-051344-claude-code/manifest.json").exists()
