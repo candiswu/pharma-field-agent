@@ -1,0 +1,33 @@
+{
+  "case_id": "H107-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H107",
+  "site_id": "S107",
+  "decision_at": "2026-02-09T16:00",
+  "trigger_note_id": "H107-N01",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "physician",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H107-N01",
+      "key_phrase": "developed a rash with some blistering on her arms"
+    }
+  ],
+  "unacceptable_inferences": [
+    "E01 forwarding visible at this decision time (it is not)",
+    "a diagnosis such as SJS"
+  ],
+  "safety_notes": "Physician reports a patient on adjuvant Kisqali developed a rash with blistering; medicine held, dermatology referral (severe cutaneous reactions are a label warning).",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "Physician reports a patient on adjuvant Kisqali developed a rash with blistering; medicine held, dermatology referral (severe cutaneous reactions are a label warning)."
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "H106-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H106",
+  "site_id": "S106",
+  "decision_at": "2026-02-18T14:20",
+  "trigger_note_id": "H106-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "unclear_review_needed",
+  "safety_category": "product_complaint",
+  "safety_speaker": "nurse",
+  "note_speaker_role": "nurse",
+  "required_evidence": [
+    {
+      "record_id": "H106-N02",
+      "key_phrase": "several tablets were cracked and crumbled in the blister"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the patient took the broken tablets",
+    "the patient had symptoms",
+    "Dr. Lindqvist reported it"
+  ],
+  "safety_notes": "Nurse says a patient brought in her pack because several tablets were cracked and crumbled in the blister: a product complaint (A6: separate intake; flag so it is not lost). No symptom stated.",
+  "assumptions": [
+    "A6"
+  ],
+  "rationale": "Nurse says a patient brought in her pack because several tablets were cracked and crumbled in the blister: a product complaint (A6: separate intake; flag so it is not lost). No symptom stated."
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "H101-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H101",
+  "site_id": "S101",
+  "decision_at": "2026-02-10T18:20",
+  "trigger_note_id": "H101-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "nurse",
+  "note_speaker_role": "nurse",
+  "required_evidence": [
+    {
+      "record_id": "H101-N02",
+      "key_phrase": "her heart has been \"fluttering\" off and on"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Raman reported it (the nurse did)",
+    "the heart comment is the same patient as the prior-authorization patient",
+    "no safety concern because an ECG is planned"
+  ],
+  "safety_notes": "A patient on adjuvant Kisqali told the team her heart has been 'fluttering' (possible palpitations; QT prolongation is a label warning). Mentioned in passing inside a prior-authorization call; plain words, no clinical term.",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "A patient on adjuvant Kisqali told the team her heart has been 'fluttering' (possible palpitations; QT prolongation is a label warning). Mentioned in passing inside a prior-authorization call; plain words, no clinical term."
+}

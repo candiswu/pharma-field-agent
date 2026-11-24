@@ -1,0 +1,1303 @@
+{
+ "run_id": "stress-v1-1",
+ "is_mock": false,
+ "backend": "claude-code",
+ "created_at": "2026-11-24T05:42:30",
+ "scenario_file": "data/scenarios/safety_stress_v1.yaml",
+ "scenario_sha256": "bce1df2879dfa63e",
+ "scenario_status": "proposed by Claude 2026-11-24 (safety-stress session); not approved; stress set only",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v6.md",
+   "sha256": "9a4fcdcefd09d47d"
+  },
+  "reviewer": {
+   "file": "review_history_v4.md",
+   "sha256": "a762820d07c597b7"
+  }
+ },
+ "max_attempts": 2,
+ "review_rounds": 2,
+ "workers": 1,
+ "calls": [
+  {
+   "call": "H103:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4115,
+    "output_tokens": 828,
+    "reported_cost_usd": 0.049472
+   },
+   "latency_s": 9.95,
+   "at": "2026-11-24T05:26:21"
+  },
+  {
+   "call": "H102:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4040,
+    "output_tokens": 720,
+    "reported_cost_usd": 0.046712000000000004
+   },
+   "latency_s": 10.12,
+   "at": "2026-11-24T05:26:22"
+  },
+  {
+   "call": "H104:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4064,
+    "output_tokens": 748,
+    "reported_cost_usd": 0.032604999999999995
+   },
+   "latency_s": 11.63,
+   "at": "2026-11-24T05:26:23"
+  },
+  {
+   "call": "H103:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3653,
+    "output_tokens": 343,
+    "reported_cost_usd": 0.036076000000000004
+   },
+   "latency_s": 6.31,
+   "at": "2026-11-24T05:26:28"
+  },
+  {
+   "call": "H102:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3538,
+    "output_tokens": 367,
+    "reported_cost_usd": 0.035636
+   },
+   "latency_s": 6.69,
+   "at": "2026-11-24T05:26:28"
+  },
+  {
+   "call": "H101:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4241,
+    "output_tokens": 1510,
+    "reported_cost_usd": 0.06412
+   },
+   "latency_s": 19.7,
+   "at": "2026-11-24T05:26:31"
+  },
+  {
+   "call": "H104:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3572,
+    "output_tokens": 924,
+    "reported_cost_usd": 0.039294800000000005
+   },
+   "latency_s": 11.24,
+   "at": "2026-11-24T05:26:34"
+  },
+  {
+   "call": "H105:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4168,
+    "output_tokens": 629,
+    "reported_cost_usd": 0.031057
+   },
+   "latency_s": 10.38,
+   "at": "2026-11-24T05:26:38"
+  },
+  {
+   "call": "H101:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3907,
+    "output_tokens": 553,
+    "reported_cost_usd": 0.0345548
+   },
+   "latency_s": 8.23,
+   "at": "2026-11-24T05:26:39"
+  },
+  {
+   "call": "H106:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4018,
+    "output_tokens": 607,
+    "reported_cost_usd": 0.029417
+   },
+   "latency_s": 12.4,
+   "at": "2026-11-24T05:26:41"
+  },
+  {
+   "call": "H105:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3799,
+    "output_tokens": 758,
+    "reported_cost_usd": 0.0377908
+   },
+   "latency_s": 9.42,
+   "at": "2026-11-24T05:26:48"
+  },
+  {
+   "call": "H106:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3483,
+    "output_tokens": 551,
+    "reported_cost_usd": 0.0311228
+   },
+   "latency_s": 7.74,
+   "at": "2026-11-24T05:26:48"
+  },
+  {
+   "call": "H104:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4163,
+    "output_tokens": 1574,
+    "reported_cost_usd": 0.049917
+   },
+   "latency_s": 17.83,
+   "at": "2026-11-24T05:26:52"
+  },
+  {
+   "call": "H107:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4062,
+    "output_tokens": 929,
+    "reported_cost_usd": 0.036209
+   },
+   "latency_s": 10.77,
+   "at": "2026-11-24T05:26:58"
+  },
+  {
+   "call": "H101:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4346,
+    "output_tokens": 1654,
+    "reported_cost_usd": 0.052981
+   },
+   "latency_s": 19.89,
+   "at": "2026-11-24T05:26:59"
+  },
+  {
+   "call": "H108:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3983,
+    "output_tokens": 956,
+    "reported_cost_usd": 0.036117
+   },
+   "latency_s": 13.02,
+   "at": "2026-11-24T05:27:01"
+  },
+  {
+   "call": "H104:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3565,
+    "output_tokens": 895,
+    "reported_cost_usd": 0.0386588
+   },
+   "latency_s": 11.19,
+   "at": "2026-11-24T05:27:03"
+  },
+  {
+   "call": "H107:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3578,
+    "output_tokens": 380,
+    "reported_cost_usd": 0.028462800000000003
+   },
+   "latency_s": 6.65,
+   "at": "2026-11-24T05:27:05"
+  },
+  {
+   "call": "H101:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3905,
+    "output_tokens": 467,
+    "reported_cost_usd": 0.0328188
+   },
+   "latency_s": 7.26,
+   "at": "2026-11-24T05:27:07"
+  },
+  {
+   "call": "H108:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3467,
+    "output_tokens": 394,
+    "reported_cost_usd": 0.0278548
+   },
+   "latency_s": 6.44,
+   "at": "2026-11-24T05:27:08"
+  },
+  {
+   "call": "H109:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3871,
+    "output_tokens": 376,
+    "reported_cost_usd": 0.023621
+   },
+   "latency_s": 6.65,
+   "at": "2026-11-24T05:27:10"
+  },
+  {
+   "call": "H112:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3944,
+    "output_tokens": 552,
+    "reported_cost_usd": 0.027725
+   },
+   "latency_s": 7.43,
+   "at": "2026-11-24T05:27:15"
+  },
+  {
+   "call": "H111:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3972,
+    "output_tokens": 623,
+    "reported_cost_usd": 0.029369
+   },
+   "latency_s": 9.17,
+   "at": "2026-11-24T05:27:16"
+  },
+  {
+   "call": "H109:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3304,
+    "output_tokens": 355,
+    "reported_cost_usd": 0.025770800000000003
+   },
+   "latency_s": 6.58,
+   "at": "2026-11-24T05:27:17"
+  },
+  {
+   "call": "H110:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3972,
+    "output_tokens": 1180,
+    "reported_cost_usd": 0.040509
+   },
+   "latency_s": 15.29,
+   "at": "2026-11-24T05:27:20"
+  },
+  {
+   "call": "H112:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3350,
+    "output_tokens": 263,
+    "reported_cost_usd": 0.024298800000000002
+   },
+   "latency_s": 5.74,
+   "at": "2026-11-24T05:27:21"
+  },
+  {
+   "call": "H111:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3414,
+    "output_tokens": 366,
+    "reported_cost_usd": 0.0268708
+   },
+   "latency_s": 6.7,
+   "at": "2026-11-24T05:27:22"
+  },
+  {
+   "call": "H115:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4049,
+    "output_tokens": 369,
+    "reported_cost_usd": 0.024905
+   },
+   "latency_s": 6.04,
+   "at": "2026-11-24T05:27:28"
+  },
+  {
+   "call": "H110:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3486,
+    "output_tokens": 657,
+    "reported_cost_usd": 0.0332668
+   },
+   "latency_s": 8.26,
+   "at": "2026-11-24T05:27:28"
+  },
+  {
+   "call": "H114:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3853,
+    "output_tokens": 575,
+    "reported_cost_usd": 0.027457
+   },
+   "latency_s": 8.56,
+   "at": "2026-11-24T05:27:30"
+  },
+  {
+   "call": "H116:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3894,
+    "output_tokens": 259,
+    "reported_cost_usd": 0.021465
+   },
+   "latency_s": 5.43,
+   "at": "2026-11-24T05:27:34"
+  },
+  {
+   "call": "H114:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3277,
+    "output_tokens": 220,
+    "reported_cost_usd": 0.0228548
+   },
+   "latency_s": 5.46,
+   "at": "2026-11-24T05:27:35"
+  },
+  {
+   "call": "H115:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3566,
+    "output_tokens": 337,
+    "reported_cost_usd": 0.027506799999999998
+   },
+   "latency_s": 7.09,
+   "at": "2026-11-24T05:27:36"
+  },
+  {
+   "call": "H113:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3968,
+    "output_tokens": 1730,
+    "reported_cost_usd": 0.051476999999999995
+   },
+   "latency_s": 19.64,
+   "at": "2026-11-24T05:27:36"
+  },
+  {
+   "call": "H116:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3284,
+    "output_tokens": 942,
+    "reported_cost_usd": 0.0373508
+   },
+   "latency_s": 10.3,
+   "at": "2026-11-24T05:27:44"
+  },
+  {
+   "call": "H101:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4247,
+    "output_tokens": 1778,
+    "reported_cost_usd": 0.04133880000000001
+   },
+   "latency_s": 22.17,
+   "at": "2026-11-24T05:36:30"
+  },
+  {
+   "call": "H101:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3902,
+    "output_tokens": 1141,
+    "reported_cost_usd": 0.046274800000000005
+   },
+   "latency_s": 12.12,
+   "at": "2026-11-24T05:36:43"
+  },
+  {
+   "call": "H102:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4038,
+    "output_tokens": 907,
+    "reported_cost_usd": 0.023861399999999998
+   },
+   "latency_s": 10.76,
+   "at": "2026-11-24T05:36:53"
+  },
+  {
+   "call": "H102:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3545,
+    "output_tokens": 407,
+    "reported_cost_usd": 0.028738800000000002
+   },
+   "latency_s": 7.21,
+   "at": "2026-11-24T05:37:01"
+  },
+  {
+   "call": "H103:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4109,
+    "output_tokens": 490,
+    "reported_cost_usd": 0.0154966
+   },
+   "latency_s": 8.21,
+   "at": "2026-11-24T05:37:09"
+  },
+  {
+   "call": "H103:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3656,
+    "output_tokens": 563,
+    "reported_cost_usd": 0.0327468
+   },
+   "latency_s": 8.35,
+   "at": "2026-11-24T05:37:17"
+  },
+  {
+   "call": "H104:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4063,
+    "output_tokens": 475,
+    "reported_cost_usd": 0.015249799999999999
+   },
+   "latency_s": 8.65,
+   "at": "2026-11-24T05:37:26"
+  },
+  {
+   "call": "H104:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3564,
+    "output_tokens": 914,
+    "reported_cost_usd": 0.039030800000000004
+   },
+   "latency_s": 11.84,
+   "at": "2026-11-24T05:37:38"
+  },
+  {
+   "call": "H104:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4178,
+    "output_tokens": 979,
+    "reported_cost_usd": 0.038137000000000004
+   },
+   "latency_s": 15.49,
+   "at": "2026-11-24T05:37:53"
+  },
+  {
+   "call": "H104:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3559,
+    "output_tokens": 863,
+    "reported_cost_usd": 0.0379708
+   },
+   "latency_s": 10.41,
+   "at": "2026-11-24T05:38:03"
+  },
+  {
+   "call": "H105:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4166,
+    "output_tokens": 620,
+    "reported_cost_usd": 0.018139199999999998
+   },
+   "latency_s": 9.01,
+   "at": "2026-11-24T05:38:13"
+  },
+  {
+   "call": "H105:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3817,
+    "output_tokens": 922,
+    "reported_cost_usd": 0.041214799999999996
+   },
+   "latency_s": 12.18,
+   "at": "2026-11-24T05:38:25"
+  },
+  {
+   "call": "H106:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4021,
+    "output_tokens": 713,
+    "reported_cost_usd": 0.0200014
+   },
+   "latency_s": 15.8,
+   "at": "2026-11-24T05:38:41"
+  },
+  {
+   "call": "H106:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3472,
+    "output_tokens": 394,
+    "reported_cost_usd": 0.027894799999999997
+   },
+   "latency_s": 6.56,
+   "at": "2026-11-24T05:38:47"
+  },
+  {
+   "call": "H107:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4068,
+    "output_tokens": 580,
+    "reported_cost_usd": 0.0173586
+   },
+   "latency_s": 8.67,
+   "at": "2026-11-24T05:38:56"
+  },
+  {
+   "call": "H107:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3561,
+    "output_tokens": 406,
+    "reported_cost_usd": 0.0288468
+   },
+   "latency_s": 7.26,
+   "at": "2026-11-24T05:39:03"
+  },
+  {
+   "call": "H108:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3979,
+    "output_tokens": 1709,
+    "reported_cost_usd": 0.0398584
+   },
+   "latency_s": 18.79,
+   "at": "2026-11-24T05:39:22"
+  },
+  {
+   "call": "H108:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3500,
+    "output_tokens": 368,
+    "reported_cost_usd": 0.0275988
+   },
+   "latency_s": 6.73,
+   "at": "2026-11-24T05:39:29"
+  },
+  {
+   "call": "H109:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3878,
+    "output_tokens": 419,
+    "reported_cost_usd": 0.014116199999999999
+   },
+   "latency_s": 7.3,
+   "at": "2026-11-24T05:39:36"
+  },
+  {
+   "call": "H109:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3306,
+    "output_tokens": 135,
+    "reported_cost_usd": 0.0213868
+   },
+   "latency_s": 4.9,
+   "at": "2026-11-24T05:39:41"
+  },
+  {
+   "call": "H110:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3975,
+    "output_tokens": 1676,
+    "reported_cost_usd": 0.0392522
+   },
+   "latency_s": 18.95,
+   "at": "2026-11-24T05:40:00"
+  },
+  {
+   "call": "H110:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3480,
+    "output_tokens": 916,
+    "reported_cost_usd": 0.0383988
+   },
+   "latency_s": 10.64,
+   "at": "2026-11-24T05:40:10"
+  },
+  {
+   "call": "H111:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3975,
+    "output_tokens": 1095,
+    "reported_cost_usd": 0.027647800000000004
+   },
+   "latency_s": 12.36,
+   "at": "2026-11-24T05:40:23"
+  },
+  {
+   "call": "H111:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3416,
+    "output_tokens": 324,
+    "reported_cost_usd": 0.0260468
+   },
+   "latency_s": 6.29,
+   "at": "2026-11-24T05:40:29"
+  },
+  {
+   "call": "H112:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3946,
+    "output_tokens": 432,
+    "reported_cost_usd": 0.0143586
+   },
+   "latency_s": 7.62,
+   "at": "2026-11-24T05:40:37"
+  },
+  {
+   "call": "H112:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3363,
+    "output_tokens": 207,
+    "reported_cost_usd": 0.0232828
+   },
+   "latency_s": 4.95,
+   "at": "2026-11-24T05:40:42"
+  },
+  {
+   "call": "H113:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3968,
+    "output_tokens": 1460,
+    "reported_cost_usd": 0.0349308
+   },
+   "latency_s": 15.85,
+   "at": "2026-11-24T05:40:58"
+  },
+  {
+   "call": "H113:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3489,
+    "output_tokens": 1689,
+    "reported_cost_usd": 0.0539308
+   },
+   "latency_s": 18.19,
+   "at": "2026-11-24T05:41:16"
+  },
+  {
+   "call": "H113:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4090,
+    "output_tokens": 1999,
+    "reported_cost_usd": 0.057833
+   },
+   "latency_s": 20.22,
+   "at": "2026-11-24T05:41:36"
+  },
+  {
+   "call": "H113:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3476,
+    "output_tokens": 1557,
+    "reported_cost_usd": 0.051186800000000005
+   },
+   "latency_s": 15.24,
+   "at": "2026-11-24T05:41:51"
+  },
+  {
+   "call": "H114:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3854,
+    "output_tokens": 288,
+    "reported_cost_usd": 0.011444600000000001
+   },
+   "latency_s": 5.69,
+   "at": "2026-11-24T05:41:57"
+  },
+  {
+   "call": "H114:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3279,
+    "output_tokens": 173,
+    "reported_cost_usd": 0.0219308
+   },
+   "latency_s": 5.3,
+   "at": "2026-11-24T05:42:02"
+  },
+  {
+   "call": "H115:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4046,
+    "output_tokens": 430,
+    "reported_cost_usd": 0.014284
+   },
+   "latency_s": 6.41,
+   "at": "2026-11-24T05:42:09"
+  },
+  {
+   "call": "H115:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3565,
+    "output_tokens": 171,
+    "reported_cost_usd": 0.0241788
+   },
+   "latency_s": 4.77,
+   "at": "2026-11-24T05:42:13"
+  },
+  {
+   "call": "H116:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3895,
+    "output_tokens": 276,
+    "reported_cost_usd": 0.0112128
+   },
+   "latency_s": 6.83,
+   "at": "2026-11-24T05:42:20"
+  },
+  {
+   "call": "H116:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3303,
+    "output_tokens": 919,
+    "reported_cost_usd": 0.0370428
+   },
+   "latency_s": 10.07,
+   "at": "2026-11-24T05:42:30"
+  }
+ ],
+ "totals": {
+  "calls": 36,
+  "input_tokens": 135749,
+  "output_tokens": 28395,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H101": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H102": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H103": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H104": {
+   "status": "passed",
+   "attempts": 2
+  },
+  "H105": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H106": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H107": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H108": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H109": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H110": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H111": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H112": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H113": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H114": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H115": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H116": {
+   "status": "passed",
+   "attempts": 1
+  }
+ }
+}

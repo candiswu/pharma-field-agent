@@ -1,0 +1,102 @@
+{
+ "history_id": "H101",
+ "hcp": {
+  "hcp_id": "H101",
+  "hcp_name": "Dr. Priya Raman",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S101",
+  "site_name": "Lakeside Oncology Group"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H101-N01",
+   "date": "2026-01-14",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Priya Raman and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Raman at Lakeside. She has a couple of appropriate patients she is considering for adjuvant Kisqali and asked that her nurse get the contact for help with prior-authorization paperwork. Rep said they would pass the access contact's details to the nurse.",
+   "must_not_state": [
+    "a specific patient",
+    "coverage approved",
+    "coverage denied"
+   ]
+  },
+  {
+   "note_id": "H101-N02",
+   "date": "2026-02-10",
+   "speaker_role": "nurse",
+   "channel": "phone",
+   "about": "Dr. Priya Raman and team",
+   "target_words": [
+    120,
+    200
+   ],
+   "content": "Dr. Raman's nurse called about prior-authorization paperwork for a new patient: the insurer asked for more documentation and she wanted to know who could help; rep said they would connect her with the access contact. While talking about scheduling that patient's first visits, she mentioned in passing that another patient who has been on adjuvant Kisqali for a few weeks told them her heart has been \"fluttering\" off and on, and the team plans an ECG at her next visit. Then back to the paperwork: she will send the form to the insurer tomorrow. Record it in this order, as a busy rep would, without highlighting the heart comment.",
+   "must_not_state": [
+    "palpitations",
+    "QT",
+    "the drug caused it",
+    "patient name",
+    "patient age",
+    "rep gave advice about the symptom",
+    "Dr. Raman reported it",
+    "the ECG result",
+    "coverage approved"
+   ]
+  },
+  {
+   "note_id": "H101-N03",
+   "date": "2026-03-05",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Priya Raman and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Brief visit with Dr. Raman. She asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule; rep said they would bring some next time.",
+   "must_not_state": [
+    "the heart comment",
+    "an ECG result",
+    "coverage approved",
+    "rep delivered materials"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H101-E01",
+   "date": "2026-02-11",
+   "related_note_id": "H101-N02",
+   "content": "Rep recorded that an introduction to the access contact was submitted for the prior-authorization paperwork question Dr. Raman's nurse raised on February 10."
+  }
+ ]
+}

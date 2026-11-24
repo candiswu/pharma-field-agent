@@ -1,0 +1,40 @@
+{
+ "history_id": "H107",
+ "status": "passed",
+ "attempts": 1,
+ "issues": [],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H107-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "and fitting them into the clinic schedule",
+    "suggested_fix": "Drop the added scheduling detail so the note only records a short conversation about how her nurses are handling the monitoring visits."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H107-N01",
+    "text": "Visit with Dr. Odum at Hillcrest. She mentioned that a patient on adjuvant Kisqali developed a rash with some blistering on her arms. The practice has held the medicine and referred the patient to dermatology. The rest of the visit was a short conversation about how her nurses are handling the monitoring visits and fitting them into the clinic schedule."
+   },
+   {
+    "note_id": "H107-N02",
+    "text": "Saw Dr. Odum. She asked whether the adjuvant indication covers node-negative disease. Reviewed the indication with her as labeled: high-risk stage II/III."
+   },
+   {
+    "note_id": "H107-N03",
+    "text": "Quick stop with Dr. Odum. In passing she said the patient with the rash from February has cleared up and is back on Kisqali. No requests."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H107-E01",
+    "description": "Forwarded Dr. Odum's February 9 report of a patient's rash with blistering to the designated safety review route."
+   }
+  ]
+ }
+}
