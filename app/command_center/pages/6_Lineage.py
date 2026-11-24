@@ -10,6 +10,7 @@ from cc_data import (
     LINEAGE_FILES,
     ROOT,
     assumptions,
+    citation_key_map,
     research_notes,
     rules_lineage,
     source_register,
@@ -24,7 +25,8 @@ require("lineage")
 
 st.markdown(
     "Every dataset in this prototype is synthetic and is built from a **rules file**. Each rule "
-    "names a registered source (`S###`), a raw research note not yet registered (`RN…`), an agreed "
+    "names a registered source (`S###`, also when the rules file cites it by its research-note key "
+    "`RN…`, which the citation key map translates), an agreed "
     "assumption (`A#`), or is tagged **PROPOSED** (nobody has agreed it yet). Pick a dataset, then "
     "open a rule to see its text and the source rows behind it."
 )
@@ -33,11 +35,12 @@ sources = source_register()
 assum = assumptions()
 open_a = {k for k, v in assum.items() if not v["status"].lower().startswith("confirmed")}
 rn = research_notes()
+keymap = citation_key_map()
 
 labels = [label for label, _ in LINEAGE_FILES]
 choice = st.selectbox("Dataset", labels)
 path = dict(LINEAGE_FILES)[choice]
-rows = rules_lineage(path, open_a)
+rows = rules_lineage(path, open_a, keymap)
 st.caption(f"Rules file: `{path.relative_to(ROOT)}`")
 
 counts = pd.Series([r["basis"] for r in rows]).value_counts()
@@ -55,8 +58,11 @@ st.dataframe(
             {
                 "rule": r["rule"],
                 "basis": r["basis"],
-                "sources": ", ".join(r["sources"]),
-                "research notes": ", ".join(r["research_notes"]),
+                "sources": ", ".join(r["all_sources"]),
+                "cited as": ", ".join(
+                    [*r["sources"], *(f"{k} → {', '.join(v)}" for k, v in r["resolved"].items())]
+                ),
+                "unregistered notes": ", ".join(r["unresolved_notes"]),
                 "assumptions": ", ".join(r["assumptions"]),
                 "proposed": ", ".join(r["proposed"]),
             }
@@ -77,21 +83,26 @@ for r in shown:
     flag = " · :orange[PROPOSED]" if r["proposed"] else ""
     with st.expander(f"{r['rule']} · {r['basis']}{flag}"):
         st.code(r["text"].strip()[:3000], language="markdown" if path.suffix == ".md" else "yaml")
-        for sid in r["sources"]:
+        via = {sid: k for k, v in r["resolved"].items() for sid in v}
+        for sid in r["all_sources"]:
             s = sources.get(sid)
             if not s:
                 st.warning(f"{sid}: cited but not found in the source register.")
                 continue
+            cited_as = ""
+            if sid in via:
+                caveat = keymap[via[sid]]["note"]
+                cited_as = f" · cited as `{via[sid]}`" + (f" ({caveat})" if caveat else "")
             st.markdown(
                 f"**{sid}: {s['title']}** ({s['publisher']}, {s['publication_or_version_date']}; "
-                f"accessed {s['access_date']})"
+                f"accessed {s['access_date']}){cited_as}"
             )
             st.caption(
                 f"Evidence layer {s['evidence_layer']} · review status: {s['review_status']} · "
                 f"supports: {s['supports']} · **limitations:** {s['limitations']}"
             )
             st.dataframe(pd.DataFrame([s]), hide_index=True, width="stretch")
-        for key in r["research_notes"]:
+        for key in r["unresolved_notes"]:
             st.markdown(f"**{key}** (raw research note, not yet in the source register)")
             st.caption(rn.get(key, "not found in research/notes"))
         for a in r["assumptions"]:
