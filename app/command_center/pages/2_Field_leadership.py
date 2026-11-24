@@ -10,6 +10,7 @@ from cc_data import (
     access_issues,
     dollar_defaults,
     followthrough,
+    goal_gap,
     revenue_at_risk,
     rx_as_of,
     territory_of,
@@ -43,8 +44,8 @@ as_of_date = st.date_input(
 )  # fmt: skip
 as_of = datetime.combine(as_of_date, time(23, 59))
 
-terr = territory_of()
-issues = access_issues(run, as_of=as_of)
+terr = territory_of(as_of)
+issues = access_issues(run, as_of=as_of, territories=terr)
 rx, rx_month = rx_as_of(as_of)
 st.caption(
     f"Rx data (synthetic brand_v2) as of {as_of_date}: latest available month "
@@ -92,11 +93,34 @@ c1.metric("Access issues raised", len(df))
 c2.metric("Open or unknown", n_open)
 c3.metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}")
 
-st.subheader("By territory")
-by_t = (
+st.subheader("Goal gap and access issues by territory")
+gg = pd.DataFrame(goal_gap(as_of))
+with_data = gg[gg["actual"].notna()] if not gg.empty else gg
+if with_data.empty:
+    st.info("No goals with published Rx data yet on this date.")
+    by_t = pd.DataFrame(columns=["territory"])
+else:
+    cycle = with_data["cycle"].max()  # the latest cycle with any published month
+    cur = with_data[with_data["cycle"] == cycle]
+    months = sorted(cur["month"].unique())
+    by_t = (
+        cur.groupby(["territory_id", "territory"])
+        .agg(goal=("goal", "sum"), actual=("actual", "sum"))
+        .reset_index()
+    )
+    by_t["gap"] = by_t["actual"] - by_t["goal"]
+    st.caption(
+        f"Cycle **{cycle}**, months with published Rx data: {', '.join(months)}. Goal metric: "
+        f"{cur['metric'].iloc[0].upper().replace('RX', 'Rx')} ({cur['unit'].iloc[0]}); gap = actual − goal "
+        "(negative = below goal)."
+    )
+iss_t = (
     df.groupby("territory")
-    .agg(issues=("note_id", "count"), open_or_unknown=("open", "sum"))
+    .agg(access_issues=("note_id", "count"), open_or_unknown=("open", "sum"))
     .reset_index()
+)
+by_t = by_t.merge(iss_t, on="territory", how="outer").fillna(
+    {"access_issues": 0, "open_or_unknown": 0}
 )
 trx_t = {}
 for h, v in rx.items():
@@ -105,15 +129,30 @@ by_t["trx_3_months"] = by_t["territory"].map(trx_t)
 by_t["revenue_at_risk_estimate"] = by_t["open_or_unknown"].map(
     lambda n: revenue_at_risk(int(n), abandon, value)
 )
+cols = [c for c in ["territory_id", "territory", "goal", "actual", "gap", "access_issues",
+                    "open_or_unknown", "revenue_at_risk_estimate", "trx_3_months"]
+        if c in by_t.columns]  # fmt: skip
 st.dataframe(
-    by_t.sort_values("revenue_at_risk_estimate", ascending=False),
+    by_t.sort_values("territory_id" if "territory_id" in by_t.columns else "territory")[cols],
     hide_index=True, width="stretch",
     column_config={"revenue_at_risk_estimate": st.column_config.NumberColumn(format="$%d")},
 )  # fmt: skip
 st.caption(
-    "Territories are Kira's proposed mapping (data/dashboard/territories.csv). Goal gap "
-    "by territory needs the territory goals dataset (ROADMAP A2), not yet in the data."
+    "Listed by territory ID, not ranked. Goals are fictional: the brand forecast split across "
+    "territories by a market-potential index (data spine, PROPOSED T7/T8). Actual = synthetic "
+    "brand_v2 NBRx for HCPs aligned to the territory. Revenue at risk is the ESTIMATE above per "
+    "territory; it is shown next to the gap, not subtracted from it, because an open access issue "
+    "is a start at stake, not a start lost. Territory = data-spine alignment (ctx_v1). Each "
+    "territory has one rep in this pilot, so this table is a manager view only, never shown to reps."
 )
+with st.expander("Goal vs actual by month"):
+    if not gg.empty:
+        st.dataframe(
+            gg[["territory", "cycle", "month", "goal", "actual", "gap"]],
+            hide_index=True,
+            width="stretch",
+        )
+        st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
 st.subheader("Open access issues by prescriber volume")
 st.caption("Sorted by 3-month TRx so the highest-volume prescribers with an open issue come first.")

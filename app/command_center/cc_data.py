@@ -6,6 +6,9 @@ Reads only saved outputs and approved inputs:
 - data/pilot/approved_v2/          (notes metadata, follow-up events)
 - data/pilot/brand/brand_v2/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
+- data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
+- runs/safety_screen/, runs/eval_gate/ (Quality page; derived scores only)
+- config/*.yaml, research/source_register.csv, docs/ASSUMPTIONS.md (Lineage page)
 Never the eval answers or the hidden scenario plans.
 """
 
@@ -13,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import statistics
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
@@ -21,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/pilot/approved_v2"
 BRAND = ROOT / "data/pilot/brand/brand_v2/brand_metrics.csv"
-TERRITORIES = ROOT / "data/dashboard/territories.csv"
+CONTEXT_SET = ROOT / "data/pilot/context/ctx_v1"
 INSIGHTS_RUNS = ROOT / "runs/insights"
 REC_RUNS = ROOT / "runs/recommendation"
 DOLLAR_CONFIG = ROOT / "app/dashboard_config.json"
@@ -60,11 +64,66 @@ def is_safety_forward(ev: dict) -> bool:
     return d.startswith("forwarded") and "safety" in d
 
 
-def territory_of(path: Path = TERRITORIES, data_dir: Path = DATA) -> dict[str, str]:
-    out = {r["hcp_id"]: r["territory"] for r in _csv(path)} if path.exists() else {}
-    for r in _csv(data_dir / "hcps.csv"):
-        if r["hcp_id"] in out:
-            out.setdefault(r["site_id"], out[r["hcp_id"]])
+def territory_of(
+    as_of: datetime | None = None, set_dir: Path = CONTEXT_SET, data_dir: Path = DATA
+) -> dict[str, str]:
+    """hcp_id (and site_id) -> territory name, from the data spine's alignment (ctx_v1), as known
+    at ``as_of``. Site-level notes map through their site. Unaligned → missing (shown 'unassigned')."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    when = as_of or datetime.max
+    names = {t.territory_id: t.territory_name for t in visible(ctx.territories, when)}
+    out: dict[str, str] = {}
+    for a in visible(ctx.alignment, when):
+        if a.territory_id in names:
+            out[a.hcp_id] = names[a.territory_id]
+            out.setdefault(a.site_id, names[a.territory_id])
+    return out
+
+
+def goal_gap(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND) -> list[dict]:
+    """Per territory and month: goal (published by ``as_of``) vs synthetic NBRx actual (only months
+    whose Rx data was published by ``as_of``; A13 lag). One row per territory-month with a goal.
+
+    Goals come from the fictional forecast (data-spine T7/T8); actual = sum over HCPs aligned to the
+    territory. Rows are territories, never reps compared with each other (R2).
+    """
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    terr = {t.territory_id: t for t in visible(ctx.territories, as_of)}
+    hcp_terr = {a.hcp_id: a.territory_id for a in visible(ctx.alignment, as_of)}
+    goals = [g for g in visible(ctx.goals, as_of) if g.territory_id in terr]
+    metrics = {g.metric for g in goals}
+    actual: dict[tuple[str, str], float] = {}
+    for r in _csv(brand):
+        if (
+            r["family"] == "B"
+            and r["measure"] in metrics
+            and r["hcp_id"] in hcp_terr
+            and _dt(r["available_at"]) <= as_of
+        ):
+            k = (hcp_terr[r["hcp_id"]], r["month"])
+            actual[k] = actual.get(k, 0.0) + float(r["value"])
+    out = []
+    for g in sorted(goals, key=lambda g: (g.territory_id, g.month)):
+        a = actual.get((g.territory_id, g.month))
+        out.append(
+            {
+                "territory": terr[g.territory_id].territory_name,
+                "territory_id": g.territory_id,
+                "cycle": g.cycle,
+                "month": g.month,
+                "metric": g.metric,
+                "unit": g.unit,
+                "goal": g.goal,
+                "actual": a,
+                "gap": None if a is None else a - g.goal,
+            }
+        )
     return out
 
 
@@ -107,13 +166,18 @@ OPEN_STATUSES = {"no_followup_logged", "handed_off", "still_open_per_office"}
 
 
 def access_issues(
-    insights: dict, data_dir: Path = DATA, as_of: datetime | None = None
+    insights: dict,
+    data_dir: Path = DATA,
+    as_of: datetime | None = None,
+    territories: dict[str, str] | None = None,
 ) -> list[AccessIssue]:
     """One issue per note that newly raises an access barrier (not a mention of an earlier one).
 
     Status comes only from records: a follow-up event for that note (handed off) or a later note
     at the same HCP/site whose extraction reports the office's view (resolved / still open). The
     latest record wins. Nothing is inferred: no record → "no follow-up logged (unknown)".
+    ``territories`` (hcp/site → name, from ``territory_of``) overrides the territory saved in the
+    insights run, which used an older proposed mapping.
     """
     meta = notes_meta(data_dir)
     evs = [e for e in events(data_dir) if not is_safety_forward(e)]
@@ -166,7 +230,9 @@ def access_issues(
                 note_id=note_id,
                 hcp_id=m["hcp_id"],
                 site_id=m["site_id"],
-                territory=t["territory"],
+                territory=t["territory"]
+                if territories is None
+                else territories.get(m["hcp_id"]) or territories.get(m["site_id"], "unassigned"),
                 raised_at=raised,
                 topic=t["topic"],
                 status=status,
@@ -438,3 +504,210 @@ def annual_cost(
 
 def today() -> date:
     return date.today()
+
+
+# ---------- Quality (C5): scores from saved runs only ----------
+
+SAFETY_SCREEN_RUNS = ROOT / "runs/safety_screen"
+EVAL_GATE_DIR = ROOT / "runs/eval_gate"
+EVAL_GATE_CONFIG = ROOT / "config/eval_gate.yaml"
+EVAL_GATE_SCRIPT = ROOT / "scripts/eval_gate.py"
+BASELINE_BACKENDS = {"rules", "rule_based", "baseline"}
+
+
+def scores_by_version(root: Path = REC_RUNS) -> list[dict]:
+    """Latest scored batch per (split, prompt version), oldest version first."""
+    latest: dict[tuple[str, str], dict] = {}
+    for b in batch_stats(root):  # sorted by batch name = time
+        latest[(b["split"], b["prompt_version"])] = b
+    return sorted(latest.values(), key=lambda b: b["created_at"])
+
+
+def rule_baseline(root: Path = REC_RUNS) -> list[dict]:
+    """Scored batches of a rule-based (no model) baseline, if any were saved. Empty = none yet."""
+    out = []
+    for b in batch_stats(root):
+        name = b["batch"].lower()
+        if (b.get("backend") or "") in BASELINE_BACKENDS or "baseline" in name:
+            out.append(b)
+    return out
+
+
+def safety_screen_scores(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
+    """split -> the latest safety-screen score.json for that split."""
+    out: dict[str, dict] = {}
+    for f in sorted(root.glob("*/score.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d["_run_dir"] = f.parent.name
+        out[d["split"]] = d
+    return out
+
+
+def eval_gate_status(gate_dir: Path = EVAL_GATE_DIR, config: Path = EVAL_GATE_CONFIG) -> dict:
+    """Re-run the gate's pure comparison (scripts/eval_gate.py `check`) on the committed scorecards.
+
+    No model calls and no answer files: `check` only compares two saved JSON scorecards. If the
+    script can't be loaded, fall back to the committed REPORT.md text.
+    """
+    import importlib.util
+
+    import yaml
+
+    base_f, cand_f = gate_dir / "baseline.json", gate_dir / "candidate.json"
+    if not (base_f.exists() and cand_f.exists()):
+        return {"available": False}
+    base = json.loads(base_f.read_text(encoding="utf-8"))
+    cand = json.loads(cand_f.read_text(encoding="utf-8"))
+    out = {"available": True, "baseline": base, "candidate": cand}
+    try:
+        spec = importlib.util.spec_from_file_location("pfna_eval_gate", EVAL_GATE_SCRIPT)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        cfg = yaml.safe_load(config.read_text(encoding="utf-8"))
+        passed, lines = mod.check(base, cand, cfg)
+        out.update(passed=passed, lines=lines, how="re-checked now from the saved scorecards")
+    except Exception as e:  # noqa: BLE001 - show the committed report instead of crashing
+        report = (gate_dir / "REPORT.md").read_text(encoding="utf-8").splitlines()
+        lines = [x for x in report if x.split(" ", 1)[0] in ("ok", "WARN", "FAIL", "INFO")]
+        out.update(
+            passed=any(x.startswith("Gate PASSED") for x in report),
+            lines=lines,
+            how=f"from the committed REPORT.md (live re-check unavailable: {type(e).__name__})",
+        )
+    return out
+
+
+# ---------- Lineage (C6): rules file -> rule -> cited source ----------
+
+SOURCE_REGISTER = ROOT / "research/source_register.csv"
+ASSUMPTIONS = ROOT / "docs/ASSUMPTIONS.md"
+RESEARCH_NOTES = ROOT / "research/notes/2026-11-24_researcher_runs.md"
+LINEAGE_FILES = [
+    ("CRM call activity (ctx_v1 calls)", ROOT / "config/calls_rules.yaml"),
+    ("Territories, call plan, goals (ctx_v1)", ROOT / "config/territory_rules.yaml"),
+    ("Payers and PA policies (ctx_v1 formulary)", ROOT / "config/formulary_rules.yaml"),
+    ("Prescription data (brand_v2)", ROOT / "config/brand_rules.yaml"),
+    ("Synthetic rep notes (generator)", ROOT / "docs/synthetic_data/SYNTHETIC_DATA_AGENT.md"),
+]
+
+_PROPOSED = re.compile(r"PROPOSED-A#?[A-Za-z0-9]+")
+_SRC = re.compile(r"\bS\d{3}\b")
+_RN = re.compile(r"\bRN[12]-\d+\b")
+_ASSUMPTION = re.compile(r"\bA\d{1,2}\b")
+
+
+def source_register(path: Path = SOURCE_REGISTER) -> dict[str, dict]:
+    return {r["source_id"]: r for r in _csv(path)}
+
+
+def assumptions(path: Path = ASSUMPTIONS) -> dict[str, dict]:
+    """A# -> {text, status} from the table rows of docs/ASSUMPTIONS.md (read only)."""
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 5 and re.fullmatch(r"A\d{1,2}", cells[0]):
+            out[cells[0]] = {"text": cells[1], "status": cells[-1]}
+    return out
+
+
+def research_notes(path: Path = RESEARCH_NOTES) -> dict[str, str]:
+    """RN1-<row> (first table) and RN2-<item> (report 2) -> the raw line, for unregistered citations."""
+    out: dict[str, str] = {}
+    if not path.exists():
+        return out
+    part = 1
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("# Researcher report 2"):
+            part = 2
+        m = re.match(r"^\|\s*(\d+)\s*\|(.*)", line) if part == 1 else re.match(r"^(\d+) (.*)", line)
+        if m:
+            out[f"RN{part}-{m.group(1)}"] = m.group(2).strip(" |")
+    return out
+
+
+def _refs(text: str) -> dict[str, list[str]]:
+    proposed = sorted(set(_PROPOSED.findall(text)))
+    rest = _PROPOSED.sub(" ", text)
+    return {
+        "sources": sorted(set(_SRC.findall(rest))),
+        "research_notes": sorted(set(_RN.findall(rest)), key=lambda x: (x[:3], int(x[4:]))),
+        "assumptions": sorted(set(_ASSUMPTION.findall(rest)), key=lambda x: int(x[1:])),
+        "proposed": proposed,
+    }
+
+
+def _blocks_yaml(lines: list[str]) -> list[tuple[str, list[str]]]:
+    """Split a rules yaml into rules: each top-level key (and each 2-space child key under a
+    value-less parent). A comment block directly above a key (no blank line) belongs to it."""
+    blocks: list[tuple[str, list[str]]] = []
+    pending: list[str] = []
+    parent: str | None = None
+    cur: list[str] | None = None
+    for line in lines:
+        top = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        child = re.match(r"^  ([A-Za-z_\"][\w\"-]*):\s*(.*)$", line)
+        if not line.strip():
+            pending = []
+            continue
+        if line.lstrip().startswith("#") and not line.startswith("  "):
+            pending.append(line)
+            continue
+        if top:
+            value = top.group(2).split("#", 1)[0].strip()
+            parent = None if value else top.group(1)
+            cur = [*pending, line]
+            blocks.append((top.group(1), cur))
+        elif child and parent:
+            cur = [*pending, line]
+            blocks.append((f"{parent}.{child.group(1).strip(chr(34))}", cur))
+        elif cur is not None:
+            cur.append(line)
+        pending = []
+    return blocks
+
+
+def _blocks_md(lines: list[str]) -> list[tuple[str, list[str]]]:
+    blocks: list[tuple[str, list[str]]] = []
+    for line in lines:
+        if line.startswith("#"):
+            blocks.append((line.lstrip("#").strip(), []))
+        elif blocks:
+            blocks[-1][1].append(line)
+    return blocks
+
+
+def rules_lineage(path: Path, open_assumptions: set[str] | None = None) -> list[dict]:
+    """One row per rule in a rules file: cited sources, research notes, assumptions, PROPOSED tags.
+
+    ``basis`` (plain language): "PROPOSED (not agreed)" if any PROPOSED tag; else "open assumption"
+    if it cites an A# still open; else "sourced" if it cites a registered source or research note;
+    else "assumption" (cites only confirmed A#s) or "no citation".
+    """
+    lines = path.read_text(encoding="utf-8").splitlines()
+    blocks = _blocks_md(lines) if path.suffix == ".md" else _blocks_yaml(lines)
+    open_assumptions = open_assumptions or set()
+    # A child key that cites nothing itself is folded back into its parent rule.
+    merged: list[tuple[str, list[str]]] = []
+    for name, body in blocks:
+        parent = name.split(".", 1)[0]
+        if "." in name and merged and merged[-1][0].split(".", 1)[0] == parent:
+            if not any(_refs("\n".join(body)).values()):
+                merged[-1][1].extend(body)
+                continue
+        merged.append((name, list(body)))
+    out = []
+    for name, body in merged:
+        text = "\n".join(body)
+        r = _refs(text)
+        if r["proposed"]:
+            basis = "PROPOSED (not agreed)"
+        elif set(r["assumptions"]) & open_assumptions:
+            basis = "open assumption"
+        elif r["sources"] or r["research_notes"]:
+            basis = "sourced"
+        elif r["assumptions"]:
+            basis = "assumption"
+        else:
+            basis = "no citation"
+        out.append({"rule": name, "text": text, "basis": basis, **r})
+    return out

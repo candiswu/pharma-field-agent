@@ -13,6 +13,7 @@ from datetime import date, datetime, time
 import streamlit as st
 
 from pfna import followups as fu
+from pfna.context import load_context
 
 FOOTER = (
     "Student prototype. Fictional HCPs, practices and data. "
@@ -56,9 +57,24 @@ STATUS_LABEL = {
 
 
 @st.cache_resource(show_spinner=False)
+def _base():
+    return fu.load_dataset(), fu.load_saved_runs(), load_context()
+
+
+@st.cache_resource(show_spinner=False)
+def _plan(day: date) -> fu.CallPlan:
+    ds, _, ctx = _base()
+    return fu.call_plan_as_of(ds, datetime.combine(day, DAY_START), ctx)
+
+
 def data():
-    ds = fu.load_dataset()
-    return ds, fu.load_call_plan(ds), fu.load_saved_runs()
+    """(dataset, call plan in force on the demo day, saved runs). The plan is as-of filtered."""
+    ds, runs, _ = _base()
+    return ds, _plan(decision_at().date()), runs
+
+
+def context():
+    return _base()[2]
 
 
 # ------------------------------------------------------------------ login (B4)
@@ -138,11 +154,7 @@ def sidebar() -> None:
             help="The fictional data runs Jan–Jun 2026. The app shows only what you could have "
             "known by 8:00 that morning.",
         )
-        if plan.is_temporary:
-            st.caption(
-                "Call plan: temporary (derived from who wrote each HCP's notes) until the "
-                "territory files exist."
-            )
+        st.caption(f"Your {plan.source}.")
         if st.button("Sign out"):
             st.session_state.clear()
             st.rerun()
