@@ -1,0 +1,64 @@
+# Rules for synthetic CRM call activity (ROADMAP_V2 A2, dataset 1). Read ONLY by
+# src/pfna_gen/context_data.py. Citation keys: see config/territory_rules.yaml header.
+#
+# A "call" is the CRM activity record (date, channel, rep, account). A note is optional free text a rep
+# may attach to a call. So: every note has exactly one call; many calls have no note (BUSINESS_CASE R8:
+# notes are sparse). A call without a note says NOTHING about what was discussed; never infer content.
+
+version: 1
+seed: 20261124
+period: {start: "2026-01-01", end: "2026-06-30"}
+
+# Note sets whose notes must each get exactly one call. approved_v2 is the approved input set
+# (data/pilot/generated/APPROVED.md -> data/pilot/approved_v2); smoke-1 and gen-v5-1 are the other sets
+# brand_v2 already builds on (scripts/generate_brand.py), so every dataset covers the same 38 prescribers.
+note_sets:
+  - data/pilot/approved_v2
+  - data/pilot/generated/smoke-1
+  - data/pilot/generated/gen-v5-1
+
+channels: [in_person, virtual, phone, email]
+# Note channel -> call channel (notes today use in_person and phone only).
+note_channel_map: {in_person: in_person, phone: phone, virtual: virtual, email: email}
+
+# --- Note-less calls -----------------------------------------------------------------------------
+# Each month, calls per HCP = round(planned frequency x attainment). Linked (noted) calls count first;
+# note-less calls fill the rest. If notes already exceed the target, no note-less calls are added.
+#   PROPOSED-A#C1: plan attainment per rep-month drawn from 0.7-1.0 (unsourced; reps rarely hit 100%).
+attainment: [0.7, 1.0]
+#   PROPOSED-A#C2: channel mix for note-less calls. RN1-17 (Veeva Pulse 2Q25, snippet) and RN2-12
+#     (Veeva Pulse 1Q24) say oncology access is restricted and video/content use grows, but give no
+#     numbers we could read, so the split is a guess.
+noteless_channel_mix: {in_person: 0.5, virtual: 0.15, phone: 0.15, email: 0.2}
+#   PROPOSED-A#C3 (conservative): no note-less call before an HCP's first note (a call before the first
+#     note could contradict a note that reads like a first contact), none on the same day as a note,
+#     and at least `min_gap_days` from any other call to the same HCP.
+min_gap_days: 3
+#   PROPOSED-A#C4: weekdays only, business hours, skipping US federal holidays in the period.
+business_hours: ["09:00", "16:30"]
+holidays: ["2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19"]
+#   PROPOSED-A#C5: duration in minutes by channel (unsourced; oncology visits are often brief, RN2-12).
+#     Email has no duration.
+duration_minutes: {in_person: [5, 20], virtual: [10, 25], phone: [3, 12]}
+
+# --- Availability (as-of) --------------------------------------------------------------------------
+# A noted call becomes visible when its note does (the note is part of the call report).
+#   PROPOSED-A#C6: a note-less call is synced/submitted 0-2 days after it happens, at 18:00
+#     (company SOPs often require prompt submission; no public source found).
+noteless_submit_lag_days: [0, 2]
+submit_hour: "18:00"
+
+# --- Anchors: notes that mention another rep contact ------------------------------------------------
+# Each quote must appear word for word in the note (checked). `returned_call` = the rep phoned first,
+# so an outbound note-less phone call is placed `days_before` the note. `visit` = the note says a visit
+# was booked or moved, so an in-person call must exist in the window (an existing noted call counts);
+# `no_visit_days` = the original slot that was moved away from, where no in-person call may be placed.
+# Offsets are calendar days from the note date.
+anchors:
+  - {note_id: H012-N03, type: returned_call, quote: "Navigator returned my call.", days_before: [1, 5]}
+  - {note_id: H013-N03, type: returned_call, quote: "coordinator returned my call.", days_before: [1, 5]}
+  - {note_id: H003-N03, type: visit, quote: "called to reschedule my next visit", window_days: [3, 21]}
+  - {note_id: H011-N02, type: visit, quote: "push my next visit to the following week", window_days: [7, 14], no_visit_days: [1, 6]}
+  - {note_id: H016-N02, type: visit, quote: "book the next visit with him for late March", window: ["2026-03-20", "2026-03-31"]}
+  - {note_id: H022-N04, type: visit, quote: "move next week's visit to June", window: ["2026-06-01", "2026-06-30"], no_visit_until: "2026-05-31"}
+  - {note_id: H025-N02, type: visit, quote: "move next week's visit with Dr. Siddiqui to a different day", window_days: [3, 18]}
