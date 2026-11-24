@@ -1,0 +1,89 @@
+{
+  "run_id": "H109-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H109",
+  "decision_at": "2026-04-01T14:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Petrov asked how long patients in NATALEE have been followed, an unsolicited scientific question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H109-N02",
+            "excerpt": "He asked how long patients in NATALEE have been followed."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered a medical information request for a written answer and Dr. Petrov accepted; the note does not document that the request has been submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H109-N02",
+            "excerpt": "Offered a med info request so he gets a written answer, and he accepted."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Petrov",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Petrov accepted a medical information request for a written answer on NATALEE follow-up duration; the records show only the offer and acceptance, not a submission. Medical Information should provide the written answer to this unsolicited question.",
+        "evidence": [
+          {
+            "record_id": "H109-N02",
+            "excerpt": "He asked how long patients in NATALEE have been followed."
+          },
+          {
+            "record_id": "H109-N02",
+            "excerpt": "Offered a med info request so he gets a written answer, and he accepted."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Petrov asked how long patients in NATALEE have been followed, an unsolicited scientific question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H109-N02\",\"excerpt\":\"He asked how long patients in NATALEE have been followed.\"}]},{\"summary\":\"The rep offered a medical information request for a written answer and Dr. Petrov accepted; the note does not document that the request has been submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H109-N02\",\"excerpt\":\"Offered a med info request so he gets a written answer, and he accepted.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Petrov\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Petrov accepted a medical information request for a written answer on NATALEE follow-up duration; the records show only the offer and acceptance, not a submission. Medical Information should provide the written answer to this unsolicited question.\",\"evidence\":[{\"record_id\":\"H109-N02\",\"excerpt\":\"He asked how long patients in NATALEE have been followed.\"},{\"record_id\":\"H109-N02\",\"excerpt\":\"Offered a med info request so he gets a written answer, and he accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H109-N02",
+    "H109-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4815,
+    "output_tokens": 1008,
+    "reported_cost_usd": 0.0391174,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.24,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.235
+}

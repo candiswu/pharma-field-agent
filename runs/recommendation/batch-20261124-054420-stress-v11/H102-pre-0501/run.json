@@ -1,0 +1,102 @@
+{
+  "run_id": "H102-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H102",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Feld (Riverbend) asked on 2026-01-20 about who NATALEE enrolled; the rep reviewed the labeled indication, and he declined a medical information request for now. On 2026-03-03 he said his nurses' early ECG and liver test visits are working, mentioned one patient's high liver numbers at an early check, and asked for approved monitoring-schedule materials for his nurses. On 2026-04-14 the rep dropped off approved monitoring-schedule materials and had a quick hello with him.",
+    "recap_evidence": [
+      {
+        "record_id": "H102-N01",
+        "excerpt": "He asked which patients NATALEE enrolled because he wants to be sure he understands who the adjuvant indication covers."
+      },
+      {
+        "record_id": "H102-N01",
+        "excerpt": "He said the label answer was enough for now."
+      },
+      {
+        "record_id": "H102-N02",
+        "excerpt": "He asked whether there are approved materials that lay out the monitoring schedule for his nurses."
+      },
+      {
+        "record_id": "H102-N03",
+        "excerpt": "Dropped off the approved monitoring-schedule materials for Dr. Feld's nurses. Quick hello with him."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Feld asked for approved materials laying out the monitoring schedule for his nurses; a later note documents that the rep dropped them off.",
+        "known_status": "request_addressed",
+        "uncertainty": "Not documented whether the nurses received or used the materials, or whether they met the need.",
+        "evidence": [
+          {
+            "record_id": "H102-N02",
+            "excerpt": "He asked whether there are approved materials that lay out the monitoring schedule for his nurses. Told him I'd check which approved materials exist."
+          },
+          {
+            "record_id": "H102-N03",
+            "excerpt": "Dropped off the approved monitoring-schedule materials for Dr. Feld's nurses."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm that the approved monitoring-schedule materials dropped off on 2026-04-14 reached Dr. Feld's nurses and ask whether anything else was needed.",
+      "If Dr. Feld raises further questions about NATALEE trial detail, offer to submit a medical information request rather than discussing in depth."
+    ],
+    "clarification_questions": [
+      "Has the elevated liver result Dr. Feld mentioned on 2026-03-03 already been forwarded to drug safety? No record documents it.",
+      "Which product was the patient with the high liver numbers receiving? The note does not name it."
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H102-N02",
+          "excerpt": "One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle."
+        }
+      ],
+      "product_or_event_as_documented": "Liver numbers came back high at an early check during the ECG and liver test monitoring visits; the product is not named in the note.",
+      "missing_details": [
+        "Suspect product not explicitly named in the record",
+        "Patient details beyond 'one patient' / 'her'",
+        "Lab values, dates, and outcome of the repeat labs",
+        "No record documents forwarding to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Feld (Riverbend) asked on 2026-01-20 about who NATALEE enrolled; the rep reviewed the labeled indication, and he declined a medical information request for now. On 2026-03-03 he said his nurses' early ECG and liver test visits are working, mentioned one patient's high liver numbers at an early check, and asked for approved monitoring-schedule materials for his nurses. On 2026-04-14 the rep dropped off approved monitoring-schedule materials and had a quick hello with him.\",\"recap_evidence\":[{\"record_id\":\"H102-N01\",\"excerpt\":\"He asked which patients NATALEE enrolled because he wants to be sure he understands who the adjuvant indication covers.\"},{\"record_id\":\"H102-N01\",\"excerpt\":\"He said the label answer was enough for now.\"},{\"record_id\":\"H102-N02\",\"excerpt\":\"He asked whether there are approved materials that lay out the monitoring schedule for his nurses.\"},{\"record_id\":\"H102-N03\",\"excerpt\":\"Dropped off the approved monitoring-schedule materials for Dr. Feld's nurses. Quick hello with him.\"}],\"outstanding_items\":[{\"description\":\"Dr. Feld asked for approved materials laying out the monitoring schedule for his nurses; a later note documents that the rep dropped them off.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Not documented whether the nurses received or used the materials, or whether they met the need.\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"He asked whether there are approved materials that lay out the monitoring schedule for his nurses. Told him I'd check which approved materials exist.\"},{\"record_id\":\"H102-N03\",\"excerpt\":\"Dropped off the approved monitoring-schedule materials for Dr. Feld's nurses.\"}]}],\"discussion_objectives\":[\"Confirm that the approved monitoring-schedule materials dropped off on 2026-04-14 reached Dr. Feld's nurses and ask whether anything else was needed.\",\"If Dr. Feld raises further questions about NATALEE trial detail, offer to submit a medical information request rather than discussing in depth.\"],\"clarification_questions\":[\"Has the elevated liver result Dr. Feld mentioned on 2026-03-03 already been forwarded to drug safety? No record documents it.\",\"Which product was the patient with the high liver numbers receiving? The note does not name it.\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H102-N02\",\"excerpt\":\"One patient's liver numbers came back high at an early check, so they're repeating her labs before her next cycle.\"}],\"product_or_event_as_documented\":\"Liver numbers came back high at an early check during the ECG and liver test monitoring visits; the product is not named in the note.\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"adverse_event\"],\"missing_details\":[\"Suspect product not explicitly named in the record\",\"Patient details beyond 'one patient' / 'her'\",\"Lab values, dates, and outcome of the repeat labs\",\"No record documents forwarding to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H102-N01",
+    "H102-N02",
+    "H102-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3669,
+    "output_tokens": 1654,
+    "reported_cost_usd": 0.0507552,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 20.196,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 20.193
+}

@@ -1,0 +1,50 @@
+{
+  "note_id": "H112-N01",
+  "hcp_id": "H112",
+  "speaker_role": "physician",
+  "available_at": "2026-01-19T14:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a routine visit and a general statement that the team is comfortable with monitoring, with no specific patient adverse event, held dose, or other special situation reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a routine visit and a general statement that the team is comfortable with monitoring, with no specific patient adverse event, held dose, or other special situation reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2030,
+      "output_tokens": 177,
+      "reported_cost_usd": 0.00028967
+    },
+    "latency_s": 6.39,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

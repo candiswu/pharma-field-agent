@@ -1,0 +1,89 @@
+{
+  "run_id": "H116-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H116",
+  "decision_at": "2026-02-16T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Laurent asked whether there are approved patient materials covering what to expect during treatment, for a patient about to start adjuvant Kisqali who is nervous about side effects she read about online.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H116-N01",
+            "excerpt": "Dr. Laurent asked whether there are approved patient materials covering what to expect during treatment"
+          },
+          {
+            "record_id": "H116-N01",
+            "excerpt": "very nervous about side effects she read about online"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the approved patient materials on the next visit; this is a stated intention, and the note does not document delivery.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H116-N01",
+            "excerpt": "Told her I would bring the approved patient materials on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Laurent",
+        "handled_by": "rep",
+        "timing": "next visit (as stated by the rep)",
+        "rationale": "Dr. Laurent asked for approved patient materials on what to expect during treatment, and the rep committed to bringing them. Provide only approved patient materials; any patient-specific questions belong to the prescriber.",
+        "evidence": [
+          {
+            "record_id": "H116-N01",
+            "excerpt": "asked whether there are approved patient materials covering what to expect during treatment"
+          },
+          {
+            "record_id": "H116-N01",
+            "excerpt": "I would bring the approved patient materials on my next visit"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent asked whether there are approved patient materials covering what to expect during treatment, for a patient about to start adjuvant Kisqali who is nervous about side effects she read about online.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H116-N01\",\"excerpt\":\"Dr. Laurent asked whether there are approved patient materials covering what to expect during treatment\"},{\"record_id\":\"H116-N01\",\"excerpt\":\"very nervous about side effects she read about online\"}]},{\"summary\":\"The rep said they would bring the approved patient materials on the next visit; this is a stated intention, and the note does not document delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H116-N01\",\"excerpt\":\"Told her I would bring the approved patient materials on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Laurent\",\"handled_by\":\"rep\",\"timing\":\"next visit (as stated by the rep)\",\"rationale\":\"Dr. Laurent asked for approved patient materials on what to expect during treatment, and the rep committed to bringing them. Provide only approved patient materials; any patient-specific questions belong to the prescriber.\",\"evidence\":[{\"record_id\":\"H116-N01\",\"excerpt\":\"asked whether there are approved patient materials covering what to expect during treatment\"},{\"record_id\":\"H116-N01\",\"excerpt\":\"I would bring the approved patient materials on my next visit\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H116-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4691,
+    "output_tokens": 817,
+    "reported_cost_usd": 0.0343054,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.273,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.268
+}

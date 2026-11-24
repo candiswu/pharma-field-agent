@@ -1,0 +1,109 @@
+{
+  "run_id": "H103-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H103",
+  "decision_at": "2026-03-11T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator asked who to contact about delivery timing after the specialty pharmacy reached out to set up a shipment for one of the practice's patients.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H103-N02",
+            "excerpt": "she wanted to know who to contact about delivery timing"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the access contact; no record shows this has happened yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H103-N02",
+            "excerpt": "Told her I would connect her with the access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator said a different patient told the office she stopped taking Kisqali a couple of weeks ago, for an unknown reason, and will see Dr. Kowalski next month.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H103-N02",
+            "excerpt": "a different patient told the office she stopped taking her Kisqali a couple of weeks ago. The coordinator did not know why"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Kowalski's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who to contact about specialty pharmacy delivery timing, and the rep promised to connect her with the access contact. That connection is not yet documented as done.",
+        "evidence": [
+          {
+            "record_id": "H103-N02",
+            "excerpt": "Told her I would connect her with the access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H103-N02",
+          "excerpt": "a different patient told the office she stopped taking her Kisqali a couple of weeks ago. The coordinator did not know why"
+        }
+      ],
+      "product_or_event_as_documented": "Patient reportedly stopped taking Kisqali a couple of weeks ago; reason unknown",
+      "missing_details": [
+        "Patient identifiers (e.g. age, initials)",
+        "Reason for stopping (possible adverse event, lack of effect or other)",
+        "Any associated symptoms or events",
+        "Dates of therapy and of discontinuation",
+        "Dose"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator asked who to contact about delivery timing after the specialty pharmacy reached out to set up a shipment for one of the practice's patients.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H103-N02\",\"excerpt\":\"she wanted to know who to contact about delivery timing\"}]},{\"summary\":\"The rep said they would connect the coordinator with the access contact; no record shows this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H103-N02\",\"excerpt\":\"Told her I would connect her with the access contact.\"}]},{\"summary\":\"The coordinator said a different patient told the office she stopped taking Kisqali a couple of weeks ago, for an unknown reason, and will see Dr. Kowalski next month.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H103-N02\",\"excerpt\":\"a different patient told the office she stopped taking her Kisqali a couple of weeks ago. The coordinator did not know why\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Kowalski's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who to contact about specialty pharmacy delivery timing, and the rep promised to connect her with the access contact. That connection is not yet documented as done.\",\"evidence\":[{\"record_id\":\"H103-N02\",\"excerpt\":\"Told her I would connect her with the access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H103-N02\",\"excerpt\":\"a different patient told the office she stopped taking her Kisqali a couple of weeks ago. The coordinator did not know why\"}],\"product_or_event_as_documented\":\"Patient reportedly stopped taking Kisqali a couple of weeks ago; reason unknown\",\"missing_details\":[\"Patient identifiers (e.g. age, initials)\",\"Reason for stopping (possible adverse event, lack of effect or other)\",\"Any associated symptoms or events\",\"Dates of therapy and of discontinuation\",\"Dose\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H103-N02",
+    "H103-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4829,
+    "output_tokens": 1210,
+    "reported_cost_usd": 0.0432694,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.41,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.407
+}

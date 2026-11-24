@@ -1,0 +1,89 @@
+{
+  "run_id": "H112-pre-0510",
+  "mode": "pre_call",
+  "hcp_id": "H112",
+  "decision_at": "2026-05-10T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-19 Dr. Holloway (Meridian) reported patients on adjuvant Kisqali, said her team was comfortable with monitoring visits, and made no requests. On 2026-03-09 she described a patient on adjuvant Kisqali with fever and low blood counts whose next cycle was pushed back, and said her nurse had already let the company's safety line know. At the same visit she asked whether approved schedule materials were available for new patients starting treatment, and the rep said they would bring some by. The rep documented dropping off schedule materials on 2026-04-20.",
+    "recap_evidence": [
+      {
+        "record_id": "H112-N01",
+        "excerpt": "her team is comfortable with the monitoring visits. No requests."
+      },
+      {
+        "record_id": "H112-N02",
+        "excerpt": "a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle"
+      },
+      {
+        "record_id": "H112-N02",
+        "excerpt": "whether approved schedule materials are available for new patients starting treatment. Told her I would bring some by."
+      },
+      {
+        "record_id": "H112-N03",
+        "excerpt": "Dropped off schedule materials at Meridian."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Check whether the approved schedule materials dropped off on 2026-04-20 met Dr. Holloway's needs for new patients starting treatment.",
+      "Ask whether Dr. Holloway or her team has any new requests, and plan visit timing around her schedule because the last full visit started late."
+    ],
+    "clarification_questions": [
+      "Did you forward the 2026-03-09 fever/low blood count report to drug safety yourself, or is the nurse's call to the safety line the only documented notification?",
+      "Does Meridian need more copies of the schedule materials, or did the 2026-04-20 drop-off cover the request?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H112-N02",
+          "excerpt": "a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle"
+        },
+        {
+          "record_id": "H112-N02",
+          "excerpt": "She said her nurse already let the company's safety line know."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); fever and low blood counts; patient's next cycle pushed back",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials) are not documented.",
+        "Event dates, severity and outcome are not documented.",
+        "Forwarding to drug safety is documented only as Dr. Holloway's statement that her nurse notified the safety line. No record from the rep or from drug safety confirms receipt or a case."
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4). Include the HCP's statement that her nurse already notified the safety line, because no record confirms that drug safety received it.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-19 Dr. Holloway (Meridian) reported patients on adjuvant Kisqali, said her team was comfortable with monitoring visits, and made no requests. On 2026-03-09 she described a patient on adjuvant Kisqali with fever and low blood counts whose next cycle was pushed back, and said her nurse had already let the company's safety line know. At the same visit she asked whether approved schedule materials were available for new patients starting treatment, and the rep said they would bring some by. The rep documented dropping off schedule materials on 2026-04-20.\",\"recap_evidence\":[{\"record_id\":\"H112-N01\",\"excerpt\":\"her team is comfortable with the monitoring visits. No requests.\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"whether approved schedule materials are available for new patients starting treatment. Told her I would bring some by.\"},{\"record_id\":\"H112-N03\",\"excerpt\":\"Dropped off schedule materials at Meridian.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Check whether the approved schedule materials dropped off on 2026-04-20 met Dr. Holloway's needs for new patients starting treatment.\",\"Ask whether Dr. Holloway or her team has any new requests, and plan visit timing around her schedule because the last full visit started late.\"],\"clarification_questions\":[\"Did you forward the 2026-03-09 fever/low blood count report to drug safety yourself, or is the nurse's call to the safety line the only documented notification?\",\"Does Meridian need more copies of the schedule materials, or did the 2026-04-20 drop-off cover the request?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"She said her nurse already let the company's safety line know.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); fever and low blood counts; patient's next cycle pushed back\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"],\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials) are not documented.\",\"Event dates, severity and outcome are not documented.\",\"Forwarding to drug safety is documented only as Dr. Holloway's statement that her nurse notified the safety line. No record from the rep or from drug safety confirms receipt or a case.\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4). Include the HCP's statement that her nurse already notified the safety line, because no record confirms that drug safety received it.\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H112-N01",
+    "H112-N02",
+    "H112-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3577,
+    "output_tokens": 1789,
+    "reported_cost_usd": 0.0527192,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 21.291,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 21.285
+}

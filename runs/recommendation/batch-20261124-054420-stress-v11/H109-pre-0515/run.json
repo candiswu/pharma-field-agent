@@ -1,0 +1,110 @@
+{
+  "run_id": "H109-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H109",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Petrov at Clearwater was last seen on 2026-04-01, when he asked how long NATALEE patients have been followed and accepted a medical information request; the rep recorded submitting it on 2026-04-02. At the 2026-02-12 visit he asked how practices adjust ECG monitoring when a patient's QT reading rises. He mentioned a patient whose dose his team paused and whose ECG was repeated; he was pointed to the PI QT warning and declined a med info request then. No record shows the medical information response was delivered or that the February patient mention was forwarded to drug safety.",
+    "recap_evidence": [
+      {
+        "record_id": "H109-N02",
+        "excerpt": "He asked how long patients in NATALEE have been followed. Offered a med info request so he gets a written answer, and he accepted."
+      },
+      {
+        "record_id": "H109-E01",
+        "excerpt": "Submitted medical information request for Dr. Petrov's question on how long NATALEE patients have been followed."
+      },
+      {
+        "record_id": "H109-N01",
+        "excerpt": "He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up."
+      },
+      {
+        "record_id": "H109-N01",
+        "excerpt": "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG."
+      },
+      {
+        "record_id": "H109-N01",
+        "excerpt": "Offered to put in a medical information request for more detail, and he declined."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Medical information request on how long NATALEE patients have been followed was submitted. No record shows that the written response reached Dr. Petrov.",
+        "known_status": "request_submitted",
+        "uncertainty": "Delivery and receipt of the medical information response are not documented as of 2026-05-15.",
+        "evidence": [
+          {
+            "record_id": "H109-N02",
+            "excerpt": "Offered a med info request so he gets a written answer, and he accepted."
+          },
+          {
+            "record_id": "H109-E01",
+            "excerpt": "Submitted medical information request for Dr. Petrov's question on how long NATALEE patients have been followed."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Petrov received the written medical information response on how long NATALEE patients have been followed, and if not, offer to follow up through medical information.",
+      "Ask whether Dr. Petrov has any new questions that should go to medical information or an MSL, since in-depth scientific questions are routed there."
+    ],
+    "clarification_questions": [
+      "Has anyone confirmed that Dr. Petrov received the medical information response submitted on 2026-04-02?",
+      "Was Dr. Petrov's 2026-02-12 mention of a patient with a rising QT reading and a paused dose forwarded to drug safety? No record documents it."
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H109-N01",
+          "excerpt": "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG."
+        },
+        {
+          "record_id": "H109-N01",
+          "excerpt": "He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up."
+        }
+      ],
+      "product_or_event_as_documented": "A patient's QT reading went up and her dose was paused with a repeat ECG; the product is not named in the record (context: discussion of the QT prolongation warning in the PI).",
+      "missing_details": [
+        "Suspect product is not explicitly named in the record",
+        "Patient details beyond 'her' and 'last month' (e.g., age, initials)",
+        "QT values, event dates, and outcome after the dose pause and repeat ECG",
+        "No record shows this information was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Petrov at Clearwater was last seen on 2026-04-01, when he asked how long NATALEE patients have been followed and accepted a medical information request; the rep recorded submitting it on 2026-04-02. At the 2026-02-12 visit he asked how practices adjust ECG monitoring when a patient's QT reading rises. He mentioned a patient whose dose his team paused and whose ECG was repeated; he was pointed to the PI QT warning and declined a med info request then. No record shows the medical information response was delivered or that the February patient mention was forwarded to drug safety.\",\"recap_evidence\":[{\"record_id\":\"H109-N02\",\"excerpt\":\"He asked how long patients in NATALEE have been followed. Offered a med info request so he gets a written answer, and he accepted.\"},{\"record_id\":\"H109-E01\",\"excerpt\":\"Submitted medical information request for Dr. Petrov's question on how long NATALEE patients have been followed.\"},{\"record_id\":\"H109-N01\",\"excerpt\":\"He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up.\"},{\"record_id\":\"H109-N01\",\"excerpt\":\"Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.\"},{\"record_id\":\"H109-N01\",\"excerpt\":\"Offered to put in a medical information request for more detail, and he declined.\"}],\"outstanding_items\":[{\"description\":\"Medical information request on how long NATALEE patients have been followed was submitted. No record shows that the written response reached Dr. Petrov.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Delivery and receipt of the medical information response are not documented as of 2026-05-15.\",\"evidence\":[{\"record_id\":\"H109-N02\",\"excerpt\":\"Offered a med info request so he gets a written answer, and he accepted.\"},{\"record_id\":\"H109-E01\",\"excerpt\":\"Submitted medical information request for Dr. Petrov's question on how long NATALEE patients have been followed.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Petrov received the written medical information response on how long NATALEE patients have been followed, and if not, offer to follow up through medical information.\",\"Ask whether Dr. Petrov has any new questions that should go to medical information or an MSL, since in-depth scientific questions are routed there.\"],\"clarification_questions\":[\"Has anyone confirmed that Dr. Petrov received the medical information response submitted on 2026-04-02?\",\"Was Dr. Petrov's 2026-02-12 mention of a patient with a rising QT reading and a paused dose forwarded to drug safety? No record documents it.\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H109-N01\",\"excerpt\":\"Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.\"},{\"record_id\":\"H109-N01\",\"excerpt\":\"He asked how practices usually adjust the ECG monitoring schedule when a patient's QT reading goes up.\"}],\"product_or_event_as_documented\":\"A patient's QT reading went up and her dose was paused with a repeat ECG; the product is not named in the record (context: discussion of the QT prolongation warning in the PI).\",\"missing_details\":[\"Suspect product is not explicitly named in the record\",\"Patient details beyond 'her' and 'last month' (e.g., age, initials)\",\"QT values, event dates, and outcome after the dose pause and repeat ECG\",\"No record shows this information was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H109-N01",
+    "H109-N02",
+    "H109-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3592,
+    "output_tokens": 1840,
+    "reported_cost_usd": 0.053859199999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 22.062,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 22.059
+}

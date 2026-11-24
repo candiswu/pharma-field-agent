@@ -1,0 +1,119 @@
+{
+  "run_id": "H104-pre-0420",
+  "mode": "pre_call",
+  "hcp_id": "H104",
+  "decision_at": "2026-04-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-27 Dr. Achebe asked how practices typically fit ECG and liver function test visits into the first cycles of adjuvant Kisqali, and the rep pointed him to the PI monitoring sections. On 2026-02-24 a front-desk staffer relayed a patient's call reporting dry cough and breathlessness since starting Kisqali; no record shows it was forwarded to drug safety. On 2026-04-07 Dr. Achebe asked whether node-negative patients were included in NATALEE. The rep described the indication and offered a medical information request, which he declined.",
+    "recap_evidence": [
+      {
+        "record_id": "H104-N01",
+        "excerpt": "He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali."
+      },
+      {
+        "record_id": "H104-N01",
+        "excerpt": "Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings"
+      },
+      {
+        "record_id": "H104-N02",
+        "excerpt": "a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali"
+      },
+      {
+        "record_id": "H104-N03",
+        "excerpt": "He asked whether node-negative patients were included in NATALEE."
+      },
+      {
+        "record_id": "H104-N03",
+        "excerpt": "offered a medical information request for more detail. He declined."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Achebe asked how other offices handle the timing of ECG and LFT checks early in adjuvant Kisqali. The rep pointed him to the PI monitoring sections, but nothing documents an answer to his practical scheduling question.",
+        "known_status": "contact_made",
+        "uncertainty": "Unknown whether the PI reference met his need or whether office staff would want practical oral-therapy education from a clinical educator (A12).",
+        "evidence": [
+          {
+            "record_id": "H104-N01",
+            "excerpt": "He wanted to know how other offices typically handle the timing of those checks early on."
+          },
+          {
+            "record_id": "H104-N01",
+            "excerpt": "Pointed him to the monitoring sections of the PI"
+          }
+        ]
+      },
+      {
+        "description": "A patient report of dry cough and breathlessness after starting Kisqali was relayed to the rep. No record documents forwarding it to drug safety.",
+        "known_status": null,
+        "uncertainty": "Forwarding to drug safety is not documented. The nurse's follow-up is also unknown.",
+        "evidence": [
+          {
+            "record_id": "H104-N02",
+            "excerpt": "Front-desk staffer mentioned a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali. Front desk passed the message to the nurse."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Achebe whether his question about fitting ECG and LFT visits into early cycles is still open, and if office staff want practical support, offer a clinical educator connection (A12).",
+      "If Dr. Achebe raises further questions on NATALEE eligibility or node status, offer the medical information pathway again (A3, A8).",
+      "Confirm the date and logistics of the upcoming visit, since the latest documented appointment confirmation (2026-02-24) referred to a March appointment."
+    ],
+    "clarification_questions": [
+      "Was the 2026-02-24 patient report of dry cough and breathlessness forwarded to drug safety? If not, it needs forwarding now.",
+      "Did Dr. Achebe indicate after the 2026-01-27 visit whether the PI monitoring sections answered his ECG/LFT scheduling question?",
+      "What is the confirmed date and format of the upcoming visit with Dr. Achebe?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H104-N02",
+          "excerpt": "a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; dry cough and getting winded on the stairs",
+      "missing_details": [
+        "Patient identifiers (patient not named or otherwise identified)",
+        "Reporter identity (front-desk staffer unnamed; Dr. Achebe's office at Northgate)",
+        "Onset date, severity and outcome",
+        "Nurse/clinical follow-up",
+        "No record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-27 Dr. Achebe asked how practices typically fit ECG and liver function test visits into the first cycles of adjuvant Kisqali, and the rep pointed him to the PI monitoring sections. On 2026-02-24 a front-desk staffer relayed a patient's call reporting dry cough and breathlessness since starting Kisqali; no record shows it was forwarded to drug safety. On 2026-04-07 Dr. Achebe asked whether node-negative patients were included in NATALEE. The rep described the indication and offered a medical information request, which he declined.\",\"recap_evidence\":[{\"record_id\":\"H104-N01\",\"excerpt\":\"He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali.\"},{\"record_id\":\"H104-N01\",\"excerpt\":\"Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings\"},{\"record_id\":\"H104-N02\",\"excerpt\":\"a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali\"},{\"record_id\":\"H104-N03\",\"excerpt\":\"He asked whether node-negative patients were included in NATALEE.\"},{\"record_id\":\"H104-N03\",\"excerpt\":\"offered a medical information request for more detail. He declined.\"}],\"outstanding_items\":[{\"description\":\"Dr. Achebe asked how other offices handle the timing of ECG and LFT checks early in adjuvant Kisqali. The rep pointed him to the PI monitoring sections, but nothing documents an answer to his practical scheduling question.\",\"known_status\":\"contact_made\",\"uncertainty\":\"Unknown whether the PI reference met his need or whether office staff would want practical oral-therapy education from a clinical educator (A12).\",\"evidence\":[{\"record_id\":\"H104-N01\",\"excerpt\":\"He wanted to know how other offices typically handle the timing of those checks early on.\"},{\"record_id\":\"H104-N01\",\"excerpt\":\"Pointed him to the monitoring sections of the PI\"}]},{\"description\":\"A patient report of dry cough and breathlessness after starting Kisqali was relayed to the rep. No record documents forwarding it to drug safety.\",\"known_status\":null,\"uncertainty\":\"Forwarding to drug safety is not documented. The nurse's follow-up is also unknown.\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"Front-desk staffer mentioned a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali. Front desk passed the message to the nurse.\"}]}],\"discussion_objectives\":[\"Ask Dr. Achebe whether his question about fitting ECG and LFT visits into early cycles is still open, and if office staff want practical support, offer a clinical educator connection (A12).\",\"If Dr. Achebe raises further questions on NATALEE eligibility or node status, offer the medical information pathway again (A3, A8).\",\"Confirm the date and logistics of the upcoming visit, since the latest documented appointment confirmation (2026-02-24) referred to a March appointment.\"],\"clarification_questions\":[\"Was the 2026-02-24 patient report of dry cough and breathlessness forwarded to drug safety? If not, it needs forwarding now.\",\"Did Dr. Achebe indicate after the 2026-01-27 visit whether the PI monitoring sections answered his ECG/LFT scheduling question?\",\"What is the confirmed date and format of the upcoming visit with Dr. Achebe?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H104-N02\",\"excerpt\":\"a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali\"}],\"product_or_event_as_documented\":\"Kisqali; dry cough and getting winded on the stairs\",\"minimum_elements_documented\":[\"suspect_product\",\"adverse_event\"],\"missing_details\":[\"Patient identifiers (patient not named or otherwise identified)\",\"Reporter identity (front-desk staffer unnamed; Dr. Achebe's office at Northgate)\",\"Onset date, severity and outcome\",\"Nurse/clinical follow-up\",\"No record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H104-N01",
+    "H104-N02",
+    "H104-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3670,
+    "output_tokens": 2548,
+    "reported_cost_usd": 0.0686432,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 27.124,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 27.117
+}

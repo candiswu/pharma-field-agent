@@ -1,0 +1,87 @@
+{
+  "run_id": "H114-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H114",
+  "decision_at": "2026-04-09T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Haddad reported receiving the medical information written response to his pregnancy/contraception question (requested in H114-N01, submitted per H114-E01) and said it was useful, which closes that request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H114-N02",
+            "excerpt": "He got the written response from medical information on the pregnancy/contraception question and said it was useful."
+          },
+          {
+            "record_id": "H114-E01",
+            "excerpt": "Submitted a medical information request for Dr. Haddad's question on pregnancy and contraception information"
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded no new requests from this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H114-N02",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The medical information request was answered and the physician raised no new requests. Nothing further is needed from this note.",
+        "evidence": [
+          {
+            "record_id": "H114-N02",
+            "excerpt": "said it was useful. No other requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Haddad reported receiving the medical information written response to his pregnancy/contraception question (requested in H114-N01, submitted per H114-E01) and said it was useful, which closes that request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H114-N02\",\"excerpt\":\"He got the written response from medical information on the pregnancy/contraception question and said it was useful.\"},{\"record_id\":\"H114-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Haddad's question on pregnancy and contraception information\"}]},{\"summary\":\"The rep recorded no new requests from this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H114-N02\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The medical information request was answered and the physician raised no new requests. Nothing further is needed from this note.\",\"evidence\":[{\"record_id\":\"H114-N02\",\"excerpt\":\"said it was useful. No other requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H114-N02",
+    "H114-N01",
+    "H114-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4880,
+    "output_tokens": 593,
+    "reported_cost_usd": 0.0313374,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.111,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.107
+}

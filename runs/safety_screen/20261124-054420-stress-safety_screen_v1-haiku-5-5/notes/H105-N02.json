@@ -1,0 +1,74 @@
+{
+  "note_id": "H105-N02",
+  "hcp_id": "H105",
+  "speaker_role": "physician",
+  "available_at": "2026-03-19T18:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.",
+      "Vasquez asked what information the company has on pregnancy during this therapy."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "pregnancy: 'pregnant'; pregnancy: 'pregnancy'",
+    "hits": [
+      {
+        "rule_id": "pregnancy",
+        "category": "special_situation",
+        "basis": "A6 / LABEL embryo-fetal toxicity",
+        "matched": "pregnant",
+        "excerpt": "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "pregnancy",
+        "category": "special_situation",
+        "basis": "A6 / LABEL embryo-fetal toxicity",
+        "matched": "pregnancy",
+        "excerpt": "Vasquez asked what information the company has on pregnancy during this therapy.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "The note reports a patient taking Kisqali who is pregnant, which is a pregnancy exposure that needs drug-safety review.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.\"}], \"speaker_role\": \"physician\", \"category\": [\"special_situation\"], \"reason\": \"The note reports a patient taking Kisqali who is pregnant, which is a pregnancy exposure that needs drug-safety review.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2084,
+      "output_tokens": 350,
+      "reported_cost_usd": 0.00038697000000000004
+    },
+    "latency_s": 5.34,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}
