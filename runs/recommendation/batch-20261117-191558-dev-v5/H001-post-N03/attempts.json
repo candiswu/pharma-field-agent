@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\"findings\":[{\"summary\":\"Coordinator confirmed the team received the process guidance they needed and does not need another introduction to access support.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"}]},{\"summary\":\"Coordinator did not give an update on the coverage decision. The outcome of the pending coverage request remains unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"She did not provide an update on the coverage decision.\"}]},{\"summary\":\"Context: the access-support introduction requested in N01 was submitted (U01), and the access contact reached the office's navigator (N02). Help for this issue is already underway, and the coordinator says no new introduction is needed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted for the request originating in N01\"},{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The coordinator confirmed the team got the process guidance they needed and declined another introduction. Access support is already connected with the navigator, so no new request is raised. The coverage decision is still unknown; this does not mean the issue is resolved.\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"doesn't need another introduction\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome of the pending coverage request (not provided by the coordinator).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5203,
+      "output_tokens": 673,
+      "reported_cost_usd": 0.0555219
+    },
+    "latency_s": 9.063985791995947
+  }
+]

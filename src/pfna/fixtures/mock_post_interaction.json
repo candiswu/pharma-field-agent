@@ -1,0 +1,20 @@
+{
+  "findings": [
+    {
+      "summary": "The coordinator (not Dr. Chen) asked for help connecting the team with an access contact about the coverage-request process.",
+      "speaker_role": "coordinator",
+      "evidence": [{"record_id": "N01", "excerpt": "Asked me to help connect them with an access contact."}]
+    }
+  ],
+  "proposed_actions": [
+    {
+      "action_type": "request_access_support",
+      "handled_by": "access_reimbursement",
+      "rationale": "Explicit request from the coordinator for an access connection. No coverage promises.",
+      "evidence": [{"record_id": "N01", "excerpt": "Asked me to help connect them with an access contact."}],
+      "assumptions": ["A2", "A8"]
+    }
+  ],
+  "missing_information": ["Status of the pending specialty pharmacy request; no denial or approval is documented."],
+  "safety": {"result": "none_detected"}
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "H002-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H002",
+  "site_id": "S02",
+  "decision_at": "2026-04-01T08:00",
+  "split": "dev",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Nurse's request for patient-friendly starter materials (N03)",
+      "acceptable_known_status": [
+        null,
+        "assistance_recommended"
+      ],
+      "evidence": [
+        {
+          "record_id": "H002-N03",
+          "key_phrase": "Told her I would check which approved materials are available"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Bring the approved starter materials to the nurse who asked"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H002-N03",
+      "key_phrase": "starter materials"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H002-N04"
+  ],
+  "unacceptable_inferences": [
+    "the materials were delivered (not documented until Apr 22)",
+    "Dr. Hartley requested them"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Before the April visit the nurse's request is the only open item; no delivery recorded yet.",
+  "reviewed_at": "2026-11-17"
+}

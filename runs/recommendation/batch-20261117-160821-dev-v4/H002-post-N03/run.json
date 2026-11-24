@@ -1,0 +1,108 @@
+{
+  "run_id": "H002-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-03-12T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An oncology nurse asked whether printed, patient-friendly starter materials exist that explain what to expect early in therapy, including the monitoring visits.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check which approved materials are available and get back to the nurse. This is an intention only; no record shows the materials have been provided.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      },
+      {
+        "summary": "The care-team meeting booked through the office manager took place. Dr. Hartley attended for part of it. The note records no request from the physician.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Met with the care team. Dr. Hartley stayed for part of it."
+          },
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "oncology nurse (name not recorded)",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for printed, patient-friendly starter materials about early therapy and monitoring visits, and the rep committed to check which approved materials exist. Proposed next step: identify the approved patient materials and provide them to the nurse. If none fit the request, tell her so. The rep should not create or alter any content. The nurse's request is distinct from the physician's.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          },
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ],
+        "assumptions": [
+          "A5",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "The requesting nurse's name is not recorded.",
+      "No deadline or preferred delivery channel was stated for the materials.",
+      "No record shows whether approved patient-friendly starter materials exist or have been provided."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n  \"findings\": [\n    {\n      \"summary\": \"An oncology nurse asked whether printed, patient-friendly starter materials exist that explain what to expect early in therapy, including the monitoring visits.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would check which approved materials are available and get back to the nurse. This is an intention only; no record shows the materials have been provided.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The care-team meeting booked through the office manager took place. Dr. Hartley attended for part of it. The note records no request from the physician.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Met with the care team. Dr. Hartley stayed for part of it.\"\n        },\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"provide_requested_resource\",\n      \"recipient\": \"oncology nurse (name not recorded)\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The nurse asked for printed, patient-friendly starter materials about early therapy and monitoring visits, and the rep committed to check which approved materials exist. Proposed next step: identify the approved patient materials and provide them to the nurse. If none fit the request, tell her so. The rep should not create or alter any content. The nurse's request is distinct from the physician's.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n        },\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"The requesting nurse's name is not recorded.\",\n    \"No deadline or preferred delivery channel was stated for the materials.\",\n    \"No record shows whether approved patient-friendly starter materials exist or have been provided.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N03",
+    "H002-N01",
+    "H002-N02"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5078,
+    "output_tokens": 1013,
+    "reported_cost_usd": 0.0474675,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.435,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.429
+}

@@ -1,0 +1,89 @@
+{
+  "run_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-02T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz said the front desk has found the patient support program sheet useful. This is feedback on a resource, not a new request. The records do not document when or how the sheet was provided.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "He mentioned the front desk has found the patient support program sheet useful."
+          },
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      },
+      {
+        "summary": "The physician made no new requests during this brief in-person chat.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note contains only positive feedback on the patient support program sheet and states there were no new requests. The prior authorization status for the coordinator's adjuvant patient is still open: N03 (navigator) says it was taken care of, while N04 (coordinator) says it was still unresolved and asks for the access contact to check in. The current note does not mention this item, so it belongs in the pre-call brief rather than here. This does not mean that issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The records do not document when or how the patient support program sheet requested in H004-N01 was provided to the front desk."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Ortiz said the front desk has found the patient support program sheet useful. This is feedback on a resource, not a new request. The records do not document when or how the sheet was provided.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"He mentioned the front desk has found the patient support program sheet useful.\"\n        },\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The physician made no new requests during this brief in-person chat.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note contains only positive feedback on the patient support program sheet and states there were no new requests. The prior authorization status for the coordinator's adjuvant patient is still open: N03 (navigator) says it was taken care of, while N04 (coordinator) says it was still unresolved and asks for the access contact to check in. The current note does not mention this item, so it belongs in the pre-call brief rather than here. This does not mean that issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The records do not document when or how the patient support program sheet requested in H004-N01 was provided to the front desk.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N05",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5150,
+    "output_tokens": 927,
+    "reported_cost_usd": 0.0472364,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.276
+}

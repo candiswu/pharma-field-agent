@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"An unnamed care team member said a patient was having trouble with out-of-pocket cost and asked whether anything could help.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep said they would look into it; this is a promise, and no request has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]},{\"summary\":\"The rep dropped off materials at a busy nurses' station.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The person asking is unnamed, so the rep does not know who to follow up with. The note also does not say which therapy the cost concern is about.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"didn't catch her name\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"a patient having trouble with out-of-pocket cost\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"handled_by\":\"patient_support\",\"rationale\":\"The care team asked whether anything could help with a patient's out-of-pocket cost, and the rep said they would look into it. Patient support could share affordability program information with the office, without any coverage promise.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"asked if anything could help\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Name and role of the care team member who asked\",\"Whether the out-of-pocket concern concerns Kisqali\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4648,
+      "output_tokens": 1090,
+      "reported_cost_usd": 0.041366200000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.549656250004773
+  }
+]

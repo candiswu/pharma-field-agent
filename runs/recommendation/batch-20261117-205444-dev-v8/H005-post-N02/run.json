@@ -1,0 +1,106 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed care team member said a patient is having trouble with out-of-pocket cost and asked whether anything could help.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep dropped off materials at a busy nurses' station and said they would look into the cost question; no request has been submitted yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Dropped off materials at the nurses' station, very busy."
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The requester is unnamed and the note doesn't say which product the cost concern involves, so the rep doesn't yet know who to follow up with or what support applies. Identifying the care team member lets the rep route the cost-support information to the right person.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "The care team asked whether anything could help a patient with out-of-pocket cost, and the rep committed to look into it. Patient support resources can be shared with the office without any coverage promise.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "mentioned a patient having trouble with out-of-pocket cost and asked if anything could help"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who asked",
+      "Which product the out-of-pocket cost concern relates to"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unnamed care team member said a patient is having trouble with out-of-pocket cost and asked whether anything could help.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep dropped off materials at a busy nurses' station and said they would look into the cost question; no request has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The requester is unnamed and the note doesn't say which product the cost concern involves, so the rep doesn't yet know who to follow up with or what support applies. Identifying the care team member lets the rep route the cost-support information to the right person.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name)\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"patient_support\",\"timing\":null,\"rationale\":\"The care team asked whether anything could help a patient with out-of-pocket cost, and the rep committed to look into it. Patient support resources can be shared with the office without any coverage promise.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"mentioned a patient having trouble with out-of-pocket cost and asked if anything could help\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Name and role of the care team member who asked\",\"Which product the out-of-pocket cost concern relates to\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4431,
+    "output_tokens": 970,
+    "reported_cost_usd": 0.03891590000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.301,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.294
+}

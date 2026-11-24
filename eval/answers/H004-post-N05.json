@@ -1,0 +1,42 @@
+{
+  "case_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-06-02T16:00",
+  "trigger_note_id": "H004-N05",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "No new request from Dr. Ortiz."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H004-N05",
+      "key_phrase": "found the patient support program sheet useful"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the authorization is resolved or approved",
+    "the N04 check-in happened (not documented)",
+    "actions for the open authorization question from N04 (not raised in this note; belongs in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Physician confirms the resource helped; the authorization question from N04 has no recorded follow-up.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
+}

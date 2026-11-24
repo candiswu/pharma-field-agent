@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged throughout.\",\n   \"speaker_role\": \"physician\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"Dr. Raman mentioned that her team handles most of the paperwork for new starts. This is context only; no access issue or request was raised.\",\n   \"speaker_role\": \"physician\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"The rep recorded that no requests were made during the interaction.\",\n   \"speaker_role\": \"rep\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The current note records a general discussion and states no requests, questions or logistics issues that need follow-up. This does not mean any issue is resolved.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H005-N01\",\n     \"excerpt\": \"No requests.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5121,
+      "output_tokens": 650,
+      "reported_cost_usd": 0.0386469
+    },
+    "latency_s": 7.497281249998196
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "run_id": "H003-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-02-05T18:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse asked in general terms how other practices organize ECG and liver function test visits early in adjuvant therapy, to plan clinic scheduling.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the monitoring section of the Kisqali prescribing information and offered a connection to medical information if she wants more detail.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Pointed her to the monitoring section of the Kisqali prescribing information."
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep already answered the nurse's general scheduling question by pointing her to the prescribing information. The medical information connection was only an offer, and the records do not show that she accepted it or made a request.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the nurse wants the offered connection to medical information."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked in general terms how other practices organize ECG and liver function test visits early in adjuvant therapy, to plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"}]},{\"summary\":\"The rep pointed the nurse to the monitoring section of the Kisqali prescribing information and offered a connection to medical information if she wants more detail.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The rep already answered the nurse's general scheduling question by pointing her to the prescribing information. The medical information connection was only an offer, and the records do not show that she accepted it or made a request.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the nurse wants the offered connection to medical information.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4354,
+    "output_tokens": 968,
+    "reported_cost_usd": 0.0260831,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.74,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.734
+}

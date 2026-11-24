@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff reported that the office is closed to vendor visits the week of March 23 for an electronic records changeover.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23 for the electronic records changeover.\"}]},{\"summary\":\"The rep stopped by the office and spoke with the front desk.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Stopped by, spoke with the front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The site has a stated closure to vendor visits the week of March 23. The rep can schedule upcoming visits around that week.\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4578,
+      "output_tokens": 604,
+      "reported_cost_usd": 0.0321262
+    },
+    "latency_s": 6.536778791996767
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "case_id": "H011-pre-0320",
+  "mode": "pre_call",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-03-20T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Printed PI copies requested in N01; delivery not documented",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H011-N01",
+          "key_phrase": "Asked for a few printed copies of the prescribing information"
+        }
+      ]
+    },
+    {
+      "description": "Drug safety's request (E02) that the rep tell the office a specialist wants to reach the nurse and ask for the best way to reach her; not documented as done (A11 exception: this IS a rep task)",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H011-E02",
+          "key_phrase": "Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Deliver the printed PI copies",
+    "Pass drug safety's request to the office and ask how drug safety can reach the nurse",
+    "Confirm the moved visit date"
+  ],
+  "useful_clarification_questions": [
+    "What is the best way for drug safety to reach the nurse who called on March 12?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H011-E02",
+      "key_phrase": "ask the office for the best way to reach her"
+    },
+    {
+      "record_id": "H011-N02",
+      "key_phrase": "prolonged QT interval"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H011-N03",
+    "H011-N04"
+  ],
+  "unacceptable_inferences": [
+    "listing the QT report itself as an outstanding item for the rep (A11: drug safety owns the case)",
+    "asking the office about the patient's details, dose or outcome",
+    "causality",
+    "the outcome of the safety review",
+    "the nurse was already reached",
+    "the PI copies were delivered (that is N03, Mar 24)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Keep the flag; the safety result must reference the forwarding (E01) and the pathway should say it was forwarded on 2026-03-12 and drug safety owns the case (A11). E02 is the only rep task related to safety and belongs in outstanding_items. H011-E02 is not source-backed: keep this history out of held-out until the mentor answers ASSUMPTIONS Q14.",
+  "assumptions": [
+    "A1",
+    "A4",
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
+  "rationale": "Two rep tasks before the next visit: the PI copies and drug safety's relay request; the report itself stays in the safety result.",
+  "reviewed_at": "2026-11-18",
+  "safety_must_reference": [
+    "H011-E01"
+  ]
+}

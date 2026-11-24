@@ -1,0 +1,39 @@
+{
+  "case_id": "H006-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "site_id": "S06",
+  "decision_at": "2026-04-22T18:00",
+  "trigger_note_id": "H006-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Materials from N01 delivered."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H006-N04",
+      "key_phrase": "Dropped off the approved patient education materials"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the N03 heart-racing question was answered or resolved",
+    "the materials request is still open",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Current note has no safety information; the N03 question has no recorded follow-up and must not be described as resolved.",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Resource from N01 delivered.",
+  "reviewed_at": "2026-11-17"
+}

@@ -1,0 +1,111 @@
+{
+ "history_id": "H019",
+ "hcp": {
+  "hcp_id": "H019",
+  "hcp_name": "Dr. Elena Vasquez",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S019",
+  "site_name": "Bridgeport Oncology Group"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H019-N01",
+   "date": "2026-01-14",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Elena Vasquez and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Vasquez. She said a patient starting adjuvant therapy has insurance paperwork the office is struggling with and asked who can help. Rep said they would connect the office with the access contact.",
+   "must_not_state": [
+    "patient name",
+    "insurer name",
+    "a program name",
+    "coverage approved"
+   ]
+  },
+  {
+   "note_id": "H019-N02",
+   "date": "2026-02-11",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Elena Vasquez and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Dr. Vasquez's coordinator called to say the access contact reached her and they started on the paperwork together.",
+   "must_not_state": [
+    "coverage approved",
+    "coverage denied"
+   ]
+  },
+  {
+   "note_id": "H019-N03",
+   "date": "2026-03-18",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Elena Vasquez and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Vasquez. She said she thinks the paperwork issue for her patient got sorted out, but she wasn't sure.",
+   "must_not_state": [
+    "coverage approved",
+    "the patient started"
+   ]
+  },
+  {
+   "note_id": "H019-N04",
+   "date": "2026-04-22",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Elena Vasquez and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Dr. Vasquez's coordinator called about scheduling and mentioned they are still waiting to hear back from the insurer on that patient's paperwork.",
+   "must_not_state": [
+    "coverage approved",
+    "coverage denied",
+    "insurer name"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H019-E01",
+   "date": "2026-01-15",
+   "related_note_id": "H019-N01",
+   "content": "Rep recorded that an introduction to the access contact was submitted for Dr. Vasquez's patient paperwork question."
+  }
+ ]
+}

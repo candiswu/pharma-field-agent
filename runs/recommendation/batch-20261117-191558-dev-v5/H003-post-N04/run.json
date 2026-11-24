@@ -1,0 +1,90 @@
+{
+  "run_id": "H003-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-05-20T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor reports she received the medical information response to her NATALEE subgroup question and has what she needs. This closes the medical information request submitted earlier (H003-E01). The request was addressed; no further follow-up is needed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "She got the medical information response to her NATALEE subgroup question and has what she needs."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor made no new requests during this check-in.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "No new requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note confirms that the prior medical information request was received and is sufficient, and it raises no new requests. This does not address older items the current note does not mention; the pre-call brief covers those.",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "has what she needs. No new requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor reports she received the medical information response to her NATALEE subgroup question and has what she needs. This closes the medical information request submitted earlier (H003-E01). The request was addressed; no further follow-up is needed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"She got the medical information response to her NATALEE subgroup question and has what she needs.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"}]},{\"summary\":\"Dr. Okafor made no new requests during this check-in.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"No new requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note confirms that the prior medical information request was received and is sufficient, and it raises no new requests. This does not address older items the current note does not mention; the pre-call brief covers those.\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"has what she needs. No new requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N04",
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v5",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5533,
+    "output_tokens": 487,
+    "reported_cost_usd": 0.040202,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.296,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.288
+}

@@ -1,0 +1,85 @@
+# Rules for synthetic brand data (SPEC v1.11). The brand generator (src/pfna_gen/brand.py) reads ONLY this
+# file plus the checked anchors from the notes. Every rule names its source (research/source_register.csv)
+# or the assumption it rests on (docs/ASSUMPTIONS.md). Research summary: research/brand_data/BRAND_DATA_RESEARCH.md.
+# Change a rule here (with a source or an A#), never inside the code.
+
+version: 1
+seed: 20261123
+months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]
+
+# A monthly roll-up of weekly prescription data, available about 2 weeks after month end.
+# Sources: weekly Sat-Fri cycle (S026, snippet); "2-4 weeks old" TRx data (survey, low confidence). A13.
+lag_days: 14
+source_label: "synthetic (fictional), modeled on syndicated prescription data"
+
+# --- Families kept separate (Nov 22 brief): A account orders, B prescriber measures, C claims, D publications
+measures:
+  nbrx:
+    family: B
+    entity: prescriber
+    unit: patients
+    definition: "New-to-brand: patients starting Kisqali for the first time, linked across prescriptions"
+    sources: [S025]
+  nrx:
+    family: B
+    entity: prescriber
+    unit: prescriptions
+    definition: "New prescriptions, including new scripts and renewals for patients already on Kisqali (not patient starts)"
+    sources: [S025, S027]
+  trx:
+    family: B
+    entity: prescriber
+    unit: prescriptions
+    definition: "Total prescriptions: new prescriptions plus refills"
+    sources: [S027]
+  account_cartons:
+    family: A
+    entity: account
+    unit: cartons
+    definition: >-
+      Cartons shipped to the practice's own pharmacy (in-office dispensing accounts only), by NDC. Not
+      attributed to any prescriber. One carton = one 21-day cycle.
+    sources: [S024, S028, S029, S030]
+    only_if: in_office_dispensing
+
+# Each prescription in this model is one 28-day cycle (one carton). A13.
+ndc_by_dose:
+  400mg: {ndc: "0078-0867-42", tablets: 42}     # S024: eBC dose, 2 x 200 mg
+  200mg: {ndc: "0078-0860-01", tablets: 21}     # S024: reduced dose
+
+# Not included, on purpose (research/brand_data/BRAND_DATA_RESEARCH.md, "Rejected"):
+#   claims/access measures (C) in the rep view: hub and claims data are de-identified and kept away from
+#   sales (S033, low confidence; compliance to confirm); patient-level starts or PA status; an adjuvant vs
+#   metastatic split (pharmacy data has no diagnosis); dollars; market share, deciles or competitor volume;
+#   daily data; zero-filled missing months. Publications (D) are a separate future dataset.
+
+# --- Simple behaviour assumptions (A13). Kept deliberately small and visible.
+behaviour:
+  monthly_stop_rate: 0.08          # share of patients on therapy who stop in a month
+  renewal_every_months: 4          # an existing patient gets a new script (renewal) about every 4 months
+  dose_reduced_share: 0.15         # share of fills at the reduced 200 mg dose
+  in_office_dispensing_share: 0.35 # share of practices with their own pharmacy (S029, S030; A13)
+  in_house_fill_share: [0.6, 0.9]  # of a dispensing practice's prescriptions, share filled in-house
+  other_prescriber_fills: [0, 4]   # monthly fills at the practice from prescribers we don't follow
+
+# Prescribing patterns: new-to-brand patients per month (Jan -> Jun) and patients already on therapy in Jan.
+patterns:
+  occasional:  {nbrx: "0-1", starting_patients: "0-1"}
+  steady:      {nbrx: "1-2", starting_patients: "2-4"}
+  new_writer:  {nbrx: "0 until Apr, then 1-2", starting_patients: "0"}
+  rising:      {nbrx: "0 -> 3", starting_patients: "0-1"}
+  declining:   {nbrx: "3 -> 0", starting_patients: "3-5"}
+  noisy:       {nbrx: "0-3 at random", starting_patients: "0-2"}
+  not_reported: {reason: "prescriber not in the data (e.g. data-sharing opt-out); shown as unknown, never zero", sources: [S031]}
+
+# How anchors from the notes constrain the data (only `stated` anchors; `uncertain` ones never do).
+alignment:
+  hard:
+    has_patients_on_therapy: "total prescriptions >= 1 in that month, and the prescriber is reported"
+    patient_on_therapy_event: "total prescriptions >= 1 in that month, and the prescriber is reported"
+    mainly_uses_other_therapy: "pattern is occasional or new_writer (at most 1 new-to-brand patient a month)"
+    not_yet_convinced: "pattern is occasional, new_writer or rising"
+  soft:   # preferred when possible; aggregate data never confirms what happened to one patient
+    patient_about_to_start: "a new-to-brand patient in that month or the next two"
+    coverage_obtained: "a new-to-brand patient in that month or the next"
+    uses_both_options: "some Kisqali activity in the period"

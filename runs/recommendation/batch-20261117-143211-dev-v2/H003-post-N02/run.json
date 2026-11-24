@@ -1,0 +1,99 @@
+{
+  "run_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-03-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor (physician) asked a detailed question about NATALEE results in a particular patient subgroup. The rep recognized it as beyond what the rep can discuss and offered to submit a medical information request. The rep offered and intends to submit it. No record documents that the request was submitted.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team."
+          }
+        ]
+      },
+      {
+        "summary": "The physician agreed to the medical information request and asked for the response in writing. No timing or delivery channel beyond 'in writing' is documented.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Okafor",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited, detailed question about NATALEE subgroup results, agreed to a medical information request, and asked for a written response. The rep should not answer it. Suggest the rep submit the medical information request, which is not yet documented as submitted, and record the physician's question as she asked it. The subgroup is not named in the note. The prior nurse offer (H003-N01) was a separate topic, scheduling of monitoring visits, and was never documented as submitted, so it does not duplicate this request.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which patient subgroup the physician asked about (not specified in the note)",
+      "Exact wording of the physician's question",
+      "Whether the medical information request has been submitted (no record documents submission)",
+      "Preferred delivery channel or address for the written response (not documented)",
+      "Any requested timing for the response (not documented)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor (physician) asked a detailed question about NATALEE results in a particular patient subgroup. The rep recognized it as beyond what the rep can discuss and offered to submit a medical information request. The rep offered and intends to submit it. No record documents that the request was submitted.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team.\"}]},{\"summary\":\"The physician agreed to the medical information request and asked for the response in writing. No timing or delivery channel beyond 'in writing' is documented.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited, detailed question about NATALEE subgroup results, agreed to a medical information request, and asked for a written response. The rep should not answer it. Suggest the rep submit the medical information request, which is not yet documented as submitted, and record the physician's question as she asked it. The subgroup is not named in the note. The prior nurse offer (H003-N01) was a separate topic, scheduling of monitoring visits, and was never documented as submitted, so it does not duplicate this request.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Which patient subgroup the physician asked about (not specified in the note)\",\"Exact wording of the physician's question\",\"Whether the medical information request has been submitted (no record documents submission)\",\"Preferred delivery channel or address for the written response (not documented)\",\"Any requested timing for the response (not documented)\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N02",
+    "H003-N01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4885,
+    "output_tokens": 810,
+    "reported_cost_usd": 0.0432499,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.676,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.665
+}

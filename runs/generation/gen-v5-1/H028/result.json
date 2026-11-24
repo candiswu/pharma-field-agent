@@ -1,0 +1,51 @@
+{
+ "history_id": "H028",
+ "status": "passed",
+ "attempts": 1,
+ "issues": [],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H028-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "He mentioned he has now started adjuvant Kisqali in a few of his patients.",
+    "suggested_fix": "Add the planned point that Dr. Alvarez had no questions at this visit."
+   },
+   {
+    "record_id": "H028-N03",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Dropped off the printed prescribing information copies Dr. Alvarez had asked for to share with his fellows. Handed them to him directly",
+    "suggested_fix": "Add the planned 'no new questions' point. Drop the added hand-off detail ('Handed them to him directly') because the plan does not specify it."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H028-N01",
+    "text": "Stopped in to see Dr. Alvarez at Coastal Breast Oncology. He mentioned he has now started adjuvant Kisqali in a few of his patients."
+   },
+   {
+    "note_id": "H028-N02",
+    "text": "Met with Dr. Alvarez at Coastal Breast Oncology. He asked for printed copies of the Kisqali prescribing information to hand out to his fellows. I said I would bring them. During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced."
+   },
+   {
+    "note_id": "H028-N03",
+    "text": "Dropped off the printed prescribing information copies Dr. Alvarez had asked for to share with his fellows. Handed them to him directly at Coastal Breast Oncology."
+   },
+   {
+    "note_id": "H028-N04",
+    "text": "Quick hello with Dr. Alvarez. Nothing new."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H028-E01",
+    "description": "Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route."
+   }
+  ]
+ }
+}

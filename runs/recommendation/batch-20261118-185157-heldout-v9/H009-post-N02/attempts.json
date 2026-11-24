@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients, an unsolicited comparative question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"}]},{\"summary\":\"The rep offered to submit a medical information request so Dr. Brooks could get a response directly, and she accepted; the note does not document that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}]},{\"summary\":\"The visit was short because Dr. Brooks was running behind.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She was running behind, so it was a short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Brooks\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Brooks accepted the rep's offer of a medical information request for her comparative question, and no record shows it was submitted. Medical Information should answer this comparative question directly, not the rep.\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"},{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4511,
+      "output_tokens": 759,
+      "reported_cost_usd": 0.0346791
+    },
+    "latency_s": 7.744146540993825
+  }
+]

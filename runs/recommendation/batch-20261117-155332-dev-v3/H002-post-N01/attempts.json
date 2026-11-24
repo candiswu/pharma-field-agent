@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Brief hallway interaction. Dr. Hartley said he has been discussing adjuvant options with appropriate patients. He raised no questions and made no resource, medical information or access requests.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Hartley gave a process instruction: future time with the care team should be arranged through the office manager.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"office manager\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The physician explicitly asked that future care-team time be scheduled through the office manager. If and when the rep seeks further time with the care team, the rep could route that request through the office manager. No date or urgency was stated, so none is proposed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4796,
+      "output_tokens": 832,
+      "reported_cost_usd": 0.0421152
+    },
+    "latency_s": 9.523255792002601
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Attempted visit at Riverside. Dr. Vasquez was in clinic all day and not available, so no HCP interaction took place. No questions, resource requests, access issues or patient information were recorded.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available."
+          }
+        ]
+      },
+      {
+        "summary": "A card was left with the front desk. A return visit is noted for next month.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Left card with front desk. Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "Dr. Vasquez",
+        "handled_by": "rep",
+        "timing": "next month",
+        "rationale": "The only open item is the reattempt already documented in the note. No other request or issue was recorded. Recipient and timing are taken from the note as written.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "No prior notes or follow-up events are available for H007, so prior context is unknown.",
+      "The note is recorded with speaker 'office_staff', but its content reads like a first-person visit log. Who actually authored it is unclear.",
+      "It is unknown whether anyone at the front desk relayed any message or request."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Attempted visit at Riverside. Dr. Vasquez was in clinic all day and not available, so no HCP interaction took place. No questions, resource requests, access issues or patient information were recorded.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"A card was left with the front desk. A return visit is noted for next month.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk. Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"Dr. Vasquez\",\n      \"handled_by\": \"rep\",\n      \"timing\": \"next month\",\n      \"rationale\": \"The only open item is the reattempt already documented in the note. No other request or issue was recorded. Recipient and timing are taken from the note as written.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"No prior notes or follow-up events are available for H007, so prior context is unknown.\",\n    \"The note is recorded with speaker 'office_staff', but its content reads like a first-person visit log. Who actually authored it is unclear.\",\n    \"It is unknown whether anyone at the front desk relayed any message or request.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4277,
+    "output_tokens": 957,
+    "reported_cost_usd": 0.0433094,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.821
+}

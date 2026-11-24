@@ -1,0 +1,113 @@
+{
+  "run_id": "H004-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-01-27T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked for the current patient support program information sheet to keep at the front desk.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ortiz was not available. The rep spoke only with the coordinator.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "Dr. Ortiz out. Spoke with the coordinator"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk the team through the prior authorization process because paperwork is taking longer than expected. The suggestion is to connect the office with access and reimbursement support for help with the process. No coverage outcome is implied. No prior records show existing assistance for this issue.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked who could walk the team through the process"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator asked for the current patient support program information sheet. The rep can provide the approved current version directly.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "The note does not say which step of the prior authorization paperwork is delayed (for example, form completion, submission, or payer response).",
+      "Whether the prior authorization has already been submitted is not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"The coordinator reported that prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process.\",\n   \"speaker_role\": \"coordinator\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H004-N01\",\n     \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"The coordinator asked for the current patient support program information sheet to keep at the front desk.\",\n   \"speaker_role\": \"coordinator\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H004-N01\",\n     \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"Dr. Ortiz was not available. The rep spoke only with the coordinator.\",\n   \"speaker_role\": \"rep\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H004-N01\",\n     \"excerpt\": \"Dr. Ortiz out. Spoke with the coordinator\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"request_access_support\",\n   \"recipient\": null,\n   \"handled_by\": \"access_reimbursement\",\n   \"timing\": null,\n   \"rationale\": \"The coordinator asked who could walk the team through the prior authorization process because paperwork is taking longer than expected. The suggestion is to connect the office with access and reimbursement support for help with the process. No coverage outcome is implied. No prior records show existing assistance for this issue.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H004-N01\",\n     \"excerpt\": \"she asked who could walk the team through the process\"\n    }\n   ],\n   \"assumptions\": [\n    \"A2\",\n    \"A8\"\n   ]\n  },\n  {\n   \"action_type\": \"provide_requested_resource\",\n   \"recipient\": null,\n   \"handled_by\": \"rep\",\n   \"timing\": null,\n   \"rationale\": \"The coordinator asked for the current patient support program information sheet. The rep can provide the approved current version directly.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"H004-N01\",\n     \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n    }\n   ],\n   \"assumptions\": [\n    \"A8\"\n   ]\n  }\n ],\n \"missing_information\": [\n  \"The note does not say which step of the prior authorization paperwork is delayed (for example, form completion, submission, or payer response).\",\n  \"Whether the prior authorization has already been submitted is not documented.\"\n ],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4952,
+    "output_tokens": 995,
+    "reported_cost_usd": 0.0268102,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.449,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.441
+}

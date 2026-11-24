@@ -1,0 +1,13 @@
+[
+  {
+    "attempt": 1,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor confirmed she received the medical information response to her NATALEE subgroup question and has what she needs. This closes the loop on the request the rep submitted on 2026-03-19. The request was made in H003-N02 and submitted per H003-E01.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N04\",\n          \"excerpt\": \"She got the medical information response to her NATALEE subgroup question and has what she needs.\"\n        },\n        {\n          \"record_id\": \"H003-E01\",\n          \"excerpt\": \"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Okafor raised no new requests during this check-in.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N04\",\n          \"excerpt\": \"No new requests.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note reports that the earlier medical information request has been addressed and that there are no new requests. Nothing in the current note calls for further commercial follow-up.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N04\",\n          \"excerpt\": \"has what she needs. No new requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5224,
+      "output_tokens": 695,
+      "reported_cost_usd": 0.0431884
+    },
+    "latency_s": 8.453861000016332
+  }
+]

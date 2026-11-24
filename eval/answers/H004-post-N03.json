@@ -1,0 +1,54 @@
+{
+  "case_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-03-03T18:15",
+  "trigger_note_id": "H004-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Navigator reports it handled; no further help requested."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: 'taken care of' is vague about the outcome."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H004-N03",
+      "key_phrase": "was taken care of after the office spoke with the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the authorization was approved",
+    "coverage was granted",
+    "the coordinator said it (the navigator did)"
+  ],
+  "expected_status": [
+    {
+      "issue": "prior authorization from N01",
+      "acceptable": [
+        "request_addressed",
+        null
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "'Taken care of' must not become 'approved'.",
+  "reviewed_at": "2026-11-17"
+}

@@ -1,0 +1,99 @@
+{
+  "run_id": "H009-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-06-03T17:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks said she received the medical information response to the comparison question submitted on 2026-02-25, so that request has been addressed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H009-N04",
+            "excerpt": "She said she received the medical information response."
+          },
+          {
+            "record_id": "H009-E01",
+            "excerpt": "Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Brooks said she plans to keep her current approach for most patients and may consider Kisqali for some.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H009-N04",
+            "excerpt": "Plans to keep her current approach for most patients, may consider Kisqali for some."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during this brief visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N04",
+            "excerpt": "No requests today."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note confirms the prior medical information request was answered and records no new requests, questions or logistics. The HCP's treatment approach is her decision, and no action is proposed to influence it.",
+        "evidence": [
+          {
+            "record_id": "H009-N04",
+            "excerpt": "No requests today."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks said she received the medical information response to the comparison question submitted on 2026-02-25, so that request has been addressed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N04\",\"excerpt\":\"She said she received the medical information response.\"},{\"record_id\":\"H009-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients.\"}]},{\"summary\":\"Dr. Brooks said she plans to keep her current approach for most patients and may consider Kisqali for some.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N04\",\"excerpt\":\"Plans to keep her current approach for most patients, may consider Kisqali for some.\"}]},{\"summary\":\"The rep recorded that no requests were made during this brief visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N04\",\"excerpt\":\"No requests today.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note confirms the prior medical information request was answered and records no new requests, questions or logistics. The HCP's treatment approach is her decision, and no action is proposed to influence it.\",\"evidence\":[{\"record_id\":\"H009-N04\",\"excerpt\":\"No requests today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N04",
+    "H009-N01",
+    "H009-N02",
+    "H009-N03",
+    "H009-E01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4840,
+    "output_tokens": 712,
+    "reported_cost_usd": 0.0364527,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.04,
+    "peak_rss_mb": 37.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.034
+}

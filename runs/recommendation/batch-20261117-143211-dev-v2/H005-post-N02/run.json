@@ -1,0 +1,122 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed member of the care team (role not recorded) raised a patient's trouble with out-of-pocket cost and asked whether anything could help. The note does not say which product the cost concern is about, which patient it involves, or who exactly asked.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would look into it. This records an intent to act. No records show that a request was submitted, that contact was made, or that the question was addressed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "Context from the prior note: Dr. Raman said her team handles most of the paperwork for new starts. That note had no requests, and no assistance is recorded as already underway for this cost concern.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts. No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Before routing help, identify who asked (name and role on the care team) and the best way to reach her. Also confirm whether the out-of-pocket concern is about Kisqali. The note does not identify the requester or the product.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "mentioned a patient having trouble with out-of-pocket cost"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "The care team asked whether anything could help with a patient's out-of-pocket cost, and the rep's promise to look into it is not a submission. If the clarification confirms the concern is about Kisqali, connect the care team with patient affordability support. Do not promise coverage or cost outcomes.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "asked if anything could help. Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who raised the cost concern",
+      "Whether the out-of-pocket concern relates to Kisqali or another product",
+      "Which patient is affected (no identifying details recorded)",
+      "Preferred contact method or channel for the follow-up (not stated)",
+      "Whether any affordability or access assistance is already in place for this patient (unknown)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"An unnamed member of the care team (role not recorded) raised a patient's trouble with out-of-pocket cost and asked whether anything could help. The note does not say which product the cost concern is about, which patient it involves, or who exactly asked.\",\n      \"speaker_role\": \"unknown\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would look into it. This records an intent to act. No records show that a request was submitted, that contact was made, or that the question was addressed.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context from the prior note: Dr. Raman said her team handles most of the paperwork for new starts. That note had no requests, and no assistance is recorded as already underway for this cost concern.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts. No requests.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"Before routing help, identify who asked (name and role on the care team) and the best way to reach her. Also confirm whether the out-of-pocket concern is about Kisqali. The note does not identify the requester or the product.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name)\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"mentioned a patient having trouble with out-of-pocket cost\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    },\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"patient_support\",\n      \"timing\": null,\n      \"rationale\": \"The care team asked whether anything could help with a patient's out-of-pocket cost, and the rep's promise to look into it is not a submission. If the clarification confirms the concern is about Kisqali, connect the care team with patient affordability support. Do not promise coverage or cost outcomes.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"asked if anything could help. Told her I'd look into it.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\",\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Name and role of the care team member who raised the cost concern\",\n    \"Whether the out-of-pocket concern relates to Kisqali or another product\",\n    \"Which patient is affected (no identifying details recorded)\",\n    \"Preferred contact method or channel for the follow-up (not stated)\",\n    \"Whether any affordability or access assistance is already in place for this patient (unknown)\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4815,
+    "output_tokens": 1562,
+    "reported_cost_usd": 0.0577178,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.557,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.553
+}

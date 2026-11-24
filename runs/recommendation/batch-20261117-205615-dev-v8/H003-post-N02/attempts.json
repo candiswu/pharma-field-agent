@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"}]},{\"summary\":\"The rep judged the question beyond what they can discuss and offered to submit a medical information request; the note does not document that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"That's beyond what I can discuss, so I offered to put in a medical information request so she gets a response from the medical team.\"}]},{\"summary\":\"Dr. Okafor agreed to the medical information request and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Okafor agreed to a medical information request about NATALEE subgroup results and asked for a written response. The rep only offered it, so the request still needs to be submitted.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"The specific patient subgroup and the exact question Dr. Okafor asked are not recorded, and the medical information request needs them.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4500,
+      "output_tokens": 990,
+      "reported_cost_usd": 0.026559
+    },
+    "latency_s": 12.364750041997468
+  }
+]

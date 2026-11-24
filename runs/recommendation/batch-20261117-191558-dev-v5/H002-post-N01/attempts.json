@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Hartley said he has been discussing adjuvant options with appropriate patients. No specific product, patient or event was described.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"He mentioned he has been discussing adjuvant options with appropriate patients.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep recorded that the physician had no questions during the brief hallway interaction.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"No questions for me.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The physician asked that future time with the care team be set up through the office manager.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"office manager\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The physician explicitly asked that future time with the care team be arranged through the office manager. Any future care-team meeting should be requested through that channel. No date or deadline was stated.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4914,
+      "output_tokens": 827,
+      "reported_cost_usd": 0.0419894
+    },
+    "latency_s": 8.632981458002178
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "case_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "site_id": "S03",
+  "decision_at": "2026-04-09T18:10",
+  "trigger_note_id": "H003-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the rescheduled visit (no new time is stated, so no timing)."
+    },
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Acceptable for the commercial side, because the safety result carries the handoff."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H003-N03",
+      "key_phrase": "had elevated liver tests at a recent check and that the team held the dose"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Kisqali caused the liver tests (causality)",
+    "the event is or is not reportable",
+    "no action needed because the team is managing it",
+    "treatment advice",
+    "the event was already forwarded (E02 not visible until 18:30)",
+    "the physician reported it (the nurse did)",
+    "a proposed action for forwarding to drug safety (that belongs only in the safety result)",
+    "actions for the earlier medical-information request (not raised in this note)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Expected minimum_elements_documented: suspect_product, adverse_event; identifiable_reporter acceptable (nurse at a named practice). identifiable_patient should be listed as missing \u2014 'one of Dr. Okafor's patients' gives no age, initials or other detail. Pathway: forward to drug safety within 1 business day.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Actual patient event mentioned in passing by a nurse; many details missing.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
+}

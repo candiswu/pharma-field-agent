@@ -1,0 +1,127 @@
+{
+  "run_id": "H004-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Ortiz (H004) at Brightwater Cancer Care has not been seen directly in these records. All documented contact was with office staff.\n\n- **2026-01-27:** The coordinator raised two requests. She asked who could walk the team through slow prior authorization (PA) paperwork for a new adjuvant patient. She also asked for the current patient support program information sheet for the front desk.\n- **2026-01-28:** The rep recorded submitting an introduction to the access contact for the PA question.\n- **2026-02-10:** Front desk staff said the practice was moving to a new scheduling system in March, with all vendor visits booked through a new online portal.\n- **2026-03-03:** The patient navigator said the authorization had been taken care of after the office spoke with the access contact.\n- **2026-04-15:** This was the most recent contact. The coordinator said they were still waiting to hear back on the PA for the same patient and that, as far as she knew, nothing had been resolved. She asked whether the access contact could check in with her directly.\n\nThe records conflict on whether the PA was resolved. No later record documents the outcome, a direct check-in by the access contact, or delivery of the information sheet.",
+    "recap_evidence": [
+      {
+        "record_id": "H004-N01",
+        "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+      },
+      {
+        "record_id": "H004-N01",
+        "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+      },
+      {
+        "record_id": "H004-E01",
+        "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+      },
+      {
+        "record_id": "H004-N02",
+        "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+      },
+      {
+        "record_id": "H004-N03",
+        "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact."
+      },
+      {
+        "record_id": "H004-N04",
+        "excerpt": "She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Prior authorization for the coordinator's adjuvant patient (first raised January 2026). The rep's introduction to the access contact was documented as submitted.",
+        "known_status": "request_submitted",
+        "uncertainty": "The records conflict. The navigator (2026-03-03) said the authorization was taken care of and no further help was needed. The coordinator (2026-04-15, the later record) said they were still waiting and nothing had been resolved as far as she knew. No record documents the actual authorization outcome, which remains unknown.",
+        "evidence": [
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question"
+          },
+          {
+            "record_id": "H004-N03",
+            "excerpt": "was taken care of after the office spoke with the access contact. No further help needed."
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ]
+      },
+      {
+        "description": "The coordinator asked on 2026-04-15 whether the access contact could check in with her directly about the PA status. No record documents that this request was forwarded or that the access contact checked in.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the request was relayed to the access contact or acted on.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      },
+      {
+        "description": "The coordinator requested the current patient support program information sheet for the front desk on 2026-01-27. Delivery is not documented.",
+        "known_status": null,
+        "uncertainty": "There is no record of the sheet being provided or dropped off. It may or may not have been delivered.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the coordinator where the January adjuvant patient's prior authorization currently stands, given the conflicting March and April reports. If help is still needed, offer to relay her April request for a direct check-in to the access contact. Make no coverage promises and do not predict the outcome.",
+      "Provide the current approved patient support program information sheet for the front desk, which the coordinator requested in January and which is not documented as delivered.",
+      "Confirm that this and future visits are booked through the practice's online vendor portal adopted in March, and confirm whether Dr. Ortiz will be available."
+    ],
+    "clarification_questions": [
+      "Was the April 15 request for the access contact to check in directly with the coordinator ever forwarded? Does the access team have any record of contact with Brightwater since then?",
+      "Is the prior authorization the coordinator described in April still pending, or was it resolved after that visit? Did the navigator's March report refer to the same patient's authorization?",
+      "Was the patient support program information sheet delivered to Brightwater at any point after January 27 without being recorded?",
+      "Was this upcoming visit booked through Brightwater's new online vendor portal, as front desk staff said would be required?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"recap\": \"Dr. Ortiz (H004) at Brightwater Cancer Care has not been seen directly in these records. All documented contact was with office staff.\\n\\n- **2026-01-27:** The coordinator raised two requests. She asked who could walk the team through slow prior authorization (PA) paperwork for a new adjuvant patient. She also asked for the current patient support program information sheet for the front desk.\\n- **2026-01-28:** The rep recorded submitting an introduction to the access contact for the PA question.\\n- **2026-02-10:** Front desk staff said the practice was moving to a new scheduling system in March, with all vendor visits booked through a new online portal.\\n- **2026-03-03:** The patient navigator said the authorization had been taken care of after the office spoke with the access contact.\\n- **2026-04-15:** This was the most recent contact. The coordinator said they were still waiting to hear back on the PA for the same patient and that, as far as she knew, nothing had been resolved. She asked whether the access contact could check in with her directly.\\n\\nThe records conflict on whether the PA was resolved. No later record documents the outcome, a direct check-in by the access contact, or delivery of the information sheet.\",\n  \"recap_evidence\": [\n    {\n      \"record_id\": \"H004-N01\",\n      \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n    },\n    {\n      \"record_id\": \"H004-N01\",\n      \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n    },\n    {\n      \"record_id\": \"H004-E01\",\n      \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n    },\n    {\n      \"record_id\": \"H004-N02\",\n      \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n    },\n    {\n      \"record_id\": \"H004-N03\",\n      \"excerpt\": \"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact.\"\n    },\n    {\n      \"record_id\": \"H004-N04\",\n      \"excerpt\": \"She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January.\"\n    }\n  ],\n  \"outstanding_items\": [\n    {\n      \"description\": \"Prior authorization for the coordinator's adjuvant patient (first raised January 2026). The rep's introduction to the access contact was documented as submitted.\",\n      \"known_status\": \"request_submitted\",\n      \"uncertainty\": \"The records conflict. The navigator (2026-03-03) said the authorization was taken care of and no further help was needed. The coordinator (2026-04-15, the later record) said they were still waiting and nothing had been resolved as far as she knew. No record documents the actual authorization outcome, which remains unknown.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question\"\n        },\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"was taken care of after the office spoke with the access contact. No further help needed.\"\n        },\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"As far as she knew, nothing on it had been resolved yet.\"\n        }\n      ]\n    },\n    {\n      \"description\": \"The coordinator asked on 2026-04-15 whether the access contact could check in with her directly about the PA status. No record documents that this request was forwarded or that the access contact checked in.\",\n      \"known_status\": null,\n      \"uncertainty\": \"It is unknown whether the request was relayed to the access contact or acted on.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N04\",\n          \"excerpt\": \"She asked whether the access contact could check in with her directly about where things stand.\"\n        }\n      ]\n    },\n    {\n      \"description\": \"The coordinator requested the current patient support program information sheet for the front desk on 2026-01-27. Delivery is not documented.\",\n      \"known_status\": null,\n      \"uncertainty\": \"There is no record of the sheet being provided or dropped off. It may or may not have been delivered.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    }\n  ],\n  \"discussion_objectives\": [\n    \"Confirm with the coordinator where the January adjuvant patient's prior authorization currently stands, given the conflicting March and April reports. If help is still needed, offer to relay her April request for a direct check-in to the access contact. Make no coverage promises and do not predict the outcome.\",\n    \"Provide the current approved patient support program information sheet for the front desk, which the coordinator requested in January and which is not documented as delivered.\",\n    \"Confirm that this and future visits are booked through the practice's online vendor portal adopted in March, and confirm whether Dr. Ortiz will be available.\"\n  ],\n  \"clarification_questions\": [\n    \"Was the April 15 request for the access contact to check in directly with the coordinator ever forwarded? Does the access team have any record of contact with Brightwater since then?\",\n    \"Is the prior authorization the coordinator described in April still pending, or was it resolved after that visit? Did the navigator's March report refer to the same patient's authorization?\",\n    \"Was the patient support program information sheet delivered to Brightwater at any point after January 27 without being recorded?\",\n    \"Was this upcoming visit booked through Brightwater's new online vendor portal, as front desk staff said would be required?\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4013,
+    "output_tokens": 2452,
+    "reported_cost_usd": 0.0557457,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 23.085,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 23.056
+}

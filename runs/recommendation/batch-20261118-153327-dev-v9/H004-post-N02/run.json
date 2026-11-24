@@ -1,0 +1,79 @@
+{
+  "run_id": "H004-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-02-10T11:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff said the practice is moving to a new scheduling system in March, and all vendor visits will need to be booked through a new online portal.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "the practice is moving to a new scheduling system in March"
+          },
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "March (when the new scheduling system starts, per front desk)",
+        "rationale": "Plan to book future Brightwater visits through the new online portal once the practice switches systems. Portal access details can be sorted out in the normal course of the work.",
+        "evidence": [
+          {
+            "record_id": "H004-N02",
+            "excerpt": "All vendor visits will need to be booked through the new online portal going forward."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff said the practice is moving to a new scheduling system in March, and all vendor visits will need to be booked through a new online portal.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H004-N02\",\"excerpt\":\"the practice is moving to a new scheduling system in March\"},{\"record_id\":\"H004-N02\",\"excerpt\":\"All vendor visits will need to be booked through the new online portal going forward.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"March (when the new scheduling system starts, per front desk)\",\"rationale\":\"Plan to book future Brightwater visits through the new online portal once the practice switches systems. Portal access details can be sorted out in the normal course of the work.\",\"evidence\":[{\"record_id\":\"H004-N02\",\"excerpt\":\"All vendor visits will need to be booked through the new online portal going forward.\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N02",
+    "H004-N01",
+    "H004-E01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4589,
+    "output_tokens": 706,
+    "reported_cost_usd": 0.0342476,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.509,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.505
+}

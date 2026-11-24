@@ -1,0 +1,85 @@
+{
+  "run_id": "H002-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H002",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 Dr. Hartley briefly said he has been discussing adjuvant options with appropriate patients, had no questions, and asked that care-team time be scheduled through the office manager. The office manager booked a care-team meeting for March 12, expecting roughly eight attendees. At the 2026-03-12 meeting (Dr. Hartley stayed for part), an oncology nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits; the rep said they would check and get back to her.",
+    "recap_evidence": [
+      {
+        "record_id": "H002-N01",
+        "excerpt": "He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me."
+      },
+      {
+        "record_id": "H002-N01",
+        "excerpt": "Asked that future time with the care team be set up through the office manager."
+      },
+      {
+        "record_id": "H002-N02",
+        "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+      },
+      {
+        "record_id": "H002-N03",
+        "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Oncology nurse requested printed, patient-friendly starter materials on early therapy and monitoring visits; rep said they would check which approved materials are available and get back to her; not documented as done.",
+        "known_status": null,
+        "uncertainty": "No later record documents that approved materials were identified, delivered, or that the rep followed up; the nurse is not named.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Follow up with the oncology nurse on her request for printed, patient-friendly starter materials, providing only approved materials if available.",
+      "Confirm with the office manager how to schedule any further care-team time, per Dr. Hartley's request."
+    ],
+    "clarification_questions": [
+      "Which oncology nurse made the starter-materials request, so the follow-up reaches the right person?",
+      "Has the rep identified which approved patient-friendly starter materials (including monitoring-visit content) are available to provide?",
+      "Has any further care-team time been requested or booked through the office manager since March 12?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 Dr. Hartley briefly said he has been discussing adjuvant options with appropriate patients, had no questions, and asked that care-team time be scheduled through the office manager. The office manager booked a care-team meeting for March 12, expecting roughly eight attendees. At the 2026-03-12 meeting (Dr. Hartley stayed for part), an oncology nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits; the rep said they would check and get back to her.\",\"recap_evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me.\"},{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits.\"}],\"outstanding_items\":[{\"description\":\"Oncology nurse requested printed, patient-friendly starter materials on early therapy and monitoring visits; rep said they would check which approved materials are available and get back to her; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No later record documents that approved materials were identified, delivered, or that the rep followed up; the nurse is not named.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"discussion_objectives\":[\"Follow up with the oncology nurse on her request for printed, patient-friendly starter materials, providing only approved materials if available.\",\"Confirm with the office manager how to schedule any further care-team time, per Dr. Hartley's request.\"],\"clarification_questions\":[\"Which oncology nurse made the starter-materials request, so the follow-up reaches the right person?\",\"Has the rep identified which approved patient-friendly starter materials (including monitoring-visit content) are available to provide?\",\"Has any further care-team time been requested or booked through the office manager since March 12?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N01",
+    "H002-N02",
+    "H002-N03"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3460,
+    "output_tokens": 831,
+    "reported_cost_usd": 0.0344511,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.466,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.462
+}

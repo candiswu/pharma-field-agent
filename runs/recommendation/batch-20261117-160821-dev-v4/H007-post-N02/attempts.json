@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later. No timeframe for revisiting is documented.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"No requests were made at this visit: no resources, medical information, or access support were asked for.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context: this short visit follows an earlier attempt on 2026-01-13, when Dr. Vasquez was unavailable and a card was left at the front desk. No open requests or assistance from that note bear on the current one.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Short visit with Dr. Vasquez.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records no requests and no open issue that needs action. The physician's openness to revisiting later has no stated timeframe or topic. The rep can decide when to make a routine future call. This does not mean the topic is closed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"open to revisiting later. No requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4924,
+      "output_tokens": 975,
+      "reported_cost_usd": 0.045554700000000004
+    },
+    "latency_s": 9.146523708004679
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "run_id": "H001-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-18T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator (not Dr. Chen) confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support. This updates the access-support request that began in N01 and was submitted per U01.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          }
+        ]
+      },
+      {
+        "summary": "The coverage decision is not documented. The coordinator gave no update, so the outcome of the pending request is unknown. Receiving process guidance does not mean the request was approved or denied.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested help has been delivered: the introduction was submitted (U01), the access contact reached the navigator (N02), and the coordinator now says the team got the guidance it needed and wants no further introduction. The current note contains no new request. The unknown coverage outcome is not something the rep needs to resolve. This does not mean the coverage request itself is resolved.",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "doesn't need another introduction"
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Outcome of the pending coverage request with the specialty pharmacy (not provided; unknown whether approved, denied, or still pending)"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The coordinator (not Dr. Chen) confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support. This updates the access-support request that began in N01 and was submitted per U01.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N03\",\n          \"excerpt\": \"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"Asked me to help connect them with an access contact.\"\n        },\n        {\n          \"record_id\": \"U01\",\n          \"excerpt\": \"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"Coordinator said the access contact reached their navigator yesterday.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coverage decision is not documented. The coordinator gave no update, so the outcome of the pending request is unknown. Receiving process guidance does not mean the request was approved or denied.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N03\",\n          \"excerpt\": \"She did not provide an update on the coverage decision.\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The requested help has been delivered: the introduction was submitted (U01), the access contact reached the navigator (N02), and the coordinator now says the team got the guidance it needed and wants no further introduction. The current note contains no new request. The unknown coverage outcome is not something the rep needs to resolve. This does not mean the coverage request itself is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N03\",\n          \"excerpt\": \"doesn't need another introduction\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"No additional help requested from me.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Outcome of the pending coverage request with the specialty pharmacy (not provided; unknown whether approved, denied, or still pending)\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N03",
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5078,
+    "output_tokens": 1073,
+    "reported_cost_usd": 0.0625274,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.18,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.17
+}

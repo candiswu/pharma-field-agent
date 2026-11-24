@@ -1,0 +1,106 @@
+{
+  "run_id": "H005-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H005",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Three notes and one follow-up event for Dr. Raman's practice at Cedar Hollow, 2026-01-21 to 2026-03-11. Nothing is recorded after 2026-03-11, so there is a gap of about seven weeks before the decision time.\n\n- **2026-01-21:** General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged and made no requests. She noted that her team handles most new-start paperwork.\n- **2026-02-18:** The rep dropped off materials at the nurses' station. A care team member, whose name was not captured, asked whether anything could help a patient with out-of-pocket cost. The rep said they would look into it. No completion is documented.\n- **2026-03-10:** The coordinator called. Paperwork for a patient starting adjuvant therapy was taking a while, and she asked who could walk her through support options. The rep said they would connect her.\n- **2026-03-11:** The rep recorded submitting an introduction to the access contact. No later contact or outcome is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H005-N01",
+        "excerpt": "Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy."
+      },
+      {
+        "record_id": "H005-N01",
+        "excerpt": "Mentioned her team handles most of the paperwork for new starts. No requests."
+      },
+      {
+        "record_id": "H005-N02",
+        "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it."
+      },
+      {
+        "record_id": "H005-N03",
+        "excerpt": "She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options."
+      },
+      {
+        "record_id": "H005-E01",
+        "excerpt": "Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Out-of-pocket cost question from an unnamed care team member (2026-02-18). The rep said they would look into whether anything could help. This is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No follow-up is recorded. The person who asked is unidentified. It is unknown whether this patient is the same patient as in the coordinator's 2026-03-10 request, so it is also unknown whether the 2026-03-11 introduction covered this question. The patient's cost situation and any outcome are unknown.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "asked if anything could help. Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "description": "The coordinator asked who could walk her through support options for a patient starting adjuvant therapy whose paperwork was delayed. The rep submitted an introduction to the access contact.",
+        "known_status": "request_submitted",
+        "uncertainty": "Only the introduction is documented (2026-03-11). It is unknown whether the access contact reached the coordinator, whether her question was answered, and what happened with the paperwork or the patient's start. The therapy is described only as 'adjuvant therapy'; the specific product is not documented.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options. Told her I'd get her connected with the right contact."
+          },
+          {
+            "record_id": "H005-E01",
+            "excerpt": "Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Close the loop with the coordinator on the 2026-03-11 introduction to the access contact. Confirm whether contact was made and whether her support-options question was addressed. Do not promise any coverage or paperwork outcome.",
+      "Follow up on the open 2026-02-18 out-of-pocket cost question. Identify who asked, and point the office to the appropriate patient support or access resources rather than making any affordability or coverage commitments.",
+      "Continue the general, on-label conversation with Dr. Raman from 2026-01-21 about her adjuvant early breast cancer patient considerations. Route any off-label or in-depth scientific questions to Medical Information or an MSL."
+    ],
+    "clarification_questions": [
+      "Who on the care team raised the out-of-pocket cost question on 2026-02-18? Knowing this tells the rep whom to follow up with.",
+      "Was the 2026-02-18 cost question about the same patient as the coordinator's 2026-03-10 paperwork request? If so, the access introduction may already cover it; if not, it is a separate open item.",
+      "Has the access contact confirmed reaching the Cedar Hollow coordinator since 2026-03-11? This decides whether the rep re-sends the introduction or simply confirms."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"recap\": \"Three notes and one follow-up event for Dr. Raman's practice at Cedar Hollow, 2026-01-21 to 2026-03-11. Nothing is recorded after 2026-03-11, so there is a gap of about seven weeks before the decision time.\\n\\n- **2026-01-21:** General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy. She was engaged and made no requests. She noted that her team handles most new-start paperwork.\\n- **2026-02-18:** The rep dropped off materials at the nurses' station. A care team member, whose name was not captured, asked whether anything could help a patient with out-of-pocket cost. The rep said they would look into it. No completion is documented.\\n- **2026-03-10:** The coordinator called. Paperwork for a patient starting adjuvant therapy was taking a while, and she asked who could walk her through support options. The rep said they would connect her.\\n- **2026-03-11:** The rep recorded submitting an introduction to the access contact. No later contact or outcome is documented.\",\n  \"recap_evidence\": [\n    {\"record_id\": \"H005-N01\", \"excerpt\": \"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy.\"},\n    {\"record_id\": \"H005-N01\", \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts. No requests.\"},\n    {\"record_id\": \"H005-N02\", \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help. Told her I'd look into it.\"},\n    {\"record_id\": \"H005-N03\", \"excerpt\": \"She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\"},\n    {\"record_id\": \"H005-E01\", \"excerpt\": \"Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options.\"}\n  ],\n  \"outstanding_items\": [\n    {\n      \"description\": \"Out-of-pocket cost question from an unnamed care team member (2026-02-18). The rep said they would look into whether anything could help. This is not documented as done.\",\n      \"known_status\": null,\n      \"uncertainty\": \"No follow-up is recorded. The person who asked is unidentified. It is unknown whether this patient is the same patient as in the coordinator's 2026-03-10 request, so it is also unknown whether the 2026-03-11 introduction covered this question. The patient's cost situation and any outcome are unknown.\",\n      \"evidence\": [\n        {\"record_id\": \"H005-N02\", \"excerpt\": \"asked if anything could help. Told her I'd look into it.\"}\n      ]\n    },\n    {\n      \"description\": \"The coordinator asked who could walk her through support options for a patient starting adjuvant therapy whose paperwork was delayed. The rep submitted an introduction to the access contact.\",\n      \"known_status\": \"request_submitted\",\n      \"uncertainty\": \"Only the introduction is documented (2026-03-11). It is unknown whether the access contact reached the coordinator, whether her question was answered, and what happened with the paperwork or the patient's start. The therapy is described only as 'adjuvant therapy'; the specific product is not documented.\",\n      \"evidence\": [\n        {\"record_id\": \"H005-N03\", \"excerpt\": \"asked who could walk her through the support options. Told her I'd get her connected with the right contact.\"},\n        {\"record_id\": \"H005-E01\", \"excerpt\": \"Submitted an introduction to the access contact for the Cedar Hollow coordinator's question about support options.\"}\n      ]\n    }\n  ],\n  \"discussion_objectives\": [\n    \"Close the loop with the coordinator on the 2026-03-11 introduction to the access contact. Confirm whether contact was made and whether her support-options question was addressed. Do not promise any coverage or paperwork outcome.\",\n    \"Follow up on the open 2026-02-18 out-of-pocket cost question. Identify who asked, and point the office to the appropriate patient support or access resources rather than making any affordability or coverage commitments.\",\n    \"Continue the general, on-label conversation with Dr. Raman from 2026-01-21 about her adjuvant early breast cancer patient considerations. Route any off-label or in-depth scientific questions to Medical Information or an MSL.\"\n  ],\n  \"clarification_questions\": [\n    \"Who on the care team raised the out-of-pocket cost question on 2026-02-18? Knowing this tells the rep whom to follow up with.\",\n    \"Was the 2026-02-18 cost question about the same patient as the coordinator's 2026-03-10 paperwork request? If so, the access introduction may already cover it; if not, it is a separate open item.\",\n    \"Has the access contact confirmed reaching the Cedar Hollow coordinator since 2026-03-11? This decides whether the rep re-sends the introduction or simply confirms.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N01",
+    "H005-N02",
+    "H005-N03",
+    "H005-E01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3882,
+    "output_tokens": 2067,
+    "reported_cost_usd": 0.065397,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 18.576,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 18.57
+}

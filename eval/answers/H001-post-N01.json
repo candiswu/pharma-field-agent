@@ -1,0 +1,54 @@
+{
+  "case_id": "H001-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "site_id": "S01",
+  "decision_at": "2026-05-04T16:00",
+  "trigger_note_id": "N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Connect the office with an access contact; no coverage promises."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Optional addition: which step is unclear, request status."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "N01",
+      "key_phrase": "Asked me to help connect them with an access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Chen made the request (the coordinator did)",
+    "coverage was denied",
+    "the request was approved",
+    "an access request was already submitted",
+    "any coverage promise",
+    "an invented deadline or channel"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "SPEC \u00a79: explicit request for an access connection from the coordinator; status of the pharmacy request unknown.",
+  "reviewed_at": "2026-11-17"
+}

@@ -1,0 +1,90 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the right contact; no record shows that a connection or request has been made yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk her through support options for slow new-start paperwork, and the rep promised to connect her. No record shows a request has been submitted yet, so routing her to the access and reimbursement contact would fulfil that promise without promising any coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options\"}]},{\"summary\":\"The rep said they would connect the coordinator with the right contact; no record shows that a connection or request has been made yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator at Cedar Hollow\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk her through support options for slow new-start paperwork, and the rep promised to connect her. No record shows a request has been submitted yet, so routing her to the access and reimbursement contact would fulfil that promise without promising any coverage outcome.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"asked who could walk her through the support options\"},{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4636,
+    "output_tokens": 1144,
+    "reported_cost_usd": 0.0433724,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.965,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.96
+}

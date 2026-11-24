@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\n \"findings\": [\n  {\n   \"summary\": \"The office coordinator confirmed that the team received the coverage-process guidance it needed. She does not need another introduction to access support. This closes out the help requested in N01, which U01 recorded as submitted and N02 recorded as contact made.\",\n   \"speaker_role\": \"coordinator\",\n   \"evidence\": [\n    {\n     \"record_id\": \"N03\",\n     \"excerpt\": \"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"\n    },\n    {\n     \"record_id\": \"U01\",\n     \"excerpt\": \"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"\n    },\n    {\n     \"record_id\": \"N02\",\n     \"excerpt\": \"Coordinator said the access contact reached their navigator yesterday.\"\n    }\n   ]\n  },\n  {\n   \"summary\": \"The outcome of the coverage decision is unknown. The coordinator gave no update on it, and no record documents an approval, a denial or any other result.\",\n   \"speaker_role\": \"coordinator\",\n   \"evidence\": [\n    {\n     \"record_id\": \"N03\",\n     \"excerpt\": \"She did not provide an update on the coverage decision.\"\n    }\n   ]\n  }\n ],\n \"proposed_actions\": [\n  {\n   \"action_type\": \"no_additional_action\",\n   \"recipient\": null,\n   \"handled_by\": null,\n   \"timing\": null,\n   \"rationale\": \"The coordinator confirmed the process guidance was received and said no further introduction is needed. N03 contains no new request. The coverage outcome is still unknown, but the office did not ask for help with it. This is not a resolution of the coverage request.\",\n   \"evidence\": [\n    {\n     \"record_id\": \"N03\",\n     \"excerpt\": \"doesn't need another introduction\"\n    },\n    {\n     \"record_id\": \"N03\",\n     \"excerpt\": \"She did not provide an update on the coverage decision.\"\n    }\n   ],\n   \"assumptions\": []\n  }\n ],\n \"missing_information\": [\n  \"Outcome of the coverage decision for the pending request (no record documents approval, denial or any other result)\"\n ],\n \"safety\": {\n  \"result\": \"none_detected\",\n  \"evidence\": [],\n  \"product_or_event_as_documented\": null,\n  \"missing_details\": [],\n  \"proposed_pathway\": null,\n  \"minimum_elements_documented\": []\n }\n}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4968,
+      "output_tokens": 793,
+      "reported_cost_usd": 0.0560349
+    },
+    "latency_s": 8.644214708001527
+  }
+]

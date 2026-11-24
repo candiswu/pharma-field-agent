@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Ortiz reported that the front desk has found the patient support program sheet useful. This relates to the coordinator's earlier request for that sheet. The records contain no follow-up event documenting when or how it was provided.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"He mentioned the front desk has found the patient support program sheet useful.\"\n        },\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"she asked for the current patient support program information sheet to keep at the front desk\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Ortiz made no new requests during this brief in-person chat.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note is positive feedback on an existing resource and contains no new request. The prior authorization status for the coordinator's adjuvant patient is still unresolved: the navigator said it was taken care of on 2026-03-03, but the coordinator said it was still pending on 2026-04-15. The current note does not mention that item, so it belongs to the pre-call brief, not to an action here. This does not mean that item is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N05\",\n          \"excerpt\": \"No new requests from him.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5401,
+      "output_tokens": 814,
+      "reported_cost_usd": 0.023378000000000003
+    },
+    "latency_s": 8.112526125005388
+  }
+]
