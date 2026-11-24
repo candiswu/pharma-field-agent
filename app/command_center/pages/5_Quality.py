@@ -6,7 +6,12 @@ Reads only derived score files in runs/ (no answer files, no model calls).
 import pandas as pd
 import streamlit as st
 from cc_common import footer, page_setup, require
-from cc_data import eval_gate_status, rule_baseline, safety_screen_scores, scores_by_version
+from cc_data import (
+    baseline_comparison,
+    eval_gate_status,
+    safety_screen_scores,
+    scores_by_version,
+)
 
 page_setup(
     "Quality",
@@ -60,15 +65,46 @@ else:
     )
 
 # ---- rule-based baseline ----
-st.subheader("Compared with a simple rule-based baseline")
-base = rule_baseline()
-if base:
-    st.dataframe(pd.DataFrame(base), hide_index=True, width="stretch")
-else:
+st.subheader("How much does the model add over simple rules?")
+st.markdown(
+    "A **rule-based baseline** answers the same cases with keyword rules only (no model): "
+    "e.g. 'prior auth' → access support, 'study' → medical information, the trust layer's safety "
+    "keywords for the safety result. Same inputs, same scorer. The gap is what the model adds. "
+    "The rules are in `scripts/baseline_rules.py`, so anyone can read why a case was missed."
+)
+comp = pd.DataFrame(baseline_comparison())
+if comp.empty:
     st.warning(
         "No rule-based baseline has been scored yet. Until it is, we can show how often the "
-        "assistant is right, but not how much it adds over simple keyword rules. That comparison "
-        "is a ROADMAP C5 item still to do."
+        "assistant is right, but not how much it adds over simple keyword rules."
+    )
+else:
+    for split in ("dev", "heldout"):
+        part = comp[comp["split"] == split]
+        if part.empty:
+            continue
+        top = part[part["check"] == "Passed every check"].iloc[0]
+        c1, c2, c3 = st.columns(3)
+        name = "Held-out" if split == "heldout" else "Dev"
+        c1.metric(f"{name}: rule baseline passes", f"{top['rule baseline']:.0%}")
+        c2.metric(f"{name}: model passes", f"{top['model']:.0%}")
+        c3.metric(f"{name}: model adds", f"{top['model adds (points)']:+d} points")
+        st.dataframe(
+            part.drop(columns=["split"]),
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "rule baseline": st.column_config.NumberColumn(format="percent"),
+                "model": st.column_config.NumberColumn(format="percent"),
+            },
+        )
+    st.caption(
+        "Each split is compared with the model batch named in the table (dev: the newest prompt; "
+        "held-out: the last held-out run, an older prompt). The baseline costs nothing and runs in "
+        "milliseconds; the model costs a few cents per case (AI operations page). "
+        "The baseline's safety keywords come from the trust layer and were written after reading the "
+        "dev notes, so its dev safety score is optimistic; held-out is the honest comparison, and "
+        "it rests on only 15 cases."
     )
 
 # ---- safety screen ----

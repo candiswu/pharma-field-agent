@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 from cc_common import footer, page_setup, require
-from cc_data import INSIGHTS_RUNS, latest_case_runs, safety_queue
+from cc_data import INSIGHTS_RUNS, dual_check, latest_case_runs, safety_queue, screen_notes
 
 from pfna.insights import latest_run, load_run
 
@@ -20,14 +20,19 @@ st.caption(
     "forwards within 1 business day (A4, company convention, not regulation)."
 )
 
-items = safety_queue(latest_case_runs())
+case_runs = latest_case_runs()
+items = safety_queue(case_runs)
 flags = [i for i in items if i["kind"] == "flag"]
 incomplete = [i for i in items if i["kind"] == "incomplete"]
+screens = screen_notes()
+dual = dual_check(case_runs, screens)
+dual_by_note = {d["note_id"]: d for d in dual}
 
-c1, c2, c3 = st.columns(3)
-c1.metric("Flagged source records", len(flags))
-c2.metric("Incomplete runs (manual review)", len(incomplete))
-c3.metric(
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Flagged source records (main agent)", len(flags))
+c2.metric("Notes sent to review by either check", sum(d["needs_review"] for d in dual))
+c3.metric("Incomplete runs (manual review)", len(incomplete))
+c4.metric(
     "Forwarded within 1 business day",
     f"{sum(1 for i in flags if i['forwarded_within_1bd'])} / {len(flags)}",
 )
@@ -48,6 +53,9 @@ for i in flags:
                 i["forwarded_within_1bd"]
             ],
             "missing elements": len(i["elements_missing"]),
+            "second screen": dual_by_note[i["key"]]["screen"].replace("_", " ")
+            if i["key"] in dual_by_note
+            else "not run",
         }
     )
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
@@ -74,6 +82,73 @@ for i in flags:
             f"Pathway: {i['pathway'] or '-'} · flagged in cases {', '.join(i['cases'])} · "
             f"batch {i['batch']} · prompt {i['prompt_version']}"
         )
+
+# ---- Second, independent check (trust layer, A4) ----
+st.subheader("Two independent checks per note")
+st.markdown(
+    "Every note is read by **two separate checks**: the main assistant (large model, full "
+    "history) and a **second screen** (keyword rules + a small model, this note only). A note goes "
+    "to safety review if *either* check flags it. If one flags and the other doesn't, the result "
+    "is **unclear, review needed**: a person decides. If a check failed, the note is "
+    "**incomplete** and goes to manual review: a failure never counts as 'no concern'."
+)
+LABEL = {
+    "potential_safety_information": "potential safety information",
+    "unclear_review_needed": "unclear, review needed",
+    "none_detected": "none detected",
+    "incomplete": "incomplete: manual review",
+    "not run": "not run",
+}
+only_review = st.toggle("Show only notes that need review", True)
+drows = []
+for d in dual:
+    if only_review and not d["needs_review"]:
+        continue
+    why = (
+        "checks disagree → a person decides"
+        if d["checks_disagree"]
+        else "one check did not run"
+        if d["partial"]
+        else "a check failed"
+        if d["decision"] == "incomplete"
+        else "both checks agree"
+    )
+    drows.append(
+        {
+            "note": d["note_id"],
+            "HCP / site": d["hcp_id"] or d["site_id"],
+            "speaker": d["speaker_role"],
+            "main assistant": LABEL.get(d["main"], d["main"]),
+            "keyword rules": LABEL.get(d["rules"], d["rules"]),
+            "small model": LABEL.get(d["classifier"], d["classifier"]),
+            "second screen (combined)": LABEL.get(d["screen"], d["screen"]),
+            "which layer fired": ", ".join(d["fired"]) or "none",
+            "queue decision": LABEL.get(d["decision"], d["decision"]),
+            "why": why,
+            "test split": d["screen_split"] or "-",
+        }
+    )
+if drows:
+    st.dataframe(pd.DataFrame(drows), hide_index=True, width="stretch")
+else:
+    st.info("No per-note screen results saved yet (runs/safety_screen).")
+for d in dual:
+    if d["checks_disagree"] or d["screen_layers_disagree"]:
+        with st.expander(f"{d['note_id']}: why the checks disagree"):
+            st.markdown(f"- **Keyword rules:** {d['rules_reason'] or 'no rule fired'}")
+            st.markdown(f"- **Small model:** {d['classifier_reason'] or '-'}")
+            st.markdown(f"- **Main assistant:** {LABEL.get(d['main'], d['main'])}")
+            for ex in dict.fromkeys(d["screen_excerpts"]):
+                st.markdown(f"  - “{ex}”")
+st.warning(
+    "**Caveat.** These notes are the pilot's dev and held-out test notes, so the screen was tuned "
+    "on dev. The honest test is held-out, and held-out has only **2 cases with an expected safety "
+    "flag** (1 distinct event). That is far too few to claim the two checks catch everything; "
+    "more and harder safety cases are needed. The main assistant's column is its after-call run "
+    "on that note. When both checks flag at different levels, the higher level is kept "
+    "(trust-layer proposal PROPOSED-A#S2).",
+    icon=":material/warning:",
+)
 
 if incomplete:
     st.subheader("Incomplete runs: review manually")
@@ -102,7 +177,7 @@ if run_dir:
     else:
         st.success("Every note with an insights safety theme is covered by a queue item.")
     st.caption(
-        "This is a cross-check between two independent model passes, not the planned dual "
-        "safety screen (ROADMAP A4)."
+        "A third, informal cross-check: the brand insights pass also labels safety themes. The "
+        "formal second check is the dual screen above."
     )
 footer()
