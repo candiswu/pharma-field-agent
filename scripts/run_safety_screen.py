@@ -124,8 +124,13 @@ def cmd_run(args) -> int:
         "split": args.split,
         "backend": args.backend,
         "model_requested": model,
-        "models_used": sorted({r.classifier.model_id for r in results.values()
-                               if r.classifier and r.classifier.model_id}),  # fmt: skip
+        "models_used": sorted(
+            {
+                r.classifier.model_id
+                for r in results.values()
+                if r.classifier and r.classifier.model_id
+            }
+        ),  # fmt: skip
         "prompt_version": PROMPT_VERSION if client else None,
         "rules_version": RULES_VERSION,
         "data_dir": args.data_dir,
