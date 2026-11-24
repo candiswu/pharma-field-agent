@@ -134,7 +134,7 @@ def test_run_records_wall_time_and_memory():
     assert rec.usage["wall_s"] >= 0 and rec.usage["peak_rss_mb"] > 0
 
 
-# ---- Kira, Nov 17: call retries, truncation, parallel batches (see docs/recommendation/CHANGES_KIRA.md)
+# ---- Kira, Nov 17: call retries, truncation, parallel batches (see docs/history/2026-11-17_kira_CHANGES_recommendation.md)
 
 
 def test_failed_call_is_retried_then_succeeds(tmp_path):

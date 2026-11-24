@@ -5,7 +5,7 @@ next. It explains what the agent does, every file involved, how to run and repro
 results so far.
 
 > **On branch `kira/rec-agent`:** Kira's investigation and prompt v3–v7 proposals. Candis, start with
-> [`FOR_CANDIS.md`](FOR_CANDIS.md): it lists what needs your decision (held-out run with v7, R6).
+> [`FOR_CANDIS`](../history/2026-11-17_kira_handoff_FOR_CANDIS.md) (archived): it lists what needs your decision (held-out run with v7, R6).
 
 Status: November 17, 2026 · branch `candis/recommendation-agent` (not yet merged into `main`) ·
 built by Candis with Claude Code · prompt **v2** is current.
