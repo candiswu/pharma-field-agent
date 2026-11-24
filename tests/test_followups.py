@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from pfna import followups as fu
+from pfna.context import context_for_rep, load_context
 from pfna.schemas import FollowUpEvent, Note
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -130,10 +131,11 @@ def ds():
 
 @pytest.fixture
 def plan(ds):
-    return fu.CallPlan(fu.derive_call_plan_from_notes(ds), "temporary_adapter")
+    return fu.CallPlan({"RA": {"H101", "H102", "H103", "H104"}, "RB": {"H201"}}, "test plan")
 
 
 DECISION = dt("2026-04-01T08:00")
+DEMO = dt("2026-05-15T08:00")  # demo clock default
 
 
 # ---------- ordering ----------
@@ -238,7 +240,7 @@ def test_unknown_rep_sees_nothing(ds, plan):
 
 def test_real_data_reps_are_disjoint():
     ds = fu.load_dataset()
-    plan = fu.load_call_plan(ds)
+    plan = fu.call_plan_as_of(ds, DEMO)
     runs = fu.load_saved_runs()
     reps = list(plan.hcps_by_rep)
     assert len(reps) >= 2
@@ -249,13 +251,75 @@ def test_real_data_reps_are_disjoint():
             assert not s & seen[j]
 
 
-def test_call_plan_file_wins_over_adapter(ds, tmp_path):
-    f = tmp_path / "call_plan.csv"
-    f.write_text("rep_id,hcp_id\nRB,H101\nRB,H999\n")
-    plan = fu.load_call_plan(ds, candidates=(f,))
-    assert not plan.is_temporary
-    assert plan.hcps_for("RB") == {"H101"}  # unknown HCP ignored, not invented
-    assert plan.hcps_for("RA") == set()
+# ---------- real call plan, territory and payer access (data spine, as-of) ----------
+
+
+def test_call_plan_comes_from_the_data_spine_and_is_as_of_filtered():
+    ds = fu.load_dataset()
+    assert fu.call_plan_as_of(ds, dt("2025-12-01T08:00")).hcps_by_rep == {}  # not published yet
+    q1 = fu.call_plan_as_of(ds, dt("2026-02-02T08:00"))
+    q2 = fu.call_plan_as_of(ds, DEMO)
+    assert "2026-Q1" in q1.source and "2026-Q2" in q2.source
+    ctx = load_context()
+    for plan, day in ((q1, dt("2026-02-02T08:00")), (q2, DEMO)):
+        for rep, hcps in plan.hcps_by_rep.items():
+            rc = context_for_rep(ctx, rep_id=rep, decision_at=day)
+            assert hcps == {p.hcp_id for p in rc.plan} & set(ds.hcps)  # exactly the real plan
+    assert q2.hcps_for("R01") and q2.hcps_for("R02")
+    assert not q2.hcps_for("R01") & q2.hcps_for("R02")
+
+
+def test_plan_hcps_without_records_are_counted_not_shown():
+    ds = fu.load_dataset()
+    plan = fu.call_plan_as_of(ds, DEMO)
+    for rep, missing in plan.without_records.items():
+        assert not missing & set(ds.hcps) and not missing & plan.hcps_for(rep)
+
+
+def test_territory_view_is_own_territory_and_respects_rx_lag():
+    v = fu.territory_view("R02", DEMO)
+    assert v.territory_id == "T02" and v.metric == "nbrx"
+    by_month = {m.month: m for m in v.months}
+    assert by_month["2026-04"].actual is not None  # April Rx published May 14
+    assert by_month["2026-05"].actual is None  # May Rx not published yet
+    assert not hasattr(v, "other_territories")
+    # goals for Q2 are invisible before they are published
+    early = fu.territory_view("R02", dt("2026-02-02T08:00"))
+    assert {m.month for m in early.months} <= {"2026-01", "2026-02", "2026-03"}
+    assert fu.territory_view("NOBODY", DEMO).territory_id is None
+
+
+def test_territory_view_takes_one_rep_only():
+    params = set(inspect.signature(fu.territory_view).parameters)
+    assert "rep_id" in params and not params & {"rep_ids", "reps", "all_reps"}
+
+
+def test_payer_access_is_plan_level_and_as_of():
+    ds = fu.load_dataset()
+    before = dt("2026-03-01T08:00")  # P04's April policy not yet posted to the database
+    posted = dt("2026-03-20T08:00")  # posted, not yet in effect
+    after = dt("2026-04-02T08:00")
+    hcp = next(h for h in sorted(fu.call_plan_as_of(ds, posted).hcps_for("R02")))
+
+    def p04(day):
+        v = fu.payer_access("R02", hcp, day, ds, fu.call_plan_as_of(ds, day))
+        assert v.region == "Central"
+        return [p for p in v.policies if p.payer_name == "Prairie Valley Health"]
+
+    assert [(p.pa_required, p.in_effect) for p in p04(before)] == [(False, True)]
+    assert sorted((p.pa_required, p.in_effect) for p in p04(posted)) == [
+        (False, True),
+        (True, False),
+    ]
+    assert [(p.pa_required, p.in_effect) for p in p04(after)] == [(True, True)]
+
+
+def test_payer_access_refuses_other_reps_hcp():
+    ds = fu.load_dataset()
+    plan = fu.call_plan_as_of(ds, DEMO)
+    other = sorted(plan.hcps_for("R01"))[0]
+    with pytest.raises(PermissionError):
+        fu.payer_access("R02", other, DEMO, ds, plan)
 
 
 # ---------- saved results are re-checked ----------
@@ -335,14 +399,18 @@ def test_app_smoke_login_and_rep_isolation():
     assert not at.exception
     shown = " ".join(m.value for m in at.markdown)
     ds = fu.load_dataset()
-    plan = fu.load_call_plan(ds)
+    plan = fu.call_plan_as_of(ds, DEMO)
     for hid in plan.hcps_for("R01"):
         assert ds.hcps[hid]["hcp_name"] not in shown  # rep 2 never sees rep 1's HCPs
     assert any(ds.hcps[h]["hcp_name"] in shown for h in plan.hcps_for("R02"))
-    for page in ("views/brief.py", "views/after_call.py"):
+    for page in ("views/brief.py", "views/after_call.py", "views/territory.py"):
         at.switch_page(page)
         at.run()
         assert not at.exception, page
+        if page == "views/territory.py":
+            text = " ".join(m.value for m in at.markdown)
+            assert "Central" in text and "North" not in text  # own territory only
+            continue
         assert set(at.selectbox[0].options) <= {
             f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
         }

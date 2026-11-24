@@ -37,6 +37,9 @@ PAGE_ROLES = {
     "field_leadership": {"field_leadership", "admin"},
     "drug_safety": {"drug_safety", "admin"},
     "ai_ops": {"ai_ops", "admin"},
+    "quality": {"ai_ops", "admin"},
+    # Lineage shows only rules and public sources (no notes, no Rx): open to every internal role.
+    "lineage": {"brand", "field_leadership", "drug_safety", "ai_ops", "admin"},
 }
 
 
