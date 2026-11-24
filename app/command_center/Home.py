@@ -28,9 +28,11 @@ else:
 | Page | Who | Decision it changes |
 |---|---|---|
 | **Brand insights** | Brand team, insights & analytics | Where to fix access, what education to build, how the competitive story shifts |
-| **Field leadership** | District / regional managers | Where to send access support (FRMs) first; which issues are stuck |
+| **Field leadership** | District / regional managers | Where to send access support (FRMs) first; which goal gaps sit next to stuck access issues |
 | **Drug-safety queue** | Drug safety intake (simulated) | Whether a field-sourced report is complete and on time |
 | **AI operations** | Commercial ops, IT, data science | Whether to scale it, to how many reps, at what cost |
+| **Quality** | AI operations, compliance | Whether a prompt/model version may become the default (held-out scores, safety recall, eval gate) |
+| **Lineage** | Everyone internal, auditors | Whether to trust a number: which rule built the data and which dated source it rests on |
 | **About** | Everyone | Who may see what, and why |
 
 Pages your role can't open show an access message. Use the sidebar to navigate.
