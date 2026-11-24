@@ -1,7 +1,7 @@
 # PFNA business case — the "why"
 
-Living document · started November 24, 2026 (Candis + Claude, after the professor's feedback) · **Status: proposal**
-(not yet in SPEC; becomes agreed through `update-spec`). Every claim below is either sourced (`S###` in
+Living document · started November 24, 2026 (Candis + Claude, after the professor's feedback) · **Status: agreed direction (SPEC v1.12)**
+Every claim below is either sourced (`S###` in
 `research/source_register.csv`), an assumption (`A#` in `docs/ASSUMPTIONS.md`), or marked **[to source]**. Nothing
 marked [to source] goes on a slide until it is sourced or reworded.
 

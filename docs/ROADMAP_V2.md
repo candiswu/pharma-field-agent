@@ -1,7 +1,7 @@
 # Roadmap v2: from working prototype to a deployable "field intelligence" platform
 
-Proposal · v2.1, November 24, 2026 (Candis + Claude) · Presentation Tue Dec 15, noon · **Status: proposal** until
-recorded with `update-spec`. The "why" behind each item is in `docs/BUSINESS_CASE.md`. `docs/PLAN.md` stays the
+v2.1, November 24, 2026 (Candis + Claude) · Presentation Tue Dec 15, noon · **Status: agreed (SPEC v1.12)**; build-tier details may still change.
+The "why" behind each item is in `docs/BUSINESS_CASE.md`. `docs/PLAN.md` stays the
 record of the original plan.
 
 ## 0. The shape of the product (decided Nov 24 by Candis)

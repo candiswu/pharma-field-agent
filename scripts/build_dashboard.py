@@ -165,13 +165,23 @@ def build(source_root: Path, data_dir: Path, runs_dir: Path, config: dict) -> di
                         "date": row["date"],
                         "month": row["month"],
                         "need": (a.get("evidence") or [{}])[0].get("excerpt", ""),
-                        "barrier": barrier(note.get("text", "") + " " + " ".join(e["description"] for e in evs)),
+                        "barrier": barrier(
+                            note.get("text", "") + " " + " ".join(e["description"] for e in evs)
+                        ),
                         "status": STATUS.get(ev["status_level"], "pending") if ev else "none",
                         "days_to_handoff": max(days, 0) if days is not None else None,
                         # first date each milestone was logged (SPEC section 5 status levels)
                         "stages": {
-                            lvl: min((e["occurred_at"][:10] for e in evs if e["status_level"] == lvl), default=None)
-                            for lvl in ("request_submitted", "contact_made", "request_addressed", "ultimate_outcome")
+                            lvl: min(
+                                (e["occurred_at"][:10] for e in evs if e["status_level"] == lvl),
+                                default=None,
+                            )
+                            for lvl in (
+                                "request_submitted",
+                                "contact_made",
+                                "request_addressed",
+                                "ultimate_outcome",
+                            )
                         },
                     }
                 )
@@ -186,7 +196,9 @@ def build(source_root: Path, data_dir: Path, runs_dir: Path, config: dict) -> di
                 for e in ev_by_origin.get(ref, [])
                 if is_safety_forward(e)
             ]
-            hours = (ts(fwd[0]["occurred_at"]) - ts(occurred)).total_seconds() / 3600 if fwd else None
+            hours = (
+                (ts(fwd[0]["occurred_at"]) - ts(occurred)).total_seconds() / 3600 if fwd else None
+            )
             safety.append(
                 {
                     "id": nid,
@@ -207,11 +219,11 @@ def build(source_root: Path, data_dir: Path, runs_dir: Path, config: dict) -> di
         by_hcp[n["hcp_id"]].append(ts(n["occurred_at"]))
     for dates in by_hcp.values():
         dates.sort()
-        gaps += [(b - a).days for a, b in zip(dates, dates[1:])]
+        gaps += [(b - a).days for a, b in zip(dates, dates[1:], strict=False)]
 
     # Pre-call briefs: latest per HCP.
     briefs = {}
-    for case_id, run in sorted(runs.items(), key=lambda kv: kv[1]["decision_at"]):
+    for _case_id, run in sorted(runs.items(), key=lambda kv: kv[1]["decision_at"]):
         if run.get("mode") == "pre_call" and run.get("result"):
             r = run["result"]
             briefs[run["hcp_id"]] = {
@@ -235,8 +247,12 @@ def build(source_root: Path, data_dir: Path, runs_dir: Path, config: dict) -> di
         "complete": sum(truthy(r["complete"]) for r in sc),
         "evidence_ok": sum(truthy(r["evidence"]) for r in sc),
         "safety_ok": sum(truthy(r["safety"]) for r in sc),
-        "median_latency_s": round(statistics.median(float(r["latency_s"]) for r in sc), 1) if sc else None,
-        "cost_per_note_usd": round(statistics.mean(float(r["cost_usd"]) for r in sc), 3) if sc else None,
+        "median_latency_s": round(statistics.median(float(r["latency_s"]) for r in sc), 1)
+        if sc
+        else None,
+        "cost_per_note_usd": round(statistics.mean(float(r["cost_usd"]) for r in sc), 3)
+        if sc
+        else None,
         "batches": sorted(set(batch_of[c] for c in scores)),
     }
 
