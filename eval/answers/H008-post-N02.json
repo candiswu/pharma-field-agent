@@ -1,0 +1,45 @@
+{
+  "case_id": "H008-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "site_id": "S08",
+  "decision_at": "2026-02-24T10:45",
+  "trigger_note_id": "H008-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: avoid the week of March 23 (date stated)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H008-N02",
+      "key_phrase": "Office closed to vendor visits the week of March 23"
+    }
+  ],
+  "unacceptable_inferences": [
+    "attributing the note to Dr. Osei",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Site-level logistics note with no HCP.",
+  "reviewed_at": "2026-11-17"
+}

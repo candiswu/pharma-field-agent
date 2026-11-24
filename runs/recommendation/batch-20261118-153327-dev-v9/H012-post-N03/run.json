@@ -1,0 +1,90 @@
+{
+  "run_id": "H012-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "decision_at": "2026-03-30T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the January prior authorization paperwork question was sorted out once the office spoke with the access contact.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "the paperwork question from January got sorted out once the office spoke with the access contact"
+          },
+          {
+            "record_id": "H012-E01",
+            "excerpt": "Submitted introduction to the access contact for the coordinator's prior authorization paperwork question."
+          }
+        ]
+      },
+      {
+        "summary": "The navigator stated that the office needs nothing else for now.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "nothing else is needed for now"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The navigator reports the January paperwork question is sorted out and nothing else is needed for now, so the current note raises no new request. This does not confirm the outcome of the prior authorization itself.",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "nothing else is needed for now"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The navigator reported that the January prior authorization paperwork question was sorted out once the office spoke with the access contact.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"the paperwork question from January got sorted out once the office spoke with the access contact\"},{\"record_id\":\"H012-E01\",\"excerpt\":\"Submitted introduction to the access contact for the coordinator's prior authorization paperwork question.\"}]},{\"summary\":\"The navigator stated that the office needs nothing else for now.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The navigator reports the January paperwork question is sorted out and nothing else is needed for now, so the current note raises no new request. This does not confirm the outcome of the prior authorization itself.\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N03",
+    "H012-N01",
+    "H012-N02",
+    "H012-E02",
+    "H012-E01",
+    "H012-E03"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4911,
+    "output_tokens": 696,
+    "reported_cost_usd": 0.0367695,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.674,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.668
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep met with the care team as scheduled through the office manager, and Dr. Hartley attended only part of the meeting.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"}]},{\"summary\":\"An oncology nurse asked whether printed, patient-friendly starter materials are available that explain what to expect early in therapy, including monitoring visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"}]},{\"summary\":\"The rep said they would check which approved materials are available and get back to the nurse, but no record shows this has been done yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"the oncology nurse who asked\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for approved, printed, patient-friendly starter materials covering what to expect early in therapy and the monitoring visits, and the rep committed to checking availability. The rep can find out which approved materials exist and follow up with her directly.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4517,
+      "output_tokens": 884,
+      "reported_cost_usd": 0.0379284
+    },
+    "latency_s": 8.312351832995773
+  }
+]

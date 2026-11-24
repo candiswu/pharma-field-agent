@@ -1,0 +1,136 @@
+{
+  "run_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports Brightwater is still waiting to hear back on the prior authorization for the adjuvant patient she first raised in January.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator's report conflicts with the navigator's March statement that this same authorization had been taken care of.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked that the access contact check in with her directly on the status.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      },
+      {
+        "summary": "An introduction to the access contact was already submitted in January for this prior authorization question.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator made a new, explicit request for the access contact to check in with her directly, which goes beyond the January introduction already submitted. No coverage outcome should be promised.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The navigator said the authorization was taken care of while the coordinator says nothing has been resolved, so the rep should confirm whether this is the same authorization and which step is pending. The answer will shape what the access contact needs to address.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the coordinator and navigator are describing the same authorization request and which step, if any, is still pending"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports Brightwater is still waiting to hear back on the prior authorization for the adjuvant patient she first raised in January.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January\"}]},{\"summary\":\"The coordinator's report conflicts with the navigator's March statement that this same authorization had been taken care of.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"},{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"}]},{\"summary\":\"The coordinator asked that the access contact check in with her directly on the status.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"}]},{\"summary\":\"An introduction to the access contact was already submitted in January for this prior authorization question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator made a new, explicit request for the access contact to check in with her directly, which goes beyond the January introduction already submitted. No coverage outcome should be promised.\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"},{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The navigator said the authorization was taken care of while the coordinator says nothing has been resolved, so the rep should confirm whether this is the same authorization and which step is pending. The answer will shape what the access contact needs to address.\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"the authorization for the patient the coordinator raised in January was taken care of\"},{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the coordinator and navigator are describing the same authorization request and which step, if any, is still pending\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N04",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-E01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4838,
+    "output_tokens": 1369,
+    "reported_cost_usd": 0.04947210000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.324,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.321
+}

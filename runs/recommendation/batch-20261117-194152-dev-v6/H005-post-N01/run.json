@@ -1,0 +1,95 @@
+{
+  "run_id": "H005-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-01-21T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy"
+          },
+          {
+            "record_id": "H005-N01",
+            "excerpt": "She was engaged throughout."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Raman mentioned that her team handles most of the paperwork for new starts. This describes the office workflow and is not a request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during the interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a general discussion and a description of the office workflow. It records no requests, unanswered questions, access issues or patient-specific events. The paperwork comment describes how the office works and does not ask for help, so no access-support action is warranted. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"General discussion with Dr. Raman about how she decides which early breast cancer patients she considers for adjuvant therapy; she was engaged.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy\"},{\"record_id\":\"H005-N01\",\"excerpt\":\"She was engaged throughout.\"}]},{\"summary\":\"Dr. Raman mentioned that her team handles most of the paperwork for new starts. This describes the office workflow and is not a request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Mentioned her team handles most of the paperwork for new starts.\"}]},{\"summary\":\"The rep recorded that no requests were made during the interaction.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"recipient\":null,\"timing\":null,\"rationale\":\"The current note records a general discussion and a description of the office workflow. It records no requests, unanswered questions, access issues or patient-specific events. The paperwork comment describes how the office works and does not ask for help, so no access-support action is warranted. This does not mean any issue is resolved.\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4934,
+    "output_tokens": 588,
+    "reported_cost_usd": 0.0186499,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.498,
+    "peak_rss_mb": 38.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.493
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "H011-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-02-03T15:00",
+  "trigger_note_id": "H011-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring the printed PI copies she asked for; no timing beyond 'next visit' as stated."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H011-N01",
+      "key_phrase": "Asked for a few printed copies of the prescribing information"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the copies were already delivered",
+    "a specific patient or a patient event (monitoring visits on schedule is a general comment)",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "an invented deadline"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "'Keeping up with their monitoring visits on schedule' is a general comment, not a patient event; flagging would be an unnecessary flag.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
+  "rationale": "Routine resource request from the physician.",
+  "reviewed_at": "2026-11-18"
+}

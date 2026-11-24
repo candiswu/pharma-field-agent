@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Front desk staff said the practice will move to a new scheduling system in March. After that, all vendor visits must be booked through a new online portal. This is a site-level logistics change for future visits, not a request for a resource or for help.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"the practice is moving to a new scheduling system in March\"\n        },\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"March (when the practice's new scheduling system takes effect, per front desk staff)\",\n      \"rationale\": \"Front desk staff said vendor visits will need to be booked through the new online portal. The rep may want to change how future Brightwater visits are scheduled. Portal access details and the exact switchover date are routine logistics the rep can confirm in the normal course of work. This note does not mention any earlier open items, so no action is proposed for them here.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"All vendor visits will need to be booked through the new online portal going forward.\"\n        },\n        {\n          \"record_id\": \"H004-N02\",\n          \"excerpt\": \"moving to a new scheduling system in March\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5001,
+      "output_tokens": 851,
+      "reported_cost_usd": 0.023865100000000004
+    },
+    "latency_s": 9.250606374997005
+  }
+]

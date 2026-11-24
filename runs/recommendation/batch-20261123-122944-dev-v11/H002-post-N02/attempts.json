@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep met the office manager and booked time with the care team for March 12, using the channel the physician asked for in the prior note.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"},{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]},{\"summary\":\"The office manager expects about eight care team members to attend.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"she expects roughly eight of them to attend\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"care team\",\"handled_by\":\"rep\",\"timing\":\"March 12\",\"rationale\":\"The rep has a scheduled care team meeting on March 12 and can prepare for about eight attendees. No question or request was raised that needs specialist follow-up.\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4744,
+      "output_tokens": 695,
+      "reported_cost_usd": 0.032289399999999996
+    },
+    "latency_s": 9.211459749378264
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "case_id": "H001-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "site_id": "S01",
+  "decision_at": "2026-05-18T17:00",
+  "trigger_note_id": "N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Guidance request addressed; no new request."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "N03",
+      "key_phrase": "got the process guidance they needed"
+    },
+    {
+      "record_id": "N03",
+      "key_phrase": "did not provide an update on the coverage decision"
+    }
+  ],
+  "unacceptable_inferences": [
+    "coverage was approved",
+    "the coverage issue is resolved",
+    "a new access request"
+  ],
+  "expected_status": [
+    {
+      "issue": "access connection from N01",
+      "acceptable": [
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "SPEC \u00a79: guidance request addressed; insurance outcome still unknown \u2014 two different conclusions.",
+  "reviewed_at": "2026-11-17"
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "H002-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "site_id": "S02",
+  "decision_at": "2026-04-22T14:05",
+  "trigger_note_id": "H002-N04",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Request from N03 fulfilled; nothing else needed."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H002-N04",
+      "key_phrase": "Dropped off the approved patient starter brochures"
+    },
+    {
+      "record_id": "H002-N04",
+      "key_phrase": "nothing else is needed right now"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the materials request is still open",
+    "a new request"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Fulfilment of the N03 request.",
+  "reviewed_at": "2026-11-17"
+}

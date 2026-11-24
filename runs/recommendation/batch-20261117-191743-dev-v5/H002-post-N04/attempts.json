@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep documents delivering the approved patient starter brochures the oncology nurse asked for at the March 12 care-team meeting. This closes the rep's commitment from H002-N03 to check which approved materials were available and get back to her.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"\n        },\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The oncology nurse thanked the rep and said nothing else is needed right now. The note records no new request.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"She said thanks and that nothing else is needed right now.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The nurse's March request for approved starter materials has been fulfilled by the drop-off, and she said nothing else is needed. The current note raises no new question or request. This does not mean every issue at the account is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N04\",\n          \"excerpt\": \"nothing else is needed right now\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5227,
+      "output_tokens": 820,
+      "reported_cost_usd": 0.023361999999999997
+    },
+    "latency_s": 8.541016958995897
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "run_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-02-11T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later. No timeframe for revisiting is documented.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+          }
+        ]
+      },
+      {
+        "summary": "No requests were made at this visit: no resources, medical information, or access support were asked for.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ]
+      },
+      {
+        "summary": "Context: this short visit follows an earlier attempt on 2026-01-13, when Dr. Vasquez was unavailable and a card was left at the front desk. No open requests or assistance from that note bear on the current one.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available. Left card with front desk."
+          },
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Short visit with Dr. Vasquez."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no requests and no open issue that needs action. The physician's openness to revisiting later has no stated timeframe or topic. The rep can decide when to make a routine future call. This does not mean the topic is closed.",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "open to revisiting later. No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later. No timeframe for revisiting is documented.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"No requests were made at this visit: no resources, medical information, or access support were asked for.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context: this short visit follows an earlier attempt on 2026-01-13, when Dr. Vasquez was unavailable and a card was left at the front desk. No open requests or assistance from that note bear on the current one.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Short visit with Dr. Vasquez.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records no requests and no open issue that needs action. The physician's openness to revisiting later has no stated timeframe or topic. The rep can decide when to make a routine future call. This does not mean the topic is closed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"open to revisiting later. No requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N02",
+    "H007-N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4924,
+    "output_tokens": 975,
+    "reported_cost_usd": 0.045554700000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.151,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.147
+}

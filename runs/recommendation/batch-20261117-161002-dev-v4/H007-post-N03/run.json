@@ -1,0 +1,95 @@
+{
+  "run_id": "H007-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-03-17T17:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "she asked for a printed copy of the prescribing information to keep in clinic"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Vasquez asked, in general terms, how the NATALEE trial was set up. The rep gave a high-level overview of the study design and the adjuvant indication. The note records no further question or request for follow-up on this.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication."
+          }
+        ]
+      },
+      {
+        "summary": "Two nurses attended and mostly listened. The note records no request or question from them. This is the rep's observation.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "Nurses mostly listened."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Vasquez",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked directly for a printed copy of the prescribing information to keep in clinic. The rep can provide approved prescribing information directly. No record shows it has been provided yet.",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "she asked for a printed copy of the prescribing information to keep in clinic"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the printed prescribing information has been delivered: no record documents delivery."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"she asked for a printed copy of the prescribing information to keep in clinic\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Vasquez asked, in general terms, how the NATALEE trial was set up. The rep gave a high-level overview of the study design and the adjuvant indication. The note records no further question or request for follow-up on this.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Two nurses attended and mostly listened. The note records no request or question from them. This is the rep's observation.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"Nurses mostly listened.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"provide_requested_resource\",\n      \"recipient\": \"Dr. Vasquez\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The physician asked directly for a printed copy of the prescribing information to keep in clinic. The rep can provide approved prescribing information directly. No record shows it has been provided yet.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"she asked for a printed copy of the prescribing information to keep in clinic\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the printed prescribing information has been delivered: no record documents delivery.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N03",
+    "H007-N01",
+    "H007-N02"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5095,
+    "output_tokens": 945,
+    "reported_cost_usd": 0.0259703,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.859,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.855
+}

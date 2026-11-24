@@ -11,18 +11,21 @@ import csv
 import json
 import os
 import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from pfna.budget import BudgetStop
 from pfna.model_client import ModelClient
 
 from .checks import Issue, check_history
 from .plan import build_records, file_sha256, generator_view, load_plan
 
 ROOT = Path(__file__).resolve().parents[2]
-GEN_PROMPT = ROOT / "prompts/generation/generate_history_v5.md"
-REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v3.md"
+GEN_PROMPT = ROOT / "prompts/generation/generate_history_v6.md"
+REVIEW_PROMPT = ROOT / "prompts/generation/review_history_v4.md"
 
 NOTE_COLS = ["note_id", "hcp_id", "site_id", "rep_id", "speaker_role", "occurred_at",
              "available_at", "channel", "text"]  # fmt: skip
@@ -81,7 +84,9 @@ class Budget:
 @dataclass
 class HistoryResult:
     history_id: str
-    status: str = "pending"  # passed | needs_human_review | failed_checks | skipped_budget
+    # passed | needs_human_review | failed_checks | skipped_budget | model_error | stopped_budget
+    # | not_started. "stopped_budget" = a paid call was refused or its outcome was uncertain.
+    status: str = "pending"
     attempts: int = 0
     issues: list[Issue] = field(default_factory=list)
     review: dict = field(default_factory=dict)
@@ -93,10 +98,18 @@ def _parse_json(raw: str):
     return json.loads(m.group(1) if m else raw)
 
 
+_BUDGET_LOCK = threading.Lock()  # histories may run in parallel (workers > 1)
+
+
 def _call(client: ModelClient, system: str, user: str, budget: Budget, log: list, label: str):
-    budget.check()
-    resp = client.complete(system, user)
-    budget.add(resp.usage)
+    with _BUDGET_LOCK:
+        budget.check()
+    if getattr(client, "accepts_label", False):  # budgeted API client: label goes to the ledger
+        resp = client.complete(system, user, label=label)
+    else:
+        resp = client.complete(system, user)
+    with _BUDGET_LOCK:
+        budget.add(resp.usage)
     log.append(
         {"call": label, "model_id": resp.model_id, "settings": resp.settings, "usage": resp.usage,
          "latency_s": round(resp.latency_s, 2), "at": datetime.now().isoformat(timespec="seconds")}
@@ -118,8 +131,16 @@ def run_pipeline(
     run_id: str | None = None,
     is_mock: bool = False,
     backend: str = "api",
+    workers: int = 1,
+    resume: bool = False,
 ) -> dict:
+    """Run the pipeline. With `resume=True` and an existing `run_id`, histories that already
+    finished (their `result.json` checkpoint says so) are loaded instead of regenerated."""
     plan = load_plan(plan_path)
+    if getattr(gen_client, "accepts_label", False) or getattr(
+        review_client, "accepts_label", False
+    ):
+        workers = 1  # paid API calls are always sequential (docs/BUDGET.md)
     budget = budget or Budget.from_env()
     run_id = run_id or datetime.now().strftime("%Y%m%d-%H%M%S") + ("-mock" if is_mock else "")
     run_dir = runs_root / run_id
@@ -127,15 +148,16 @@ def run_pipeline(
     gen_system = GEN_PROMPT.read_text(encoding="utf-8")
     review_system = REVIEW_PROMPT.read_text(encoding="utf-8")
     calls: list[dict] = []
-    results: list[HistoryResult] = []
+    if resume and (run_dir / "manifest.json").exists():
+        calls = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8")).get("calls", [])
 
     histories = [h for h in plan["histories"] if not history_ids or h["history_id"] in history_ids]
     if history_ids and len(histories) != len(history_ids):
         raise ValueError(f"unknown history id in {history_ids}")
 
-    for h in histories:
+    def process(h: dict) -> HistoryResult:
+        """One history: generate -> checks -> retry -> review -> revise. Writes only its own folder."""
         res = HistoryResult(h["history_id"])
-        results.append(res)
         hdir = run_dir / h["history_id"]
         hdir.mkdir(exist_ok=True)
         view = generator_view(plan, h)
@@ -160,14 +182,21 @@ def run_pipeline(
                     (hdir / f"generator_raw_attempt{attempt}.txt").write_text(
                         resp.text, encoding="utf-8"
                     )
-                    try:
-                        parsed = _parse_json(resp.text)
-                        res.issues = check_history(plan, h, parsed)
-                    except json.JSONDecodeError as e:
+                    if getattr(resp, "stop_reason", None) == "max_tokens":
+                        # A cut-off answer can't be complete JSON; say why instead of "invalid JSON".
                         parsed = None
-                        res.issues = [
-                            Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
-                        ]
+                        res.issues = [Issue(h["history_id"], "structure", "error",
+                                            "output truncated: the model hit max_tokens (history may "
+                                            "be too long for one call)")]  # fmt: skip
+                    else:
+                        try:
+                            parsed = _parse_json(resp.text)
+                            res.issues = check_history(plan, h, parsed)
+                        except json.JSONDecodeError as e:
+                            parsed = None
+                            res.issues = [
+                                Issue(h["history_id"], "structure", "error", f"invalid JSON: {e}")
+                            ]
                     errors = [i for i in res.issues if i.severity == "error"]
                     if not errors:
                         res.parsed = parsed
@@ -234,6 +263,11 @@ def run_pipeline(
                         for i in review_errors
                     )
                 )
+        except BudgetStop as e:
+            # Refused or uncertain paid call: stop this history and the run; nothing is retried.
+            res.status = "stopped_budget"
+            res.issues.append(Issue(h["history_id"], "budget", "error", f"{type(e).__name__}: {e}"))
+            (hdir / "error.txt").write_text(repr(e), encoding="utf-8")
         except BudgetExceeded as e:
             res.status = "skipped_budget"
             res.issues.append(Issue(h["history_id"], "budget", "error", str(e)))
@@ -245,6 +279,29 @@ def run_pipeline(
                 res.status = "model_error"
             res.issues.append(Issue(h["history_id"], "model_error", "error", str(e)[:500]))
             (hdir / "error.txt").write_text(repr(e), encoding="utf-8")
+        return res
+
+    # Histories are independent (own folder, own prompts), so they can run in parallel threads; the
+    # model calls are waits, not Python work. Results keep plan order. With workers > 1 the budget
+    # cap is checked before each call, so in-flight calls can overshoot it by up to `workers` calls.
+    if workers > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(process, histories))
+    else:
+        results = []
+        stopped = False
+        for h in histories:
+            done = _load_checkpoint(run_dir / h["history_id"]) if resume else None
+            if done is not None:
+                results.append(done)  # finished in an earlier invocation: not regenerated
+                continue
+            if stopped:
+                results.append(HistoryResult(h["history_id"], status="not_started"))
+                continue
+            res = process(h)
+            _save_checkpoint(run_dir / h["history_id"], res)
+            results.append(res)
+            stopped = res.status == "stopped_budget"
 
     manifest = {
         "run_id": run_id,
@@ -262,6 +319,7 @@ def run_pipeline(
         },
         "max_attempts": max_attempts,
         "review_rounds": review_rounds,
+        "workers": workers,
         "calls": calls,
         "totals": {
             "calls": budget.calls,
@@ -279,6 +337,32 @@ def run_pipeline(
     summary_path.write_text(_summary(plan, results, manifest), encoding="utf-8")
     return {"run_id": run_id, "run_dir": run_dir, "export_dir": export_dir, "manifest": manifest,
             "summary_path": summary_path, "results": results}  # fmt: skip
+
+
+DONE_STATUSES = {"passed", "needs_human_review", "failed_checks"}
+
+
+def _save_checkpoint(hdir: Path, res: HistoryResult) -> None:
+    hdir.mkdir(parents=True, exist_ok=True)
+    (hdir / "result.json").write_text(json.dumps({
+        "history_id": res.history_id, "status": res.status, "attempts": res.attempts,
+        "issues": [i.as_dict() for i in res.issues], "review": res.review, "parsed": res.parsed,
+    }, indent=1, ensure_ascii=False), encoding="utf-8")  # fmt: skip
+
+
+def _load_checkpoint(hdir: Path) -> HistoryResult | None:
+    """A finished history from an earlier invocation, or None if it must (re)run."""
+    path = hdir / "result.json"
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d.get("status") not in DONE_STATUSES:
+        return None
+    return HistoryResult(
+        d["history_id"], status=d["status"], attempts=d.get("attempts", 0),
+        issues=[Issue(**i) for i in d.get("issues", [])], review=d.get("review") or {},
+        parsed=d.get("parsed"),
+    )  # fmt: skip
 
 
 def _export(plan: dict, results: list[HistoryResult], out: Path) -> Path:
@@ -342,6 +426,8 @@ def _summary(plan: dict, results: list[HistoryResult], manifest: dict) -> str:
     t = manifest["totals"]
     if manifest.get("backend") == "claude-code":
         cost = "Claude subscription via Claude Code (no per-call API billing)"
+    elif manifest.get("backend") == "api":
+        cost = "tracked in the budget ledger; see COST_REPORT.md (`scripts/budget.py report`)"
     elif t["estimated_cost_usd"] is not None:
         cost = f"${t['estimated_cost_usd']:.4f}"
     else:

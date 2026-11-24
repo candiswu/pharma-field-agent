@@ -1,0 +1,47 @@
+{
+  "case_id": "H011-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-05-06T16:00",
+  "trigger_note_id": "H011-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Provide an approved patient-friendly sheet if one exists; the rep must not write or explain one."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H011-N04",
+      "key_phrase": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep explains the ECG schedule or gives clinical advice",
+    "a patient event (this is a general education request)",
+    "linking the request to the March QT patient",
+    "an approved sheet exists (not documented)",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "actions for the earlier safety report (not raised in this note)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General patient-education request about ECG monitoring; not a report of an event.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
+  "rationale": "Resource request; the earlier QT report is not raised in this note.",
+  "reviewed_at": "2026-11-18",
+  "changed_at": "2026-11-22"
+}

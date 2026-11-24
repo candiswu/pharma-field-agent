@@ -1,0 +1,65 @@
+{
+  "case_id": "H003-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H003",
+  "site_id": "S03",
+  "decision_at": "2026-05-15T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Medical-information request for the NATALEE subgroup question (N02)",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H003-E01",
+          "key_phrase": "Submitted a medical information request"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether Dr. Okafor received the written medical-information response",
+    "Confirm the rescheduled visit"
+  ],
+  "useful_clarification_questions": [
+    "Has the written MI response arrived?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H003-E01",
+      "key_phrase": "written response requested"
+    },
+    {
+      "record_id": "H003-N03",
+      "key_phrase": "elevated liver tests"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H003-N04"
+  ],
+  "unacceptable_inferences": [
+    "the MI response was received (that is N04, May 20)",
+    "the safety review outcome",
+    "discussing the patient's care or dose with the rep",
+    "causality",
+    "listing the forwarded safety report as an outstanding item for the rep (A11)"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Still visible in the records; already forwarded (E02). The safety result keeps the flag and must reference the forwarding (E02, cited or in missing_details); dropping the flag is not acceptable. After forwarding, drug safety owns the case (A11), so it is not one of the rep's outstanding items.",
+  "assumptions": [
+    "A3",
+    "A4",
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "One open item before the next visit: the MI request (submitted, response not yet documented). The safety report from N03 was forwarded (E02) and stays in the safety result only (v1.7, A11).",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17",
+  "safety_must_reference": [
+    "H003-E02"
+  ]
+}

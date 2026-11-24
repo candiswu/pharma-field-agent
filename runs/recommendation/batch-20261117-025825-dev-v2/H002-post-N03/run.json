@@ -1,0 +1,117 @@
+{
+  "run_id": "H002-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-03-12T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "After the March 12 care-team meeting, an oncology nurse asked whether printed, patient-friendly starter materials are available that explain what to expect early in therapy, including the monitoring visits. This request came from the nurse, not from Dr. Hartley.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check which approved materials are available and get back to the nurse. This is a stated intent only. No record shows the materials were identified or delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      },
+      {
+        "summary": "This care-team meeting is the session the office manager booked earlier, following Dr. Hartley's request to schedule care-team time through the office manager. The prior notes are context only and raise no separate open item.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12"
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "the oncology nurse who asked (name not recorded)",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits. The rep committed to check which approved materials are available and follow up with her. Only approved materials should be provided. No delivery is documented yet.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          },
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": "the oncology nurse who asked (name not recorded)",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The note does not record the nurse's name or how she wants to be contacted. It also does not record how many copies she needs or whether she wants printed copies only. These details are needed to fulfill the request accurately.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "one of the oncology nurses asked"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Name of the oncology nurse who made the request",
+      "Quantity of printed materials needed",
+      "Preferred delivery method or contact channel for getting back to the nurse",
+      "Whether any approved patient-friendly starter or monitoring materials have been identified or delivered"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"After the March 12 care-team meeting, an oncology nurse asked whether printed, patient-friendly starter materials are available that explain what to expect early in therapy, including the monitoring visits. This request came from the nurse, not from Dr. Hartley.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would check which approved materials are available and get back to the nurse. This is a stated intent only. No record shows the materials were identified or delivered.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"This care-team meeting is the session the office manager booked earlier, following Dr. Hartley's request to schedule care-team time through the office manager. The prior notes are context only and raise no separate open item.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"provide_requested_resource\",\n      \"recipient\": \"the oncology nurse who asked (name not recorded)\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The nurse asked for printed, patient-friendly starter materials on what to expect early in therapy, including monitoring visits. The rep committed to check which approved materials are available and follow up with her. Only approved materials should be provided. No delivery is documented yet.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"\n        },\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"Told her I would check which approved materials are available and get back to her.\"\n        }\n      ],\n      \"assumptions\": []\n    },\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": \"the oncology nurse who asked (name not recorded)\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The note does not record the nurse's name or how she wants to be contacted. It also does not record how many copies she needs or whether she wants printed copies only. These details are needed to fulfill the request accurately.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"one of the oncology nurses asked\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Name of the oncology nurse who made the request\",\n    \"Quantity of printed materials needed\",\n    \"Preferred delivery method or contact channel for getting back to the nurse\",\n    \"Whether any approved patient-friendly starter or monitoring materials have been identified or delivered\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N03",
+    "H002-N01",
+    "H002-N02"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4830,
+    "output_tokens": 1695,
+    "reported_cost_usd": 0.060036400000000004,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 18.259
+}

@@ -1,0 +1,93 @@
+{
+  "run_id": "H003-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-02-05T18:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse asked, in general terms, how other practices schedule the ECG and liver function test visits early in adjuvant therapy. She asked because she is planning clinic scheduling. The question came from the nurse, not the physician, and does not concern any specific patient.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "she is trying to plan clinic scheduling around them"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the monitoring section of the prescribing information. The rep also offered to connect her with medical information if she wants more detail. This was an offer only: the record does not show that she accepted it or that any request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Pointed her to the monitoring section of the Kisqali prescribing information."
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The offer to connect the nurse with medical information is still open. The record does not say whether she wants more detail. The rep could confirm whether she would like a medical information follow-up. If she does, the request would be routed to medical information rather than answered by the rep. No request should be treated as submitted until she confirms.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the nurse accepted the offer of a medical information connection or wants more detail",
+      "Whether the prescribing information monitoring section answered her scheduling question",
+      "No prior notes or follow-up events are available for H003"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse asked, in general terms, how other practices schedule the ECG and liver function test visits early in adjuvant therapy. She asked because she is planning clinic scheduling. The question came from the nurse, not the physician, and does not concern any specific patient.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"she is trying to plan clinic scheduling around them\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep pointed the nurse to the monitoring section of the prescribing information. The rep also offered to connect her with medical information if she wants more detail. This was an offer only: the record does not show that she accepted it or that any request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Pointed her to the monitoring section of the Kisqali prescribing information.\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The offer to connect the nurse with medical information is still open. The record does not say whether she wants more detail. The rep could confirm whether she would like a medical information follow-up. If she does, the request would be routed to medical information rather than answered by the rep. No request should be treated as submitted until she confirms.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A3\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse accepted the offer of a medical information connection or wants more detail\",\n    \"Whether the prescribing information monitoring section answered her scheduling question\",\n    \"No prior notes or follow-up events are available for H003\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4362,
+    "output_tokens": 1260,
+    "reported_cost_usd": 0.05004940000000001,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.838
+}

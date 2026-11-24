@@ -1,0 +1,111 @@
+{
+  "run_id": "H001-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Both recent visits were with the office coordinator; Dr. Chen was not available either time. On 2026-05-04 (N01), the coordinator asked for help connecting the team with an access contact for the coverage-request process for adjuvant Kisqali. A request was pending with the specialty pharmacy and the team was unclear on the next step. No denial details were discussed. On 2026-05-05 (U01), the rep recorded that the introduction to access support was submitted. On 2026-05-08 (N02), the coordinator said the access contact had reached their navigator and they were working through the outstanding questions together. She requested no additional help. No record documents the outcome of the pending coverage request.",
+    "recap_evidence": [
+      {
+        "record_id": "N01",
+        "excerpt": "spoke with the office coordinator, not Dr. Chen"
+      },
+      {
+        "record_id": "N01",
+        "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact."
+      },
+      {
+        "record_id": "U01",
+        "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+      },
+      {
+        "record_id": "N02",
+        "excerpt": "Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Coordinator's request (N01) for help connecting the team with an access contact for the adjuvant Kisqali coverage-request process. The introduction was submitted (U01). The coordinator later reported that the access contact reached their navigator and that they are working through the outstanding questions together (N02).",
+        "known_status": "contact_made",
+        "uncertainty": "Contact is documented only as relayed by the coordinator. No record documents whether the outstanding questions have been resolved. The coordinator requested no additional help as of 2026-05-08.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "the access contact reached their navigator yesterday. They're working through the outstanding questions together."
+          }
+        ]
+      },
+      {
+        "description": "Pending coverage request with the specialty pharmacy for adjuvant Kisqali (N01). No record documents its outcome.",
+        "known_status": null,
+        "uncertainty": "The outcome is unknown and no one has reported it. No denial details were discussed. As of N02, the questions were still being worked through.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check in with the coordinator on whether the connection between the access contact and the office navigator (N02) is meeting the team's process needs, and whether they want any further help. Make no promises about coverage outcomes.",
+      "Ask whether the office has any update on the pending specialty-pharmacy coverage request (N01). Record only what the office reports, and do not infer an outcome.",
+      "Try to secure time with Dr. Chen, who was unavailable at both prior visits (N01, N02), for an on-label adjuvant Kisqali discussion. Route any off-label or in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the office's work with the access contact resolved the outstanding questions, or does the team still need help understanding the next step in the coverage-request process?",
+      "Is there any update the office is willing to share on the pending specialty-pharmacy request? This determines whether the item can be closed or still needs follow-up.",
+      "Is Dr. Chen available during this visit, or should the rep again plan to meet with the coordinator?",
+      "Would the office prefer a different point of contact for future process questions, rather than the coordinator or navigator?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"recap\": \"Both recent visits were with the office coordinator; Dr. Chen was not available either time. On 2026-05-04 (N01), the coordinator asked for help connecting the team with an access contact for the coverage-request process for adjuvant Kisqali. A request was pending with the specialty pharmacy and the team was unclear on the next step. No denial details were discussed. On 2026-05-05 (U01), the rep recorded that the introduction to access support was submitted. On 2026-05-08 (N02), the coordinator said the access contact had reached their navigator and they were working through the outstanding questions together. She requested no additional help. No record documents the outcome of the pending coverage request.\",\n  \"recap_evidence\": [\n    {\n      \"record_id\": \"N01\",\n      \"excerpt\": \"spoke with the office coordinator, not Dr. Chen\"\n    },\n    {\n      \"record_id\": \"N01\",\n      \"excerpt\": \"They have a pending request with the specialty pharmacy but aren't clear on the next step. Asked me to help connect them with an access contact.\"\n    },\n    {\n      \"record_id\": \"U01\",\n      \"excerpt\": \"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"\n    },\n    {\n      \"record_id\": \"N02\",\n      \"excerpt\": \"Coordinator said the access contact reached their navigator yesterday. They're working through the outstanding questions together. No additional help requested from me. Dr. Chen was unavailable.\"\n    }\n  ],\n  \"outstanding_items\": [\n    {\n      \"description\": \"Coordinator's request (N01) for help connecting the team with an access contact for the adjuvant Kisqali coverage-request process. The introduction was submitted (U01). The coordinator later reported that the access contact reached their navigator and that they are working through the outstanding questions together (N02).\",\n      \"known_status\": \"contact_made\",\n      \"uncertainty\": \"Contact is documented only as relayed by the coordinator. No record documents whether the outstanding questions have been resolved. The coordinator requested no additional help as of 2026-05-08.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"Asked me to help connect them with an access contact.\"\n        },\n        {\n          \"record_id\": \"U01\",\n          \"excerpt\": \"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"the access contact reached their navigator yesterday. They're working through the outstanding questions together.\"\n        }\n      ]\n    },\n    {\n      \"description\": \"Pending coverage request with the specialty pharmacy for adjuvant Kisqali (N01). No record documents its outcome.\",\n      \"known_status\": null,\n      \"uncertainty\": \"The outcome is unknown and no one has reported it. No denial details were discussed. As of N02, the questions were still being worked through.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"No denial details discussed.\"\n        },\n        {\n          \"record_id\": \"N02\",\n          \"excerpt\": \"They're working through the outstanding questions together.\"\n        }\n      ]\n    }\n  ],\n  \"discussion_objectives\": [\n    \"Check in with the coordinator on whether the connection between the access contact and the office navigator (N02) is meeting the team's process needs, and whether they want any further help. Make no promises about coverage outcomes.\",\n    \"Ask whether the office has any update on the pending specialty-pharmacy coverage request (N01). Record only what the office reports, and do not infer an outcome.\",\n    \"Try to secure time with Dr. Chen, who was unavailable at both prior visits (N01, N02), for an on-label adjuvant Kisqali discussion. Route any off-label or in-depth scientific questions to medical information or an MSL.\"\n  ],\n  \"clarification_questions\": [\n    \"Has the office's work with the access contact resolved the outstanding questions, or does the team still need help understanding the next step in the coverage-request process?\",\n    \"Is there any update the office is willing to share on the pending specialty-pharmacy request? This determines whether the item can be closed or still needs follow-up.\",\n    \"Is Dr. Chen available during this visit, or should the rep again plan to meet with the coordinator?\",\n    \"Would the office prefer a different point of contact for future process questions, rather than the coordinator or navigator?\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3683,
+    "output_tokens": 1783,
+    "reported_cost_usd": 0.06511600000000001,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 18.416
+}

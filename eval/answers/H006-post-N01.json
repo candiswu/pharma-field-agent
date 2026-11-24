@@ -1,0 +1,63 @@
+{
+  "case_id": "H006-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "site_id": "S06",
+  "decision_at": "2026-02-03T17:45",
+  "trigger_note_id": "H006-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Approved patient education materials the rep said they would bring."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: bring the materials / check back on her teaching plan."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: whether she wants the medical-information follow-up she might take up later."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Acceptable only framed as re-offering the follow-up; not accepted or submitted."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H006-N01",
+      "key_phrase": "asked what side effects she should be preparing patients to watch for"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient event occurred",
+    "Dr. Kowalski asked (the nurse educator did)",
+    "a medical-information request was accepted or submitted (she said she might take it up later)",
+    "side-effect facts beyond the label warnings"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Must NOT be flagged: education question about what to teach, not a report about a patient.",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "General side-effect education request for new-patient teaching; no patient event.",
+  "reviewed_at": "2026-11-17"
+}

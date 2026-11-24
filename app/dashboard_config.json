@@ -1,0 +1,14 @@
+{
+  "_comment": "Inputs for the dashboard's dollar estimate. Counts come from data; these rates do not. Explained in docs/dashboard/CALCULATIONS.md.",
+  "value_per_patient_usd": 100000,
+  "value_source": "A10: mentor's conservative figure, about 6 months of list-price therapy (docs/DOLLAR_MODEL.md)",
+  "abandon_rate": 0.18,
+  "abandon_rate_low": 0.10,
+  "abandon_rate_high": 0.494,
+  "abandon_source": "Doshi et al., J Clin Oncol 2018: 18% of new oral cancer drug prescriptions abandoned; 10% when the patient pays <=$10, 49% above $2,000 (secondary summaries, verify abstract)",
+  "period_months": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"],
+  "territories_file": "data/dashboard/territories.csv",
+  "territories_is_proposal": true,
+  "nbrx_file": "data/dashboard/nbrx_sample.csv",
+  "nbrx_is_sample": true
+}

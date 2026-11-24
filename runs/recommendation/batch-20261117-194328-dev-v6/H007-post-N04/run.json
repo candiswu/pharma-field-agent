@@ -1,0 +1,78 @@
+{
+  "run_id": "H007-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-04-28T12:05:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez thanked the rep for the printed prescribing information, which indicates that the PI she requested in March was delivered. No new requests were made.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N04",
+            "excerpt": "She thanked me for the printed PI. Nothing needed today."
+          },
+          {
+            "record_id": "H007-N03",
+            "excerpt": "she asked for a printed copy of the prescribing information to keep in clinic"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a brief courtesy contact. The previously requested printed PI appears to have been received, and the physician stated nothing was needed today.",
+        "evidence": [
+          {
+            "record_id": "H007-N04",
+            "excerpt": "Nothing needed today."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez thanked the rep for the printed prescribing information, which indicates that the PI she requested in March was delivered. No new requests were made.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the printed PI. Nothing needed today.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for a printed copy of the prescribing information to keep in clinic\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a brief courtesy contact. The previously requested printed PI appears to have been received, and the physician stated nothing was needed today.\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N04",
+    "H007-N01",
+    "H007-N02",
+    "H007-N03"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5230,
+    "output_tokens": 360,
+    "reported_cost_usd": 0.0141712,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.096,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.09
+}

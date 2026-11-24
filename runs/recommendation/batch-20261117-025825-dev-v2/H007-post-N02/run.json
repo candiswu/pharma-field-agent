@@ -1,0 +1,73 @@
+{
+  "run_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-02-11T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later. The note records no requests.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+          },
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or access issue. The physician's openness to revisiting later states no timing or specific ask, so there is nothing actionable to propose. This does not mean any matter is resolved. The rep can decide on routine call planning.",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later. The note records no requests.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"\n        },\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note records no request, question or access issue. The physician's openness to revisiting later states no timing or specific ask, so there is nothing actionable to propose. This does not mean any matter is resolved. The rep can decide on routine call planning.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N02\",\n          \"excerpt\": \"No requests.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N02",
+    "H007-N01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4673,
+    "output_tokens": 618,
+    "reported_cost_usd": 0.0372404,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.201
+}

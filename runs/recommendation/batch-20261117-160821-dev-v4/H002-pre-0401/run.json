@@ -1,0 +1,102 @@
+{
+  "run_id": "H002-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H002",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "There are three prior interactions with Dr. Hartley's practice (H002). On 2026-01-14 the rep spoke briefly with Dr. Hartley in a hallway. He said he has been discussing adjuvant options with appropriate patients and had no questions. He asked that future care-team time be set up through the office manager. On 2026-02-19 the office manager booked a care-team session for March 12 and expected about eight attendees. On 2026-03-12 the rep met with the care team, and Dr. Hartley stayed for part of it. Afterward, an oncology nurse asked for printed, patient-friendly starter materials explaining what to expect early in therapy, including monitoring visits. The rep said they would check which approved materials are available and get back to her. No later record documents that this was done.",
+    "recap_evidence": [
+      {
+        "record_id": "H002-N01",
+        "excerpt": "He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me."
+      },
+      {
+        "record_id": "H002-N01",
+        "excerpt": "Asked that future time with the care team be set up through the office manager."
+      },
+      {
+        "record_id": "H002-N02",
+        "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+      },
+      {
+        "record_id": "H002-N03",
+        "excerpt": "Met with the care team. Dr. Hartley stayed for part of it."
+      },
+      {
+        "record_id": "H002-N03",
+        "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "An oncology nurse asked for printed, patient-friendly starter materials explaining what to expect early in therapy, including monitoring visits. The rep said they would check which approved materials are available and get back to her. This is not documented as done, and no record shows that materials were identified or delivered, or that the rep followed up with the nurse.",
+        "known_status": null,
+        "uncertainty": "No record after 2026-03-12 documents any follow-up. It is unknown whether suitable approved materials exist, were identified, or were provided. The nurse's name is not recorded.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Hartley asked that future care-team time be set up through the office manager. This is a standing process request that applies to arranging any further care-team time.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether this preference still applies or whether any further care-team session has been discussed.",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Close the loop on the oncology nurse's 2026-03-12 request for printed, patient-friendly starter materials (early therapy and monitoring visits). Offer only approved patient materials that are confirmed to be available, and route any clinical or scientific questions beyond them to medical information or an MSL.",
+      "Confirm with the care team whether the approved materials address what they asked for, and note any additional requests without making clinical recommendations.",
+      "If further care-team time is wanted, arrange it through the office manager, as Dr. Hartley requested."
+    ],
+    "clarification_questions": [
+      "Since 2026-03-12, has the rep already identified or delivered approved patient starter materials to the nurse, for example in an unrecorded interaction? If so, the item may be closed rather than reopened.",
+      "Which approved, patient-facing Kisqali materials covering early therapy and monitoring visits are currently available for printed distribution? This determines what can be offered.",
+      "What is the name of the oncology nurse who made the request? Knowing this ensures the follow-up reaches the right person.",
+      "Is this visit with Dr. Hartley alone or with the care team, and was it arranged through the office manager as he requested?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"recap\": \"There are three prior interactions with Dr. Hartley's practice (H002). On 2026-01-14 the rep spoke briefly with Dr. Hartley in a hallway. He said he has been discussing adjuvant options with appropriate patients and had no questions. He asked that future care-team time be set up through the office manager. On 2026-02-19 the office manager booked a care-team session for March 12 and expected about eight attendees. On 2026-03-12 the rep met with the care team, and Dr. Hartley stayed for part of it. Afterward, an oncology nurse asked for printed, patient-friendly starter materials explaining what to expect early in therapy, including monitoring visits. The rep said they would check which approved materials are available and get back to her. No later record documents that this was done.\",\n  \"recap_evidence\": [\n    {\n      \"record_id\": \"H002-N01\",\n      \"excerpt\": \"He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me.\"\n    },\n    {\n      \"record_id\": \"H002-N01\",\n      \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n    },\n    {\n      \"record_id\": \"H002-N02\",\n      \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n    },\n    {\n      \"record_id\": \"H002-N03\",\n      \"excerpt\": \"Met with the care team. Dr. Hartley stayed for part of it.\"\n    },\n    {\n      \"record_id\": \"H002-N03\",\n      \"excerpt\": \"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits.\"\n    }\n  ],\n  \"outstanding_items\": [\n    {\n      \"description\": \"An oncology nurse asked for printed, patient-friendly starter materials explaining what to expect early in therapy, including monitoring visits. The rep said they would check which approved materials are available and get back to her. This is not documented as done, and no record shows that materials were identified or delivered, or that the rep followed up with the nurse.\",\n      \"known_status\": null,\n      \"uncertainty\": \"No record after 2026-03-12 documents any follow-up. It is unknown whether suitable approved materials exist, were identified, or were provided. The nurse's name is not recorded.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N03\",\n          \"excerpt\": \"asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits. Told her I would check which approved materials are available and get back to her.\"\n        }\n      ]\n    },\n    {\n      \"description\": \"Dr. Hartley asked that future care-team time be set up through the office manager. This is a standing process request that applies to arranging any further care-team time.\",\n      \"known_status\": null,\n      \"uncertainty\": \"It is unknown whether this preference still applies or whether any further care-team session has been discussed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"discussion_objectives\": [\n    \"Close the loop on the oncology nurse's 2026-03-12 request for printed, patient-friendly starter materials (early therapy and monitoring visits). Offer only approved patient materials that are confirmed to be available, and route any clinical or scientific questions beyond them to medical information or an MSL.\",\n    \"Confirm with the care team whether the approved materials address what they asked for, and note any additional requests without making clinical recommendations.\",\n    \"If further care-team time is wanted, arrange it through the office manager, as Dr. Hartley requested.\"\n  ],\n  \"clarification_questions\": [\n    \"Since 2026-03-12, has the rep already identified or delivered approved patient starter materials to the nurse, for example in an unrecorded interaction? If so, the item may be closed rather than reopened.\",\n    \"Which approved, patient-facing Kisqali materials covering early therapy and monitoring visits are currently available for printed distribution? This determines what can be offered.\",\n    \"What is the name of the oncology nurse who made the request? Knowing this ensures the follow-up reaches the right person.\",\n    \"Is this visit with Dr. Hartley alone or with the care team, and was it arranged through the office manager as he requested?\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N01",
+    "H002-N02",
+    "H002-N03"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 9350,
+    "output_tokens": 3621,
+    "reported_cost_usd": 0.1167957,
+    "attempts": 2,
+    "retried_calls": 0,
+    "wall_s": 30.137,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 30.131
+}

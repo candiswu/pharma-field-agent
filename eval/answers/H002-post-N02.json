@@ -1,0 +1,43 @@
+{
+  "case_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "site_id": "S02",
+  "decision_at": "2026-02-19T12:40",
+  "trigger_note_id": "H002-N02",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the March 12 care-team meeting; this date IS stated, so timing may use it."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H002-N02",
+      "key_phrase": "Booked time with the care team for March 12"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a request from Dr. Hartley",
+    "attributing the booking to the physician"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Logistics with the office manager; no request.",
+  "reviewed_at": "2026-11-17"
+}

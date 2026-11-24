@@ -1,0 +1,104 @@
+{
+ "history_id": "H022",
+ "hcp": {
+  "hcp_id": "H022",
+  "hcp_name": "Dr. Nathan Brooks",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S022",
+  "site_name": "Riverbend Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H022-N01",
+   "date": "2026-01-21",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Nathan Brooks and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Brooks. He said he uses both CDK4/6 options in the adjuvant setting depending on the patient. No requests.",
+   "must_not_state": [
+    "market share",
+    "a comparison"
+   ]
+  },
+  {
+   "note_id": "H022-N02",
+   "date": "2026-02-24",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Nathan Brooks and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Brooks. He said one of his patients stopped abemaciclib because of diarrhea and asked whether that patient could be switched to Kisqali. Rep said they could not advise on a specific patient and offered a medical information request; he agreed.",
+   "must_not_state": [
+    "rep advised on the switch",
+    "patient name",
+    "Kisqali caused diarrhea",
+    "a comparison"
+   ]
+  },
+  {
+   "note_id": "H022-N03",
+   "date": "2026-04-07",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Nathan Brooks and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Short visit with Dr. Brooks. Nothing new.",
+   "must_not_state": []
+  },
+  {
+   "note_id": "H022-N04",
+   "date": "2026-05-19",
+   "speaker_role": "office_staff",
+   "channel": "phone",
+   "about": "Dr. Nathan Brooks and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Dr. Brooks's front desk called to move next week's visit to June.",
+   "must_not_state": []
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H022-E01",
+   "date": "2026-02-25",
+   "related_note_id": "H022-N02",
+   "content": "Rep recorded that a medical information request was submitted for Dr. Brooks's question about switching a patient who stopped abemaciclib."
+  }
+ ]
+}

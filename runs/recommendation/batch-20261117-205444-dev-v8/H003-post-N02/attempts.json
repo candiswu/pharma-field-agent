@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a specific patient subgroup, which is beyond what the rep can discuss.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"}]},{\"summary\":\"Dr. Okafor agreed to a medical information request and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]},{\"summary\":\"The rep offered to submit a medical information request, but the records do not document that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Okafor asked an unsolicited, detailed subgroup question about NATALEE and agreed to a medical information request with a written response. The rep only offered to submit it, so the request still needs to be submitted.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Which patient subgroup Dr. Okafor asked about, which the medical information request needs to capture.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4501,
+      "output_tokens": 900,
+      "reported_cost_usd": 0.0381335
+    },
+    "latency_s": 11.295167875003244
+  }
+]

@@ -3,8 +3,18 @@
 Student decision-support prototype: turns fictional Kisqali (adjuvant HR+/HER2- eBC, US) rep notes into
 evidence-backed follow-up recommendations (post-interaction mode) and visit prep (pre-call mode).
 Start with `docs/PROJECT_GUIDE.md` (whole project). Full spec: `docs/SPEC.md`. Open assumptions: `docs/ASSUMPTIONS.md`.
-Schedule: `docs/PLAN.md`. Synthetic-data agent: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Dollar estimate: `docs/DOLLAR_MODEL.md`.
+Plan: `docs/ROADMAP_V2.md` (old schedule: `docs/PLAN.md`). Business case: `docs/BUSINESS_CASE.md`. Synthetic-data agent: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Dollar estimate: `docs/DOLLAR_MODEL.md`.
 The team is learning agent development — explain unfamiliar concepts briefly as they come up.
+
+## Business impact is the point (added Nov 24, 2026 — read docs/BUSINESS_CASE.md)
+- Every feature, dataset and demo screen must answer: **who** in a real commercial pharma org uses it, **what decision**
+  changes, and **which metric that org already tracks** moves. Technical depth is welcome, but it serves this story.
+- Impact must match how commercial pharma actually works (BUSINESS_CASE.md §4 "Reality checks"): territories, incentive
+  pay on forecast-based goals, lagged syndicated Rx data, HIPAA-walled hub data, medical/MSL firewall, drug-safety
+  reporting, MLR-approved messaging only, compliance-reviewed call notes. Never invent impact numbers: source them
+  (`source-register`) or tag an `A#`.
+- If a request doesn't serve the business case or contradicts industry reality, **say so before doing it** and offer the
+  closest version that does. The specific impact may change; it must always be strong and real.
 
 ## Non-negotiable rules (tests in tests/test_invariants.py enforce most of these)
 - **No future leakage.** Runtime only sees records with `available_at <= decision_at`. Use `pfna.retrieval`.
@@ -20,9 +30,13 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 ## Commands
 - Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
 - Lint/format: `ruff check . && ruff format .`
-- Dashboard: `streamlit run app/dashboard.py` (not built yet; must include the dollar view, A10)
+- Apps (SPEC v1.12, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Command Center** (back office: insights,
+  leadership, safety queue, AI ops). Never put the two in one app (professor, Nov 2026). Dollar view required (A10).
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
-- Paid API scripts live in `scripts/` and always require approval — check `runs/` cost logs first.
+- Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v2 --backend claude-code` · rules in `config/brand_rules.yaml`, research in `research/brand_data/`
+- Paid API scripts live in `scripts/` and always require approval. `--backend api` is budget-controlled (docs/BUDGET.md):
+  estimate first with `python scripts/budget.py estimate ...`, check `python scripts/budget.py status`; never raise limits in
+  `config/budget.yaml` or reconcile uncertain spend without the project owner's explicit approval.
 
 ## Layout
 - `src/pfna/` runtime: `schemas` (contracts + enums) · `retrieval` (date/HCP filter) · `prompting` · `validation` · `model_client` · `claude_code_client` (shared with `pfna_gen`)

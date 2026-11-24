@@ -1,0 +1,86 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep visited the front desk and met with the office manager, following the physician's earlier request that care team time be arranged through the office manager.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Stopped by the front desk and met with the office manager."
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      },
+      {
+        "summary": "The office manager booked time with the care team for March 12 and expects about eight attendees.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "care team",
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "The office manager booked care team time for March 12 with about eight expected attendees. The rep can prepare for that scheduled meeting.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep visited the front desk and met with the office manager, following the physician's earlier request that care team time be arranged through the office manager.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Stopped by the front desk and met with the office manager.\"},{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]},{\"summary\":\"The office manager booked time with the care team for March 12 and expects about eight attendees.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"care team\",\"handled_by\":\"rep\",\"timing\":\"March 12\",\"rationale\":\"The office manager booked care team time for March 12 with about eight expected attendees. The rep can prepare for that scheduled meeting.\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4467,
+    "output_tokens": 738,
+    "reported_cost_usd": 0.0338447,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.186,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.183
+}

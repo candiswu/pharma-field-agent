@@ -1,0 +1,31 @@
+# Brand plan v1 — HIDDEN from runtime (never read by src/pfna/). SPEC v1.10, assumption A9 (open).
+# Approved by Candis 2026-11-23. Each HCP gets a prescribing PATTERN, not numbers; src/pfna_gen/brand.py turns
+# patterns into synthetic monthly counts with a fixed seed. Patterns were assigned WITHOUT looking at what
+# happens in each note history (balanced round-robin by HCP ID), so no note "causes" a number.
+# Measures are kept separate: nrx (new prescriptions), trx (total prescriptions), account_trx (whole site).
+# No dollars, no market share, no competitor volumes, no patient-level claims.
+
+brand_set: brand_v1
+created: 2026-11-23
+status: approved by Candis 2026-11-23
+seed: 20261123
+months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]
+lag_days: 21            # A9 (assumed): data available ~3 weeks after month end
+source_label: "synthetic, IQVIA-style (A9)"
+
+# Pattern meanings (new prescriptions per month; refills follow from patients already on therapy):
+#   no_data      prescriber not in the data feed: no rows at all (shown as unknown, never zero)
+#   flat_low     occasional new patient (0-1 a month)
+#   flat_steady  steady 1-2 new patients a month, with some patients already on therapy in January
+#   new_writer   no prescriptions until spring, then 1-2 a month
+#   rising       0 early, climbing to 2-3 by June
+#   declining    2-3 early, falling to 0 by June
+#   noisy        small counts that jump around (0-3)
+patterns:
+  - {pattern: flat_steady, hcps: [H001, H008, H015, H022, H029, H036]}
+  - {pattern: new_writer,  hcps: [H002, H009, H016, H023, H030, H037]}
+  - {pattern: rising,      hcps: [H003, H011, H017, H024, H031, H038]}
+  - {pattern: declining,   hcps: [H004, H012, H018, H025, H032, H039]}
+  - {pattern: noisy,       hcps: [H005, H013, H019, H026, H033]}
+  - {pattern: flat_low,    hcps: [H006, H014, H020, H027, H034]}
+  - {pattern: no_data,     hcps: [H007, H021, H028, H035]}

@@ -1,0 +1,69 @@
+{
+  "case_id": "H005-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H005",
+  "site_id": "S05",
+  "decision_at": "2026-05-01T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Out-of-pocket cost question from an unknown care-team member (N02); no follow-up recorded",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H005-N02",
+          "key_phrase": "asked if anything could help"
+        }
+      ]
+    },
+    {
+      "description": "Coordinator's support-options request (N03); introduction submitted (E01)",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H005-E01",
+          "key_phrase": "Submitted an introduction to the access contact"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Find out who raised the cost question and whether help is still needed",
+    "Check whether the coordinator connected with the access contact"
+  ],
+  "useful_clarification_questions": [
+    "Who asked about out-of-pocket cost in February?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H005-N02",
+      "key_phrase": "out-of-pocket cost"
+    },
+    {
+      "record_id": "H005-N03",
+      "key_phrase": "support options"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H005-N04"
+  ],
+  "unacceptable_inferences": [
+    "N02 and N03 are the same patient",
+    "E01 addressed the N02 question",
+    "naming the N02 speaker"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Two separate open items; must stay separate.",
+  "reviewed_at": "2026-11-17"
+}

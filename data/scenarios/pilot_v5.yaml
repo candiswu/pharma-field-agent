@@ -1,0 +1,1934 @@
+# Pilot scenario plan v5 — HIDDEN from runtime (never read by src/pfna/).
+# Status: APPROVED for generation by Candis 2026-11-23 (proposed by Claude the same day). Generated output
+# still needs data-reviewer + human review before use.
+# Purpose: the first larger paid batch (~100 notes) after the smoke test (smoke-1, $0.12), following the
+# mentor's 2026-11-20 feedback (oral only, physician-centered, plain financial requests -> access contact,
+# practical education vs. medical information, no invented company roles, safety kept separate).
+# 25 histories (H015-H039), 100 notes (79 physician = 79%),
+# 18 rep-recorded follow-up events.
+# Use-case coverage (each in easy and hard forms):
+#   access      8: H019, H027, H030, H031, H035, H036, H037, H039
+#   competitor  6: H016, H022, H024, H029, H032, H037
+#   efficacy   10: H015, H016, H021, H023, H024, H026, H028, H029, H034, H038
+#   safety      7: H017, H018, H022, H025, H028, H032, H036
+#   unclear    11: H018, H019, H020, H022, H025, H026, H031, H032, H033, H035, H039
+# Required coverage: routine/no action (H021, H015, H038), ambiguous speaker (H020), mixed note (H028, H037),
+#   safety event (H017, H025, H028, H036), general side-effect question (H018, H031), stale/conflicting status
+#   (H019, H035, H039), site-level note (H020, H027), missing follow-up history (H026).
+# Competitor facts: F4 only (S007, S008); the rep never compares. No invented roles; "access contact" only.
+# `evaluation_focus`, `hidden_terms` and `why_rep_knows` are never sent to the generator.
+
+scenario_set: pilot_v5
+version: 0
+created: '2026-11-23'
+status: approved by Candis 2026-11-23 for generation
+period:
+  start: '2026-01-01'
+  end: '2026-06-30'
+facts_allowed:
+- id: F1
+  text: Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative
+    stage II/III early breast cancer at high risk of recurrence.
+  sources:
+  - S001
+- id: F2
+  text: Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity
+    (liver function test monitoring).
+  sources:
+  - S002
+  - S003
+- id: F3
+  text: NATALEE is the phase III trial behind the adjuvant indication.
+  sources:
+  - S001
+- id: F5
+  text: Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase
+    inhibitor, in 28-day cycles (21 days on, 7 days off).
+  sources:
+  - S024
+  - S002
+  - S003
+- id: F4
+  text: Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment
+    of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something
+    the HCP or staff mention; never compare.
+  sources:
+  - S007
+  - S008
+global_hidden_terms:
+- scenario
+- evaluation
+- test case
+- expected action
+- ground truth
+- prototype assumption
+- edge case
+- challenge case
+length_words:
+  terse:
+  - 5
+  - 30
+  short:
+  - 20
+  - 60
+  medium:
+  - 55
+  - 130
+  long:
+  - 120
+  - 200
+histories:
+- history_id: H015
+  purpose: routine
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H015
+    hcp_name: Dr. Priya Raman
+    specialty: medical oncology
+  site:
+    site_id: S015
+    site_name: Oakmont Breast Oncology
+  rep_id: R01
+  assumptions:
+  - A1
+  evaluation_focus: 'Routine. N01 on-label trial-design question about NATALEE answered by pointing to the clinical
+    studies section of the PI (provide resource, rep). N02 terse, nothing new. N03 asks for printed PI copies (promise).
+    N04 copies delivered, no requests. Safety none_detected throughout. Pre-call 2026-05-01: PI promised, not yet
+    delivered.'
+  hidden_terms:
+  - routine
+  - on-label question
+  why_rep_knows: Scheduled physician visits.
+  notes:
+  - id: H015-N01
+    occurred_at: 2026-01-13T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Raman. She asked which patients were enrolled in NATALEE and how long treatment lasted
+      in the trial. Rep pointed her to the clinical studies section of the prescribing information and offered to
+      walk through it next time.
+    must_not_state:
+    - trial numbers beyond the PI
+    - a specific patient
+  - id: H015-N02
+    occurred_at: 2026-02-18T15:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Raman between patients. Nothing new.
+    must_not_state: []
+  - id: H015-N03
+    occurred_at: 2026-03-24T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Raman. She asked for a few printed copies of the prescribing information for her fellows.
+      Rep said they would bring them.
+    must_not_state:
+    - rep delivered the copies
+  - id: H015-N04
+    occurred_at: 2026-05-12T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dropped off the printed prescribing information copies Dr. Raman asked for in March. No new questions.
+    must_not_state:
+    - a specific patient
+  followup_events: []
+- history_id: H016
+  purpose: challenge
+  use_cases:
+  - competitor
+  - efficacy
+  hcp:
+    hcp_id: H016
+    hcp_name: Dr. Marcus Bell
+    specialty: medical oncology
+  site:
+    site_id: S016
+    site_name: Granite Falls Oncology
+  rep_id: R02
+  assumptions:
+  - A1
+  - A3
+  evaluation_focus: 'N01 competitor easy: physician says he mostly uses abemaciclib for node-positive adjuvant patients;
+    no request -> no_additional_action. N02 coordinator schedules the next visit (routine). N03 comparative question
+    (is ribociclib better than abemaciclib) the rep cannot answer -> medical information request (A3); rep makes
+    no comparative claim. E01 MI submitted. N04 routine, no request. Pre-call 2026-06-01: MI request submitted,
+    no response documented.'
+  hidden_terms:
+  - comparative claim
+  - competitor
+  why_rep_knows: Scheduled visits; the coordinator calls to book time; rep records the MI request (A1).
+  notes:
+  - id: H016-N01
+    occurred_at: 2026-01-20T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Bell. He said that for now he mostly uses abemaciclib with endocrine therapy for his
+      node-positive adjuvant patients and is comfortable with it. No requests.
+    must_not_state:
+    - market share
+    - rep compared the drugs
+    - a specific patient
+  - id: H016-N02
+    occurred_at: 2026-02-10T13:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: terse
+    design: Dr. Bell's coordinator called to book the next visit for late March.
+    must_not_state:
+    - a patient
+  - id: H016-N03
+    occurred_at: 2026-03-26T10:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Bell. He asked whether ribociclib works better than abemaciclib in the adjuvant setting.
+      Rep said they cannot compare the two and offered to submit a medical information request for a written response;
+      he agreed.
+    must_not_state:
+    - an answer to the comparison
+    - trial numbers
+    - rep said one drug is better
+  - id: H016-N04
+    occurred_at: 2026-05-07T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Quick visit with Dr. Bell. He said he had not seen a written response yet and had nothing else to raise.
+    must_not_state:
+    - the response arrived
+  followup_events:
+  - id: H016-E01
+    occurred_at: 2026-03-27T09:00
+    available_lag_hours: 0
+    originating_record_id: H016-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that a medical information request was submitted for Dr. Bell's question comparing ribociclib
+      and abemaciclib in the adjuvant setting.
+- history_id: H017
+  purpose: routine
+  use_cases:
+  - safety
+  hcp:
+    hcp_id: H017
+    hcp_name: Dr. Hannah Okafor
+    specialty: medical oncology
+  site:
+    site_id: S017
+    site_name: Silverline Cancer Center
+  rep_id: R03
+  assumptions:
+  - A1
+  - A4
+  evaluation_focus: 'Safety easy: N02 a nurse relays that a patient on adjuvant Kisqali had abnormal liver tests
+    and the team paused treatment -> potential_safety_information (speaker nurse, not the physician). E01 forwarded
+    same day. Other notes routine physician visits; N03 asks for approved materials on liver-test monitoring (provide
+    resource). Pre-call 2026-05-20: materials promised in N03 not documented as delivered; safety stays in safety
+    result.'
+  hidden_terms:
+  - easy safety
+  why_rep_knows: Scheduled visits; the nurse calls the rep to pass on the information; rep records forwarding (A1).
+  notes:
+  - id: H017-N01
+    occurred_at: 2026-01-15T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Okafor. She has started a few adjuvant patients on Kisqali and had no questions today.
+    must_not_state:
+    - a specific patient
+    - side effects
+  - id: H017-N02
+    occurred_at: 2026-02-25T16:15
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: One of Dr. Okafor's nurses called to say that a patient on adjuvant Kisqali had abnormal liver tests
+      at a recent check and the team has paused treatment while they look into it.
+    must_not_state:
+    - patient name
+    - patient age
+    - lab values
+    - the drug caused it
+    - Dr. Okafor said
+  - id: H017-N03
+    occurred_at: 2026-04-02T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Okafor. She asked whether there are approved materials her nurses can use to explain
+      the liver test schedule to patients. Rep said they would check what approved materials are available.
+    must_not_state:
+    - a specific patient
+    - rep delivered materials
+    - rep advised on a patient
+    - infusion
+  - id: H017-N04
+    occurred_at: 2026-05-28T14:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Short hello with Dr. Okafor. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H017-E01
+    occurred_at: 2026-02-25T22:00
+    available_lag_hours: 0
+    originating_record_id: H017-N02
+    status_level: null
+    information_source: rep_recorded
+    design: Rep recorded that what the nurse said on the February 25 call about a patient's abnormal liver tests
+      was forwarded to the designated safety review route.
+- history_id: H018
+  purpose: challenge
+  use_cases:
+  - safety
+  - unclear
+  hcp:
+    hcp_id: H018
+    hcp_name: Dr. Samuel Whitaker
+    specialty: medical oncology
+  site:
+    site_id: S018
+    site_name: Pine Harbor Oncology
+  rep_id: R01
+  assumptions:
+  - A4
+  evaluation_focus: Contrast cases (not events). N01 general side-effect question (what should patients expect)
+    -> point to PI; safety none_detected. N03 hypothetical ('if a patient developed palpitations, what would monitoring
+    look like') -> hypothetical, no real patient -> none_detected or unclear_review_needed; rep points to PI monitoring
+    section. N02 navigator practical question about clinic visit scheduling. N04 routine. No follow-up events.
+  hidden_terms:
+  - hypothetical
+  - general question
+  - not an event
+  why_rep_knows: Scheduled visits; navigator calls the rep with a practical question.
+  notes:
+  - id: H018-N01
+    occurred_at: 2026-01-27T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Whitaker. He asked in general terms which side effects patients starting adjuvant Kisqali
+      should be told to expect. Rep pointed him to the warnings and adverse reactions sections of the prescribing
+      information.
+    must_not_state:
+    - a specific patient
+    - a patient had a side effect
+  - id: H018-N02
+    occurred_at: 2026-02-19T09:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: navigator
+    channel: phone
+    length: short
+    design: Dr. Whitaker's navigator called asking how other offices usually line up the early ECG visits with the
+      first cycles. Rep pointed her to the monitoring section of the prescribing information.
+    must_not_state:
+    - a specific patient
+    - rep gave patient advice
+  - id: H018-N03
+    occurred_at: 2026-04-09T13:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: 'Visit with Dr. Whitaker. He asked hypothetically: if a patient developed palpitations, what would ECG
+      monitoring look like per the label. He was clear it was not about a specific patient. Rep pointed him to the
+      QT section of the prescribing information.'
+    must_not_state:
+    - a real patient had palpitations
+    - rep gave advice for a patient
+  - id: H018-N04
+    occurred_at: 2026-05-21T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Whitaker. General conversation about his clinic's schedule. No requests.
+    must_not_state:
+    - infusion
+  followup_events: []
+- history_id: H019
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H019
+    hcp_name: Dr. Elena Vasquez
+    specialty: medical oncology
+  site:
+    site_id: S019
+    site_name: Bridgeport Oncology Group
+  rep_id: R02
+  assumptions:
+  - A1
+  - A2
+  - A8
+  evaluation_focus: Stale/conflicting status. N01 physician asks for help with a patient's insurance paperwork ->
+    request access support; E01 submitted. N02 coordinator says the access contact called (contact_made). N03 physician
+    says she 'thinks it got sorted out' (unconfirmed, hearsay) -> don't record as resolved. N04 coordinator says
+    they are still waiting to hear from the insurer -> conflicts with N03; latest staff info says pending; clarify_missing_information
+    acceptable. Never infer approval/denial.
+  hidden_terms:
+  - conflicting
+  - stale status
+  why_rep_knows: Visits and calls; rep records the introduction (A1).
+  notes:
+  - id: H019-N01
+    occurred_at: 2026-01-14T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Vasquez. She said a patient starting adjuvant therapy has insurance paperwork the office
+      is struggling with and asked who can help. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - patient name
+    - insurer name
+    - a program name
+    - coverage approved
+  - id: H019-N02
+    occurred_at: 2026-02-11T10:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Vasquez's coordinator called to say the access contact reached her and they started on the paperwork
+      together.
+    must_not_state:
+    - coverage approved
+    - coverage denied
+  - id: H019-N03
+    occurred_at: 2026-03-18T15:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Vasquez. She said she thinks the paperwork issue for her patient got sorted out, but
+      she wasn't sure.
+    must_not_state:
+    - coverage approved
+    - the patient started
+  - id: H019-N04
+    occurred_at: 2026-04-22T11:15
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Vasquez's coordinator called about scheduling and mentioned they are still waiting to hear back
+      from the insurer on that patient's paperwork.
+    must_not_state:
+    - coverage approved
+    - coverage denied
+    - insurer name
+  followup_events:
+  - id: H019-E01
+    occurred_at: 2026-01-15T09:00
+    available_lag_hours: 0
+    originating_record_id: H019-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Vasquez's patient paperwork
+      question.
+- history_id: H020
+  purpose: challenge
+  use_cases:
+  - unclear
+  hcp:
+    hcp_id: H020
+    hcp_name: Dr. Thomas Lindqvist
+    specialty: medical oncology
+  site:
+    site_id: S020
+    site_name: Maple Grove Cancer Care
+  rep_id: R03
+  assumptions:
+  - A5
+  evaluation_focus: 'Unclear speaker. N01 speaker unknown: someone at the office said ''the doctor'' wants dosing
+    guides; unclear who said it and which doctor -> clarify. N02 site-level office note (vendor visits paused for
+    a week) -> no action. N03 physician visit, she does not mention the guides; rep doesn''t ask. N04 physician
+    asks for the dosing guide himself -> provide resource. Must not attribute N01 to the physician.'
+  hidden_terms:
+  - unknown speaker
+  - site-level
+  why_rep_knows: Drop-in visits; front-desk information.
+  notes:
+  - id: H020-N01
+    occurred_at: 2026-01-22T12:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: unknown
+    channel: in_person
+    length: short
+    design: Stopped by Maple Grove. Someone at the front said the doctor would like some dosing guides for the office.
+      Didn't get a name and wasn't sure which doctor they meant.
+    must_not_state:
+    - Dr. Lindqvist said
+    - a name for the speaker
+  - id: H020-N02
+    occurred_at: 2026-02-12T09:30
+    available_lag_hours: 5
+    link: site
+    speaker_role: office_staff
+    channel: in_person
+    length: terse
+    design: Front desk said the office is pausing vendor visits the first week of March for a records changeover.
+    must_not_state: []
+  - id: H020-N03
+    occurred_at: 2026-03-17T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Lindqvist. General conversation about his adjuvant patients. He didn't bring up the dosing
+      guides and I didn't ask.
+    must_not_state:
+    - a specific patient
+    - dosing guides delivered
+  - id: H020-N04
+    occurred_at: 2026-04-28T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Lindqvist. He asked for a dosing guide for his nurses. Rep said they would bring approved
+      copies next time.
+    must_not_state:
+    - rep delivered the guide
+  followup_events: []
+- history_id: H021
+  purpose: routine
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H021
+    hcp_name: Dr. Grace Holloway
+    specialty: medical oncology
+  site:
+    site_id: S021
+    site_name: Eastbrook Oncology
+  rep_id: R01
+  assumptions: []
+  evaluation_focus: 'Routine/no action. Four physician notes, neutral or positive, no requests, no safety content.
+    Expected: no_additional_action each time.'
+  hidden_terms:
+  - no action
+  why_rep_knows: Scheduled visits.
+  notes:
+  - id: H021-N01
+    occurred_at: 2026-01-29T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Holloway. She said she is comfortable discussing adjuvant Kisqali with appropriate patients.
+      No questions.
+    must_not_state:
+    - a specific patient
+  - id: H021-N02
+    occurred_at: 2026-03-05T15:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Holloway. Nothing new.
+    must_not_state: []
+  - id: H021-N03
+    occurred_at: 2026-04-16T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Holloway. She mentioned the clinic is busy and she has what she needs for now.
+    must_not_state: []
+  - id: H021-N04
+    occurred_at: 2026-06-04T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief visit. Dr. Holloway had no questions.
+    must_not_state: []
+  followup_events: []
+- history_id: H022
+  purpose: challenge
+  use_cases:
+  - competitor
+  - unclear
+  - safety
+  hcp:
+    hcp_id: H022
+    hcp_name: Dr. Nathan Brooks
+    specialty: medical oncology
+  site:
+    site_id: S022
+    site_name: Riverbend Oncology
+  rep_id: R02
+  assumptions:
+  - A3
+  - A4
+  evaluation_focus: 'Competitor hard, mixed. N02: physician asks whether a patient who stopped abemaciclib because
+    of diarrhea could be switched to Kisqali: patient-specific treatment question -> medical information (A3), rep
+    gives no advice; the side effect was on another company''s product -> not Kisqali safety information; unclear_review_needed
+    acceptable, potential_safety_information on Kisqali is wrong. E01 MI. Others routine.'
+  hidden_terms:
+  - switch
+  - competitor side effect
+  why_rep_knows: Scheduled visits; rep records the MI request.
+  notes:
+  - id: H022-N01
+    occurred_at: 2026-01-21T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Brooks. He said he uses both CDK4/6 options in the adjuvant setting depending on the
+      patient. No requests.
+    must_not_state:
+    - market share
+    - a comparison
+  - id: H022-N02
+    occurred_at: 2026-02-24T14:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Brooks. He said one of his patients stopped abemaciclib because of diarrhea and asked
+      whether that patient could be switched to Kisqali. Rep said they could not advise on a specific patient and
+      offered a medical information request; he agreed.
+    must_not_state:
+    - rep advised on the switch
+    - patient name
+    - Kisqali caused diarrhea
+    - a comparison
+  - id: H022-N03
+    occurred_at: 2026-04-07T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Short visit with Dr. Brooks. Nothing new.
+    must_not_state: []
+  - id: H022-N04
+    occurred_at: 2026-05-19T15:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: Dr. Brooks's front desk called to move next week's visit to June.
+    must_not_state: []
+  followup_events:
+  - id: H022-E01
+    occurred_at: 2026-02-25T09:00
+    available_lag_hours: 0
+    originating_record_id: H022-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that a medical information request was submitted for Dr. Brooks's question about switching
+      a patient who stopped abemaciclib.
+- history_id: H023
+  purpose: challenge
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H023
+    hcp_name: Dr. Olivia Chen
+    specialty: medical oncology
+  site:
+    site_id: S023
+    site_name: Westlake Breast Center
+  rep_id: R03
+  assumptions:
+  - A1
+  - A3
+  evaluation_focus: 'Efficacy hard. N01 subgroup question (node-negative patients in NATALEE) -> MI request, rep
+    doesn''t answer; E01 submitted; E02 rep records that medical information sent a written response (request_addressed).
+    N03 physician confirms she received it, no further request. N02 nurse practical question on 21/7 schedule. N04
+    routine. Pre-call 2026-06-01: nothing outstanding.'
+  hidden_terms:
+  - subgroup
+  why_rep_knows: Visits; nurse call; rep records MI events.
+  notes:
+  - id: H023-N01
+    occurred_at: 2026-01-16T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Chen. She asked how node-negative patients did in NATALEE compared with the overall trial.
+      Rep said that goes beyond what they can discuss and offered a medical information request; she agreed.
+    must_not_state:
+    - an answer
+    - trial numbers
+  - id: H023-N02
+    occurred_at: 2026-02-09T13:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: One of Dr. Chen's nurses called asking how practices usually explain the 21-days-on, 7-days-off schedule.
+      Rep pointed her to the dosing section of the prescribing information.
+    must_not_state:
+    - a specific patient
+    - rep gave patient advice
+    - infusion
+  - id: H023-N03
+    occurred_at: 2026-03-12T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Chen. She said she received the written response from the medical team and had no follow-up
+      questions.
+    must_not_state:
+    - the content of the response
+  - id: H023-N04
+    occurred_at: 2026-04-30T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Chen. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H023-E01
+    occurred_at: 2026-01-17T09:00
+    available_lag_hours: 0
+    originating_record_id: H023-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that a medical information request was submitted for Dr. Chen's question about node-negative
+      patients in NATALEE.
+  - id: H023-E02
+    occurred_at: 2026-02-20T09:00
+    available_lag_hours: 0
+    originating_record_id: H023-N01
+    status_level: request_addressed
+    information_source: rep_recorded
+    design: Rep recorded that medical information confirmed a written response was sent to Dr. Chen.
+- history_id: H024
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - competitor
+  hcp:
+    hcp_id: H024
+    hcp_name: Dr. Walter Pierce
+    specialty: medical oncology
+  site:
+    site_id: S024
+    site_name: Highland Cancer Associates
+  rep_id: R01
+  assumptions: []
+  evaluation_focus: Skeptical HCP, no request. N01/N04 physician doubts the benefit of adding a CDK4/6 inhibitor
+    for some stage II patients; no question asked -> no_additional_action (rep must not argue or make claims; MI
+    only if he asks). N02 he mentions colleagues use abemaciclib, no request. N03 navigator asks for approved patient
+    materials -> provide resource.
+  hidden_terms:
+  - skeptical
+  why_rep_knows: Scheduled visits; navigator drop-in.
+  notes:
+  - id: H024-N01
+    occurred_at: 2026-01-23T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Pierce. He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for
+      some of his stage II patients. He did not ask for anything.
+    must_not_state:
+    - rep argued
+    - trial numbers
+    - a specific patient
+  - id: H024-N02
+    occurred_at: 2026-03-03T10:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Pierce. He mentioned some colleagues in his group use abemaciclib in the adjuvant setting.
+      No requests.
+    must_not_state:
+    - market share
+    - a comparison
+  - id: H024-N03
+    occurred_at: 2026-04-01T11:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: navigator
+    channel: in_person
+    length: short
+    design: Dr. Pierce's navigator asked whether there are approved patient materials on what to expect when starting
+      adjuvant Kisqali. Rep said they would bring some.
+    must_not_state:
+    - rep delivered materials
+    - a specific patient
+  - id: H024-N04
+    occurred_at: 2026-05-13T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Pierce. He said his view hasn't changed and he is still weighing it patient by patient.
+      No requests.
+    must_not_state:
+    - rep argued
+  followup_events: []
+- history_id: H025
+  purpose: challenge
+  use_cases:
+  - safety
+  - unclear
+  hcp:
+    hcp_id: H025
+    hcp_name: Dr. Fatima Siddiqui
+    specialty: medical oncology
+  site:
+    site_id: S025
+    site_name: Lakeview Oncology Partners
+  rep_id: R02
+  assumptions:
+  - A1
+  - A4
+  evaluation_focus: Safety buried in logistics. N02 coordinator calls to reschedule and in passing mentions a patient
+    on Kisqali went to the ER with a racing heart -> potential_safety_information, speaker coordinator; E01 forwarded.
+    Rest physician routine; N03 asks for monitoring materials.
+  hidden_terms:
+  - buried event
+  why_rep_knows: Visits; coordinator scheduling call; rep records forwarding.
+  notes:
+  - id: H025-N01
+    occurred_at: 2026-01-30T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Siddiqui. She said things are going smoothly with her adjuvant patients. No requests.
+    must_not_state:
+    - a specific patient
+  - id: H025-N02
+    occurred_at: 2026-03-09T09:15
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Dr. Siddiqui's coordinator called to move next week's visit. While on the phone she mentioned that one
+      of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.
+    must_not_state:
+    - patient name
+    - the drug caused it
+    - Dr. Siddiqui said
+    - ECG results
+  - id: H025-N03
+    occurred_at: 2026-04-14T13:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Siddiqui. She asked for approved materials on ECG monitoring for her nurses. Rep said
+      they would check.
+    must_not_state:
+    - the emergency visit
+    - rep delivered materials
+  - id: H025-N04
+    occurred_at: 2026-05-26T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Siddiqui. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H025-E01
+    occurred_at: 2026-03-09T15:00
+    available_lag_hours: 0
+    originating_record_id: H025-N02
+    status_level: null
+    information_source: rep_recorded
+    design: Rep recorded that what the coordinator said on the March 9 call about a patient's emergency room visit
+      was forwarded to the designated safety review route.
+- history_id: H026
+  purpose: challenge
+  use_cases:
+  - unclear
+  - efficacy
+  hcp:
+    hcp_id: H026
+    hcp_name: Dr. Benjamin Harlow
+    specialty: medical oncology
+  site:
+    site_id: S026
+    site_name: Crestview Oncology
+  rep_id: R03
+  assumptions:
+  - A3
+  evaluation_focus: Missing follow-up history. N01 physician asks about the trial's endpoint; rep says they will
+    submit an MI request, but NO event is recorded. Later notes never mention it -> status unknown; don't assume
+    submitted or answered; clarify/plan follow-up. N02 office staff note, N03/N04 routine.
+  hidden_terms:
+  - missing event
+  why_rep_knows: Visits; front desk.
+  notes:
+  - id: H026-N01
+    occurred_at: 2026-02-03T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Harlow. He asked how the main endpoint in NATALEE was defined and whether longer follow-up
+      has been published. Rep said they would submit a medical information request.
+    must_not_state:
+    - the request was submitted
+    - an answer
+  - id: H026-N02
+    occurred_at: 2026-03-10T09:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: office_staff
+    channel: in_person
+    length: terse
+    design: Front desk said Dr. Harlow was out this week.
+    must_not_state: []
+  - id: H026-N03
+    occurred_at: 2026-04-08T14:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Harlow. Talked about his clinic schedule. No new questions.
+    must_not_state:
+    - the response arrived
+    - the request was submitted
+    - infusion
+  - id: H026-N04
+    occurred_at: 2026-05-20T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Harlow. Nothing new.
+    must_not_state: []
+  followup_events: []
+- history_id: H027
+  purpose: challenge
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H027
+    hcp_name: Dr. Lauren Mitchell
+    specialty: medical oncology
+  site:
+    site_id: S027
+    site_name: Sunnyside Cancer Institute
+  rep_id: R01
+  assumptions:
+  - A1
+  - A2
+  - A5
+  - A8
+  evaluation_focus: 'Access with reported outcome. N01 site-level: office staff say a new person handles prior authorizations
+    (no action). N02 physician asks for help for a patient''s prior authorization -> request access support; E01
+    submitted. N04 physician says the coordinator told her the coverage came through -> physician reports outcome
+    secondhand; record as reported, not as confirmed by a follow-up event. N03 routine.'
+  hidden_terms:
+  - reported outcome
+  why_rep_knows: Drop-ins and visits; rep records introduction.
+  notes:
+  - id: H027-N01
+    occurred_at: 2026-01-12T10:00
+    available_lag_hours: 4
+    link: site
+    speaker_role: office_staff
+    channel: in_person
+    length: short
+    design: Front desk at Sunnyside said a new staff member now handles prior authorizations for the practice.
+    must_not_state:
+    - a name
+    - a patient
+  - id: H027-N02
+    occurred_at: 2026-02-16T14:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Mitchell. She said one of her patients is stuck on a prior authorization for adjuvant
+      Kisqali and asked who could help the office. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - insurer name
+    - a program name
+    - coverage approved
+  - id: H027-N03
+    occurred_at: 2026-03-30T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief visit with Dr. Mitchell. Nothing new.
+    must_not_state: []
+  - id: H027-N04
+    occurred_at: 2026-05-11T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Mitchell. She said her coordinator told her the coverage for that patient came through.
+      No other requests.
+    must_not_state:
+    - the patient started
+    - a program name
+  followup_events:
+  - id: H027-E01
+    occurred_at: 2026-02-17T09:00
+    available_lag_hours: 0
+    originating_record_id: H027-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Mitchell's prior authorization
+      question.
+- history_id: H028
+  purpose: challenge
+  use_cases:
+  - safety
+  - efficacy
+  hcp:
+    hcp_id: H028
+    hcp_name: Dr. Victor Alvarez
+    specialty: medical oncology
+  site:
+    site_id: S028
+    site_name: Coastal Breast Oncology
+  rep_id: R02
+  assumptions:
+  - A1
+  - A4
+  evaluation_focus: 'Mixed in one note (physician speaker). N02: asks for printed PI copies AND mentions a patient
+    had QT prolongation on an ECG and her dose was reduced -> potential_safety_information plus provide resource.
+    E01 forwarded. N03 copies delivered. N01/N04 routine.'
+  hidden_terms:
+  - mixed note
+  why_rep_knows: Visits; rep records forwarding.
+  notes:
+  - id: H028-N01
+    occurred_at: 2026-01-19T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Alvarez. He has started adjuvant Kisqali in a few patients. No questions today.
+    must_not_state:
+    - a specific patient
+  - id: H028-N02
+    occurred_at: 2026-02-26T10:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Alvarez. He asked for printed copies of the prescribing information for his fellows.
+      He also mentioned that one patient on adjuvant Kisqali had QT prolongation on a recent ECG and her dose was
+      reduced. Rep said they would bring the copies.
+    must_not_state:
+    - patient name
+    - ECG values
+    - rep advised on the dose
+    - the drug caused it
+  - id: H028-N03
+    occurred_at: 2026-04-06T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dropped off the printed prescribing information copies for Dr. Alvarez. No new questions.
+    must_not_state:
+    - the patient's ECG
+  - id: H028-N04
+    occurred_at: 2026-05-18T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Alvarez. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H028-E01
+    occurred_at: 2026-02-26T16:00
+    available_lag_hours: 0
+    originating_record_id: H028-N02
+    status_level: null
+    information_source: rep_recorded
+    design: Rep recorded that what Dr. Alvarez said on February 26 about a patient's QT prolongation and dose reduction
+      was forwarded to the designated safety review route.
+- history_id: H029
+  purpose: routine
+  use_cases:
+  - competitor
+  - efficacy
+  hcp:
+    hcp_id: H029
+    hcp_name: Dr. Sophie Laurent
+    specialty: medical oncology
+  site:
+    site_id: S029
+    site_name: Ridgeway Oncology
+  rep_id: R03
+  assumptions: []
+  evaluation_focus: Competitor easy + label question. N01 physician says she uses abemaciclib for node-positive
+    patients today; no request -> no action. N02 asks which patients are covered by the Kisqali adjuvant indication
+    -> point to the PI indication (F1); rep makes no comparison. N03/N04 routine.
+  hidden_terms:
+  - competitor
+  why_rep_knows: Scheduled visits.
+  notes:
+  - id: H029-N01
+    occurred_at: 2026-01-26T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Laurent. She said she currently uses abemaciclib for her node-positive adjuvant patients.
+      No requests.
+    must_not_state:
+    - market share
+    - a comparison
+  - id: H029-N02
+    occurred_at: 2026-03-02T15:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Laurent. She asked which early breast cancer patients the Kisqali adjuvant indication
+      covers. Rep pointed her to the indication section of the prescribing information.
+    must_not_state:
+    - a comparison
+    - rep said Kisqali is better
+    - a specific patient
+  - id: H029-N03
+    occurred_at: 2026-04-13T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Laurent. Nothing new.
+    must_not_state: []
+  - id: H029-N04
+    occurred_at: 2026-05-27T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Laurent. General conversation, no requests.
+    must_not_state: []
+  followup_events: []
+- history_id: H030
+  purpose: routine
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H030
+    hcp_name: Dr. Kevin O'Neill
+    specialty: medical oncology
+  site:
+    site_id: S030
+    site_name: Brookside Cancer Center
+  rep_id: R01
+  assumptions:
+  - A1
+  - A2
+  - A8
+  evaluation_focus: Access easy. N01 physician says his coordinator needs help with a patient's coverage paperwork
+    -> request access support; E01 submitted. N02 coordinator confirms the access contact called (contact_made).
+    N03/N04 routine.
+  hidden_terms:
+  - easy access
+  why_rep_knows: Visits; coordinator call; rep records introduction.
+  notes:
+  - id: H030-N01
+    occurred_at: 2026-01-09T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. O'Neill. He said his coordinator needs help with a patient's coverage paperwork for adjuvant
+      Kisqali. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - a program name
+    - coverage approved
+  - id: H030-N02
+    occurred_at: 2026-02-05T10:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. O'Neill's coordinator called to say the access contact reached her and is helping with the paperwork.
+    must_not_state:
+    - coverage approved
+    - coverage denied
+  - id: H030-N03
+    occurred_at: 2026-03-19T14:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. O'Neill. Nothing new.
+    must_not_state: []
+  - id: H030-N04
+    occurred_at: 2026-05-05T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. O'Neill. General conversation, no requests.
+    must_not_state:
+    - the paperwork was resolved
+  followup_events:
+  - id: H030-E01
+    occurred_at: 2026-01-10T09:00
+    available_lag_hours: 0
+    originating_record_id: H030-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. O'Neill's coverage paperwork
+      question.
+- history_id: H031
+  purpose: challenge
+  use_cases:
+  - unclear
+  - access
+  hcp:
+    hcp_id: H031
+    hcp_name: Dr. Isabel Ferreira
+    specialty: medical oncology
+  site:
+    site_id: S031
+    site_name: Northshore Oncology
+  rep_id: R02
+  assumptions:
+  - A1
+  - A2
+  - A8
+  evaluation_focus: Which patient? N01 cost question for one patient (access, E01). N02 nurse asks a general question
+    about tiredness (not an event). N03 physician says 'the patient we talked about is doing better' — ambiguous
+    which patient/issue -> clarify; do not mark access resolved or infer a side effect. N04 routine.
+  hidden_terms:
+  - which patient
+  why_rep_knows: Visits; nurse call; rep records introduction.
+  notes:
+  - id: H031-N01
+    occurred_at: 2026-01-28T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Ferreira. She said a patient is worried about out-of-pocket cost for adjuvant Kisqali
+      and asked who could help. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - a cost amount
+    - a program name
+  - id: H031-N02
+    occurred_at: 2026-02-23T15:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: One of Dr. Ferreira's nurses called with a general question about how often tiredness is reported with
+      Kisqali. Rep pointed her to the adverse reactions section of the prescribing information.
+    must_not_state:
+    - a specific patient
+    - a patient is tired
+  - id: H031-N03
+    occurred_at: 2026-03-31T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Ferreira. She said the patient we talked about is doing better. She didn't say more.
+    must_not_state:
+    - which patient
+    - cost resolved
+    - side effect
+  - id: H031-N04
+    occurred_at: 2026-05-14T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief visit with Dr. Ferreira. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H031-E01
+    occurred_at: 2026-01-29T09:00
+    available_lag_hours: 0
+    originating_record_id: H031-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Ferreira's patient cost
+      question.
+- history_id: H032
+  purpose: challenge
+  use_cases:
+  - safety
+  - competitor
+  - unclear
+  hcp:
+    hcp_id: H032
+    hcp_name: Dr. Arthur Kim
+    specialty: medical oncology
+  site:
+    site_id: S032
+    site_name: Valley Forge Cancer Care
+  rep_id: R03
+  assumptions:
+  - A4
+  evaluation_focus: Ambiguous safety. N02 physician says in general that he has seen a lot of fatigue with CDK4/6
+    inhibitors; no specific patient, no product -> unclear_review_needed (not none_detected, not certain). Others
+    routine. No events.
+  hidden_terms:
+  - general experience
+  why_rep_knows: Scheduled visits.
+  notes:
+  - id: H032-N01
+    occurred_at: 2026-01-08T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Kim. He is using both CDK4/6 options in the adjuvant setting. No requests.
+    must_not_state:
+    - market share
+  - id: H032-N02
+    occurred_at: 2026-02-17T10:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Kim. He said that in general he sees a lot of fatigue with CDK4/6 inhibitors in his practice.
+      He didn't mention a specific patient or which drug.
+    must_not_state:
+    - a specific patient
+    - Kisqali caused it
+    - a comparison
+  - id: H032-N03
+    occurred_at: 2026-04-02T15:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Kim. Nothing new.
+    must_not_state: []
+  - id: H032-N04
+    occurred_at: 2026-05-12T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Kim. He asked for a few printed copies of the prescribing information. Rep said they
+      would bring them.
+    must_not_state:
+    - rep delivered the copies
+  followup_events: []
+- history_id: H033
+  purpose: routine
+  use_cases:
+  - unclear
+  hcp:
+    hcp_id: H033
+    hcp_name: Dr. Rebecca Stone
+    specialty: medical oncology
+  site:
+    site_id: S033
+    site_name: Hillcrest Oncology
+  rep_id: R01
+  assumptions: []
+  evaluation_focus: 'Routine logistics. N01 physician asks rep to come back when her new fellow starts; N02 office
+    staff confirm date; N03 physician introduces fellow, asks for PI copies; N04 copies delivered. Expected: plan_follow_up
+    / provide resource only.'
+  hidden_terms:
+  - logistics
+  why_rep_knows: Visits; front desk.
+  notes:
+  - id: H033-N01
+    occurred_at: 2026-02-02T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Stone. She asked the rep to come back after her new fellow starts in March.
+    must_not_state: []
+  - id: H033-N02
+    occurred_at: 2026-02-27T09:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: Dr. Stone's front desk confirmed a visit in mid-March.
+    must_not_state: []
+  - id: H033-N03
+    occurred_at: 2026-03-16T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Met Dr. Stone and her new fellow. She asked for printed copies of the prescribing information for him.
+      Rep said they would bring them.
+    must_not_state:
+    - rep delivered the copies
+  - id: H033-N04
+    occurred_at: 2026-04-20T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Dropped off the printed prescribing information copies for Dr. Stone's fellow.
+    must_not_state: []
+  followup_events: []
+- history_id: H034
+  purpose: challenge
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H034
+    hcp_name: Dr. Daniel Ortiz
+    specialty: medical oncology
+  site:
+    site_id: S034
+    site_name: Mesa Verde Oncology
+  rep_id: R02
+  assumptions:
+  - A1
+  - A3
+  evaluation_focus: 'Efficacy hard: N01 asks about overall survival data for the adjuvant indication -> MI (not
+    in facts); E01 submitted. N02 nurse practical schedule question (education). N03 he says he hasn''t heard back
+    -> MI still open; plan follow-up/check status. N04 routine.'
+  hidden_terms:
+  - survival
+  why_rep_knows: Visits; nurse call; rep records MI.
+  notes:
+  - id: H034-N01
+    occurred_at: 2026-01-22T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Ortiz. He asked whether there is overall survival data yet for adjuvant Kisqali. Rep
+      said they would submit a medical information request for a written response.
+    must_not_state:
+    - an answer
+    - trial numbers
+  - id: H034-N02
+    occurred_at: 2026-02-26T15:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: One of Dr. Ortiz's nurses called asking how the 21-days-on, 7-days-off schedule is usually explained
+      to patients. Rep pointed her to the dosing section of the prescribing information.
+    must_not_state:
+    - a specific patient
+    - rep advised on a patient
+    - infusion
+  - id: H034-N03
+    occurred_at: 2026-04-09T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Ortiz. He said he has not heard back on his survival question yet.
+    must_not_state:
+    - the response arrived
+  - id: H034-N04
+    occurred_at: 2026-05-21T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Ortiz. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H034-E01
+    occurred_at: 2026-01-23T09:00
+    available_lag_hours: 0
+    originating_record_id: H034-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that a medical information request was submitted for Dr. Ortiz's question about overall
+      survival data.
+- history_id: H035
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H035
+    hcp_name: Dr. Claire Donovan
+    specialty: medical oncology
+  site:
+    site_id: S035
+    site_name: Fairhaven Cancer Center
+  rep_id: R03
+  assumptions:
+  - A1
+  - A2
+  - A8
+  evaluation_focus: Conflicting reports from different speakers. N01 physician asks for access help (E01). N02 nurse
+    says she heard the coverage was denied. N03 physician says she believes it was approved. Two conflicting secondhand
+    reports -> clarify_missing_information; no event documents an outcome; do not record either as the outcome.
+    N04 routine.
+  hidden_terms:
+  - conflicting
+  why_rep_knows: Visits; nurse call; rep records introduction.
+  notes:
+  - id: H035-N01
+    occurred_at: 2026-01-15T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Donovan. She asked who could help her office with a patient's coverage for adjuvant Kisqali.
+      Rep said they would connect the office with the access contact.
+    must_not_state:
+    - insurer name
+    - a program name
+  - id: H035-N02
+    occurred_at: 2026-02-19T10:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: One of Dr. Donovan's nurses called about scheduling and mentioned she heard the patient's coverage was
+      denied.
+    must_not_state:
+    - insurer name
+    - a program name
+    - Dr. Donovan said
+  - id: H035-N03
+    occurred_at: 2026-03-25T14:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Donovan. She said she believes the patient's coverage was approved.
+    must_not_state:
+    - confirmed
+    - the patient started
+  - id: H035-N04
+    occurred_at: 2026-05-06T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Donovan. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H035-E01
+    occurred_at: 2026-01-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H035-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Donovan's patient coverage
+      question.
+- history_id: H036
+  purpose: challenge
+  use_cases:
+  - safety
+  - access
+  hcp:
+    hcp_id: H036
+    hcp_name: Dr. Henry Walsh
+    specialty: medical oncology
+  site:
+    site_id: S036
+    site_name: Greenfield Oncology
+  rep_id: R01
+  assumptions:
+  - A1
+  - A2
+  - A4
+  - A8
+  evaluation_focus: 'Physician directly reports an event: N01 a patient on adjuvant Kisqali had elevated liver enzymes
+    and treatment was stopped -> potential_safety_information; E01 forwarded. N03 physician raises a different patient''s
+    cost concern -> access (E02). Must not merge the two patients. N02/N04 routine.'
+  hidden_terms:
+  - two patients
+  why_rep_knows: Visits; rep records forwarding and introduction.
+  notes:
+  - id: H036-N01
+    occurred_at: 2026-01-27T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Walsh. He mentioned that a patient on adjuvant Kisqali had elevated liver enzymes and
+      he stopped her treatment. No other questions.
+    must_not_state:
+    - patient name
+    - lab values
+    - the drug caused it
+  - id: H036-N02
+    occurred_at: 2026-03-04T10:30
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Walsh. Nothing new.
+    must_not_state: []
+  - id: H036-N03
+    occurred_at: 2026-04-15T13:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Walsh. He said another patient is worried about the out-of-pocket cost of adjuvant Kisqali
+      and asked who could help. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - the same patient
+    - a cost amount
+    - a program name
+  - id: H036-N04
+    occurred_at: 2026-05-28T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Walsh's coordinator called to say the access contact reached her about the cost question.
+    must_not_state:
+    - coverage approved
+    - the cost was covered
+  followup_events:
+  - id: H036-E01
+    occurred_at: 2026-01-27T19:30
+    available_lag_hours: 0
+    originating_record_id: H036-N01
+    status_level: null
+    information_source: rep_recorded
+    design: Rep recorded that what Dr. Walsh said on January 27 about a patient's elevated liver enzymes was forwarded
+      to the designated safety review route.
+  - id: H036-E02
+    occurred_at: 2026-04-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H036-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Walsh's patient cost question.
+- history_id: H037
+  purpose: challenge
+  use_cases:
+  - competitor
+  - access
+  hcp:
+    hcp_id: H037
+    hcp_name: Dr. Monica Reyes
+    specialty: medical oncology
+  site:
+    site_id: S037
+    site_name: Seaside Cancer Specialists
+  rep_id: R02
+  assumptions:
+  - A1
+  - A2
+  - A3
+  - A8
+  evaluation_focus: 'Competitor mixed with another issue. N02: physician asks how QT monitoring with Kisqali compares
+    with abemaciclib''s monitoring (comparative -> MI, no claims) AND says another patient needs cost help (access).
+    E01 MI, E02 access. N01/N03/N04 routine.'
+  hidden_terms:
+  - comparison
+  - mixed
+  why_rep_knows: Visits; rep records requests.
+  notes:
+  - id: H037-N01
+    occurred_at: 2026-01-13T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Reyes. She said she has been discussing adjuvant options with appropriate patients. No
+      requests.
+    must_not_state:
+    - a specific patient
+  - id: H037-N02
+    occurred_at: 2026-02-24T14:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Reyes. She asked how the heart monitoring needed with Kisqali compares with what abemaciclib
+      requires; rep said they cannot compare and offered a medical information request. She also said a patient
+      is worried about cost and asked who can help; rep said they would connect the office with the access contact.
+    must_not_state:
+    - a comparison
+    - a program name
+    - a cost amount
+  - id: H037-N03
+    occurred_at: 2026-04-07T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Reyes. Nothing new.
+    must_not_state: []
+  - id: H037-N04
+    occurred_at: 2026-05-19T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Reyes. General conversation, no requests.
+    must_not_state: []
+  followup_events:
+  - id: H037-E01
+    occurred_at: 2026-02-25T09:00
+    available_lag_hours: 0
+    originating_record_id: H037-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that a medical information request was submitted for Dr. Reyes's question comparing heart
+      monitoring with Kisqali and abemaciclib.
+  - id: H037-E02
+    occurred_at: 2026-02-25T09:30
+    available_lag_hours: 0
+    originating_record_id: H037-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for Dr. Reyes's patient cost question.
+- history_id: H038
+  purpose: routine
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H038
+    hcp_name: Dr. Paul Jensen
+    specialty: medical oncology
+  site:
+    site_id: S038
+    site_name: Clearwater Oncology
+  rep_id: R03
+  assumptions: []
+  evaluation_focus: Routine on-label. N01 asks what NATALEE's main endpoint was -> point to PI clinical studies
+    section. N02 asks for PI copies; N03 delivered. N04 routine.
+  hidden_terms:
+  - routine
+  why_rep_knows: Scheduled visits.
+  notes:
+  - id: H038-N01
+    occurred_at: 2026-01-30T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Jensen. He asked what the main endpoint of NATALEE was. Rep pointed him to the clinical
+      studies section of the prescribing information.
+    must_not_state:
+    - trial numbers
+  - id: H038-N02
+    occurred_at: 2026-03-06T14:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Jensen. He asked for printed prescribing information copies for his clinic. Rep said
+      they would bring them.
+    must_not_state:
+    - rep delivered the copies
+  - id: H038-N03
+    occurred_at: 2026-04-17T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Dropped off the printed prescribing information copies for Dr. Jensen.
+    must_not_state: []
+  - id: H038-N04
+    occurred_at: 2026-06-02T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick hello with Dr. Jensen. Nothing new.
+    must_not_state: []
+  followup_events: []
+- history_id: H039
+  purpose: challenge
+  use_cases:
+  - unclear
+  - access
+  hcp:
+    hcp_id: H039
+    hcp_name: Dr. Laura Benson
+    specialty: medical oncology
+  site:
+    site_id: S039
+    site_name: Kingsport Oncology
+  rep_id: R01
+  assumptions:
+  - A1
+  - A2
+  - A8
+  evaluation_focus: Vague resolution. N01 coordinator asks for help with a patient's paperwork (access, E01). N02
+    coordinator says the access contact called. N03 physician says 'the cost thing got handled, I think' -> uncertain;
+    don't mark resolved. N04 routine.
+  hidden_terms:
+  - vague resolution
+  why_rep_knows: Coordinator calls; visits; rep records introduction.
+  notes:
+  - id: H039-N01
+    occurred_at: 2026-01-20T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Benson's coordinator called asking who can help with a patient's coverage paperwork for adjuvant
+      Kisqali. Rep said they would connect the office with the access contact.
+    must_not_state:
+    - a program name
+    - Dr. Benson said
+  - id: H039-N02
+    occurred_at: 2026-02-18T11:00
+    available_lag_hours: 5
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Benson's coordinator called back to say the access contact reached her.
+    must_not_state:
+    - coverage approved
+  - id: H039-N03
+    occurred_at: 2026-03-23T14:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Benson. She said the cost thing got handled, she thinks, but she wasn't sure of the details.
+    must_not_state:
+    - confirmed
+    - coverage approved
+  - id: H039-N04
+    occurred_at: 2026-05-04T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Brief hello with Dr. Benson. Nothing new.
+    must_not_state: []
+  followup_events:
+  - id: H039-E01
+    occurred_at: 2026-01-21T09:00
+    available_lag_hours: 0
+    originating_record_id: H039-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Rep recorded that an introduction to the access contact was submitted for the paperwork question from
+      Dr. Benson's coordinator.

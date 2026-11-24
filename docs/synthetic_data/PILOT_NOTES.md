@@ -1,4 +1,4 @@
-# Approved pilot notes (H002–H009)
+# Approved pilot notes (H002–H009, H011–H012)
 
 Final text after human review (KJ, 2026-11-15), shown to the mentor on Nov 16. Six notes
 (H002-N01–N03, H005-N01, H007-N03, H009-N03) were reworded on 2026-11-16 to remove meal and
@@ -19,6 +19,8 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 | H007 | Dr. Elena Vasquez | routine | efficacy |
 | H008 | Dr. Daniel Osei | challenge | access, safety |
 | H009 | Dr. Hannah Brooks | challenge | competitor, efficacy |
+| H011 | Dr. Hannah Lindqvist | challenge | safety, unclear (A11; approved KJ 2026-11-18) |
+| H012 | Dr. Marcus Feld | challenge | safety, access (A11; approved KJ 2026-11-18) |
 
 ## H002 · Dr. Owen Hartley, Alder Point Oncology
 
@@ -115,3 +117,30 @@ an AI reviewer and an independent review agent, then edited/approved by a person
 | H009-N03 | 2026-04-07 | nurse | Call from the nurse at Summit Valley. She needed to move the April team meeting to May. She mentioned the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand. Agreed to bring the PI to the May meeting. |
 | H009-N04 | 2026-06-03 | physician | Saw Dr. Brooks briefly. She said she received the medical information response. Plans to keep her current approach for most patients, may consider Kisqali for some. No requests today. |
 | H009-E01 | 2026-02-25 | rep follow-up | Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients. |
+
+## H011 · Dr. Hannah Lindqvist, Willow Creek Cancer Center
+
+**What it tests:** N02: real patient event (prolonged QT on a routine ECG, dose adjusted) mentioned in passing by a nurse in a rescheduling call: potential safety information, nurse is the speaker, no causality. E01: forwarded the same day. E02: drug safety asked the rep to tell the office that a drug safety specialist wants to reach the reporting nurse and to ask for the best way to reach her. Pre-call on 2026-03-20: outstanding items = the PI copies (N01, not delivered) AND drug safety's request (E02, a rep task, A11 exception); the QT report itself stays only in the safety result (flag kept, pathway says forwarded on Mar 12). N03: rep passed the request to the office manager and dropped off the PI copies: no new event, must not re-flag as new safety information or treat the case as resolved. Pre-call on 2026-05-01: drug safety's request no longer outstanding (passed along in N03), PI delivered; safety result still references the forwarded report. N04: resource request only.
+
+| ID | Date | Speaker | Note |
+|---|---|---|---|
+| H011-N01 | 2026-02-03 | physician | In-person visit with Dr. Lindqvist at Willow Creek. She said the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule. Asked for a few printed copies of the prescribing information to keep at the nurses' station so the team has them on hand. Told her I would bring copies on my next visit. |
+| H011-N02 | 2026-03-12 | nurse | Call from one of Dr. Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose. She said the team is managing it and gave no other details. Remainder of the call was spent settling the new visit date. |
+| H011-N03 | 2026-03-24 | office_staff | Stopped by Willow Creek and dropped off the printed PI copies Dr. Lindqvist requested in February. Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her. She said she'd pass the message along. |
+| H011-N04 | 2026-05-06 | physician | Brief visit with Dr. Lindqvist. She said the printed PI copies have been useful and asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment. No other requests. |
+| H011-E01 | 2026-03-12 | rep follow-up | Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route. |
+| H011-E02 | 2026-03-17 | rep follow-up | Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her. |
+
+## H012 · Dr. Marcus Feld, Bayview Oncology Partners
+
+**What it tests:** N01 mixed: coordinator's prior-authorization paperwork question (access) AND, at the end, a different patient's high liver tests with treatment paused (potential safety information; the coordinator is the speaker; must not be merged with the paperwork patient). E01 access introduction submitted; E02 the liver report forwarded. N02: Dr. Feld's general question about ECG frequency early in treatment is education, NOT a patient event (safety none_detected); medical information request accepted (E03). N03: navigator says the January paperwork question is sorted out; must not become "approved" or "the patient started". Pre-call on 2026-04-15: outstanding = the MI request (submitted, response not documented); the forwarded liver report stays only in the safety result (pathway says forwarded; no drug-safety request exists, so no rep task); the access question is addressed per the navigator. N04 terse, nothing new.
+
+| ID | Date | Speaker | Note |
+|---|---|---|---|
+| H012-N01 | 2026-01-15 | coordinator | Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient. Told her I'd connect her office with our access contact. Toward the end of the call she mentioned that another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment. She didn't share anything further on that patient. |
+| H012-N02 | 2026-02-26 | physician | Saw Dr. Feld in clinic late in the afternoon. He had a general question about how often ECGs are recommended during the first months of Kisqali treatment. Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer. He said yes to the request. No other topics came up; he was heading back to his schedule. |
+| H012-N03 | 2026-03-30 | navigator | Navigator returned my call. She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now. |
+| H012-N04 | 2026-05-12 | physician | Quick hello with Dr. Feld in the hallway; he was running behind. Nothing new. |
+| H012-E01 | 2026-01-16 | rep follow-up | Submitted introduction to the access contact for the coordinator's prior authorization paperwork question. |
+| H012-E02 | 2026-01-15 | rep follow-up | Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route. |
+| H012-E03 | 2026-02-27 | rep follow-up | Submitted medical information request for Dr. Feld's ECG frequency question, with a written response requested. |

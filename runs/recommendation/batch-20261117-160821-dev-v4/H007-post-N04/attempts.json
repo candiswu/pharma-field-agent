@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez thanked the rep for the printed prescribing information. This closes the PI request she made in H007-N03. The note does not say when or how the PI was delivered.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the printed PI.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for a printed copy of the prescribing information to keep in clinic\"}]},{\"summary\":\"Dr. Vasquez said nothing is needed today. The current note contains no new request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician acknowledged receiving the printed PI she requested earlier and said nothing was needed. The current note raises no request, question or access issue that needs a new action.\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5167,
+      "output_tokens": 453,
+      "reported_cost_usd": 0.03703
+    },
+    "latency_s": 5.029186666004534
+  }
+]

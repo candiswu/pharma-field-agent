@@ -1,0 +1,80 @@
+{
+  "run_id": "H006-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "decision_at": "2026-04-22T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The current note documents that the approved patient education materials the nurse educator requested in February were delivered and handed to her directly. This closes the commitment from N01, where the rep had only promised to bring them. The note is recorded with speaker 'nurse'; no new request, question or concern is documented.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N04",
+            "excerpt": "Dropped off the approved patient education materials the nurse educator asked for back in February. Handed them to her directly."
+          },
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The materials request raised in the current note has been fulfilled, and the current note raises no new request. Older open items not mentioned in the current note are left to the pre-call brief. These include the medical information follow-up offered in N01 and the nurse educator's April question in N03. This does not mean those items are resolved.",
+        "evidence": [
+          {
+            "record_id": "H006-N04",
+            "excerpt": "Handed them to her directly. Quick stop."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The records do not show which specific patient education materials were delivered.",
+      "The current note does not say whether the nurse educator's N03 question was addressed or routed: 'what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing'. This is outside the current note's scope and is left for the pre-call brief."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The current note documents that the approved patient education materials the nurse educator requested in February were delivered and handed to her directly. This closes the commitment from N01, where the rep had only promised to bring them. The note is recorded with speaker 'nurse'; no new request, question or concern is documented.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H006-N04\",\n          \"excerpt\": \"Dropped off the approved patient education materials the nurse educator asked for back in February. Handed them to her directly.\"\n        },\n        {\n          \"record_id\": \"H006-N01\",\n          \"excerpt\": \"Told her I'd bring approved patient education materials.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The materials request raised in the current note has been fulfilled, and the current note raises no new request. Older open items not mentioned in the current note are left to the pre-call brief. These include the medical information follow-up offered in N01 and the nurse educator's April question in N03. This does not mean those items are resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H006-N04\",\n          \"excerpt\": \"Handed them to her directly. Quick stop.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The records do not show which specific patient education materials were delivered.\",\n    \"The current note does not say whether the nurse educator's N03 question was addressed or routed: 'what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing'. This is outside the current note's scope and is left for the pre-call brief.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N04",
+    "H006-N01",
+    "H006-N02",
+    "H006-N03"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5003,
+    "output_tokens": 1226,
+    "reported_cost_usd": 0.0520404,
+    "attempts": 1,
+    "wall_s": 14.172,
+    "peak_rss_mb": 31.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.167
+}

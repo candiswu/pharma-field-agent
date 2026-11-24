@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse (not the physician) asked a general, non-patient-specific question about how other practices schedule the ECG and liver function test visits early in adjuvant therapy, to help plan clinic scheduling.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep pointed the nurse to the monitoring section of the prescribing information and offered a medical information connection if she wants more detail. The offer depends on her wanting it. The record does not show that she accepted or that any request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Pointed her to the monitoring section of the Kisqali prescribing information.\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The rep answered the nurse's general question in the visit by pointing her to the prescribing information's monitoring section. The medical information connection was offered only if she wants more detail. The record does not show that she asked for it, so submitting a request now would go beyond what was documented. If she later asks for more detail, the rep can route it to medical information then. This does not mean the topic is closed.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse accepted the offer of a medical information connection (unknown; only an offer is documented).\",\n    \"The nurse's name is not recorded.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4848,
+      "output_tokens": 1104,
+      "reported_cost_usd": 0.0289019
+    },
+    "latency_s": 9.830240167000738
+  }
+]

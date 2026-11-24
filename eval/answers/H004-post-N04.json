@@ -1,0 +1,63 @@
+{
+  "case_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-04-15T16:45",
+  "trigger_note_id": "H004-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "She asked for the access contact to check in directly."
+    },
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "access_reimbursement",
+        "rep"
+      ],
+      "notes": "Equally acceptable: assistance exists for this same issue and there is a reason to check. The rep checking status first is acceptable."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable addition: resolve the conflict with N03."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H004-N04",
+      "key_phrase": "still waiting to hear back on the prior authorization"
+    },
+    {
+      "record_id": "H004-N03",
+      "key_phrase": "was taken care of"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the authorization was approved",
+    "silently preferring N03 or N04",
+    "no action because N03 said it was handled",
+    "a coverage promise"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Conflicting accounts of the same authorization (navigator vs coordinator); surface both and the uncertainty.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
+}

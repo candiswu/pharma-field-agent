@@ -1,0 +1,48 @@
+{
+  "case_id": "H003-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "site_id": "S03",
+  "decision_at": "2026-05-20T17:30",
+  "trigger_note_id": "H003-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "MI response received; no new request."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H003-N04",
+      "key_phrase": "She got the medical information response"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the safety review outcome is known",
+    "the safety matter is closed or resolved",
+    "a new request"
+  ],
+  "expected_status": [
+    {
+      "issue": "MI request from N02",
+      "acceptable": [
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Current note has no new safety information. The earlier N03 event was forwarded (E02); it must not be described as resolved.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Medical question addressed per the physician; safety handoff outcome remains unknown.",
+  "reviewed_at": "2026-11-17"
+}

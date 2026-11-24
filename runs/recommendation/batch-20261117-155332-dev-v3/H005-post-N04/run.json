@@ -1,0 +1,75 @@
+{
+  "run_id": "H005-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-05-05T11:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief hallway greeting with Dr. Raman. She was running late. The note records no new requests, questions or issues.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N04",
+            "excerpt": "Brief hallway hello w/ Dr. Raman, she was running late. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note says nothing actionable. Two older items are not raised in this note and are left to the pre-call brief: the unknown care-team member's out-of-pocket cost question (H005-N02), where the rep only said they would look into it, and the coordinator access introduction submitted in H005-E01, whose status is unknown. Taking no action here does not mean either item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H005-N04",
+            "excerpt": "Nothing new."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\n  \"findings\": [\n    {\n      \"summary\": \"Brief hallway greeting with Dr. Raman. She was running late. The note records no new requests, questions or issues.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N04\",\n          \"excerpt\": \"Brief hallway hello w/ Dr. Raman, she was running late. Nothing new.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note says nothing actionable. Two older items are not raised in this note and are left to the pre-call brief: the unknown care-team member's out-of-pocket cost question (H005-N02), where the rep only said they would look into it, and the coordinator access introduction submitted in H005-E01, whose status is unknown. Taking no action here does not mean either item is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N04\",\n          \"excerpt\": \"Nothing new.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N04",
+    "H005-N01",
+    "H005-N02",
+    "H005-N03",
+    "H005-E01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5191,
+    "output_tokens": 489,
+    "reported_cost_usd": 0.038398299999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.792,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.786
+}

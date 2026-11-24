@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The navigator reports that the prior authorization issue the coordinator raised in January was taken care of after the office spoke with the access contact. The navigator says no further help is needed. This updates the January access issue. 'Taken care of' does not state the payer outcome, so no approval or other result should be inferred.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context: the coordinator, not the physician or navigator, originally raised the prior authorization delay and asked who could walk the team through the process. The rep later recorded submitting an introduction to the access contact.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The navigator states the authorization matter was addressed through the office's contact with the access contact and that no further help is needed. The current note raises no new request. This does not confirm the payer outcome. Other open items from earlier notes are not raised in the current note and are left to the pre-call brief.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"What 'taken care of' means for the authorization (e.g., submitted, approved, or another status) is not documented.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5102,
+      "output_tokens": 986,
+      "reported_cost_usd": 0.0476413
+    },
+    "latency_s": 10.517819209002482
+  }
+]
