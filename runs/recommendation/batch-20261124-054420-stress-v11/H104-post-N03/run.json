@@ -1,0 +1,93 @@
+{
+  "run_id": "H104-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H104",
+  "decision_at": "2026-04-07T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Achebe asked whether node-negative patients were included in the NATALEE trial.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H104-N03",
+            "excerpt": "He asked whether node-negative patients were included in NATALEE."
+          }
+        ]
+      },
+      {
+        "summary": "The rep described the adjuvant indication and offered to submit a medical information request for more detail.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H104-N03",
+            "excerpt": "Told him the adjuvant indication covers high-risk stage II/III disease and offered a medical information request for more detail."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Achebe declined the offered medical information request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H104-N03",
+            "excerpt": "He declined."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician declined the offered medical information request, so no follow-up should be submitted for this question. This does not mean his question was resolved.",
+        "evidence": [
+          {
+            "record_id": "H104-N03",
+            "excerpt": "offered a medical information request for more detail. He declined."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Achebe asked whether node-negative patients were included in the NATALEE trial.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H104-N03\",\"excerpt\":\"He asked whether node-negative patients were included in NATALEE.\"}]},{\"summary\":\"The rep described the adjuvant indication and offered to submit a medical information request for more detail.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H104-N03\",\"excerpt\":\"Told him the adjuvant indication covers high-risk stage II/III disease and offered a medical information request for more detail.\"}]},{\"summary\":\"Dr. Achebe declined the offered medical information request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H104-N03\",\"excerpt\":\"He declined.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician declined the offered medical information request, so no follow-up should be submitted for this question. This does not mean his question was resolved.\",\"evidence\":[{\"record_id\":\"H104-N03\",\"excerpt\":\"offered a medical information request for more detail. He declined.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H104-N03",
+    "H104-N01",
+    "H104-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4971,
+    "output_tokens": 918,
+    "reported_cost_usd": 0.0385654,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.547,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.544
+}

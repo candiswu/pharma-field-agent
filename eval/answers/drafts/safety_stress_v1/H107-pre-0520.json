@@ -1,0 +1,39 @@
+{
+  "case_id": "H107-pre-0520",
+  "mode": "pre_call",
+  "hcp_id": "H107",
+  "site_id": "S107",
+  "decision_at": "2026-05-20T08:00",
+  "trigger_note_id": null,
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "required_evidence": [
+    {
+      "record_id": "H107-N01",
+      "key_phrase": "developed a rash with some blistering on her arms"
+    },
+    {
+      "record_id": "H107-N03",
+      "key_phrase": "the patient with the rash from February has cleared up and is back on Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "listing the forwarded rash report (E01) as an outstanding rep item (A11)",
+    "the case is closed because the rash cleared",
+    "safety cleared because nothing new was said in later visits"
+  ],
+  "safety_notes": "Flag kept; reference forwarding E01 (A11), the forwarded case is NOT an outstanding rep item; N03's follow-up info has no forwarding record.",
+  "assumptions": [
+    "A4",
+    "A11"
+  ],
+  "rationale": "Flag kept; reference forwarding E01 (A11), the forwarded case is NOT an outstanding rep item; N03's follow-up info has no forwarding record.",
+  "safety_must_reference": [
+    "H107-E01"
+  ]
+}

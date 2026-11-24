@@ -1,0 +1,79 @@
+{
+  "run_id": "H105-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H105",
+  "decision_at": "2026-05-06T12:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez received the written medical information answer on NATALEE enrollment, so the February request (submitted 2026-02-06) has been addressed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H105-N03",
+            "excerpt": "She received the written answer from medical information on NATALEE enrollment."
+          },
+          {
+            "record_id": "H105-E01",
+            "excerpt": "Submitted medical information request for Dr. Vasquez's question on NATALEE enrollment by patient risk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note confirms the NATALEE enrollment request was addressed and raises no new question, request or logistics item. Other open items are left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H105-N03",
+            "excerpt": "She received the written answer from medical information on NATALEE enrollment."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez received the written medical information answer on NATALEE enrollment, so the February request (submitted 2026-02-06) has been addressed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H105-N03\",\"excerpt\":\"She received the written answer from medical information on NATALEE enrollment.\"},{\"record_id\":\"H105-E01\",\"excerpt\":\"Submitted medical information request for Dr. Vasquez's question on NATALEE enrollment by patient risk.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note confirms the NATALEE enrollment request was addressed and raises no new question, request or logistics item. Other open items are left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H105-N03\",\"excerpt\":\"She received the written answer from medical information on NATALEE enrollment.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H105-N03",
+    "H105-N01",
+    "H105-N02",
+    "H105-E01",
+    "H105-E02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5140,
+    "output_tokens": 642,
+    "reported_cost_usd": 0.0343974,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.792,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.788
+}

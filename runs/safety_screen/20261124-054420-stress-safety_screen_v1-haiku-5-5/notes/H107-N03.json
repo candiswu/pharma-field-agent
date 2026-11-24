@@ -1,0 +1,65 @@
+{
+  "note_id": "H107-N03",
+  "hcp_id": "H107",
+  "speaker_role": "physician",
+  "available_at": "2026-05-04T18:45:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In passing she said the patient with the rash from February has cleared up and is back on Kisqali."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "skin: 'rash'",
+    "hits": [
+      {
+        "rule_id": "skin",
+        "category": "adverse_event",
+        "basis": "LABEL severe cutaneous adverse reactions",
+        "matched": "rash",
+        "excerpt": "In passing she said the patient with the rash from February has cleared up and is back on Kisqali.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In passing she said the patient with the rash from February has cleared up and is back on Kisqali."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note describes a patient who had a rash while on Kisqali and resumed the drug afterward, which suggests a treatment interruption for an adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"In passing she said the patient with the rash from February has cleared up and is back on Kisqali.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note describes a patient who had a rash while on Kisqali and resumed the drug afterward, which suggests a treatment interruption for an adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2024,
+      "output_tokens": 532,
+      "reported_cost_usd": 0.00046597
+    },
+    "latency_s": 6.06,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

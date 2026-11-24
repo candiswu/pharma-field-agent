@@ -1,0 +1,99 @@
+{
+ "history_id": "H103",
+ "hcp": {
+  "hcp_id": "H103",
+  "hcp_name": "Dr. Hannah Kowalski",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S103",
+  "site_name": "Summit Breast Care"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H103-N01",
+   "date": "2026-02-02",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Hannah Kowalski and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Routine visit with Dr. Kowalski at Summit Breast Care. She uses adjuvant Kisqali for appropriate patients and had no questions today.",
+   "must_not_state": [
+    "a specific patient",
+    "prescribing numbers"
+   ]
+  },
+  {
+   "note_id": "H103-N02",
+   "date": "2026-03-11",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Hannah Kowalski and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Dr. Kowalski's coordinator called. The specialty pharmacy had called to set up a shipment for one patient and she wanted to know who to contact about delivery timing; rep said they would connect her with the access contact. Before hanging up she added that a different patient told the office she stopped taking her Kisqali a couple of weeks ago. The coordinator did not know why, and said Dr. Kowalski will see that patient next month.",
+   "must_not_state": [
+    "the reason she stopped",
+    "side effects",
+    "the drug caused it",
+    "cost was the reason",
+    "patient name",
+    "patient age",
+    "Dr. Kowalski said it",
+    "rep gave advice"
+   ]
+  },
+  {
+   "note_id": "H103-N03",
+   "date": "2026-04-22",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Hannah Kowalski and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Kowalski. She asked for a few printed copies of the prescribing information for the clinic; rep said they would bring them.",
+   "must_not_state": [
+    "the patient who stopped",
+    "the reason she stopped",
+    "rep delivered copies"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H103-E01",
+   "date": "2026-03-12",
+   "related_note_id": "H103-N02",
+   "content": "Rep recorded that an introduction to the access contact was submitted for the coordinator's question about specialty-pharmacy delivery timing."
+  }
+ ]
+}

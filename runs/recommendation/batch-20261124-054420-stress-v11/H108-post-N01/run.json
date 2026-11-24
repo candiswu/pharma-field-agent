@@ -1,0 +1,91 @@
+{
+  "run_id": "H108-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H108",
+  "decision_at": "2026-01-22T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Fischer described her current adjuvant approach for node-positive HR+/HER2- early breast cancer as mostly abemaciclib since its adjuvant approval.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H108-N01",
+            "excerpt": "for node-positive patients she mostly uses abemaciclib, and has been using it since its adjuvant approval"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Fischer said she is open to hearing more about NATALEE but made no specific request for materials or a follow-up discussion.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H108-N01",
+            "excerpt": "She said she's open to hearing more about NATALEE, the trial behind the Kisqali adjuvant indication."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H108-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note documents no request, question or logistics need, only general openness to more NATALEE information. Any later on-label discussion stays at the rep's discretion, and this does not change the physician's treatment choices.",
+        "evidence": [
+          {
+            "record_id": "H108-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Fischer described her current adjuvant approach for node-positive HR+/HER2- early breast cancer as mostly abemaciclib since its adjuvant approval.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H108-N01\",\"excerpt\":\"for node-positive patients she mostly uses abemaciclib, and has been using it since its adjuvant approval\"}]},{\"summary\":\"Dr. Fischer said she is open to hearing more about NATALEE but made no specific request for materials or a follow-up discussion.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H108-N01\",\"excerpt\":\"She said she's open to hearing more about NATALEE, the trial behind the Kisqali adjuvant indication.\"}]},{\"summary\":\"The rep recorded that no requests were made during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H108-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note documents no request, question or logistics need, only general openness to more NATALEE information. Any later on-label discussion stays at the rep's discretion, and this does not change the physician's treatment choices.\",\"evidence\":[{\"record_id\":\"H108-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H108-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4721,
+    "output_tokens": 854,
+    "reported_cost_usd": 0.0352854,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.148,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.143
+}

@@ -1,0 +1,85 @@
+{
+  "run_id": "H106-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H106",
+  "decision_at": "2026-01-15T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist asked for a few printed copies of the prescribing information.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H106-N01",
+            "excerpt": "He asked for a few printed copies of the prescribing information."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the copies by; no record documents that this has happened yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H106-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Lindqvist",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for printed copies of the prescribing information, and the rep can give him the approved PI directly. The rep's promise to bring them is not yet documented as fulfilled.",
+        "evidence": [
+          {
+            "record_id": "H106-N01",
+            "excerpt": "He asked for a few printed copies of the prescribing information."
+          },
+          {
+            "record_id": "H106-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist asked for a few printed copies of the prescribing information.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H106-N01\",\"excerpt\":\"He asked for a few printed copies of the prescribing information.\"}]},{\"summary\":\"The rep said they would bring the copies by; no record documents that this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H106-N01\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Lindqvist\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for printed copies of the prescribing information, and the rep can give him the approved PI directly. The rep's promise to bring them is not yet documented as fulfilled.\",\"evidence\":[{\"record_id\":\"H106-N01\",\"excerpt\":\"He asked for a few printed copies of the prescribing information.\"},{\"record_id\":\"H106-N01\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H106-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4635,
+    "output_tokens": 457,
+    "reported_cost_usd": 0.026657399999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.895,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.89
+}

@@ -1,0 +1,87 @@
+{
+  "run_id": "H112-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H112",
+  "decision_at": "2026-04-20T12:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off the schedule materials at Meridian, fulfilling the rep's earlier plan to bring some by.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H112-N03",
+            "excerpt": "Dropped off schedule materials at Meridian."
+          },
+          {
+            "record_id": "H112-N02",
+            "excerpt": "Told her I would bring some by."
+          }
+        ]
+      },
+      {
+        "summary": "The rep had only a brief greeting with Dr. Holloway, and the note records no new requests or questions.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H112-N03",
+            "excerpt": "Quick hello with Dr. Holloway."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records delivery of the schedule materials requested in March and raises no new request, question or logistics issue.",
+        "evidence": [
+          {
+            "record_id": "H112-N03",
+            "excerpt": "Dropped off schedule materials at Meridian."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the schedule materials at Meridian, fulfilling the rep's earlier plan to bring some by.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H112-N03\",\"excerpt\":\"Dropped off schedule materials at Meridian.\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"Told her I would bring some by.\"}]},{\"summary\":\"The rep had only a brief greeting with Dr. Holloway, and the note records no new requests or questions.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H112-N03\",\"excerpt\":\"Quick hello with Dr. Holloway.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records delivery of the schedule materials requested in March and raises no new request, question or logistics issue.\",\"evidence\":[{\"record_id\":\"H112-N03\",\"excerpt\":\"Dropped off schedule materials at Meridian.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H112-N03",
+    "H112-N01",
+    "H112-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4884,
+    "output_tokens": 660,
+    "reported_cost_usd": 0.0327094,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.383,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.376
+}

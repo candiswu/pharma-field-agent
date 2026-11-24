@@ -1,0 +1,83 @@
+{
+  "run_id": "H107-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H107",
+  "decision_at": "2026-03-23T14:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Odum asked whether the adjuvant indication covers node-negative disease.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H107-N02",
+            "excerpt": "She asked whether the adjuvant indication covers node-negative disease."
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the indication with her as labeled, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H107-N02",
+            "excerpt": "Reviewed the indication with her as labeled: high-risk stage II/III."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep addressed the indication question with the labeled indication, and the note records no request for more information or a written answer. If Dr. Odum later asks for more scientific detail, that would go to medical information or an MSL.",
+        "evidence": [
+          {
+            "record_id": "H107-N02",
+            "excerpt": "Reviewed the indication with her as labeled: high-risk stage II/III."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Odum asked whether the adjuvant indication covers node-negative disease.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H107-N02\",\"excerpt\":\"She asked whether the adjuvant indication covers node-negative disease.\"}]},{\"summary\":\"The rep reviewed the indication with her as labeled, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H107-N02\",\"excerpt\":\"Reviewed the indication with her as labeled: high-risk stage II/III.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep addressed the indication question with the labeled indication, and the note records no request for more information or a written answer. If Dr. Odum later asks for more scientific detail, that would go to medical information or an MSL.\",\"evidence\":[{\"record_id\":\"H107-N02\",\"excerpt\":\"Reviewed the indication with her as labeled: high-risk stage II/III.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H107-N02",
+    "H107-N01",
+    "H107-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4879,
+    "output_tokens": 732,
+    "reported_cost_usd": 0.0341094,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.396,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.393
+}

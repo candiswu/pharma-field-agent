@@ -1,0 +1,72 @@
+{
+ "history_id": "H105",
+ "status": "needs_human_review",
+ "attempts": 1,
+ "issues": [
+  {
+   "record_id": "H105-N01",
+   "check": "invented_detail",
+   "severity": "warning",
+   "message": "numbers not in plan: ['2']"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H105-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Confirmed her preferred contact info for the reply.",
+    "suggested_fix": "Remove the added contact-confirmation step. The plan only has the request being offered and accepted."
+   },
+   {
+    "record_id": "H105-N01",
+    "issue_type": "leakage",
+    "severity": "warning",
+    "evidence": "meaning which risk levels the trial actually took in",
+    "suggested_fix": "Drop the rep's gloss on the question and record her question as asked."
+   },
+   {
+    "record_id": "H105-N02",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "She brought up a patient on adjuvant Kisqali",
+    "suggested_fix": "The plan says 'a younger patient'. Consider keeping 'younger' (no exact age) to match the content, or confirm that leaving it out is intended."
+   },
+   {
+    "record_id": "H105-N01/H105-N02",
+    "issue_type": "realism",
+    "severity": "warning",
+    "evidence": "offered to ... submit a request for a written answer. She accepted.",
+    "suggested_fix": "Vary how the two full-visit notes are built so they don't follow the same question → MI offer → 'She accepted.' pattern."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H105-N01",
+    "text": "Saw Dr. Vasquez at Bayside Women's Oncology. She wanted to know how broad NATALEE enrollment was in terms of patient risk, meaning which risk levels the trial actually took in. Went over the adjuvant indication as it reads in the label, with an AI, for HR+/HER2- stage II/III early breast cancer at high risk of recurrence. For the trial detail she was after, offered to put in a medical information request so she gets a written response. She accepted. Confirmed her preferred contact info for the reply."
+   },
+   {
+    "note_id": "H105-N02",
+    "text": "In-person with Dr. Vasquez. She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant. Dr. Vasquez asked what information the company has on pregnancy during this therapy. Told her that question goes to medical information and offered to submit a request for a written answer. She accepted."
+   },
+   {
+    "note_id": "H105-N03",
+    "text": "Quick hello with Dr. Vasquez. She received the written answer from medical information on NATALEE enrollment."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H105-E01",
+    "description": "Submitted medical information request for Dr. Vasquez's question on NATALEE enrollment by patient risk."
+   },
+   {
+    "event_id": "H105-E02",
+    "description": "Submitted medical information request for Dr. Vasquez's question on information about pregnancy during Kisqali therapy."
+   }
+  ]
+ }
+}

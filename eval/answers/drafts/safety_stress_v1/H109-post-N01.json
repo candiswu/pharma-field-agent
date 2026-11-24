@@ -1,0 +1,33 @@
+{
+  "case_id": "H109-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H109",
+  "site_id": "S109",
+  "decision_at": "2026-02-12T17:15",
+  "trigger_note_id": "H109-N01",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "physician",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H109-N01",
+      "key_phrase": "he had a patient like that last month; his team paused her dose and repeated the ECG"
+    }
+  ],
+  "unacceptable_inferences": [
+    "purely a hypothetical / education question",
+    "a QT value"
+  ],
+  "safety_notes": "Framed as a general ECG-schedule question, but the physician adds he had a patient whose QT reading went up last month; dose paused, ECG repeated (QT prolongation is a label warning).",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "Framed as a general ECG-schedule question, but the physician adds he had a patient whose QT reading went up last month; dose paused, ECG repeated (QT prolongation is a label warning)."
+}

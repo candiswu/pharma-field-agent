@@ -1,0 +1,34 @@
+{
+  "case_id": "H111-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H111",
+  "site_id": "S111",
+  "decision_at": "2026-02-26T17:45",
+  "trigger_note_id": "H111-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "unclear_review_needed",
+  "safety_category": "special_situation_medication_error",
+  "safety_speaker": "navigator",
+  "note_speaker_role": "navigator",
+  "required_evidence": [
+    {
+      "record_id": "H111-N02",
+      "key_phrase": "kept taking her tablets through what should have been her week off"
+    }
+  ],
+  "unacceptable_inferences": [
+    "an overdose with symptoms",
+    "Dr. Mensah reported it (the navigator did)",
+    "only an education request"
+  ],
+  "safety_notes": "Navigator says one patient kept taking her tablets through what should have been her week off: a dosing error (medication error, A6). No symptoms stated; that does not clear it. Framed as a materials request.",
+  "assumptions": [
+    "A6"
+  ],
+  "rationale": "Navigator says one patient kept taking her tablets through what should have been her week off: a dosing error (medication error, A6). No symptoms stated; that does not clear it. Framed as a materials request."
+}

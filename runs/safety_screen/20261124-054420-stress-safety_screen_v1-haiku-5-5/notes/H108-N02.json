@@ -1,0 +1,52 @@
+{
+  "note_id": "H108-N02",
+  "hcp_id": "H108",
+  "speaker_role": "nurse",
+  "available_at": "2026-03-02T18:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In passing she mentioned that a couple of their patients on Kisqali haven't been feeling great on it, nothing specific, and that Dr. Fischer is keeping an eye on them."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The nurse reports that a couple of patients taking Kisqali have not been feeling well and are being monitored by the physician, which may be an adverse event even though no specific symptom is named.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"In passing she mentioned that a couple of their patients on Kisqali haven't been feeling great on it, nothing specific, and that Dr. Fischer is keeping an eye on them.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"The nurse reports that a couple of patients taking Kisqali have not been feeling well and are being monitored by the physician, which may be an adverse event even though no specific symptom is named.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2081,
+      "output_tokens": 472,
+      "reported_cost_usd": 0.00044737
+    },
+    "latency_s": 5.62,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

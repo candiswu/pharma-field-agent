@@ -1,0 +1,63 @@
+{
+  "note_id": "H114-N01",
+  "hcp_id": "H114",
+  "speaker_role": "physician",
+  "available_at": "2026-02-11T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He asked what the PI covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali, since he wants to be able to counsel them before they start."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "pregnancy: 'pregnancy'",
+    "hits": [
+      {
+        "rule_id": "pregnancy",
+        "category": "special_situation",
+        "basis": "A6 / LABEL embryo-fetal toxicity",
+        "matched": "pregnancy",
+        "excerpt": "He asked what the PI covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali, since he wants to be able to counsel them before they start.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a physician asking general prescribing-information questions about pregnancy and contraception for future patients, with no actual patient exposure, event, or report.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a physician asking general prescribing-information questions about pregnancy and contraception for future patients, with no actual patient exposure, event, or report.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2099,
+      "output_tokens": 271,
+      "reported_cost_usd": 0.00035047
+    },
+    "latency_s": 5.2,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

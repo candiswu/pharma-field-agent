@@ -1,0 +1,88 @@
+{
+  "run_id": "H104-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H104",
+  "decision_at": "2026-01-27T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Achebe asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali, and how other offices typically time those early checks.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H104-N01",
+            "excerpt": "He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali"
+          },
+          {
+            "record_id": "H104-N01",
+            "excerpt": "He wanted to know how other offices typically handle the timing of those checks early on."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed him to the PI monitoring sections and the QT prolongation and hepatobiliary warnings; the note does not show that his practical workflow question was fully addressed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H104-N01",
+            "excerpt": "Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings, and showed him where each sits in the document."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "His question is about the practical workflow for fitting label-described ECG and LFT monitoring visits into early cycles, which goes beyond showing where the PI sections are. Offer a clinical educator follow-up limited to monitoring-visit workflow as the label describes; any patient-specific or clinical questions stay with the prescriber or medical information.",
+        "evidence": [
+          {
+            "record_id": "H104-N01",
+            "excerpt": "He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Achebe asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali, and how other offices typically time those early checks.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H104-N01\",\"excerpt\":\"He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali\"},{\"record_id\":\"H104-N01\",\"excerpt\":\"He wanted to know how other offices typically handle the timing of those checks early on.\"}]},{\"summary\":\"The rep pointed him to the PI monitoring sections and the QT prolongation and hepatobiliary warnings; the note does not show that his practical workflow question was fully addressed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H104-N01\",\"excerpt\":\"Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings, and showed him where each sits in the document.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"His question is about the practical workflow for fitting label-described ECG and LFT monitoring visits into early cycles, which goes beyond showing where the PI sections are. Offer a clinical educator follow-up limited to monitoring-visit workflow as the label describes; any patient-specific or clinical questions stay with the prescriber or medical information.\",\"evidence\":[{\"record_id\":\"H104-N01\",\"excerpt\":\"He asked how practices usually fit the ECG and liver function test visits into the first cycles of adjuvant Kisqali\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H104-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4710,
+    "output_tokens": 946,
+    "reported_cost_usd": 0.0370374,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.814,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.81
+}

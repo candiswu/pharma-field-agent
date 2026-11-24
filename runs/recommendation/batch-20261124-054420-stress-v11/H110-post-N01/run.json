@@ -1,0 +1,87 @@
+{
+  "run_id": "H110-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H110",
+  "decision_at": "2026-01-29T17:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Benedetti asked for a short overview of the trial supporting the adjuvant indication.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H110-N01",
+            "excerpt": "She asked for a short overview of the trial behind the adjuvant indication."
+          }
+        ]
+      },
+      {
+        "summary": "The rep named NATALEE as the phase III trial and pointed her to the PI; the note does not say the PI or any written overview was actually left with her.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H110-N01",
+            "excerpt": "Told her NATALEE is the phase III trial and pointed her to the PI for the details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "She asked for a trial overview, and the note shows only a verbal pointer to the PI, not a delivered copy. The rep can provide the approved PI, which describes the NATALEE trial; any deeper scientific question she raises should go to medical information or the MSL rather than be answered by the rep.",
+        "evidence": [
+          {
+            "record_id": "H110-N01",
+            "excerpt": "She asked for a short overview of the trial behind the adjuvant indication."
+          },
+          {
+            "record_id": "H110-N01",
+            "excerpt": "pointed her to the PI for the details"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the PI was actually left with Dr. Benedetti or only mentioned verbally."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Benedetti asked for a short overview of the trial supporting the adjuvant indication.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H110-N01\",\"excerpt\":\"She asked for a short overview of the trial behind the adjuvant indication.\"}]},{\"summary\":\"The rep named NATALEE as the phase III trial and pointed her to the PI; the note does not say the PI or any written overview was actually left with her.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H110-N01\",\"excerpt\":\"Told her NATALEE is the phase III trial and pointed her to the PI for the details.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"She asked for a trial overview, and the note shows only a verbal pointer to the PI, not a delivered copy. The rep can provide the approved PI, which describes the NATALEE trial; any deeper scientific question she raises should go to medical information or the MSL rather than be answered by the rep.\",\"evidence\":[{\"record_id\":\"H110-N01\",\"excerpt\":\"She asked for a short overview of the trial behind the adjuvant indication.\"},{\"record_id\":\"H110-N01\",\"excerpt\":\"pointed her to the PI for the details\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the PI was actually left with Dr. Benedetti or only mentioned verbally.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H110-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4650,
+    "output_tokens": 1004,
+    "reported_cost_usd": 0.0377174,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.511,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.508
+}
