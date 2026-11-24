@@ -1,0 +1,60 @@
+{
+  "run_id": "H011-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H011",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 2 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H011-N03",
+        "excerpt": "Stopped by Willow Creek and dropped off the printed PI copies Dr."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N02",
+          "excerpt": "Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 2 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H011-N03\", \"excerpt\": \"Stopped by Willow Creek and dropped off the printed PI copies Dr.\"}], \"outstanding_items\": [], \"discussion_objectives\": [], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H011-N02\", \"excerpt\": \"Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N01",
+    "H011-N02",
+    "H011-N03",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}
