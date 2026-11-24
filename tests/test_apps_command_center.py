@@ -276,3 +276,14 @@ def test_lineage_page_shows_rn_as_source():
     text = _text(at)
     assert "S039:" in text and "cited as `RN1-11`" in text
     assert "not yet in the source register" not in text
+
+
+def test_safety_queue_skips_test_bench_runs():
+    """Stress-set notes are a test bench: scored, never shown as drug-safety queue items."""
+    assert not any(
+        d.get("_split") in cc_data.TEST_BENCH_SPLITS for d in cc_data.screen_notes().values()
+    )
+    assert not any(
+        n.startswith("H1") and n[1:4].isdigit() and int(n[1:4]) >= 101
+        for n in cc_data.screen_notes()
+    )
