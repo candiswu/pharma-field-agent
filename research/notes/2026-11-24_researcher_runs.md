@@ -43,3 +43,19 @@ Open for mentor: territory size/calls per day; deciles/quota/IC; SP network Jan�
 11 Veeva Vault CRM AI agents Dec 2025: Pre-call Agent, Voice Agent (dictation→draft call report, user reviews), Free Text Agent (compliance flags), Content Agent https://vaultcrmhelp.veeva.com/doc/Content/CRM_topics/VeevaAI/VoiceAgent/VoiceAgentCreateCall.htm ; https://www.marketscreener.com/news/veeva-systems-announces-the-availability-of-veeva-ai-agents-for-vault-crm-and-promomats-ce7d51dedd80f52c . IQVIA NBA + Field Force Agent (call prep from CRM+notes) https://iqvia.com/-/media/iqvia/pdfs/library/fact-sheets/nba_fact_sheet_final1_2025.pdf . PharmaForceIQ acquired Aktana 2026-01-07.
 12 Veeva Pulse 1Q24: access pulling back; ~half of HCPs limit to <=3 companies; oncology among most restrictive https://www.veeva.com/wp-content/uploads/2024/05/Veeva-Pulse-Report-Top-Insights-1Q24.pdf ; 65% of oncologists moderate-severe limits (ZS via Pharm Commerce) https://pharmaceuticalcommerce.com/view/almost-half-of-all-prescribers-have-restrictions-on-pharma-rep-access . "Prefer fewer, relevant" NOT supported.
 13 McKinsey: GenAI $60–110B/yr pharma & medtech (snippet) https://www.mckinsey.com/industries/life-sciences/our-insights/generative-ai-in-the-pharmaceutical-industry-moving-from-hype-to-reality
+
+## Citation key map (RN → source register)
+Data-spine rules (config/*_rules.yaml) cite these notes as `RN1-<row>` (data-sources report) and `RN2-<item>` (business-claims report).
+
+| Key | Source ID |
+|---|---|
+| RN1-3 | S034 |
+| RN1-7 | S037 |
+| RN1-11 | S039 (Aetna; version for Jan–Jun 2026 unconfirmed) |
+| RN1-12 | S057 |
+| RN1-14 | S030 |
+| RN1-17 | S055 |
+| RN1-18 | S058 (illustrative only) and S056 |
+| RN2-5 | S041 |
+| RN2-7 | S045 |
+| RN2-12 | S043, S044 |
