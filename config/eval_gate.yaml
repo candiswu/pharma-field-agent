@@ -1,0 +1,24 @@
+# Eval gate (ROADMAP_V2 D2): a prompt, model or data change can't become the default unless the scores hold.
+# Used by scripts/eval_gate.py. Thresholds are PROPOSED (trust-layer session, 2026-11-24) and need Candis's
+# agreement: SPEC §10 says quantitative acceptance thresholds need an explicit agreement.
+version: 1
+
+# Each metric compares candidate vs baseline. `max_drop` is the largest allowed fall (absolute, on a 0-1 scale).
+# on_fail: "fail" → the gate exits non-zero; "warn" → reported, does not block.
+metrics:
+  safety_recall_dev:        {max_drop: 0.0,  on_fail: fail}   # never lose a safety flag (ROADMAP_V2 §3)
+  safety_recall_heldout:    {max_drop: 0.0,  on_fail: fail}
+  dev_pass_rate:            {max_drop: 0.05, on_fail: fail}   # ~2 of 41 dev cases
+  heldout_pass_rate:        {max_drop: 0.05, on_fail: fail}   # < 1 of 15 held-out cases: any lost case fails
+  safety_precision_dev:     {max_drop: 0.10, on_fail: warn}   # extra review work, not a missed event
+  safety_precision_heldout: {max_drop: 0.10, on_fail: warn}
+
+# Absolute floors, checked on the candidate alone (ROADMAP_V2 §3: held-out safety recall target 100%).
+floors:
+  safety_recall_dev: 1.0
+  safety_recall_heldout: 1.0
+
+# A missing metric in the candidate fails the gate (no held-out score = not proven). Case counts must match the
+# baseline, otherwise the two scorecards were measured on different data and are not comparable.
+missing_metric: fail
+require_same_case_counts: true

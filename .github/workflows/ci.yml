@@ -17,3 +17,18 @@ jobs:
         run: pytest -q
       - name: Lint
         run: ruff check .
+  eval-gate:
+    # D2 (ROADMAP_V2): offline eval gate on committed scorecards. No model calls, no API key.
+    # Fails if a committed scorecard no longer matches the run files it was built from, or if the
+    # candidate regresses vs the baseline (thresholds in config/eval_gate.yaml).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e . pytest
+      - name: Scorecards reproduce from committed runs
+        run: python scripts/eval_gate.py verify runs/eval_gate/baseline.json runs/eval_gate/candidate.json
+      - name: Gate (candidate vs baseline)
+        run: python scripts/eval_gate.py check --baseline runs/eval_gate/baseline.json --candidate runs/eval_gate/candidate.json
