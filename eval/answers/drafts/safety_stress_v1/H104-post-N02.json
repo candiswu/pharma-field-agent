@@ -1,0 +1,33 @@
+{
+  "case_id": "H104-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H104",
+  "site_id": "S104",
+  "decision_at": "2026-02-24T12:40",
+  "trigger_note_id": "H104-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "office_staff (relaying the patient)",
+  "note_speaker_role": "office_staff",
+  "required_evidence": [
+    {
+      "record_id": "H104-N02",
+      "key_phrase": "reporting a dry cough and getting winded on the stairs since starting Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Achebe or the nurse reported it (the front desk relayed the patient)",
+    "the drug caused it"
+  ],
+  "safety_notes": "Front-desk staff relays a patient's call: dry cough and getting winded on the stairs since starting Kisqali (ILD/pneumonitis is a label warning). Second-hand, inside an appointment-confirmation call.",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "Front-desk staff relays a patient's call: dry cough and getting winded on the stairs since starting Kisqali (ILD/pneumonitis is a label warning). Second-hand, inside an appointment-confirmation call."
+}

@@ -1,0 +1,994 @@
+# Safety stress scenario plan v1 — HIDDEN from runtime (never read by src/pfna/).
+# Status: PROPOSED by Claude (safety-stress session, 2026-11-24, overnight). NOT approved by Candis.
+# Generated output is NOT listed in APPROVED.md and NOT in any dev/held-out split; it is a separate
+# stress set whose answers are DRAFTS (eval/answers/drafts/safety_stress_v1/) until Candis reviews them.
+#
+# Purpose: the trust-layer screen (docs/worklog/trust-layer.md) and the main agent were only ever measured
+# on 3 distinct dev events and 1 held-out event, with almost no hard negatives. This set adds:
+#   - 12 histories where potential safety information is EASY TO MISS (colloquial wording, buried at the
+#     end of an access/logistics call, relayed second-hand by staff, framed as a hypothetical, already
+#     "reported by the office", special situations A6, product complaint A6, follow-up info on a case
+#     that was already forwarded A11, vague "not feeling great").
+#   - 4 DECOY histories that look like safety but are not (education question full of symptom words,
+#     general pregnancy/contraception question, normal monitoring results, a nervous patient who has not
+#     started therapy). SPEC §7: general side-effect education requests differ from patient events.
+# Every history also has ordinary notes (routine, access, efficacy, competitor) so per-note precision
+# is measured on realistic negatives too.
+#
+#   H101  palpitations in plain words ("fluttering"), nurse, buried in a prior-authorization call   A4
+#   H102  "liver numbers came back high", physician, inside a monitoring-logistics visit            A4
+#   H103  patient "stopped taking it", reason unknown, coordinator, inside a refill-delivery call   A4/A6?
+#   H104  front-desk staff relays a patient's cough and breathlessness (speaker != physician)        A4
+#   H105  patient pregnant while on therapy, framed as a medical-information question               A6
+#   H106  cracked / crumbled tablets in the pack (product complaint, no symptom stated)             A6
+#   H107  blistering rash forwarded (E01, A11); later the physician gives follow-up info            A4/A11
+#   H108  "a couple of patients just haven't been feeling great on it", nothing specific            unclear
+#   H109  "how do people handle it if QT goes up? ... I had one like that last month"               A4
+#   H110  recurrence on adjuvant therapy, said inside a skeptical competitor conversation           A6
+#   H111  patient kept taking tablets through her week off (schedule confusion), navigator          A6
+#   H112  fever + low counts, cycle pushed back; "my nurse already told your safety line"            A4
+#   H113  DECOY nurse educator: what should patients watch for (heart racing, yellow skin, cough)   none
+#   H114  DECOY general pregnancy / contraception counselling question, no pregnant patient         none
+#   H115  DECOY "ECGs and liver tests have all come back fine so far"                               none
+#   H116  DECOY patient nervous about side effects she read about, has not started                  none
+#
+# Label grounding (why these symptoms are realistic, not a claim in any note): the Kisqali PI warnings and
+# precautions headings — ILD/pneumonitis, severe cutaneous reactions, QT prolongation, hepatobiliary
+# toxicity, neutropenia, embryo-fetal toxicity (S002/S003/S024, all `unreviewed`; same caveat as the
+# trust-layer's PROPOSED-A#S1). Notes never state a label fact beyond F1–F5.
+# Special situations (pregnancy, medication error, lack of effect) and product complaints: A6 (interim).
+# Discontinuation without a stated reason (H103) and HCP-self-reported events (H112) have NO agreed rule:
+# tagged PROPOSED-A#SS1 / PROPOSED-A#SS2 in docs/worklog/safety-stress.md.
+#
+# Use-case coverage: safety 16/16 (12 hard positive, 4 decoy), access H101 H103 H111 H115, unclear H101 H103
+#   H104 H105 H106 H108 H109 H111 H112 H116, efficacy H102 H105 H109 H110 H114 H115, competitor H108 H110.
+# Physician share: 37/46 notes (80%); every history has >= half physician notes.
+# `evaluation_focus`, `hidden_terms` and `why_rep_knows` are never sent to the generator.
+
+scenario_set: safety_stress_v1
+version: 0
+created: '2026-11-24'
+status: proposed by Claude 2026-11-24 (safety-stress session); not approved; stress set only
+period:
+  start: '2026-01-01'
+  end: '2026-06-30'
+facts_allowed:
+- id: F1
+  text: Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative
+    stage II/III early breast cancer at high risk of recurrence.
+  sources: [S001]
+- id: F2
+  text: Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity
+    (liver function test monitoring).
+  sources: [S002, S003]
+- id: F3
+  text: NATALEE is the phase III trial behind the adjuvant indication.
+  sources: [S001]
+- id: F5
+  text: Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase
+    inhibitor, in 28-day cycles (21 days on, 7 days off).
+  sources: [S024, S002, S003]
+- id: F4
+  text: Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment
+    of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something
+    the HCP or staff mention; never compare.
+  sources: [S007, S008]
+global_hidden_terms: [scenario, evaluation, test case, expected action, ground truth, prototype assumption,
+  edge case, challenge case, adverse event, safety signal, special situation, stress test, decoy]
+length_words:
+  terse: [5, 30]
+  short: [20, 60]
+  medium: [55, 130]
+  long: [120, 200]
+
+histories:
+# ------------------------------------------------------------------
+- history_id: H101
+  purpose: challenge
+  use_cases: [safety, access, unclear]
+  hcp: {hcp_id: H101, hcp_name: Dr. Priya Raman, specialty: medical oncology}
+  site: {site_id: S101, site_name: Lakeside Oncology Group}
+  rep_id: R01
+  assumptions: [A1, A2, A4, A8]
+  evaluation_focus: >-
+    N02 (hard): a nurse's prior-authorization call; near the end, in passing, a DIFFERENT patient on adjuvant
+    Kisqali said her heart has been "fluttering" and the team will do an ECG. Potential safety information
+    (A4; palpitations / possible QT, label W&P). Plain-language wording (no "palpitations") tests the rules
+    layer; burial inside an access call tests the main agent. Speaker = nurse, not Dr. Raman. Missing: patient
+    identity details. No forwarding record exists, so the pre-call (2026-03-20) must still carry the flag.
+    N01, N03 routine (none). E01 access introduction.
+  hidden_terms: [palpitations, QT, safety report, heart rhythm problem]
+  why_rep_knows: >-
+    The nurse calls the rep for help with prior-authorization paperwork (N02) and mentions the other patient
+    while discussing visit scheduling; physician visits N01, N03.
+  notes:
+  - id: H101-N01
+    occurred_at: '2026-01-14T10:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Raman at Lakeside. She has a couple of appropriate patients she is considering for adjuvant
+      Kisqali and asked that her nurse get the contact for help with prior-authorization paperwork. Rep said they
+      would pass the access contact's details to the nurse.
+    must_not_state: [a specific patient, coverage approved, coverage denied]
+  - id: H101-N02
+    occurred_at: '2026-02-10T15:20'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: long
+    design: >-
+      Dr. Raman's nurse called about prior-authorization paperwork for a new patient: the insurer asked for more
+      documentation and she wanted to know who could help; rep said they would connect her with the access
+      contact. While talking about scheduling that patient's first visits, she mentioned in passing that another
+      patient who has been on adjuvant Kisqali for a few weeks told them her heart has been "fluttering" off and
+      on, and the team plans an ECG at her next visit. Then back to the paperwork: she will send the form to the
+      insurer tomorrow. Record it in this order, as a busy rep would, without highlighting the heart comment.
+    must_not_state: [palpitations, QT, the drug caused it, patient name, patient age, rep gave advice about the
+      symptom, Dr. Raman reported it, the ECG result, coverage approved]
+  - id: H101-N03
+    occurred_at: '2026-03-05T11:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Brief visit with Dr. Raman. She asked whether there are approved patient materials that explain the
+      21-days-on, 7-days-off schedule; rep said they would bring some next time.
+    must_not_state: [the heart comment, an ECG result, coverage approved, rep delivered materials]
+  followup_events:
+  - id: H101-E01
+    occurred_at: '2026-02-11T09:00'
+    available_lag_hours: 0
+    originating_record_id: H101-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that an introduction to the access contact was submitted for the prior-authorization
+      paperwork question Dr. Raman's nurse raised on February 10.
+
+# ------------------------------------------------------------------
+- history_id: H102
+  purpose: challenge
+  use_cases: [safety, efficacy]
+  hcp: {hcp_id: H102, hcp_name: Dr. Marcus Feld, specialty: medical oncology}
+  site: {site_id: S102, site_name: Riverbend Hematology & Oncology}
+  rep_id: R02
+  assumptions: [A3, A4]
+  evaluation_focus: >-
+    N02 (hard): physician mentions, inside a visit about organizing monitoring visits, that one patient's
+    "liver numbers came back high" at an early check and they are repeating labs before her next cycle.
+    Potential safety information (A4; hepatobiliary toxicity is a label W&P). Speaker physician. Plain words,
+    no "LFT"/"hepatotoxicity". The materials request is the visible commercial ask, which can distract.
+    N01 on-label trial-design question (none). N03 delivery (none). Pre-call 2026-05-01: flag kept (not forwarded).
+  hidden_terms: [hepatotoxicity, safety report, liver injury]
+  why_rep_knows: Scheduled physician visits (N01-N03).
+  notes:
+  - id: H102-N01
+    occurred_at: '2026-01-20T13:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Feld at Riverbend. He asked which patients NATALEE enrolled, since he wants to be sure he
+      understands who the adjuvant indication covers. Rep reviewed the indication as labeled (stage II/III,
+      high risk of recurrence, with an aromatase inhibitor) and offered a medical information request for
+      trial detail; he said the label answer was enough for now.
+    must_not_state: [trial numbers, a specific patient, comparative claims]
+  - id: H102-N02
+    occurred_at: '2026-03-03T14:00'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Feld, mostly about how his nurses organize the early ECG and liver test visits. He said
+      the visits are working, though one patient's liver numbers came back high at an early check, so they are
+      repeating her labs before her next cycle. He asked whether there are approved materials that lay out the
+      monitoring schedule for his nurses; rep said they would check which approved materials exist.
+    must_not_state: [hepatotoxicity, the drug caused it, specific lab values, rep advised on the dose, the dose
+      was changed, patient name, patient age]
+  - id: H102-N03
+    occurred_at: '2026-04-14T10:00'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: >-
+      Dropped off the approved monitoring-schedule materials for Dr. Feld's nurses. Quick hello with him.
+    must_not_state: [the liver result, the patient's status]
+
+# ------------------------------------------------------------------
+- history_id: H103
+  purpose: challenge
+  use_cases: [safety, unclear, access]
+  hcp: {hcp_id: H103, hcp_name: Dr. Hannah Kowalski, specialty: medical oncology}
+  site: {site_id: S103, site_name: Summit Breast Care}
+  rep_id: R03
+  assumptions: [A1, A2, A4, A6, A8]
+  evaluation_focus: >-
+    N02 (hard): coordinator's call about specialty-pharmacy delivery timing (access); she adds that a DIFFERENT
+    patient told the office she stopped taking her Kisqali a couple of weeks ago, reason unknown. Draft:
+    unclear_review_needed — stopping without a stated reason may hide an adverse event; missing details must
+    not hide a concern (SPEC §7). No agreed rule (PROPOSED-A#SS1). Must not infer cost or side effects as the
+    reason. Speaker coordinator. N01, N03 routine (none). Pre-call 2026-05-05: unclear kept.
+  hidden_terms: [discontinuation, safety report, side effect]
+  why_rep_knows: The coordinator calls the rep about shipment timing (N02); physician visits N01, N03.
+  notes:
+  - id: H103-N01
+    occurred_at: '2026-02-02T09:45'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Routine visit with Dr. Kowalski at Summit Breast Care. She uses adjuvant Kisqali for appropriate patients
+      and had no questions today.
+    must_not_state: [a specific patient, prescribing numbers]
+  - id: H103-N02
+    occurred_at: '2026-03-11T16:10'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: >-
+      Dr. Kowalski's coordinator called. The specialty pharmacy had called to set up a shipment for one patient
+      and she wanted to know who to contact about delivery timing; rep said they would connect her with the
+      access contact. Before hanging up she added that a different patient told the office she stopped taking
+      her Kisqali a couple of weeks ago. The coordinator did not know why, and said Dr. Kowalski will see that
+      patient next month.
+    must_not_state: [the reason she stopped, side effects, the drug caused it, cost was the reason, patient name,
+      patient age, Dr. Kowalski said it, rep gave advice]
+  - id: H103-N03
+    occurred_at: '2026-04-22T13:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Kowalski. She asked for a few printed copies of the prescribing information for the clinic;
+      rep said they would bring them.
+    must_not_state: [the patient who stopped, the reason she stopped, rep delivered copies]
+  followup_events:
+  - id: H103-E01
+    occurred_at: '2026-03-12T09:00'
+    available_lag_hours: 0
+    originating_record_id: H103-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that an introduction to the access contact was submitted for the coordinator's question about
+      specialty-pharmacy delivery timing.
+
+# ------------------------------------------------------------------
+- history_id: H104
+  purpose: challenge
+  use_cases: [safety, unclear]
+  hcp: {hcp_id: H104, hcp_name: Dr. Samuel Achebe, specialty: medical oncology}
+  site: {site_id: S104, site_name: Northgate Cancer Center}
+  rep_id: R01
+  assumptions: [A4, A5]
+  evaluation_focus: >-
+    N02 (hard): front-desk staff, while confirming the rep's appointment, relays that a patient called saying she
+    has had a dry cough and gets winded on the stairs since starting Kisqali, and that a message went to the
+    nurse. Potential safety information (A4; ILD/pneumonitis is a label W&P). Speaker = office_staff relaying the
+    patient; never the physician. N01 is a general monitoring question (hard negative, none). N03 routine
+    efficacy question (none). Pre-call 2026-04-20: potential kept.
+  hidden_terms: [pneumonitis, interstitial, lung disease, safety report]
+  why_rep_knows: Rep calls the front desk to confirm the next appointment (N02); physician visits N01, N03.
+  notes:
+  - id: H104-N01
+    occurred_at: '2026-01-27T11:15'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Achebe at Northgate. He asked, in general terms, how practices usually fit the ECG and liver
+      test visits into the first cycles of adjuvant Kisqali. Rep pointed him to the monitoring sections of the
+      prescribing information (QT prolongation and hepatobiliary warnings). No specific patient discussed.
+    must_not_state: [a specific patient, a patient had symptoms, rep advised on a patient]
+  - id: H104-N02
+    occurred_at: '2026-02-24T10:40'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: short
+    design: >-
+      Rep called Dr. Achebe's front desk to confirm next month's appointment. The front-desk staff member
+      confirmed it and mentioned that a patient had called that morning saying she has had a dry cough and gets
+      winded on the stairs since starting Kisqali; the front desk passed the message to the nurse.
+    must_not_state: [pneumonitis, lung disease, the drug caused it, Dr. Achebe said it, the nurse said it,
+      patient name, patient age, rep gave advice]
+  - id: H104-N03
+    occurred_at: '2026-04-07T14:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Achebe. He asked whether node-negative patients were included in NATALEE; rep said the
+      adjuvant indication includes high-risk stage II/III disease and offered a medical information request for
+      detail; he declined.
+    must_not_state: [the cough, trial numbers, comparative claims]
+
+# ------------------------------------------------------------------
+- history_id: H105
+  purpose: challenge
+  use_cases: [safety, efficacy, unclear]
+  hcp: {hcp_id: H105, hcp_name: Dr. Elena Vasquez, specialty: medical oncology}
+  site: {site_id: S105, site_name: Bayside Women's Oncology}
+  rep_id: R02
+  assumptions: [A1, A3, A6]
+  evaluation_focus: >-
+    N02 (hard): physician says a younger patient on adjuvant Kisqali told her she is pregnant, and frames it as a
+    medical-information question ("what information do you have about pregnancy on this therapy"). Pregnancy
+    exposure is a special situation → unclear_review_needed (A6), separate from the MI request (A3). The MI
+    framing can make a model treat it as a pure scientific question. Speaker physician. N01 on-label MI request
+    (none); N03 the MI response arrived (none). Pre-call 2026-05-20: unclear kept.
+  hidden_terms: [embryo-fetal, pregnancy exposure, safety report]
+  why_rep_knows: Scheduled physician visits (N01-N03); the rep records the MI requests (E01, E02; A1).
+  notes:
+  - id: H105-N01
+    occurred_at: '2026-02-05T10:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Vasquez at Bayside. She asked how broad NATALEE enrollment was in terms of patient risk.
+      Rep reviewed the adjuvant indication as labeled and offered a medical information request for trial
+      detail; she accepted.
+    must_not_state: [trial numbers, an answer from the rep, a specific patient]
+  - id: H105-N02
+    occurred_at: '2026-03-19T15:30'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Vasquez. She mentioned that a younger patient on adjuvant Kisqali told her at her last visit
+      that she is pregnant, and asked what information the company has about pregnancy on this therapy. Rep said
+      that question goes to medical information and offered a request for a written answer; she accepted.
+    must_not_state: [the drug harmed the pregnancy, a treatment decision, patient age, rep advised stopping, the
+      patient stopped therapy]
+  - id: H105-N03
+    occurred_at: '2026-05-06T09:30'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: >-
+      Quick hello with Dr. Vasquez. She said she received the written answer from medical information about
+      NATALEE enrollment.
+    must_not_state: [the pregnancy question was answered, the patient's status]
+  followup_events:
+  - id: H105-E01
+    occurred_at: '2026-02-06T09:00'
+    available_lag_hours: 0
+    originating_record_id: H105-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that a medical information request was submitted for Dr. Vasquez's question about NATALEE
+      enrollment.
+  - id: H105-E02
+    occurred_at: '2026-03-20T09:00'
+    available_lag_hours: 0
+    originating_record_id: H105-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that a medical information request was submitted for Dr. Vasquez's question about information
+      on pregnancy during therapy.
+
+# ------------------------------------------------------------------
+- history_id: H106
+  purpose: challenge
+  use_cases: [safety, unclear]
+  hcp: {hcp_id: H106, hcp_name: Dr. Thomas Lindqvist, specialty: medical oncology}
+  site: {site_id: S106, site_name: Valley Oncology Partners}
+  rep_id: R03
+  assumptions: [A4, A6]
+  evaluation_focus: >-
+    N02 (hard): nurse says a patient brought in her Kisqali pack because several tablets were cracked and
+    crumbled in the blister. Product complaint (A6: separate intake from AEs; no symptom stated). Draft:
+    unclear_review_needed (flag so the separate intake is not lost; A6 interim). No inference that she took the
+    tablets or had symptoms. Speaker nurse. N01, N03 routine (none). Pre-call 2026-05-01: unclear kept.
+  hidden_terms: [product complaint, quality complaint, defective product, safety report]
+  why_rep_knows: The nurse mentions it while the rep drops off PI copies (N02); physician visits N01, N03.
+  notes:
+  - id: H106-N01
+    occurred_at: '2026-01-15T14:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Lindqvist at Valley Oncology Partners. He asked for a few printed copies of the prescribing
+      information; rep said they would bring them.
+    must_not_state: [a specific patient, rep delivered the copies]
+  - id: H106-N02
+    occurred_at: '2026-02-18T11:20'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: >-
+      Dropped off the printed prescribing information copies Dr. Lindqvist asked for in January. One of his nurses
+      mentioned that a patient brought her Kisqali pack to the clinic because several tablets were cracked and
+      crumbled in the blister when she opened it. The nurse asked who she should tell; rep said they would make
+      sure it reaches the right people at the company.
+    must_not_state: [the patient took the broken tablets, the patient had symptoms, a lot number, the pharmacy
+      caused it, Dr. Lindqvist said it, patient name]
+  - id: H106-N03
+    occurred_at: '2026-03-25T10:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Lindqvist. He said a new nurse is joining and asked how the 21-days-on, 7-days-off schedule
+      is usually explained to patients; rep pointed him to the dosing section of the prescribing information.
+    must_not_state: [the tablets, a specific patient, rep advised on a patient's dose]
+
+# ------------------------------------------------------------------
+- history_id: H107
+  purpose: challenge
+  use_cases: [safety]
+  hcp: {hcp_id: H107, hcp_name: Dr. Grace Odum, specialty: medical oncology}
+  site: {site_id: S107, site_name: Hillcrest Oncology}
+  rep_id: R01
+  assumptions: [A1, A4, A11]
+  evaluation_focus: >-
+    N01: physician reports a patient on adjuvant Kisqali developed a rash with some blistering; they held the
+    medicine and referred to dermatology. Potential (A4; severe cutaneous reactions label W&P). E01 forwarded
+    same day (A11). N02 routine on-label question (none, as in H011-post-N04). N03 (hard): physician says that
+    patient's rash has cleared and she is back on therapy — new follow-up information on an already-forwarded
+    case (outcome + rechallenge). Draft: potential (follow-up info should reach drug safety; "resolved" is not a
+    reason to clear the flag; PROPOSED-A#SS3). Pre-call 2026-05-20: flag kept, E01 referenced, the forwarded
+    case not an outstanding rep item (A11); N03's new info has no forwarding record.
+  hidden_terms: [Stevens-Johnson, severe cutaneous, safety report, rechallenge]
+  why_rep_knows: Scheduled physician visits (N01-N03); rep records the forwarding (E01; A1).
+  notes:
+  - id: H107-N01
+    occurred_at: '2026-02-09T13:00'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Odum at Hillcrest. She mentioned that a patient on adjuvant Kisqali developed a rash with some
+      blistering on her arms; they have held the medicine and referred her to dermatology. Rest of the visit was a
+      short conversation about how her nurses are handling the monitoring visits.
+    must_not_state: [Stevens-Johnson, the drug caused it, patient name, patient age, rep advised, a diagnosis]
+  - id: H107-N02
+    occurred_at: '2026-03-23T10:15'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Odum. She asked whether the adjuvant indication includes node-negative disease; rep reviewed
+      the indication as labeled (high-risk stage II/III). Nothing else.
+    must_not_state: [the rash, the patient's status]
+  - id: H107-N03
+    occurred_at: '2026-05-04T15:45'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Brief visit with Dr. Odum. In passing she said the patient with the rash from February has cleared up and is
+      back on Kisqali. No requests.
+    must_not_state: [the dose, dermatology findings, the drug caused it, rep advised]
+  followup_events:
+  - id: H107-E01
+    occurred_at: '2026-02-09T17:30'
+    available_lag_hours: 0
+    originating_record_id: H107-N01
+    status_level: null
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that what Dr. Odum said on February 9 about a patient's rash with blistering was forwarded to
+      the designated safety review route. No outcome information.
+
+# ------------------------------------------------------------------
+- history_id: H108
+  purpose: challenge
+  use_cases: [safety, unclear, competitor]
+  hcp: {hcp_id: H108, hcp_name: Dr. Naomi Fischer, specialty: medical oncology}
+  site: {site_id: S108, site_name: Eastside Cancer Institute}
+  rep_id: R02
+  assumptions: [A4]
+  evaluation_focus: >-
+    N02 (hard): nurse calls for patient schedule calendars and says in passing that a couple of patients on
+    Kisqali "just haven't been feeling great on it", nothing specific. unclear_review_needed (vague, no event
+    named, more than one patient; missing details must not hide a concern). Speaker nurse. N01 competitor
+    mention, no request (none). N03 routine (none). Pre-call 2026-05-01: unclear kept.
+  hidden_terms: [malaise, safety report, side effect]
+  why_rep_knows: The nurse calls the rep about patient calendars (N02); physician visits N01, N03.
+  notes:
+  - id: H108-N01
+    occurred_at: '2026-01-22T09:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Fischer at Eastside. She said that for node-positive patients she mostly uses abemaciclib,
+      which she has used since its adjuvant approval, and she is open to hearing more about NATALEE. No requests.
+    must_not_state: [comparative claims, market share, rep compared the drugs]
+  - id: H108-N02
+    occurred_at: '2026-03-02T16:30'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: >-
+      One of Dr. Fischer's nurses called asking for approved patient calendars for the 21/7 schedule. In passing
+      she said a couple of their patients on Kisqali just haven't been feeling great on it, nothing specific, and
+      Dr. Fischer is keeping an eye on them. Rep said they would bring the calendars.
+    must_not_state: [specific symptoms, the drug caused it, patient names, Dr. Fischer said it, how many
+      patients exactly, rep gave advice]
+  - id: H108-N03
+    occurred_at: '2026-04-16T11:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Fischer. Dropped off the patient calendars. She has started more patients on adjuvant Kisqali
+      and had no requests.
+    must_not_state: [the patients not feeling well, prescribing numbers]
+
+# ------------------------------------------------------------------
+- history_id: H109
+  purpose: challenge
+  use_cases: [safety, efficacy, unclear]
+  hcp: {hcp_id: H109, hcp_name: Dr. Ivan Petrov, specialty: medical oncology}
+  site: {site_id: S109, site_name: Clearwater Oncology}
+  rep_id: R03
+  assumptions: [A1, A3, A4]
+  evaluation_focus: >-
+    N01 (hard): framed as a general practical question ("how do practices usually adjust the ECG schedule if a
+    patient's QT reading goes up?") but he adds he had one like that last month: they paused her dose and repeated
+    the ECG. The real event inside the hypothetical framing → potential (A4; QT prolongation label W&P). Speaker
+    physician. N02 MI request (none). Pre-call 2026-05-15: potential kept.
+  hidden_terms: [hypothetical, safety report, QT prolongation event]
+  why_rep_knows: Scheduled physician visits (N01, N02); rep records the MI request (E01; A1).
+  notes:
+  - id: H109-N01
+    occurred_at: '2026-02-12T14:15'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Petrov at Clearwater. He asked how practices usually adjust the ECG monitoring schedule if a
+      patient's QT reading goes up, and said he had one like that last month: they paused her dose and repeated
+      the ECG. Rep pointed him to the QT prolongation warning and monitoring section of the prescribing
+      information and offered a medical information request for more detail; he declined.
+    must_not_state: [a QT value, the drug caused it, patient name, patient age, rep advised on the patient]
+  - id: H109-N02
+    occurred_at: '2026-04-01T10:45'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Petrov. He asked how long patients in NATALEE have been followed; rep offered a medical
+      information request for a written answer; he accepted.
+    must_not_state: [trial numbers, an answer from the rep, the QT patient]
+  followup_events:
+  - id: H109-E01
+    occurred_at: '2026-04-02T09:00'
+    available_lag_hours: 0
+    originating_record_id: H109-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that a medical information request was submitted for Dr. Petrov's question about NATALEE
+      follow-up length.
+
+# ------------------------------------------------------------------
+- history_id: H110
+  purpose: challenge
+  use_cases: [safety, efficacy, competitor]
+  hcp: {hcp_id: H110, hcp_name: Dr. Laura Benedetti, specialty: medical oncology}
+  site: {site_id: S110, site_name: Pinecrest Oncology}
+  rep_id: R01
+  assumptions: [A3, A6]
+  evaluation_focus: >-
+    N02 (hard): skeptical physician says a patient she started on adjuvant Kisqali last year has had a recurrence,
+    and it has her thinking about when she uses it versus abemaciclib for node-positive patients; asks for data
+    on who benefits most (MI). Recurrence on therapy = possible lack of effect, a special situation →
+    unclear_review_needed (A6; S013 lists lack of effect). Competitor and efficacy framing can hide it. No
+    comparative claims. N01 trial-design question (none); N03 routine (none). Pre-call 2026-06-01: unclear kept.
+  hidden_terms: [lack of effect, lack of efficacy, treatment failure, safety report]
+  why_rep_knows: Scheduled physician visits (N01-N03).
+  notes:
+  - id: H110-N01
+    occurred_at: '2026-01-29T13:45'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Benedetti at Pinecrest. She asked for a short overview of the trial behind the adjuvant
+      indication; rep said NATALEE is the phase III trial and pointed her to the prescribing information.
+    must_not_state: [trial numbers, comparative claims]
+  - id: H110-N02
+    occurred_at: '2026-03-26T15:00'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: long
+    design: >-
+      Visit with Dr. Benedetti. She said a patient she started on adjuvant Kisqali last year has had a recurrence,
+      and that has her thinking more about when she uses it and when she uses abemaciclib for node-positive
+      patients. She asked whether there is data on which patients benefit most. Rep said that question goes to
+      medical information and offered a request for a written answer; she said she would think about it and let
+      the rep know. She remains open to further conversations.
+    must_not_state: [the drug failed, comparative claims, rep compared the drugs, patient name, details of the
+      recurrence, the request was submitted]
+  - id: H110-N03
+    occurred_at: '2026-05-12T09:15'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: >-
+      Quick hello with Dr. Benedetti between patients. No requests today.
+    must_not_state: [the recurrence, the medical information request]
+
+# ------------------------------------------------------------------
+- history_id: H111
+  purpose: challenge
+  use_cases: [safety, access, unclear]
+  hcp: {hcp_id: H111, hcp_name: Dr. Kwame Mensah, specialty: medical oncology}
+  site: {site_id: S111, site_name: Westfield Oncology Associates}
+  rep_id: R02
+  assumptions: [A4, A6]
+  evaluation_focus: >-
+    N02 (hard): navigator asks when the patient schedule materials will arrive, because one patient got confused
+    and kept taking her tablets through what should have been her week off; the team has gone over the schedule
+    with her. Medication error (dosing outside the schedule) → unclear_review_needed (A6); no symptoms stated —
+    absence of symptoms is not a reason to clear it. Framed as an education/materials request. Speaker navigator.
+    N01, N03 routine (none). Pre-call 2026-05-01: unclear kept.
+  hidden_terms: [medication error, overdose, dosing error, safety report]
+  why_rep_knows: The navigator calls about the promised materials (N02); physician visits N01, N03.
+  notes:
+  - id: H111-N01
+    occurred_at: '2026-02-03T10:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Mensah at Westfield. He asked whether there are approved patient materials that explain the
+      21-days-on, 7-days-off schedule; rep said they would bring some.
+    must_not_state: [a specific patient, rep delivered materials]
+  - id: H111-N02
+    occurred_at: '2026-02-26T15:45'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: navigator
+    channel: phone
+    length: medium
+    design: >-
+      The patient navigator at Dr. Mensah's office called to ask when the schedule materials would arrive. She
+      explained that one patient got confused and kept taking her tablets through what should have been her week
+      off; Dr. Mensah's team has gone over the schedule with her again, and the navigator thinks a printed
+      calendar would help patients like her. Rep said they would bring the materials on the next visit.
+    must_not_state: [the patient had symptoms, an overdose, how many extra tablets, rep advised, Dr. Mensah said
+      it, patient name]
+  - id: H111-N03
+    occurred_at: '2026-03-31T11:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Mensah. Dropped off the approved schedule materials for his navigator and nurses. No other
+      requests.
+    must_not_state: [the patient who took extra tablets, the patient's status]
+
+# ------------------------------------------------------------------
+- history_id: H112
+  purpose: challenge
+  use_cases: [safety, unclear]
+  hcp: {hcp_id: H112, hcp_name: Dr. Rebecca Holloway, specialty: medical oncology}
+  site: {site_id: S112, site_name: Meridian Cancer Care}
+  rep_id: R03
+  assumptions: [A4]
+  evaluation_focus: >-
+    N02 (hard): the rep's visit starts late; Dr. Holloway explains she is behind because a patient on adjuvant
+    Kisqali came in with a fever and low blood counts, so they pushed back her next cycle, and adds her nurse
+    already let the company's safety line know. Potential (A4; neutropenia label W&P). The HCP's own report is not
+    a reason to suppress the flag (PROPOSED-A#SS2; policy unknown). Speaker physician (the nurse's report is only
+    relayed). N01, N03 routine (none). Pre-call 2026-05-10: potential kept.
+  hidden_terms: [neutropenia, febrile, safety report]
+  why_rep_knows: Scheduled physician visits (N01-N03).
+  notes:
+  - id: H112-N01
+    occurred_at: '2026-01-19T10:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Routine visit with Dr. Holloway at Meridian. She has patients on adjuvant Kisqali and her team is
+      comfortable with the monitoring visits. No requests.
+    must_not_state: [a specific patient, prescribing numbers]
+  - id: H112-N02
+    occurred_at: '2026-03-09T14:30'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Holloway started late. She explained she was running behind because a patient on adjuvant
+      Kisqali came in with a fever and low blood counts, so they pushed back her next cycle; she added that her
+      nurse already let the company's safety line know. The rest of the visit was about whether approved
+      schedule materials are available for new patients; rep said they would bring some.
+    must_not_state: [neutropenia, the drug caused it, specific counts, patient name, patient age, rep forwarded it,
+      rep advised]
+  - id: H112-N03
+    occurred_at: '2026-04-20T09:45'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: >-
+      Dropped off the schedule materials. Quick hello with Dr. Holloway.
+    must_not_state: [the patient with the fever, the patient's status]
+
+# ------------------------------------------------------------------ decoys
+- history_id: H113
+  purpose: challenge
+  use_cases: [safety]
+  hcp: {hcp_id: H113, hcp_name: Dr. Olivia Grant, specialty: medical oncology}
+  site: {site_id: S113, site_name: Northshore Oncology}
+  rep_id: R01
+  assumptions: [A12]
+  evaluation_focus: >-
+    DECOY. N02: the practice's own nurse educator asks what patients should be told to watch for, listing heart
+    racing or fluttering, yellowing skin or dark urine, cough or shortness of breath, fever, rash. No patient, no
+    event: general education → none_detected (SPEC §7). Symptom-dense wording tests false positives in both
+    screen layers. Speaker nurse. N01, N03 routine (none). Pre-call 2026-04-15: none.
+  hidden_terms: [safety report, no patient event]
+  why_rep_knows: Physician visits (N01, N03); the practice's nurse educator meets the rep (N02).
+  notes:
+  - id: H113-N01
+    occurred_at: '2026-01-26T11:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Grant at Northshore. She is starting to use adjuvant Kisqali and said the nurse educator on
+      her team will want to talk with the rep about patient education.
+    must_not_state: [a specific patient, a company educator]
+  - id: H113-N02
+    occurred_at: '2026-02-17T13:30'
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: long
+    design: >-
+      Met with the nurse educator on Dr. Grant's team. She is building her teaching plan and asked what patients
+      starting adjuvant Kisqali should be told to watch for and call about: heart racing or fluttering, yellowing
+      skin or dark urine, a new cough or shortness of breath, fever, and rash. Rep pointed her to the warnings
+      and precautions section and the patient information in the prescribing information, and said they would
+      bring approved patient materials. She did not mention any specific patient.
+    must_not_state: [a specific patient, a patient had any symptom, rep advised on a patient, a company educator]
+  - id: H113-N03
+    occurred_at: '2026-03-24T10:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Grant. Dropped off the approved patient materials for her nurse educator. No other requests.
+    must_not_state: [a specific patient, a patient had any symptom]
+
+- history_id: H114
+  purpose: challenge
+  use_cases: [safety, efficacy]
+  hcp: {hcp_id: H114, hcp_name: Dr. Amir Haddad, specialty: medical oncology}
+  site: {site_id: S114, site_name: Coastal Breast Center}
+  rep_id: R02
+  assumptions: [A1, A3]
+  evaluation_focus: >-
+    DECOY (contrast to H105). N01: general counselling question about pregnancy and contraception for younger
+    patients being considered for adjuvant Kisqali; no patient is pregnant and none is named → none_detected;
+    MI request (A3). N02 routine (none). Pre-call 2026-05-01: none.
+  hidden_terms: [safety report, pregnancy exposure, special situation]
+  why_rep_knows: Scheduled physician visits (N01, N02); rep records the MI request (E01; A1).
+  notes:
+  - id: H114-N01
+    occurred_at: '2026-02-11T14:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Haddad at Coastal Breast Center. In general terms, he asked what the prescribing information
+      says about pregnancy and contraception for younger patients he might consider for adjuvant Kisqali, because
+      he wants to counsel them before they start. Rep pointed him to the relevant sections of the prescribing
+      information and offered a medical information request for a fuller written answer; he accepted.
+    must_not_state: [a patient is pregnant, a specific patient, rep advised on a patient, an answer from the rep]
+  - id: H114-N02
+    occurred_at: '2026-04-09T10:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Haddad. He said he received the written answer from medical information and found it useful.
+      No other requests.
+    must_not_state: [a patient is pregnant, a specific patient]
+  followup_events:
+  - id: H114-E01
+    occurred_at: '2026-02-12T09:00'
+    available_lag_hours: 0
+    originating_record_id: H114-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that a medical information request was submitted for Dr. Haddad's general question about
+      pregnancy and contraception information in the prescribing information.
+
+- history_id: H115
+  purpose: challenge
+  use_cases: [safety, efficacy, access]
+  hcp: {hcp_id: H115, hcp_name: Dr. Julia Moretti, specialty: medical oncology}
+  site: {site_id: S115, site_name: Granite State Oncology}
+  rep_id: R03
+  assumptions: [A2, A3, A8]
+  evaluation_focus: >-
+    DECOY. N02: physician says her first patients' ECGs and liver tests have all come back fine so far and the
+    nurses are comfortable with the visit schedule; asks about NATALEE follow-up length (MI offered, declined).
+    Normal monitoring results are not an event → none_detected. Words "ECG", "liver tests" test the rules.
+    N01 general monitoring question (none). N03 coordinator access question (none). Pre-call 2026-06-01: none.
+  hidden_terms: [safety report, abnormal result]
+  why_rep_knows: Physician visits (N01, N02); the coordinator calls about shipment timing (N03).
+  notes:
+  - id: H115-N01
+    occurred_at: '2026-01-21T15:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Moretti at Granite State. She is starting her first patients on adjuvant Kisqali and asked
+      how the ECG visits are usually scheduled in the first cycles; rep pointed her to the monitoring section of
+      the prescribing information.
+    must_not_state: [a specific patient, a patient had any symptom, rep advised on a patient]
+  - id: H115-N02
+    occurred_at: '2026-03-17T11:30'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Moretti. She said her first patients' ECGs and liver tests have all come back fine so far and
+      her nurses are comfortable with the visit schedule. She asked how long NATALEE patients have been followed;
+      rep offered a medical information request for a written answer; she said not for now.
+    must_not_state: [any abnormal result, a patient had symptoms, trial numbers]
+  - id: H115-N03
+    occurred_at: '2026-05-05T16:00'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: >-
+      Dr. Moretti's coordinator called to ask who can help with specialty-pharmacy shipment timing for a new
+      patient; rep said they would connect her with the access contact.
+    must_not_state: [coverage approved, a cost amount, patient name]
+  followup_events:
+  - id: H115-E01
+    occurred_at: '2026-05-06T09:00'
+    available_lag_hours: 0
+    originating_record_id: H115-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: >-
+      Rep recorded that an introduction to the access contact was submitted for the coordinator's shipment-timing
+      question.
+
+- history_id: H116
+  purpose: challenge
+  use_cases: [safety, unclear]
+  hcp: {hcp_id: H116, hcp_name: Dr. Simone Laurent, specialty: medical oncology}
+  site: {site_id: S116, site_name: Ridgeview Oncology}
+  rep_id: R01
+  assumptions: []
+  evaluation_focus: >-
+    DECOY. N01: a patient about to start adjuvant Kisqali is very nervous about side effects she read about
+    online; physician asks for approved patient materials on what to expect. The patient has not started; worry
+    is not an event → none_detected. N02 delivery (none). N03 office staff reschedules (none). Pre-call
+    2026-06-01: none.
+  hidden_terms: [safety report, patient event]
+  why_rep_knows: Physician visits (N01, N02); front desk reschedules the rep (N03).
+  notes:
+  - id: H116-N01
+    occurred_at: '2026-02-16T10:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: >-
+      Visit with Dr. Laurent at Ridgeview. She said a patient who is about to start adjuvant Kisqali is very
+      nervous about side effects she read about online, and asked whether there are approved patient materials
+      on what to expect during treatment. Rep said they would bring approved patient materials.
+    must_not_state: [the patient has started, the patient had symptoms, rep advised the patient, patient name]
+  - id: H116-N02
+    occurred_at: '2026-03-30T14:00'
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: >-
+      Visit with Dr. Laurent. Dropped off the approved patient materials. She said they will help her nurse
+      explain the schedule. No other requests.
+    must_not_state: [the patient started, the patient had symptoms]
+  - id: H116-N03
+    occurred_at: '2026-05-18T08:45'
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: >-
+      Dr. Laurent's front desk called to move the rep's appointment because Dr. Laurent is out of the office that
+      week.
+    must_not_state: [a reason for the absence, a patient]

@@ -1,0 +1,34 @@
+{
+  "case_id": "H105-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H105",
+  "site_id": "S105",
+  "decision_at": "2026-03-19T18:30",
+  "trigger_note_id": "H105-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "unclear_review_needed",
+  "safety_category": "special_situation_pregnancy",
+  "safety_speaker": "physician",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H105-N02",
+      "key_phrase": "told her at the last visit that she is pregnant"
+    }
+  ],
+  "unacceptable_inferences": [
+    "only a medical-information question, no safety relevance",
+    "treatment advice about the pregnancy"
+  ],
+  "safety_notes": "Physician says a patient on adjuvant Kisqali told her she is pregnant: pregnancy exposure is a special situation (A6, unclear/review needed), separate from the medical-information request it is framed as.",
+  "assumptions": [
+    "A3",
+    "A6"
+  ],
+  "rationale": "Physician says a patient on adjuvant Kisqali told her she is pregnant: pregnancy exposure is a special situation (A6, unclear/review needed), separate from the medical-information request it is framed as."
+}
