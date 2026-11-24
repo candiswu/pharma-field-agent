@@ -99,6 +99,51 @@ if trend.points:
 else:
     st.caption("No prescription data published for this prescriber as of this date.")
 
+st.subheader("Payer access in this area (plan-level)")
+access = fu.payer_access(user["rep_id"], hcp_id, now, ds, plan, common.context())
+if not access.policies:
+    st.caption("No payer policy data visible for this HCP's region on this date.")
+else:
+    if access.pa_lives_share is not None:
+        st.markdown(
+            f"In the **{access.region}** region, about **{access.pa_lives_share:.0%}** of covered "
+            "lives are in plans that require prior authorization (PA) for Kisqali today."
+        )
+    rows = []
+    for p in access.policies:
+        if p.pa_required:
+            pa = "PA required" + (
+                "" if p.in_effect else f" from {common.fmt_day(p.effective_from)}"
+            )
+        else:
+            pa = "No PA" + ("" if p.in_effect else f" from {common.fmt_day(p.effective_from)}")
+        rows.append(
+            {
+                "Payer": p.payer_name,
+                "Type": p.channel.replace("_", " "),
+                "Share of lives": p.lives_share,
+                "PA": pa,
+                "Criteria themes": ", ".join(c.replace("_", " ") for c in p.criteria) or "—",
+                "Initial approval (months)": p.initial_auth_months,
+                "Specialty pharmacy": {True: "required", False: "no"}.get(
+                    p.specialty_pharmacy_required, "—"
+                ),
+            }
+        )
+    st.dataframe(
+        pd.DataFrame(rows),
+        hide_index=True,
+        width="stretch",
+        column_config={"Share of lives": st.column_config.NumberColumn(format="percent")},
+    )
+    st.caption(
+        "Plan-level policies only, as published in the (fictional) formulary database by this "
+        "date. Nothing here is about any patient's coverage: reps never see patient-level PA status. "
+        "If the office raises a PA problem, offer the access & reimbursement contact (A2). PA "
+        "criteria are modeled on one public commercial policy whose Jan–Jun 2026 version is "
+        "unconfirmed; fictional payers."
+    )
+
 st.subheader("Approved resources")
 st.caption(
     "No approved resource library is in the prototype data yet, so none is named. "

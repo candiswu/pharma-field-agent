@@ -19,8 +19,8 @@ app (professor's feedback, SPEC v1.12).
 - Brand insights show only aggregated theme counts, and only when a group rests on at least
   5 notes from at least 3 reps (A14). Smaller groups are suppressed. A labeled demo threshold
   exists only because the fictional pilot has two reps.
-- Field leadership sees access issues, status and Rx volume by territory and prescriber, never
-  note text, and never rep rankings.
+- Field leadership sees access issues, status, Rx volume and goal gap by territory and
+  prescriber, never note text, and never rep rankings.
 - Drug safety is the only page that shows verbatim evidence, because a safety reviewer needs it
   to judge a report (A4). It shows no commercial actions or Rx data.
 
@@ -37,13 +37,16 @@ Missing records stay unknown; failed model outputs are kept as *incomplete*, nev
 | Field leadership | field_leadership, admin |
 | Drug-safety queue | drug_safety, admin |
 | AI operations | ai_ops, admin |
+| Quality | ai_ops, admin |
+| Lineage | every internal role |
 | About | everyone |
 
 The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
 not production authentication.
 
-**Data.** Fictional notes from `data/pilot/approved_v2`; synthetic Rx data `brand_v2`; saved
-model runs in `runs/`. Details: `docs/worklog/command-center.md`.
+**Data.** Fictional notes from `data/pilot/approved_v2`; synthetic Rx data `brand_v2`; territories,
+alignment and goals from the data spine `data/pilot/context/ctx_v1`; saved model runs and scores in
+`runs/`. Details: `docs/worklog/command-center.md`.
 """
 )
 footer()

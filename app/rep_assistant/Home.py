@@ -29,6 +29,7 @@ pages = [
     ),
     st.Page(HERE / "brief.py", title="Pre-call brief", icon=":material/description:"),
     st.Page(HERE / "after_call.py", title="After-call results", icon=":material/task_alt:"),
+    st.Page(HERE / "territory.py", title="My territory", icon=":material/map:"),
 ]
 nav = st.navigation(pages)
 common.sidebar()
