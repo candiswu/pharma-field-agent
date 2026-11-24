@@ -1,0 +1,125 @@
+# Rules for synthetic payer formulary / prior-authorization (PA) data (ROADMAP_V2 A2, dataset 3).
+# Read ONLY by src/pfna_gen/context_data.py. Citation keys: see config/territory_rules.yaml header.
+#
+# Plan-level policy data (what a formulary database such as MMIT sells, RN1-12) — never patient-level PA
+# status, which is hub data behind the HIPAA wall (BUSINESS_CASE R4). All payers are fictional.
+
+version: 1
+seed: 20261124
+period: {start: "2026-01-01", end: "2026-06-30"}
+product: "Kisqali (ribociclib), adjuvant HR+/HER2- early breast cancer"
+
+# --- When a policy becomes visible --------------------------------------------------------------------
+#   PROPOSED-A#F1: payers post a policy version before it takes effect (Jan 1 versions on 2025-12-01);
+#     the formulary database picks it up 1-3 days after posting (RN1-12, MMIT "daily refresh", snippet,
+#     low-medium; the extra days cover vendor processing). available_at = published_at + lag.
+database_lag_days: [1, 3]
+
+# --- PA criteria themes -------------------------------------------------------------------------------
+# Modeled on ONE real policy: Aetna Kisqali precertification SGM 1639-A P2026 (RN1-11, opened, medium).
+# The page shows 2026-07-14; the version in force during Jan-Jun 2026 is UNCONFIRMED, so these themes
+# are "modeled on", not "copied from", and every PA row carries basis "modeled_on_RN1-11_unconfirmed".
+criteria_themes:
+  combination_with_aromatase_inhibitor: "Used with an aromatase inhibitor (RN1-11)"
+  stage_and_node_status: "Stage II-III node-positive, or node-negative with high-risk features (RN1-11)"
+  hr_her2_lab_documentation: "HR-positive / HER2-negative status documented by lab results (RN1-11)"
+initial_auth_months: 12        # RN1-11: initial authorization 12 months
+reauth_max_total_months: 36    # RN1-11: reauthorization up to 3 years total (matches the 3-year course, RN1-3)
+
+# --- Calibration -------------------------------------------------------------------------------------
+# 72.3% of 1,022 new oral anticancer prescriptions needed PA (RN2-5, ASCO 2021 abstract, snippet). We use
+# it as a loose band for the lives-weighted share under PA in each region and month.
+#   PROPOSED-A#F2: band [0.60, 0.90]; lives share is a proxy for "share of prescriptions" (not the same).
+pa_lives_share_band: [0.60, 0.90]
+# Access anchors (below) must sit in regions where at least this share of lives needs PA at note time.
+#   PROPOSED-A#F3: 0.5 (a PA-related note is plausible only where PA is common).
+min_pa_share_at_access_note: 0.5
+
+# --- Payers (fictional) -------------------------------------------------------------------------------
+#   PROPOSED-A#F4: payer list, channels and which ones require PA are invented to give a realistic mix
+#     (national commercial, regional commercial, Medicare Part D, state Medicaid). Real Part D and Medicaid
+#     PA rules for oral oncology were not researched; check with the mentor.
+#   PROPOSED-A#F5: specialty pharmacy required for all commercial plans (Kisqali is dispensed through a
+#     specialty-pharmacy network, RN1-14, low-medium, and A9); unknown for Part D / Medicaid -> left blank.
+payers:
+  P01: {payer_name: "Keystone National Health", channel: commercial, scope: national}
+  P02: {payer_name: "Bluewater Mutual", channel: commercial, scope: national}
+  P03: {payer_name: "Northfield Health Plan", channel: commercial, scope: North}
+  P04: {payer_name: "Prairie Valley Health", channel: commercial, scope: Central}
+  P05: {payer_name: "Gulfline Health", channel: commercial, scope: South}
+  P06: {payer_name: "SeniorCare Rx (Part D)", channel: medicare_part_d, scope: national}
+  P07: {payer_name: "Heritage Part D Plan", channel: medicare_part_d, scope: national}
+  P08: {payer_name: "North State Medicaid", channel: medicaid, scope: North}
+  P09: {payer_name: "Central State Medicaid", channel: medicaid, scope: Central}
+  P10: {payer_name: "South State Medicaid", channel: medicaid, scope: South}
+
+# Share of covered lives by region (static for H1 2026, published with the alignment). Each region sums to 1.
+#   PROPOSED-A#F6: shares invented; North has the most PA-restricted lives, which lines up with the
+#     notes (most PA-related notes are R01/North, see access_anchors) -- this is the deliberate anchoring.
+payer_mix_published_at: "2025-12-15T09:00"
+payer_mix:
+  North:   {P01: 0.20, P02: 0.15, P03: 0.25, P06: 0.15, P07: 0.10, P08: 0.15}
+  Central: {P01: 0.22, P02: 0.18, P04: 0.20, P06: 0.12, P07: 0.13, P09: 0.15}
+  South:   {P01: 0.18, P02: 0.17, P05: 0.20, P06: 0.15, P07: 0.15, P10: 0.15}
+
+# Policy versions per payer. National payers apply in every region. Versions must not overlap and must
+# cover the whole period (checked).
+#   PROPOSED-A#F7: P07 covers without PA (shows not every plan restricts); P04 adds PA from 2026-04-01,
+#     posted 2026-03-01 -- a dated change so the as-of loader has something real to hide or show.
+policies:
+  P01: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P02: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P03: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P04:
+    - {version: 1, effective_from: "2026-01-01", effective_to: "2026-03-31", published_at: "2025-12-01", pa_required: false}
+    - {version: 2, effective_from: "2026-04-01", effective_to: "2026-06-30", published_at: "2026-03-01", pa_required: true}
+  P05: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P06: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P07: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: false}]
+  P08: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P09: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+  P10: [{version: 1, effective_from: "2026-01-01", effective_to: "2026-06-30", published_at: "2025-12-01", pa_required: true}]
+
+# --- Anchoring to the notes -----------------------------------------------------------------------------
+# Notes never name a payer, so we anchor at region level: every note where an office raises a
+# PA / coverage-paperwork problem must fall in a region and month where PA is common (checked).
+# Quotes are checked word for word. A note raised by staff is still the staff's statement (speaker kept).
+access_anchors:
+  - {note_id: N01, quote: "walk their team through the coverage-request process"}
+  - {note_id: H004-N01, quote: "prior authorization paperwork for a new adjuvant patient is taking longer than expected"}
+  - {note_id: H004-N04, quote: "still waiting to hear back on the prior authorization"}
+  - {note_id: H008-N01, quote: "prior authorization needs supporting paperwork"}
+  - {note_id: H012-N01, quote: "help with prior authorization paperwork"}
+  - {note_id: H019-N01, quote: "insurance paperwork problem"}
+  - {note_id: H019-N04, quote: "still waiting to hear back from the insurer"}
+  - {note_id: H027-N02, quote: "stuck on a prior authorization"}
+  - {note_id: H030-N01, quote: "help with a patient's coverage paperwork"}
+  - {note_id: H035-N01, quote: "who could help her office with a patient's coverage"}
+  - {note_id: H039-N01, quote: "help with coverage paperwork"}
+# Notes the keyword scan finds that are NOT a payer-PA problem (so they do not anchor PA data). Any NEW
+# note matching the scan must be added to one of the two lists, or the build fails: a human decides.
+#   out-of-pocket cost (copay/affordability, not PA), status updates, hearsay outcomes, staffing news.
+not_access_anchors:
+  N02: status update (access contact reached navigator)
+  N03: status update, no coverage decision known
+  H004-N03: status update (authorization taken care of)
+  H005-N01: general remark (team handles paperwork for new starts), no problem raised
+  H005-N02: out-of-pocket cost
+  H005-N03: ambiguous ("paperwork ... support options"); conservative, not anchored
+  H012-N03: status update
+  H013-N02: out-of-pocket cost
+  H014-N02: cost of the medication
+  H019-N02: status update
+  H019-N03: status update, uncertain
+  H027-N01: staffing news (new PA staff member), not a problem
+  H027-N04: outcome reported (coverage came through)
+  H030-N02: status update
+  H031-N01: out-of-pocket cost
+  H035-N02: hearsay outcome (nurse heard coverage was denied); never infer a denial
+  H035-N03: outcome believed (approved), uncertain
+  H036-N03: out-of-pocket cost
+  H036-N04: status update on cost question
+  H037-N02: cost
+  H039-N02: status update
+  H039-N03: cost issue, uncertain
+access_scan_regex: "(?i)prior auth|authoriz|coverage|insur|paperwork|denied|out-of-pocket|cost of"
