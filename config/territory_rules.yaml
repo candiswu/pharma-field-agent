@@ -1,0 +1,77 @@
+# Rules for synthetic territory, call-plan and goal data (ROADMAP_V2 A2, dataset 2). Read ONLY by
+# src/pfna_gen/context_data.py. Change a rule here (with a source or an assumption), never in the code.
+#
+# Citation keys (until the coordinator registers them in research/source_register.csv):
+#   RN1-<row>  = research/notes/2026-11-24_researcher_runs.md, first table, row <row>
+#   RN2-<item> = same file, "Researcher report 2", item <item>
+#   S###       = already in research/source_register.csv
+#   PROPOSED-A#<key>: <why> = no source; a proposed assumption the coordinator turns into a real A# row.
+
+version: 1
+seed: 20261124
+
+# --- Structure -----------------------------------------------------------------------------------
+# One rep per territory; territories roll up to a district (first-line manager). The notes fix which rep
+# covers which HCP (every HCP has exactly one rep in the notes), so the alignment follows the notes.
+#   basis: BUSINESS_CASE R1 "reps see only their own territory" ([to source]);
+#          PROPOSED-A#T1: one rep <-> one territory and a single district for the pilot panel; real
+#          oncology fields also have shared/overlay territories, which we leave out for clarity.
+district: {district_id: D01, district_name: "Pilot district (fictional)"}
+
+# Territory names reuse Kira's dashboard vocabulary (data/dashboard/territories.csv: North/Central/South).
+# Kira's file assigns H001-H012 to territories in blocks of four, which splits each rep's HCPs across
+# territories and contradicts the notes (e.g. H003 is R02's HCP but sits in "North" with R01's HCPs).
+# We keep her names and realign by rep; the differences are listed in docs/worklog/data-spine.md.
+#   PROPOSED-A#T2: territory = rep's geography; payer "region" (formulary_rules.yaml) = territory name.
+territories:
+  - {territory_id: T01, territory_name: North, region: North, rep_id: R01}
+  - {territory_id: T02, territory_name: Central, region: Central, rep_id: R02}
+  - {territory_id: T03, territory_name: South, region: South, rep_id: R03}
+
+# Alignment (which HCP is in which territory) is published before the year starts.
+#   PROPOSED-A#T3: alignment published 2025-12-15 for calendar 2026; no mid-period realignment.
+alignment_published_at: "2025-12-15T09:00"
+
+# --- Call plan -----------------------------------------------------------------------------------
+# Call plans come from commercial operations / the brand team (targeting), NOT from PFNA (ROADMAP_V2 §5:
+# PFNA does not rank HCPs). We only simulate the plan as an input.
+#   PROPOSED-A#T4: quarterly plan cycles, each published ~2 weeks before the quarter.
+#   PROPOSED-A#T5: every HCP who appears in the notes is on the plan (conservative: no HCP with notes
+#     is hidden from "Today's follow-ups", which works only on call-plan HCPs).
+#   PROPOSED-A#T6: planned frequency 1 or 2 calls per month (share 2/month = 0.4); 20% of HCPs change
+#     frequency between Q1 and Q2. Unsourced: RN1-18 gives only illustrative 5-7 calls/day for a whole
+#     territory, and our panel is a sample of each territory, so totals are not comparable.
+plan_cycles:
+  - {cycle: "2026-Q1", months: ["2026-01", "2026-02", "2026-03"], published_at: "2025-12-15T09:00"}
+  - {cycle: "2026-Q2", months: ["2026-04", "2026-05", "2026-06"], published_at: "2026-03-16T09:00"}
+plan_frequency:
+  values: [1, 2]
+  share_two_per_month: 0.4
+  q2_change_probability: 0.2
+
+# --- Forecast -> goals (top-down) --------------------------------------------------------------------
+# Goals are allocated top-down from the brand forecast using drivers; field leaders may adjust them.
+#   source: RN2-7 (IQVIA blog 2023-01-17, opened, high): quotas top-down from forecast by drivers;
+#           65% of companies let field leaders adjust (adjustment not modeled: PROPOSED-A#T9).
+#   source: S025 (IQVIA, NBRx in IC plans) supports NBRx as an incentive-compensation goal metric.
+goal_metric: nbrx
+goal_unit: "new-to-brand patients"
+# District slice of the brand forecast, NBRx per month.
+#   PROPOSED-A#T7: fictional numbers, set so the synthetic brand_v2 NBRx (35-53/month across the panel)
+#     lands near goal; a growing brand (RN1-7: Kisqali Q1'26 +55% cc) gets a gently rising forecast.
+#     The Q2 numbers are a re-forecast published with the Q2 plan (not knowable in Q1).
+district_forecast:
+  "2026-01": 48
+  "2026-02": 48
+  "2026-03": 50
+  "2026-04": 50
+  "2026-05": 52
+  "2026-06": 52
+# Allocation driver: territory market-potential index (in reality: claims-based eligible-patient
+# estimates bought from a data vendor). Territory level only, never per HCP (no HCP ranking).
+#   PROPOSED-A#T8: fictional indices; South is smaller (fewer prescribers in the panel).
+#   Rounding: largest-remainder, so territory goals sum EXACTLY to the district forecast each month.
+market_potential_index:
+  T01: 40
+  T02: 36
+  T03: 24
