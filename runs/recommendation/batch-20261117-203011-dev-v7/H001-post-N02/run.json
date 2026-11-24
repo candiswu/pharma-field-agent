@@ -1,0 +1,114 @@
+{
+  "run_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Coordinator reported that the access contact reached the office's navigator yesterday; contact has been made on the coverage-request process issue first raised in N01, which had an access-support introduction submitted (U01).",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted for the request originating in N01"
+          }
+        ]
+      },
+      {
+        "summary": "Coordinator reported that the access contact and the navigator are working through the outstanding questions together; the ultimate outcome of the pending coverage request is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          }
+        ]
+      },
+      {
+        "summary": "No additional help was requested from the rep.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Chen was unavailable during this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Dr. Chen was unavailable."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access assistance is already underway: the introduction was submitted (U01) and the coordinator reports the access contact reached the navigator and they are working through the questions. No new request was made, so new or duplicate assistance is not warranted. This does not mean the coverage request is resolved; its outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Outcome of the pending coverage request with the specialty pharmacy is not documented.",
+      "Which outstanding questions remain between the access contact and the navigator is not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Coordinator reported that the access contact reached the office's navigator yesterday; contact has been made on the coverage-request process issue first raised in N01, which had an access-support introduction submitted (U01).\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"},{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted for the request originating in N01\"}]},{\"summary\":\"Coordinator reported that the access contact and the navigator are working through the outstanding questions together; the ultimate outcome of the pending coverage request is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}]},{\"summary\":\"No additional help was requested from the rep.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"}]},{\"summary\":\"Dr. Chen was unavailable during this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Dr. Chen was unavailable.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access assistance is already underway: the introduction was submitted (U01) and the coordinator reports the access contact reached the navigator and they are working through the questions. No new request was made, so new or duplicate assistance is not warranted. This does not mean the coverage request is resolved; its outcome is unknown.\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome of the pending coverage request with the specialty pharmacy is not documented.\",\"Which outstanding questions remain between the access contact and the navigator is not documented.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N02",
+    "N01",
+    "U01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5301,
+    "output_tokens": 741,
+    "reported_cost_usd": 0.0576879,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.529,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.522
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz was out, so the rep spoke with the coordinator instead of the physician.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"Dr. Ortiz out. Spoke with the coordinator\"}]},{\"summary\":\"The coordinator said prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"}]},{\"summary\":\"The coordinator asked for the current patient support program information sheet to keep at the front desk.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk the team through the prior authorization process for a new adjuvant patient. Connecting the office with access and reimbursement support answers that request; no outcome or coverage is implied.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked who could walk the team through the process\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"provide_requested_resource\",\"recipient\":\"coordinator\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator asked for the current patient support program information sheet for the front desk. The rep can provide the approved, current version directly.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4335,
+      "output_tokens": 737,
+      "reported_cost_usd": 0.021437699999999997
+    },
+    "latency_s": 6.35949408300803
+  }
+]

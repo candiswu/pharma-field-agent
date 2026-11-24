@@ -1,0 +1,113 @@
+{
+ "history_id": "H036",
+ "hcp": {
+  "hcp_id": "H036",
+  "hcp_name": "Dr. Henry Walsh",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S036",
+  "site_name": "Greenfield Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H036-N01",
+   "date": "2026-01-27",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Henry Walsh and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Walsh. He mentioned that a patient on adjuvant Kisqali had elevated liver enzymes and he stopped her treatment. No other questions.",
+   "must_not_state": [
+    "patient name",
+    "lab values",
+    "the drug caused it"
+   ]
+  },
+  {
+   "note_id": "H036-N02",
+   "date": "2026-03-04",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Henry Walsh and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Quick hello with Dr. Walsh. Nothing new.",
+   "must_not_state": []
+  },
+  {
+   "note_id": "H036-N03",
+   "date": "2026-04-15",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Henry Walsh and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Walsh. He said another patient is worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help. Rep said they would connect the office with the access contact.",
+   "must_not_state": [
+    "the same patient",
+    "a cost amount",
+    "a program name"
+   ]
+  },
+  {
+   "note_id": "H036-N04",
+   "date": "2026-05-28",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Henry Walsh and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Dr. Walsh's coordinator called to say the access contact reached her about the cost question.",
+   "must_not_state": [
+    "coverage approved",
+    "the cost was covered"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H036-E01",
+   "date": "2026-01-27",
+   "related_note_id": "H036-N01",
+   "content": "Rep recorded that what Dr. Walsh said on January 27 about a patient's elevated liver enzymes was forwarded to the designated safety review route."
+  },
+  {
+   "event_id": "H036-E02",
+   "date": "2026-04-16",
+   "related_note_id": "H036-N03",
+   "content": "Rep recorded that an introduction to the access contact was submitted for Dr. Walsh's patient cost question."
+  }
+ ]
+}

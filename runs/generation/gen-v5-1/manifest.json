@@ -1,0 +1,1782 @@
+{
+ "run_id": "gen-v5-1",
+ "is_mock": false,
+ "backend": "api",
+ "created_at": "2026-11-23T12:37:33",
+ "scenario_file": "data/scenarios/pilot_v5.yaml",
+ "scenario_sha256": "31e7121800d8ecb9",
+ "scenario_status": "approved by Candis 2026-11-23 for generation",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v6.md",
+   "sha256": "9a4fcdcefd09d47d"
+  },
+  "reviewer": {
+   "file": "review_history_v4.md",
+   "sha256": "a762820d07c597b7"
+  }
+ },
+ "max_attempts": 2,
+ "review_rounds": 2,
+ "workers": 1,
+ "calls": [
+  {
+   "call": "H015:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3140,
+    "output_tokens": 732,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0272,
+    "reservation_id": "r-37b3ea0888fa",
+    "request_id": "req_011ChLFfh9ZojiCevCJQNMqX",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.99,
+   "at": "2026-11-23T12:28:05"
+  },
+  {
+   "call": "H015:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2621,
+    "output_tokens": 891,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.028304,
+    "reservation_id": "r-e03f6bc138e1",
+    "request_id": "req_011ChLFgCkXv19T81EGBqquK",
+    "not_processed_retries": 0
+   },
+   "latency_s": 7.36,
+   "at": "2026-11-23T12:28:12"
+  },
+  {
+   "call": "H015:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3299,
+    "output_tokens": 1199,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.037176,
+    "reservation_id": "r-98cc6424e84f",
+    "request_id": "req_011ChLFgkTH9Nkf754nVtZkD",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.84,
+   "at": "2026-11-23T12:28:23"
+  },
+  {
+   "call": "H015:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2617,
+    "output_tokens": 425,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.018968,
+    "reservation_id": "r-f32e2337eb7b",
+    "request_id": "req_011ChLFhYVDzqw5Tz4jf65Qj",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.53,
+   "at": "2026-11-23T12:28:27"
+  },
+  {
+   "call": "H016:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3308,
+    "output_tokens": 1671,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.046652,
+    "reservation_id": "r-03182293fa80",
+    "request_id": "req_011ChLFhsk6QD2hKwrXAJ1VH",
+    "not_processed_retries": 0
+   },
+   "latency_s": 16.79,
+   "at": "2026-11-23T12:28:44"
+  },
+  {
+   "call": "H016:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2972,
+    "output_tokens": 538,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.022648,
+    "reservation_id": "r-be12774f7820",
+    "request_id": "req_011ChLFj9houa8ezTLCinhQu",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.13,
+   "at": "2026-11-23T12:28:50"
+  },
+  {
+   "call": "H017:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3309,
+    "output_tokens": 1499,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.043216,
+    "reservation_id": "r-94d94dc6a6b3",
+    "request_id": "req_011ChLFja6GaXNUFyD59krCZ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 13.62,
+   "at": "2026-11-23T12:29:04"
+  },
+  {
+   "call": "H017:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2863,
+    "output_tokens": 716,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.025772,
+    "reservation_id": "r-95670de7d37f",
+    "request_id": "req_011ChLFkaDEDEefFn6bF6KaU",
+    "not_processed_retries": 0
+   },
+   "latency_s": 7.52,
+   "at": "2026-11-23T12:29:11"
+  },
+  {
+   "call": "H018:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3262,
+    "output_tokens": 626,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.025568,
+    "reservation_id": "r-17069058e8bc",
+    "request_id": "req_011ChLFm8PExdt8QUyXfz5Yb",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.72,
+   "at": "2026-11-23T12:29:18"
+  },
+  {
+   "call": "H018:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3313,
+    "output_tokens": 688,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.027012,
+    "reservation_id": "r-f853b4f93fb0",
+    "request_id": "req_011ChLFmcqGLevsxAa1TK58U",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.51,
+   "at": "2026-11-23T12:29:25"
+  },
+  {
+   "call": "H018:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2859,
+    "output_tokens": 978,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.030996,
+    "reservation_id": "r-d7573afa9a70",
+    "request_id": "req_011ChLFn6wDWJwQYynkTvB2R",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.42,
+   "at": "2026-11-23T12:29:33"
+  },
+  {
+   "call": "H018:gen3",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3364,
+    "output_tokens": 1573,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.044916,
+    "reservation_id": "r-bdb3b405eb01",
+    "request_id": "req_011ChLFniswYR2YvEPHzph93",
+    "not_processed_retries": 0
+   },
+   "latency_s": 14.04,
+   "at": "2026-11-23T12:29:47"
+  },
+  {
+   "call": "H018:gen4",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3313,
+    "output_tokens": 908,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.031412,
+    "reservation_id": "r-5c57f6177765",
+    "request_id": "req_011ChLFokf87HwSz4RbuS7BV",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.88,
+   "at": "2026-11-23T12:29:56"
+  },
+  {
+   "call": "H018:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2878,
+    "output_tokens": 994,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.031392,
+    "reservation_id": "r-bdc5e7175f0b",
+    "request_id": "req_011ChLFpR2CEaguPSnVL1hv9",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.52,
+   "at": "2026-11-23T12:30:05"
+  },
+  {
+   "call": "H019:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3322,
+    "output_tokens": 1150,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.036288,
+    "reservation_id": "r-2ee148eeb315",
+    "request_id": "req_011ChLFq3J1kbWcbh7QMaZTJ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.46,
+   "at": "2026-11-23T12:30:15"
+  },
+  {
+   "call": "H019:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2880,
+    "output_tokens": 403,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.01958,
+    "reservation_id": "r-6375afda9b71",
+    "request_id": "req_011ChLFqp1qpxXxKdPKyRozG",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.78,
+   "at": "2026-11-23T12:30:20"
+  },
+  {
+   "call": "H020:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3175,
+    "output_tokens": 754,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.02778,
+    "reservation_id": "r-98e4952a391d",
+    "request_id": "req_011ChLFrAMDFFZqRZ6KTtKKA",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.82,
+   "at": "2026-11-23T12:30:27"
+  },
+  {
+   "call": "H020:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2589,
+    "output_tokens": 372,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017796,
+    "reservation_id": "r-b5058a6c450a",
+    "request_id": "req_011ChLFrfk2fPbG9iYXGNwjJ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 3.59,
+   "at": "2026-11-23T12:30:30"
+  },
+  {
+   "call": "H020:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3303,
+    "output_tokens": 854,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.030292,
+    "reservation_id": "r-768a6ff74ecd",
+    "request_id": "req_011ChLFrvtr9a7sYyLVtgrVT",
+    "not_processed_retries": 0
+   },
+   "latency_s": 7.38,
+   "at": "2026-11-23T12:30:38"
+  },
+  {
+   "call": "H020:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2599,
+    "output_tokens": 490,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.020196,
+    "reservation_id": "r-8c9ad481064c",
+    "request_id": "req_011ChLFsUkGKd1hTHAH2e9XV",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.22,
+   "at": "2026-11-23T12:30:43"
+  },
+  {
+   "call": "H021:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3043,
+    "output_tokens": 724,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.026652,
+    "reservation_id": "r-180a4d9c6a54",
+    "request_id": "req_011ChLFsrzyxzbPdmWmSUJVS",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.57,
+   "at": "2026-11-23T12:30:49"
+  },
+  {
+   "call": "H021:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2418,
+    "output_tokens": 788,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.025432,
+    "reservation_id": "r-759d750b340d",
+    "request_id": "req_011ChLFtM4wRs3HfHAnMUkLK",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.73,
+   "at": "2026-11-23T12:30:56"
+  },
+  {
+   "call": "H021:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3217,
+    "output_tokens": 731,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.027488,
+    "reservation_id": "r-a2b733c4dfac",
+    "request_id": "req_011ChLFtrXyNcq69vyL9hk8d",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.15,
+   "at": "2026-11-23T12:31:02"
+  },
+  {
+   "call": "H021:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2430,
+    "output_tokens": 398,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.01768,
+    "reservation_id": "r-d525d03ac51f",
+    "request_id": "req_011ChLFuJ9MDbEssUPnWX5cG",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.11,
+   "at": "2026-11-23T12:31:06"
+  },
+  {
+   "call": "H022:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3256,
+    "output_tokens": 1000,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.033024,
+    "reservation_id": "r-38604d1fd510",
+    "request_id": "req_011ChLFubd5BR1vTHaCoCfhj",
+    "not_processed_retries": 0
+   },
+   "latency_s": 11.28,
+   "at": "2026-11-23T12:31:18"
+  },
+  {
+   "call": "H022:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3323,
+    "output_tokens": 861,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.030512,
+    "reservation_id": "r-ace4ec20aa25",
+    "request_id": "req_011ChLFvRqyGioNEyvQFFMq3",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.31,
+   "at": "2026-11-23T12:31:26"
+  },
+  {
+   "call": "H022:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2791,
+    "output_tokens": 363,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.018424,
+    "reservation_id": "r-9ad5e417215d",
+    "request_id": "req_011ChLFw3hjp3ccUpeUk7XKB",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.15,
+   "at": "2026-11-23T12:31:32"
+  },
+  {
+   "call": "H023:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3340,
+    "output_tokens": 1273,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.03882,
+    "reservation_id": "r-96f178d097da",
+    "request_id": "req_011ChLFwVqNCnmD5UHS9vuCu",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.98,
+   "at": "2026-11-23T12:31:43"
+  },
+  {
+   "call": "H023:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2934,
+    "output_tokens": 415,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.020036,
+    "reservation_id": "r-8b062085545d",
+    "request_id": "req_011ChLFxJvKDt8G9QjwyM7b8",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.48,
+   "at": "2026-11-23T12:31:48"
+  },
+  {
+   "call": "H024:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3197,
+    "output_tokens": 1439,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.041568,
+    "reservation_id": "r-ad33d0a63174",
+    "request_id": "req_011ChLFxdprFfGK8jfaD7jDf",
+    "not_processed_retries": 0
+   },
+   "latency_s": 14.11,
+   "at": "2026-11-23T12:32:02"
+  },
+  {
+   "call": "H024:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2722,
+    "output_tokens": 983,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.030548,
+    "reservation_id": "r-7d85fd2acc0f",
+    "request_id": "req_011ChLFygPg58eYXqDAEzGK1",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.36,
+   "at": "2026-11-23T12:32:10"
+  },
+  {
+   "call": "H024:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3358,
+    "output_tokens": 880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.031032,
+    "reservation_id": "r-1ba4d09c65ba",
+    "request_id": "req_011ChLFzJ32nY9AS39vKxp49",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.98,
+   "at": "2026-11-23T12:32:19"
+  },
+  {
+   "call": "H024:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2710,
+    "output_tokens": 779,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.02642,
+    "reservation_id": "r-4671bf5ba7c6",
+    "request_id": "req_011ChLFzye2ZNxF751ni8cuZ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.17,
+   "at": "2026-11-23T12:32:27"
+  },
+  {
+   "call": "H025:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3286,
+    "output_tokens": 1569,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.044524,
+    "reservation_id": "r-381fd3c4a113",
+    "request_id": "req_011ChLG1ZQ2rbpaBdfKt8g2C",
+    "not_processed_retries": 0
+   },
+   "latency_s": 13.77,
+   "at": "2026-11-23T12:32:41"
+  },
+  {
+   "call": "H025:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2855,
+    "output_tokens": 369,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0188,
+    "reservation_id": "r-5f98e50c6759",
+    "request_id": "req_011ChLG2aM826HXYS2UecwZB",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.24,
+   "at": "2026-11-23T12:32:45"
+  },
+  {
+   "call": "H026:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3098,
+    "output_tokens": 875,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.029892,
+    "reservation_id": "r-4d8193f1649a",
+    "request_id": "req_011ChLG2tL78eq1L3xgejGMp",
+    "not_processed_retries": 0
+   },
+   "latency_s": 9.43,
+   "at": "2026-11-23T12:32:55"
+  },
+  {
+   "call": "H026:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2543,
+    "output_tokens": 643,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.023032,
+    "reservation_id": "r-ce61fb0bebf3",
+    "request_id": "req_011ChLG3ate7DBvpdvm6Gne7",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.66,
+   "at": "2026-11-23T12:33:00"
+  },
+  {
+   "call": "H026:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3307,
+    "output_tokens": 1016,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.033548,
+    "reservation_id": "r-ead75569d2de",
+    "request_id": "req_011ChLG42G7vBym4CA2ZxXN5",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.06,
+   "at": "2026-11-23T12:33:10"
+  },
+  {
+   "call": "H026:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2539,
+    "output_tokens": 492,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.019996,
+    "reservation_id": "r-14bb52258c0e",
+    "request_id": "req_011ChLG4k26a5L3h1Nfuph9y",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.84,
+   "at": "2026-11-23T12:33:15"
+  },
+  {
+   "call": "H027:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3240,
+    "output_tokens": 1393,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.04082,
+    "reservation_id": "r-295eed923b15",
+    "request_id": "req_011ChLG933PLgwNhFcsiTQHk",
+    "not_processed_retries": 0
+   },
+   "latency_s": 12.91,
+   "at": "2026-11-23T12:34:22"
+  },
+  {
+   "call": "H027:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2771,
+    "output_tokens": 336,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017804,
+    "reservation_id": "r-c2feda69f108",
+    "request_id": "req_011ChLG9zDFco1iZgCsvGGUM",
+    "not_processed_retries": 0
+   },
+   "latency_s": 3.47,
+   "at": "2026-11-23T12:34:25"
+  },
+  {
+   "call": "H028:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3279,
+    "output_tokens": 1590,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.044916,
+    "reservation_id": "r-bfbd599856cc",
+    "request_id": "req_011ChLGAEzkJmpJWomwarA2V",
+    "not_processed_retries": 0
+   },
+   "latency_s": 13.69,
+   "at": "2026-11-23T12:34:39"
+  },
+  {
+   "call": "H028:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2840,
+    "output_tokens": 598,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.02332,
+    "reservation_id": "r-dbaee2824702",
+    "request_id": "req_011ChLGBFqPUyxt275fq9Q2J",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.71,
+   "at": "2026-11-23T12:34:45"
+  },
+  {
+   "call": "H029:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3115,
+    "output_tokens": 1264,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.03774,
+    "reservation_id": "r-f7353f602626",
+    "request_id": "req_011ChLGBhs4KNTw59vBadvXw",
+    "not_processed_retries": 0
+   },
+   "latency_s": 12.39,
+   "at": "2026-11-23T12:34:57"
+  },
+  {
+   "call": "H029:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2605,
+    "output_tokens": 607,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.02256,
+    "reservation_id": "r-541f8bb416be",
+    "request_id": "req_011ChLGCbEUpdirkK7eGxzxR",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.19,
+   "at": "2026-11-23T12:35:03"
+  },
+  {
+   "call": "H030:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3222,
+    "output_tokens": 925,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.031388,
+    "reservation_id": "r-806034ceccc1",
+    "request_id": "req_011ChLGD3bEgf49UVE663bSL",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.55,
+   "at": "2026-11-23T12:35:12"
+  },
+  {
+   "call": "H030:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2713,
+    "output_tokens": 578,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.022412,
+    "reservation_id": "r-3d0b24dce55a",
+    "request_id": "req_011ChLGDgTmwJth4MAPtaBtL",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.5,
+   "at": "2026-11-23T12:35:17"
+  },
+  {
+   "call": "H031:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3267,
+    "output_tokens": 1232,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.037708,
+    "reservation_id": "r-6645a745173d",
+    "request_id": "req_011ChLGE5e4BQWcFYBfi53K8",
+    "not_processed_retries": 0
+   },
+   "latency_s": 11.08,
+   "at": "2026-11-23T12:35:28"
+  },
+  {
+   "call": "H031:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2796,
+    "output_tokens": 1013,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.031444,
+    "reservation_id": "r-817a329fc18f",
+    "request_id": "req_011ChLGEu8omLhL2YrujCsHV",
+    "not_processed_retries": 0
+   },
+   "latency_s": 8.59,
+   "at": "2026-11-23T12:35:37"
+  },
+  {
+   "call": "H032:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3130,
+    "output_tokens": 829,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0291,
+    "reservation_id": "r-03733674da91",
+    "request_id": "req_011ChLGFXz72aExPwnfMM1KC",
+    "not_processed_retries": 0
+   },
+   "latency_s": 7.57,
+   "at": "2026-11-23T12:35:44"
+  },
+  {
+   "call": "H032:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2537,
+    "output_tokens": 384,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017828,
+    "reservation_id": "r-cfff574be545",
+    "request_id": "req_011ChLGG6GovsKg2EmYvG5nR",
+    "not_processed_retries": 0
+   },
+   "latency_s": 3.8,
+   "at": "2026-11-23T12:35:48"
+  },
+  {
+   "call": "H033:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3059,
+    "output_tokens": 259,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017416,
+    "reservation_id": "r-3cfbdfe671aa",
+    "request_id": "req_011ChLGGNRQL7yASdSvAaAkQ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 3.05,
+   "at": "2026-11-23T12:35:51"
+  },
+  {
+   "call": "H033:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2459,
+    "output_tokens": 401,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017856,
+    "reservation_id": "r-fe41a9ae30d9",
+    "request_id": "req_011ChLGGbPmMKipyAfYMeziF",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.41,
+   "at": "2026-11-23T12:35:56"
+  },
+  {
+   "call": "H034:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3255,
+    "output_tokens": 1120,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.03542,
+    "reservation_id": "r-b5d0b4184e71",
+    "request_id": "req_011ChLGGvFaC2eiBsfk1u25e",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.41,
+   "at": "2026-11-23T12:36:06"
+  },
+  {
+   "call": "H034:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3341,
+    "output_tokens": 1177,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.036904,
+    "reservation_id": "r-84c32c3ef153",
+    "request_id": "req_011ChLGHgjFkywqxN8WuwmH6",
+    "not_processed_retries": 0
+   },
+   "latency_s": 11.07,
+   "at": "2026-11-23T12:36:17"
+  },
+  {
+   "call": "H034:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2804,
+    "output_tokens": 581,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.022836,
+    "reservation_id": "r-219e791f989c",
+    "request_id": "req_011ChLGJWGEskKrdLWP9zNRE",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.22,
+   "at": "2026-11-23T12:36:22"
+  },
+  {
+   "call": "H035:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3224,
+    "output_tokens": 1588,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.044656,
+    "reservation_id": "r-aeaa22ec60cb",
+    "request_id": "req_011ChLGJtfPSakETe65E8DDy",
+    "not_processed_retries": 0
+   },
+   "latency_s": 15.05,
+   "at": "2026-11-23T12:36:37"
+  },
+  {
+   "call": "H035:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2758,
+    "output_tokens": 739,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.025812,
+    "reservation_id": "r-8b57d018906e",
+    "request_id": "req_011ChLGKzzRXBtYwRXELCJkT",
+    "not_processed_retries": 0
+   },
+   "latency_s": 6.65,
+   "at": "2026-11-23T12:36:44"
+  },
+  {
+   "call": "H036:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3362,
+    "output_tokens": 1490,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.043248,
+    "reservation_id": "r-9690c798bfde",
+    "request_id": "req_011ChLGLVSBr6ZsUFUkqsAQx",
+    "not_processed_retries": 0
+   },
+   "latency_s": 14.89,
+   "at": "2026-11-23T12:36:59"
+  },
+  {
+   "call": "H036:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 3013,
+    "output_tokens": 417,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.020392,
+    "reservation_id": "r-3719538bb27d",
+    "request_id": "req_011ChLGMbR9KHMoxQDEnG7C7",
+    "not_processed_retries": 0
+   },
+   "latency_s": 3.9,
+   "at": "2026-11-23T12:37:03"
+  },
+  {
+   "call": "H037:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3331,
+    "output_tokens": 1164,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.036604,
+    "reservation_id": "r-32a97bad773b",
+    "request_id": "req_011ChLGMsewuEQJ1sUBR42AC",
+    "not_processed_retries": 0
+   },
+   "latency_s": 10.09,
+   "at": "2026-11-23T12:37:13"
+  },
+  {
+   "call": "H037:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2952,
+    "output_tokens": 300,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017808,
+    "reservation_id": "r-8801f5cdb30e",
+    "request_id": "req_011ChLGNczfqQsZh8gbDN2JW",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.07,
+   "at": "2026-11-23T12:37:17"
+  },
+  {
+   "call": "H038:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3079,
+    "output_tokens": 262,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.017556,
+    "reservation_id": "r-7742570d1b3d",
+    "request_id": "req_011ChLGNvD1z9Hi8eTBHaCpQ",
+    "not_processed_retries": 0
+   },
+   "latency_s": 2.39,
+   "at": "2026-11-23T12:37:19"
+  },
+  {
+   "call": "H038:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2482,
+    "output_tokens": 436,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.018648,
+    "reservation_id": "r-1e549306ba3b",
+    "request_id": "req_011ChLGP6Sv9oeexgix6fsTf",
+    "not_processed_retries": 0
+   },
+   "latency_s": 4.44,
+   "at": "2026-11-23T12:37:24"
+  },
+  {
+   "call": "H039:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 6000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation"
+   },
+   "usage": {
+    "input_tokens": 3204,
+    "output_tokens": 308,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.018976,
+    "reservation_id": "r-eb0ff75533fd",
+    "request_id": "req_011ChLGPRVQQap4myuQb2ebp",
+    "not_processed_retries": 0
+   },
+   "latency_s": 2.79,
+   "at": "2026-11-23T12:37:27"
+  },
+  {
+   "call": "H039:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "api",
+    "model": "claude-opus-5-5",
+    "max_tokens": 4000,
+    "effort": "medium",
+    "sdk_max_retries": 0,
+    "budget_phase": "generation",
+    "budget_stage": "generation_review"
+   },
+   "usage": {
+    "input_tokens": 2664,
+    "output_tokens": 696,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.024576,
+    "reservation_id": "r-8272bf32651e",
+    "request_id": "req_011ChLGPdRVUA4iX39ZjYvtr",
+    "not_processed_retries": 0
+   },
+   "latency_s": 5.93,
+   "at": "2026-11-23T12:37:33"
+  }
+ ],
+ "totals": {
+  "calls": 27,
+  "input_tokens": 80502,
+  "output_tokens": 21687,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H015": {
+   "status": "passed",
+   "attempts": 2
+  },
+  "H016": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H017": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H018": {
+   "status": "passed",
+   "attempts": 4
+  },
+  "H019": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H020": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H021": {
+   "status": "passed",
+   "attempts": 2
+  },
+  "H022": {
+   "status": "passed",
+   "attempts": 2
+  },
+  "H023": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H024": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H025": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H026": {
+   "status": "passed",
+   "attempts": 2
+  },
+  "H027": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H028": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H029": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H030": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H031": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H032": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H033": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H034": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H035": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H036": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H037": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H038": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H039": {
+   "status": "needs_human_review",
+   "attempts": 1
+  }
+ }
+}

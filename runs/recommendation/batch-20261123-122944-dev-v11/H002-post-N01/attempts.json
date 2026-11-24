@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep had only a brief hallway interaction with Dr. Hartley between patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Caught Dr. Hartley briefly in the hallway between patients.\"}]},{\"summary\":\"Dr. Hartley said he has been discussing adjuvant options with appropriate patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"He mentioned he has been discussing adjuvant options with appropriate patients.\"}]},{\"summary\":\"No questions or requests for information were raised for the rep.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"No questions for me.\"}]},{\"summary\":\"Dr. Hartley asked that future time with the care team be arranged through the office manager.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"office manager\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked that future care-team time be scheduled through the office manager, so the rep should route scheduling there. No deadline was stated.\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4650,
+      "output_tokens": 758,
+      "reported_cost_usd": 0.032797400000000004
+    },
+    "latency_s": 9.683444583788514
+  }
+]

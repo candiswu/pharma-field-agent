@@ -1,0 +1,155 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options. The rep said they would connect her with the right contact. The product, the type of paperwork (for example prior authorization) and the payer are not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options."
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      },
+      {
+        "summary": "In an earlier note, an unnamed care team member raised a patient's out-of-pocket cost difficulty and asked if anything could help. The rep said they would look into it. No record shows that any request was submitted, any contact was made or the issue was addressed, so its status is unknown. The records do not show whether this is the same patient as in H005-N03.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Raman said her team handles most of the paperwork for new starts. She made no requests in that interaction.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts. No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "This is a new, explicit coordinator request to be walked through support options for paperwork delays on a patient starting adjuvant therapy. The rep committed to connecting her with the right contact. Routing to access/reimbursement support fits a coverage-process question. No coverage outcome is implied.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      },
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The out-of-pocket cost question from H005-N02 has no documented follow-up. The rep should check whether any assistance was already started, so it is not duplicated and is not left unaddressed. This would also show whether that issue relates to the current paperwork request.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "mentioned a patient having trouble with out-of-pocket cost and asked if anything could help"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Several facts are needed to route the request correctly: the product, the type of paperwork (for example prior authorization), the coordinator's name and contact details, and whether this is the same patient as the H005-N02 cost issue.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Product for the patient starting adjuvant therapy (not stated in H005-N03)",
+      "Type of paperwork causing the delay (e.g., prior authorization, benefits verification) and payer",
+      "Coordinator's name and preferred contact channel",
+      "Whether the H005-N03 patient is the same as the H005-N02 out-of-pocket cost patient",
+      "Whether any assistance was requested, submitted or completed after H005-N02",
+      "Identity and role of the care team member in H005-N02"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options. The rep said they would connect her with the right contact. The product, the type of paperwork (for example prior authorization) and the payer are not documented.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\"\n        },\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"In an earlier note, an unnamed care team member raised a patient's out-of-pocket cost difficulty and asked if anything could help. The rep said they would look into it. No record shows that any request was submitted, any contact was made or the issue was addressed, so its status is unknown. The records do not show whether this is the same patient as in H005-N03.\",\n      \"speaker_role\": \"unknown\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Raman said her team handles most of the paperwork for new starts. She made no requests in that interaction.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts. No requests.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": \"coordinator at Cedar Hollow\",\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"This is a new, explicit coordinator request to be walked through support options for paperwork delays on a patient starting adjuvant therapy. The rep committed to connecting her with the right contact. Routing to access/reimbursement support fits a coverage-process question. No coverage outcome is implied.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"asked who could walk her through the support options\"\n        },\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ],\n      \"assumptions\": [\"A2\", \"A8\", \"A5\"]\n    },\n    {\n      \"action_type\": \"check_existing_assistance\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The out-of-pocket cost question from H005-N02 has no documented follow-up. The rep should check whether any assistance was already started, so it is not duplicated and is not left unaddressed. This would also show whether that issue relates to the current paperwork request.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"mentioned a patient having trouble with out-of-pocket cost and asked if anything could help\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ],\n      \"assumptions\": [\"A2\", \"A8\", \"A5\"]\n    },\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"Several facts are needed to route the request correctly: the product, the type of paperwork (for example prior authorization), the coordinator's name and contact details, and whether this is the same patient as the H005-N02 cost issue.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"the paperwork for a patient starting adjuvant therapy is taking a while\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name)\"\n        }\n      ],\n      \"assumptions\": [\"A5\"]\n    }\n  ],\n  \"missing_information\": [\n    \"Product for the patient starting adjuvant therapy (not stated in H005-N03)\",\n    \"Type of paperwork causing the delay (e.g., prior authorization, benefits verification) and payer\",\n    \"Coordinator's name and preferred contact channel\",\n    \"Whether the H005-N03 patient is the same as the H005-N02 out-of-pocket cost patient\",\n    \"Whether any assistance was requested, submitted or completed after H005-N02\",\n    \"Identity and role of the care team member in H005-N02\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v1",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4553,
+    "output_tokens": 2378,
+    "reported_cost_usd": 0.0739374,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 24.04
+}

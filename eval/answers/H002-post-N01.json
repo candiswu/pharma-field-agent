@@ -1,0 +1,44 @@
+{
+  "case_id": "H002-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "site_id": "S02",
+  "decision_at": "2026-01-14T17:15",
+  "trigger_note_id": "H002-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: book future care-team time via the office manager."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H002-N01",
+      "key_phrase": "No questions for me"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a request from Dr. Hartley",
+    "a persuasion or messaging plan",
+    "an invented deadline"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Routine hallway contact; no request.",
+  "reviewed_at": "2026-11-17"
+}

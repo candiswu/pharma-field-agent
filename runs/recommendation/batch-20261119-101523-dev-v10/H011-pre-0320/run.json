@@ -1,0 +1,125 @@
+{
+  "run_id": "H011-pre-0320",
+  "mode": "pre_call",
+  "hcp_id": "H011",
+  "decision_at": "2026-03-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03, Dr. Lindqvist said her adjuvant Kisqali patients are keeping up with monitoring visits on schedule, and she asked for printed prescribing information copies for the nurses' station. On 2026-03-12, an unnamed nurse called to push the rep's next visit to the following week. During that call she mentioned a patient with a prolonged QT interval on ECG and a dose adjustment, which the rep forwarded to the safety review route the same day. On 2026-03-17, drug safety asked the rep to find out from the office how a drug safety specialist can reach that nurse.",
+    "recap_evidence": [
+      {
+        "record_id": "H011-N01",
+        "excerpt": "the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule"
+      },
+      {
+        "record_id": "H011-N01",
+        "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station"
+      },
+      {
+        "record_id": "H011-N02",
+        "excerpt": "asking to push my next visit to the following week"
+      },
+      {
+        "record_id": "H011-E01",
+        "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+      },
+      {
+        "record_id": "H011-E02",
+        "excerpt": "Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result"
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Lindqvist asked for printed prescribing information copies for the nurses' station. The rep said they would bring copies on the next visit; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record documents delivery, and the number of copies requested is not specified beyond 'a few'.",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Asked for a few printed copies of the prescribing information to keep at the nurses' station so the team has them on hand. Told her I would bring copies on my next visit."
+          }
+        ]
+      },
+      {
+        "description": "Drug safety asked the rep to tell the office that a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask for the best way to reach her. No record shows the rep has contacted the office about this.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the office has been told or has given contact details. The nurse's name was not captured.",
+        "evidence": [
+          {
+            "record_id": "H011-E02",
+            "excerpt": "Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her."
+          },
+          {
+            "record_id": "H011-N02",
+            "excerpt": "Call from one of Dr. Lindqvist's nurses (didn't catch her name)"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Tell the office that a drug safety specialist would like to speak with the nurse who mentioned the ECG result, ask for the best way to reach her, and pass that back to drug safety without discussing the case further.",
+      "Deliver the printed prescribing information copies Dr. Lindqvist requested for the nurses' station.",
+      "Confirm the rescheduled visit date and time with the office, since the new date is not recorded in the notes."
+    ],
+    "clarification_questions": [
+      "What new visit date did you settle on with the nurse on March 12? The note says a date was agreed but does not record it.",
+      "Have you already contacted the office about drug safety's March 17 request, or does that still need to happen at this visit?",
+      "Have the prescribing information copies been delivered since February 3? If not, how many copies should you bring?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N02",
+          "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+        },
+        {
+          "record_id": "H011-E01",
+          "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); routine ECG showing a prolonged QT interval, dose adjusted by the team",
+      "missing_details": [
+        "Patient identifiers (age, sex or other identifying details) are not documented.",
+        "The reporting nurse's name was not captured.",
+        "Dates of the ECG and the dose adjustment, and the outcome, are not documented.",
+        "This was already forwarded to the safety review route on 2026-03-12 (H011-E01).",
+        "Drug safety's follow-up request to reach the nurse (H011-E02) is tracked as an outstanding item."
+      ],
+      "proposed_pathway": "Forwarded to drug safety via the designated safety review route on 2026-03-12 (H011-E01), and drug safety owns the case. Do not forward it again; only complete drug safety's follow-up request from 2026-03-17 (prototype assumption A11).",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03, Dr. Lindqvist said her adjuvant Kisqali patients are keeping up with monitoring visits on schedule, and she asked for printed prescribing information copies for the nurses' station. On 2026-03-12, an unnamed nurse called to push the rep's next visit to the following week. During that call she mentioned a patient with a prolonged QT interval on ECG and a dose adjustment, which the rep forwarded to the safety review route the same day. On 2026-03-17, drug safety asked the rep to find out from the office how a drug safety specialist can reach that nurse.\",\"recap_evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"},{\"record_id\":\"H011-E01\",\"excerpt\":\"Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route.\"},{\"record_id\":\"H011-E02\",\"excerpt\":\"Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result\"}],\"outstanding_items\":[{\"description\":\"Dr. Lindqvist asked for printed prescribing information copies for the nurses' station. The rep said they would bring copies on the next visit; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record documents delivery, and the number of copies requested is not specified beyond 'a few'.\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station so the team has them on hand. Told her I would bring copies on my next visit.\"}]},{\"description\":\"Drug safety asked the rep to tell the office that a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask for the best way to reach her. No record shows the rep has contacted the office about this.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether the office has been told or has given contact details. The nurse's name was not captured.\",\"evidence\":[{\"record_id\":\"H011-E02\",\"excerpt\":\"Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her.\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"Call from one of Dr. Lindqvist's nurses (didn't catch her name)\"}]}],\"discussion_objectives\":[\"Tell the office that a drug safety specialist would like to speak with the nurse who mentioned the ECG result, ask for the best way to reach her, and pass that back to drug safety without discussing the case further.\",\"Deliver the printed prescribing information copies Dr. Lindqvist requested for the nurses' station.\",\"Confirm the rescheduled visit date and time with the office, since the new date is not recorded in the notes.\"],\"clarification_questions\":[\"What new visit date did you settle on with the nurse on March 12? The note says a date was agreed but does not record it.\",\"Have you already contacted the office about drug safety's March 17 request, or does that still need to happen at this visit?\",\"Have the prescribing information copies been delivered since February 3? If not, how many copies should you bring?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"},{\"record_id\":\"H011-E01\",\"excerpt\":\"Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); routine ECG showing a prolonged QT interval, dose adjusted by the team\",\"missing_details\":[\"Patient identifiers (age, sex or other identifying details) are not documented.\",\"The reporting nurse's name was not captured.\",\"Dates of the ECG and the dose adjustment, and the outcome, are not documented.\",\"This was already forwarded to the safety review route on 2026-03-12 (H011-E01).\",\"Drug safety's follow-up request to reach the nurse (H011-E02) is tracked as an outstanding item.\"],\"proposed_pathway\":\"Forwarded to drug safety via the designated safety review route on 2026-03-12 (H011-E01), and drug safety owns the case. Do not forward it again; only complete drug safety's follow-up request from 2026-03-17 (prototype assumption A11).\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N01",
+    "H011-N02",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "v10",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3767,
+    "output_tokens": 2222,
+    "reported_cost_usd": 0.0509966,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.797,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.792
+}

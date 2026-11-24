@@ -1,0 +1,82 @@
+{
+  "run_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-03-03T18:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the prior authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. The navigator said no further help is needed. This updates the access introduction submitted on 2026-01-28.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact."
+          },
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note reports, per the navigator, that the prior authorization issue was taken care of after the office spoke with the access contact, and that no further help is needed. The current note raises no new request. This does not confirm any coverage outcome beyond what the navigator stated. Older open items not mentioned in the current note (e.g., the coordinator's January request for the patient support program information sheet) are left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The navigator reported that the prior authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. The navigator said no further help is needed. This updates the access introduction submitted on 2026-01-28.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact.\"},{\"record_id\":\"H004-N03\",\"excerpt\":\"No further help needed.\"},{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note reports, per the navigator, that the prior authorization issue was taken care of after the office spoke with the access contact, and that no further help is needed. The current note raises no new request. This does not confirm any coverage outcome beyond what the navigator stated. Older open items not mentioned in the current note (e.g., the coordinator's January request for the patient support program information sheet) are left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"No further help needed.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N03",
+    "H004-N01",
+    "H004-N02",
+    "H004-E01"
+  ],
+  "prompt_version": "v6",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5226,
+    "output_tokens": 553,
+    "reported_cost_usd": 0.0180066,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.784,
+    "peak_rss_mb": 38.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.775
+}

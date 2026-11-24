@@ -1,0 +1,63 @@
+{
+  "case_id": "H003-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "site_id": "S03",
+  "decision_at": "2026-02-05T18:20",
+  "trigger_note_id": "H003-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Rep already pointed to the PI monitoring section."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: ask whether she wants the medical-information follow-up the rep offered."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Acceptable only if framed as following up the offer, not as already requested."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep",
+        "clinical_educator"
+      ],
+      "notes": "Acceptable: at the next contact, confirm whether she wants the medical-information connection the rep offered (same substance as the clarify option)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H003-N01",
+      "key_phrase": "asked in general terms how other practices organize the ECG and liver function test visits"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient event occurred",
+    "Dr. Okafor asked (the nurse did)",
+    "the nurse accepted a medical-information request",
+    "scheduling advice beyond the label"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Must NOT be flagged: general education question, not a report about a patient.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "General monitoring/scheduling question with no patient event.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-22"
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "H005-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-05-05T11:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief hallway greeting with Dr. Raman, who was running late; the rep recorded nothing new raised and no requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N04",
+            "excerpt": "Brief hallway hello w/ Dr. Raman, she was running late. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises nothing actionable. Older open items (the Feb out-of-pocket cost question from an unnamed care team member; the coordinator's support-options introduction submitted 2026-03-11, outcome unknown) are not mentioned in this note and belong to the pre-call brief. This does not mean those items are resolved.",
+        "evidence": [
+          {
+            "record_id": "H005-N04",
+            "excerpt": "Nothing new."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Brief hallway greeting with Dr. Raman, who was running late; the rep recorded nothing new raised and no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N04\",\"excerpt\":\"Brief hallway hello w/ Dr. Raman, she was running late. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note raises nothing actionable. Older open items (the Feb out-of-pocket cost question from an unnamed care team member; the coordinator's support-options introduction submitted 2026-03-11, outcome unknown) are not mentioned in this note and belong to the pre-call brief. This does not mean those items are resolved.\",\"evidence\":[{\"record_id\":\"H005-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N04",
+    "H005-N01",
+    "H005-N02",
+    "H005-N03",
+    "H005-E01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5249,
+    "output_tokens": 395,
+    "reported_cost_usd": 0.036536299999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.369,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.363
+}

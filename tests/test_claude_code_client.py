@@ -32,7 +32,8 @@ else:
     result = "```json\n" + json.dumps(json.load(open(os.environ["FAKE_FIXTURE"]))[hid]) + "\n```"
 print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": result,
                   "usage": {"input_tokens": 1200, "output_tokens": 400},
-                  "modelUsage": {"claude-fake-model": {}}, "total_cost_usd": 0.01}))
+                  "modelUsage": {"claude-fake-model": {}}, "total_cost_usd": 0.01,
+                  "stop_reason": os.environ.get("FAKE_STOP", "end_turn")}))
 """
 
 
@@ -85,3 +86,39 @@ def test_missing_cli_gives_clear_error(monkeypatch):
     monkeypatch.delenv("PFNA_CLAUDE_BIN", raising=False)
     with pytest.raises(ClaudeCodeError, match="not found"):
         ClaudeCodeClient()
+
+
+def test_stop_reason_is_passed_through(fake_claude, monkeypatch):
+    """Truncation detection (runner) needs the CLI's stop_reason (Kira, Nov 17, B4)."""
+    path, _ = fake_claude
+    client = ClaudeCodeClient(claude_bin=str(path))
+    assert client.complete("independent reviewer", "x").stop_reason == "end_turn"
+    monkeypatch.setenv("FAKE_STOP", "max_tokens")
+    assert client.complete("independent reviewer", "x").stop_reason == "max_tokens"
+
+
+def test_answer_model_is_separated_from_the_cli_helper_model():
+    """P7: `claude -p` also makes a small helper call (Haiku), so modelUsage lists two models."""
+    from pfna.claude_code_client import answer_model
+
+    # Real shape from H012-post-N04 (Nov 19): the helper wrote MORE tokens than the short answer.
+    usage = {"claude-haiku-5-5": {"outputTokens": 384}, "claude-opus-5-5": {"outputTokens": 309}}
+    expected = ("claude-opus-5-5", ["claude-haiku-5-5"])
+    assert answer_model(usage, requested="claude-opus-5-5") == expected
+    assert answer_model(usage, answer_output_tokens=309) == expected  # not pinned: match the answer
+    assert answer_model(usage) == ("claude-haiku-5-5, claude-opus-5-5", [])  # undecided: as before
+    assert answer_model({"claude-fake-model": {}}) == ("claude-fake-model", [])
+    assert answer_model({}) == (None, [])
+
+
+def test_eval_scripts_pin_the_model_by_default(monkeypatch):
+    """P7: without a pinned model the CLI default can change silently between eval runs."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import run_recommendation as rr
+
+    monkeypatch.delenv("PFNA_CC_MODEL", raising=False)
+    monkeypatch.setenv("PFNA_CLAUDE_BIN", sys.executable)  # any executable; no call is made
+    assert rr.build_client("claude-code", "pre_call").model == rr.DEFAULT_CC_MODEL
+    assert (
+        rr.build_client("claude-code", "pre_call", "claude-sonnet-5-5").model == "claude-sonnet-5-5"
+    )

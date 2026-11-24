@@ -1,0 +1,86 @@
+{
+  "run_id": "H004-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-02T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz said the front desk has found the patient support program sheet useful.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "He mentioned the front desk has found the patient support program sheet useful."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that Dr. Ortiz made no new requests during the brief chat.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note reports positive feedback on the patient support program sheet and no new requests, so nothing actionable is raised. Older open items, such as the coordinator's prior authorization check-in request, are not mentioned here and belong in the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H004-N05",
+            "excerpt": "No new requests from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz said the front desk has found the patient support program sheet useful.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H004-N05\",\"excerpt\":\"He mentioned the front desk has found the patient support program sheet useful.\"}]},{\"summary\":\"The rep recorded that Dr. Ortiz made no new requests during the brief chat.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-N05\",\"excerpt\":\"No new requests from him.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note reports positive feedback on the patient support program sheet and no new requests, so nothing actionable is raised. Older open items, such as the coordinator's prior authorization check-in request, are not mentioned here and belong in the pre-call brief.\",\"evidence\":[{\"record_id\":\"H004-N05\",\"excerpt\":\"No new requests from him.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N05",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4835,
+    "output_tokens": 568,
+    "reported_cost_usd": 0.018194199999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.279,
+    "peak_rss_mb": 38.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.273
+}

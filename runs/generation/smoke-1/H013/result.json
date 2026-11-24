@@ -1,0 +1,55 @@
+{
+ "history_id": "H013",
+ "status": "needs_human_review",
+ "attempts": 1,
+ "issues": [
+  {
+   "record_id": "H013-N03",
+   "check": "speaker",
+   "severity": "warning",
+   "message": "speaker is coordinator but the text attributes words to Dr. Moreno"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H013-N02",
+    "issue_type": "speaker",
+    "severity": "warning",
+    "evidence": "Asked what help exists and who her office should be talking to about it.",
+    "suggested_fix": "Add an explicit subject (Dr. Moreno) so the request is not read as the rep asking."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H013-N01",
+    "text": "Met with Dr. Moreno at Harborview. She plans to start appropriate early breast cancer patients on adjuvant Kisqali and wanted to know how other practices typically organize the 21-days-on, 7-days-off schedule and the early ECG and liver test visits, so her nurses can plan clinic time around them. Pointed her to the dosing and monitoring sections of the PI. She also asked whether there are approved materials for her nurses that walk through the schedule. Told her I'd check which approved materials are available."
+   },
+   {
+    "note_id": "H013-N02",
+    "text": "Short visit with Dr. Moreno at Harborview. She brought up a patient who is about to start adjuvant therapy and is worried about the out-of-pocket cost. Asked what help exists and who her office should be talking to about it. I said I would connect her office with the access contact. She mentioned that her coordinator is the one who handles that paperwork."
+   },
+   {
+    "note_id": "H013-N03",
+    "text": "Dr. Moreno's coordinator returned my call. The access contact reached her last week, and they're working through the options for the patient Dr. Moreno mentioned. Nothing needed from me for now."
+   },
+   {
+    "note_id": "H013-N04",
+    "text": "Saw Dr. Moreno at Harborview. She had a detailed question on NATALEE: whether patients in the trial who had dose interruptions saw different outcomes. Told her that goes beyond what I'm able to discuss and offered to put in a medical information request so she would get a written answer from the medical team. She accepted."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H013-E01",
+    "description": "Submitted an introduction to the access contact for Dr. Moreno's office regarding the out-of-pocket cost question she raised."
+   },
+   {
+    "event_id": "H013-E02",
+    "description": "Submitted a medical information request for Dr. Moreno's question on dose interruptions and outcomes in NATALEE, with a written response requested."
+   }
+  ]
+ }
+}

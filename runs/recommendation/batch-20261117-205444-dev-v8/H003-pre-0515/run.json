@@ -1,0 +1,135 @@
+{
+  "run_id": "H003-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H003",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-05, Dr. Okafor's nurse asked in general terms how practices schedule early ECG and liver function test visits; the rep pointed her to the monitoring section of the prescribing information and offered a medical information connection. On 2026-03-18, Dr. Okafor asked a detailed NATALEE subgroup question and wanted a written response; the rep submitted a medical information request on 2026-03-19. On 2026-04-09, the nurse called to reschedule the visit and mentioned a patient's elevated liver tests and held dose, which the rep forwarded to the safety review route the same day.",
+    "recap_evidence": [
+      {
+        "record_id": "H003-N01",
+        "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+      },
+      {
+        "record_id": "H003-N02",
+        "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+      },
+      {
+        "record_id": "H003-E01",
+        "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+      },
+      {
+        "record_id": "H003-N03",
+        "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+      },
+      {
+        "record_id": "H003-E02",
+        "excerpt": "Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Okafor's medical information request about a NATALEE subgroup, with a written response requested, was submitted. No record documents that the written response was delivered or received.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether medical information has responded or whether Dr. Okafor received the written response.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      },
+      {
+        "description": "The rep offered to connect the nurse with medical information about scheduling ECG and liver function test visits. No record shows whether she wanted this or whether a connection was made.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the nurse accepted the offer.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      },
+      {
+        "description": "The nurse called on 2026-04-09 to reschedule the visit. The new visit time is not documented.",
+        "known_status": null,
+        "uncertainty": "No record states the agreed date or time of the rescheduled visit.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check with Dr. Okafor whether she has received the written medical information response to her NATALEE subgroup question, and offer to follow up with medical information if she has not.",
+      "Ask the nurse whether she still wants a connection to medical information about scheduling ECG and liver function test visits.",
+      "Confirm the rescheduled visit time and logistics with the nurse."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed delivery of the written response to Dr. Okafor's NATALEE subgroup request submitted on 2026-03-19?",
+      "What visit date and time was agreed with the nurse on the 2026-04-09 rescheduling call?",
+      "Did the nurse ever take up the offer of a medical information connection about monitoring visit scheduling?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        },
+        {
+          "record_id": "H003-E02",
+          "excerpt": "Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+      "missing_details": [
+        "Identifiable patient details (no patient identifiers documented)",
+        "Onset date, lab values and outcome not documented",
+        "Already forwarded to the designated safety review route on 2026-04-09 (H003-E02)"
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-04-09 (H003-E02). Drug safety owns the case, so no re-forwarding is needed. No record shows drug safety asking the rep for follow-up information.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-05, Dr. Okafor's nurse asked in general terms how practices schedule early ECG and liver function test visits; the rep pointed her to the monitoring section of the prescribing information and offered a medical information connection. On 2026-03-18, Dr. Okafor asked a detailed NATALEE subgroup question and wanted a written response; the rep submitted a medical information request on 2026-03-19. On 2026-04-09, the nurse called to reschedule the visit and mentioned a patient's elevated liver tests and held dose, which the rep forwarded to the safety review route the same day.\",\"recap_evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"},{\"record_id\":\"H003-N03\",\"excerpt\":\"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"},{\"record_id\":\"H003-E02\",\"excerpt\":\"Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.\"}],\"outstanding_items\":[{\"description\":\"Dr. Okafor's medical information request about a NATALEE subgroup, with a written response requested, was submitted. No record documents that the written response was delivered or received.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether medical information has responded or whether Dr. Okafor received the written response.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"}]},{\"description\":\"The rep offered to connect the nurse with medical information about scheduling ECG and liver function test visits. No record shows whether she wanted this or whether a connection was made.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether the nurse accepted the offer.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]},{\"description\":\"The nurse called on 2026-04-09 to reschedule the visit. The new visit time is not documented.\",\"known_status\":null,\"uncertainty\":\"No record states the agreed date or time of the rescheduled visit.\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"The rest of the call was about finding a new visit time.\"}]}],\"discussion_objectives\":[\"Check with Dr. Okafor whether she has received the written medical information response to her NATALEE subgroup question, and offer to follow up with medical information if she has not.\",\"Ask the nurse whether she still wants a connection to medical information about scheduling ECG and liver function test visits.\",\"Confirm the rescheduled visit time and logistics with the nurse.\"],\"clarification_questions\":[\"Has medical information confirmed delivery of the written response to Dr. Okafor's NATALEE subgroup request submitted on 2026-03-19?\",\"What visit date and time was agreed with the nurse on the 2026-04-09 rescheduling call?\",\"Did the nurse ever take up the offer of a medical information connection about monitoring visit scheduling?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"},{\"record_id\":\"H003-E02\",\"excerpt\":\"Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver tests at a recent check, dose held\",\"missing_details\":[\"Identifiable patient details (no patient identifiers documented)\",\"Onset date, lab values and outcome not documented\",\"Already forwarded to the designated safety review route on 2026-04-09 (H003-E02)\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-04-09 (H003-E02). Drug safety owns the case, so no re-forwarding is needed. No record shows drug safety asking the rep for follow-up information.\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v8",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3765,
+    "output_tokens": 1846,
+    "reported_cost_usd": 0.057156200000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 17.97,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 17.963
+}

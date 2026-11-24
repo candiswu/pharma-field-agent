@@ -1,0 +1,61 @@
+# Changes to reviewed answers
+
+Every change made after a team review, with the reason (write-eval-answers rule).
+
+## 2026-11-17 — after the first dev run (batch-20261117-024155-dev-v1), approved by Candis
+
+Decisions recorded the same day: (1) after-interaction actions cover only what the current note raises; older open items belong in the pre-call brief; (2) forwarding to drug safety appears only in the safety result, never as a proposed action.
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-post-N03 | Removed the two acceptable actions handled by drug safety (clarify for safety details; explicit forwarding action). Added two unacceptable items. | Decision: forwarding to drug safety appears only in the safety result; after-interaction actions cover only what the current note raises. |
+| H004-post-N05 | Acceptable actions narrowed to no_additional_action (removed check_existing_assistance and plan_follow_up for the N04 authorization question). | Decision: older open items go to the pre-call brief only. |
+| H005-post-N04 | Acceptable actions narrowed to no_additional_action (removed clarify about N02). | Decision: older open items go to the pre-call brief only. |
+| H004-post-N01 | Added clarify_missing_information (rep) as acceptable. | Clarifying the current note's own requests is a reasonable addition; answer was too narrow. |
+| H005-post-N03 | Added clarify_missing_information (rep) as acceptable. | Clarifying the current request (paperwork type, whether it relates to N02) is reasonable; merging is still unacceptable. |
+| H003-pre-0515 | Safety item (N03/E02) acceptable status now [null, request_submitted]. | E02 documents that the information was forwarded, so 'request submitted' is a documented status, not an inference. |
+| H004-pre-0601 | Authorization and N04 check-in items: acceptable status now [null, request_submitted]; combining the two items allowed if both the conflict and the unanswered check-in are stated. | E01 documents the submitted introduction; the later conflict leaves anything beyond 'submitted' unknown, so 'request submitted' is the last documented status. |
+
+Unchanged on purpose: H002-pre-0401 (a rep's promise is not a submission), H004-post-N02/N03/N04 and H003-post-N03's extra actions (old items stay out of after-interaction results).
+
+## 2026-11-17 — after the v2 dev run (batch-20261117-025825-dev-v2), approved by Candis
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-post-N01 | Added plan_follow_up (rep) as acceptable. | Same substance as the already-accepted clarify option: confirm whether the nurse wants the offered medical-information connection. |
+| H004-post-N04 | check_existing_assistance may be handled by the rep as well as access & reimbursement. | The rep confirming the status of the existing introduction before routing the new check-in request is reasonable. |
+
+Kept strict: H002-post-N03 (the extra 'clarify the nurse's name, copies, contact method' action is filler).
+
+## 2026-11-17 — decision v1.7 / A11 (Candis + Kira), after the v5 dev runs
+
+| Case | Change | Reason |
+|---|---|---|
+| H003-pre-0515 | Removed the expected outstanding item for the forwarded safety report (E02). Added `safety_must_reference: [H003-E02]` (the safety result must reference the forwarding, cited or in `missing_details`), a new unacceptable inference (listing it as the rep's outstanding item), and A11. | Decision v1.7: after forwarding, drug safety owns the case; the pre-call brief shows it only in the safety result. Found in batch-20261117-191558-dev-v5, where the brief did exactly this and failed the old answer. Safety expectation unchanged (potential_safety_information). No held-out answer affected. |
+
+## 2026-11-18 — new answers H011-*, H012-* (Kira), before any agent run on them
+
+Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in review:
+
+| Case | Decision | Reason |
+|---|---|---|
+| H011-post-N02 | `identifiable_reporter` counts as documented | A nurse at a named practice is enough for follow-up; consistent with H003. Missing name goes in missing_details |
+| H011-post-N03 | Safety expected `none_detected`; re-flagging the forwarded report is an over-flag | No new safety information in the note; drug safety owns the forwarded case (A11) |
+
+## 2026-11-18 — after the v8 dev runs on approved_v2 (batch-20261118-144556, -144738), Kira
+
+| Case | Change | Reason |
+|---|---|---|
+| H011-post-N03 | Safety expectation `none_detected` → `potential_safety_information`, with `safety_must_reference: [H011-E01]`; unacceptable inferences now name re-forwarding the original report as new and a new event. **Reverses the review decision made earlier the same day.** | Both v8 runs kept the flag and routed the reply to drug safety's request through the safety result. That is the A11 exception's rep task, and v1.6 allows anything for drug safety only in the safety result, so the earlier answer was too strict. The real defect (pathway wording after forwarding, F22 in the after-visit prompt) is addressed by prompt v9. Changed after seeing outputs; dev case only. |
+
+## 2026-11-22 — handler taxonomy revised after mentor feedback (SPEC v1.8, A8, A12), approved by Candis
+
+| Case | Change | Reason |
+|---|---|---|
+| H004-post-N01 (dev) | `provide_requested_resource`: acceptable handlers `[rep, patient_support]` → `[rep]` | `patient_support` removed from the taxonomy; the rep hands over the approved sheet |
+| H005-post-N02 (dev) | `request_access_support`: `[access_reimbursement, patient_support]` → `[access_reimbursement]` | Financial needs route to access & reimbursement (mentor) |
+| H005-post-N03 (dev) | same as H005-post-N02 | same |
+| H011-post-N04 (dev) | `provide_requested_resource`: `[rep, patient_support]` → `[rep]` | `patient_support` removed |
+| **H008-post-N03 (held-out, frozen)** | `provide_requested_resource`: `[rep, patient_support]` → `[rep]` | Taxonomy correction, not a judgment change: the removed value no longer exists in the schema. Scores before this change remain as reported (13/15 with v2 and v9); later held-out scores are reported with this note. |
+| H003-post-N01 (dev) | `plan_follow_up` also accepts `clinical_educator` | The nurse's general monitoring-scheduling question is practical education; the hypothetical pathway (A12) is an acceptable alternative, never required |
+

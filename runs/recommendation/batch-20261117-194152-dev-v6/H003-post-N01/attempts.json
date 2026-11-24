@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor's nurse asked a general, non-patient-specific question about how other practices schedule ECG and liver function test visits early in adjuvant therapy, to help plan clinic scheduling.\",\n      \"speaker_role\": \"nurse\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"she is trying to plan clinic scheduling around them\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep pointed the nurse to the monitoring section of the prescribing information. The rep also offered to connect her with medical information if she wants more detail. The note does not record that she accepted, and no request has been submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Pointed her to the monitoring section of the Kisqali prescribing information.\"\n        },\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The rep's offer of a medical information connection is still open and depends on whether the nurse wants more detail. At the next contact, the rep can ask whether she would like that connection. If she does, the rep can then submit a medical information request. The rep should not describe other practices' scheduling or go beyond the prescribing information.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N01\",\n          \"excerpt\": \"Offered to connect her with medical information if she wants more detail.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A3\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the nurse wants the offered connection to medical information.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4970,
+      "output_tokens": 1215,
+      "reported_cost_usd": 0.0312301
+    },
+    "latency_s": 12.378764583001612
+  }
+]

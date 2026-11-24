@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": null,
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office manager booked a care team meeting for March 12 and expects about eight attendees. The speaker is office staff (the office manager), not the physician.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Booking through the office manager matches the physician's earlier request that care team time be arranged through her.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"care team\",\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"Prepare for the care team meeting booked for March 12, with about eight attendees expected. Keep scheduling through the office manager, as the physician asked. The records do not show any specific topics or questions from the care team.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4881,
+      "output_tokens": 849,
+      "reported_cost_usd": 0.023813400000000002
+    },
+    "latency_s": 7.643176958001277
+  }
+]

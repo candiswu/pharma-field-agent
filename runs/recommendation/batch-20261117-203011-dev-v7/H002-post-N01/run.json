@@ -1,0 +1,95 @@
+{
+  "run_id": "H002-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-01-14T17:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Hartley said he has been discussing adjuvant options with appropriate patients. He raised no specific request or question about this.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "He mentioned he has been discussing adjuvant options with appropriate patients."
+          }
+        ]
+      },
+      {
+        "summary": "The interaction was a brief hallway conversation between patients, and no questions were raised for the rep.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Caught Dr. Hartley briefly in the hallway between patients."
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "No questions for me."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Hartley asked that future time with the care team be set up through the office manager.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "office manager",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked that future time with the care team be arranged through the office manager. Any future scheduling should go through that channel. No date or deadline was stated.",
+        "evidence": [
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Hartley said he has been discussing adjuvant options with appropriate patients. He raised no specific request or question about this.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"He mentioned he has been discussing adjuvant options with appropriate patients.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The interaction was a brief hallway conversation between patients, and no questions were raised for the rep.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Caught Dr. Hartley briefly in the hallway between patients.\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"No questions for me.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Hartley asked that future time with the care team be set up through the office manager.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": \"office manager\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The physician asked that future time with the care team be arranged through the office manager. Any future scheduling should go through that channel. No date or deadline was stated.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5104,
+    "output_tokens": 878,
+    "reported_cost_usd": 0.043106200000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.217,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.214
+}

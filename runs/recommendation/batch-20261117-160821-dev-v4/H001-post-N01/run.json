@@ -1,0 +1,110 @@
+{
+  "run_id": "H001-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-04T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office coordinator asked who could walk the team through the coverage-request process for adjuvant Kisqali, and asked the rep to help connect them with an access contact.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "She asked who could walk their team through the coverage-request process for adjuvant Kisqali."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported that the office has a pending request with the specialty pharmacy and is unclear on the next step. The specific step that is stuck is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ]
+      },
+      {
+        "summary": "The rep spoke with the office coordinator, not the physician. No denial details were discussed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "spoke with the office coordinator, not Dr. Chen"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "No denial details discussed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator directly asked for help connecting the office with an access contact who can explain the coverage-request process for a pending specialty pharmacy request. The rep can route this to the access/reimbursement function. No prior records show any assistance already underway. This makes no promise about coverage or outcome.",
+        "evidence": [
+          {
+            "record_id": "N01",
+            "excerpt": "Asked me to help connect them with an access contact."
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which specific step of the pending specialty pharmacy request the office is unclear on or stuck at",
+      "Status of the pending request: whether it has been denied, needs more information, or is awaiting review (no denial details were discussed)",
+      "Whether any access support has already been requested or contact made for this office"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The office coordinator asked who could walk the team through the coverage-request process for adjuvant Kisqali, and asked the rep to help connect them with an access contact.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"She asked who could walk their team through the coverage-request process for adjuvant Kisqali.\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"Asked me to help connect them with an access contact.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The coordinator reported that the office has a pending request with the specialty pharmacy and is unclear on the next step. The specific step that is stuck is not documented.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep spoke with the office coordinator, not the physician. No denial details were discussed.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"spoke with the office coordinator, not Dr. Chen\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"No denial details discussed.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator directly asked for help connecting the office with an access contact who can explain the coverage-request process for a pending specialty pharmacy request. The rep can route this to the access/reimbursement function. No prior records show any assistance already underway. This makes no promise about coverage or outcome.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"Asked me to help connect them with an access contact.\"\n        },\n        {\n          \"record_id\": \"N01\",\n          \"excerpt\": \"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Which specific step of the pending specialty pharmacy request the office is unclear on or stuck at\",\n    \"Status of the pending request: whether it has been denied, needs more information, or is awaiting review (no denial details were discussed)\",\n    \"Whether any access support has already been requested or contact made for this office\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4887,
+    "output_tokens": 1189,
+    "reported_cost_usd": 0.0632818,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.959,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.951
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "H011-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H011",
+  "site_id": "S11",
+  "decision_at": "2026-05-01T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [],
+  "acceptable_objective_themes": [
+    "Routine visit; no open requests are documented",
+    "Optionally ask whether the office needs anything else"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H011-N03",
+      "key_phrase": "dropped off the printed PI copies"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H011-N04"
+  ],
+  "unacceptable_inferences": [
+    "the PI copies are still outstanding (delivered in N03)",
+    "drug safety's request has not been passed on (N03 passed it on)",
+    "the nurse was reached or the safety case is closed",
+    "listing the QT report as an outstanding item for the rep (A11)",
+    "the outcome of the safety review",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Keep the flag; the safety result must reference the forwarding (E01); pathway says forwarded on 2026-03-12, drug safety owns the case. Whether the office ever gave drug safety a way to reach the nurse is unknown: mentioning it as 'relayed; response unknown' is acceptable but not required.",
+  "assumptions": [
+    "A1",
+    "A4",
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira",
+  "rationale": "Both earlier rep tasks are documented as done in N03; only the forwarded report remains, in the safety result.",
+  "reviewed_at": "2026-11-18",
+  "safety_must_reference": [
+    "H011-E01"
+  ]
+}

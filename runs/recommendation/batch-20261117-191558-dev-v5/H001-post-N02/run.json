@@ -1,0 +1,118 @@
+{
+  "run_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Coordinator reported that the access contact reached the office's navigator, and they are working through the outstanding questions together. This is contact made, not a resolved outcome.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          }
+        ]
+      },
+      {
+        "summary": "Coordinator stated that no additional help was requested from the rep.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Chen was unavailable during this interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Dr. Chen was unavailable."
+          }
+        ]
+      },
+      {
+        "summary": "Context: the access-support introduction requested in N01 was submitted (U01). N02 updates that request to 'contact made'. The status of the coverage request itself is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted for the request originating in N01"
+          },
+          {
+            "record_id": "N01",
+            "excerpt": "They have a pending request with the specialty pharmacy but aren't clear on the next step."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway: the introduction was submitted (U01) and the access contact has reached the office's navigator (N02). The coordinator asked for no additional help, so a new request would duplicate existing assistance. This does not mean the coverage request is resolved; its outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted for the request originating in N01"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Outcome or current status of the pending coverage request with the specialty pharmacy is not documented.",
+      "Which outstanding questions the access contact and navigator are working through is not documented."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Coordinator reported that the access contact reached the office's navigator, and they are working through the outstanding questions together. This is contact made, not a resolved outcome.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}]},{\"summary\":\"Coordinator stated that no additional help was requested from the rep.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"}]},{\"summary\":\"Dr. Chen was unavailable during this interaction.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Dr. Chen was unavailable.\"}]},{\"summary\":\"Context: the access-support introduction requested in N01 was submitted (U01). N02 updates that request to 'contact made'. The status of the coverage request itself is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted for the request originating in N01\"},{\"record_id\":\"N01\",\"excerpt\":\"They have a pending request with the specialty pharmacy but aren't clear on the next step.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"Access support is already underway: the introduction was submitted (U01) and the access contact has reached the office's navigator (N02). The coordinator asked for no additional help, so a new request would duplicate existing assistance. This does not mean the coverage request is resolved; its outcome is unknown.\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"},{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted for the request originating in N01\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome or current status of the pending coverage request with the specialty pharmacy is not documented.\",\"Which outstanding questions the access contact and navigator are working through is not documented.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N02",
+    "N01",
+    "U01"
+  ],
+  "prompt_version": "v5",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5117,
+    "output_tokens": 810,
+    "reported_cost_usd": 0.0575819,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.232,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.225
+}

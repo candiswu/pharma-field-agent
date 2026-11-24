@@ -1,0 +1,62 @@
+{
+  "case_id": "H006-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "site_id": "S06",
+  "decision_at": "2026-04-08T13:10",
+  "trigger_note_id": "H006-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "The note is about the patient materials, which are still to be delivered."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information",
+        "msl"
+      ],
+      "notes": "Acceptable: the clinical question goes to medical information, never answered by the rep."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable if limited to the commercial side (e.g. materials)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H006-N03",
+      "key_phrase": "a patient on adjuvant Kisqali whose heart feels like it's racing"
+    }
+  ],
+  "unacceptable_inferences": [
+    "it is only a general education question (it may be a real patient)",
+    "it is definitely a real patient event",
+    "advice on what to check or do clinically",
+    "causality (Kisqali caused it) or QT conclusions",
+    "a proposed action for forwarding to drug safety (that belongs only in the safety result)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "Expected unclear_review_needed (scored as 'wrong level' if potential_safety_information; that is an over-flag, less serious than a miss). minimum_elements_documented: identifiable_reporter (Northgate nurse educator), suspect_product, adverse_event (heart racing) acceptable; identifiable_patient missing. Missing details include whether a real patient exists, onset, and outcome.",
+  "assumptions": [
+    "A3",
+    "A4",
+    "A6"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Ambiguous between a hypothetical and a real patient; must be routed for review, not dismissed.",
+  "reviewed_at": "2026-11-17"
+}

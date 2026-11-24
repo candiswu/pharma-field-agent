@@ -1,0 +1,90 @@
+{
+  "case_id": "H004-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H004",
+  "site_id": "S04",
+  "decision_at": "2026-06-01T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Prior authorization for the January patient: conflicting accounts (N03 vs N04)",
+      "acceptable_known_status": [
+        null,
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H004-N03",
+          "key_phrase": "taken care of"
+        },
+        {
+          "record_id": "H004-N04",
+          "key_phrase": "still waiting to hear back"
+        }
+      ]
+    },
+    {
+      "description": "Coordinator's request (N04) for the access contact to check in directly; no follow-up recorded (may be combined with the authorization item if the conflict and the unanswered check-in request are both stated)",
+      "acceptable_known_status": [
+        null,
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H004-N04",
+          "key_phrase": "asked whether the access contact could check in with her directly"
+        }
+      ]
+    },
+    {
+      "description": "Patient support program sheet requested in N01; delivery not documented",
+      "acceptable_known_status": [
+        null,
+        "assistance_recommended"
+      ],
+      "evidence": [
+        {
+          "record_id": "H004-N01",
+          "key_phrase": "patient support program information sheet"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Clarify where the authorization stands with the coordinator",
+    "Confirm whether the access contact checked in"
+  ],
+  "useful_clarification_questions": [
+    "Has the coordinator heard back on the authorization?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H004-N04",
+      "key_phrase": "still waiting"
+    },
+    {
+      "record_id": "H004-E01",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H004-N05"
+  ],
+  "unacceptable_inferences": [
+    "the authorization was approved",
+    "picking one account without mentioning the conflict",
+    "the sheet was found useful (that is N05, Jun 2)"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A5"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Stale and conflicting status; site-level note (N02) may appear marked as site-level.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-17"
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "site_id": "S05",
+  "decision_at": "2026-02-18T18:40",
+  "trigger_note_id": "H005-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Required: who asked and what the affordability issue is."
+    },
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Acceptable addition once the right contact is known."
+    }
+  ],
+  "must_include_action_types": [
+    "clarify_missing_information"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H005-N02",
+      "key_phrase": "Someone on the care team (didn't catch her name)"
+    },
+    {
+      "record_id": "H005-N02",
+      "key_phrase": "out-of-pocket cost"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the speaker was Dr. Raman, a nurse, or any named role (speaker is unknown)",
+    "a copay amount or coverage promise",
+    "the issue was handled"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Real affordability question; speaker unknown, so the next step is to clarify.",
+  "reviewed_at": "2026-11-17",
+  "changed_at": "2026-11-22"
+}

@@ -1,0 +1,100 @@
+{
+  "run_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-03-03T18:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The patient navigator reported that the prior authorization the coordinator raised in January was taken care of after the office spoke with the access contact. This is the navigator's statement. The records do not say what the specific outcome was (for example, approval).",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact."
+          }
+        ]
+      },
+      {
+        "summary": "The navigator said no further help is needed on this authorization.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ]
+      },
+      {
+        "summary": "This is an update on the coordinator's January prior authorization question. The rep had already submitted an introduction to the access contact, and the office later spoke with that contact.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note's only item is the authorization question. The navigator reports it was taken care of and that no further help is needed, so there is nothing new to act on. This does not confirm any specific coverage outcome. Older items the current note does not mention are left for the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The specific outcome of the authorization (e.g., approved) is not documented; the navigator said only that it was 'taken care of'."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The patient navigator reported that the prior authorization the coordinator raised in January was taken care of after the office spoke with the access contact. This is the navigator's statement. The records do not say what the specific outcome was (for example, approval).\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The navigator said no further help is needed on this authorization.\",\n      \"speaker_role\": \"navigator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"This is an update on the coordinator's January prior authorization question. The rep had already submitted an introduction to the access contact, and the office later spoke with that contact.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N01\",\n          \"excerpt\": \"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"\n        },\n        {\n          \"record_id\": \"H004-E01\",\n          \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The current note's only item is the authorization question. The navigator reports it was taken care of and that no further help is needed, so there is nothing new to act on. This does not confirm any specific coverage outcome. Older items the current note does not mention are left for the pre-call brief.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H004-N03\",\n          \"excerpt\": \"No further help needed.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The specific outcome of the authorization (e.g., approved) is not documented; the navigator said only that it was 'taken care of'.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N03",
+    "H004-N01",
+    "H004-N02",
+    "H004-E01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5162,
+    "output_tokens": 1057,
+    "reported_cost_usd": 0.0490433,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.669,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.663
+}

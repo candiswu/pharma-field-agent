@@ -37,6 +37,22 @@ MEAL = re.compile(
     re.I,
 )
 
+# Kisqali is an oral tablet: infusion/administration wording is never realistic (mentor, 2026-11-20).
+# Bare "IV" is not matched, so "stage IV" stays allowed.
+INFUSION = re.compile(
+    r"\b(?:infusions?|infused|infusing|intravenous(?:ly)?|injections?|injected|chair time|"
+    r"IV (?:bags?|lines?|drips?|push(?:es)?|access))\b",
+    re.I,
+)
+# Company teams, roles and programs a note may name only if the plan's design names them (the
+# clinical-educator pathway is hypothetical, A12; program details postdate the simulated period).
+COMPANY_ROLE = re.compile(
+    r"\b(?:clinical educators?|nurse educators?|field reimbursement(?: managers?)?|FRMs?|ARMs?|ADARs?|"
+    r"(?:access (?:&|and) )?reimbursement managers?|patient support (?:programs?|team|services?)|"
+    r"co-?pay (?:programs?|cards?|plus)|bridge programs?|patient assistance foundation|foundation)\b",
+    re.I,
+)
+
 _MONTHS = {
     m: i + 1
     for i, names in enumerate(
@@ -137,6 +153,20 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         re.I,
     )
 
+    # "the patient Dr. X mentioned" only refers back to an earlier conversation; it does not put
+    # new words in the physician's mouth, so it is not a speaker problem.
+    refers_back = re.compile(
+        r"\b(the|that|this|her|his)\s+(\w+\s+){0,2}(patient|question|issue|request|case|concern|"
+        r"item|materials?)s?\s+(that\s+|whom\s+)?$",
+        re.I,
+    )
+
+    def _attributes_to_doctor(text: str) -> bool:
+        return any(
+            not refers_back.search(text[max(0, m.start() - 60) : m.start()])
+            for m in staff_quotes_doctor.finditer(text)
+        )
+
     texts = {**got_notes, **got_events}
     designs = {**{k: v["design"] for k, v in planned_notes.items()}}
     designs.update({k: v["design"] for k, v in planned_events.items()})
@@ -162,6 +192,18 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
             issues.append(
                 Issue(rid, "realism", "error", f"mentions a meal/in-service ('{m.group(0)}')")
             )
+        if m := INFUSION.search(text):
+            issues.append(
+                Issue(rid, "realism", "error", f"infusion/administration wording ('{m.group(0)}'); "
+                      "Kisqali is oral")
+            )  # fmt: skip
+        for m in COMPANY_ROLE.finditer(text):
+            if m.group(0).lower() not in designs[rid].lower():
+                issues.append(
+                    Issue(rid, "invented_detail", "warning",
+                          f"names a company role/program the plan does not ('{m.group(0)}')")
+                )  # fmt: skip
+                break
         # Dates: allowed if the plan's design text names them (e.g. a booked team meeting), or if they
         # match the date of a record in this history on or before this record's own date. A date
         # of a *later* record is future leakage; any other date is a likely invented detail.
@@ -194,7 +236,7 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         w = _words(text)
         if not lo <= w <= hi:
             issues.append(Issue(rid, "length", "warning", f"{w} words, target {lo}-{hi}"))
-        if n["speaker_role"] != "physician" and staff_quotes_doctor.search(text):
+        if n["speaker_role"] != "physician" and _attributes_to_doctor(text):
             issues.append(
                 Issue(
                     rid,

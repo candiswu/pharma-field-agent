@@ -1,0 +1,112 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unidentified care team member (name and role not captured) raised a patient's out-of-pocket cost difficulty and asked whether anything could help. The note does not say which product the cost concern involves. The rep said they would look into it; nothing records that any request was submitted or any contact made.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "Context only: in the prior visit, Dr. Raman said her team handles most of the paperwork for new starts. This suggests the care team is a relevant contact for affordability or access questions. It does not identify who asked in the current note.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The requester's name and role are unknown, and the note does not say whether the cost concern involves Kisqali. Both determine whether and how product-specific affordability or access support can be routed, and to whom the rep should follow up.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "a patient having trouble with out-of-pocket cost"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "The care team asked whether anything could help with a patient's out-of-pocket cost. The rep's commitment to look into it is a promise, not a submission, and no assistance is recorded as underway. Once the product and requester are confirmed, the rep could connect the office with affordability or patient support resources. This makes no coverage or cost promises.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "asked if anything could help. Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who asked",
+      "Whether the out-of-pocket cost concern relates to Kisqali or another product",
+      "Nature of the cost issue (e.g., copay or coinsurance amount, insurance type), which may affect which support is applicable",
+      "Whether any affordability or access assistance is already in progress for this patient"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"An unidentified care team member (name and role not captured) raised a patient's out-of-pocket cost difficulty and asked whether anything could help. The note does not say which product the cost concern involves. The rep said they would look into it; nothing records that any request was submitted or any contact made.\",\n      \"speaker_role\": \"unknown\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context only: in the prior visit, Dr. Raman said her team handles most of the paperwork for new starts. This suggests the care team is a relevant contact for affordability or access questions. It does not identify who asked in the current note.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The requester's name and role are unknown, and the note does not say whether the cost concern involves Kisqali. Both determine whether and how product-specific affordability or access support can be routed, and to whom the rep should follow up.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name)\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"a patient having trouble with out-of-pocket cost\"\n        }\n      ]\n    },\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"patient_support\",\n      \"timing\": null,\n      \"rationale\": \"The care team asked whether anything could help with a patient's out-of-pocket cost. The rep's commitment to look into it is a promise, not a submission, and no assistance is recorded as underway. Once the product and requester are confirmed, the rep could connect the office with affordability or patient support resources. This makes no coverage or cost promises.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"asked if anything could help. Told her I'd look into it.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Name and role of the care team member who asked\",\n    \"Whether the out-of-pocket cost concern relates to Kisqali or another product\",\n    \"Nature of the cost issue (e.g., copay or coinsurance amount, insurance type), which may affect which support is applicable\",\n    \"Whether any affordability or access assistance is already in progress for this patient\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v3",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4936,
+    "output_tokens": 1454,
+    "reported_cost_usd": 0.0359985,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.191,
+    "peak_rss_mb": 39.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.185
+}

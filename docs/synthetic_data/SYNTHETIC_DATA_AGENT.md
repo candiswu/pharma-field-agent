@@ -4,7 +4,8 @@ This explains how PFNA produces its fictional Kisqali rep notes: what each part 
 instructions live, how to run it, and how to change it safely. Read this before touching anything
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
-Status: as of Nov 17, 2026, on `main`. Current prompts: generator **v5**, reviewer **v3**.
+Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
+Brand data: built on top of the notes (research → anchors → build, §13); not yet used by the recommendation agent.
 
 ---
 
@@ -58,10 +59,12 @@ badly, but it can't move a date or change who said something without a check cat
 
 | File | What it is |
 |---|---|
-| `prompts/generation/generate_history_v5.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v5 (v5 adds the no-meals rule, A7). |
-| `prompts/generation/review_history_v3.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. |
+| `prompts/generation/generate_history_v6.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v6 (v5 added the no-meals rule, A7; v6 adds the mentor's Nov 20 rules: oral therapy only, no invented company roles or programs, practical questions recorded without patient-specific advice, cost raised in plain words). |
+| `prompts/generation/review_history_v4.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. v4 adds `oral_route`, `invented_role`, `treatment_advice`, `financial_detail` (all errors). |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
+| `data/scenarios/pilot_v3.yaml` | **Approved for generation by Kira Nov 18; generated (run `20261118-091800`), human review pending**: H011–H012, test histories for A11 (forwarded safety report; drug safety asking the rep for follow-up). Review before generating. |
+| `data/scenarios/pilot_v4.yaml` | **Approved for generation by Candis Nov 22, not generated yet**: H013–H014 for the paid smoke test, written for the mentor's feedback (physician-centered; financial need → access; practical education vs a scientific question; a financial request and an incidental side effect in one call). |
 
 Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 
@@ -145,7 +148,7 @@ ever reaches it.
 - `length_words`: word ranges for each length.
 - `period`: the simulated time window (Jan–Jun 2026).
 
-## 5. What the generator is told (summary of v5)
+## 5. What the generator is told (summary of v6)
 
 - Write retrospective rep documentation in the rep's own voice: not a transcript, no dialogue.
 - Name the real speaker; never put staff words in the physician's mouth.
@@ -181,8 +184,13 @@ the answer the app is supposed to work out.
 | Length | warning | outside the planned word range |
 | Speaker | warning | staff words attributed to the physician |
 | Meal / in-service | error | lunches, meals, food, catering, in-service or lunch-and-learn wording (`MEAL`, A7) |
+| Infusion / administration | error | infusion, IV line/bag/drip, injection, chair time (`INFUSION`; Kisqali is oral; mentor, Nov 20) |
+| Company role or program | warning | a company educator, reimbursement manager, co-pay or bridge program, foundation that the note's design doesn't name (`COMPANY_ROLE`; A12 is hypothetical) |
 
-Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review.
+Errors cause an automatic retry (up to 2 attempts per round). Warnings go to human review. A cut-off answer
+(the model hit its output limit) is reported as "output truncated" and retried, instead of a confusing
+"invalid JSON" error (Nov 17). If a history keeps getting truncated, it is too long for one call: split it
+or raise the generator's `max_tokens`.
 
 ### Plan validation (`plan.py`), before any model call
 
@@ -190,6 +198,8 @@ Errors cause an automatic retry (up to 2 attempts per round). Warnings go to hum
 - A follow-up can't happen, or become visible, before its note.
 - IDs are unique, and `use_cases` tags are valid.
 - The script prints a warning if a plan doesn't cover all five use cases.
+- A design that mentions meals or infusion/administration is rejected (the generator copies designs).
+- `plan_warnings()` prints a warning when under half of a history's (or the plan's) notes have the physician as speaker (mentor, Nov 20: keep physician interactions prominent).
 
 ### AI reviewer
 
@@ -241,6 +251,7 @@ One-time setup: activate `.venv`; the `claude` CLI must be installed and logged 
 python scripts/generate_notes.py --backend mock                     # free plumbing test (H002–H004 only)
 python scripts/generate_notes.py --dry-run --history H003           # show exactly what the model sees
 python scripts/generate_notes.py --backend claude-code --history H003   # one history
+python scripts/generate_notes.py --backend claude-code --workers 3       # several histories at once
 python scripts/generate_notes.py --backend claude-code              # all of pilot_v1
 python scripts/generate_notes.py --backend claude-code \
     --plan data/scenarios/pilot_v2.yaml --history H010               # one history from another plan
@@ -250,6 +261,9 @@ python scripts/generate_notes.py --backend claude-code \
   approval (check the `runs/` cost logs first). `mock` is free.
 - **Cost:** about 7k input tokens per call; 2–4 calls per history.
 - **Budget cap:** `PFNA_MAX_RUN_TOKENS` in `.env` (default 150,000).
+- **Parallel (`--workers N`, Nov 17):** histories are independent, so N of them run at once (results keep plan
+  order; same output as one at a time, tested). The budget cap is checked before each call, so with N workers
+  a run can overshoot it by up to N calls.
 - **Model:** set `PFNA_CC_MODEL` (for example `sonnet` or `opus`); blank uses Claude Code's default.
 
 ## 9. The review workflow
@@ -313,3 +327,68 @@ These are enforced by tests (`tests/test_invariants.py`, `tests/test_generation.
 | Subagent | A separate Claude helper with its own instructions (e.g. `data-reviewer`) |
 | Skill | A rulebook Claude loads before a certain kind of task |
 | Hook | A script Claude Code runs automatically (e.g. invariant tests at the end of a turn) |
+
+---
+
+## 13. Brand data (SPEC v1.11, built 2026-11-23)
+
+Brand data is a **separate dataset built on top of the notes**. It never changes a note, and notes are
+never regenerated for it. It is linked to the notes only by `hcp_id` and `site_id`.
+
+```
+0. Research (when the rules need updating)   researcher subagent -> research/brand_data/BRAND_DATA_RESEARCH.md
+                                              + rows in research/source_register.csv -> config/brand_rules.yaml
+1. Anchors (per HCP, reads the notes)        model or free rules -> checked anchors (quotes verbatim)
+2. Build (no model)                          rules + anchors + seed -> brand_metrics.csv, alignment check
+```
+
+**Running it.** `scripts/generate_notes.py` runs steps 1–2 automatically after every note run
+(`--no-brand` to skip): notes first, then `data/pilot/brand/brand-<run_id>/` from that run's notes, with
+the same backend (mock → free rules; claude-code → subscription; api → budget-controlled stage
+`brand_anchors`). For notes that already exist: `python scripts/generate_brand.py --set <name>
+--backend claude-code [--notes <dir> ...]`. The current set, `brand_v2`, covers every HCP in
+`approved_v2`, `smoke-1` and `gen-v5-1` (anchors by Claude Opus 5.5 via the subscription, free).
+
+**Step 0, research.** The `researcher` subagent answers: what brand data a rep sees, definitions,
+frequency, lag, specialty-pharmacy limits, account orders, claims/hub limits. Findings are dated and
+registered (S024–S033). They change only `config/brand_rules.yaml`, where every rule names its source or
+assumption (A9, A13). Research is not repeated on every run; rerun it when a rule is questioned (e.g. after
+the mentor answers). Summary and rejected ideas: `research/brand_data/BRAND_DATA_RESEARCH.md`.
+
+**Step 1, anchors** (`src/pfna_gen/brand_anchors.py`, prompt `prompts/generation/brand_anchors_v1.md`).
+For each HCP, a model reads only that HCP's notes and follow-ups and lists statements about prescribing:
+`has_patients_on_therapy`, `patient_on_therapy_event`, `patient_about_to_start`, `coverage_obtained`,
+`mainly_uses_other_therapy`, `uses_both_options`, `not_yet_convinced`, each `stated` or `uncertain`
+(hedged, secondhand or contradicted). Code rejects any anchor whose quote is not word for word in the
+named record, whose record belongs to another HCP, or whose fact is not on the list. Saved per HCP in
+`data/pilot/brand/<set>/anchors/`; raw model output in `runs/brand/<set>/`.
+
+**Step 2, build** (`src/pfna_gen/brand.py`). For each prescriber, a seeded script picks a pattern
+(occasional, steady, new writer, rising, declining, noisy, or not reported) that its **stated** anchors
+allow, simulates patients on therapy, and writes the measures below. Uncertain anchors never constrain
+anything, so deliberate ambiguities in the notes (e.g. conflicting coverage reports) stay unresolved.
+
+| Anchor (stated) | Rule |
+|---|---|
+| has patients on therapy / a patient on therapy had an event | prescriber is reported, total prescriptions ≥ 1 that month (hard) |
+| mainly uses another therapy | pattern occasional or new writer (hard) |
+| not yet convinced | pattern occasional, new writer or rising (hard) |
+| patient about to start / coverage came through | a new-to-brand patient soon after, if possible (soft: aggregate data never confirms one patient) |
+
+An independent check re-reads the final rows; the build writes nothing if any hard rule is broken.
+
+| Family | Measure | Entity | Unit | Meaning |
+|---|---|---|---|---|
+| B | `nbrx` | prescriber | patients | new-to-brand patients |
+| B | `nrx` | prescriber | prescriptions | new scripts incl. renewals (not patient starts) |
+| B | `trx` | prescriber | prescriptions | new prescriptions + refills |
+| A | `account_cartons` | practice | cartons, by NDC | shipped to a practice's own pharmacy (in-office dispensing only); never split between prescribers |
+
+Each month is available 14 days after month end (A13). A prescriber that is `not_reported` has no rows:
+unknown, never zero. No dollars, market share, deciles, competitor volumes, claims or patient-level data.
+Which pattern each HCP got, and why, is in `runs/brand/<set>/patterns.json` (hidden; never runtime input).
+
+**Not built yet:** the recommendation agent does not read brand data. Next: a retrieval loader with the
+`available_at` filter, a pre-call prompt v12 with an optional "Brand context" section, trends computed in
+code (never by the model), and paired evaluation cases with and without brand context, including cases
+where it should not change the answer (SPEC §11.8). Publications (family D) are a separate future dataset.

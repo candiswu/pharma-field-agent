@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The visit to Riverside did not include an interaction with Dr. Vasquez, who was in clinic all day and unavailable. A card was left with the front desk, and another attempt is planned for next month. No product, access, medical or patient topics were raised.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Dr. Vasquez in clinic all day, not available.\"\n        },\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Left card with front desk. Will try again next month.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"no_additional_action\",\n      \"recipient\": null,\n      \"handled_by\": null,\n      \"timing\": null,\n      \"rationale\": \"The note records an unavailable physician and a card left at the front desk. It contains no request, question, access issue or resource need. A return visit next month is already noted, so no other action follows from this note. This does not mean any issue is resolved.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N01\",\n          \"excerpt\": \"Will try again next month.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [\n    \"The note is labeled speaker 'office_staff', but its content (stopping by, leaving a card, planning to return) reads like the rep's own visit log. It is unclear whether the 'in clinic all day' statement came from front-desk staff or was the rep's own observation. The attribution is kept as recorded.\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4892,
+      "output_tokens": 1105,
+      "reported_cost_usd": 0.028943700000000003
+    },
+    "latency_s": 12.552920125002856
+  }
+]

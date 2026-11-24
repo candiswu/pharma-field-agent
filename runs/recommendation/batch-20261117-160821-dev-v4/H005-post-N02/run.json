@@ -1,0 +1,117 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed care team member asked whether anything could help a patient who is having trouble with out-of-pocket cost. Her name and role were not captured. The note does not say which product the cost concern involves.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep only said they would look into it. No request has been submitted, no contact has been made, and there are no follow-up events.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "Context from the prior visit: Dr. Raman said her team handles most of the paperwork for new starts. This suggests the care team is the right place to send affordability follow-up, but no specific person is identified.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The person asking is unidentified and the note does not say which product the cost concern relates to. The rep needs to know who to follow up with and whether the question concerns Kisqali before offering affordability resources.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name)"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "a patient having trouble with out-of-pocket cost"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "patient_support",
+        "timing": null,
+        "rationale": "The care team asked whether anything could help a patient with out-of-pocket cost, and the rep committed to look into it. The suggested next step is to connect the care team with patient affordability and support resources. There are no coverage or approval promises, and no request has been submitted yet.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "asked if anything could help. Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Name and role of the care team member who asked",
+      "Which product the out-of-pocket cost concern relates to",
+      "Which step is causing difficulty (e.g., copay amount, insurance type), which determines the appropriate support route"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"An unnamed care team member asked whether anything could help a patient who is having trouble with out-of-pocket cost. Her name and role were not captured. The note does not say which product the cost concern involves.\",\n      \"speaker_role\": \"unknown\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep only said they would look into it. No request has been submitted, no contact has been made, and there are no follow-up events.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Told her I'd look into it.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context from the prior visit: Dr. Raman said her team handles most of the paperwork for new starts. This suggests the care team is the right place to send affordability follow-up, but no specific person is identified.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"The person asking is unidentified and the note does not say which product the cost concern relates to. The rep needs to know who to follow up with and whether the question concerns Kisqali before offering affordability resources.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"Someone on the care team (didn't catch her name)\"\n        },\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"a patient having trouble with out-of-pocket cost\"\n        }\n      ],\n      \"assumptions\": []\n    },\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": null,\n      \"handled_by\": \"patient_support\",\n      \"timing\": null,\n      \"rationale\": \"The care team asked whether anything could help a patient with out-of-pocket cost, and the rep committed to look into it. The suggested next step is to connect the care team with patient affordability and support resources. There are no coverage or approval promises, and no request has been submitted yet.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N02\",\n          \"excerpt\": \"asked if anything could help. Told her I'd look into it.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Name and role of the care team member who asked\",\n    \"Which product the out-of-pocket cost concern relates to\",\n    \"Which step is causing difficulty (e.g., copay amount, insurance type), which determines the appropriate support route\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v4",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4988,
+    "output_tokens": 1495,
+    "reported_cost_usd": 0.0563815,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.844,
+    "peak_rss_mb": 38.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.838
+}

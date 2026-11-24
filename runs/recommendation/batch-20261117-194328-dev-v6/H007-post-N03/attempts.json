@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Vasquez asked in general terms how the NATALEE trial was set up. The rep gave a high-level overview of the study design and the adjuvant indication. The note records no further request on this topic.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic. The note does not say it was provided.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"Toward the end she asked for a printed copy of the prescribing information to keep in clinic.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Two nurses attended the visit and mostly listened. The note records no request from them.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"Met with Dr. Vasquez and two of her nurses at Riverside.\"\n        },\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"Nurses mostly listened.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"provide_requested_resource\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic. The rep can provide approved prescribing information directly. The note does not document that it has been provided yet.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H007-N03\",\n          \"excerpt\": \"she asked for a printed copy of the prescribing information to keep in clinic\"\n        }\n      ],\n      \"assumptions\": [\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Whether the printed prescribing information has already been provided (not documented).\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5153,
+      "output_tokens": 1057,
+      "reported_cost_usd": 0.028114
+    },
+    "latency_s": 10.481528542004526
+  }
+]

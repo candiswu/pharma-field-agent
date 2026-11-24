@@ -1,0 +1,93 @@
+{
+  "run_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-03-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup and asked for the response in writing.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request; the note documents an offer and the physician's agreement, not a submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Okafor",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited, detailed question about NATALEE subgroup results and wants a written response; no record shows the request has been submitted yet. Medical information should provide the written answer rather than the rep.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "asked for the response in writing"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]},{\"summary\":\"The rep offered to submit a medical information request; the note documents an offer and the physician's agreement, not a submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"I offered to put in a medical information request so she gets a response from the medical team\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited, detailed question about NATALEE subgroup results and wants a written response; no record shows the request has been submitted yet. Medical information should provide the written answer rather than the rep.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"asked for the response in writing\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N02",
+    "H003-N01"
+  ],
+  "prompt_version": "v9",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4587,
+    "output_tokens": 559,
+    "reported_cost_usd": 0.017977,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.771,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.767
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-03-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor (physician) asked a detailed question about NATALEE results in a specific patient subgroup. The rep judged this beyond what the rep can discuss.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "That's beyond what I can discuss"
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to put in a medical information request, and the physician agreed and asked for the response in writing. The note records an offer and agreement only. Nothing documents that the request has been submitted.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team"
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Okafor",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "This is an unsolicited, detailed scientific question from the physician about NATALEE subgroup results, and she asked for a written response. The rep should not answer it and offered a medical information request. No record shows the request was submitted, so the rep may consider submitting it. The request should capture the specific subgroup and the written-response preference.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "I offered to put in a medical information request so she gets a response from the medical team"
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which specific patient subgroup Dr. Okafor asked about and the exact wording of her question",
+      "Whether the medical information request has been submitted (the note documents only an offer and agreement)",
+      "Delivery details for the written response (e.g., address or channel) are not documented"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"Dr. Okafor (physician) asked a detailed question about NATALEE results in a specific patient subgroup. The rep judged this beyond what the rep can discuss.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She asked a detailed question about NATALEE results in a particular patient subgroup.\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"That's beyond what I can discuss\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep offered to put in a medical information request, and the physician agreed and asked for the response in writing. The note records an offer and agreement only. Nothing documents that the request has been submitted.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"I offered to put in a medical information request so she gets a response from the medical team\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She agreed and asked for the response in writing.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_medical_follow_up\",\n      \"recipient\": \"Dr. Okafor\",\n      \"handled_by\": \"medical_information\",\n      \"timing\": null,\n      \"rationale\": \"This is an unsolicited, detailed scientific question from the physician about NATALEE subgroup results, and she asked for a written response. The rep should not answer it and offered a medical information request. No record shows the request was submitted, so the rep may consider submitting it. The request should capture the specific subgroup and the written-response preference.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"I offered to put in a medical information request so she gets a response from the medical team\"\n        },\n        {\n          \"record_id\": \"H003-N02\",\n          \"excerpt\": \"She agreed and asked for the response in writing.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A3\",\n        \"A8\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Which specific patient subgroup Dr. Okafor asked about and the exact wording of her question\",\n    \"Whether the medical information request has been submitted (the note documents only an offer and agreement)\",\n    \"Delivery details for the written response (e.g., address or channel) are not documented\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N02",
+    "H003-N01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4812,
+    "output_tokens": 1183,
+    "reported_cost_usd": 0.0496524,
+    "attempts": 1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.288
+}

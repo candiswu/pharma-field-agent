@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked, in general terms, how other practices organize ECG and liver function test visits early in adjuvant therapy, to help plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"}]},{\"summary\":\"The rep pointed the nurse to the prescribing information's monitoring section and offered a medical information connection, which she has not yet accepted or declined.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep's offer of a medical information connection is open, and the note does not say whether the nurse wants it. At the next contact, ask whether she would like it; if so, route her question to medical information rather than answering it directly.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether the nurse wants the offered connection to medical information.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4560,
+      "output_tokens": 952,
+      "reported_cost_usd": 0.037989300000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.404623124995851
+  }
+]

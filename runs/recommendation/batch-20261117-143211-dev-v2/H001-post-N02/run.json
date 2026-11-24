@@ -1,0 +1,102 @@
+{
+  "run_id": "H001-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-08T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office coordinator reports that the access contact reached the practice's navigator the day before this visit, and the two are working through the outstanding questions together. This is an update on the access-support introduction requested in N01 and recorded as submitted in U01. The records show that contact was made. They do not show that the coverage questions are addressed or what the outcome of the pending request is.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "Coordinator said the access contact reached their navigator yesterday."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "Rep recorded that the requested introduction to access support was submitted for the request originating in N01."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator made no new request for help, and the physician was not seen during this visit. The current note raises no new commercial, medical-information or resource need.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "Dr. Chen was unavailable."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway for this issue: the introduction was submitted (U01) and contact with the navigator has been made (N02). The coordinator did not request anything more. Proposing new access help would duplicate assistance already in progress. This does not mean the coverage request is resolved.",
+        "evidence": [
+          {
+            "record_id": "N02",
+            "excerpt": "No additional help requested from me."
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "They're working through the outstanding questions together."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the outstanding coverage-process questions have been resolved",
+      "Status and outcome of the pending request with the specialty pharmacy"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The office coordinator reports that the access contact reached the practice's navigator the day before this visit, and the two are working through the outstanding questions together. This is an update on the access-support introduction requested in N01 and recorded as submitted in U01. The records show that contact was made. They do not show that the coverage questions are addressed or what the outcome of the pending request is.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"Coordinator said the access contact reached their navigator yesterday.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"},{\"record_id\":\"U01\",\"excerpt\":\"Rep recorded that the requested introduction to access support was submitted for the request originating in N01.\"}]},{\"summary\":\"The coordinator made no new request for help, and the physician was not seen during this visit. The current note raises no new commercial, medical-information or resource need.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"},{\"record_id\":\"N02\",\"excerpt\":\"Dr. Chen was unavailable.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"Access support is already underway for this issue: the introduction was submitted (U01) and contact with the navigator has been made (N02). The coordinator did not request anything more. Proposing new access help would duplicate assistance already in progress. This does not mean the coverage request is resolved.\",\"evidence\":[{\"record_id\":\"N02\",\"excerpt\":\"No additional help requested from me.\"},{\"record_id\":\"N02\",\"excerpt\":\"They're working through the outstanding questions together.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the outstanding coverage-process questions have been resolved\",\"Status and outcome of the pending request with the specialty pharmacy\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N02",
+    "N01",
+    "U01"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4880,
+    "output_tokens": 714,
+    "reported_cost_usd": 0.053766900000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.436,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.417
+}

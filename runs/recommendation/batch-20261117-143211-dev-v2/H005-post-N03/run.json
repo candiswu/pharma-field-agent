@@ -1,0 +1,125 @@
+{
+  "run_id": "H005-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-03-10T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Cedar Hollow coordinator said the paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options. The note does not name the product or say which paperwork is involved.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the right contact. This is a stated intent only. No record documents that the connection was made or that a support request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ]
+      },
+      {
+        "summary": "Context only: an earlier note says the physician's team handles most paperwork for new starts. This fits the coordinator being the contact for this request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for someone to walk her through support options for a new-start patient's paperwork. The rep only said they would connect her, and no follow-up event documents that a connection or request happened. Proposing that the rep arrange a connection to the appropriate access/reimbursement support contact. No coverage outcome is implied.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "asked who could walk her through the support options"
+          },
+          {
+            "record_id": "H005-N03",
+            "excerpt": "Told her I'd get her connected with the right contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": "coordinator at Cedar Hollow",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "To route the request correctly, confirm the coordinator's name and preferred contact method. Also confirm which paperwork or step is delayed and which kind of support she is asking about (for example coverage process or patient support). Do not collect patient-identifying details beyond what the support process requires.",
+        "evidence": [
+          {
+            "record_id": "H005-N03",
+            "excerpt": "the paperwork for a patient starting adjuvant therapy is taking a while"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8",
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Coordinator's name and preferred contact method (not documented)",
+      "Which product the paperwork relates to (Kisqali is not named in the note)",
+      "What paperwork or process step is delayed (e.g., prior authorization, enrollment form); unknown",
+      "Whether any support request has already been submitted for this patient; unknown",
+      "Any requested timing for the connection; not stated"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The Cedar Hollow coordinator said the paperwork for a patient starting adjuvant therapy is taking a while. She asked who could walk her through the support options. The note does not name the product or say which paperwork is involved.\",\n      \"speaker_role\": \"coordinator\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"She said the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"The rep said they would connect the coordinator with the right contact. This is a stated intent only. No record documents that the connection was made or that a support request was submitted.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Context only: an earlier note says the physician's team handles most paperwork for new starts. This fits the coordinator being the contact for this request.\",\n      \"speaker_role\": \"physician\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N01\",\n          \"excerpt\": \"Mentioned her team handles most of the paperwork for new starts.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"request_access_support\",\n      \"recipient\": \"coordinator at Cedar Hollow\",\n      \"handled_by\": \"access_reimbursement\",\n      \"timing\": null,\n      \"rationale\": \"The coordinator asked for someone to walk her through support options for a new-start patient's paperwork. The rep only said they would connect her, and no follow-up event documents that a connection or request happened. Proposing that the rep arrange a connection to the appropriate access/reimbursement support contact. No coverage outcome is implied.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"asked who could walk her through the support options\"\n        },\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"Told her I'd get her connected with the right contact.\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\",\n        \"A5\"\n      ]\n    },\n    {\n      \"action_type\": \"clarify_missing_information\",\n      \"recipient\": \"coordinator at Cedar Hollow\",\n      \"handled_by\": \"rep\",\n      \"timing\": null,\n      \"rationale\": \"To route the request correctly, confirm the coordinator's name and preferred contact method. Also confirm which paperwork or step is delayed and which kind of support she is asking about (for example coverage process or patient support). Do not collect patient-identifying details beyond what the support process requires.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H005-N03\",\n          \"excerpt\": \"the paperwork for a patient starting adjuvant therapy is taking a while\"\n        }\n      ],\n      \"assumptions\": [\n        \"A2\",\n        \"A8\",\n        \"A5\"\n      ]\n    }\n  ],\n  \"missing_information\": [\n    \"Coordinator's name and preferred contact method (not documented)\",\n    \"Which product the paperwork relates to (Kisqali is not named in the note)\",\n    \"What paperwork or process step is delayed (e.g., prior authorization, enrollment form); unknown\",\n    \"Whether any support request has already been submitted for this patient; unknown\",\n    \"Any requested timing for the connection; not stated\"\n  ],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N03",
+    "H005-N01",
+    "H005-N02"
+  ],
+  "prompt_version": "v2",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4938,
+    "output_tokens": 1741,
+    "reported_cost_usd": 0.0623013,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.043,
+    "peak_rss_mb": 39.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.038
+}

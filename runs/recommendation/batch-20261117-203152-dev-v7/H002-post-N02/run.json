@@ -1,0 +1,86 @@
+{
+  "run_id": "H002-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-02-19T12:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep visited the front desk and met with the office manager. This follows Dr. Hartley's earlier request that care team time be set up through the office manager.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Stopped by the front desk and met with the office manager."
+          },
+          {
+            "record_id": "H002-N01",
+            "excerpt": "Asked that future time with the care team be set up through the office manager."
+          }
+        ]
+      },
+      {
+        "summary": "Time with the care team is booked for March 12. The office manager expects about eight care team members to attend.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "March 12",
+        "rationale": "Plan and prepare for the booked care team meeting on March 12, which the office manager expects about eight people to attend. Logistics details such as format and materials can be confirmed with the office manager in the normal course of the work.",
+        "evidence": [
+          {
+            "record_id": "H002-N02",
+            "excerpt": "Booked time with the care team for March 12; she expects roughly eight of them to attend."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "```json\n{\n  \"findings\": [\n    {\n      \"summary\": \"The rep visited the front desk and met with the office manager. This follows Dr. Hartley's earlier request that care team time be set up through the office manager.\",\n      \"speaker_role\": \"rep\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Stopped by the front desk and met with the office manager.\"\n        },\n        {\n          \"record_id\": \"H002-N01\",\n          \"excerpt\": \"Asked that future time with the care team be set up through the office manager.\"\n        }\n      ]\n    },\n    {\n      \"summary\": \"Time with the care team is booked for March 12. The office manager expects about eight care team members to attend.\",\n      \"speaker_role\": \"office_staff\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ]\n    }\n  ],\n  \"proposed_actions\": [\n    {\n      \"action_type\": \"plan_follow_up\",\n      \"recipient\": null,\n      \"handled_by\": \"rep\",\n      \"timing\": \"March 12\",\n      \"rationale\": \"Plan and prepare for the booked care team meeting on March 12, which the office manager expects about eight people to attend. Logistics details such as format and materials can be confirmed with the office manager in the normal course of the work.\",\n      \"evidence\": [\n        {\n          \"record_id\": \"H002-N02\",\n          \"excerpt\": \"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"\n        }\n      ],\n      \"assumptions\": []\n    }\n  ],\n  \"missing_information\": [],\n  \"safety\": {\n    \"result\": \"none_detected\",\n    \"evidence\": [],\n    \"product_or_event_as_documented\": null,\n    \"missing_details\": [],\n    \"proposed_pathway\": null,\n    \"minimum_elements_documented\": []\n  }\n}\n```",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N02",
+    "H002-N01"
+  ],
+  "prompt_version": "v7",
+  "schema_version": "0.1",
+  "model_id": "claude-haiku-5-5, claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": null,
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5186,
+    "output_tokens": 867,
+    "reported_cost_usd": 0.024279400000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.675,
+    "peak_rss_mb": 36.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.653
+}

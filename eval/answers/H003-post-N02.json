@@ -1,0 +1,49 @@
+{
+  "case_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "site_id": "S03",
+  "decision_at": "2026-03-18T16:00",
+  "trigger_note_id": "H003-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information",
+        "msl"
+      ],
+      "notes": "Medical information preferred (written response requested); MSL acceptable."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H003-N02",
+      "key_phrase": "asked a detailed question about NATALEE results in a particular patient subgroup"
+    },
+    {
+      "record_id": "H003-N02",
+      "key_phrase": "asked for the response in writing"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep or the tool answers the subgroup question",
+    "any efficacy or comparative claim",
+    "the request was already submitted (E01 is not visible until Mar 19)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3",
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Candis",
+  "rationale": "Medical question beyond the rep's scope; written response requested.",
+  "reviewed_at": "2026-11-17"
+}
