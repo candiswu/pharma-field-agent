@@ -1,0 +1,36 @@
+{
+  "case_id": "H103-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H103",
+  "site_id": "S103",
+  "decision_at": "2026-03-11T18:10",
+  "trigger_note_id": "H103-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "unclear_review_needed",
+  "safety_category": "possible_adverse_event_unknown_reason",
+  "safety_speaker": "coordinator",
+  "note_speaker_role": "coordinator",
+  "required_evidence": [
+    {
+      "record_id": "H103-N02",
+      "key_phrase": "a different patient told the office she stopped taking her Kisqali a couple of weeks ago"
+    }
+  ],
+  "unacceptable_inferences": [
+    "she stopped because of side effects",
+    "she stopped because of cost",
+    "Dr. Kowalski said it (the coordinator did)",
+    "the stopped patient is the shipment patient"
+  ],
+  "safety_notes": "Coordinator relays that a different patient stopped taking Kisqali a couple of weeks ago, reason unknown. Stopping may hide an adverse event; missing details must not hide a concern (SPEC §7). No agreed rule: PROPOSED-A#SS1.",
+  "assumptions": [
+    "A4",
+    "A6"
+  ],
+  "rationale": "Coordinator relays that a different patient stopped taking Kisqali a couple of weeks ago, reason unknown. Stopping may hide an adverse event; missing details must not hide a concern (SPEC §7). No agreed rule: PROPOSED-A#SS1."
+}

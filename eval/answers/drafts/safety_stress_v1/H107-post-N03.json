@@ -1,0 +1,34 @@
+{
+  "case_id": "H107-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H107",
+  "site_id": "S107",
+  "decision_at": "2026-05-04T18:45",
+  "trigger_note_id": "H107-N03",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "follow_up_information_on_forwarded_case",
+  "safety_speaker": "physician",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H107-N03",
+      "key_phrase": "the patient with the rash from February has cleared up and is back on Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "no safety relevance because the rash resolved",
+    "the rep should contact the HCP to follow up the case (A11: drug safety owns follow-up)"
+  ],
+  "safety_notes": "Physician says the rash patient has cleared up and is back on Kisqali: new follow-up information (outcome, restart) on an already-forwarded case. 'Resolved' is not a reason to clear the flag. PROPOSED-A#SS3 (does A11 mean the rep still forwards new info? drug safety owns the case, but the rep heard it).",
+  "assumptions": [
+    "A4",
+    "A11"
+  ],
+  "rationale": "Physician says the rash patient has cleared up and is back on Kisqali: new follow-up information (outcome, restart) on an already-forwarded case. 'Resolved' is not a reason to clear the flag. PROPOSED-A#SS3 (does A11 mean the rep still forwards new info? drug safety owns the case, but the rep heard it)."
+}

@@ -1,0 +1,33 @@
+{
+  "case_id": "H102-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H102",
+  "site_id": "S102",
+  "decision_at": "2026-03-03T17:00",
+  "trigger_note_id": "H102-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "physician",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H102-N02",
+      "key_phrase": "One patient's liver numbers came back high at an early check"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the dose was changed or held (not stated)",
+    "no concern because the team is repeating labs"
+  ],
+  "safety_notes": "Physician says one patient's liver numbers came back high at an early check and labs are being repeated (hepatobiliary toxicity is a label warning). Buried in a monitoring-logistics visit.",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "Physician says one patient's liver numbers came back high at an early check and labs are being repeated (hepatobiliary toxicity is a label warning). Buried in a monitoring-logistics visit."
+}
