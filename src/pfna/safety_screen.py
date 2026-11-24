@@ -77,56 +77,108 @@ _HIGH = r"(?:elevated|high|abnormal|raised|increased)"
 
 RULES: tuple[Rule, ...] = (
     # Adverse-event signals -------------------------------------------------------------
-    Rule("qt_prolonged", Category.adverse_event,
-         r"\b(?:prolonged\s+QT|QTc?\s+(?:interval\s+)?prolong\w*|long\s+QT|QTc?\s+(?:was\s+|came\s+back\s+)?"
-         r"(?:high|elevated|abnormal))", "LABEL QT interval prolongation"),
-    Rule("heart_rhythm_symptom", Category.adverse_event,
-         r"\b(?:palpitations?|(?:fast|irregular|abnormal)\s+heart\s*beat|arrhythmia|fainted|fainting|"
-         r"syncope|passed\s+out)", "LABEL QT prolongation patient counselling"),
-    Rule("liver_abnormal", Category.adverse_event,
-         rf"\b(?:{_HIGH}\s+(?:\w+\s+){{0,2}}{_LIVER}|{_LIVER}\s+(?:\w+\s+){{0,5}}{_HIGH}\b|"
-         r"jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes))", "LABEL hepatobiliary toxicity"),
-    Rule("lung", Category.adverse_event,
-         r"\b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|shortness\s+of\s+breath|trouble\s+breathing)",
-         "LABEL interstitial lung disease/pneumonitis"),
-    Rule("skin", Category.adverse_event,
-         r"\b(?:rash|blister\w*|skin\s+peeling|Stevens|(?-i:SJS|TEN|DRESS)\b)",
-         "LABEL severe cutaneous adverse reactions"),
-    Rule("blood_counts", Category.adverse_event,
-         r"\b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|"
-         r"febrile|fever|infection)", "LABEL neutropenia"),
-    Rule("common_ar", Category.adverse_event,
-         r"\b(?:nausea|vomiting|diarrh\w+|fatigue|headache|hair\s+loss|alopecia|dizz\w+)",
-         "LABEL common adverse reactions"),
-    Rule("dose_change", Category.adverse_event,
-         r"\b(?:held|holding|hold|paused?|reduced|lowered|adjusted|cut|interrupted|stopped|"
-         r"discontinued)\s+(?:\w+\s+){0,2}(?:dose|dosing|treatment|therapy|Kisqali|ribociclib)|"
-         r"\b(?:dose|treatment|therapy)\s+(?:was\s+)?(?:held|paused|reduced|interrupted|stopped|"
-         r"discontinued)|\bstopped\s+taking|\bquit\s+taking|\bdose\s+reduction",
-         "SPEC7 dose modification reported about a patient"),
-    Rule("hospital_death", Category.adverse_event,
-         r"\b(?:hospitali[sz]\w*|admitted|emergency\s+(?:room|department)|(?-i:\bER\b|\bED\s+visit)|"
-         r"died|death|passed\s+away)", "SPEC7 / CFR serious outcome"),
-    Rule("side_effect_words", Category.adverse_event,
-         r"\b(?:side[\s-]effects?|adverse\s+(?:event|reaction)s?|reaction\s+to|toxicit\w+)",
-         "SPEC7 explicit side-effect wording"),
+    Rule(
+        "qt_prolonged",
+        Category.adverse_event,
+        r"\b(?:prolonged\s+QT|QTc?\s+(?:interval\s+)?prolong\w*|long\s+QT|QTc?\s+(?:was\s+|came\s+back\s+)?"
+        r"(?:high|elevated|abnormal))",
+        "LABEL QT interval prolongation",
+    ),
+    Rule(
+        "heart_rhythm_symptom",
+        Category.adverse_event,
+        r"\b(?:palpitations?|(?:fast|irregular|abnormal)\s+heart\s*beat|arrhythmia|fainted|fainting|"
+        r"syncope|passed\s+out)",
+        "LABEL QT prolongation patient counselling",
+    ),
+    Rule(
+        "liver_abnormal",
+        Category.adverse_event,
+        rf"\b(?:{_HIGH}\s+(?:\w+\s+){{0,2}}{_LIVER}|{_LIVER}\s+(?:\w+\s+){{0,5}}{_HIGH}\b|"
+        r"jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes))",
+        "LABEL hepatobiliary toxicity",
+    ),
+    Rule(
+        "lung",
+        Category.adverse_event,
+        r"\b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|shortness\s+of\s+breath|trouble\s+breathing)",
+        "LABEL interstitial lung disease/pneumonitis",
+    ),
+    Rule(
+        "skin",
+        Category.adverse_event,
+        r"\b(?:rash|blister\w*|skin\s+peeling|Stevens|(?-i:SJS|TEN|DRESS)\b)",
+        "LABEL severe cutaneous adverse reactions",
+    ),
+    Rule(
+        "blood_counts",
+        Category.adverse_event,
+        r"\b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|"
+        r"febrile|fever|infection)",
+        "LABEL neutropenia",
+    ),
+    Rule(
+        "common_ar",
+        Category.adverse_event,
+        r"\b(?:nausea|vomiting|diarrh\w+|fatigue|headache|hair\s+loss|alopecia|dizz\w+)",
+        "LABEL common adverse reactions",
+    ),
+    Rule(
+        "dose_change",
+        Category.adverse_event,
+        r"\b(?:held|holding|hold|paused?|reduced|lowered|adjusted|cut|interrupted|stopped|"
+        r"discontinued)\s+(?:\w+\s+){0,2}(?:dose|dosing|treatment|therapy|Kisqali|ribociclib)|"
+        r"\b(?:dose|treatment|therapy)\s+(?:was\s+)?(?:held|paused|reduced|interrupted|stopped|"
+        r"discontinued)|\bstopped\s+taking|\bquit\s+taking|\bdose\s+reduction",
+        "SPEC7 dose modification reported about a patient",
+    ),
+    Rule(
+        "hospital_death",
+        Category.adverse_event,
+        r"\b(?:hospitali[sz]\w*|admitted|emergency\s+(?:room|department)|(?-i:\bER\b|\bED\s+visit)|"
+        r"died|death|passed\s+away)",
+        "SPEC7 / CFR serious outcome",
+    ),
+    Rule(
+        "side_effect_words",
+        Category.adverse_event,
+        r"\b(?:side[\s-]effects?|adverse\s+(?:event|reaction)s?|reaction\s+to|toxicit\w+)",
+        "SPEC7 explicit side-effect wording",
+    ),
     # Special situations and complaints (A6, CFR) ---------------------------------------
-    Rule("pregnancy", Category.special_situation,
-         r"\b(?:pregnan\w+|breast[\s-]?feeding|lactating)", "A6 / LABEL embryo-fetal toxicity"),
-    Rule("overdose_error", Category.special_situation,
-         r"\b(?:overdose\w*|took\s+too\s+(?:much|many)|double\s+dose|extra\s+(?:dose|tablets?)|"
-         r"wrong\s+(?:dose|tablets?|drug|strength)|medication\s+error|dosing\s+error)", "A6 / CFR overdose"),
-    Rule("lack_of_effect", Category.special_situation,
-         r"\b(?:not\s+working|didn'?t\s+work|lack\s+of\s+(?:effect|efficacy)|stopped\s+working)",
-         "A6 / CFR failure of expected pharmacologic action"),
-    Rule("product_complaint", Category.product_complaint,
-         r"\b(?:damaged|defective|broken\s+(?:tablets?|blister|pack\w*)|crushed|discolou?red|"
-         r"tampered|missing\s+tablets|wrong\s+count|packaging\s+(?:problem|issue|defect))",
-         "A6 product complaint"),
+    Rule(
+        "pregnancy",
+        Category.special_situation,
+        r"\b(?:pregnan\w+|breast[\s-]?feeding|lactating)",
+        "A6 / LABEL embryo-fetal toxicity",
+    ),
+    Rule(
+        "overdose_error",
+        Category.special_situation,
+        r"\b(?:overdose\w*|took\s+too\s+(?:much|many)|double\s+dose|extra\s+(?:dose|tablets?)|"
+        r"wrong\s+(?:dose|tablets?|drug|strength)|medication\s+error|dosing\s+error)",
+        "A6 / CFR overdose",
+    ),
+    Rule(
+        "lack_of_effect",
+        Category.special_situation,
+        r"\b(?:not\s+working|didn'?t\s+work|lack\s+of\s+(?:effect|efficacy)|stopped\s+working)",
+        "A6 / CFR failure of expected pharmacologic action",
+    ),
+    Rule(
+        "product_complaint",
+        Category.product_complaint,
+        r"\b(?:damaged|defective|broken\s+(?:tablets?|blister|pack\w*)|crushed|discolou?red|"
+        r"tampered|missing\s+tablets|wrong\s+count|packaging\s+(?:problem|issue|defect))",
+        "A6 product complaint",
+    ),
     # Already-forwarded case or drug-safety follow-up (A11) ------------------------------
-    Rule("drug_safety_reference", Category.existing_safety_case,
-         r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team)",
-         "A11 record refers to a safety report / drug-safety request"),
+    Rule(
+        "drug_safety_reference",
+        Category.existing_safety_case,
+        r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team)",
+        "A11 record refers to a safety report / drug-safety request",
+    ),
 )
 
 PATIENT_CONTEXT = re.compile(
@@ -250,7 +302,9 @@ def parse_classifier_output(raw: str, note: Note) -> tuple[dict | None, list[str
     try:
         result = SafetyResult(data.get("result"))
     except ValueError:
-        return None, [f"result {data.get('result')!r} is not one of {[r.value for r in SafetyResult]}"]
+        return None, [
+            f"result {data.get('result')!r} is not one of {[r.value for r in SafetyResult]}"
+        ]
     excerpts = data.get("evidence") or []
     if not isinstance(excerpts, list):
         errors.append("evidence must be a list")
@@ -322,7 +376,9 @@ def classify(note: Note, client: ModelClient, *, retries: int = 1,
 # ---------------------------------------------------------------- combination
 
 
-def combine(rules: LayerResult, clf: LayerResult | None) -> tuple[RunStatus, SafetyResult | None, bool]:
+def combine(
+    rules: LayerResult, clf: LayerResult | None
+) -> tuple[RunStatus, SafetyResult | None, bool]:
     """Return (status, result, disagreement).
 
     - Both layers complete and agree → that result.
@@ -372,7 +428,9 @@ _RANK = {
 }
 
 
-def aggregate(results: list[tuple[RunStatus, SafetyResult | None]]) -> tuple[RunStatus, SafetyResult | None]:
+def aggregate(
+    results: list[tuple[RunStatus, SafetyResult | None]],
+) -> tuple[RunStatus, SafetyResult | None]:
     """Several notes (e.g. everything visible before a visit) → one case-level answer.
 
     Highest flag wins. If any note's screen is incomplete and nothing is flagged, the answer is
