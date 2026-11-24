@@ -24,12 +24,12 @@ from __future__ import annotations
 import csv
 import json
 import re
-from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from enum import IntEnum
 from pathlib import Path
 
+from .context import ContextData, as_of, context_for_hcp, context_for_rep, load_context
 from .retrieval import Selection, load_events, load_notes, select_records
 from .schemas import (
     FollowUpEvent,
@@ -46,8 +46,6 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA_DIR = ROOT / "data/pilot/approved_v2"
 DEFAULT_RUNS_DIR = ROOT / "runs/recommendation"
 DEFAULT_BRAND_METRICS = ROOT / "data/pilot/brand/brand_v2/brand_metrics.csv"
-# Call plans are being built by another session (data/pilot/context/). First file found wins.
-CALL_PLAN_CANDIDATES = (ROOT / "data/pilot/context/call_plan.csv",)
 
 CLOSED_STATUSES = {StatusLevel.request_addressed, StatusLevel.ultimate_outcome}
 
@@ -86,63 +84,193 @@ def load_dataset(data_dir: Path = DEFAULT_DATA_DIR) -> Dataset:
 
 @dataclass
 class CallPlan:
-    hcps_by_rep: dict[str, set[str]]
-    source: str  # "call_plan_file:<path>" or "temporary_adapter"
+    """Who covers whom on one date. Built from the data spine's call plan (``pfna.context``)."""
 
-    @property
-    def is_temporary(self) -> bool:
-        return self.source == "temporary_adapter"
+    hcps_by_rep: dict[str, set[str]]
+    source: str  # e.g. "call plan 2026-Q2 (published Mar 16, 2026)" or "no call plan visible"
+    # HCPs on a rep's plan that have no records in the note data set (shown as a count, never invented)
+    without_records: dict[str, set[str]] = field(default_factory=dict)
+    planned_calls: dict[str, int] = field(default_factory=dict)  # hcp_id -> calls per month
 
     def hcps_for(self, rep_id: str) -> set[str]:
         return set(self.hcps_by_rep.get(rep_id, set()))
 
 
-def _read_call_plan(path: Path) -> dict[str, set[str]]:
-    out: dict[str, set[str]] = {}
-    with path.open(newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row.get("rep_id") and row.get("hcp_id"):
-                out.setdefault(row["rep_id"].strip(), set()).add(row["hcp_id"].strip())
-    return out
+def call_plan_as_of(
+    dataset: Dataset, decision_at: datetime, ctx: ContextData | None = None
+) -> CallPlan:
+    """The call plan in force at ``decision_at``, as published by then (as-of filtered).
 
-
-def derive_call_plan_from_notes(dataset: Dataset) -> dict[str, set[str]]:
-    """TEMPORARY adapter until data/pilot/context/ call plans exist.
-
-    Each HCP in the directory is assigned to exactly one rep: the rep who wrote most of its notes
-    (ties → lowest rep_id). Site-level notes count for every HCP at that site. HCPs with no notes are
-    on nobody's plan. This is alignment (who covers whom), not data the agent reasons on.
+    Each rep's plan comes from ``pfna.context.context_for_rep`` (R1: own territory only). HCPs on the
+    plan that have no records in ``dataset`` are listed in ``without_records``, not shown. No plan
+    published yet → every rep's plan is empty (never guessed from who wrote the notes).
     """
-    sites: dict[str, list[str]] = {}
-    for hid, row in dataset.hcps.items():
-        sites.setdefault(row["site_id"], []).append(hid)
-    counts: dict[str, Counter] = {}
-    for n in dataset.notes:
-        targets = [n.hcp_id] if n.hcp_id else sites.get(n.site_id, [])
-        for hid in targets:
-            if hid in dataset.hcps:
-                counts.setdefault(hid, Counter())[n.rep_id] += 1
-    plan: dict[str, set[str]] = {}
-    for hid, c in counts.items():
-        top = max(c.values())
-        owner = min(r for r, k in c.items() if k == top)
-        plan.setdefault(owner, set()).add(hid)
-    return plan
-
-
-def load_call_plan(dataset: Dataset, candidates: tuple[Path, ...] = CALL_PLAN_CANDIDATES):
-    for path in candidates:
-        if Path(path).exists():
-            plan = _read_call_plan(Path(path))
-            # Only HCPs we have records for can be shown; unknown IDs are ignored, not invented.
-            plan = {r: {h for h in hs if h in dataset.hcps} for r, hs in plan.items()}
-            return CallPlan(plan, f"call_plan_file:{Path(path).name}")
-    return CallPlan(derive_call_plan_from_notes(dataset), "temporary_adapter")
+    ctx = ctx if ctx is not None else load_context()
+    by_rep: dict[str, set[str]] = {}
+    missing: dict[str, set[str]] = {}
+    planned: dict[str, int] = {}
+    cycles: set[tuple[str, datetime]] = set()
+    for terr in as_of(ctx.territories, decision_at):
+        rc = context_for_rep(ctx, rep_id=terr.rep_id, decision_at=decision_at)
+        for row in rc.plan:
+            if row.rep_id != terr.rep_id:
+                continue
+            cycles.add((row.cycle, row.available_at))
+            if row.hcp_id in dataset.hcps:
+                by_rep.setdefault(row.rep_id, set()).add(row.hcp_id)
+                planned[row.hcp_id] = row.planned_calls_per_month
+            else:
+                missing.setdefault(row.rep_id, set()).add(row.hcp_id)
+    if not cycles:
+        return CallPlan({}, "no call plan visible on this date")
+    label = ", ".join(f"{c} (published {d:%b} {d.day}, {d:%Y})" for c, d in sorted(cycles))
+    return CallPlan(by_rep, f"call plan {label}", missing, planned)
 
 
 def assert_on_plan(rep_id: str, hcp_id: str, plan: CallPlan) -> None:
     if hcp_id not in plan.hcps_for(rep_id):
         raise PermissionError(f"{hcp_id} is not on the call plan of {rep_id}")
+
+
+# ---------------------------------------------------------------- my territory (own goals only)
+
+
+@dataclass
+class GoalMonth:
+    month: str  # YYYY-MM
+    goal: int
+    actual: float | None  # None = Rx data for this month not published yet (lag)
+    unit: str
+
+    @property
+    def gap(self) -> float | None:
+        return None if self.actual is None else self.actual - self.goal
+
+
+@dataclass
+class TerritoryView:
+    rep_id: str
+    decision_at: datetime
+    territory_id: str | None
+    territory_name: str | None
+    district_name: str | None
+    metric: str | None
+    months: list[GoalMonth]
+    plan_size: int  # HCPs on the rep's current plan (including those without notes in the data)
+
+
+def territory_view(
+    rep_id: str,
+    decision_at: datetime,
+    ctx: ContextData | None = None,
+    brand_path: Path = DEFAULT_BRAND_METRICS,
+) -> TerritoryView:
+    """The signed-in rep's OWN territory and goal progress as known at ``decision_at``.
+
+    Goals: rows published by then (``pfna.context``). Actual: NBRx summed over the HCPs aligned to the
+    territory, only for months whose Rx data was published by then (lag, R3). Takes one rep_id and
+    returns one territory: no other rep's numbers, no comparison, no ranking (R1, R2).
+    """
+    ctx = ctx if ctx is not None else load_context()
+    rc = context_for_rep(ctx, rep_id=rep_id, decision_at=decision_at)
+    if rc.territory is None:
+        return TerritoryView(rep_id, decision_at, None, None, None, None, [], 0)
+    tid = rc.territory.territory_id
+    aligned = {a.hcp_id for a in as_of(ctx.alignment, decision_at) if a.territory_id == tid}
+    metric = rc.goals[0].metric if rc.goals else None
+    actual: dict[str, float] = {}
+    brand_path = Path(brand_path)
+    if metric and brand_path.exists():
+        with brand_path.open(newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if (
+                    r["measure"] == metric
+                    and r["hcp_id"] in aligned
+                    and datetime.fromisoformat(r["available_at"]) <= decision_at
+                ):
+                    actual[r["month"]] = actual.get(r["month"], 0.0) + float(r["value"])
+    months = [GoalMonth(g.month, g.goal, actual.get(g.month), g.unit) for g in rc.goals]
+    return TerritoryView(
+        rep_id,
+        decision_at,
+        tid,
+        rc.territory.territory_name,
+        rc.territory.district_name,
+        metric,
+        months,
+        len({p.hcp_id for p in rc.plan}),
+    )
+
+
+# ---------------------------------------------------------------- payer access (plan-level)
+
+
+@dataclass
+class PayerPolicyView:
+    payer_name: str
+    channel: str
+    lives_share: float | None
+    pa_required: bool
+    in_effect: bool
+    effective_from: date
+    criteria: list[str]
+    initial_auth_months: int | None
+    specialty_pharmacy_required: bool | None
+    basis: str
+
+
+@dataclass
+class PayerAccessView:
+    region: str | None
+    pa_lives_share: float | None  # share of the region's lives under a PA policy in effect
+    policies: list[PayerPolicyView]
+
+
+def payer_access(
+    rep_id: str,
+    hcp_id: str,
+    decision_at: datetime,
+    dataset: Dataset,
+    plan: CallPlan,
+    ctx: ContextData | None = None,
+) -> PayerAccessView:
+    """Plan-level PA requirements of the payers in this HCP's region, as known at ``decision_at``.
+
+    Plan-level only: nothing about any patient's coverage (R4). The latest visible version per payer
+    is shown; a policy posted but not yet in effect is marked so.
+    """
+    assert_on_plan(rep_id, hcp_id, plan)
+    ctx = ctx if ctx is not None else load_context()
+    hc = context_for_hcp(
+        ctx, hcp_id=hcp_id, site_id=dataset.hcps[hcp_id]["site_id"], decision_at=decision_at
+    )
+    if hc.territory is None:
+        return PayerAccessView(None, None, [])
+    share = {m.payer_id: m.lives_share for m in hc.payer_mix}
+    today = decision_at.date()
+    # the version in effect today, plus any version already posted that starts later
+    shown = [p for p in hc.policies if p.in_effect(today) or p.effective_from > today]
+    out = []
+    for p in sorted(
+        shown,
+        key=lambda p: (-share.get(p.payer_id, 0.0), p.payer_id, p.version),
+    ):
+        payer = ctx.payers.get(p.payer_id, {})
+        out.append(
+            PayerPolicyView(
+                payer_name=payer.get("payer_name", p.payer_id),
+                channel=payer.get("channel", ""),
+                lives_share=share.get(p.payer_id),
+                pa_required=p.pa_required,
+                in_effect=p.in_effect(today),
+                effective_from=p.effective_from,
+                criteria=[c for c in (p.criteria_themes or "").split("|") if c],
+                initial_auth_months=p.initial_auth_months,
+                specialty_pharmacy_required=p.specialty_pharmacy_required,
+                basis=p.basis,
+            )
+        )
+    return PayerAccessView(hc.territory.region, hc.pa_lives_share(), out)
 
 
 # ---------------------------------------------------------------- saved results

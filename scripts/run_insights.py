@@ -53,7 +53,10 @@ from pfna.retrieval import load_notes  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
 DEFAULT_DATA = ROOT / "data/pilot/approved_v2"
-DEFAULT_TERRITORIES = ROOT / "data/dashboard/territories.csv"  # Kira's proposal mapping
+# Region mapping: the data spine's agreed territory alignment (ctx_v1), read as of --as-of, so the
+# Brand insights and Field leadership pages put every HCP in the same region. A CSV with
+# hcp_id,territory columns (e.g. Kira's older data/dashboard/territories.csv) still works.
+DEFAULT_TERRITORIES = ROOT / "data/pilot/context/ctx_v1"
 FORBIDDEN = ("eval", "scenarios")
 
 
@@ -79,8 +82,31 @@ def check_data_dir(path: Path) -> Path:
     return path
 
 
-def territory_map(data_dir: Path, territories: Path) -> dict[str, str]:
-    """hcp_id -> territory, plus site_id -> territory for site-level notes (A5)."""
+def ctx_territory_map(set_dir: Path, as_of: datetime) -> dict[str, str]:
+    """hcp_id and site_id -> territory name from a data-spine context set (alignment +
+    territories), using only rows published by ``as_of`` (no future leakage)."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    names = {t.territory_id: t.territory_name for t in visible(ctx.territories, as_of)}
+    out: dict[str, str] = {}
+    for a in visible(ctx.alignment, as_of):
+        if a.territory_id in names:
+            out[a.hcp_id] = names[a.territory_id]
+            out.setdefault(a.site_id, names[a.territory_id])
+    return out
+
+
+def territory_map(
+    data_dir: Path, territories: Path, as_of: datetime | None = None
+) -> dict[str, str]:
+    """hcp_id -> territory, plus site_id -> territory for site-level notes (A5).
+
+    ``territories`` is a context-set folder (ctx_v1 alignment, as of ``as_of``) or a CSV with
+    hcp_id,territory columns."""
+    if territories.is_dir():
+        return ctx_territory_map(territories, as_of or datetime.max)
     out: dict[str, str] = {}
     if territories.exists():
         with territories.open(newline="", encoding="utf-8") as f:
@@ -144,7 +170,7 @@ def main() -> int:
     if args.limit:
         notes = notes[: args.limit]
     system = load_prompt(args.prompt_version)
-    terr = territory_map(data_dir, Path(args.territories))
+    terr = territory_map(data_dir, Path(args.territories), as_of)
 
     if args.backend == "mock":
         client = MockClient()
@@ -255,6 +281,10 @@ def main() -> int:
         "notes_in_set": len(all_notes),
         "notes_processed": len(notes),
         "territories_file": str(Path(args.territories).resolve().relative_to(ROOT)),
+        "territories_source": "ctx_v1 alignment (as of run date)"
+        if Path(args.territories).is_dir()
+        else "csv mapping",
+        # ctx_v1's alignment itself rests on PROPOSED data-spine rules (T1-T9), so still a proposal
         "territories_is_proposal": True,
         "thresholds": {"a14": a14.describe(), "demo": demo.describe()},
     }

@@ -1,0 +1,71 @@
+{
+  "run_id": "H011-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-03-24T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H011-N03",
+            "excerpt": "Stopped by Willow Creek and dropped off the printed PI copies Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H011-N03",
+          "excerpt": "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"office_staff\", \"evidence\": [{\"record_id\": \"H011-N03\", \"excerpt\": \"Stopped by Willow Creek and dropped off the printed PI copies Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"unclear_review_needed\", \"evidence\": [{\"record_id\": \"H011-N03\", \"excerpt\": \"Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": []}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N03",
+    "H011-N01",
+    "H011-N02",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0002
+}
