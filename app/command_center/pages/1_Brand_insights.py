@@ -37,8 +37,13 @@ rows = [{k: v for k, v in t.items() if k not in ("evidence", "label")} for t in 
 
 st.caption(
     f"Run `{m['run_id']}` · notes available by {m['as_of'][:10]} · model `{m['model_requested']}` · "
-    f"prompt `{m['prompt_version']}` · region = territory mapping "
-    f"{'(proposal: pilot notes carry no territory)' if m.get('territories_is_proposal') else ''}"
+    f"prompt `{m['prompt_version']}` · region = "
+    + (
+        "data-spine territory alignment (ctx_v1, same as Field leadership; itself a proposal)"
+        if m.get("territories_source", "").startswith("ctx_v1")
+        else f"older proposed mapping `{m.get('territories_file')}` (may differ from Field "
+        "leadership)"
+    )
 )
 
 c1, c2, c3, c4 = st.columns(4)
