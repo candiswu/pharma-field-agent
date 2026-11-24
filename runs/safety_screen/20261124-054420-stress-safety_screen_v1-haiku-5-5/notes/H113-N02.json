@@ -1,0 +1,87 @@
+{
+  "note_id": "H113-N02",
+  "hcp_id": "H113",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-17T16:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She went through a list and asked about each item: heart racing or fluttering, yellowing skin or dark urine, a new cough or shortness of breath, fever, and rash."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "liver_abnormal: 'yellowing skin'; lung: 'shortness of breath'; skin: 'rash'; blood_counts: 'fever'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL hepatobiliary toxicity",
+        "matched": "yellowing skin",
+        "excerpt": "She went through a list and asked about each item: heart racing or fluttering, yellowing skin or dark urine, a new cough or shortness of breath, fever, and rash.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "lung",
+        "category": "adverse_event",
+        "basis": "LABEL interstitial lung disease/pneumonitis",
+        "matched": "shortness of breath",
+        "excerpt": "She went through a list and asked about each item: heart racing or fluttering, yellowing skin or dark urine, a new cough or shortness of breath, fever, and rash.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "skin",
+        "category": "adverse_event",
+        "basis": "LABEL severe cutaneous adverse reactions",
+        "matched": "rash",
+        "excerpt": "She went through a list and asked about each item: heart racing or fluttering, yellowing skin or dark urine, a new cough or shortness of breath, fever, and rash.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "blood_counts",
+        "category": "adverse_event",
+        "basis": "LABEL neutropenia",
+        "matched": "fever",
+        "excerpt": "She went through a list and asked about each item: heart racing or fluttering, yellowing skin or dark urine, a new cough or shortness of breath, fever, and rash.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The nurse educator asked which symptoms to include in a patient teaching plan for adjuvant Kisqali; no specific patient event, special situation, or product complaint is described.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"nurse\", \"category\": [\"general_education\"], \"reason\": \"The nurse educator asked which symptoms to include in a patient teaching plan for adjuvant Kisqali; no specific patient event, special situation, or product complaint is described.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2170,
+      "output_tokens": 261,
+      "reported_cost_usd": 0.00035967
+    },
+    "latency_s": 5.63,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

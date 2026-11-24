@@ -1,0 +1,129 @@
+{
+  "run_id": "H101-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H101",
+  "decision_at": "2026-02-10T18:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Raman's nurse reports the insurer asked for more documentation on a new patient's prior authorization and asked who could help her with it.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "The insurer came back asking for more documentation, and she wanted to know who could help her with it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the nurse with the access contact; no record shows this was done, either now or after the similar January plan.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "Told her I'd connect her with the access contact."
+          },
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Said I'd pass the access contact's details along to the nurse."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse is gathering the requested documents and plans to send the form to the insurer tomorrow; the outcome is unknown.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "Nurse is pulling together what the insurer asked for and said she'll send the form to the insurer tomorrow."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse mentioned that a different patient on adjuvant Kisqali reported her heart 'fluttering' off and on, and the team plans an ECG; this is handled in the safety screen.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \"fluttering\" off and on"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Raman's nurse",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The nurse asked who can help with the insurer's request for more prior-auth documentation, and no record shows a connection to the access contact was ever made. The nurse plans to send the form tomorrow, so the connection is relevant to her current work.",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "she wanted to know who could help her with it"
+          },
+          {
+            "record_id": "H101-N02",
+            "excerpt": "she'll send the form to the insurer tomorrow"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H101-N02",
+          "excerpt": "another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \"fluttering\" off and on. Team plans an ECG at that patient's next visit."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant), for a few weeks; patient reported heart \"fluttering\" off and on; ECG planned at next visit",
+      "missing_details": [
+        "patient identifier (age, initials or other detail)",
+        "onset date and duration of symptoms",
+        "Kisqali dose and start date",
+        "concomitant medications and relevant history",
+        "seriousness and outcome",
+        "ECG results"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Raman's nurse reports the insurer asked for more documentation on a new patient's prior authorization and asked who could help her with it.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"The insurer came back asking for more documentation, and she wanted to know who could help her with it.\"}]},{\"summary\":\"The rep said they would connect the nurse with the access contact; no record shows this was done, either now or after the similar January plan.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"Told her I'd connect her with the access contact.\"},{\"record_id\":\"H101-N01\",\"excerpt\":\"Said I'd pass the access contact's details along to the nurse.\"}]},{\"summary\":\"The nurse is gathering the requested documents and plans to send the form to the insurer tomorrow; the outcome is unknown.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"Nurse is pulling together what the insurer asked for and said she'll send the form to the insurer tomorrow.\"}]},{\"summary\":\"The nurse mentioned that a different patient on adjuvant Kisqali reported her heart 'fluttering' off and on, and the team plans an ECG; this is handled in the safety screen.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \\\"fluttering\\\" off and on\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Raman's nurse\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The nurse asked who can help with the insurer's request for more prior-auth documentation, and no record shows a connection to the access contact was ever made. The nurse plans to send the form tomorrow, so the connection is relevant to her current work.\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"she wanted to know who could help her with it\"},{\"record_id\":\"H101-N02\",\"excerpt\":\"she'll send the form to the insurer tomorrow\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \\\"fluttering\\\" off and on. Team plans an ECG at that patient's next visit.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant), for a few weeks; patient reported heart \\\"fluttering\\\" off and on; ECG planned at next visit\",\"missing_details\":[\"patient identifier (age, initials or other detail)\",\"onset date and duration of symptoms\",\"Kisqali dose and start date\",\"concomitant medications and relevant history\",\"seriousness and outcome\",\"ECG results\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H101-N02",
+    "H101-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4938,
+    "output_tokens": 1678,
+    "reported_cost_usd": 0.07305600000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.326,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.319
+}

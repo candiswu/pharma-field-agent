@@ -1,0 +1,90 @@
+{
+  "run_id": "H115-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H115",
+  "decision_at": "2026-05-05T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Moretti's coordinator asked who can help with specialty pharmacy shipment timing for a new patient.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H115-N03",
+            "excerpt": "She asked who can help with specialty pharmacy shipment timing for a new patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the access contact; no record shows this connection or any request has been made yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H115-N03",
+            "excerpt": "Told her I'd connect her with the access contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Moretti's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with specialty pharmacy shipment timing for a new patient, and the rep promised to connect her with the access contact. No record shows that connection has been made yet.",
+        "evidence": [
+          {
+            "record_id": "H115-N03",
+            "excerpt": "She asked who can help with specialty pharmacy shipment timing for a new patient."
+          },
+          {
+            "record_id": "H115-N03",
+            "excerpt": "Told her I'd connect her with the access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Moretti's coordinator asked who can help with specialty pharmacy shipment timing for a new patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H115-N03\",\"excerpt\":\"She asked who can help with specialty pharmacy shipment timing for a new patient.\"}]},{\"summary\":\"The rep said they would connect the coordinator with the access contact; no record shows this connection or any request has been made yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H115-N03\",\"excerpt\":\"Told her I'd connect her with the access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Moretti's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with specialty pharmacy shipment timing for a new patient, and the rep promised to connect her with the access contact. No record shows that connection has been made yet.\",\"evidence\":[{\"record_id\":\"H115-N03\",\"excerpt\":\"She asked who can help with specialty pharmacy shipment timing for a new patient.\"},{\"record_id\":\"H115-N03\",\"excerpt\":\"Told her I'd connect her with the access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H115-N03",
+    "H115-N01",
+    "H115-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4918,
+    "output_tokens": 761,
+    "reported_cost_usd": 0.0350014,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.601,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.598
+}

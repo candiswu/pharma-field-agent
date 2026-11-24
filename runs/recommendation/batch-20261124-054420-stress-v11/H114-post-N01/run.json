@@ -1,0 +1,84 @@
+{
+  "run_id": "H114-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H114",
+  "decision_at": "2026-02-11T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Haddad asked what the prescribing information covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali, so he can counsel them before they start.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H114-N01",
+            "excerpt": "He asked what the PI covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed him to the relevant PI sections and offered a medical information request for a fuller written response, which he accepted; the request is not yet documented as submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H114-N01",
+            "excerpt": "Offered to put in a medical information request for a fuller written response and he said yes."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician accepted the rep's offer of a fuller written medical information response on what the PI covers for pregnancy and contraception. No record shows the request has been submitted yet.",
+        "evidence": [
+          {
+            "record_id": "H114-N01",
+            "excerpt": "Offered to put in a medical information request for a fuller written response and he said yes."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Haddad asked what the prescribing information covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali, so he can counsel them before they start.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H114-N01\",\"excerpt\":\"He asked what the PI covers on pregnancy and contraception for younger patients he might consider for adjuvant Kisqali\"}]},{\"summary\":\"The rep pointed him to the relevant PI sections and offered a medical information request for a fuller written response, which he accepted; the request is not yet documented as submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H114-N01\",\"excerpt\":\"Offered to put in a medical information request for a fuller written response and he said yes.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician accepted the rep's offer of a fuller written medical information response on what the PI covers for pregnancy and contraception. No record shows the request has been submitted yet.\",\"evidence\":[{\"record_id\":\"H114-N01\",\"excerpt\":\"Offered to put in a medical information request for a fuller written response and he said yes.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H114-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4701,
+    "output_tokens": 628,
+    "reported_cost_usd": 0.030605399999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.619,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.61
+}

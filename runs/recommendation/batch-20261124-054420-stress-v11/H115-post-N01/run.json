@@ -1,0 +1,88 @@
+{
+  "run_id": "H115-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H115",
+  "decision_at": "2026-01-21T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Moretti is starting her first patients on adjuvant Kisqali and asked how ECG monitoring visits are usually scheduled over the first cycles.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H115-N01",
+            "excerpt": "asked how the ECG visits are usually scheduled over the first cycles"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the monitoring section of the PI; the note does not show whether that fully answered her question.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H115-N01",
+            "excerpt": "Pointed her to the monitoring section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "She is onboarding her first patients and asked a practical question about scheduling ECG monitoring visits, which fits label-based monitoring-workflow education. The rep could offer a clinical educator session for the office; the office decides whether to accept.",
+        "evidence": [
+          {
+            "record_id": "H115-N01",
+            "excerpt": "She's starting her first patients on adjuvant Kisqali"
+          },
+          {
+            "record_id": "H115-N01",
+            "excerpt": "asked how the ECG visits are usually scheduled over the first cycles"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Moretti is starting her first patients on adjuvant Kisqali and asked how ECG monitoring visits are usually scheduled over the first cycles.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H115-N01\",\"excerpt\":\"asked how the ECG visits are usually scheduled over the first cycles\"}]},{\"summary\":\"The rep pointed her to the monitoring section of the PI; the note does not show whether that fully answered her question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H115-N01\",\"excerpt\":\"Pointed her to the monitoring section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"She is onboarding her first patients and asked a practical question about scheduling ECG monitoring visits, which fits label-based monitoring-workflow education. The rep could offer a clinical educator session for the office; the office decides whether to accept.\",\"evidence\":[{\"record_id\":\"H115-N01\",\"excerpt\":\"She's starting her first patients on adjuvant Kisqali\"},{\"record_id\":\"H115-N01\",\"excerpt\":\"asked how the ECG visits are usually scheduled over the first cycles\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H115-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4657,
+    "output_tokens": 1002,
+    "reported_cost_usd": 0.0377334,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.526,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.522
+}

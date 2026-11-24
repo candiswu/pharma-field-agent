@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kowalski asked for a few printed copies of the prescribing information to keep at the clinic.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H103-N03\",\"excerpt\":\"She asked for a few printed copies of the prescribing information to keep at the clinic.\"}]},{\"summary\":\"The rep said they would bring the copies; no record shows they have been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H103-N03\",\"excerpt\":\"Told her I would bring them.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Kowalski\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for printed copies of the prescribing information, and the rep can provide them directly. The rep's promise to bring them is not yet documented as fulfilled.\",\"evidence\":[{\"record_id\":\"H103-N03\",\"excerpt\":\"She asked for a few printed copies of the prescribing information to keep at the clinic.\"},{\"record_id\":\"H103-N03\",\"excerpt\":\"Told her I would bring them.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5017,
+      "output_tokens": 761,
+      "reported_cost_usd": 0.035793399999999996
+    },
+    "latency_s": 9.733407500199974
+  }
+]

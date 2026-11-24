@@ -1,0 +1,74 @@
+{
+  "note_id": "H109-N01",
+  "hcp_id": "H109",
+  "speaker_role": "physician",
+  "available_at": "2026-02-12T17:15:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.",
+      "Pointed him to the QT prolongation warning and the monitoring section of the PI."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "dose_change: 'paused her dose'; qt_prolonged: 'QT prolongation'",
+    "hits": [
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "paused her dose",
+        "excerpt": "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL QT interval prolongation",
+        "matched": "QT prolongation",
+        "excerpt": "Pointed him to the QT prolongation warning and the monitoring section of the PI.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports a patient whose QT reading rose on Kisqali, and the dose was paused because of it, which is a dose interruption due to an abnormal monitoring result.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"Mentioned he had a patient like that last month; his team paused her dose and repeated the ECG.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports a patient whose QT reading rose on Kisqali, and the dose was paused because of it, which is a dose interruption due to an abnormal monitoring result.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2106,
+      "output_tokens": 469,
+      "reported_cost_usd": 0.00045087
+    },
+    "latency_s": 5.84,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

@@ -1,0 +1,133 @@
+{
+  "run_id": "H101-pre-0320",
+  "mode": "pre_call",
+  "hcp_id": "H101",
+  "decision_at": "2026-03-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 Dr. Raman said she was considering adjuvant Kisqali for a couple of appropriate patients and asked that her nurse get a contact for prior-auth paperwork help. On 2026-02-10 her nurse called because the insurer asked for more documentation on a new patient's prior auth. The rep submitted an introduction to the access contact on 2026-02-11. On 2026-03-05 Dr. Raman asked for approved patient materials explaining the 21 days on, 7 days off schedule.",
+    "recap_evidence": [
+      {
+        "record_id": "H101-N01",
+        "excerpt": "Asked that her nurse get a contact for help with prior-auth paperwork."
+      },
+      {
+        "record_id": "H101-N02",
+        "excerpt": "The insurer came back asking for more documentation, and she wanted to know who could help her with it."
+      },
+      {
+        "record_id": "H101-E01",
+        "excerpt": "Submitted an introduction to the access contact for the prior-auth paperwork question Dr. Raman's nurse raised on 2/10."
+      },
+      {
+        "record_id": "H101-N03",
+        "excerpt": "Asked if there are approved patient materials explaining the 21 days on, 7 days off schedule."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Nurse's request for an access contact to help with prior-auth paperwork, first raised 1/14 and again 2/10. An introduction to the access contact was submitted 2/11.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether the access contact reached the nurse or whether the paperwork question was resolved.",
+        "evidence": [
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Said I'd pass the access contact's details along to the nurse."
+          },
+          {
+            "record_id": "H101-N02",
+            "excerpt": "Told her I'd connect her with the access contact."
+          },
+          {
+            "record_id": "H101-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior-auth paperwork question Dr. Raman's nurse raised on 2/10."
+          }
+        ]
+      },
+      {
+        "description": "The insurer requested more documentation for the new patient's prior auth. The nurse said she would send the form the next day; sending is not documented.",
+        "known_status": null,
+        "uncertainty": "No record shows whether the form was sent or what the coverage outcome was; the outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H101-N02",
+            "excerpt": "Nurse is pulling together what the insurer asked for and said she'll send the form to the insurer tomorrow."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Raman asked for approved patient materials explaining the 21 days on, 7 days off schedule. The rep said they would bring some next time; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No delivery is recorded, and it is not confirmed that approved materials are available.",
+        "evidence": [
+          {
+            "record_id": "H101-N03",
+            "excerpt": "Told her I'd bring some next time."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Provide Dr. Raman with approved patient materials on the 21 days on, 7 days off schedule, if available, as requested on 3/5.",
+      "Ask the nurse whether the access contact introduced on 2/11 has connected with her about the prior-auth paperwork.",
+      "Ask the nurse whether she needs further access-contact support with the insurer's documentation request, without making any coverage promises."
+    ],
+    "clarification_questions": [
+      "Has the 2/10 mention of a Kisqali patient whose heart has been 'fluttering' already been reported to drug safety? If not, it should be forwarded now.",
+      "Has the access contact confirmed reaching Dr. Raman's nurse since the 2/11 introduction?",
+      "Are approved patient materials explaining the 21 days on, 7 days off schedule available for you to bring?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H101-N02",
+          "excerpt": "another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \"fluttering\" off and on. Team plans an ECG at that patient's next visit."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient's heart \"fluttering\" off and on",
+      "missing_details": [
+        "Patient identifiers beyond being a specific female patient of the practice on adjuvant Kisqali for a few weeks",
+        "Onset date, duration and severity of the event",
+        "Dose and start date of Kisqali; concomitant medications",
+        "Results of the planned ECG and any actions taken or outcome",
+        "No record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 Dr. Raman said she was considering adjuvant Kisqali for a couple of appropriate patients and asked that her nurse get a contact for prior-auth paperwork help. On 2026-02-10 her nurse called because the insurer asked for more documentation on a new patient's prior auth. The rep submitted an introduction to the access contact on 2026-02-11. On 2026-03-05 Dr. Raman asked for approved patient materials explaining the 21 days on, 7 days off schedule.\",\"recap_evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"Asked that her nurse get a contact for help with prior-auth paperwork.\"},{\"record_id\":\"H101-N02\",\"excerpt\":\"The insurer came back asking for more documentation, and she wanted to know who could help her with it.\"},{\"record_id\":\"H101-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior-auth paperwork question Dr. Raman's nurse raised on 2/10.\"},{\"record_id\":\"H101-N03\",\"excerpt\":\"Asked if there are approved patient materials explaining the 21 days on, 7 days off schedule.\"}],\"outstanding_items\":[{\"description\":\"Nurse's request for an access contact to help with prior-auth paperwork, first raised 1/14 and again 2/10. An introduction to the access contact was submitted 2/11.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether the access contact reached the nurse or whether the paperwork question was resolved.\",\"evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"Said I'd pass the access contact's details along to the nurse.\"},{\"record_id\":\"H101-N02\",\"excerpt\":\"Told her I'd connect her with the access contact.\"},{\"record_id\":\"H101-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior-auth paperwork question Dr. Raman's nurse raised on 2/10.\"}]},{\"description\":\"The insurer requested more documentation for the new patient's prior auth. The nurse said she would send the form the next day; sending is not documented.\",\"known_status\":null,\"uncertainty\":\"No record shows whether the form was sent or what the coverage outcome was; the outcome is unknown.\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"Nurse is pulling together what the insurer asked for and said she'll send the form to the insurer tomorrow.\"}]},{\"description\":\"Dr. Raman asked for approved patient materials explaining the 21 days on, 7 days off schedule. The rep said they would bring some next time; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No delivery is recorded, and it is not confirmed that approved materials are available.\",\"evidence\":[{\"record_id\":\"H101-N03\",\"excerpt\":\"Told her I'd bring some next time.\"}]}],\"discussion_objectives\":[\"Provide Dr. Raman with approved patient materials on the 21 days on, 7 days off schedule, if available, as requested on 3/5.\",\"Ask the nurse whether the access contact introduced on 2/11 has connected with her about the prior-auth paperwork.\",\"Ask the nurse whether she needs further access-contact support with the insurer's documentation request, without making any coverage promises.\"],\"clarification_questions\":[\"Has the 2/10 mention of a Kisqali patient whose heart has been 'fluttering' already been reported to drug safety? If not, it should be forwarded now.\",\"Has the access contact confirmed reaching Dr. Raman's nurse since the 2/11 introduction?\",\"Are approved patient materials explaining the 21 days on, 7 days off schedule available for you to bring?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H101-N02\",\"excerpt\":\"another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \\\"fluttering\\\" off and on. Team plans an ECG at that patient's next visit.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient's heart \\\"fluttering\\\" off and on\",\"missing_details\":[\"Patient identifiers beyond being a specific female patient of the practice on adjuvant Kisqali for a few weeks\",\"Onset date, duration and severity of the event\",\"Dose and start date of Kisqali; concomitant medications\",\"Results of the planned ECG and any actions taken or outcome\",\"No record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H101-N01",
+    "H101-N02",
+    "H101-N03",
+    "H101-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3838,
+    "output_tokens": 2344,
+    "reported_cost_usd": 0.077576,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 25.879,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 25.872
+}

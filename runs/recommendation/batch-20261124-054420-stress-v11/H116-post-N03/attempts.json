@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent's front desk called to reschedule the rep's appointment because Dr. Laurent is out of the office that week.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H116-N03\",\"excerpt\":\"Dr. Laurent's front desk called to reschedule my appointment. Dr. Laurent is out of the office that week.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office asked to reschedule because Dr. Laurent is out that week; the rep can arrange a new appointment time with the front desk.\",\"evidence\":[{\"record_id\":\"H116-N03\",\"excerpt\":\"called to reschedule my appointment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4878,
+      "output_tokens": 353,
+      "reported_cost_usd": 0.0265214
+    },
+    "latency_s": 6.1596375005319715
+  }
+]

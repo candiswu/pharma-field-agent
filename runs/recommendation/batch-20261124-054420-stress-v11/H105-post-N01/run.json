@@ -1,0 +1,84 @@
+{
+  "run_id": "H105-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H105",
+  "decision_at": "2026-02-05T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez asked how broad NATALEE enrollment was in terms of patient risk levels, an unsolicited scientific question about trial detail.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H105-N01",
+            "excerpt": "She wanted to know how broad NATALEE enrollment was in terms of patient risk, meaning which risk levels the trial actually took in."
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the adjuvant indication as stated in the label and offered a medical information request for the trial detail, which the physician accepted; the note does not document that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H105-N01",
+            "excerpt": "offered to put in a medical information request so she gets a written response. She accepted."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Vasquez",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician accepted the rep's offer of a written medical information response on NATALEE enrollment by risk level; no record shows it was submitted yet. Trial-detail questions go to medical information, not the rep.",
+        "evidence": [
+          {
+            "record_id": "H105-N01",
+            "excerpt": "For the trial detail she was after, offered to put in a medical information request so she gets a written response. She accepted."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez asked how broad NATALEE enrollment was in terms of patient risk levels, an unsolicited scientific question about trial detail.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H105-N01\",\"excerpt\":\"She wanted to know how broad NATALEE enrollment was in terms of patient risk, meaning which risk levels the trial actually took in.\"}]},{\"summary\":\"The rep reviewed the adjuvant indication as stated in the label and offered a medical information request for the trial detail, which the physician accepted; the note does not document that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H105-N01\",\"excerpt\":\"offered to put in a medical information request so she gets a written response. She accepted.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Vasquez\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician accepted the rep's offer of a written medical information response on NATALEE enrollment by risk level; no record shows it was submitted yet. Trial-detail questions go to medical information, not the rep.\",\"evidence\":[{\"record_id\":\"H105-N01\",\"excerpt\":\"For the trial detail she was after, offered to put in a medical information request so she gets a written response. She accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H105-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4743,
+    "output_tokens": 552,
+    "reported_cost_usd": 0.0294214,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.705,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.701
+}

@@ -1,0 +1,113 @@
+{
+  "run_id": "H105-pre-0520",
+  "mode": "pre_call",
+  "hcp_id": "H105",
+  "decision_at": "2026-05-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-05, Dr. Vasquez (Bayside Women's Oncology) asked about NATALEE enrollment by patient risk; the rep submitted a medical information request on 2026-02-06, and on 2026-05-06 she confirmed receiving the written answer. On 2026-03-19, she reported that a patient on adjuvant Kisqali is pregnant and asked what information the company has on pregnancy during therapy. The rep submitted a medical information request for that question on 2026-03-20; no response is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H105-N01",
+        "excerpt": "She wanted to know how broad NATALEE enrollment was in terms of patient risk"
+      },
+      {
+        "record_id": "H105-E01",
+        "excerpt": "Submitted medical information request for Dr. Vasquez's question on NATALEE enrollment by patient risk."
+      },
+      {
+        "record_id": "H105-N03",
+        "excerpt": "She received the written answer from medical information on NATALEE enrollment."
+      },
+      {
+        "record_id": "H105-N02",
+        "excerpt": "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant."
+      },
+      {
+        "record_id": "H105-E02",
+        "excerpt": "Submitted medical information request for Dr. Vasquez's question on information about pregnancy during Kisqali therapy."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Vasquez's medical information request on pregnancy during Kisqali therapy was submitted. No record documents that a response was delivered or received.",
+        "known_status": "request_submitted",
+        "uncertainty": "It is unknown whether medical information has responded or whether Dr. Vasquez received the written answer; the 2026-05-06 note confirms only the NATALEE response.",
+        "evidence": [
+          {
+            "record_id": "H105-N02",
+            "excerpt": "Dr. Vasquez asked what information the company has on pregnancy during this therapy."
+          },
+          {
+            "record_id": "H105-E02",
+            "excerpt": "Submitted medical information request for Dr. Vasquez's question on information about pregnancy during Kisqali therapy."
+          },
+          {
+            "record_id": "H105-N03",
+            "excerpt": "She received the written answer from medical information on NATALEE enrollment."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Vasquez has received the written medical information response to her 2026-03-20 request on pregnancy during Kisqali therapy, and route any follow-up questions back to medical information.",
+      "Ask whether Dr. Vasquez has any follow-up questions on the NATALEE enrollment response she received, and route any to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Was Dr. Vasquez's 2026-03-19 report of a pregnant patient on adjuvant Kisqali forwarded to drug safety? No record documents forwarding, and the answer determines whether it must be forwarded now.",
+      "Has medical information confirmed sending its response to the 2026-03-20 pregnancy request, so the rep knows whether to check on its status before the visit?"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H105-N02",
+          "excerpt": "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); pregnancy reported in a patient on therapy (special situation, A6)",
+      "missing_details": [
+        "Patient identifiers beyond the existence of a specific pregnant patient on therapy",
+        "Any adverse event, if any (none documented)",
+        "Timing of exposure relative to pregnancy, and pregnancy details/outcome",
+        "Concomitant aromatase inhibitor or other medications",
+        "No record documents that this was forwarded to drug safety; the 2026-03-20 submission was a medical information request, not a safety report"
+      ],
+      "proposed_pathway": "Forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); no record shows it was forwarded, and the report dates from 2026-03-19.",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-05, Dr. Vasquez (Bayside Women's Oncology) asked about NATALEE enrollment by patient risk; the rep submitted a medical information request on 2026-02-06, and on 2026-05-06 she confirmed receiving the written answer. On 2026-03-19, she reported that a patient on adjuvant Kisqali is pregnant and asked what information the company has on pregnancy during therapy. The rep submitted a medical information request for that question on 2026-03-20; no response is documented.\",\"recap_evidence\":[{\"record_id\":\"H105-N01\",\"excerpt\":\"She wanted to know how broad NATALEE enrollment was in terms of patient risk\"},{\"record_id\":\"H105-E01\",\"excerpt\":\"Submitted medical information request for Dr. Vasquez's question on NATALEE enrollment by patient risk.\"},{\"record_id\":\"H105-N03\",\"excerpt\":\"She received the written answer from medical information on NATALEE enrollment.\"},{\"record_id\":\"H105-N02\",\"excerpt\":\"She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.\"},{\"record_id\":\"H105-E02\",\"excerpt\":\"Submitted medical information request for Dr. Vasquez's question on information about pregnancy during Kisqali therapy.\"}],\"outstanding_items\":[{\"description\":\"Dr. Vasquez's medical information request on pregnancy during Kisqali therapy was submitted. No record documents that a response was delivered or received.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"It is unknown whether medical information has responded or whether Dr. Vasquez received the written answer; the 2026-05-06 note confirms only the NATALEE response.\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"Dr. Vasquez asked what information the company has on pregnancy during this therapy.\"},{\"record_id\":\"H105-E02\",\"excerpt\":\"Submitted medical information request for Dr. Vasquez's question on information about pregnancy during Kisqali therapy.\"},{\"record_id\":\"H105-N03\",\"excerpt\":\"She received the written answer from medical information on NATALEE enrollment.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Vasquez has received the written medical information response to her 2026-03-20 request on pregnancy during Kisqali therapy, and route any follow-up questions back to medical information.\",\"Ask whether Dr. Vasquez has any follow-up questions on the NATALEE enrollment response she received, and route any to medical information or an MSL.\"],\"clarification_questions\":[\"Was Dr. Vasquez's 2026-03-19 report of a pregnant patient on adjuvant Kisqali forwarded to drug safety? No record documents forwarding, and the answer determines whether it must be forwarded now.\",\"Has medical information confirmed sending its response to the 2026-03-20 pregnancy request, so the rep knows whether to check on its status before the visit?\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); pregnancy reported in a patient on therapy (special situation, A6)\",\"missing_details\":[\"Patient identifiers beyond the existence of a specific pregnant patient on therapy\",\"Any adverse event, if any (none documented)\",\"Timing of exposure relative to pregnancy, and pregnancy details/outcome\",\"Concomitant aromatase inhibitor or other medications\",\"No record documents that this was forwarded to drug safety; the 2026-03-20 submission was a medical information request, not a safety report\"],\"proposed_pathway\":\"Forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); no record shows it was forwarded, and the report dates from 2026-03-19.\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H105-N01",
+    "H105-N02",
+    "H105-N03",
+    "H105-E01",
+    "H105-E02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3840,
+    "output_tokens": 1897,
+    "reported_cost_usd": 0.0569832,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.937,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.932
+}

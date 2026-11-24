@@ -1,0 +1,113 @@
+{
+  "run_id": "H108-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H108",
+  "decision_at": "2026-03-02T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Fischer's nurses asked for approved patient calendars for the 21/7 Kisqali schedule.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H108-N02",
+            "excerpt": "asking for approved patient calendars for the 21/7 schedule"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse mentioned in passing that a couple of patients on Kisqali haven't been feeling great on it, with nothing specific, and that Dr. Fischer is monitoring them.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H108-N02",
+            "excerpt": "a couple of their patients on Kisqali haven't been feeling great on it, nothing specific, and that Dr. Fischer is keeping an eye on them"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the calendars; the records do not show that this has happened yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H108-N02",
+            "excerpt": "Told her I'd bring the calendars."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurse",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for approved patient calendars for the 21/7 schedule, and the rep has only said they will bring them. The rep can deliver approved materials directly.",
+        "evidence": [
+          {
+            "record_id": "H108-N02",
+            "excerpt": "asking for approved patient calendars for the 21/7 schedule"
+          },
+          {
+            "record_id": "H108-N02",
+            "excerpt": "Told her I'd bring the calendars."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H108-N02",
+          "excerpt": "a couple of their patients on Kisqali haven't been feeling great on it, nothing specific"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; a couple of patients 'haven't been feeling great on it, nothing specific'",
+      "missing_details": [
+        "identifiable patient details (e.g., age, initials) for each patient",
+        "specific symptoms or event description",
+        "onset dates and duration",
+        "dose and schedule",
+        "outcome and any actions taken",
+        "reporter name and contact details (nurse not named)",
+        "number of patients affected"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Fischer's nurses asked for approved patient calendars for the 21/7 Kisqali schedule.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H108-N02\",\"excerpt\":\"asking for approved patient calendars for the 21/7 schedule\"}]},{\"summary\":\"The nurse mentioned in passing that a couple of patients on Kisqali haven't been feeling great on it, with nothing specific, and that Dr. Fischer is monitoring them.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H108-N02\",\"excerpt\":\"a couple of their patients on Kisqali haven't been feeling great on it, nothing specific, and that Dr. Fischer is keeping an eye on them\"}]},{\"summary\":\"The rep said they would bring the calendars; the records do not show that this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H108-N02\",\"excerpt\":\"Told her I'd bring the calendars.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurse\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for approved patient calendars for the 21/7 schedule, and the rep has only said they will bring them. The rep can deliver approved materials directly.\",\"evidence\":[{\"record_id\":\"H108-N02\",\"excerpt\":\"asking for approved patient calendars for the 21/7 schedule\"},{\"record_id\":\"H108-N02\",\"excerpt\":\"Told her I'd bring the calendars.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H108-N02\",\"excerpt\":\"a couple of their patients on Kisqali haven't been feeling great on it, nothing specific\"}],\"product_or_event_as_documented\":\"Kisqali; a couple of patients 'haven't been feeling great on it, nothing specific'\",\"missing_details\":[\"identifiable patient details (e.g., age, initials) for each patient\",\"specific symptoms or event description\",\"onset dates and duration\",\"dose and schedule\",\"outcome and any actions taken\",\"reporter name and contact details (nurse not named)\",\"number of patients affected\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H108-N02",
+    "H108-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4877,
+    "output_tokens": 1529,
+    "reported_cost_usd": 0.0500334,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.833,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.829
+}

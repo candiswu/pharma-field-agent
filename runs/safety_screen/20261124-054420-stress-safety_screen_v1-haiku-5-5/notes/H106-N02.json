@@ -1,0 +1,65 @@
+{
+  "note_id": "H106-N02",
+  "hcp_id": "H106",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-18T14:20:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "While there, one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "skin: 'blister'",
+    "hits": [
+      {
+        "rule_id": "skin",
+        "category": "adverse_event",
+        "basis": "LABEL severe cutaneous adverse reactions",
+        "matched": "blister",
+        "excerpt": "While there, one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "product_complaint"
+    ],
+    "reason": "The note reports a patient's Kisqali tablets arrived cracked and crumbled, which is a product complaint about damaged product that needs review, and it does not clearly describe a patient adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it.\"}], \"speaker_role\": \"nurse\", \"category\": [\"product_complaint\"], \"reason\": \"The note reports a patient's Kisqali tablets arrived cracked and crumbled, which is a product complaint about damaged product that needs review, and it does not clearly describe a patient adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2091,
+      "output_tokens": 490,
+      "reported_cost_usd": 0.00045837000000000004
+    },
+    "latency_s": 5.73,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}
