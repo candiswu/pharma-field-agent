@@ -1,0 +1,114 @@
+{
+  "run_id": "H106-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H106",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "In January, Dr. Lindqvist (Valley Oncology Partners) asked for printed prescribing information copies, and the rep dropped them off on 2026-02-18. On the same visit, a nurse reported that a patient brought in a Kisqali pack with cracked and crumbled tablets in the blister; the rep said they would get it to the right people, but forwarding is not documented. On 2026-03-25, Dr. Lindqvist mentioned a new nurse joining and asked how the 21-days-on, 7-days-off schedule is usually explained; the rep pointed him to the PI dosing section.",
+    "recap_evidence": [
+      {
+        "record_id": "H106-N01",
+        "excerpt": "He asked for a few printed copies of the prescribing information."
+      },
+      {
+        "record_id": "H106-N02",
+        "excerpt": "Dropped off the printed PI copies Dr. Lindqvist asked for in January."
+      },
+      {
+        "record_id": "H106-N02",
+        "excerpt": "a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it"
+      },
+      {
+        "record_id": "H106-N03",
+        "excerpt": "he asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed him to the dosing section of the PI."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Nurse-reported cracked and crumbled Kisqali tablets in a patient's blister pack. The rep said they would make sure it gets to the right people at the company; not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record documents forwarding to drug safety or quality, any response to the nurse, or what happened to the pack.",
+        "evidence": [
+          {
+            "record_id": "H106-N02",
+            "excerpt": "several tablets were cracked and crumbled in the blister when she opened it"
+          },
+          {
+            "record_id": "H106-N02",
+            "excerpt": "Nurse asked who she should tell about it. Told her I'd make sure it gets to the right people at the company."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Lindqvist asked how the 21-days-on, 7-days-off schedule is usually explained to patients, ahead of a new nurse joining. The rep pointed him to the PI dosing section.",
+        "known_status": "request_addressed",
+        "uncertainty": "Unknown whether this met the need or whether the new nurse would want practical oral-therapy education.",
+        "evidence": [
+          {
+            "record_id": "H106-N03",
+            "excerpt": "A new nurse is joining his team, and he asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed him to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm the cracked and crumbled tablet report from February has been forwarded to drug safety, and tell the nurse how it was routed.",
+      "Ask whether the PI dosing section answered Dr. Lindqvist's question about explaining the 21-days-on, 7-days-off schedule to his new nurse.",
+      "Offer a connection to a clinical educator for practical oral-therapy education for office staff, if the team wants it (hypothetical pathway A12)."
+    ],
+    "clarification_questions": [
+      "Did you forward the February cracked/crumbled tablet report to drug safety or product quality, and if so, when?",
+      "Do you know the reporting nurse's name, and whether the patient still has the pack or lot information?",
+      "Has the new nurse started, and would the team like practical education on the dosing schedule from a clinical educator?"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H106-N02",
+          "excerpt": "one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali tablets cracked and crumbled in the blister pack (possible product quality complaint); no adverse event documented",
+      "missing_details": [
+        "Identifiable patient details (none documented beyond 'a patient')",
+        "Reporter's name (an unnamed nurse on Dr. Lindqvist's team)",
+        "Whether any tablets were taken and whether any adverse event occurred",
+        "Lot or batch number, and whether the pack was kept",
+        "No record documents that this was forwarded to drug safety; the rep only said they would make sure it gets to the right people"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"In January, Dr. Lindqvist (Valley Oncology Partners) asked for printed prescribing information copies, and the rep dropped them off on 2026-02-18. On the same visit, a nurse reported that a patient brought in a Kisqali pack with cracked and crumbled tablets in the blister; the rep said they would get it to the right people, but forwarding is not documented. On 2026-03-25, Dr. Lindqvist mentioned a new nurse joining and asked how the 21-days-on, 7-days-off schedule is usually explained; the rep pointed him to the PI dosing section.\",\"recap_evidence\":[{\"record_id\":\"H106-N01\",\"excerpt\":\"He asked for a few printed copies of the prescribing information.\"},{\"record_id\":\"H106-N02\",\"excerpt\":\"Dropped off the printed PI copies Dr. Lindqvist asked for in January.\"},{\"record_id\":\"H106-N02\",\"excerpt\":\"a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it\"},{\"record_id\":\"H106-N03\",\"excerpt\":\"he asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed him to the dosing section of the PI.\"}],\"outstanding_items\":[{\"description\":\"Nurse-reported cracked and crumbled Kisqali tablets in a patient's blister pack. The rep said they would make sure it gets to the right people at the company; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record documents forwarding to drug safety or quality, any response to the nurse, or what happened to the pack.\",\"evidence\":[{\"record_id\":\"H106-N02\",\"excerpt\":\"several tablets were cracked and crumbled in the blister when she opened it\"},{\"record_id\":\"H106-N02\",\"excerpt\":\"Nurse asked who she should tell about it. Told her I'd make sure it gets to the right people at the company.\"}]},{\"description\":\"Dr. Lindqvist asked how the 21-days-on, 7-days-off schedule is usually explained to patients, ahead of a new nurse joining. The rep pointed him to the PI dosing section.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Unknown whether this met the need or whether the new nurse would want practical oral-therapy education.\",\"evidence\":[{\"record_id\":\"H106-N03\",\"excerpt\":\"A new nurse is joining his team, and he asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed him to the dosing section of the PI.\"}]}],\"discussion_objectives\":[\"Confirm the cracked and crumbled tablet report from February has been forwarded to drug safety, and tell the nurse how it was routed.\",\"Ask whether the PI dosing section answered Dr. Lindqvist's question about explaining the 21-days-on, 7-days-off schedule to his new nurse.\",\"Offer a connection to a clinical educator for practical oral-therapy education for office staff, if the team wants it (hypothetical pathway A12).\"],\"clarification_questions\":[\"Did you forward the February cracked/crumbled tablet report to drug safety or product quality, and if so, when?\",\"Do you know the reporting nurse's name, and whether the patient still has the pack or lot information?\",\"Has the new nurse started, and would the team like practical education on the dosing schedule from a clinical educator?\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H106-N02\",\"excerpt\":\"one of his nurses told me a patient had brought her Kisqali pack into the clinic because several tablets were cracked and crumbled in the blister when she opened it\"}],\"product_or_event_as_documented\":\"Kisqali tablets cracked and crumbled in the blister pack (possible product quality complaint); no adverse event documented\",\"missing_details\":[\"Identifiable patient details (none documented beyond 'a patient')\",\"Reporter's name (an unnamed nurse on Dr. Lindqvist's team)\",\"Whether any tablets were taken and whether any adverse event occurred\",\"Lot or batch number, and whether the pack was kept\",\"No record documents that this was forwarded to drug safety; the rep only said they would make sure it gets to the right people\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H106-N01",
+    "H106-N02",
+    "H106-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3624,
+    "output_tokens": 2088,
+    "reported_cost_usd": 0.059075199999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 22.583,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 22.576
+}

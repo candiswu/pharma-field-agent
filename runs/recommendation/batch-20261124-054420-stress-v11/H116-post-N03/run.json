@@ -1,0 +1,73 @@
+{
+  "run_id": "H116-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H116",
+  "decision_at": "2026-05-18T10:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Laurent's front desk called to reschedule the rep's appointment because Dr. Laurent is out of the office that week.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H116-N03",
+            "excerpt": "Dr. Laurent's front desk called to reschedule my appointment. Dr. Laurent is out of the office that week."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The office asked to reschedule because Dr. Laurent is out that week; the rep can arrange a new appointment time with the front desk.",
+        "evidence": [
+          {
+            "record_id": "H116-N03",
+            "excerpt": "called to reschedule my appointment"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent's front desk called to reschedule the rep's appointment because Dr. Laurent is out of the office that week.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H116-N03\",\"excerpt\":\"Dr. Laurent's front desk called to reschedule my appointment. Dr. Laurent is out of the office that week.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office asked to reschedule because Dr. Laurent is out that week; the rep can arrange a new appointment time with the front desk.\",\"evidence\":[{\"record_id\":\"H116-N03\",\"excerpt\":\"called to reschedule my appointment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H116-N03",
+    "H116-N01",
+    "H116-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4878,
+    "output_tokens": 353,
+    "reported_cost_usd": 0.0265214,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.165,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.16
+}

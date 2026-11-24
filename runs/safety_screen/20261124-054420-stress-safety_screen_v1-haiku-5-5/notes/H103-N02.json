@@ -1,0 +1,65 @@
+{
+  "note_id": "H103-N02",
+  "hcp_id": "H103",
+  "speaker_role": "coordinator",
+  "available_at": "2026-03-11T18:10:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Before we hung up, the coordinator mentioned that a different patient told the office she stopped taking her Kisqali a couple of weeks ago."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "dose_change: 'stopped taking her Kisqali'",
+    "hits": [
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "stopped taking her Kisqali",
+        "excerpt": "Before we hung up, the coordinator mentioned that a different patient told the office she stopped taking her Kisqali a couple of weeks ago.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Before we hung up, the coordinator mentioned that a different patient told the office she stopped taking her Kisqali a couple of weeks ago."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "other"
+    ],
+    "reason": "A patient reportedly stopped Kisqali a couple of weeks ago for an unknown reason, so it is unclear whether this is an adverse event or a special situation.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"Before we hung up, the coordinator mentioned that a different patient told the office she stopped taking her Kisqali a couple of weeks ago.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"A patient reportedly stopped Kisqali a couple of weeks ago for an unknown reason, so it is unclear whether this is an adverse event or a special situation.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2127,
+      "output_tokens": 650,
+      "reported_cost_usd": 0.00054557
+    },
+    "latency_s": 6.68,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

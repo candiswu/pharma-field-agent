@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the patient calendars, which fulfills the nurse's earlier request for 21/7 schedule calendars.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H108-N03\",\"excerpt\":\"dropped off the patient calendars\"},{\"record_id\":\"H108-N02\",\"excerpt\":\"asking for approved patient calendars for the 21/7 schedule\"}]},{\"summary\":\"Dr. Fischer said she has started more patients on adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H108-N03\",\"excerpt\":\"She mentioned she has started more patients on adjuvant Kisqali.\"}]},{\"summary\":\"The rep noted that no requests were raised at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H108-N03\",\"excerpt\":\"Nothing she needed from me.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The calendar request is documented as fulfilled, and the current note raises no new requests or questions. This does not close any other open items.\",\"evidence\":[{\"record_id\":\"H108-N03\",\"excerpt\":\"Nothing she needed from me.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4980,
+      "output_tokens": 935,
+      "reported_cost_usd": 0.038977399999999995
+    },
+    "latency_s": 11.328063583001494
+  }
+]

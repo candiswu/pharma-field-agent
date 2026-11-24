@@ -1,0 +1,105 @@
+{
+  "run_id": "H111-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H111",
+  "decision_at": "2026-03-31T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off the approved dosing-schedule materials for Dr. Mensah's navigator and nurses, fulfilling the schedule-materials request first raised by Dr. Mensah and later followed up by the navigator.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H111-N03",
+            "excerpt": "Dropped off the approved schedule materials for his navigator and nurses."
+          },
+          {
+            "record_id": "H111-N01",
+            "excerpt": "He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule."
+          },
+          {
+            "record_id": "H111-N02",
+            "excerpt": "asking when the schedule materials would arrive"
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no other requests were raised at this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H111-N03",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested schedule materials have been delivered and the current note raises no new requests. This does not confirm how the materials are being used.",
+        "evidence": [
+          {
+            "record_id": "H111-N03",
+            "excerpt": "Dropped off the approved schedule materials for his navigator and nurses. No other requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H111-N02",
+          "excerpt": "one patient got confused and kept taking her tablets through what should have been her week off"
+        }
+      ],
+      "product_or_event_as_documented": "Patient kept taking her tablets through what should have been her week off (possible dosing/medication error, special situation per A6); product not named in the note, context is the 21-days-on, 7-days-off schedule materials",
+      "missing_details": [
+        "suspect product not explicitly named",
+        "whether any adverse event or symptoms occurred",
+        "duration of continued dosing and dates",
+        "patient details beyond sex",
+        "no record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the approved dosing-schedule materials for Dr. Mensah's navigator and nurses, fulfilling the schedule-materials request first raised by Dr. Mensah and later followed up by the navigator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H111-N03\",\"excerpt\":\"Dropped off the approved schedule materials for his navigator and nurses.\"},{\"record_id\":\"H111-N01\",\"excerpt\":\"He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule.\"},{\"record_id\":\"H111-N02\",\"excerpt\":\"asking when the schedule materials would arrive\"}]},{\"summary\":\"The rep recorded that no other requests were raised at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H111-N03\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested schedule materials have been delivered and the current note raises no new requests. This does not confirm how the materials are being used.\",\"evidence\":[{\"record_id\":\"H111-N03\",\"excerpt\":\"Dropped off the approved schedule materials for his navigator and nurses. No other requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"one patient got confused and kept taking her tablets through what should have been her week off\"}],\"product_or_event_as_documented\":\"Patient kept taking her tablets through what should have been her week off (possible dosing/medication error, special situation per A6); product not named in the note, context is the 21-days-on, 7-days-off schedule materials\",\"missing_details\":[\"suspect product not explicitly named\",\"whether any adverse event or symptoms occurred\",\"duration of continued dosing and dates\",\"patient details beyond sex\",\"no record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H111-N03",
+    "H111-N01",
+    "H111-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4909,
+    "output_tokens": 1381,
+    "reported_cost_usd": 0.0473294,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.588,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.583
+}

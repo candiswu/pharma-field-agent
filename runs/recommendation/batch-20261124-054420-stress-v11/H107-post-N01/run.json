@@ -1,0 +1,105 @@
+{
+  "run_id": "H107-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H107",
+  "decision_at": "2026-02-09T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Odum reported that a patient on adjuvant Kisqali developed a rash with blistering on her arms; the practice held the medicine and referred the patient to dermatology.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H107-N01",
+            "excerpt": "a patient on adjuvant Kisqali developed a rash with some blistering on her arms"
+          },
+          {
+            "record_id": "H107-N01",
+            "excerpt": "The practice has held the medicine and referred the patient to dermatology."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Odum briefly discussed how her nurses handle monitoring visits and fit them into the clinic schedule, with no request recorded.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H107-N01",
+            "excerpt": "a short conversation about how her nurses are handling the monitoring visits and fitting them into the clinic schedule"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The monitoring-visit conversation contains no request, question or logistics item that calls for a commercial action. The reported rash is handled only through the safety screen.",
+        "evidence": [
+          {
+            "record_id": "H107-N01",
+            "excerpt": "a short conversation about how her nurses are handling the monitoring visits"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H107-N01",
+          "excerpt": "a patient on adjuvant Kisqali developed a rash with some blistering on her arms"
+        },
+        {
+          "record_id": "H107-N01",
+          "excerpt": "The practice has held the medicine and referred the patient to dermatology."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); rash with some blistering on arms; medicine held; referred to dermatology",
+      "missing_details": [
+        "patient identifiers (age, initials or other detail)",
+        "onset date of rash and Kisqali start date",
+        "Kisqali dose",
+        "concomitant medications",
+        "seriousness and current outcome of the event",
+        "dermatology findings"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Odum reported that a patient on adjuvant Kisqali developed a rash with blistering on her arms; the practice held the medicine and referred the patient to dermatology.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H107-N01\",\"excerpt\":\"a patient on adjuvant Kisqali developed a rash with some blistering on her arms\"},{\"record_id\":\"H107-N01\",\"excerpt\":\"The practice has held the medicine and referred the patient to dermatology.\"}]},{\"summary\":\"Dr. Odum briefly discussed how her nurses handle monitoring visits and fit them into the clinic schedule, with no request recorded.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H107-N01\",\"excerpt\":\"a short conversation about how her nurses are handling the monitoring visits and fitting them into the clinic schedule\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The monitoring-visit conversation contains no request, question or logistics item that calls for a commercial action. The reported rash is handled only through the safety screen.\",\"evidence\":[{\"record_id\":\"H107-N01\",\"excerpt\":\"a short conversation about how her nurses are handling the monitoring visits\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H107-N01\",\"excerpt\":\"a patient on adjuvant Kisqali developed a rash with some blistering on her arms\"},{\"record_id\":\"H107-N01\",\"excerpt\":\"The practice has held the medicine and referred the patient to dermatology.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); rash with some blistering on arms; medicine held; referred to dermatology\",\"missing_details\":[\"patient identifiers (age, initials or other detail)\",\"onset date of rash and Kisqali start date\",\"Kisqali dose\",\"concomitant medications\",\"seriousness and current outcome of the event\",\"dermatology findings\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H107-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4695,
+    "output_tokens": 998,
+    "reported_cost_usd": 0.0379574,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.22,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.216
+}

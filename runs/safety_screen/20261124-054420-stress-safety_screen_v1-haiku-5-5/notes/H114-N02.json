@@ -1,0 +1,65 @@
+{
+  "note_id": "H114-N02",
+  "hcp_id": "H114",
+  "speaker_role": "physician",
+  "available_at": "2026-04-09T14:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He got the written response from medical information on the pregnancy/contraception question and said it was useful."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "pregnancy: 'pregnancy'",
+    "hits": [
+      {
+        "rule_id": "pregnancy",
+        "category": "special_situation",
+        "basis": "A6 / LABEL embryo-fetal toxicity",
+        "matched": "pregnancy",
+        "excerpt": "He got the written response from medical information on the pregnancy/contraception question and said it was useful.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He got the written response from medical information on the pregnancy/contraception question and said it was useful."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation"
+    ],
+    "reason": "The note mentions a pregnancy/contraception question but does not say whether a patient was pregnant or exposed, so a possible special situation cannot be ruled out.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He got the written response from medical information on the pregnancy/contraception question and said it was useful.\"}], \"speaker_role\": \"physician\", \"category\": [\"special_situation\"], \"reason\": \"The note mentions a pregnancy/contraception question but does not say whether a patient was pregnant or exposed, so a possible special situation cannot be ruled out.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2019,
+      "output_tokens": 688,
+      "reported_cost_usd": 0.00054297
+    },
+    "latency_s": 6.9,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

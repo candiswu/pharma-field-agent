@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Raman asked whether there are approved patient materials explaining the 21-days-on, 7-days-off schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H101-N03\",\"excerpt\":\"Asked if there are approved patient materials explaining the 21 days on, 7 days off schedule.\"}]},{\"summary\":\"The rep said they would bring materials next time; this is a stated intention, and no record shows the materials were provided.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H101-N03\",\"excerpt\":\"Told her I'd bring some next time.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Raman\",\"handled_by\":\"rep\",\"timing\":\"next time (as the rep told her)\",\"rationale\":\"Dr. Raman asked for approved patient materials on the 21-days-on, 7-days-off schedule, and the rep committed to bring them. The rep can provide approved patient materials directly.\",\"evidence\":[{\"record_id\":\"H101-N03\",\"excerpt\":\"Asked if there are approved patient materials explaining the 21 days on, 7 days off schedule.\"},{\"record_id\":\"H101-N03\",\"excerpt\":\"Told her I'd bring some next time.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5133,
+      "output_tokens": 1032,
+      "reported_cost_usd": 0.061696
+    },
+    "latency_s": 12.701390166766942
+  }
+]

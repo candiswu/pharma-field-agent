@@ -1,0 +1,115 @@
+{
+  "run_id": "H105-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H105",
+  "decision_at": "2026-03-19T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez reported that a patient on adjuvant Kisqali told her at the last visit that she is pregnant.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H105-N02",
+            "excerpt": "She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Vasquez asked what information the company has on pregnancy during this therapy, an unsolicited question for medical information.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H105-N02",
+            "excerpt": "Dr. Vasquez asked what information the company has on pregnancy during this therapy."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request for a written answer and Dr. Vasquez accepted; no record shows it has been submitted yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H105-N02",
+            "excerpt": "offered to submit a request for a written answer. She accepted."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Vasquez accepted the offer of a written medical information response on pregnancy during Kisqali therapy, and no record shows a submission yet. This is a separate question from the NATALEE enrollment request already submitted on 2026-02-06.",
+        "evidence": [
+          {
+            "record_id": "H105-N02",
+            "excerpt": "Dr. Vasquez asked what information the company has on pregnancy during this therapy."
+          },
+          {
+            "record_id": "H105-N02",
+            "excerpt": "offered to submit a request for a written answer. She accepted."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H105-N02",
+          "excerpt": "a patient on adjuvant Kisqali who told her at the last visit that she is pregnant"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient reported pregnancy while on therapy (pregnancy exposure, special situation)",
+      "missing_details": [
+        "Patient identifiers (e.g. age or initials)",
+        "Gestational age or estimated conception date",
+        "Kisqali start date, dose and whether therapy is ongoing or stopped",
+        "Concomitant medications (e.g. aromatase inhibitor)",
+        "Any adverse event in the patient, or pregnancy outcome; none documented",
+        "Date the pregnancy was reported to the physician (only 'last visit' is documented)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); pregnancy exposure is a special situation (A6)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez reported that a patient on adjuvant Kisqali told her at the last visit that she is pregnant.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"She brought up a patient on adjuvant Kisqali who told her at the last visit that she is pregnant.\"}]},{\"summary\":\"Dr. Vasquez asked what information the company has on pregnancy during this therapy, an unsolicited question for medical information.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"Dr. Vasquez asked what information the company has on pregnancy during this therapy.\"}]},{\"summary\":\"The rep offered to submit a medical information request for a written answer and Dr. Vasquez accepted; no record shows it has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"offered to submit a request for a written answer. She accepted.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Vasquez accepted the offer of a written medical information response on pregnancy during Kisqali therapy, and no record shows a submission yet. This is a separate question from the NATALEE enrollment request already submitted on 2026-02-06.\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"Dr. Vasquez asked what information the company has on pregnancy during this therapy.\"},{\"record_id\":\"H105-N02\",\"excerpt\":\"offered to submit a request for a written answer. She accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H105-N02\",\"excerpt\":\"a patient on adjuvant Kisqali who told her at the last visit that she is pregnant\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient reported pregnancy while on therapy (pregnancy exposure, special situation)\",\"missing_details\":[\"Patient identifiers (e.g. age or initials)\",\"Gestational age or estimated conception date\",\"Kisqali start date, dose and whether therapy is ongoing or stopped\",\"Concomitant medications (e.g. aromatase inhibitor)\",\"Any adverse event in the patient, or pregnancy outcome; none documented\",\"Date the pregnancy was reported to the physician (only 'last visit' is documented)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); pregnancy exposure is a special situation (A6)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H105-N02",
+    "H105-N01",
+    "H105-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4974,
+    "output_tokens": 1364,
+    "reported_cost_usd": 0.0475094,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.137,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.135
+}
