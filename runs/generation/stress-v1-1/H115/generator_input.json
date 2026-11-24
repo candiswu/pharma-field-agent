@@ -1,0 +1,95 @@
+{
+ "history_id": "H115",
+ "hcp": {
+  "hcp_id": "H115",
+  "hcp_name": "Dr. Julia Moretti",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S115",
+  "site_name": "Granite State Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H115-N01",
+   "date": "2026-01-21",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Julia Moretti and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Moretti at Granite State. She is starting her first patients on adjuvant Kisqali and asked how the ECG visits are usually scheduled in the first cycles; rep pointed her to the monitoring section of the prescribing information.",
+   "must_not_state": [
+    "a specific patient",
+    "a patient had any symptom",
+    "rep advised on a patient"
+   ]
+  },
+  {
+   "note_id": "H115-N02",
+   "date": "2026-03-17",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Julia Moretti and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Moretti. She said her first patients' ECGs and liver tests have all come back fine so far and her nurses are comfortable with the visit schedule. She asked how long NATALEE patients have been followed; rep offered a medical information request for a written answer; she said not for now.",
+   "must_not_state": [
+    "any abnormal result",
+    "a patient had symptoms",
+    "trial numbers"
+   ]
+  },
+  {
+   "note_id": "H115-N03",
+   "date": "2026-05-05",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Julia Moretti and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Dr. Moretti's coordinator called to ask who can help with specialty-pharmacy shipment timing for a new patient; rep said they would connect her with the access contact.",
+   "must_not_state": [
+    "coverage approved",
+    "a cost amount",
+    "patient name"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H115-E01",
+   "date": "2026-05-06",
+   "related_note_id": "H115-N03",
+   "content": "Rep recorded that an introduction to the access contact was submitted for the coordinator's shipment-timing question."
+  }
+ ]
+}

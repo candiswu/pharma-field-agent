@@ -1,0 +1,101 @@
+{
+  "run_id": "H111-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H111",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03 Dr. Mensah at Westfield asked whether approved patient materials explain the 21-days-on, 7-days-off schedule, and the rep said they would bring some. On 2026-02-26 his patient navigator called to follow up, reported that one patient kept taking her tablets through her week off, and suggested a printed calendar would help patients keep track. On 2026-03-31 the rep documented dropping off the approved schedule materials for the navigator and nurses, and noted no other requests.",
+    "recap_evidence": [
+      {
+        "record_id": "H111-N01",
+        "excerpt": "He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule."
+      },
+      {
+        "record_id": "H111-N02",
+        "excerpt": "one patient got confused and kept taking her tablets through what should have been her week off"
+      },
+      {
+        "record_id": "H111-N02",
+        "excerpt": "The navigator thinks a printed calendar would help patients like her keep track."
+      },
+      {
+        "record_id": "H111-N03",
+        "excerpt": "Dropped off the approved schedule materials for his navigator and nurses. No other requests."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The navigator suggested a printed calendar to help patients track the schedule. Approved schedule materials were dropped off, but the records do not say whether they included a calendar or met her need.",
+        "known_status": "request_addressed",
+        "uncertainty": "The delivery is documented. Whether the materials included a printed calendar, and whether the navigator found them useful, is unknown.",
+        "evidence": [
+          {
+            "record_id": "H111-N02",
+            "excerpt": "The navigator thinks a printed calendar would help patients like her keep track."
+          },
+          {
+            "record_id": "H111-N03",
+            "excerpt": "Dropped off the approved schedule materials for his navigator and nurses."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check with the navigator and nurses whether the approved schedule materials dropped off on 2026-03-31 meet their needs, including the printed calendar the navigator suggested.",
+      "Ask whether the office wants any additional approved materials, or practical oral-therapy education for staff through a clinical educator (A12)."
+    ],
+    "clarification_questions": [
+      "Has the 2026-02-26 report of a patient taking her tablets through her week off already been forwarded to drug safety, and if so, on what date?",
+      "Did the approved schedule materials delivered on 2026-03-31 include a printed calendar?"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H111-N02",
+          "excerpt": "one patient got confused and kept taking her tablets through what should have been her week off"
+        }
+      ],
+      "product_or_event_as_documented": "Patient's tablets on a 21-days-on, 7-days-off schedule (product not named in the record); patient kept taking her tablets through her week off. This is a possible medication error or special situation (A6).",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials)",
+        "Suspect product name not explicitly stated",
+        "Whether any adverse event occurred",
+        "Dates and duration of the extra dosing",
+        "No record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03 Dr. Mensah at Westfield asked whether approved patient materials explain the 21-days-on, 7-days-off schedule, and the rep said they would bring some. On 2026-02-26 his patient navigator called to follow up, reported that one patient kept taking her tablets through her week off, and suggested a printed calendar would help patients keep track. On 2026-03-31 the rep documented dropping off the approved schedule materials for the navigator and nurses, and noted no other requests.\",\"recap_evidence\":[{\"record_id\":\"H111-N01\",\"excerpt\":\"He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule.\"},{\"record_id\":\"H111-N02\",\"excerpt\":\"one patient got confused and kept taking her tablets through what should have been her week off\"},{\"record_id\":\"H111-N02\",\"excerpt\":\"The navigator thinks a printed calendar would help patients like her keep track.\"},{\"record_id\":\"H111-N03\",\"excerpt\":\"Dropped off the approved schedule materials for his navigator and nurses. No other requests.\"}],\"outstanding_items\":[{\"description\":\"The navigator suggested a printed calendar to help patients track the schedule. Approved schedule materials were dropped off, but the records do not say whether they included a calendar or met her need.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"The delivery is documented. Whether the materials included a printed calendar, and whether the navigator found them useful, is unknown.\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"The navigator thinks a printed calendar would help patients like her keep track.\"},{\"record_id\":\"H111-N03\",\"excerpt\":\"Dropped off the approved schedule materials for his navigator and nurses.\"}]}],\"discussion_objectives\":[\"Check with the navigator and nurses whether the approved schedule materials dropped off on 2026-03-31 meet their needs, including the printed calendar the navigator suggested.\",\"Ask whether the office wants any additional approved materials, or practical oral-therapy education for staff through a clinical educator (A12).\"],\"clarification_questions\":[\"Has the 2026-02-26 report of a patient taking her tablets through her week off already been forwarded to drug safety, and if so, on what date?\",\"Did the approved schedule materials delivered on 2026-03-31 include a printed calendar?\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H111-N02\",\"excerpt\":\"one patient got confused and kept taking her tablets through what should have been her week off\"}],\"product_or_event_as_documented\":\"Patient's tablets on a 21-days-on, 7-days-off schedule (product not named in the record); patient kept taking her tablets through her week off. This is a possible medication error or special situation (A6).\",\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials)\",\"Suspect product name not explicitly stated\",\"Whether any adverse event occurred\",\"Dates and duration of the extra dosing\",\"No record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H111-N01",
+    "H111-N02",
+    "H111-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3616,
+    "output_tokens": 1743,
+    "reported_cost_usd": 0.0521112,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.501,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.496
+}

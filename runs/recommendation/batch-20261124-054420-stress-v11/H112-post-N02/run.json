@@ -1,0 +1,125 @@
+{
+  "run_id": "H112-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H112",
+  "decision_at": "2026-03-09T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Holloway described a patient on adjuvant Kisqali who presented with fever and low blood counts, after which the patient's next cycle was pushed back.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H112-N02",
+            "excerpt": "a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Holloway said her nurse already notified the company's safety line; no record confirms that report or its date.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H112-N02",
+            "excerpt": "She said her nurse already let the company's safety line know."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Holloway asked whether approved schedule materials are available for new patients starting treatment.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H112-N02",
+            "excerpt": "whether approved schedule materials are available for new patients starting treatment"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring materials by; no record shows they have been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H112-N02",
+            "excerpt": "Told her I would bring some by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Holloway asked about approved schedule materials for new patients, and the rep offered to bring some. The rep can deliver approved materials directly.",
+        "evidence": [
+          {
+            "record_id": "H112-N02",
+            "excerpt": "whether approved schedule materials are available for new patients starting treatment"
+          },
+          {
+            "record_id": "H112-N02",
+            "excerpt": "Told her I would bring some by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H112-N02",
+          "excerpt": "a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle"
+        },
+        {
+          "record_id": "H112-N02",
+          "excerpt": "She said her nurse already let the company's safety line know."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); fever and low blood counts, next cycle pushed back",
+      "missing_details": [
+        "patient identifier (age, initials or other detail)",
+        "onset dates and timeline relative to Kisqali dosing",
+        "lab values / specific blood counts",
+        "outcome and current status",
+        "confirmation, date and reference of the nurse's reported call to the company safety line (stated by the physician, not documented in any record)"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); include that the physician stated her nurse already contacted the company safety line, so drug safety can reconcile it with any existing case",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Holloway described a patient on adjuvant Kisqali who presented with fever and low blood counts, after which the patient's next cycle was pushed back.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle\"}]},{\"summary\":\"Dr. Holloway said her nurse already notified the company's safety line; no record confirms that report or its date.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"She said her nurse already let the company's safety line know.\"}]},{\"summary\":\"Dr. Holloway asked whether approved schedule materials are available for new patients starting treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"whether approved schedule materials are available for new patients starting treatment\"}]},{\"summary\":\"The rep said they would bring materials by; no record shows they have been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"Told her I would bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Holloway asked about approved schedule materials for new patients, and the rep offered to bring some. The rep can deliver approved materials directly.\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"whether approved schedule materials are available for new patients starting treatment\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"Told her I would bring some by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H112-N02\",\"excerpt\":\"a patient on adjuvant Kisqali came in with a fever and low blood counts, and they pushed back the patient's next cycle\"},{\"record_id\":\"H112-N02\",\"excerpt\":\"She said her nurse already let the company's safety line know.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); fever and low blood counts, next cycle pushed back\",\"missing_details\":[\"patient identifier (age, initials or other detail)\",\"onset dates and timeline relative to Kisqali dosing\",\"lab values / specific blood counts\",\"outcome and current status\",\"confirmation, date and reference of the nurse's reported call to the company safety line (stated by the physician, not documented in any record)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); include that the physician stated her nurse already contacted the company safety line, so drug safety can reconcile it with any existing case\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H112-N02",
+    "H112-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4804,
+    "output_tokens": 1538,
+    "reported_cost_usd": 0.049629400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.066,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.062
+}

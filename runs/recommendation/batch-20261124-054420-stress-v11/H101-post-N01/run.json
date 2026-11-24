@@ -1,0 +1,105 @@
+{
+  "run_id": "H101-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H101",
+  "decision_at": "2026-01-14T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Raman asked that her nurse be given a contact for help with prior-authorization paperwork.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Asked that her nurse get a contact for help with prior-auth paperwork."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would pass the access contact's details to the nurse; this is a stated intention, not a documented completion.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Said I'd pass the access contact's details along to the nurse."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurse",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked that her nurse receive an access contact for prior-auth paperwork help, and the rep committed to pass it along. No record shows it has been delivered yet.",
+        "evidence": [
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Asked that her nurse get a contact for help with prior-auth paperwork."
+          },
+          {
+            "record_id": "H101-N01",
+            "excerpt": "Said I'd pass the access contact's details along to the nurse."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "Prior-authorization paperwork help belongs to the access and reimbursement team. Any coverage outcome is unknown and is not promised.",
+        "evidence": [
+          {
+            "record_id": "H101-N01",
+            "excerpt": "help with prior-auth paperwork"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Raman asked that her nurse be given a contact for help with prior-authorization paperwork.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"Asked that her nurse get a contact for help with prior-auth paperwork.\"}]},{\"summary\":\"The rep said they would pass the access contact's details to the nurse; this is a stated intention, not a documented completion.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"Said I'd pass the access contact's details along to the nurse.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurse\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked that her nurse receive an access contact for prior-auth paperwork help, and the rep committed to pass it along. No record shows it has been delivered yet.\",\"evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"Asked that her nurse get a contact for help with prior-auth paperwork.\"},{\"record_id\":\"H101-N01\",\"excerpt\":\"Said I'd pass the access contact's details along to the nurse.\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Prior-authorization paperwork help belongs to the access and reimbursement team. Any coverage outcome is unknown and is not promised.\",\"evidence\":[{\"record_id\":\"H101-N01\",\"excerpt\":\"help with prior-auth paperwork\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H101-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4664,
+    "output_tokens": 644,
+    "reported_cost_usd": 0.050184000000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.928,
+    "peak_rss_mb": 33.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.918
+}

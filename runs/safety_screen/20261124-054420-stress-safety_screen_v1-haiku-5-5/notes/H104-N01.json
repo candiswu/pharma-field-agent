@@ -1,0 +1,63 @@
+{
+  "note_id": "H104-N01",
+  "hcp_id": "H104",
+  "speaker_role": "physician",
+  "available_at": "2026-01-27T15:15:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings, and showed him where each sits in the document."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "qt_prolonged: 'QT prolongation'",
+    "hits": [
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL QT interval prolongation",
+        "matched": "QT prolongation",
+        "excerpt": "Pointed him to the monitoring sections of the PI, the QT prolongation and hepatobiliary warnings, and showed him where each sits in the document.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The physician asked general questions about how practices typically time ECG and liver function monitoring visits, and the rep pointed to label sections; no specific patient event, adverse event, dose change, or special situation is reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The physician asked general questions about how practices typically time ECG and liver function monitoring visits, and the rep pointed to label sections; no specific patient event, adverse event, dose change, or special situation is reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2103,
+      "output_tokens": 111,
+      "reported_cost_usd": 0.00027127
+    },
+    "latency_s": 4.27,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

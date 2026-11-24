@@ -408,6 +408,8 @@ def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
 
 SAFETY_SCREEN_RUNS = ROOT / "runs/safety_screen"
 FLAG_RESULTS = ("potential_safety_information", "unclear_review_needed")
+# Splits that are test benches, not field notes: scored on the Quality page, never queued.
+TEST_BENCH_SPLITS = frozenset({"stress"})
 _LEVEL = {"none_detected": 0, "unclear_review_needed": 1, "potential_safety_information": 2}
 
 
@@ -415,7 +417,8 @@ def screen_notes(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
     """note_id -> the latest saved dual-screen result for that note (runs/safety_screen/*/notes).
 
     Reads only the runtime per-note outputs (rules layer, classifier layer, combined result),
-    never score.json case rows, which carry the answer key's expected values.
+    never score.json case rows, which carry the answer key's expected values. Test-bench runs
+    (e.g. the safety stress set) are skipped: their fictional notes are not queue items.
     """
     out: dict[str, dict] = {}
     for run in sorted(p for p in root.glob("*") if (p / "notes").is_dir()):
@@ -424,6 +427,8 @@ def screen_notes(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
             if (run / "run.json").exists()
             else {}
         )
+        if meta.get("split") in TEST_BENCH_SPLITS:
+            continue
         for f in sorted((run / "notes").glob("*.json")):
             d = json.loads(f.read_text(encoding="utf-8"))
             d["_run"] = run.name

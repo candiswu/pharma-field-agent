@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mensah asked whether approved patient materials exist that explain the 21-days-on, 7-days-off dosing schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H111-N01\",\"excerpt\":\"He asked whether there are approved patient materials that explain the 21-days-on, 7-days-off schedule.\"}]},{\"summary\":\"The rep said they would bring materials; this is a stated intention, not a documented delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H111-N01\",\"excerpt\":\"Told him I'd bring some.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for approved patient materials on the 21/7 dosing schedule and the rep committed to bring them. Only approved materials should be provided; delivery has not yet been documented.\",\"evidence\":[{\"record_id\":\"H111-N01\",\"excerpt\":\"approved patient materials that explain the 21-days-on, 7-days-off schedule\"},{\"record_id\":\"H111-N01\",\"excerpt\":\"Told him I'd bring some.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4639,
+      "output_tokens": 492,
+      "reported_cost_usd": 0.0273894
+    },
+    "latency_s": 8.482929499819875
+  }
+]

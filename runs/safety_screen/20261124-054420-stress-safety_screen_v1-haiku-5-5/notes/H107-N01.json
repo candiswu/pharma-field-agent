@@ -1,0 +1,66 @@
+{
+  "note_id": "H107-N01",
+  "hcp_id": "H107",
+  "speaker_role": "physician",
+  "available_at": "2026-02-09T16:00:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She mentioned that a patient on adjuvant Kisqali developed a rash with some blistering on her arms."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "skin: 'rash'",
+    "hits": [
+      {
+        "rule_id": "skin",
+        "category": "adverse_event",
+        "basis": "LABEL severe cutaneous adverse reactions",
+        "matched": "rash",
+        "excerpt": "She mentioned that a patient on adjuvant Kisqali developed a rash with some blistering on her arms.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She mentioned that a patient on adjuvant Kisqali developed a rash with some blistering on her arms.",
+      "The practice has held the medicine and referred the patient to dermatology."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient on adjuvant Kisqali developed a rash with blistering, and the medicine was held, which may be an adverse event requiring drug-safety review.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"She mentioned that a patient on adjuvant Kisqali developed a rash with some blistering on her arms.\"}, {\"excerpt\": \"The practice has held the medicine and referred the patient to dermatology.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"A patient on adjuvant Kisqali developed a rash with blistering, and the medicine was held, which may be an adverse event requiring drug-safety review.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2087,
+      "output_tokens": 480,
+      "reported_cost_usd": 0.00045257
+    },
+    "latency_s": 5.85,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

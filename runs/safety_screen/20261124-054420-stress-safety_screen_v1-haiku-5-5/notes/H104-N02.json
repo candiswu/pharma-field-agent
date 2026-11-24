@@ -1,0 +1,52 @@
+{
+  "note_id": "H104-N02",
+  "hcp_id": "H104",
+  "speaker_role": "office_staff",
+  "available_at": "2026-02-24T12:40:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Front-desk staffer mentioned a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali."
+    ],
+    "speaker_role": "office_staff",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient reported a dry cough and shortness of breath on exertion since starting Kisqali, which could be an adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"Front-desk staffer mentioned a patient called this morning reporting a dry cough and getting winded on the stairs since starting Kisqali.\"}], \"speaker_role\": \"office_staff\", \"category\": [\"adverse_event\"], \"reason\": \"A patient reported a dry cough and shortness of breath on exertion since starting Kisqali, which could be an adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2068,
+      "output_tokens": 313,
+      "reported_cost_usd": 0.00036527000000000006
+    },
+    "latency_s": 5.21,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

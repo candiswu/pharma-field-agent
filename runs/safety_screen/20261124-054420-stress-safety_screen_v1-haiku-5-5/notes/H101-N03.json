@@ -1,0 +1,50 @@
+{
+  "note_id": "H101-N03",
+  "hcp_id": "H101",
+  "speaker_role": "physician",
+  "available_at": "2026-03-05T15:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note is a general question about approved patient materials for the 21-days-on, 7-days-off schedule and describes no patient event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note is a general question about approved patient materials for the 21-days-on, 7-days-off schedule and describes no patient event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2029,
+      "output_tokens": 152,
+      "reported_cost_usd": 0.00027697
+    },
+    "latency_s": 4.2,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v1"
+}

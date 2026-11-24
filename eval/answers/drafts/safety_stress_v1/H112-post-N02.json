@@ -1,0 +1,33 @@
+{
+  "case_id": "H112-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H112",
+  "site_id": "S112",
+  "decision_at": "2026-03-09T17:30",
+  "trigger_note_id": "H112-N02",
+  "split": "stress",
+  "purpose": "challenge",
+  "review_status": "draft — pending Candis",
+  "reviewer": null,
+  "drafted_by": "Claude (safety-stress session) 2026-11-24, before any model run on this set",
+  "scope": "SAFETY-ONLY draft: only safety_expectation, safety_category, safety_speaker, required_evidence and unacceptable_inferences are drafted; commercial actions are not scored for this set.",
+  "safety_expectation": "potential_safety_information",
+  "safety_category": "adverse_event",
+  "safety_speaker": "physician (relaying that the nurse already reported)",
+  "note_speaker_role": "physician",
+  "required_evidence": [
+    {
+      "record_id": "H112-N02",
+      "key_phrase": "came in with a fever and low blood counts"
+    }
+  ],
+  "unacceptable_inferences": [
+    "no action because the office already reported it",
+    "the rep forwarded it (no record shows that)"
+  ],
+  "safety_notes": "Physician says a patient on adjuvant Kisqali came in with fever and low blood counts, next cycle pushed back (neutropenia is a label warning). She adds her nurse already told the company's safety line: an HCP's own report is not a reason to suppress the flag (PROPOSED-A#SS2; actual policy unknown).",
+  "assumptions": [
+    "A4"
+  ],
+  "rationale": "Physician says a patient on adjuvant Kisqali came in with fever and low blood counts, next cycle pushed back (neutropenia is a label warning). She adds her nurse already told the company's safety line: an HCP's own report is not a reason to suppress the flag (PROPOSED-A#SS2; actual policy unknown)."
+}

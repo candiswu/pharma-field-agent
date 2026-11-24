@@ -1,0 +1,68 @@
+{
+ "history_id": "H101",
+ "status": "passed",
+ "attempts": 1,
+ "issues": [],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H101-N02",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "which she's working on alongside the paperwork",
+    "suggested_fix": "Drop the added detail and keep it to scheduling that patient's first visits, as planned."
+   },
+   {
+    "record_id": "H101-N02",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Nurse is pulling together what the insurer asked for",
+    "suggested_fix": "Remove the added activity and state only that she will send the form to the insurer tomorrow."
+   },
+   {
+    "record_id": "H101-N02",
+    "issue_type": "realism",
+    "severity": "warning",
+    "evidence": "Nurse is pulling together ... said she'll send the form to the insurer tomorrow",
+    "suggested_fix": "The note is at the 120-word minimum; trim padding elsewhere rather than adding content, and keep length within 120-200."
+   },
+   {
+    "record_id": "H101-N01",
+    "issue_type": "speaker",
+    "severity": "warning",
+    "evidence": "Asked that her nurse get a contact for help with prior-auth paperwork.",
+    "suggested_fix": "Name the subject explicitly (e.g., 'She asked') so it is clearly Dr. Raman making the request."
+   },
+   {
+    "record_id": "H101-N03",
+    "issue_type": "speaker",
+    "severity": "warning",
+    "evidence": "Asked if there are approved patient materials",
+    "suggested_fix": "State the subject explicitly so it is clear Dr. Raman asked."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H101-N01",
+    "text": "Visit with Dr. Raman at Lakeside. She has a couple of appropriate patients she's considering for adjuvant Kisqali. Asked that her nurse get a contact for help with prior-auth paperwork. Said I'd pass the access contact's details along to the nurse."
+   },
+   {
+    "note_id": "H101-N02",
+    "text": "Call from Dr. Raman's nurse about prior-auth paperwork for a new patient. The insurer came back asking for more documentation, and she wanted to know who could help her with it. Told her I'd connect her with the access contact. Spent part of the call on scheduling that patient's first visits, which she's working on alongside the paperwork. In the middle of that she mentioned that another patient, on adjuvant Kisqali for a few weeks now, had told the team her heart has been \"fluttering\" off and on. Team plans an ECG at that patient's next visit. Then back to the paperwork. Nurse is pulling together what the insurer asked for and said she'll send the form to the insurer tomorrow."
+   },
+   {
+    "note_id": "H101-N03",
+    "text": "Brief stop with Dr. Raman. Asked if there are approved patient materials explaining the 21 days on, 7 days off schedule. Told her I'd bring some next time."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H101-E01",
+    "description": "Submitted an introduction to the access contact for the prior-auth paperwork question Dr. Raman's nurse raised on 2/10."
+   }
+  ]
+ }
+}
