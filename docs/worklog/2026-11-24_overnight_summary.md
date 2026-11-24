@@ -6,8 +6,8 @@ For Candis. Read this first (about 10 minutes). Details are in the other files i
 
 The repo now has **one branch, `main`**, holding everyone's work. Legacy files are removed, and a backup tag
 `pre-cleanup-20261124` is on GitHub. SPEC v1.12 records your decisions: business impact first, and two products on
-one engine. Five sessions built in parallel, and their work is merged into `main` (PRs #5–#9). **271 tests pass**
-and CI is green. Both apps were checked in the browser: the logins, the pages and role-based access all work. All
+one engine. Seven sessions built in parallel, and their work is merged into `main` (PRs #5–#12, plus #11 once its CI
+passes). **295 tests pass** and CI is green. Both apps were checked in the browser: the logins, the pages and role-based access all work. All
 model calls ran on your Claude subscription. **API spend: $0**; the $5 you allowed is untouched.
 
 ## 2. What exists now
@@ -36,18 +36,25 @@ Center: `brand_demo` / `change-me-brand`, `leader_demo` / `change-me-leader`.
 
 ## 3. Honest results (say these before the professor does)
 
-- **Safety.** The main agent never missed a safety flag in any saved run. The new screen also caught everything.
-  But held-out has **only 2 safety cases**, so the second screen hasn't been truly tested yet. The *safety stress
-  set* session was started to fix this, and it is **waiting for your answer** (see §5).
+- **Safety.** The main agent never missed a safety flag in any saved run. Held-out has only 2 safety cases, so a
+  *safety stress set* was built: 16 fictional histories with 25 hard positives (plain words like "fluttering",
+  second-hand reports, medication errors, lack of effect) and decoys (education lists, general questions). On it:
+  main agent (Opus 5.5) **25/25**, classifier (Haiku 5.5) **25/25**, keyword rules **16/25**. The rules added no
+  recall beyond the classifier, and 6 of the screen's 8 false alarms come only from them. **These scores are
+  PROVISIONAL**: the answer key is a draft until you review it (`eval/answers/drafts/safety_stress_v1/`,
+  `docs/worklog/safety-stress.md`).
+- **"Couldn't you do this with keyword rules?"** Now answered with data: a rule-only baseline passes **6 of 15**
+  held-out cases; the model passes **13 of 15** (Quality page, `docs/worklog/cc-polish.md`).
 - **Cost.** A pre-call brief costs about $0.054 and takes about 19 s. An after-call result costs about $0.037 and
   takes about 9 s (Opus 5.5, list-price equivalent). For 500 reps × 10 calls/week × 46 weeks, that projects to about
   **$21.7k/year (≈ $3.60 per rep per month)**. The 10 calls/week figure is a placeholder.
 - **Brand insights prove the mechanism, not insights.** The pilot has 44 notes from 2 reps. Under the real privacy
   rule (A14: ≥ 5 notes from ≥ 3 reps), the page correctly shows nothing; a labeled demo threshold shows the themes.
   To make this page convincing, we need **more reps and notes** (decision D3 below).
-- **Known inconsistency.** Brand insights still uses the old region mapping, while Field leadership uses the new one.
-  The fix is ready as a card ("Command Center consistency") that you can start with one click. It also wires the dual
-  screen into the safety queue and adds a rule-based baseline to the Quality page.
+- **Region mismatch fixed.** Insights was re-run on the data-spine territories: themes in a different region than
+  Field leadership went from 28 of 45 to 0 of 47. The drug-safety queue now shows both safety checks side by side.
+  Lineage resolves `RN…` keys to registered sources. One bug was caught at merge time: the queue would have shown the
+  46 fictional stress-test notes as real queue items. Fixed, with a test (test-bench runs are scored, never queued).
 - **Most new data rules are guesses**, clearly labeled. Territory size, call frequency, goals and Part D/Medicaid PA
   rules have no public source. They are listed in `docs/worklog/data-spine.md` §2 with "realistic vs guessed".
 
@@ -59,14 +66,14 @@ Center: `brand_demo` / `change-me-brand`, `leader_demo` / `change-me-leader`.
 | D2 | Today's follow-ups shows an unforwarded **potential safety item as the top to-do** ("forward to drug safety within 1 business day"). SPEC v1.6 says forwarding appears only in the separate safety result, never as an action. Keep it in the list (urgent, visible) or show it only in the safety banner? | Keep it, but render it as a safety banner row, not a task, and record that in SPEC |
 | D3 | Generate more data: about 4–6 reps across 3 territories, roughly 100+ notes, so insights pass A14 for real. This needs your review time for approval | Yes, after the safety stress set |
 | D4 | Deployment (shareable link): needs your Streamlit Community Cloud sign-in, which only you can do | Do it in week 3, on precomputed results only |
+| D6 | Safety answer-key questions from the stress set: (a) H111-N03: should an *unforwarded* earlier safety item keep flagging later notes? The main agent did this once, inconsistently. (b) PROPOSED-A#SS1–SS3: "stopped taking it, no reason" → unclear; "we already reported it" does not clear the flag; new follow-up info on a forwarded case → potential | (a) Yes, it's safer; make it consistent. (b) Accept as interim, ask the mentor/PV reviewer |
 | D5 | Brand pack refactor (ROADMAP A3) touches prompts, so every evaluation has to be re-run. Do it now, or after the Dec 6 held-out freeze? | Now, so the freeze uses the final structure |
 
 ## 5. Waiting for you
 
-- **[Safety stress set](#local_57d03613-adfc-4402-8aad-ab89c61ed660)** is paused on a request in its session.
-  Open it and answer; it then finishes generating its hard cases. It will ask you to review its draft answers. It
-  has a 20-minute checklist for that.
-- **Card: Command Center consistency.** Start it when you're ready.
+- **Review the 62 draft safety answers** (about 20 minutes, checklist in `docs/worklog/safety-stress.md`). The
+  generated stress data (`data/pilot/generated/stress-v1-1/`) also waits for your approval; it is not in `APPROVED.md`.
+- Both apps changed (Drug-safety queue, Quality, Lineage). One look in the browser before the demo.
 
 ## 6. Questions for the mentor (collected from all sessions)
 
@@ -81,7 +88,6 @@ Center: `brand_demo` / `change-me-brand`, `leader_demo` / `change-me-leader`.
 
 ## 7. What I'd do next (in order)
 
-1. Answer the safety-stress session, then review its drafts (about 20 minutes).
-2. Start the "Command Center consistency" card.
-3. Decide D1–D5.
-4. More data (D3), then the brand pack (D5), then deployment (D4), then the demo script and Q&A practice.
+1. Review the safety-stress drafts (about 20 minutes) and decide D6.
+2. Decide D1–D5.
+3. More data (D3), then the brand pack (D5), then deployment (D4), then the demo script and Q&A practice.
