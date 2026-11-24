@@ -1,0 +1,49 @@
+import streamlit as st
+from cc_common import footer, page_setup
+
+page_setup(
+    "About the Command Center",
+    "Anyone internal checks who may see what here and why, before trusting or sharing a number.",
+)
+
+st.markdown(
+    """
+**Audience.** Internal back-office teams only: brand and insights, field leadership, drug safety
+intake, and commercial / AI operations.
+
+**Reps have no access.** Field reps use the separate *Rep Assistant*. They cannot sign in here and
+never see aggregated insights, other reps' work, or these pages. The two products are never in one
+app (professor's feedback, SPEC v1.12).
+
+**Nobody here reads a rep's notes.**
+- Brand insights show only aggregated theme counts, and only when a group rests on at least
+  5 notes from at least 3 reps (A14). Smaller groups are suppressed. A labeled demo threshold
+  exists only because the fictional pilot has two reps.
+- Field leadership sees access issues, status and Rx volume by territory and prescriber, never
+  note text, and never rep rankings.
+- Drug safety is the only page that shows verbatim evidence, because a safety reviewer needs it
+  to judge a report (A4). It shows no commercial actions or Rx data.
+
+**Numbers are honest about what they are.** Dollar figures are labeled estimates (A10) with
+adjustable assumptions and the formula on screen. Costs are cost-equivalents from real runs.
+Missing records stay unknown; failed model outputs are kept as *incomplete*, never as
+"no action" or "no safety concern".
+
+**Pages and roles**
+
+| Page | Roles |
+|---|---|
+| Brand insights | brand, admin |
+| Field leadership | field_leadership, admin |
+| Drug-safety queue | drug_safety, admin |
+| AI operations | ai_ops, admin |
+| About | everyone |
+
+The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
+not production authentication.
+
+**Data.** Fictional notes from `data/pilot/approved_v2`; synthetic Rx data `brand_v2`; saved
+model runs in `runs/`. Details: `docs/worklog/command-center.md`.
+"""
+)
+footer()
