@@ -3,7 +3,7 @@
 Student decision-support prototype: turns fictional Kisqali (adjuvant HR+/HER2- eBC, US) rep notes into
 evidence-backed follow-up recommendations (post-interaction mode) and visit prep (pre-call mode).
 Start with `docs/PROJECT_GUIDE.md` (whole project). Full spec: `docs/SPEC.md`. Open assumptions: `docs/ASSUMPTIONS.md`.
-Schedule: `docs/PLAN.md`. Synthetic-data agent: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Dollar estimate: `docs/DOLLAR_MODEL.md`.
+Plan: `docs/ROADMAP_V2.md` (old schedule: `docs/PLAN.md`). Business case: `docs/BUSINESS_CASE.md`. Synthetic-data agent: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`. Dollar estimate: `docs/DOLLAR_MODEL.md`.
 The team is learning agent development — explain unfamiliar concepts briefly as they come up.
 
 ## Business impact is the point (added Nov 24, 2026 — read docs/BUSINESS_CASE.md)
@@ -30,7 +30,7 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 ## Commands
 - Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
 - Lint/format: `ruff check . && ruff format .`
-- Apps (proposal, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Command Center** (back office: insights,
+- Apps (SPEC v1.12, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Command Center** (back office: insights,
   leadership, safety queue, AI ops). Never put the two in one app (professor, Nov 2026). Dollar view required (A10).
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
 - Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v2 --backend claude-code` · rules in `config/brand_rules.yaml`, research in `research/brand_data/`

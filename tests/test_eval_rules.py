@@ -19,7 +19,10 @@ def _phrases(section: str) -> list[str]:
 
 def test_every_rule_phrase_is_in_the_checked_prompt():
     version = re.search(r"\*\*Checked against:\*\* `(v\d+)`", RULES).group(1)
-    for section, mode in (("## After a visit", "post_interaction"), ("## Before a visit", "pre_call")):
+    for section, mode in (
+        ("## After a visit", "post_interaction"),
+        ("## Before a visit", "pre_call"),
+    ):
         prompt = (ROOT / f"prompts/{mode}_{version}.md").read_text(encoding="utf-8")
         phrases = _phrases(section)
         assert len(phrases) >= 10, section
