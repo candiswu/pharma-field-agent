@@ -7,7 +7,8 @@ Reads only saved outputs and approved inputs:
 - data/pilot/brand/brand_v2/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
 - data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
-- runs/safety_screen/, runs/eval_gate/ (Quality page; derived scores only)
+- runs/safety_screen/ (per-note screen output for the safety queue; score.json aggregates for Quality),
+  runs/eval_gate/, runs/baseline/ (Quality page; derived scores only)
 - config/*.yaml, research/source_register.csv, docs/ASSUMPTIONS.md (Lineage page)
 Never the eval answers or the hidden scenario plans.
 """
@@ -403,6 +404,146 @@ def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
     return list(items.values())
 
 
+# ---------- drug-safety queue: second, independent screen (trust layer, A4) ----------
+
+SAFETY_SCREEN_RUNS = ROOT / "runs/safety_screen"
+FLAG_RESULTS = ("potential_safety_information", "unclear_review_needed")
+_LEVEL = {"none_detected": 0, "unclear_review_needed": 1, "potential_safety_information": 2}
+
+
+def screen_notes(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
+    """note_id -> the latest saved dual-screen result for that note (runs/safety_screen/*/notes).
+
+    Reads only the runtime per-note outputs (rules layer, classifier layer, combined result),
+    never score.json case rows, which carry the answer key's expected values.
+    """
+    out: dict[str, dict] = {}
+    for run in sorted(p for p in root.glob("*") if (p / "notes").is_dir()):
+        meta = (
+            json.loads((run / "run.json").read_text(encoding="utf-8"))
+            if (run / "run.json").exists()
+            else {}
+        )
+        for f in sorted((run / "notes").glob("*.json")):
+            d = json.loads(f.read_text(encoding="utf-8"))
+            d["_run"] = run.name
+            d["_split"] = meta.get("split")
+            out[d["note_id"]] = d
+    return out
+
+
+def post_run_by_note(runs: dict[str, dict], meta: dict[str, dict]) -> dict[str, dict]:
+    """note_id -> the latest post-interaction run triggered by that note.
+
+    Case IDs look like ``H003-post-N03``; the note is ``H003-N03`` (or ``N03`` for the H001
+    pilot notes, which carry no HCP prefix)."""
+    out: dict[str, dict] = {}
+    for case_id, run in runs.items():
+        m = re.fullmatch(r"(.+)-post-(N\d+)", case_id)
+        if not m or run.get("mode") != "post_interaction":
+            continue
+        hcp, n = m.groups()
+        for cand in (f"{hcp}-{n}", n):
+            if cand in meta and (meta[cand].get("hcp_id") or hcp) == hcp:
+                out[cand] = run
+                break
+    return out
+
+
+def _main_state(run: dict | None) -> str:
+    if run is None:
+        return "not run"
+    if run.get("status") != "complete" or not run.get("result"):
+        return "incomplete"
+    return run["result"]["safety"]["result"]
+
+
+def _screen_state(scr: dict | None) -> str:
+    if scr is None:
+        return "not run"
+    if scr.get("status") != "complete":
+        return "incomplete"
+    return scr.get("result") or "incomplete"
+
+
+def dual_check(
+    runs: dict[str, dict],
+    screens: dict[str, dict] | None = None,
+    data_dir: Path = DATA,
+) -> list[dict]:
+    """One row per note: the main agent's safety result (its post-interaction run on that note)
+    next to the second screen (keyword rules + small classifier), and what the queue does.
+
+    Decision (never lowers a flag; failure is never "no concern"):
+    - either check incomplete → ``incomplete`` (manual review)
+    - one check not run → the other check's result, marked partial
+    - both agree → that result
+    - one flags and the other doesn't → ``unclear_review_needed`` (a person decides)
+    - both flag at different levels → the higher level (trust-layer PROPOSED-A#S2)
+    """
+    meta = notes_meta(data_dir)
+    screens = screen_notes() if screens is None else screens
+    by_note = post_run_by_note(runs, meta)
+    out = []
+    for note_id in sorted(set(by_note) | set(screens)):
+        run, scr = by_note.get(note_id), screens.get(note_id)
+        main, screen = _main_state(run), _screen_state(scr)
+        rules = ((scr or {}).get("rules") or {}).get("result") or "not run"
+        clf_layer = (scr or {}).get("classifier") or {}
+        clf = clf_layer.get("result") if clf_layer.get("status") == "complete" else None
+        clf = clf or ("incomplete" if scr else "not run")
+        fired = [
+            name
+            for name, r in (("main agent", main), ("keyword rules", rules), ("classifier", clf))
+            if r in FLAG_RESULTS
+        ]
+        partial = False
+        disagreement = False
+        if "incomplete" in (main, screen):
+            decision = "incomplete"
+        elif "not run" in (main, screen):
+            partial = True
+            other = screen if main == "not run" else main
+            decision = other if other != "not run" else "incomplete"
+        elif main == screen:
+            decision = main
+        elif main in FLAG_RESULTS and screen in FLAG_RESULTS:
+            decision = max(main, screen, key=_LEVEL.get)
+        else:
+            decision = "unclear_review_needed"
+            disagreement = True
+        m = meta.get(note_id, {})
+        out.append(
+            {
+                "note_id": note_id,
+                "hcp_id": m.get("hcp_id") or (scr or {}).get("hcp_id") or "",
+                "site_id": m.get("site_id", ""),
+                "speaker_role": m.get("speaker_role") or (scr or {}).get("speaker_role"),
+                "available_at": _dt(m.get("available_at")),
+                "main": main,
+                "rules": rules,
+                "classifier": clf,
+                "screen": screen,
+                "screen_layers_disagree": bool((scr or {}).get("disagreement")),
+                "fired": fired,
+                "checks_disagree": disagreement,
+                "partial": partial,
+                "decision": decision,
+                "needs_review": decision != "none_detected",
+                "screen_split": (scr or {}).get("_split"),
+                "screen_run": (scr or {}).get("_run"),
+                "main_batch": (run or {}).get("_batch"),
+                "rules_reason": ((scr or {}).get("rules") or {}).get("reason"),
+                "classifier_reason": clf_layer.get("reason"),
+                "screen_excerpts": [
+                    *(((scr or {}).get("rules") or {}).get("excerpts") or []),
+                    *(clf_layer.get("excerpts") or []),
+                ],
+            }
+        )
+    return out
+
+
 # ---------- AI operations ----------
 
 
@@ -508,11 +649,10 @@ def today() -> date:
 
 # ---------- Quality (C5): scores from saved runs only ----------
 
-SAFETY_SCREEN_RUNS = ROOT / "runs/safety_screen"
 EVAL_GATE_DIR = ROOT / "runs/eval_gate"
 EVAL_GATE_CONFIG = ROOT / "config/eval_gate.yaml"
 EVAL_GATE_SCRIPT = ROOT / "scripts/eval_gate.py"
-BASELINE_BACKENDS = {"rules", "rule_based", "baseline"}
+BASELINE_RUNS = ROOT / "runs/baseline"
 
 
 def scores_by_version(root: Path = REC_RUNS) -> list[dict]:
@@ -523,13 +663,64 @@ def scores_by_version(root: Path = REC_RUNS) -> list[dict]:
     return sorted(latest.values(), key=lambda b: b["created_at"])
 
 
-def rule_baseline(root: Path = REC_RUNS) -> list[dict]:
-    """Scored batches of a rule-based (no model) baseline, if any were saved. Empty = none yet."""
+def rule_baseline(root: Path = BASELINE_RUNS) -> list[dict]:
+    """Latest scored rule-based (no model) baseline batch per split, from runs/baseline
+    (scripts/baseline_rules.py, scored by scripts/score_eval.py). Empty = none yet."""
+    latest: dict[str, dict] = {}
+    if root.exists():
+        for b in batch_stats(root):
+            meta = json.loads((root / b["batch"] / "batch.json").read_text(encoding="utf-8"))
+            latest[b["split"]] = {**b, "reference_batch": meta.get("reference_batch")}
+    return [latest[k] for k in ("dev", "heldout") if k in latest]
+
+
+CHECK_LABELS = {
+    "pass": "Passed every check",
+    "safety": "Safety result correct",
+    "required_actions": "Required actions present (after call)",
+    "actions_allowed": "Only acceptable actions (after call)",
+    "evidence": "Required evidence cited",
+    "outstanding_status": "Open items with right status (pre-call)",
+}
+
+
+def _check_rates(batch_dir: Path) -> dict[str, tuple[int, int]]:
+    rows = _csv(batch_dir / "score.csv")
+    out = {}
+    for k in CHECK_LABELS:
+        vals = [r[k] == "True" for r in rows if r.get(k) not in (None, "")]
+        out[k] = (sum(vals), len(vals))
+    return out
+
+
+def baseline_comparison(
+    baseline_root: Path = BASELINE_RUNS, rec_root: Path = REC_RUNS
+) -> list[dict]:
+    """Per split and check: rule baseline vs the model batch it was run against (same cases,
+    same inputs). Reads only score.csv files; the scorer (scripts/score_eval.py) read eval/."""
     out = []
-    for b in batch_stats(root):
-        name = b["batch"].lower()
-        if (b.get("backend") or "") in BASELINE_BACKENDS or "baseline" in name:
-            out.append(b)
+    for b in rule_baseline(baseline_root):
+        ref = b.get("reference_batch")
+        if not ref or not (rec_root / ref / "score.csv").exists():
+            continue
+        base = _check_rates(baseline_root / b["batch"])
+        model = _check_rates(rec_root / ref)
+        for k, label in CHECK_LABELS.items():
+            (bp, bn), (mp, mn) = base[k], model[k]
+            if not bn or not mn:
+                continue
+            out.append(
+                {
+                    "split": b["split"],
+                    "check": label,
+                    "rule baseline": bp / bn,
+                    "model": mp / mn,
+                    "model adds (points)": round(100 * (mp / mn - bp / bn)),
+                    "cases": f"{bp}/{bn} vs {mp}/{mn}",
+                    "baseline batch": b["batch"],
+                    "model batch": ref,
+                }
+            )
     return out
 
 
@@ -625,6 +816,26 @@ def research_notes(path: Path = RESEARCH_NOTES) -> dict[str, str]:
     return out
 
 
+def citation_key_map(path: Path = RESEARCH_NOTES) -> dict[str, dict]:
+    """RN key -> {sources: [S###...], note: caveat text} from the "Citation key map" table in the
+    research notes (e.g. ``| RN1-11 | S039 (Aetna; version ... unconfirmed) |``)."""
+    out: dict[str, dict] = {}
+    if not path.exists():
+        return out
+    in_map = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            in_map = "citation key map" in line.lower()
+            continue
+        m = re.match(r"^\|\s*(RN[12]-\d+)\s*\|(.*)\|\s*$", line) if in_map else None
+        if m:
+            cell = m.group(2).strip()
+            note = re.sub(r"\bS\d{3}\b|,|\band\b", " ", cell)
+            note = re.sub(r"[()\s]+", " ", note).strip()
+            out[m.group(1)] = {"sources": _SRC.findall(cell), "note": note}
+    return out
+
+
 def _refs(text: str) -> dict[str, list[str]]:
     proposed = sorted(set(_PROPOSED.findall(text)))
     rest = _PROPOSED.sub(" ", text)
@@ -676,12 +887,15 @@ def _blocks_md(lines: list[str]) -> list[tuple[str, list[str]]]:
     return blocks
 
 
-def rules_lineage(path: Path, open_assumptions: set[str] | None = None) -> list[dict]:
+def rules_lineage(
+    path: Path, open_assumptions: set[str] | None = None, key_map: dict | None = None
+) -> list[dict]:
     """One row per rule in a rules file: cited sources, research notes, assumptions, PROPOSED tags.
 
     ``basis`` (plain language): "PROPOSED (not agreed)" if any PROPOSED tag; else "open assumption"
     if it cites an A# still open; else "sourced" if it cites a registered source or research note;
-    else "assumption" (cites only confirmed A#s) or "no citation".
+    else "assumption" (cites only confirmed A#s) or "no citation". ``RN…`` keys are resolved to
+    registered ``S###`` sources through the citation key map (``resolved``, ``all_sources``).
     """
     lines = path.read_text(encoding="utf-8").splitlines()
     blocks = _blocks_md(lines) if path.suffix == ".md" else _blocks_yaml(lines)
@@ -695,10 +909,17 @@ def rules_lineage(path: Path, open_assumptions: set[str] | None = None) -> list[
                 merged[-1][1].extend(body)
                 continue
         merged.append((name, list(body)))
+    keymap = citation_key_map() if key_map is None else key_map
     out = []
     for name, body in merged:
         text = "\n".join(body)
         r = _refs(text)
+        # RN keys that the citation key map resolves to registered sources (S###)
+        r["resolved"] = {k: keymap[k]["sources"] for k in r["research_notes"] if k in keymap}
+        r["unresolved_notes"] = [k for k in r["research_notes"] if k not in keymap]
+        r["all_sources"] = sorted(
+            set(r["sources"]) | {x for v in r["resolved"].values() for x in v}
+        )
         if r["proposed"]:
             basis = "PROPOSED (not agreed)"
         elif set(r["assumptions"]) & open_assumptions:
