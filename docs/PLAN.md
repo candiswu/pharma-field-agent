@@ -1,5 +1,7 @@
 # Plan to December 15 (both modes + held-out eval)
 
+> **Superseded on 2026-11-24 by `docs/ROADMAP_V2.md` (SPEC v1.12).** Kept as the record of the original plan.
+
 Written Sun Nov 15, 2026; status updated Tue Nov 17. Presentation: Tue Dec 15, noon. About 4 weeks, with Thanksgiving (Nov 26) in week 2.
 This is tight, so every week ends with a **demo-able checkpoint**, and cut lines are decided now.
 
