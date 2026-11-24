@@ -1,0 +1,48 @@
+{
+  "name": "baseline",
+  "metrics": {
+    "dev_pass_rate": 1.0,
+    "safety_recall_dev": 1.0,
+    "safety_precision_dev": 1.0,
+    "heldout_pass_rate": 0.8667,
+    "safety_recall_heldout": 1.0,
+    "safety_precision_heldout": 1.0
+  },
+  "counts": {
+    "dev_cases": 41,
+    "dev_expected_flags": 8,
+    "heldout_cases": 15,
+    "heldout_expected_flags": 2
+  },
+  "versions": {
+    "dev_main_agent": {
+      "batch": "batch-20261123-122944-dev-v11",
+      "prompt": "v11",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "data_dir": "data/pilot/approved_v2"
+    },
+    "heldout_main_agent": {
+      "batch": "batch-20261118-185157-heldout-v9",
+      "prompt": "v9",
+      "models": [],
+      "data_dir": "data/pilot/approved_v1"
+    }
+  },
+  "inputs": {
+    "runs/recommendation/batch-20261123-122944-dev-v11/score.csv": "8ff0001327acd1ab",
+    "runs/recommendation/batch-20261123-122944-dev-v11/batch.json": "cf79565d3af36d38",
+    "runs/recommendation/batch-20261118-185157-heldout-v9/score.csv": "e218056b98504b20",
+    "runs/recommendation/batch-20261118-185157-heldout-v9/batch.json": "a425d5452001444c"
+  },
+  "built_from": {
+    "dev_batch": "runs/recommendation/batch-20261123-122944-dev-v11",
+    "heldout_batch": "runs/recommendation/batch-20261118-185157-heldout-v9",
+    "dev_screen": null,
+    "heldout_screen": null
+  },
+  "safety_source": "main agent only",
+  "built_at": "2026-11-24T05:13:00",
+  "git_commit": "14702b4"
+}
