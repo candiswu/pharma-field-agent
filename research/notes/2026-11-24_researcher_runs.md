@@ -1,4 +1,4 @@
-# Researcher runs, 2026-11-24 (unreviewed; pending source-register). Raw findings, not yet sources.
+# Researcher runs, 2026-11-24 (raw notes). Usable findings registered as S034–S056 in research/source_register.csv; pre-existing matches: S013, S018, S020, S021, S023, S026, S030.
 
 Opened = read page; Snippet = search text only. All review_status unreviewed.
 
