@@ -301,7 +301,7 @@ more **reps and requests** in production.
 ## 7. Changes made on this branch
 
 All tested (58 tests pass), committed separately, and logged in
-[`recommendation/CHANGES_KIRA.md`](recommendation/CHANGES_KIRA.md).
+[`history/2026-11-17_kira_CHANGES_recommendation.md`](history/2026-11-17_kira_CHANGES_recommendation.md).
 
 | Change | Files | Behavior before → after |
 |---|---|---|
@@ -334,7 +334,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 | F9 | 2026-11-17 | Kira review | Synthetic agent: one call per history will truncate long histories | 🟡 Proposal G2 | Kira; synthetic-data branch |
 | F10 | 2026-11-17 | Kira review | Unclear whether the prototype is outside FDA/GxP scope | ❓ Open question | Mentor; record as an `A#` in ASSUMPTIONS.md |
 | F11 | 2026-11-17 | Kira review | Exact AE intake window and which categories to flag | ❓ Open question (already A4/A6) | Mentor / PV reviewer |
-| F12 | 2026-11-17 | Kira investigation | The 1-in-30 failure moves between runs because the answer keys and scorer use rules the prompt never states (R1–R3, `recommendation/INVESTIGATION_KIRA.md`) | ✅ Cause fixed in v3–v9 (R1–R5 and later rules now in the prompt); see F15 for keeping it fixed | Candis: adopt v9 as the default? |
+| F12 | 2026-11-17 | Kira investigation | The 1-in-30 failure moves between runs because the answer keys and scorer use rules the prompt never states (R1–R3, `history/2026-11-17_kira_INVESTIGATION.md`) | ✅ Cause fixed in v3–v9 (R1–R5 and later rules now in the prompt); see F15 for keeping it fixed | Candis: adopt v9 as the default? |
 | F13 | 2026-11-17 | Kira investigation | R1 clarify criterion (SPEC §6) + R2 observation speaker = rep → prompt v4: **30/30 on dev, twice** (v2: 29/30 twice) | ⏩ Superseded by v9 (all fixes included); held-out run once with v9 (13/15 = v2, INVESTIGATION §12) | Candis: adopt v9 as the default? |
 | F14 | 2026-11-17 | Kira investigation | R3: clarify should be `handled_by: rep` (all 10 keys), not in prompt; failed once in 4 runs | ✅ Fixed in v5 (proposal): all clarify → rep in 2 runs | — |
 | F15 | 2026-11-17 | Kira investigation | Process: keep a list of "rules the evaluation expects" next to the prompts, and check every answer-key rule is stated in the prompt | ✅ Done Nov 19: `prompts/EVAL_RULES.md` (29 rules → exact prompt phrase) + `tests/test_eval_rules.py` (fails if a prompt drops one; checked to fail on v6) | Team: add a row with every new answer-key rule |
