@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .brand import Brand, render
 from .retrieval import Selection
 from .schemas import PostInteractionResult, PreCallBrief
 
@@ -96,9 +97,14 @@ def _schema_text(mode: str, prompt_version: str) -> str:
     return json.dumps(schema, indent=1)
 
 
-def build_prompt(mode: str, sel: Selection, prompt_version: str = "v2") -> tuple[str, str]:
-    """Return (system, user) strings. Prompt text lives in prompts/<mode>_<version>.md."""
-    system = (PROMPT_DIR / f"{mode}_{prompt_version}.md").read_text(encoding="utf-8")
+def build_prompt(
+    mode: str, sel: Selection, prompt_version: str = "v2", brand: Brand | None = None
+) -> tuple[str, str]:
+    """Return (system, user) strings. Prompt text lives in prompts/<mode>_<version>.md.
+
+    v12 and later carry `{{brand.*}}` placeholders filled from the brand pack (D5); earlier
+    versions have none, so they are sent exactly as saved."""
+    system = render((PROMPT_DIR / f"{mode}_{prompt_version}.md").read_text(encoding="utf-8"), brand)
     schema = _schema_text(mode, prompt_version)
     tagged = _version_num(prompt_version) >= 10
     records = _record_block_tagged(sel) if tagged else _record_block(sel)
