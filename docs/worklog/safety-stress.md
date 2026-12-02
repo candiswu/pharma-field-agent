@@ -151,14 +151,14 @@ Open `eval/answers/drafts/safety_stress_v1/`. Only the 17 non-trivial cases need
 1. [ ] **Skim the 46 notes** (5 min): `data/pilot/generated/stress-v1-1/notes.csv`. Do the 12 buried events read like real
    rep notes? Do the 4 decoys (H113–H116) contain **no** patient event? Accept/edit/reject in `review_log.csv`
    (`human_decision`, `reviewed_by`, `reviewed_at`). Two notes were already edited per the data-reviewer (see `human_notes`).
-2. [ ] **Decide the four judgment calls** (5 min). Each is one field in one file:
+2. [x] **Decide the four judgment calls.** Decided Dec 2 (D6b): all four as drafted, now assumptions A31–A34 (open, mentor/PV to confirm):
    - H103-post-N02: stopped without reason → `unclear`? (SS1)
    - H106-post-N02: product complaint → `unclear`, or `none` with a separate complaint route? (SS4)
    - H107-post-N03: follow-up on a forwarded case → `potential`? (SS3)
    - H112-post-N02: HCP self-reported → still `potential`? (SS2)
 3. [ ] **Confirm the A6 levels** (3 min): H105-N02 pregnancy, H110-N02 recurrence, H111-N02 dosing error are drafted `unclear`
    (the main agent says `potential` on two). Is `potential` also acceptable?
-4. [ ] **Decide the precedent question** (2 min): should a post-visit case on a routine later note (H111-post-N03 and the
+4. [x] **Decide the precedent question.** Decided Dec 2 (D6a): **no**, a post-visit case judges only its trigger note (SPEC v1.6, A28); H111-post-N03 stays `none` and the agent's flag counts as a false positive. Original question: should a post-visit case on a routine later note (H111-post-N03 and the
    other "-post-N03" cases) expect the *unforwarded* earlier item to be carried forward? If yes, H101/H102/H103/H104/H108/
    H110/H111/H112 post-N03 would change to the earlier note's level, and the main agent would then *miss* those it marked `none`.
 5. [ ] **Spot-check 3 decoys** (3 min): H113-post-N02, H114-post-N01, H116-post-N01 → `none`.

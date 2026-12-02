@@ -484,7 +484,7 @@ def dual_check(
     - one check not run → the other check's result, marked partial
     - both agree → that result
     - one flags and the other doesn't → ``unclear_review_needed`` (a person decides)
-    - both flag at different levels → the higher level (trust-layer PROPOSED-A#S2)
+    - both flag at different levels → the higher level (A25)
     """
     meta = notes_meta(data_dir)
     screens = screen_notes() if screens is None else screens

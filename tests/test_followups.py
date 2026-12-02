@@ -208,8 +208,10 @@ def test_saved_brief_from_the_future_is_not_used():
     assert fu.latest_brief("H001", dt("2026-05-14T08:00"), runs, ds) is None
     b = fu.latest_brief("H001", dt("2026-05-15T08:00"), runs, ds)
     assert b is not None and b.run.decision_at <= dt("2026-05-15T08:00") and b.ok
-    # newest saved run wins (batch Nov 23, prompt v11), not an older single run (prompt v0)
-    assert b.run.batch and b.run.prompt_version == "v11"
+    # newest saved batch wins, not an older single run (prompt v0). Since Dec 2 that is the v12
+    # dev batch; pre-call v12 renders byte-identical to v11 (tests/test_brand_pack.py).
+    newest = max(r.batch for r in runs if r.batch and r.hcp_id == "H001" and r.mode == "pre_call")
+    assert b.run.batch == newest and b.run.prompt_version not in (None, "v0")
 
 
 def test_rx_trend_respects_publication_lag():
@@ -415,3 +417,28 @@ def test_app_smoke_login_and_rep_isolation():
             f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
         }
     assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
+
+
+def test_safety_item_is_a_banner_not_a_todo():
+    """D2 (SPEC v1.13): unforwarded safety information shows as a red banner, never a to-do row."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app/rep_assistant/Home.py"), default_timeout=60)
+    at.secrets["rep_users"] = {
+        "rep1": {
+            "rep_id": "R01",
+            "display_name": "Demo Rep 1",
+            "password_sha256": "15dac41b23868b3bda60f6960047d2c0884aff7d0e5c2e8bf19313930c42f247",
+        }
+    }
+    at.run()
+    at.text_input[0].input("rep1")
+    at.text_input[1].input("demo-r01")
+    at.button[0].click()
+    at.run()  # default demo day May 15: H006 has potential safety information, not forwarded
+    assert not at.exception
+    banners = [e.value for e in at.error]
+    assert any("Potential safety information" in b for b in banners)
+    assert all("not a sales to-do" in b for b in banners)
+    rows = [m.value for m in at.markdown]
+    assert not any("Potential safety information" in m for m in rows)  # never a task row

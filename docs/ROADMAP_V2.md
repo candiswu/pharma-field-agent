@@ -58,7 +58,7 @@ point of the Command Center.
 |---|---|---|---|
 | A1 | **Point-in-time joins**: every result gets only the Rx/call/access data available at `decision_at` | Must | As-of joins: the data-engineering version of our no-leakage rule |
 | A2 | **New synthetic datasets** (§4), each with a rules file, sources and validation checks | Must | Generating data from research-anchored rules; cross-dataset consistency checks |
-| A3 | **Brand pack**: everything specific to Kisqali (label facts, handler taxonomy, approved resources, sources, brand rules) moves into `brands/kisqali/`; the engine reads a pack | Must | Configuration-driven design, which is how one engine serves many brands |
+| A3 | **Brand pack** (minimal version done Dec 2, `brands/`; SPEC v1.13): everything specific to Kisqali (label facts, handler taxonomy, approved resources, sources, brand rules) moves into `brands/kisqali/`; the engine reads a pack | Must | Configuration-driven design, which is how one engine serves many brands |
 | A4 | **Dual safety screen**: the main call flags safety, and an independent cheap screen (Claude Haiku 5.5 plus keyword rules) runs on every note. Flag if *either* fires; measure recall of each | Must | Redundancy for high-stakes AI, the same idea as two pilots |
 | A5 | **Citations API trial**: let Claude return verbatim cited spans natively, compared with our own verbatim validator | Should | Grounding and citations; the trade-off is that it can't be combined with structured outputs |
 | A6 | **Prompt caching + effort tuning**: cache the stable decision guide and system prompt; measure cost and latency at `low`/`medium`/`high` effort | Should | Caching as a prefix match; cost and quality curves |
@@ -69,7 +69,7 @@ point of the Command Center.
 
 | # | Item | Tier | New thing you learn |
 |---|---|---|---|
-| B1 | **Today's follow-ups**: from the rep's *own* call plan, list HCPs with time-sensitive open items (due promises, waiting access issues, drug-safety follow-up requests), each with a reason and evidence. Not a ranking of HCP value (§5) | Must | Explainable prioritization; why "why this one" matters more than a score |
+| B1 | **Today's follow-ups**: from the rep's *own* call plan, list HCPs with time-sensitive open items (due promises, waiting access issues), each with a reason and evidence; drug-safety items show as a separate red banner, never a to-do (SPEC v1.13). Not a ranking of HCP value (§5) | Must | Explainable prioritization; why "why this one" matters more than a score |
 | B2 | Pre-call brief + after-call results (existing) with the Rx trend and "data as of" | Must | — |
 | B3 | **Voice debrief**: browser audio → local Whisper → Claude drafts the note → rep edits and approves | Should | Speech-to-text, human-in-the-loop |
 | B4 | Simple private login; the rep sees only their territory | Must | Authentication and role-based access control (RBAC) |
