@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep visited Riverside, but Dr. Vasquez was in clinic all day and not available.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Dr. Vasquez in clinic all day, not available\"}]},{\"summary\":\"The rep left a card with the front desk and plans to try again next month.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Left card with front desk. Will try again next month.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"next month\",\"rationale\":\"The rep's stated plan is to return because the physician was unavailable. No request, question or access need was raised.\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Will try again next month.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4624,
+      "output_tokens": 694,
+      "reported_cost_usd": 0.0313094
+    },
+    "latency_s": 8.330149332992733
+  }
+]

@@ -1,0 +1,52 @@
+# Brand pack: Kisqali (ribociclib), adjuvant HR+/HER2- early breast cancer, US.
+# Everything brand-specific that the engine reads lives here (ROADMAP_V2 A3, SPEC v1.13, decision D5).
+# The engine itself (src/pfna/) holds no brand facts: prompts use {{brand.*}} placeholders and the
+# safety keyword rules take their label terms from `label_safety_rules`.
+#
+# label_safety_rules: terms from the Kisqali US prescribing information, Warnings and Precautions
+# headings and patient counselling (S002/S003/S024): ILD/pneumonitis, severe cutaneous adverse
+# reactions, QT interval prolongation, hepatobiliary toxicity, neutropenia, common adverse reactions.
+# Re-check against the PI in force Jan-Jun 2026 (assumption A24). Patterns are case-insensitive
+# Python regular expressions; a match alone gives `unclear_review_needed` (see pfna.safety_screen).
+# Brand-neutral rules (dose changes, hospitalization, special situations, complaints, drug-safety
+# references) stay in the engine.
+brand_id: kisqali
+product: Kisqali
+generic: ribociclib
+country: US
+indication: adjuvant HR+/HER2- early breast cancer
+sources:
+- S002
+- S003
+- S009
+- S011
+- S024
+label_safety_rules:
+- rule_id: qt_prolonged
+  category: adverse_event
+  pattern: \b(?:prolonged\s+QT|QTc?\s+(?:interval\s+)?prolong\w*|long\s+QT|QTc?\s+(?:was\s+|came\s+back\s+)?(?:high|elevated|abnormal))
+  basis: LABEL QT interval prolongation
+- rule_id: heart_rhythm_symptom
+  category: adverse_event
+  pattern: \b(?:palpitations?|(?:fast|irregular|abnormal)\s+heart\s*beat|arrhythmia|fainted|fainting|syncope|passed\s+out)
+  basis: LABEL QT prolongation patient counselling
+- rule_id: liver_abnormal
+  category: adverse_event
+  pattern: \b(?:(?:elevated|high|abnormal|raised|increased)\s+(?:\w+\s+){0,2}(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)|(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)\s+(?:\w+\s+){0,5}(?:elevated|high|abnormal|raised|increased)\b|jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes))
+  basis: LABEL hepatobiliary toxicity
+- rule_id: lung
+  category: adverse_event
+  pattern: \b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|shortness\s+of\s+breath|trouble\s+breathing)
+  basis: LABEL interstitial lung disease/pneumonitis
+- rule_id: skin
+  category: adverse_event
+  pattern: \b(?:rash|blister\w*|skin\s+peeling|Stevens|(?-i:SJS|TEN|DRESS)\b)
+  basis: LABEL severe cutaneous adverse reactions
+- rule_id: blood_counts
+  category: adverse_event
+  pattern: \b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|febrile|fever|infection)
+  basis: LABEL neutropenia
+- rule_id: common_ar
+  category: adverse_event
+  pattern: \b(?:nausea|vomiting|diarrh\w+|fatigue|headache|hair\s+loss|alopecia|dizz\w+)
+  basis: LABEL common adverse reactions
