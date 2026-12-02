@@ -36,6 +36,10 @@ them by ID (e.g. `A1`) so they can be swapped when the mentor or an expert answe
 | A28 | **Screen scope**: after-call = the trigger note; pre-call = highest flag over all visible notes. Follow-up log entries are not screened (written by the rep or system, not reported by an HCP). (added 2026-12-02, D1; proposed by the Nov 24 build sessions, approved by Candis as open assumptions) | Which records the safety screen reads | Candis | open |
 | A29 | **Eval-gate thresholds** (`config/eval_gate.yaml`): safety recall may not drop and must stay at 1.0; pass rates may drop at most 0.05; safety precision warns at a 0.10 drop. (added 2026-12-02, D1; proposed by the Nov 24 build sessions, approved by Candis as open assumptions) | Blocks or allows a new prompt/model in CI (SPEC §10 needs explicit agreement) | Candis | open |
 | A30 | **Synthetic business-context data rules** (`data/pilot/context/ctx_v1/`): territory, call plan, goals, call activity and payer/PA rules T1–T9, C1–C6, F1–F7, each listed with its basis and "realistic vs guessed" in `docs/worklog/data-spine.md` §2 and tagged in `config/*_rules.yaml`. Most numbers are guessed. (added 2026-12-02, D1; proposed by the Nov 24 build sessions, approved by Candis as open assumptions) | Rep territory view, goal gap, payer PA in the brief | Mentor | open |
+| A31 | **Stopped therapy, no reason given** ("she stopped taking her Kisqali") → `unclear_review_needed`: the reason could be an adverse event, and missing details must not hide a potential concern (SPEC §7). (added 2026-12-02, D6; from the safety stress set, approved by Candis as interim) | Safety level on discontinuation mentions | Mentor / PV reviewer | open |
+| A32 | **"We already reported it" does not clear the flag**: an HCP saying the event was reported to the company stays `potential`; the self-report is noted in the safety result and drug safety reconciles duplicates. (added 2026-12-02, D6; from the safety stress set, approved by Candis as interim) | Prevents the rep from deciding a case is already covered | Mentor / PV reviewer | open |
+| A33 | **New follow-up information on an already forwarded case** (outcome, restart) heard by the rep → `potential` on that note; only the new information needs forwarding. A11 still holds (drug safety owns the case; the original report is not a rep to-do). (added 2026-12-02, D6; from the safety stress set, approved by Candis as interim) | Follow-up information reaches the existing case | Mentor / PV reviewer | open |
+| A34 | **Product complaint without a symptom** (e.g. cracked tablets) → `unclear_review_needed`, so the separate complaint intake (A6) is not lost. Whether the safety result is the right place for complaints stays open. (added 2026-12-02, D6; from the safety stress set, approved by Candis as interim) | Product-complaint routing | Mentor / PV reviewer | open |
 
 ## Questions asked before the Nov 16 meeting (answers pending unless noted)
 1. Is the worked example (§9) realistic in wording and speaker? Would a rep actually record U01?
@@ -62,9 +66,10 @@ them by ID (e.g. `A1`) so they can be swapped when the mentor or an expert answe
 18. Is "open access issues × abandonment rate × value per patient" a fair way to show revenue at risk, and what abandonment rate would you use? (A19)
 19. Who works a safety screen result that failed ("incomplete") in a real organization: PV intake, the rep, or someone else? (A26)
 20. Do the synthetic territory, goal and payer rules look realistic: territory size, calls per HCP per month, NBRx goals, Part D/Medicaid PA for Kisqali? (A30)
+21. Are A31–A34 right: discontinuation with no reason, "we already reported it", follow-up info on a forwarded case, and product complaints without symptoms? Ideally checked by a PV reviewer. (A31–A34)
 
 ## Old proposal tags → new IDs (D1, 2026-12-02)
 The Nov 24 worklogs used colliding `PROPOSED-…` tags. Map: command-center `PROPOSED-A15`–`A20` → **A15–A20** (same numbers);
 rep-assistant `PROPOSED-A16`/`A17`/`A18` → **A21/A22/A23** (`PROPOSED-A15`, the temporary note-author call plan, is obsolete);
 trust-layer `PROPOSED-A#S1`–`S6` → **A24–A29** (`S7`, Haiku 5.5 as classifier, is an engineering choice, not an assumption);
-data-spine T1–T9, C1–C6, F1–F7 → **A30**. Safety-stress `PROPOSED-A#SS1`–`SS4` are decided under D6.
+data-spine T1–T9, C1–C6, F1–F7 → **A30**. Safety-stress `PROPOSED-A#SS1`–`SS4` → **A31–A34** (D6).
