@@ -146,7 +146,7 @@ st.warning(
     "flag** (1 distinct event). That is far too few to claim the two checks catch everything; "
     "more and harder safety cases are needed. The main assistant's column is its after-call run "
     "on that note. When both checks flag at different levels, the higher level is kept "
-    "(trust-layer proposal PROPOSED-A#S2).",
+    "(assumption A25).",
     icon=":material/warning:",
 )
 

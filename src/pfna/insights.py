@@ -47,7 +47,7 @@ class ThemeType(StrEnum):
     other = "other"
 
 
-# Analytics taxonomy (PROPOSED-A15): aggregation keys, not company policy or clinical facts.
+# Analytics taxonomy (A15): aggregation keys, not company policy or clinical facts.
 TOPICS: dict[ThemeType, tuple[str, ...]] = {
     ThemeType.access_barrier: (
         "prior_authorization",
