@@ -69,7 +69,7 @@ point of the Command Center.
 
 | # | Item | Tier | New thing you learn |
 |---|---|---|---|
-| B1 | **Today's follow-ups**: from the rep's *own* call plan, list HCPs with time-sensitive open items (due promises, waiting access issues, drug-safety follow-up requests), each with a reason and evidence. Not a ranking of HCP value (§5) | Must | Explainable prioritization; why "why this one" matters more than a score |
+| B1 | **Today's follow-ups**: from the rep's *own* call plan, list HCPs with time-sensitive open items (due promises, waiting access issues), each with a reason and evidence; drug-safety items show as a separate red banner, never a to-do (SPEC v1.13). Not a ranking of HCP value (§5) | Must | Explainable prioritization; why "why this one" matters more than a score |
 | B2 | Pre-call brief + after-call results (existing) with the Rx trend and "data as of" | Must | — |
 | B3 | **Voice debrief**: browser audio → local Whisper → Claude drafts the note → rep edits and approves | Should | Speech-to-text, human-in-the-loop |
 | B4 | Simple private login; the rep sees only their territory | Must | Authentication and role-based access control (RBAC) |
