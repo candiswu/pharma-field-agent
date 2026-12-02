@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from pfna import followups as fu
+from pfna.brand import load_brand
 from pfna.schemas import PreCallBrief
 
 ds, plan, runs = common.data()
@@ -107,7 +108,8 @@ else:
     if access.pa_lives_share is not None:
         st.markdown(
             f"In the **{access.region}** region, about **{access.pa_lives_share:.0%}** of covered "
-            "lives are in plans that require prior authorization (PA) for Kisqali today."
+            f"lives are in plans that require prior authorization (PA) for {load_brand().product} "
+            "today."
         )
     rows = []
     for p in access.policies:
