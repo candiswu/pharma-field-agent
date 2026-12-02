@@ -12,6 +12,9 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # so pages can `import common`
+_SRC = Path(__file__).resolve().parents[2] / "src"  # the engine, without needing `pip install -e .`
+if str(_SRC) not in sys.path:
+    sys.path.insert(0, str(_SRC))
 
 import common  # noqa: E402
 
