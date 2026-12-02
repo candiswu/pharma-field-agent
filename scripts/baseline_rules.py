@@ -20,7 +20,7 @@ Rules (`baseline-rules-v1`, written from SPEC §5–§7 vocabularies, not tuned 
 - Actions: keyword families -> one action each, routed to the SPEC/A8 handler (table KEYWORDS).
   Nothing matched -> `no_additional_action`.
 - Safety: the trust layer's keyword rules (`pfna.safety_screen.rule_screen`, rules-v1). Post-call:
-  the current note. Pre-call: the highest flag over every visible note (PROPOSED-A#S5).
+  the current note. Pre-call: the highest flag over every visible note (A28).
 - Pre-call outstanding items: every earlier note with an access or resource keyword, with the
   latest status level from follow-up events that name that note; no event -> status unknown.
 """
