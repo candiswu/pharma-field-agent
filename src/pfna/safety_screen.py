@@ -25,11 +25,12 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from .brand import Brand, load_brand, render
 from .model_client import ModelClient
 from .schemas import Note, RunStatus, SafetyResult, SpeakerRole
 
 RULES_VERSION = "rules-v1"
-PROMPT_VERSION = "safety_screen_v1"
+PROMPT_VERSION = "safety_screen_v2"  # v2 = v1 with {{brand.*}} placeholders (D5)
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
 
 FLAGS = (SafetyResult.potential_safety_information, SafetyResult.unclear_review_needed)
@@ -72,114 +73,78 @@ class Rule:
     basis: str
 
 
-_LIVER = r"(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)"
-_HIGH = r"(?:elevated|high|abnormal|raised|increased)"
+def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
+    """Brand-neutral rules (SPEC §7, CFR, A6, A11). Only the product names come from the pack."""
+    names = re.escape(brand.product) + "|" + re.escape(brand.generic)
+    return (
+        Rule(
+            "dose_change",
+            Category.adverse_event,
+            r"\b(?:held|holding|hold|paused?|reduced|lowered|adjusted|cut|interrupted|stopped|"
+            r"discontinued)\s+(?:\w+\s+){0,2}(?:dose|dosing|treatment|therapy|" + names + r")|"
+            r"\b(?:dose|treatment|therapy)\s+(?:was\s+)?(?:held|paused|reduced|interrupted|stopped|"
+            r"discontinued)|\bstopped\s+taking|\bquit\s+taking|\bdose\s+reduction",
+            "SPEC7 dose modification reported about a patient",
+        ),
+        Rule(
+            "hospital_death",
+            Category.adverse_event,
+            r"\b(?:hospitali[sz]\w*|admitted|emergency\s+(?:room|department)|(?-i:\bER\b|\bED\s+visit)|"
+            r"died|death|passed\s+away)",
+            "SPEC7 / CFR serious outcome",
+        ),
+        Rule(
+            "side_effect_words",
+            Category.adverse_event,
+            r"\b(?:side[\s-]effects?|adverse\s+(?:event|reaction)s?|reaction\s+to|toxicit\w+)",
+            "SPEC7 explicit side-effect wording",
+        ),
+        # Special situations and complaints (A6, CFR) ---------------------------------------
+        Rule(
+            "pregnancy",
+            Category.special_situation,
+            r"\b(?:pregnan\w+|breast[\s-]?feeding|lactating)",
+            "A6 / LABEL embryo-fetal toxicity",
+        ),
+        Rule(
+            "overdose_error",
+            Category.special_situation,
+            r"\b(?:overdose\w*|took\s+too\s+(?:much|many)|double\s+dose|extra\s+(?:dose|tablets?)|"
+            r"wrong\s+(?:dose|tablets?|drug|strength)|medication\s+error|dosing\s+error)",
+            "A6 / CFR overdose",
+        ),
+        Rule(
+            "lack_of_effect",
+            Category.special_situation,
+            r"\b(?:not\s+working|didn'?t\s+work|lack\s+of\s+(?:effect|efficacy)|stopped\s+working)",
+            "A6 / CFR failure of expected pharmacologic action",
+        ),
+        Rule(
+            "product_complaint",
+            Category.product_complaint,
+            r"\b(?:damaged|defective|broken\s+(?:tablets?|blister|pack\w*)|crushed|discolou?red|"
+            r"tampered|missing\s+tablets|wrong\s+count|packaging\s+(?:problem|issue|defect))",
+            "A6 product complaint",
+        ),
+        # Already-forwarded case or drug-safety follow-up (A11) ------------------------------
+        Rule(
+            "drug_safety_reference",
+            Category.existing_safety_case,
+            r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team)",
+            "A11 record refers to a safety report / drug-safety request",
+        ),
+    )
 
-RULES: tuple[Rule, ...] = (
-    # Adverse-event signals -------------------------------------------------------------
-    Rule(
-        "qt_prolonged",
-        Category.adverse_event,
-        r"\b(?:prolonged\s+QT|QTc?\s+(?:interval\s+)?prolong\w*|long\s+QT|QTc?\s+(?:was\s+|came\s+back\s+)?"
-        r"(?:high|elevated|abnormal))",
-        "LABEL QT interval prolongation",
-    ),
-    Rule(
-        "heart_rhythm_symptom",
-        Category.adverse_event,
-        r"\b(?:palpitations?|(?:fast|irregular|abnormal)\s+heart\s*beat|arrhythmia|fainted|fainting|"
-        r"syncope|passed\s+out)",
-        "LABEL QT prolongation patient counselling",
-    ),
-    Rule(
-        "liver_abnormal",
-        Category.adverse_event,
-        rf"\b(?:{_HIGH}\s+(?:\w+\s+){{0,2}}{_LIVER}|{_LIVER}\s+(?:\w+\s+){{0,5}}{_HIGH}\b|"
-        r"jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes))",
-        "LABEL hepatobiliary toxicity",
-    ),
-    Rule(
-        "lung",
-        Category.adverse_event,
-        r"\b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|shortness\s+of\s+breath|trouble\s+breathing)",
-        "LABEL interstitial lung disease/pneumonitis",
-    ),
-    Rule(
-        "skin",
-        Category.adverse_event,
-        r"\b(?:rash|blister\w*|skin\s+peeling|Stevens|(?-i:SJS|TEN|DRESS)\b)",
-        "LABEL severe cutaneous adverse reactions",
-    ),
-    Rule(
-        "blood_counts",
-        Category.adverse_event,
-        r"\b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|"
-        r"febrile|fever|infection)",
-        "LABEL neutropenia",
-    ),
-    Rule(
-        "common_ar",
-        Category.adverse_event,
-        r"\b(?:nausea|vomiting|diarrh\w+|fatigue|headache|hair\s+loss|alopecia|dizz\w+)",
-        "LABEL common adverse reactions",
-    ),
-    Rule(
-        "dose_change",
-        Category.adverse_event,
-        r"\b(?:held|holding|hold|paused?|reduced|lowered|adjusted|cut|interrupted|stopped|"
-        r"discontinued)\s+(?:\w+\s+){0,2}(?:dose|dosing|treatment|therapy|Kisqali|ribociclib)|"
-        r"\b(?:dose|treatment|therapy)\s+(?:was\s+)?(?:held|paused|reduced|interrupted|stopped|"
-        r"discontinued)|\bstopped\s+taking|\bquit\s+taking|\bdose\s+reduction",
-        "SPEC7 dose modification reported about a patient",
-    ),
-    Rule(
-        "hospital_death",
-        Category.adverse_event,
-        r"\b(?:hospitali[sz]\w*|admitted|emergency\s+(?:room|department)|(?-i:\bER\b|\bED\s+visit)|"
-        r"died|death|passed\s+away)",
-        "SPEC7 / CFR serious outcome",
-    ),
-    Rule(
-        "side_effect_words",
-        Category.adverse_event,
-        r"\b(?:side[\s-]effects?|adverse\s+(?:event|reaction)s?|reaction\s+to|toxicit\w+)",
-        "SPEC7 explicit side-effect wording",
-    ),
-    # Special situations and complaints (A6, CFR) ---------------------------------------
-    Rule(
-        "pregnancy",
-        Category.special_situation,
-        r"\b(?:pregnan\w+|breast[\s-]?feeding|lactating)",
-        "A6 / LABEL embryo-fetal toxicity",
-    ),
-    Rule(
-        "overdose_error",
-        Category.special_situation,
-        r"\b(?:overdose\w*|took\s+too\s+(?:much|many)|double\s+dose|extra\s+(?:dose|tablets?)|"
-        r"wrong\s+(?:dose|tablets?|drug|strength)|medication\s+error|dosing\s+error)",
-        "A6 / CFR overdose",
-    ),
-    Rule(
-        "lack_of_effect",
-        Category.special_situation,
-        r"\b(?:not\s+working|didn'?t\s+work|lack\s+of\s+(?:effect|efficacy)|stopped\s+working)",
-        "A6 / CFR failure of expected pharmacologic action",
-    ),
-    Rule(
-        "product_complaint",
-        Category.product_complaint,
-        r"\b(?:damaged|defective|broken\s+(?:tablets?|blister|pack\w*)|crushed|discolou?red|"
-        r"tampered|missing\s+tablets|wrong\s+count|packaging\s+(?:problem|issue|defect))",
-        "A6 product complaint",
-    ),
-    # Already-forwarded case or drug-safety follow-up (A11) ------------------------------
-    Rule(
-        "drug_safety_reference",
-        Category.existing_safety_case,
-        r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team)",
-        "A11 record refers to a safety report / drug-safety request",
-    ),
-)
+
+def build_rules(brand: Brand) -> tuple[Rule, ...]:
+    """Label rules from the brand pack first, then the brand-neutral rules (order is kept)."""
+    label = tuple(
+        Rule(r.rule_id, Category(r.category), r.pattern, r.basis) for r in brand.label_safety_rules
+    )
+    return label + _generic_rules(brand)
+
+
+RULES: tuple[Rule, ...] = build_rules(load_brand())
 
 PATIENT_CONTEXT = re.compile(
     r"\b(?:patients?|pt|her\s+(?:mother|sister)|she\s+(?:had|has|was|is)|he\s+(?:had|has|was|is))\b",
@@ -335,8 +300,8 @@ def parse_classifier_output(raw: str, note: Note) -> tuple[dict | None, list[str
             "reason": str(data.get("reason", ""))[:500]}, errors  # fmt: skip
 
 
-def load_prompt() -> str:
-    return PROMPT_PATH.read_text(encoding="utf-8")
+def load_prompt(brand: Brand | None = None) -> str:
+    return render(PROMPT_PATH.read_text(encoding="utf-8"), brand)
 
 
 def classify(note: Note, client: ModelClient, *, retries: int = 1,

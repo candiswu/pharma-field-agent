@@ -33,7 +33,23 @@ for row in rows:
             f"{common.esc(row.site_name)} · {common.URGENCY_ICON[top]} "
             f"**{fu.URGENCY_LABEL[top]}** · oldest open item {row.oldest_age} days"
         )
-        for item in row.items:
+        # D2 (SPEC v1.13): safety items are a separate banner, never a to-do row (SPEC v1.6:
+        # forwarding lives only in the safety result, apart from commercial actions).
+        safety_items = [i for i in row.items if i.urgency == fu.Urgency.safety]
+        todo_items = [i for i in row.items if i.urgency != fu.Urgency.safety]
+        for item in safety_items:
+            st.error(
+                f"**Safety** · {item.age_days} days  \n{common.esc(item.reason)}  \n"
+                "Follow your company's drug-safety process. This is not a sales to-do.",
+                icon=":material/health_and_safety:",
+            )
+            with st.expander("Why: safety evidence"):
+                if item.uncertainty:
+                    st.caption(f"Unknown: {item.uncertainty}")
+                common.show_evidence(item.evidence)
+        if todo_items:
+            st.markdown(f"**To-dos ({len(todo_items)})**")
+        for item in todo_items:
             src = "saved brief" if item.source == "saved_brief" else "rule-based"
             status = (
                 f" · status: {common.STATUS_LABEL.get(item.known_status, item.known_status)}"
@@ -56,7 +72,9 @@ for row in rows:
 with st.expander("How this list is built"):
     st.markdown(
         "- **Who:** only HCPs on your own call plan. Nobody else's HCPs are loaded.\n"
-        "- **Order:** drug-safety items first, then requests from the office (or your own "
+        "- **Safety is not a to-do.** Unforwarded potential safety information (or a drug-safety "
+        "request) shows as a red banner above the to-dos, never as a task to check off.\n"
+        "- **Order:** HCPs with a safety banner first, then requests from the office (or your own "
         "promises) with no documented completion, then items waiting on another team "
         "(e.g. Medical Information). Within each, the oldest first.\n"
         "- **Not a ranking of HCP value.** Prescription data is never used to order this list.\n"

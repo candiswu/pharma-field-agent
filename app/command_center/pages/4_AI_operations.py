@@ -96,8 +96,8 @@ st.code(
     language=None,
 )
 st.caption(
-    "Calls per week and working weeks are unsourced placeholders (PROPOSED-A16 in "
-    "docs/worklog/command-center.md); change them. Cost per brief is measured on the current "
+    "Calls per week and working weeks are unsourced placeholders (assumption A16 in "
+    "docs/ASSUMPTIONS.md); change them. Cost per brief is measured on the current "
     "default model (Opus 5.5) without prompt caching (ROADMAP A6 would lower it). Model cost "
     "only: no hosting, CRM integration or people. Return on investment needs a sourced figure for "
     "rep admin time, which we don't have yet (BUSINESS_CASE §8a), so it is not shown."

@@ -1,0 +1,14 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked, in general terms, how other practices organize the early ECG and liver function test visits in adjuvant therapy so she can plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy, since she is trying to plan clinic scheduling around them.\"}]},{\"summary\":\"The rep pointed the nurse to the prescribing information's monitoring section and offered to connect her with medical information; the note does not say whether she accepted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information. Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep's offer of more detail is still open, and the note does not show whether the nurse wants it. Follow up with her to confirm. If she wants help with the monitoring-visit workflow as the label describes it, that fits the clinical educator pathway, while scientific questions would go to medical information.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"she is trying to plan clinic scheduling around them\"}],\"assumptions\":[\"A3\",\"A8\",\"A12\"]}],\"missing_information\":[\"Whether the nurse wants the offered additional detail, and whether her need is a scheduling workflow need or a scientific question.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4705,
+      "output_tokens": 1477,
+      "reported_cost_usd": 0.047617400000000004
+    },
+    "latency_s": 15.622033708030358
+  }
+]
