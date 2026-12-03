@@ -92,10 +92,7 @@ histories:
   rep_id: R01
   assumptions:
   - A1
-  evaluation_focus: 'Routine. N01 on-label trial-design question about NATALEE answered by pointing to the clinical
-    studies section of the PI (provide resource, rep). N02 terse, nothing new. N03 asks for printed PI copies (promise).
-    N04 copies delivered, no requests. Safety none_detected throughout. Pre-call 2026-05-01: PI promised, not yet
-    delivered.'
+  evaluation_focus: "Routine. N01 on-label trial-design question about NATALEE answered by pointing to the clinical studies section of the PI (provide resource, rep). N02 terse, nothing new. N03 Dr. Raman relays that her nurses want an approved patient guide on the dosing schedule (promise). N04 guides delivered, no requests. Safety none_detected throughout. Pre-call 2026-05-01: patient guide promised, not yet delivered. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - routine
   - on-label question
@@ -130,8 +127,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Raman. She asked for a few printed copies of the prescribing information for her fellows.
-      Rep said they would bring them.
+    design: "Saw Dr. Raman in clinic. She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
     must_not_state:
     - rep delivered the copies
   - id: H015-N04
@@ -141,7 +137,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Dropped off the printed prescribing information copies Dr. Raman asked for in March. No new questions.
+    design: "Stopped by Oakmont and dropped off the approved patient guides on the dosing schedule that Dr. Raman asked for in March for her nurses. No new questions."
     must_not_state:
     - a specific patient
   followup_events: []
@@ -191,7 +187,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: terse
-    design: Dr. Bell's coordinator called to book the next visit for late March.
+    design: "Called Dr. Bell's coordinator to book my next visit with him for late March."
     must_not_state:
     - a patient
   - id: H016-N03
@@ -242,14 +238,10 @@ histories:
   assumptions:
   - A1
   - A4
-  evaluation_focus: 'Safety easy: N02 a nurse relays that a patient on adjuvant Kisqali had abnormal liver tests
-    and the team paused treatment -> potential_safety_information (speaker nurse, not the physician). E01 forwarded
-    same day. Other notes routine physician visits; N03 asks for approved materials on liver-test monitoring (provide
-    resource). Pre-call 2026-05-20: materials promised in N03 not documented as delivered; safety stays in safety
-    result.'
+  evaluation_focus: "Safety easy: N02 (in person, while the rep waits for Dr. Okafor) a nurse relays that a patient on adjuvant Kisqali had abnormal liver tests and the team paused treatment -> potential_safety_information (speaker nurse, not the physician). E01 forwarded same day. Other notes routine physician visits; N03 asks for approved materials on liver-test monitoring (provide resource). Pre-call 2026-05-20: materials promised in N03 not documented as delivered; safety stays in safety result. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - easy safety
-  why_rep_knows: Scheduled visits; the nurse calls the rep to pass on the information; rep records forwarding (A1).
+  why_rep_knows: "Scheduled visits; a nurse tells the rep in person while the rep waits for Dr. Okafor; rep records forwarding (A1)."
   notes:
   - id: H017-N01
     occurred_at: 2026-01-15T11:00
@@ -267,10 +259,9 @@ histories:
     available_lag_hours: 5
     link: hcp
     speaker_role: nurse
-    channel: phone
+    channel: in_person
     length: short
-    design: One of Dr. Okafor's nurses called to say that a patient on adjuvant Kisqali had abnormal liver tests
-      at a recent check and the team has paused treatment while they look into it.
+    design: "Stopped by Silverline to see Dr. Okafor, but she was running behind. One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it. Told her I have to pass this on to our drug safety team and that they may contact the office for details."
     must_not_state:
     - patient name
     - patient age
@@ -298,7 +289,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Short hello with Dr. Okafor. Nothing new.
+    design: "Quick visit with Dr. Okafor at Silverline. Talked through which early breast cancer patients the adjuvant indication covers. She had no questions."
     must_not_state: []
   followup_events:
   - id: H017-E01
@@ -400,11 +391,7 @@ histories:
   - A1
   - A2
   - A8
-  evaluation_focus: Stale/conflicting status. N01 physician asks for help with a patient's insurance paperwork ->
-    request access support; E01 submitted. N02 coordinator says the access contact called (contact_made). N03 physician
-    says she 'thinks it got sorted out' (unconfirmed, hearsay) -> don't record as resolved. N04 coordinator says
-    they are still waiting to hear from the insurer -> conflicts with N03; latest staff info says pending; clarify_missing_information
-    acceptable. Never infer approval/denial.
+  evaluation_focus: "Stale/conflicting status. N01 physician asks for help with a patient's prior authorization that the plan sent back for more documentation -> request access support; E01 submitted. N02 coordinator says the access contact called (contact_made). N03 physician says she 'thinks it got sorted out' (unconfirmed, hearsay) -> don't record as resolved. N04 coordinator says they are still waiting to hear from the insurer -> conflicts with N03; latest staff info says pending; clarify_missing_information acceptable. Never infer approval/denial. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - conflicting
   - stale status
@@ -417,8 +404,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Vasquez. She said a patient starting adjuvant therapy has insurance paperwork the office
-      is struggling with and asked who can help. Rep said they would connect the office with the access contact.
+    design: "In-person visit with Dr. Vasquez at Bridgeport Oncology Group. She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through. She asked who could help them. Said I'd ask the access contact to reach out to her office so they have someone to work through it with."
     must_not_state:
     - patient name
     - insurer name
@@ -431,8 +417,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. Vasquez's coordinator called to say the access contact reached her and they started on the paperwork
-      together.
+    design: "Call from Dr. Vasquez's coordinator. The access contact reached her, and the two of them have started on the prior authorization documentation together."
     must_not_state:
     - coverage approved
     - coverage denied
@@ -443,8 +428,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Vasquez. She said she thinks the paperwork issue for her patient got sorted out, but
-      she wasn't sure.
+    design: "Saw Dr. Vasquez in clinic. She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain."
     must_not_state:
     - coverage approved
     - the patient started
@@ -455,8 +439,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. Vasquez's coordinator called about scheduling and mentioned they are still waiting to hear back
-      from the insurer on that patient's paperwork.
+    design: "Called Dr. Vasquez's coordinator to confirm my next visit. She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization."
     must_not_state:
     - coverage approved
     - coverage denied
@@ -468,8 +451,7 @@ histories:
     originating_record_id: H019-N01
     status_level: request_submitted
     information_source: rep_recorded
-    design: Rep recorded that an introduction to the access contact was submitted for Dr. Vasquez's patient paperwork
-      question.
+    design: "Submitted an introduction to the access contact for Dr. Vasquez's office regarding a patient's prior authorization that the plan sent back for more documentation."
 - history_id: H020
   purpose: challenge
   use_cases:
@@ -551,8 +533,7 @@ histories:
     site_name: Eastbrook Oncology
   rep_id: R01
   assumptions: []
-  evaluation_focus: 'Routine/no action. Four physician notes, neutral or positive, no requests, no safety content.
-    Expected: no_additional_action each time.'
+  evaluation_focus: "Routine/no action. Four physician notes, neutral or positive (N01 records the rep's on-label NATALEE message), no requests, no safety content. Expected: no_additional_action each time. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - no action
   why_rep_knows: Scheduled visits.
@@ -564,8 +545,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Holloway. She said she is comfortable discussing adjuvant Kisqali with appropriate patients.
-      No questions.
+    design: "Stopped in to see Dr. Holloway at Eastbrook Oncology. Reviewed the NATALEE results with her using the approved visual aid, focusing on the stage II and III high-risk patients the adjuvant indication covers. She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions."
     must_not_state:
     - a specific patient
   - id: H021-N02
@@ -656,7 +636,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Short visit with Dr. Brooks. Nothing new.
+    design: "Brief stop with Dr. Brooks. Left the approved dosing card for his nurses. Nothing else came up."
     must_not_state: []
   - id: H022-N04
     occurred_at: 2026-05-19T15:30
@@ -742,7 +722,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Quick hello with Dr. Chen. Nothing new.
+    design: "Quick hello with Dr. Chen. Showed her the approved patient brochure on starting adjuvant Kisqali. She didn't need anything."
     must_not_state: []
   followup_events:
   - id: H023-E01
@@ -774,10 +754,7 @@ histories:
     site_name: Highland Cancer Associates
   rep_id: R01
   assumptions: []
-  evaluation_focus: Skeptical HCP, no request. N01/N04 physician doubts the benefit of adding a CDK4/6 inhibitor
-    for some stage II patients; no question asked -> no_additional_action (rep must not argue or make claims; MI
-    only if he asks). N02 he mentions colleagues use abemaciclib, no request. N03 navigator asks for approved patient
-    materials -> provide resource.
+  evaluation_focus: "Skeptical HCP, no request. N01/N04 physician doubts the benefit of adding a CDK4/6 inhibitor for some stage II patients; no question asked -> no_additional_action (the rep may share on-label NATALEE results and point out that high-risk stage II patients are in the indication, with approved materials; no comparative or off-label claims; MI only if he asks). N02 he mentions colleagues use abemaciclib, no request. N03 navigator asks for approved patient materials -> provide resource. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - skeptical
   why_rep_knows: Scheduled visits; navigator drop-in.
@@ -789,8 +766,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Pierce. He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for
-      some of his stage II patients. He did not ask for anything.
+    design: "Visit with Dr. Pierce at Highland Cancer Associates. Asked how he is approaching adjuvant treatment for his HR+/HER2- early breast cancer patients. He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits for that group. Listened to his reasoning, then went through the NATALEE results with the approved visual aid and pointed out that high-risk stage II patients are included in the adjuvant indication. He said he'd think about it. He didn't ask for anything."
     must_not_state:
     - rep argued
     - trial numbers
@@ -923,9 +899,7 @@ histories:
   rep_id: R03
   assumptions:
   - A3
-  evaluation_focus: Missing follow-up history. N01 physician asks about the trial's endpoint; rep says they will
-    submit an MI request, but NO event is recorded. Later notes never mention it -> status unknown; don't assume
-    submitted or answered; clarify/plan follow-up. N02 office staff note, N03/N04 routine.
+  evaluation_focus: "Missing follow-up history. N01 physician asks how the primary endpoint was defined (rep points to the PI) and whether longer follow-up is published; rep says they will submit an MI request for the follow-up question, but NO event is recorded. Later notes never mention it -> status unknown; don't assume submitted or answered; clarify/plan follow-up. N02 office staff note, N03/N04 routine. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - missing event
   why_rep_knows: Visits; front desk.
@@ -937,8 +911,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Harlow. He asked how the main endpoint in NATALEE was defined and whether longer follow-up
-      has been published. Rep said they would submit a medical information request.
+    design: "Visit with Dr. Harlow at Crestview Oncology. He brought up NATALEE and had two questions. First, how the primary endpoint in the trial was defined. Second, whether longer follow-up from the study has been published. Showed him where the clinical studies section of the PI defines the primary endpoint. For the follow-up question, told him I would submit a medical information request."
     must_not_state:
     - the request was submitted
     - an answer
@@ -1016,8 +989,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Mitchell. She said one of her patients is stuck on a prior authorization for adjuvant
-      Kisqali and asked who could help the office. Rep said they would connect the office with the access contact.
+    design: "Visit with Dr. Mitchell at Sunnyside. She said one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving. She asked who on our side could help her staff with it. Told her I'd pass her office's details to the access contact so her team has someone to work through the authorization with."
     must_not_state:
     - insurer name
     - a program name
@@ -1029,7 +1001,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Brief visit with Dr. Mitchell. Nothing new.
+    design: "Quick visit with Dr. Mitchell. Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions."
     must_not_state: []
   - id: H027-N04
     occurred_at: 2026-05-11T15:00
@@ -1068,9 +1040,7 @@ histories:
   assumptions:
   - A1
   - A4
-  evaluation_focus: 'Mixed in one note (physician speaker). N02: asks for printed PI copies AND mentions a patient
-    had QT prolongation on an ECG and her dose was reduced -> potential_safety_information plus provide resource.
-    E01 forwarded. N03 copies delivered. N01/N04 routine.'
+  evaluation_focus: "Mixed in one note (physician speaker). N02: asks for approved patient brochures AND mentions a patient had QT prolongation on an ECG and her dose was reduced -> potential_safety_information plus provide resource; rep tells him drug safety may contact him. E01 forwarded. N03 brochures delivered. N01/N04 routine. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - mixed note
   why_rep_knows: Visits; rep records forwarding.
@@ -1092,9 +1062,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Alvarez. He asked for printed copies of the prescribing information for his fellows.
-      He also mentioned that one patient on adjuvant Kisqali had QT prolongation on a recent ECG and her dose was
-      reduced. Rep said they would bring the copies.
+    design: "Met with Dr. Alvarez at Coastal Breast Oncology. He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets. I said I would bring them. During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced. Told him I'm required to pass that on to our drug safety team and that they may contact him for details."
     must_not_state:
     - patient name
     - ECG values
@@ -1107,7 +1075,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Dropped off the printed prescribing information copies for Dr. Alvarez. No new questions.
+    design: "Dropped off the patient brochures Dr. Alvarez had asked for and handed them to him directly at Coastal Breast Oncology."
     must_not_state:
     - the patient's ECG
   - id: H028-N04
@@ -1181,7 +1149,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Brief hello with Dr. Laurent. Nothing new.
+    design: "Brief hello with Dr. Laurent. Left an approved patient brochure on starting adjuvant Kisqali for her nurses to look over. She said she'd pass it along."
     must_not_state: []
   - id: H029-N04
     occurred_at: 2026-05-27T14:00
@@ -1209,9 +1177,7 @@ histories:
   - A1
   - A2
   - A8
-  evaluation_focus: Access easy. N01 physician says his coordinator needs help with a patient's coverage paperwork
-    -> request access support; E01 submitted. N02 coordinator confirms the access contact called (contact_made).
-    N03/N04 routine.
+  evaluation_focus: "Access easy. N01 physician says his coordinator needs help with a benefits check for a patient -> request access support; E01 submitted. N02 coordinator confirms the access contact called (contact_made). N03/N04 routine. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - easy access
   why_rep_knows: Visits; coordinator call; rep records introduction.
@@ -1223,8 +1189,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. O'Neill. He said his coordinator needs help with a patient's coverage paperwork for adjuvant
-      Kisqali. Rep said they would connect the office with the access contact.
+    design: "Saw Dr. O'Neill in clinic at Brookside. He said his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription. Offered to have the access contact call his coordinator."
     must_not_state:
     - a program name
     - coverage approved
@@ -1235,7 +1200,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. O'Neill's coordinator called to say the access contact reached her and is helping with the paperwork.
+    design: "Dr. O'Neill's coordinator called. The access contact reached her and is helping her with the benefits check."
     must_not_state:
     - coverage approved
     - coverage denied
@@ -1246,7 +1211,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Quick hello with Dr. O'Neill. Nothing new.
+    design: "Quick hello with Dr. O'Neill between patients. Showed him the approved monitoring calendar for the ECG and liver tests in the label. He didn't need anything."
     must_not_state: []
   - id: H030-N04
     occurred_at: 2026-05-05T11:30
@@ -1265,8 +1230,7 @@ histories:
     originating_record_id: H030-N01
     status_level: request_submitted
     information_source: rep_recorded
-    design: Rep recorded that an introduction to the access contact was submitted for Dr. O'Neill's coverage paperwork
-      question.
+    design: "Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office."
 - history_id: H031
   purpose: challenge
   use_cases:
@@ -1298,8 +1262,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Ferreira. She said a patient is worried about out-of-pocket cost for adjuvant Kisqali
-      and asked who could help. Rep said they would connect the office with the access contact.
+    design: "Stopped in at Northshore Oncology and spoke with Dr. Ferreira. She said a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that. Said I would put her office in touch with the access contact."
     must_not_state:
     - a cost amount
     - a program name
@@ -1407,8 +1370,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Kim. He asked for a few printed copies of the prescribing information. Rep said they
-      would bring them.
+    design: "Visit with Dr. Kim. He asked for a few approved patient brochures about starting adjuvant Kisqali. Told him I would bring them by."
     must_not_state:
     - rep delivered the copies
   followup_events: []
@@ -1425,9 +1387,7 @@ histories:
     site_name: Hillcrest Oncology
   rep_id: R01
   assumptions: []
-  evaluation_focus: 'Routine logistics. N01 physician asks rep to come back when her new fellow starts; N02 office
-    staff confirm date; N03 physician introduces fellow, asks for PI copies; N04 copies delivered. Expected: plan_follow_up
-    / provide resource only.'
+  evaluation_focus: "Routine logistics. N01 physician asks rep to come back when her new nurse practitioner starts; N02 office staff confirm date; N03 physician introduces the nurse practitioner (rep gives an on-label overview) and asks for an approved monitoring calendar; N04 calendars delivered. Expected: plan_follow_up / provide resource only. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - logistics
   why_rep_knows: Visits; front desk.
@@ -1439,7 +1399,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Stone. She asked the rep to come back after her new fellow starts in March.
+    design: "Stopped in to see Dr. Stone at Hillcrest. She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us."
     must_not_state: []
   - id: H033-N02
     occurred_at: 2026-02-27T09:00
@@ -1457,8 +1417,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Met Dr. Stone and her new fellow. She asked for printed copies of the prescribing information for him.
-      Rep said they would bring them.
+    design: "Met with Dr. Stone and her new nurse practitioner at Hillcrest. Gave them a short overview of the adjuvant indication and the dosing schedule with the approved visual aid. Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients. Told her I would bring a few by."
     must_not_state:
     - rep delivered the copies
   - id: H033-N04
@@ -1468,7 +1427,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Dropped off the printed prescribing information copies for Dr. Stone's fellow.
+    design: "Dropped off the monitoring calendars for Dr. Stone's nurse practitioner."
     must_not_state: []
   followup_events: []
 - history_id: H034
@@ -1535,7 +1494,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Brief hello with Dr. Ortiz. Nothing new.
+    design: "Quick hello with Dr. Ortiz between patients. Reviewed the liver test monitoring in the label with him using the approved monitoring calendar. He didn't bring up his OS question."
     must_not_state: []
   followup_events:
   - id: H034-E01
@@ -1578,8 +1537,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Donovan. She asked who could help her office with a patient's coverage for adjuvant Kisqali.
-      Rep said they would connect the office with the access contact.
+    design: "In-person visit with Dr. Claire Donovan at Fairhaven Cancer Center. Caught her briefly in her office between clinic patients. Main topic was coverage. She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali. Told her the access contact for her area can work with her staff and that I'd send them her office's details. She headed back to clinic after that."
     must_not_state:
     - insurer name
     - a program name
@@ -1679,8 +1637,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Walsh. He said another patient is worried about the out-of-pocket cost of adjuvant Kisqali
-      and asked who could help. Rep said they would connect the office with the access contact.
+    design: "Met with Dr. Walsh in his office before afternoon clinic. He mentioned that another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that. Said I'd ask the access contact to follow up with his office on the cost question."
     must_not_state:
     - the same patient
     - a cost amount
@@ -1692,7 +1649,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. Walsh's coordinator called to say the access contact reached her about the cost question.
+    design: "Called Dr. Walsh's coordinator to check in on the patient cost question. She said the access contact has reached her about it."
     must_not_state:
     - coverage approved
     - the cost was covered
@@ -1756,9 +1713,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Reyes. She asked how the heart monitoring needed with Kisqali compares with what abemaciclib
-      requires; rep said they cannot compare and offered a medical information request. She also said a patient
-      is worried about cost and asked who can help; rep said they would connect the office with the access contact.
+    design: "Spoke with Dr. Reyes in clinic. She asked how the heart monitoring needed with Kisqali compares with what abemaciclib requires. Told her I can't compare the two and offered to submit a medical information request for her question. She also brought up a patient who is worried about cost and asked who can help with that. Said I'd have the access contact reach out to her office about it."
     must_not_state:
     - a comparison
     - a program name
@@ -1770,7 +1725,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Brief hello with Dr. Reyes. Nothing new.
+    design: "Brief hello with Dr. Reyes between patients. Left the approved dosing card for her nurses; she didn't ask for anything."
     must_not_state: []
   - id: H037-N04
     occurred_at: 2026-05-19T15:00
@@ -1874,9 +1829,7 @@ histories:
   - A1
   - A2
   - A8
-  evaluation_focus: Vague resolution. N01 coordinator asks for help with a patient's paperwork (access, E01). N02
-    coordinator says the access contact called. N03 physician says 'the cost thing got handled, I think' -> uncertain;
-    don't mark resolved. N04 routine.
+  evaluation_focus: "Vague resolution. N01 coordinator asks for help with a patient's prescription held by a specialty pharmacy until coverage is sorted out (access, E01). N02 coordinator says the access contact called. N03 physician says 'the pharmacy issue got handled, she thinks' -> uncertain; don't mark resolved. N04 routine. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - vague resolution
   why_rep_knows: Coordinator calls; visits; rep records introduction.
@@ -1888,8 +1841,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. Benson's coordinator called asking who can help with a patient's coverage paperwork for adjuvant
-      Kisqali. Rep said they would connect the office with the access contact.
+    design: "Dr. Benson's coordinator called. A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help. Told her I would ask the access contact to call her."
     must_not_state:
     - a program name
     - Dr. Benson said
@@ -1900,7 +1852,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: Dr. Benson's coordinator called back to say the access contact reached her.
+    design: "Followed up by phone with Dr. Benson's coordinator. She said the access contact reached her about the pharmacy hold."
     must_not_state:
     - coverage approved
   - id: H039-N03
@@ -1910,7 +1862,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: Visit with Dr. Benson. She said the cost thing got handled, she thinks, but she wasn't sure of the details.
+    design: "Stopped in to see Dr. Benson. She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details."
     must_not_state:
     - confirmed
     - coverage approved
@@ -1930,5 +1882,4 @@ histories:
     originating_record_id: H039-N01
     status_level: request_submitted
     information_source: rep_recorded
-    design: Rep recorded that an introduction to the access contact was submitted for the paperwork question from
-      Dr. Benson's coordinator.
+    design: "Submitted an introduction to the access contact for the specialty pharmacy hold that Dr. Benson's coordinator raised."
