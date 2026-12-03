@@ -410,12 +410,12 @@ def test_app_smoke_login_and_rep_isolation():
         at.run()
         assert not at.exception, page
         if page == "views/territory.py":
-            text = " ".join(m.value for m in at.markdown)
+            text = " ".join(m.value for m in (*at.title, *at.markdown))
             assert "Central" in text and "North" not in text  # own territory only
             continue
-        assert set(at.selectbox[0].options) <= {
-            f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
-        }
+        own = {f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")}
+        for label in at.selectbox[0].options:  # R7 may append " · N open" to the label
+            assert label.split(" · ")[0] + " · " + label.split(" · ")[1] in own
     assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
 
 
