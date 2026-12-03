@@ -230,12 +230,68 @@ def test_screen_notes_never_carry_answer_key_fields():
         assert "expected" not in json.dumps(d)
 
 
-def test_safety_page_shows_both_checks_and_heldout_caveat():
-    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+def test_quality_page_shows_both_checks_and_heldout_caveat():
+    """Kira S1: the two-check comparison moved from the safety queue to Quality (AI operations)."""
+    at = _page("5_Quality.py", role="ai_ops")
     text = _text(at)
     assert "Two independent checks per note" in [s.value for s in at.subheader]
     assert "2 cases with an expected safety flag" in text
     assert any("keyword rules" in str(df.value.columns.tolist()) for df in at.dataframe)
+
+
+# ---------- S1: the safety queue is a worklist sorted by deadline ----------
+
+MAY5 = datetime(2026, 5, 5, 9, 0)
+
+
+def test_safety_worklist_puts_overdue_first_then_review_then_forwarded():
+    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), MAY5)
+    rank = {"overdue": 0, "due": 1, "review": 2, "incomplete": 3, "no_log": 4}
+    rank |= {"forwarded_late": 5, "forwarded_on_time": 6}
+    states = [rank[i["state"]] for i in w]
+    assert states == sorted(states)
+    overdue = [i for i in w if i["state"] == "overdue"]
+    assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
+    by_key = {i["key"]: i for i in w}
+    assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
+    assert by_key["H003-N03"]["state"] == "forwarded_on_time"
+    assert by_key["H006-N01"]["state"] == "review"  # only the second check flagged it
+
+
+def test_safety_worklist_is_as_of_and_never_calls_missing_logs_missed():
+    runs, screens = cc_data.latest_case_runs(), cc_data.screen_notes()
+    early = {i["key"] for i in cc_data.safety_worklist(runs, screens, datetime(2026, 3, 1))}
+    assert "H006-N03" not in early and "H003-N03" not in early  # not known yet on Mar 1
+    for i in cc_data.safety_worklist(runs, screens, MAY5):
+        if i["key"] not in cc_data.notes_meta():
+            assert i["state"] in ("no_log", "review", "incomplete")  # unknown, not "overdue"
+
+
+def test_safety_worklist_deadline_is_next_business_day():
+    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), MAY5)
+    for i in w:
+        if i.get("due") and i.get("learned_at"):
+            assert i["due"].date() > i["learned_at"].date()
+            assert i["due"].weekday() < 5
+
+
+def test_safety_page_is_a_worklist_with_missing_elements():
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Past target by" in text and "Missing:" in text
+    assert "Two independent checks per note" not in [s.value for s in at.subheader]
+    assert not any("TRx" in str(df.value.columns.tolist()) for df in at.dataframe)  # no Rx here
+
+
+def test_field_leadership_has_no_sliders_and_readable_columns():
+    if not any(cc_data.INSIGHTS_RUNS.glob("*/manifest.json")):
+        pytest.skip("no insights run saved")
+    at = _page("2_Field_leadership.py", role="field_leadership")
+    assert not at.slider  # L1: fixed A10 values, range stated in text
+    assert "Abandonment range" in _text(at)
+    cols = " ".join(str(df.value.columns.tolist()) for df in at.dataframe)
+    assert "Doctor" in cols and "Days open" in cols
+    assert "status_source" not in cols and "nbrx_latest" not in cols  # L2
 
 
 # ---------- cc-polish: rule baseline on the Quality page ----------

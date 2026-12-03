@@ -107,7 +107,10 @@ def check_login(username: str, password: str) -> dict | None:
 
 def login_form() -> None:
     ui.brand_mark("Rep Assistant")
-    ui.header("Sign in", "Your follow-ups and visit prep, from your own notes. Only you see your call plan.")
+    ui.header(
+        "Sign in",
+        "Your follow-ups and visit prep, from your own notes. Only you see your call plan.",
+    )
     if not _users():
         st.warning(
             "No demo users are configured. Copy `.streamlit/secrets.toml.example` to "
@@ -244,9 +247,7 @@ def _open_counts(rep_id: str, day: date) -> dict[str, int]:
     ds, runs, _ = _base()
     plan = _plan(day)
     now = datetime.combine(day, DAY_START)
-    return {
-        r.hcp_id: len(r.items) for r in fu.todays_followups(rep_id, now, ds, plan, runs)
-    }
+    return {r.hcp_id: len(r.items) for r in fu.todays_followups(rep_id, now, ds, plan, runs)}
 
 
 def open_counts() -> dict[str, int]:
@@ -261,9 +262,7 @@ def hcp_order(hcp_ids: list[str], counts: dict[str, int], names: dict[str, str])
     can't change the order.
     """
     rank = {h: i for i, h in enumerate(counts)}
-    return sorted(
-        hcp_ids, key=lambda h: (counts.get(h, 0) == 0, rank.get(h, 0), names.get(h, h))
-    )
+    return sorted(hcp_ids, key=lambda h: (counts.get(h, 0) == 0, rank.get(h, 0), names.get(h, h)))
 
 
 def hcp_label(hcp_id: str, counts: dict[str, int]) -> str:
@@ -284,9 +283,7 @@ def pick_hcp(label: str = "Doctor") -> str | None:
         return None
     current = st.session_state.get("hcp_id")
     idx = options.index(current) if current in options else 0
-    hcp_id = st.selectbox(
-        label, options, index=idx, format_func=lambda h: hcp_label(h, counts)
-    )
+    hcp_id = st.selectbox(label, options, index=idx, format_func=lambda h: hcp_label(h, counts))
     st.session_state["hcp_id"] = hcp_id
     return hcp_id
 

@@ -8,15 +8,18 @@ import streamlit as st
 from cc_common import footer, page_setup, require
 from cc_data import (
     baseline_comparison,
+    dual_check,
     eval_gate_status,
+    latest_case_runs,
     safety_screen_scores,
     scores_by_version,
+    screen_notes,
 )
 
 page_setup(
     "Quality",
-    "Commercial / AI operations and compliance decide whether a prompt or model version may become "
-    "the default, and whether the assistant is good enough to put in front of more reps.",
+    "AI operations and compliance: may a prompt or model version become the default, and is it good enough for more reps?",
+    section="AI operations",
 )
 require("quality")
 
@@ -181,6 +184,75 @@ if ho:
         "and harder safety cases are needed before claiming this works.",
         icon=":material/warning:",
     )
+
+# ---- Two independent checks per note (moved from the safety queue, Kira S1) ----
+dual = dual_check(latest_case_runs(), screen_notes())
+st.subheader("Two independent checks per note")
+st.markdown(
+    "Every note is read by **two separate checks**: the main assistant (large model, full "
+    "history) and a **second screen** (keyword rules + a small model, this note only). A note goes "
+    "to safety review if *either* check flags it. If one flags and the other doesn't, the result "
+    "is **unclear, review needed**: a person decides. If a check failed, the note is "
+    "**incomplete** and goes to manual review: a failure never counts as 'no concern'."
+)
+LABEL = {
+    "potential_safety_information": "potential safety information",
+    "unclear_review_needed": "unclear, review needed",
+    "none_detected": "none detected",
+    "incomplete": "incomplete: manual review",
+    "not run": "not run",
+}
+only_review = st.toggle("Show only notes that need review", True)
+drows = []
+for d in dual:
+    if only_review and not d["needs_review"]:
+        continue
+    why = (
+        "checks disagree → a person decides"
+        if d["checks_disagree"]
+        else "one check did not run"
+        if d["partial"]
+        else "a check failed"
+        if d["decision"] == "incomplete"
+        else "both checks agree"
+    )
+    drows.append(
+        {
+            "note": d["note_id"],
+            "HCP / site": d["hcp_id"] or d["site_id"],
+            "speaker": d["speaker_role"],
+            "main assistant": LABEL.get(d["main"], d["main"]),
+            "keyword rules": LABEL.get(d["rules"], d["rules"]),
+            "small model": LABEL.get(d["classifier"], d["classifier"]),
+            "second screen (combined)": LABEL.get(d["screen"], d["screen"]),
+            "which layer fired": ", ".join(d["fired"]) or "none",
+            "queue decision": LABEL.get(d["decision"], d["decision"]),
+            "why": why,
+            "test split": d["screen_split"] or "-",
+        }
+    )
+if drows:
+    st.dataframe(pd.DataFrame(drows), hide_index=True, width="stretch")
+else:
+    st.info("No per-note screen results saved yet (runs/safety_screen).")
+for d in dual:
+    if d["checks_disagree"] or d["screen_layers_disagree"]:
+        with st.expander(f"{d['note_id']}: why the checks disagree"):
+            st.markdown(f"- **Keyword rules:** {d['rules_reason'] or 'no rule fired'}")
+            st.markdown(f"- **Small model:** {d['classifier_reason'] or '-'}")
+            st.markdown(f"- **Main assistant:** {LABEL.get(d['main'], d['main'])}")
+            for ex in dict.fromkeys(d["screen_excerpts"]):
+                st.markdown(f"  - “{ex}”")
+st.warning(
+    "**Caveat.** These notes are the pilot's dev and held-out test notes, so the screen was tuned "
+    "on dev. The honest test is held-out, and held-out has only **2 cases with an expected safety "
+    "flag** (1 distinct event). That is far too few to claim the two checks catch everything; "
+    "more and harder safety cases are needed. The main assistant's column is its after-call run "
+    "on that note. When both checks flag at different levels, the higher level is kept "
+    "(assumption A25).",
+    icon=":material/warning:",
+)
+
 
 # ---- eval gate ----
 st.subheader("Eval gate: can a new version become the default?")

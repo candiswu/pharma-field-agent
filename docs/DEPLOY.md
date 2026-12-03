@@ -84,9 +84,10 @@ Never add a `rep` role here: the Command Center refuses it by design.
 
 ## After deploying: 5-minute check
 
-- Rep Assistant: log in as `rep1` → Today's follow-ups shows Dr. Martin Kowalski with a **red safety banner**; log in as
+- Rep Assistant: log in as `rep1` → Today shows Dr. Martin Kowalski with a **red safety banner**; log in as
   `rep2` → none of rep1's doctors appear.
-- Command Center: `admin_demo` sees all 7 pages; `brand_demo` is refused on the Drug-safety queue.
+- Command Center: `admin_demo` sees the Overview and all 7 pages; `brand_demo` sees only Brand insights, Data lineage
+  and About (the Safety queue is not even listed for that role).
 - Every page ends with the footer "Student prototype. Fictional HCPs, practices and data. Not affiliated with or endorsed
   by Novartis."
 

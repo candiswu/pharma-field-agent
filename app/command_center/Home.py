@@ -1,41 +1,52 @@
 """PFNA Command Center: back-office app (ROADMAP_V2 tier C). Reps have no access.
 
 Run from the repo root:  streamlit run app/command_center/Home.py
+
+Navigation is built per role: each person sees only the pages their role may open (least
+privilege, `cc_common.PAGE_ROLES`), grouped by team. Every page still checks the role itself.
 """
 
+from pathlib import Path
+
 import streamlit as st
-from cc_common import ROLES, current_role, footer, login_form, page_setup
+from cc_common import PAGE_ROLES, current_role, footer, login_form, ui
 
-page_setup(
-    "PFNA Command Center",
-    "Internal teams (brand, field leadership, drug safety, AI operations) turn aggregated field "
-    "conversations into decisions on access support, education, safety intake and AI spend.",
-)
-
-st.caption(
-    "Back office only. Field reps use the separate Rep Assistant and cannot sign in here. "
-    "Managers and brand teams never see note text."
-)
+st.set_page_config(page_title="PFNA Command Center", page_icon=":material/insights:", layout="wide")
+ui.style()
 
 role = current_role()
 if not role:
-    st.subheader("Sign in")
-    login_form()
-else:
-    st.success(f"Signed in: {ROLES[role]}")
-    st.markdown(
-        """
-| Page | Who | Decision it changes |
-|---|---|---|
-| **Brand insights** | Brand team, insights & analytics | Where to fix access, what education to build, how the competitive story shifts |
-| **Field leadership** | District / regional managers | Where to send access support (FRMs) first; which goal gaps sit next to stuck access issues |
-| **Drug-safety queue** | Drug safety intake (simulated) | Whether a field-sourced report is complete and on time |
-| **AI operations** | Commercial ops, IT, data science | Whether to scale it, to how many reps, at what cost |
-| **Quality** | AI operations, compliance | Whether a prompt/model version may become the default (held-out scores, safety recall, eval gate) |
-| **Lineage** | Everyone internal, auditors | Whether to trust a number: which rule built the data and which dated source it rests on |
-| **About** | Everyone | Who may see what, and why |
 
-Pages your role can't open show an access message. Use the sidebar to navigate.
-"""
-    )
-footer()
+    def _sign_in() -> None:
+        _, mid, _ = st.columns([1, 2, 1])
+        with mid:
+            login_form()
+        footer()
+
+    # A hidden one-page navigation, so no page list shows before sign-in.
+    st.navigation([st.Page(_sign_in, title="Sign in")], position="hidden").run()
+    st.stop()
+
+HERE = Path(__file__).resolve().parent
+P = HERE / "pages"
+# (section, page key or None for everyone, file, title, icon)
+PAGES = [
+    ("", None, HERE / "overview.py", "Overview", ":material/space_dashboard:"),
+    ("Commercial", "brand_insights", P / "1_Brand_insights.py", "Brand insights", ":material/insights:"),
+    ("Commercial", "field_leadership", P / "2_Field_leadership.py", "Field leadership", ":material/groups:"),
+    ("Drug safety", "drug_safety", P / "3_Drug_safety_queue.py", "Safety queue", ":material/health_and_safety:"),
+    ("AI operations", "ai_ops", P / "4_AI_operations.py", "Cost and scale", ":material/payments:"),
+    ("AI operations", "quality", P / "5_Quality.py", "Quality", ":material/verified:"),
+    ("Reference", "lineage", P / "6_Lineage.py", "Data lineage", ":material/account_tree:"),
+    ("Reference", None, P / "7_About.py", "About and access", ":material/info:"),
+]  # fmt: skip
+
+nav: dict[str, list] = {}
+for section, key, path, title, icon in PAGES:
+    if key is None or role in PAGE_ROLES[key]:
+        nav.setdefault(section, []).append(
+            st.Page(path, title=title, icon=icon, default=path.name == "overview.py")
+        )
+with st.sidebar:
+    ui.brand_mark("Command Center")
+st.navigation(nav).run()
