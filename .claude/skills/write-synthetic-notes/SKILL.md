@@ -30,7 +30,9 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
   where they serve a clear, realistic purpose (scheduling, paperwork, a nurse's practical question).
   `plan_warnings()` flags histories or plans where under half the notes are physician notes.
 - **Financial needs are plain requests.** Write cost or affordability concerns as the office raised them
-  ("asked what help exists with out-of-pocket cost"); the rep connects the office with the access contact.
+  ("asked what help exists with out-of-pocket cost"); the rep hands the office to the access contact.
+  Vary the wording (no stock sentence across notes) and, where the plan allows, name the concrete step the
+  office is stuck on: prior authorization sent back or denied, appeal, benefits check, specialty pharmacy hold.
   No program names, amounts, eligibility or outcomes unless a dated source and the plan provide them.
 - **Practical education, not treatment decisions.** Office staff may ask how the oral schedule or
   monitoring visits are usually organized; the rep points to the PI or approved materials. The rep never
@@ -40,6 +42,22 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
   A practice's own staff (e.g. "the nurse educator on Dr. X's team") are fine.
 - **Mixed needs keep safety visible.** Include notes where a financial or education need and incidental
   potential safety information appear together; the safety part must still read as the speaker said it.
+
+## Professor review (2026-12-02; SPEC v1.14, S059)
+- **The rep records their own message.** Real notes say what the rep covered, so routine visits include an
+  on-label message with approved materials (e.g. went through the NATALEE results with the approved visual aid;
+  reviewed the 21/7 schedule with the approved dosing card). Only facts in `facts_allowed`: no numbers,
+  comparisons, off-label content or promised outcomes. Keep a few terse notes too, but "nothing new" should not
+  end a third of the set.
+- **Materials vary.** Printed PI requests are rare (the label is online and in the EHR); use approved dosing
+  guides, patient brochures and monitoring calendars.
+- **Who is there.** Fellows only at academic sites. Staff rarely phone a rep just to relay a lab result; safety
+  information usually surfaces during a visit or call about something else. Many phone notes are the rep calling
+  the office to follow up.
+- When a rep hears potential safety information, the note may say the rep told the HCP it goes to the drug
+  safety team, who may contact them.
+- Still missing (needs plan or schema decisions first): pharmacists, group conversations, NP/PA prescribers,
+  pathways/tumor boards, call formats (Q23), messy notes, plural or in-passing safety mentions, metastatic patients.
 
 ## Keep hidden things hidden
 Scenario intent, issue links, and expected answers go in `data/scenarios/` or `eval/answers/`, **never** in note text or in `data/pilot/*.csv` columns the runtime reads.
