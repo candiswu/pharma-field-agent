@@ -7,9 +7,9 @@ from cc_data import INSIGHTS_RUNS, REC_RUNS, annual_cost, batch_stats, stage_lat
 from pfna.insights import latest_run, load_run
 
 page_setup(
-    "AI operations",
-    "Commercial operations, IT and data science see cost per brief, latency, versions and "
-    "quality over time, and decide whether to scale PFNA, to how many reps, at what cost.",
+    "Cost and scale",
+    "Commercial ops, IT and data science: cost per brief, latency and versions, and what scaling to more reps would cost.",
+    section="AI operations",
 )
 require("ai_ops")
 
