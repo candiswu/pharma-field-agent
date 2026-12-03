@@ -1,21 +1,25 @@
-"""Pre-call brief (B2): recap, outstanding items, ≤3 objectives, questions, evidence, separate
-safety result, and the Rx trend with its "data as of" date."""
+"""Visit prep (B2): the pre-call brief, ordered for a two-minute read (R4).
+
+Safety first and separate, then up to 3 objectives, then open items (including anything that
+arrived after the saved brief, shown inline: R6). Recap, questions, prescriptions and payer access
+sit below in collapsed sections. Empty sections are hidden (R5).
+"""
 
 from __future__ import annotations
 
 import common
 import pandas as pd
+import pfna_ui as ui
 import streamlit as st
 
 from pfna import followups as fu
-from pfna.brand import load_brand
 from pfna.schemas import PreCallBrief
 
 ds, plan, runs = common.data()
 user = common.current_user()
 now = common.decision_at()
 
-st.title("Pre-call brief")
+ui.header("Visit prep", "What to cover with this doctor, from your own notes.")
 hcp_id = common.pick_hcp()
 if hcp_id is None:
     st.stop()
@@ -23,131 +27,171 @@ if hcp_id is None:
 try:
     view = fu.brief_view(user["rep_id"], hcp_id, now, ds, plan, runs)
 except PermissionError:  # defense in depth: the selector only offers the rep's own HCPs
-    st.error("This HCP is not on your call plan.")
+    st.error("This doctor is not on your call plan.")
     st.stop()
 
 checked = view.checked
 brief = checked.result if checked and checked.ok else None
+hcp = ds.hcps[hcp_id]
+followups = fu.followups_for_hcp(hcp_id, now, ds, runs)
+
+with ui.card("hcp"):
+    ui.row(ui.name(hcp["hcp_name"]), ui.meta(f"{hcp['specialty']} · {hcp['site_name']}"))
+    if brief is not None:
+        st.caption(f"Brief prepared {common.fmt_day(checked.run.decision_at)} · quotes re-checked")
+    elif checked is None:
+        st.caption(f"No saved brief on or before {common.fmt_day(now)}.")
 
 if brief is None:
-    if checked is None:
-        st.info(f"No saved brief exists for this HCP on or before {common.fmt_day(now)}.")
-    else:
+    if checked is not None:
         st.warning(
             "The saved brief is **incomplete** (it failed validation or re-checking), so it is not "
-            "shown. This does not mean there is nothing to do: see Today's follow-ups and the notes."
+            "shown. This does not mean there is nothing to do: the open items below come from "
+            "your notes."
         )
     common.safety_unavailable("no valid saved brief")
 else:
     assert isinstance(brief, PreCallBrief)
-    st.caption(
-        f"Brief prepared for {common.fmt_day(checked.run.decision_at)} · prompt "
-        f"{checked.run.prompt_version or '?'} · every quote re-checked word for word"
-    )
     # Safety first and separate: a commercial item never replaces it.
     common.show_safety(brief.safety, ds, where="records up to the brief date")
 
-    if view.newer_records:
-        st.warning(
-            f"{len(view.newer_records)} record(s) arrived after this brief and are not reflected: "
-            f"{', '.join(view.newer_records)}. Check After-call results and Today's follow-ups."
-        )
-
-    st.subheader("Recap")
-    st.markdown(common.esc(brief.recap))
-    if brief.recap_evidence:
-        with st.expander("Recap evidence"):
-            common.show_evidence(common.evidence_views(brief.recap_evidence, ds))
-
-    st.subheader("Outstanding items")
-    if not brief.outstanding_items:
-        st.caption("None documented. Missing history stays unknown.")
-    for oi in brief.outstanding_items:
-        with st.container(border=True):
-            status = (
-                common.STATUS_LABEL.get(oi.known_status.value, oi.known_status.value)
-                if oi.known_status
-                else "unknown"
-            )
-            st.markdown(f"{common.esc(oi.description)}  \n**Known status:** {status}")
-            if oi.uncertainty:
-                st.caption(f"Unknown: {oi.uncertainty}")
-            with st.expander("Evidence"):
-                common.show_evidence(common.evidence_views(oi.evidence, ds))
-
     st.subheader("Objectives for this visit")
     if brief.discussion_objectives:
-        for i, o in enumerate(brief.discussion_objectives[:3], 1):
-            st.markdown(f"{i}. {common.esc(o)}")
+        st.markdown(
+            "\n".join(
+                f"{i}. {common.esc(o)}" for i, o in enumerate(brief.discussion_objectives[:3], 1)
+            )
+        )
     else:
         st.caption("None proposed.")
 
-    if brief.clarification_questions:
-        st.subheader("Questions to clarify")
-        for q in brief.clarification_questions:
-            st.markdown(f"- {common.esc(q)}")
+# Open items: the brief's own, plus anything newer (R6) checked with the same rules as Today.
+st.subheader("Open items")
+shown_any = False
+if brief is not None:
+    for n_oi, oi in enumerate(brief.outstanding_items):
+        shown_any = True
+        status = (
+            common.STATUS_LABEL.get(oi.known_status.value, oi.known_status.value)
+            if oi.known_status
+            else "status unknown"
+        )
+        with ui.card(f"oi-{n_oi}"):
+            ui.row(ui.chip(status, "gray"))
+            st.markdown(common.esc(oi.description))
+            if oi.uncertainty:
+                st.caption(f"Unknown: {oi.uncertainty}")
+            with st.expander("Why"):
+                common.show_evidence(common.evidence_views(oi.evidence, ds))
+newer = [i for i in followups.items if i.source == "rule_based"]
+since = "New since the brief" if brief is not None else "From your notes"
+for n_new, item in enumerate(newer):
+    shown_any = True
+    if item.urgency == fu.Urgency.safety:  # D2: safety is a banner, never an item row
+        st.error(
+            f"**Safety** · {since.lower()} · {item.age_days} days  \n{common.esc(item.reason)}  \n"
+            "Follow your company's drug-safety process. This is not a sales to-do.",
+            icon=":material/health_and_safety:",
+        )
+        with st.expander("Why: safety evidence"):
+            common.show_evidence(item.evidence)
+        continue
+    with ui.card(f"new-{n_new}"):
+        ui.row(
+            ui.chip(since, "amber"),
+            ui.chip(fu.URGENCY_LABEL[item.urgency], "gray"),
+            ui.meta(f"{item.age_days} days"),
+        )
+        st.markdown(common.esc(item.reason))
+        with st.expander("Why"):
+            if item.uncertainty:
+                st.caption(f"Unknown: {item.uncertainty}")
+            common.show_evidence(item.evidence)
+if not shown_any:
+    st.caption("None documented.")
+if brief is not None and view.newer_records and not newer:
+    st.caption(
+        f"{len(view.newer_records)} record(s) arrived after this brief; none of them opens a new "
+        "item by the rules."
+    )
 
-st.subheader("Prescriptions (context only)")
+if brief is not None:
+    common.feedback(f"brief-{checked.run.run_id}", "brief")
+
+st.subheader("Background")
+if brief is not None:
+    with st.expander("Recap of past visits", expanded=False):
+        st.markdown(common.esc(brief.recap))
+        if brief.recap_evidence:
+            st.caption("Evidence")
+            common.show_evidence(common.evidence_views(brief.recap_evidence, ds))
+    if brief.clarification_questions:
+        with st.expander(f"Questions to clarify ({len(brief.clarification_questions)})"):
+            st.markdown("\n".join(f"- {common.esc(q)}" for q in brief.clarification_questions))
+
+access = fu.payer_access(user["rep_id"], hcp_id, now, ds, plan, common.context())
+if access.policies:
+    pa = [p for p in access.policies if p.pa_required and p.in_effect]
+    themes = sorted({c.replace("_", " ") for p in pa for c in p.criteria})
+    share = f"{access.pa_lives_share:.0%}" if access.pa_lives_share is not None else "some"
+    title = f"Payer access · {share} of lives need prior authorization"
+    with st.expander(title):
+        st.markdown(
+            f"In the **{access.region}** region, about **{share}** of covered lives are in plans "
+            f"that require prior authorization (PA) for {common.product()} today."
+            + (f" Common criteria: {', '.join(themes)}." if themes else "")
+        )
+        rows = []
+        for p in access.policies:
+            when = "" if p.in_effect else f" from {common.fmt_day(p.effective_from)}"
+            rows.append(
+                {
+                    "Payer": p.payer_name,
+                    "Type": p.channel.replace("_", " "),
+                    "Share of lives": p.lives_share,
+                    "PA": ("PA required" if p.pa_required else "No PA") + when,
+                    "Criteria": ", ".join(c.replace("_", " ") for c in p.criteria) or "—",
+                    "Approval (months)": p.initial_auth_months,
+                    "Specialty pharmacy": {True: "required", False: "no"}.get(
+                        p.specialty_pharmacy_required, "—"
+                    ),
+                }
+            )
+        st.dataframe(
+            pd.DataFrame(rows),
+            hide_index=True,
+            width="stretch",
+            column_config={"Share of lives": st.column_config.NumberColumn(format="percent")},
+        )
+        st.caption(
+            "Plan-level policies only (fictional payers); never any patient's coverage. If the "
+            "office raises a PA problem, offer the access & reimbursement contact (A2)."
+        )
+
 trend = fu.rx_trend(hcp_id, now)
 if trend.points:
-    df = pd.DataFrame(trend.points, columns=["month", "TRx"]).set_index("month")
-    st.line_chart(df, height=140)
-    st.caption(
-        f"Data as of {trend.as_of_month} (published {common.fmt_day(trend.published_at)}; monthly, "
-        "about 2 weeks' lag). Total prescriptions for this prescriber, "
-        f"{trend.source_label}. Context only: never used to order your follow-ups."
-    )
-else:
-    st.caption("No prescription data published for this prescriber as of this date.")
-
-st.subheader("Payer access in this area (plan-level)")
-access = fu.payer_access(user["rep_id"], hcp_id, now, ds, plan, common.context())
-if not access.policies:
-    st.caption("No payer policy data visible for this HCP's region on this date.")
-else:
-    if access.pa_lives_share is not None:
-        st.markdown(
-            f"In the **{access.region}** region, about **{access.pa_lives_share:.0%}** of covered "
-            f"lives are in plans that require prior authorization (PA) for {load_brand().product} "
-            "today."
+    with st.expander(f"Prescriptions · data as of {trend.as_of_month}"):
+        df = pd.DataFrame(trend.points, columns=["month", "TRx"]).set_index("month")
+        st.bar_chart(df, height=160, color="#5B6B7A")
+        st.caption(
+            f"Total prescriptions, {trend.source_label}, published "
+            f"{common.fmt_day(trend.published_at)}. Context only: never used to order your work."
         )
-    rows = []
-    for p in access.policies:
-        if p.pa_required:
-            pa = "PA required" + (
-                "" if p.in_effect else f" from {common.fmt_day(p.effective_from)}"
-            )
-        else:
-            pa = "No PA" + ("" if p.in_effect else f" from {common.fmt_day(p.effective_from)}")
-        rows.append(
-            {
-                "Payer": p.payer_name,
-                "Type": p.channel.replace("_", " "),
-                "Share of lives": p.lives_share,
-                "PA": pa,
-                "Criteria themes": ", ".join(c.replace("_", " ") for c in p.criteria) or "—",
-                "Initial approval (months)": p.initial_auth_months,
-                "Specialty pharmacy": {True: "required", False: "no"}.get(
-                    p.specialty_pharmacy_required, "—"
-                ),
-            }
-        )
-    st.dataframe(
-        pd.DataFrame(rows),
-        hide_index=True,
-        width="stretch",
-        column_config={"Share of lives": st.column_config.NumberColumn(format="percent")},
-    )
-    st.caption(
-        "Plan-level policies only, as published in the (fictional) formulary database by this "
-        "date. Nothing here is about any patient's coverage: reps never see patient-level PA status. "
-        "If the office raises a PA problem, offer the access & reimbursement contact (A2). PA "
-        "criteria are modeled on one public commercial policy whose Jan–Jun 2026 version is "
-        "unconfirmed; fictional payers."
-    )
 
-st.subheader("Approved resources")
-st.caption(
-    "No approved resource library is in the prototype data yet, so none is named. "
-    "The assistant never writes messages to HCPs; use only MLR-approved materials."
+common.how_it_works(
+    [
+        "The brief is read from a saved run; every quote is re-checked word for word against your "
+        "notes before it is shown. A brief that fails is marked incomplete, never 'nothing to do'.",
+        "Only records you could see by 8:00 on the demo day are used. Items that arrived after "
+        "the brief are checked with the same rules as Today and shown as *New since the brief*.",
+        "The safety result is separate from the objectives and is never replaced by them.",
+        "Prescription data is syndicated, monthly and about two weeks behind. It is context only.",
+        "Payer access is plan-level (fictional payers; criteria modeled on one public commercial "
+        "policy whose Jan–Jun 2026 version is unconfirmed). Reps never see patient-level PA status.",
+        "The assistant never writes messages to doctors; use only MLR-approved materials. No "
+        "approved resource library is in the prototype data yet, so none is named.",
+        f"Prompt version of this brief: {checked.run.prompt_version or '?'}."
+        if checked
+        else "No saved brief for this date.",
+    ]
 )
