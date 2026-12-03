@@ -1,0 +1,820 @@
+{
+ "H001": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H002": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H003": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H003-N03",
+    "month": "2026-04",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+   }
+  ]
+ },
+ "H004": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H004-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "prior authorization paperwork for a new adjuvant patient is taking longer than expected"
+   }
+  ]
+ },
+ "H005": {
+  "pattern": "new_writer",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H006": {
+  "pattern": "rising",
+  "allowed": [
+   "new_writer",
+   "not_reported",
+   "occasional",
+   "rising"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H006-N02",
+    "month": "2026-03",
+    "fact": "not_yet_convinced",
+    "certainty": "stated",
+    "quote": "He's not yet convinced the extra monitoring visits are worth it for a lot of his adjuvant patients and says he's being selective about who he considers."
+   }
+  ]
+ },
+ "H007": {
+  "pattern": "not_reported",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H008": {
+  "pattern": "occasional",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H008-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "A new adjuvant patient's prior authorization needs supporting paperwork from the office"
+   }
+  ]
+ },
+ "H009": {
+  "pattern": "new_writer",
+  "allowed": [
+   "new_writer",
+   "not_reported",
+   "occasional"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H009-N01",
+    "month": "2026-01",
+    "fact": "mainly_uses_other_therapy",
+    "certainty": "stated",
+    "quote": "She said she's been using abemaciclib for most of her high-risk adjuvant patients and is comfortable with it."
+   },
+   {
+    "record_id": "H009-N04",
+    "month": "2026-06",
+    "fact": "mainly_uses_other_therapy",
+    "certainty": "stated",
+    "quote": "Plans to keep her current approach for most patients"
+   },
+   {
+    "record_id": "H009-N04",
+    "month": "2026-06",
+    "fact": "not_yet_convinced",
+    "certainty": "stated",
+    "quote": "may consider Kisqali for some"
+   }
+  ]
+ },
+ "H011": {
+  "pattern": "rising",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H011-N01",
+    "month": "2026-02",
+    "fact": "has_patients_on_therapy",
+    "certainty": "stated",
+    "quote": "She said the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule."
+   },
+   {
+    "record_id": "H011-N02",
+    "month": "2026-03",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+   }
+  ]
+ },
+ "H012": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H012-N01",
+    "month": "2026-01",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment"
+   },
+   {
+    "record_id": "H012-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+   }
+  ]
+ },
+ "H013": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H013-N02",
+    "month": "2026-02",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "She brought up a patient who is about to start adjuvant therapy and is worried about the out-of-pocket cost."
+   },
+   {
+    "record_id": "H013-N03",
+    "month": "2026-03",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "they're working through the options for the patient Dr. Moreno mentioned"
+   }
+  ]
+ },
+ "H014": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H014-N02",
+    "month": "2026-03",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "a patient on adjuvant Kisqali has been very tired and nauseous since starting, and that the team is keeping an eye on it"
+   }
+  ]
+ },
+ "H015": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H016": {
+  "pattern": "occasional",
+  "allowed": [
+   "new_writer",
+   "not_reported",
+   "occasional"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H016-N01",
+    "month": "2026-01",
+    "fact": "mainly_uses_other_therapy",
+    "certainty": "stated",
+    "quote": "He said that for now he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients."
+   }
+  ]
+ },
+ "H017": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H017-N01",
+    "month": "2026-01",
+    "fact": "has_patients_on_therapy",
+    "certainty": "stated",
+    "quote": "She mentioned she has started a few adjuvant patients on Kisqali so far."
+   },
+   {
+    "record_id": "H017-N02",
+    "month": "2026-02",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it."
+   }
+  ]
+ },
+ "H018": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H019": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H020": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H021": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H022": {
+  "pattern": "steady",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H023": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H024": {
+  "pattern": "occasional",
+  "allowed": [
+   "new_writer",
+   "not_reported",
+   "occasional",
+   "rising"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H024-N01",
+    "month": "2026-01",
+    "fact": "not_yet_convinced",
+    "certainty": "stated",
+    "quote": "He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits for that group."
+   },
+   {
+    "record_id": "H024-N04",
+    "month": "2026-05",
+    "fact": "not_yet_convinced",
+    "certainty": "stated",
+    "quote": "Dr. Pierce said his view hasn't changed. Still weighing it patient by patient."
+   }
+  ]
+ },
+ "H025": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H025-N02",
+    "month": "2026-03",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart"
+   }
+  ]
+ },
+ "H026": {
+  "pattern": "new_writer",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H027": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H027-N02",
+    "month": "2026-02",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving"
+   }
+  ]
+ },
+ "H028": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H028-N01",
+    "month": "2026-01",
+    "fact": "has_patients_on_therapy",
+    "certainty": "stated",
+    "quote": "He mentioned he has now started adjuvant Kisqali in a few of his patients."
+   },
+   {
+    "record_id": "H028-N02",
+    "month": "2026-02",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced."
+   }
+  ]
+ },
+ "H029": {
+  "pattern": "occasional",
+  "allowed": [
+   "new_writer",
+   "not_reported",
+   "occasional"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H029-N01",
+    "month": "2026-01",
+    "fact": "mainly_uses_other_therapy",
+    "certainty": "stated",
+    "quote": "She mentioned she currently uses abemaciclib for her node-positive adjuvant patients."
+   }
+  ]
+ },
+ "H030": {
+  "pattern": "rising",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H030-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "He said his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription."
+   },
+   {
+    "record_id": "H030-N02",
+    "month": "2026-02",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "The access contact reached her and is helping her with the benefits check."
+   }
+  ]
+ },
+ "H031": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H031-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that"
+   }
+  ]
+ },
+ "H032": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H032-N01",
+    "month": "2026-01",
+    "fact": "uses_both_options",
+    "certainty": "stated",
+    "quote": "He mentioned he is currently prescribing both CDK4/6 options in the adjuvant setting."
+   },
+   {
+    "record_id": "H032-N01",
+    "month": "2026-01",
+    "fact": "has_patients_on_therapy",
+    "certainty": "stated",
+    "quote": "he is currently prescribing both CDK4/6 options in the adjuvant setting"
+   }
+  ]
+ },
+ "H033": {
+  "pattern": "rising",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H034": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H035": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H035-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+   }
+  ]
+ },
+ "H036": {
+  "pattern": "declining",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H036-N01",
+    "month": "2026-01",
+    "fact": "has_patients_on_therapy",
+    "certainty": "stated",
+    "quote": "He brought up a patient of his who has been on adjuvant Kisqali."
+   },
+   {
+    "record_id": "H036-N01",
+    "month": "2026-01",
+    "fact": "patient_on_therapy_event",
+    "certainty": "stated",
+    "quote": "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+   },
+   {
+    "record_id": "H036-N03",
+    "month": "2026-04",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "He mentioned that another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that."
+   }
+  ]
+ },
+ "H037": {
+  "pattern": "occasional",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H038": {
+  "pattern": "noisy",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": []
+ },
+ "H039": {
+  "pattern": "occasional",
+  "allowed": [
+   "declining",
+   "new_writer",
+   "noisy",
+   "not_reported",
+   "occasional",
+   "rising",
+   "steady"
+  ],
+  "salt": 0,
+  "soft_misses": [],
+  "stated_anchors": [
+   {
+    "record_id": "H039-N01",
+    "month": "2026-01",
+    "fact": "patient_about_to_start",
+    "certainty": "stated",
+    "quote": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out"
+   }
+  ]
+ },
+ "_sites": {
+  "S015": "in_office_dispensing",
+  "S016": "in_office_dispensing",
+  "S017": "in_office_dispensing",
+  "S020": "in_office_dispensing",
+  "S025": "in_office_dispensing",
+  "S028": "in_office_dispensing",
+  "S029": "in_office_dispensing",
+  "S03": "in_office_dispensing",
+  "S034": "in_office_dispensing",
+  "S035": "in_office_dispensing",
+  "S07": "in_office_dispensing",
+  "S08": "in_office_dispensing",
+  "S14": "in_office_dispensing"
+ }
+}

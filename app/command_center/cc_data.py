@@ -4,7 +4,7 @@ Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
 - data/pilot/approved_v2/          (notes metadata, follow-up events)
-- data/pilot/brand/brand_v2/       (synthetic Rx data, available_at-dated)
+- data/pilot/brand/brand_v3/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
 - data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
 - runs/safety_screen/ (per-note screen output for the safety queue; score.json aggregates for Quality),
@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data/pilot/approved_v2"
-BRAND = ROOT / "data/pilot/brand/brand_v2/brand_metrics.csv"
+BRAND = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
 CONTEXT_SET = ROOT / "data/pilot/context/ctx_v1"
 INSIGHTS_RUNS = ROOT / "runs/insights"
 REC_RUNS = ROOT / "runs/recommendation"
@@ -782,7 +782,7 @@ LINEAGE_FILES = [
     ("CRM call activity (ctx_v1 calls)", ROOT / "config/calls_rules.yaml"),
     ("Territories, call plan, goals (ctx_v1)", ROOT / "config/territory_rules.yaml"),
     ("Payers and PA policies (ctx_v1 formulary)", ROOT / "config/formulary_rules.yaml"),
-    ("Prescription data (brand_v2)", ROOT / "config/brand_rules.yaml"),
+    ("Prescription data (brand_v3)", ROOT / "config/brand_rules.yaml"),
     ("Synthetic rep notes (generator)", ROOT / "docs/synthetic_data/SYNTHETIC_DATA_AGENT.md"),
 ]
 

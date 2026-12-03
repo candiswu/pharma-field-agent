@@ -44,7 +44,7 @@ Missing records stay unknown; failed model outputs are kept as *incomplete*, nev
 The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
 not production authentication.
 
-**Data.** Fictional notes from `data/pilot/approved_v2`; synthetic Rx data `brand_v2`; territories,
+**Data.** Fictional notes from `data/pilot/approved_v2`; synthetic Rx data `brand_v3`; territories,
 alignment and goals from the data spine `data/pilot/context/ctx_v1`; saved model runs and scores in
 `runs/`. Details: `docs/worklog/command-center.md`.
 """
