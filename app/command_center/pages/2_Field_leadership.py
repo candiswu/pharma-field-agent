@@ -48,7 +48,7 @@ terr = territory_of(as_of)
 issues = access_issues(run, as_of=as_of, territories=terr)
 rx, rx_month = rx_as_of(as_of)
 st.caption(
-    f"Rx data (synthetic brand_v2) as of {as_of_date}: latest available month "
+    f"Rx data (synthetic brand_v3) as of {as_of_date}: latest available month "
     f"**{rx_month or 'none yet'}** (about 14 days' lag, A13)."
 )
 
@@ -140,7 +140,7 @@ st.dataframe(
 st.caption(
     "Listed by territory ID, not ranked. Goals are fictional: the brand forecast split across "
     "territories by a market-potential index (data spine, PROPOSED T7/T8). Actual = synthetic "
-    "brand_v2 NBRx for HCPs aligned to the territory. Revenue at risk is the ESTIMATE above per "
+    "brand_v3 NBRx for HCPs aligned to the territory. Revenue at risk is the ESTIMATE above per "
     "territory; it is shown next to the gap, not subtracted from it, because an open access issue "
     "is a start at stake, not a start lost. Territory = data-spine alignment (ctx_v1). Each "
     "territory has one rep in this pilot, so this table is a manager view only, never shown to reps."

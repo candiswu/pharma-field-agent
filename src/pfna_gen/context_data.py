@@ -698,12 +698,12 @@ def build(root: Path, out_dir: Path, set_name: str) -> list[str]:
 
 
 def _brand_attainment(root: Path | None, data: dict) -> list[str]:
-    """Goal vs synthetic brand_v2 NBRx by territory and month (information only)."""
+    """Goal vs synthetic brand_v3 NBRx by territory and month (information only)."""
     if root is None:
         return []
-    p = root / "data/pilot/brand/brand_v2/brand_metrics.csv"
+    p = root / "data/pilot/brand/brand_v3/brand_metrics.csv"
     if not p.exists():
-        return ["- brand_v2 not found; attainment not computed."]
+        return ["- brand_v3 not found; attainment not computed."]
     terr = {a["hcp_id"]: a["territory_id"] for a in data["alignment"]}
     actual: dict[tuple[str, str], int] = {}
     with p.open(newline="", encoding="utf-8") as f:
@@ -752,7 +752,7 @@ def manifest(rules: Rules, notes: list[NoteRow], data: dict, set_name: str,
         "- Checks: every note has exactly one call; no row available before its event; goals sum to"
         " the forecast; payer shares sum to 1; PA share in band; all access notes in PA-heavy regions.",
         "",
-        "## Goal vs synthetic brand_v2 NBRx (actual / goal), information only",
+        "## Goal vs synthetic brand_v3 NBRx (actual / goal), information only",
         "",
         *_brand_attainment(root, data),
         "",

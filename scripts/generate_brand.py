@@ -7,10 +7,10 @@ Two steps, run together by default:
               config/brand_rules.yaml (research-based), check that nothing contradicts a stated anchor,
               and write data/pilot/brand/<set>/brand_metrics.csv + MANIFEST.md
 
-  python scripts/generate_brand.py --set brand_v2 --backend claude-code     # anchors by model (subscription)
-  python scripts/generate_brand.py --set brand_v2 --backend rules           # free rule-based anchors
-  python scripts/generate_brand.py --set brand_v2 --stage build             # reuse saved anchors
-  python scripts/generate_brand.py --set brand_v2 --check                   # rebuild in memory, compare
+  python scripts/generate_brand.py --set brand_v3 --backend claude-code     # anchors by model (subscription)
+  python scripts/generate_brand.py --set brand_v3 --backend rules           # free rule-based anchors
+  python scripts/generate_brand.py --set brand_v3 --stage build             # reuse saved anchors
+  python scripts/generate_brand.py --set brand_v3 --check                   # rebuild in memory, compare
 
 `--backend api` is budget-controlled (phase `generation`, stage `brand_anchors`, docs/BUDGET.md).
 scripts/generate_notes.py runs this automatically after a note run unless given --no-brand.
@@ -88,7 +88,7 @@ def run_anchors(note_sets, set_dir: Path, raw_dir: Path, backend: str, run_id: s
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--set", default="brand_v2", help="brand set name (output folder)")
+    ap.add_argument("--set", default="brand_v3", help="brand set name (output folder)")
     ap.add_argument(
         "--notes", action="append", help="note set folder(s); default: the approved/generated sets"
     )

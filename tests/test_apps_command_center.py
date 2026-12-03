@@ -158,7 +158,7 @@ def test_lineage_page_shows_source_rows_for_every_role():
         at = _page("6_Lineage.py", role=role)
         assert not at.error
     at = _page("6_Lineage.py")
-    at.selectbox[0].select("Prescription data (brand_v2)").run()
+    at.selectbox[0].select("Prescription data (brand_v3)").run()
     text = _text(at)
     title = cc_data.source_register()["S025"]["title"]
     assert title in text  # expanders render their content in AppTest

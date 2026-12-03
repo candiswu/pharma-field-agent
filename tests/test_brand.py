@@ -108,10 +108,10 @@ def test_no_dollar_share_patient_or_claims_columns():
     assert not [c for c in COLUMNS if any(w in c for w in bad)]
 
 
-def test_saved_brand_v2_matches_rules_and_anchors():
-    path = ROOT / "data/pilot/brand/brand_v2/brand_metrics.csv"
+def test_saved_brand_v3_matches_rules_and_anchors():
+    path = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
     if not path.exists():
-        pytest.skip("brand_v2 not built")
+        pytest.skip("brand_v3 not built")
     from pfna_gen.brand import build_brand_set
 
     sets = [
@@ -119,7 +119,7 @@ def test_saved_brand_v2_matches_rules_and_anchors():
         "data/pilot/generated/smoke-1",
         "data/pilot/generated/gen-v5-1",
     ]
-    assert build_brand_set(ROOT, sets, path.parent, ROOT / "runs/brand/brand_v2",
+    assert build_brand_set(ROOT, sets, path.parent, ROOT / "runs/brand/brand_v3",
                            ROOT / "config/brand_rules.yaml", check=True)  # fmt: skip
 
 
@@ -139,5 +139,68 @@ def test_notes_are_not_written_by_the_brand_step():
         ROOT / "src/pfna_gen/brand_anchors.py"
     ).read_text()
     assert 'notes.csv").open("w"' not in src and 'notes.csv").write' not in src
-    with open(ROOT / "data/pilot/brand/brand_v2/brand_metrics.csv", encoding="utf-8") as f:
+    with open(ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv", encoding="utf-8") as f:
         assert next(csv.reader(f)) == COLUMNS
+
+
+# --- brand_v3 (2026-12-02): professor's review, S059 --------------------------------------------------
+def test_stop_rate_is_front_loaded():
+    from pfna_gen.brand import stop_rate
+
+    beh = RULES["behaviour"]
+    assert stop_rate(0, beh) > stop_rate(4, beh) > stop_rate(12, beh) > 0
+    survive_year = 1.0
+    for m in range(12):
+        survive_year *= 1 - stop_rate(m, beh)
+    assert 0.6 < survive_year < 0.9  # not the ~60% first-year stopping of a flat 8%/month
+
+
+def test_stated_stop_or_pause_removes_a_patient():
+    anc = [
+        anchor("H900-N01", "has_patients_on_therapy", "2026-01"),
+        {**anchor("H900-N02", "patient_on_therapy_event", "2026-02"),
+         "quote": "the team has paused treatment while they look into it"},
+    ]  # fmt: skip
+    rows, _ = generate(RULES, {"H900": "S900"}, {"H900": anc})
+    s = {m: [0] * 6 for m in ("nbrx", "trx")}
+    for r in rows:
+        if r["family"] == "B" and r["measure"] in s:
+            s[r["measure"]][MONTHS.index(r["month"])] = int(r["value"])
+    assert s["trx"][2] - s["nbrx"][2] <= s["trx"][1] - 1
+    assert not check_alignment(rows, {"H900": anc}, MONTHS, RULES)
+
+
+def test_dose_reduction_is_not_a_stop():
+    from pfna_gen.brand import stop_anchors
+
+    anc = [{**anchor("H900-N02", "patient_on_therapy_event", "2026-02"),
+            "quote": "had QT prolongation on a recent ECG, and her dose was reduced"}]  # fmt: skip
+    assert stop_anchors(anc, RULES) == []
+
+
+def test_dispensing_practices_match_the_rule_exactly():
+    n = 40
+    _, decisions = generate(RULES, {f"H9{i:02d}": f"S9{i:02d}" for i in range(n)},
+                            {f"H9{i:02d}": [] for i in range(n)})  # fmt: skip
+    share = RULES["behaviour"]["in_office_dispensing_share"]
+    assert len(decisions["_sites"]) == round(share * n)
+
+
+def test_saved_brand_v3_shares_are_close_to_the_rules():
+    path = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
+    if not path.exists():
+        pytest.skip("brand_v3 not built")
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    cart = [r for r in rows if r["family"] == "A"]
+    low = sum(int(r["value"]) for r in cart if r["ndc"] == RULES["ndc_by_dose"]["200mg"]["ndc"])
+    share = low / sum(int(r["value"]) for r in cart)
+    assert abs(share - RULES["behaviour"]["dose_reduced_share"]) < 0.04
+    assert {r["ndc"] for r in cart} <= {d["ndc"] for d in RULES["ndc_by_dose"].values()}
+
+
+def test_stale_anchor_quotes_fail_the_build():
+    from pfna_gen.brand import stale_anchors
+
+    anchors = {"H017": [{**anchor("H017-N02", "patient_on_therapy_event", "2026-02"),
+                         "quote": "Call from one of Dr. Okafor's nurses at Silverline."}]}  # fmt: skip
+    assert stale_anchors(ROOT, ["data/pilot/generated/gen-v5-1"], anchors)

@@ -24,10 +24,10 @@ Before building test answers: fix the brand-data mismatches and widen who and wh
 | Brand Q1 | Prescriber NBRx/NRx/TRx yes, usually beside competing CDK4/6 products; cartons only for in-house dispensers, often account level [CHECK]; counts mix adjuvant and metastatic | A9 revised | ASSUMPTIONS A9 |
 | Brand Q2 | Weekly refresh, 1–2 weeks old; monthly roll-ups exist | A9/A13 revised | A9, A13 |
 | Brand Q3 | In-house dispensers and health-system pharmacies buy via specialty distributors (cartons, by account); most Kisqali goes through specialty pharmacies, seen as prescriptions | A9 revised | A9 |
-| Brand Q4 | 8%/month stop too high (≈60% stop in year 1); use a falling rate (≈1 in 5 stopped for side effects in NATALEE [CHECK]); 200 mg share in data ≈11% not 15%; in-house share in data ≈48% not ⅓ | A13 revised; generator fix pending (brand_v3) | A13, `config/brand_rules.yaml` |
-| Brand Q5 | Mostly fits; mismatches at H029, H034, H017, H028; no 600 mg packs | Generator fix pending (brand_v3) | — |
-| Brand Q6 | Trends only; never quote numbers to the doctor; never infer a patient event; allow for lag | Recorded in A9; prompt check pending | A9 |
-| Brand Q7 | Approve with changes: 600 mg pack or state metastatic left out; align shares; fix Q5; consider CDK4/6 class total | brand_v3 work item | — |
+| Brand Q4 | 8%/month stop too high (≈60% stop in year 1); use a falling rate (≈1 in 5 stopped for side effects in NATALEE [CHECK]); 200 mg share in data ≈11% not 15%; in-house share in data ≈48% not ⅓ | A13 revised; applied in brand_v3 | A13, `config/brand_rules.yaml` |
+| Brand Q5 | Mostly fits; mismatches at H029, H034, H017, H028; no 600 mg packs | Fixed in brand_v3 (see below) | `src/pfna_gen/brand.py` |
+| Brand Q6 | Trends only; never quote numbers to the doctor; never infer a patient event; allow for lag | Recorded in A9. Brand data never enters a model prompt; the Rep Assistant's Rx-trend caption now states these limits | A9, `app/rep_assistant/views/brief.py` |
+| Brand Q7 | Approve with changes: 600 mg pack or state metastatic left out; align shares; fix Q5; consider CDK4/6 class total | brand_v3: metastatic left out and stated; shares aligned; Q5 fixed; class total = future work | `data/pilot/brand/brand_v3/` |
 | Safety question | "Potential": a patient on the drug, a reporter and an event are enough. "If in doubt, report" within the company deadline (3 business days); rep asks if it's a specific patient; if plainly hypothetical (as H018-N03), no report; "unclear" acceptable only if it still says to forward | Matches A4/A6 routing (unclear → drug safety). **Deadline conflicts with A4 (1 business day, S014): team kept 1 business day as the stricter default (Q22, Kira 2026-12-02)** | A4, Q22 |
 | Educator role | Yes: field nurse educator roles are common in oncology; titles vary; teach office staff on schedule, monitoring and side-effect management with approved materials; pass scientific questions to MI/MSL. Many practices have their own nurse educator. [CHECK Novartis's title] | A12: role exists in industry; Novartis title still unconfirmed | A12, Q15 |
 | Missing coverage | Pharmacists; group conversations; NPs/PAs as prescribers; the rep's own message; pathways, tumor boards, practice nurse educators; concrete access steps; other formats (lunch-and-learns, in-services, virtual); rep-initiated phone follow-ups; messy notes; plural/in-passing safety mentions; metastatic patients | Partly addressed by the edits above; the rest needs new histories (**Proposed**: a small pilot_v6, not yet agreed) | — |
@@ -97,3 +97,15 @@ Overall: after | The compliance handling (medical information, safety, access ha
   rule `in_office_dispensing_share: 0.35`. Confirmed mismatch.
 - H034: NBRx 3, 2, 1 in Mar–May while TRx stays 3. H029: TRx 2 → 0 in June after a May new patient. H017: TRx
   flat-to-rising after the Feb 25 pause. Confirmed: new patients and stops are not carried into TRx.
+
+## brand_v3 result (2026-12-02)
+
+| Check | brand_v2 | brand_v3 |
+|---|---|---|
+| 200 mg share of cartons | 10.7% | 17.3% (rule 15%; small-count noise, no rounding bias) |
+| Practices dispensing in-house | 16 of 38 (42%) | 13 of 38 (34%; rule 35%) |
+| H017 TRx (pause stated Feb) | 8, 10, 11, 11, 11, 11 | 8, 10, 11, 12, 12, 12 (one patient leaves in Mar; two new start) |
+| H029 TRx | 0, 1, 1, 1, 2, **0** | 0, 1, 1, 1, 2, 1 |
+| H034 TRx (6 new Mar–May) | 0, 0, 3, 3, 3, 3 | 0, 0, 3, 4, 5, 5 |
+| H028 practice cartons vs doctor's TRx | fewer in 4 of 6 months | more in every month |
+| H017 practice cartons vs doctor's TRx | fewer in 4 of 6 months | more in 4 of 6 months |

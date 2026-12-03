@@ -346,8 +346,10 @@ never regenerated for it. It is linked to the notes only by `hcp_id` and `site_i
 (`--no-brand` to skip): notes first, then `data/pilot/brand/brand-<run_id>/` from that run's notes, with
 the same backend (mock → free rules; claude-code → subscription; api → budget-controlled stage
 `brand_anchors`). For notes that already exist: `python scripts/generate_brand.py --set <name>
---backend claude-code [--notes <dir> ...]`. The current set, `brand_v2`, covers every HCP in
-`approved_v2`, `smoke-1` and `gen-v5-1` (anchors by Claude Opus 5.5 via the subscription, free).
+--backend claude-code [--notes <dir> ...]`. The current set, `brand_v3` (2026-12-02; brand_v2 archived), covers every HCP in
+`approved_v2`, `smoke-1` and `gen-v5-1`. Its anchors are brand_v2's (Claude Opus 5.5 via the subscription,
+free) with 8 quotes updated by hand after the review edits; rebuild it with `--set brand_v3 --stage build`
+(a full run would re-extract anchors). The build fails if any saved anchor no longer quotes the notes.
 
 **Step 0, research.** The `researcher` subagent answers: what brand data a rep sees, definitions,
 frequency, lag, specialty-pharmacy limits, account orders, claims/hub limits. Findings are dated and

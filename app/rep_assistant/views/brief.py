@@ -95,7 +95,9 @@ if trend.points:
     st.caption(
         f"Data as of {trend.as_of_month} (published {common.fmt_day(trend.published_at)}; monthly, "
         "about 2 weeks' lag). Total prescriptions for this prescriber, "
-        f"{trend.source_label}. Context only: never used to order your follow-ups."
+        f"{trend.source_label}. Context only: never used to order your follow-ups. "
+        "Read it as a trend: small monthly counts are noisy. Don't quote these numbers to the HCP, and "
+        "don't read a patient event (a stop, a side effect, a coverage outcome) into a change (A9)."
     )
 else:
     st.caption("No prescription data published for this prescriber as of this date.")

@@ -33,7 +33,7 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 - Apps (SPEC v1.12, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Command Center** (back office: insights,
   leadership, safety queue, AI ops). Never put the two in one app (professor, Nov 2026). Dollar view required (A10).
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
-- Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v2 --backend claude-code` · rules in `config/brand_rules.yaml`, research in `research/brand_data/`
+- Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v3 --stage build` (current set; `--backend claude-code` re-extracts anchors) · rules in `config/brand_rules.yaml`, research in `research/brand_data/`
 - Paid API scripts live in `scripts/` and always require approval. `--backend api` is budget-controlled (docs/BUDGET.md):
   estimate first with `python scripts/budget.py estimate ...`, check `python scripts/budget.py status`; never raise limits in
   `config/budget.yaml` or reconcile uncertain spend without the project owner's explicit approval.

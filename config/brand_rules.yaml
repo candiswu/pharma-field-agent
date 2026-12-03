@@ -3,7 +3,7 @@
 # or the assumption it rests on (docs/ASSUMPTIONS.md). Research summary: research/brand_data/BRAND_DATA_RESEARCH.md.
 # Change a rule here (with a source or an A#), never inside the code.
 
-version: 1
+version: 2   # brand_v3 (2026-12-02): professor's review (S059), A13 revised
 seed: 20261123
 months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]
 
@@ -43,6 +43,9 @@ measures:
     only_if: in_office_dispensing
 
 # Each prescription in this model is one 28-day cycle (one carton). A13.
+# Adjuvant doses only (400 mg and the reduced 200 mg). Real counts also include metastatic use (600 mg pack),
+# which pharmacy data cannot separate (professor, S059); this synthetic data LEAVES METASTATIC USE OUT on purpose
+# (team decision 2026-12-02, Kira), and the MANIFEST says so.
 ndc_by_dose:
   400mg: {ndc: "0078-0867-42", tablets: 42}     # S024: eBC dose, 2 x 200 mg
   200mg: {ndc: "0078-0860-01", tablets: 21}     # S024: reduced dose
@@ -52,15 +55,27 @@ ndc_by_dose:
 #   sales (S033, low confidence; compliance to confirm); patient-level starts or PA status; an adjuvant vs
 #   metastatic split (pharmacy data has no diagnosis); dollars; market share, deciles or competitor volume;
 #   daily data; zero-filled missing months. Publications (D) are a separate future dataset.
+#   A CDK4/6 class total per prescriber (professor, S059: reps usually see Kisqali beside the competing
+#   products) is future work (team decision 2026-12-02).
 
 # --- Simple behaviour assumptions (A13). Kept deliberately small and visible.
 behaviour:
-  monthly_stop_rate: 0.08          # share of patients on therapy who stop in a month
+  # Stopping is front-loaded and falls with time on therapy (professor, S059: a flat 8%/month would stop ~60%
+  # in year 1 of a 3-year course; side-effect stops cluster in the first months; about 1 in 5 NATALEE
+  # patients stopped for side effects, CHECK against the label). Monthly chance that a patient stops, by
+  # completed months on therapy. Gives ~11% stopped by month 3, ~18% by month 6, ~23% by month 12. A13.
+  stop_rate_by_months_on_therapy:
+    - {from: 0, rate: 0.04}
+    - {from: 3, rate: 0.025}
+    - {from: 6, rate: 0.01}
+  starting_patients_months_on_therapy: [1, 12]  # patients already on therapy in January: months so far
   renewal_every_months: 4          # an existing patient gets a new script (renewal) about every 4 months
-  dose_reduced_share: 0.15         # share of fills at the reduced 200 mg dose
-  in_office_dispensing_share: 0.35 # share of practices with their own pharmacy (S029, S030; A13)
-  in_house_fill_share: [0.6, 0.9]  # of a dispensing practice's prescriptions, share filled in-house
-  other_prescriber_fills: [0, 4]   # monthly fills at the practice from prescribers we don't follow
+  dose_reduced_share: 0.15         # share of fills at the reduced 200 mg dose (professor: fine)
+  in_office_dispensing_share: 0.35 # share of practices with their own pharmacy (S029, S030; A13); exactly
+                                   # round(share x practices) practices are picked, so the data matches
+  in_house_fill_share: [0.7, 0.95] # of a dispensing practice's own prescriptions, share filled in-house
+  other_prescriber_fills: [1, 6]   # monthly fills at the practice from colleagues we don't follow, so the
+                                   # practice's cartons usually exceed one doctor's prescriptions (S059)
 
 # Prescribing patterns: new-to-brand patients per month (Jan -> Jun) and patients already on therapy in Jan.
 patterns:
@@ -79,6 +94,11 @@ alignment:
     patient_on_therapy_event: "total prescriptions >= 1 in that month, and the prescriber is reported"
     mainly_uses_other_therapy: "pattern is occasional or new_writer (at most 1 new-to-brand patient a month)"
     not_yet_convinced: "pattern is occasional, new_writer or rising"
+    patient_stopped_or_paused: >-
+      a stated patient_on_therapy_event whose quote matches `stop_words` (treatment stopped or paused): that
+      patient has no fill the next month, i.e. TRx next month minus new patients <= TRx that month minus 1
+      (professor, S059: H017's TRx kept rising after a pause)
+  stop_words: "(?i)\\b(stopped|stopping|paused|pausing|discontinued|held)\\b"
   soft:   # preferred when possible; aggregate data never confirms what happened to one patient
     patient_about_to_start: "a new-to-brand patient in that month or the next two"
     coverage_obtained: "a new-to-brand patient in that month or the next"
