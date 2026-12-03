@@ -1,0 +1,39 @@
+# PFNA visual identity, shared by both apps (Rep Assistant and Command Center).
+# Calm, neutral and formal: warm paper background, ink text, one evergreen accent.
+# Deliberately no blue/orange or purple/pink, so nothing reads as Novartis or Kisqali branding.
+# Streamlit reads this file from the working directory (repo root locally and on Streamlit Cloud).
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1F6B5A"
+backgroundColor = "#FBFAF8"
+secondaryBackgroundColor = "#F2F1ED"
+textColor = "#1E2124"
+linkColor = "#1F6B5A"
+borderColor = "#E4E1DA"
+dataframeBorderColor = "#ECE9E3"
+dataframeHeaderBackgroundColor = "#F5F4F0"
+showWidgetBorder = true
+font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif"
+codeFont = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+headingFontWeights = [650, 600, 600, 600, 600, 600]
+headingFontSizes = ["1.75rem", "1.3rem", "1.1rem", "1rem", "0.95rem", "0.9rem"]
+baseFontSize = 15
+baseRadius = "8px"
+buttonRadius = "8px"
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 600
+redColor = "#B3261E"
+greenColor = "#1F6B5A"
+blueColor = "#46637A"
+blueBackgroundColor = "#EEF2F4"
+blueTextColor = "#2F4A5E"
+chartCategoricalColors = ["#1F6B5A", "#C8833A", "#5B6B7A", "#9A5B4F", "#7C8F5A", "#A89F91"]
+
+[theme.sidebar]
+backgroundColor = "#F4F3EF"
+secondaryBackgroundColor = "#ECEAE4"

@@ -10,9 +10,11 @@ import hashlib
 import hmac
 from datetime import date, datetime, time
 
+import pfna_ui as ui
 import streamlit as st
 
 from pfna import followups as fu
+from pfna.brand import load_brand
 from pfna.context import load_context
 
 FOOTER = (
@@ -104,17 +106,17 @@ def check_login(username: str, password: str) -> dict | None:
 
 
 def login_form() -> None:
-    st.title("Rep Assistant")
-    st.write("Your follow-ups and visit prep, from your own notes. Only you see your call plan.")
+    ui.brand_mark("Rep Assistant")
+    ui.header("Sign in", "Your follow-ups and visit prep, from your own notes. Only you see your call plan.")
     if not _users():
         st.warning(
             "No demo users are configured. Copy `.streamlit/secrets.toml.example` to "
             "`.streamlit/secrets.toml` (never commit that file) and restart the app."
         )
-    with st.form("login"):
+    with st.form("login", border=True):
         username = st.text_input("Username")
         password = st.text_input("Password", type="password")
-        if st.form_submit_button("Sign in", type="primary"):
+        if st.form_submit_button("Sign in", type="primary", width="stretch"):
             user = check_login(username, password)
             if user:
                 st.session_state["user"] = user
@@ -144,7 +146,8 @@ def sidebar() -> None:
     user = current_user()
     _, plan, _ = data()
     with st.sidebar:
-        st.markdown(f"**{user['display_name']}**  \nRep ID {user['rep_id']}")
+        ui.brand_mark("Rep Assistant")
+        st.markdown(f"**{esc(user['display_name'])}**  \nRep ID {user['rep_id']}")
         st.date_input(
             "Today (demo clock)",
             value=DEMO_DEFAULT_DAY,
@@ -155,9 +158,13 @@ def sidebar() -> None:
             "known by 8:00 that morning.",
         )
         st.caption(f"Your {plan.source}.")
-        if st.button("Sign out"):
+        if st.button("Sign out", icon=":material/logout:"):
             st.session_state.clear()
             st.rerun()
+
+
+def first_name() -> str:
+    return current_user()["display_name"].split(" ")[0]
 
 
 # ------------------------------------------------------------------ rendering helpers
@@ -231,23 +238,100 @@ def safety_unavailable(where: str) -> None:
     )
 
 
-def pick_hcp(label: str = "HCP") -> str | None:
-    """HCP selector limited to the signed-in rep's call plan."""
+@st.cache_data(show_spinner=False)
+def _open_counts(rep_id: str, day: date) -> dict[str, int]:
+    """Documented open items per HCP on the rep's plan (same rules as Today). No Rx, no value."""
+    ds, runs, _ = _base()
+    plan = _plan(day)
+    now = datetime.combine(day, DAY_START)
+    return {
+        r.hcp_id: len(r.items) for r in fu.todays_followups(rep_id, now, ds, plan, runs)
+    }
+
+
+def open_counts() -> dict[str, int]:
+    return _open_counts(current_user()["rep_id"], decision_at().date())
+
+
+def hcp_order(hcp_ids: list[str], counts: dict[str, int], names: dict[str, str]) -> list[str]:
+    """R7: doctors with documented open items first, in Today's order (safety, then office
+    requests, then oldest), then everyone else by name.
+
+    Takes only the open-item counts (ordered as Today lists them) and names: prescribing data
+    can't change the order.
+    """
+    rank = {h: i for i, h in enumerate(counts)}
+    return sorted(
+        hcp_ids, key=lambda h: (counts.get(h, 0) == 0, rank.get(h, 0), names.get(h, h))
+    )
+
+
+def hcp_label(hcp_id: str, counts: dict[str, int]) -> str:
     ds, _, _ = data()
-    options = my_hcps()
+    h = ds.hcps[hcp_id]
+    n = counts.get(hcp_id, 0)
+    return f"{h['hcp_name']} · {h['site_name']}" + (f" · {n} open" if n else "")
+
+
+def pick_hcp(label: str = "Doctor") -> str | None:
+    """Doctor selector limited to the signed-in rep's call plan; open items first (R7)."""
+    ds, _, _ = data()
+    counts = open_counts()
+    names = {h: ds.hcps[h]["hcp_name"] for h in my_hcps() if h in ds.hcps}
+    options = hcp_order(list(names), counts, names)
     if not options:
-        st.info("No HCPs are on your call plan.")
+        st.info("No doctors with notes are on your call plan.")
         return None
     current = st.session_state.get("hcp_id")
     idx = options.index(current) if current in options else 0
     hcp_id = st.selectbox(
-        label,
-        options,
-        index=idx,
-        format_func=lambda h: f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}",
+        label, options, index=idx, format_func=lambda h: hcp_label(h, counts)
     )
     st.session_state["hcp_id"] = hcp_id
     return hcp_id
+
+
+# ------------------------------------------------------------------ demo stores (session only)
+
+TODO_STATES = ["Done", "Handed off", "Waiting"]
+TODO_TONE = {"Done": "green", "Handed off": "gray", "Waiting": "amber"}
+
+
+def todo_key(item: fu.OpenItem) -> str:
+    """Stable key for one open item: doctor, when it opened, and what it says."""
+    digest = hashlib.sha1(f"{item.hcp_id}|{item.opened_at:%Y%m%d%H%M}|{item.reason}".encode())
+    return digest.hexdigest()[:12]
+
+
+def todo_marks() -> dict[str, str]:
+    """R2 demo store: what the rep marked this session. Never written to disk or to `data/`.
+
+    In a real deployment a mark would write a follow-up log entry in the CRM.
+    """
+    return st.session_state.setdefault("todo_marks", {})
+
+
+def feedback(key: str, what: str) -> None:
+    """X2: a thumbs control on a result. Session-only demo store (would feed the Quality page)."""
+    store = st.session_state.setdefault("feedback", {})
+    c1, c2 = st.columns([1, 3], vertical_alignment="center")
+    with c1:
+        val = st.feedback("thumbs", key=f"fb-{key}")
+    if val is not None:
+        store[key] = {"what": what, "useful": bool(val)}
+        c2.caption("Thanks: noted for this demo session." if val else "Thanks: flagged for review.")
+    else:
+        c2.caption(f"Was this {what} useful?")
+
+
+def how_it_works(lines: list[str]) -> None:
+    """R3: the one place per page for the fine print."""
+    with st.expander("How this works", icon=":material/info:"):
+        st.markdown("\n".join(f"- {line}" for line in lines))
+
+
+def product() -> str:
+    return load_brand().product
 
 
 def footer() -> None:
