@@ -2,7 +2,7 @@ from datetime import datetime, time
 
 import pandas as pd
 import streamlit as st
-from cc_common import footer, page_setup, require
+from cc_common import footer, how_it_works, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
@@ -11,6 +11,7 @@ from cc_data import (
     dollar_defaults,
     followthrough,
     goal_gap,
+    hcp_names,
     revenue_at_risk,
     rx_as_of,
     territory_of,
@@ -20,8 +21,8 @@ from pfna.insights import latest_run, load_run
 
 page_setup(
     "Field leadership",
-    "District and regional managers see where open access issues sit next to prescriber volume, "
-    "and decide where to send access support (field reimbursement managers) first.",
+    "District and regional managers: where open access issues sit, and where to send access support first.",
+    section="Commercial",
 )
 require("field_leadership")
 
@@ -32,14 +33,8 @@ if run_dir is None:
     st.stop()
 run = load_run(run_dir)
 
-st.caption(
-    "No note text and no rep names here. Access issues come from the insights run; status comes "
-    "only from records (follow-up events, or a later note where the office states the status). "
-    "Missing records stay unknown."
-)
-
-as_of_date = st.date_input(
-    "Decision date (data as of)", value=datetime(2026, 6, 30).date(),
+as_of_date = st.columns([1, 3])[0].date_input(
+    "Data as of", value=datetime(2026, 6, 30).date(),
     min_value=datetime(2026, 1, 1).date(), max_value=datetime(2026, 7, 31).date(),
 )  # fmt: skip
 as_of = datetime.combine(as_of_date, time(23, 59))
@@ -47,35 +42,10 @@ as_of = datetime.combine(as_of_date, time(23, 59))
 terr = territory_of(as_of)
 issues = access_issues(run, as_of=as_of, territories=terr)
 rx, rx_month = rx_as_of(as_of)
-st.caption(
-    f"Rx data (synthetic brand_v2) as of {as_of_date}: latest available month "
-    f"**{rx_month or 'none yet'}** (about 14 days' lag, A13)."
-)
-
-# ---- assumptions (A10) ----
+# ---- dollar assumptions (A10): fixed values, range stated (L1) ----
 d = dollar_defaults()
-st.subheader("Revenue at risk (ESTIMATE)")
-a, b = st.columns(2)
-abandon = a.slider(
-    "Chance a patient with an unresolved access issue never starts",
-    float(d["abandon_rate_low"]), float(d["abandon_rate_high"]), float(d["abandon_rate"]), 0.01,
-    help=d["abandon_source"],
-)  # fmt: skip
-value = b.number_input(
-    "Value per patient who starts (USD, A10)", 10000, 600000, int(d["value_per_patient_usd"]),
-    step=10000, help=d["value_source"],
-)  # fmt: skip
-st.code(
-    "revenue at risk = open access issues × chance patient never starts × value per patient\n"
-    f"                = open issues × {abandon:.0%} × ${value:,.0f}",
-    language=None,
-)
-st.caption(
-    "Estimate, not a finding (A10). Abandonment default 18% (range 10–49%) is from Doshi et al. "
-    "JCO 2018 as summarised in docs/dashboard/CALCULATIONS.md (all oral cancer drugs, not yet "
-    "registered). Rx volume is shown beside the estimate to prioritise, not multiplied in: one "
-    "access issue is about one patient start, so multiplying by volume would double count."
-)
+abandon = float(d["abandon_rate"])
+value = float(d["value_per_patient_usd"])
 
 df = pd.DataFrame([i.__dict__ for i in issues])
 if df.empty:
@@ -87,11 +57,20 @@ df["status_label"] = df["status"].map(STATUS_LABELS)
 df["nbrx_latest"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("nbrx_latest"))
 df["trx_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("trx_3m"))
 
-c1, c2, c3 = st.columns(3)
 n_open = int(df.open.sum())
-c1.metric("Access issues raised", len(df))
-c2.metric("Open or unknown", n_open)
-c3.metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}")
+with ui.card("fl-kpis"):
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Access issues raised", len(df))
+    c2.metric("Open or unknown", n_open)
+    c3.metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}")
+    st.caption(
+        f"Estimate (A10) = open issues × {abandon:.0%} chance a patient never starts × "
+        f"${value:,.0f} per patient who starts. Abandonment range "
+        f"{float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%}: at those ends the "
+        f"estimate is ${revenue_at_risk(n_open, float(d['abandon_rate_low']), value):,.0f}–"
+        f"${revenue_at_risk(n_open, float(d['abandon_rate_high']), value):,.0f}. "
+        f"Rx data through {rx_month or 'none yet'} (about 14 days' lag, A13)."
+    )
 
 st.subheader("Goal gap and access issues by territory")
 gg = pd.DataFrame(goal_gap(as_of))
@@ -129,45 +108,67 @@ by_t["trx_3_months"] = by_t["territory"].map(trx_t)
 by_t["revenue_at_risk_estimate"] = by_t["open_or_unknown"].map(
     lambda n: revenue_at_risk(int(n), abandon, value)
 )
-cols = [c for c in ["territory_id", "territory", "goal", "actual", "gap", "access_issues",
-                    "open_or_unknown", "revenue_at_risk_estimate", "trx_3_months"]
-        if c in by_t.columns]  # fmt: skip
+TERR_LABELS = {
+    "territory_id": "ID",
+    "territory": "Territory",
+    "goal": "Goal",
+    "actual": "Actual",
+    "gap": "Gap",
+    "access_issues": "Access issues",
+    "open_or_unknown": "Open / unknown",
+    "revenue_at_risk_estimate": "Revenue at risk (est.)",
+    "trx_3_months": "TRx, last 3 months",
+}
+cols = [c for c in TERR_LABELS if c in by_t.columns]
+by_t["revenue_at_risk_estimate"] = by_t["revenue_at_risk_estimate"].map(lambda v: f"${v:,.0f}")
 st.dataframe(
-    by_t.sort_values("territory_id" if "territory_id" in by_t.columns else "territory")[cols],
-    hide_index=True, width="stretch",
-    column_config={"revenue_at_risk_estimate": st.column_config.NumberColumn(format="$%d")},
-)  # fmt: skip
-st.caption(
-    "Listed by territory ID, not ranked. Goals are fictional: the brand forecast split across "
-    "territories by a market-potential index (data spine, PROPOSED T7/T8). Actual = synthetic "
-    "brand_v2 NBRx for HCPs aligned to the territory. Revenue at risk is the ESTIMATE above per "
-    "territory; it is shown next to the gap, not subtracted from it, because an open access issue "
-    "is a start at stake, not a start lost. Territory = data-spine alignment (ctx_v1). Each "
-    "territory has one rep in this pilot, so this table is a manager view only, never shown to reps."
+    by_t.sort_values("territory_id" if "territory_id" in by_t.columns else "territory")[
+        cols
+    ].rename(columns=TERR_LABELS),
+    hide_index=True,
+    width="stretch",
 )
+st.caption("Listed by territory ID, not ranked. Gap = actual − goal; negative is below goal.")
 with st.expander("Goal vs actual by month"):
     if not gg.empty:
         st.dataframe(
-            gg[["territory", "cycle", "month", "goal", "actual", "gap"]],
+            gg[["territory", "cycle", "month", "goal", "actual", "gap"]].rename(
+                columns=str.capitalize
+            ),
             hide_index=True,
             width="stretch",
         )
         st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
-st.subheader("Open access issues by prescriber volume")
-st.caption("Sorted by 3-month TRx so the highest-volume prescribers with an open issue come first.")
-show = df[df.open].sort_values("trx_3m", ascending=False)[
-    ["hcp_id", "territory", "raised_at", "topic", "status_label", "status_source", "nbrx_latest",
-     "trx_3m"]
-]  # fmt: skip
-show["topic"] = show["topic"].str.replace("_", " ")
-st.dataframe(show, hide_index=True, width="stretch")
+# ---- where to send access support first (L2: names, practice, topic, days open) ----
+st.subheader("Open access issues")
+st.caption(
+    "Highest-volume prescribers first, so access support goes where most starts are at stake."
+)
+names = hcp_names()
+df["Doctor"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("hcp_name", h or "site-level"))
+df["Practice"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("site_name", ""))
+df["Topic"] = df["topic"].str.replace("_", " ").str.capitalize()
+df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
+df["Status"] = df["status_label"]
+df["Status from"] = df["status_source"]
+df["NBRx (latest month)"] = df["nbrx_latest"]
+df["TRx (3 months)"] = df["trx_3m"]
+df["Territory"] = df["territory"]
+df["Raised"] = df["raised_at"].dt.date
+open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from",
+             "NBRx (latest month)", "TRx (3 months)"]  # fmt: skip
+st.dataframe(
+    df[df.open].sort_values("trx_3m", ascending=False)[open_cols],
+    hide_index=True,
+    width="stretch",
+)
 with st.expander("All issues, including resolved"):
     st.dataframe(
-        df[["hcp_id", "territory", "raised_at", "topic", "status_label", "status_source",
-            "status_at"]],
+        df[["Doctor", "Practice", "Territory", "Raised", "Topic", "Status", "Status from"]],
         hide_index=True,
-    )  # fmt: skip
+        width="stretch",
+    )
 
 st.subheader("Follow-through time")
 ft = pd.DataFrame(followthrough(territories=terr))
@@ -178,13 +179,50 @@ else:
         ft.groupby(["territory", "kind"])["days"]
         .agg(["count", "median", "max"])
         .reset_index()
-        .rename(columns={"count": "notes", "median": "median_days", "max": "max_days"})
+        .rename(
+            columns={
+                "territory": "Territory",
+                "kind": "Follow-up",
+                "count": "Notes",
+                "median": "Median days",
+                "max": "Longest (days)",
+            }
+        )
     )
-    st.dataframe(summ, hide_index=True, width="stretch")
+    st.dataframe(
+        summ.round(2),
+        hide_index=True,
+        width="stretch",
+        column_config={
+            "Median days": st.column_config.NumberColumn(format="%.2f"),
+            "Longest (days)": st.column_config.NumberColumn(format="%.2f"),
+        },
+    )
     st.caption(
-        "Days from the note being saved to the first follow-up the rep recorded for it "
-        "(hand-off to access or medical information, or a safety forward). By territory, never "
-        "by rep (R2: no rep ranking on screen). Notes with no follow-up event are not counted "
-        "here; they appear above as 'No follow-up logged (unknown)'."
+        "Days from a note to the rep's first recorded follow-up. By territory, never by rep."
     )
+
+how_it_works(
+    [
+        "No note text and no rep names on this page. Access issues come from the insights run; "
+        "status comes only from records (follow-up events, or a later note where the office "
+        "states the status). Missing records stay unknown.",
+        "**Revenue at risk is an estimate, not a finding (A10).** Abandonment default "
+        f"{abandon:.0%} (range {float(d['abandon_rate_low']):.0%}–"
+        f"{float(d['abandon_rate_high']):.0%}): {d['abandon_source']}. Value per patient: "
+        f"{d['value_source']}. Rx volume is shown beside the estimate to prioritise, not "
+        "multiplied in: one access issue is about one patient start, so multiplying by volume "
+        "would double count.",
+        "Revenue at risk is shown next to the goal gap, not subtracted from it: an open access "
+        "issue is a start at stake, not a start lost.",
+        "Goals are fictional: the brand forecast split across territories by a market-potential "
+        "index (data spine, PROPOSED T7/T8). Actual = synthetic brand_v2 NBRx for doctors aligned "
+        "to the territory (ctx_v1 alignment).",
+        "Each territory has one rep in this pilot, so the territory table is a manager view only, "
+        "never shown to reps.",
+        "Follow-through counts hand-offs to access or medical information and safety forwards. "
+        "Notes with no follow-up event are not counted there; they appear as 'No follow-up "
+        "logged (unknown)' in the issue status.",
+    ]
+)
 footer()

@@ -14,8 +14,11 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
+for _p in (ROOT / "src", ROOT / "app"):  # the engine, and the shared UI layer (pfna_ui)
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+import pfna_ui as ui  # noqa: E402
 
 FOOTER = (
     "Student prototype. Fictional HCPs, practices and data. Not affiliated with or endorsed by "
@@ -68,6 +71,12 @@ def current_role() -> str | None:
 
 
 def login_form() -> None:
+    ui.brand_mark("Command Center")
+    ui.header(
+        "Sign in",
+        "Back office for brand, field leadership, drug safety and AI operations. "
+        "Field reps use the separate Rep Assistant and cannot sign in here.",
+    )
     if not _users():
         st.warning(
             "No demo users configured. Add the sections from "
@@ -78,7 +87,7 @@ def login_form() -> None:
     with st.form("login"):
         username = st.text_input("Username")
         password = st.text_input("Password", type="password")
-        if st.form_submit_button("Sign in"):
+        if st.form_submit_button("Sign in", type="primary", width="stretch"):
             role = check_login(username, password)
             if role:
                 st.session_state["cc_role"] = role
@@ -92,8 +101,8 @@ def sidebar_user() -> None:
     role = current_role()
     with st.sidebar:
         if role:
-            st.caption(f"Signed in as **{st.session_state.get('cc_user')}** · {ROLES[role]}")
-            if st.button("Sign out"):
+            st.caption(f"Signed in as **{st.session_state.get('cc_user')}**  \n{ROLES[role]}")
+            if st.button("Sign out", icon=":material/logout:"):
                 for k in ("cc_role", "cc_user"):
                     st.session_state.pop(k, None)
                 st.rerun()
@@ -101,11 +110,22 @@ def sidebar_user() -> None:
             st.caption("Not signed in")
 
 
-def page_setup(title: str, who_and_decision: str) -> None:
+def page_setup(title: str, who_and_decision: str, section: str | None = None) -> None:
+    """Header for every page: small section label, title, and one line on who it is for."""
     st.set_page_config(page_title=f"{title} · PFNA Command Center", layout="wide")
+    ui.style()
     sidebar_user()
-    st.title(title)
-    st.markdown(f"**Who uses this and what decision it changes:** {who_and_decision}")
+    ui.header(title, who_and_decision, eyebrow=section)
+
+
+def note(text: str) -> None:
+    """One short muted line under a section (R3: detail goes into 'How this works')."""
+    st.caption(text)
+
+
+def how_it_works(lines: list[str]) -> None:
+    with st.expander("How this works", icon=":material/info:"):
+        st.markdown("\n".join(f"- {line}" for line in lines))
 
 
 def require(page_key: str) -> str:

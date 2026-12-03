@@ -26,7 +26,11 @@ n_left = sum(1 for i in todos if common.todo_key(i) not in marks)
 ui.header(
     "Today",
     f"Good morning, {user['display_name']} · "
-    + (f"{len(rows)} doctor{'s' if len(rows) != 1 else ''} with open items" if rows else "all clear"),
+    + (
+        f"{len(rows)} doctor{'s' if len(rows) != 1 else ''} with open items"
+        if rows
+        else "all clear"
+    ),
     eyebrow=f"{now:%A}, {common.fmt_day(now)}",
 )
 
@@ -42,6 +46,16 @@ if rows:
 else:
     st.success("No documented open items for the doctors on your call plan as of this morning.")
     st.caption("No open item is documented; that doesn't prove nothing is pending.")
+
+
+def _set_mark(key: str) -> None:
+    """Runs only when the rep taps a mark, before the page re-renders (R2, session only)."""
+    picked = st.session_state.get(f"mark-{key}")
+    if picked:
+        marks[key] = picked
+    else:
+        marks.pop(key, None)
+
 
 TONE = {
     fu.Urgency.safety: "red",
@@ -95,19 +109,15 @@ for row in rows:
                 body = common.esc(item.reason)
                 st.markdown(f"~~{body}~~" if mark == "Done" else body)
             with ctl:
-                picked = st.segmented_control(
+                st.segmented_control(
                     "Mark",
                     common.TODO_STATES,
                     default=mark,
                     key=f"mark-{key}",
                     label_visibility="collapsed",
+                    on_change=_set_mark,
+                    args=(key,),
                 )
-                if picked != mark:
-                    if picked:
-                        marks[key] = picked
-                    else:
-                        marks.pop(key, None)
-                    st.rerun()
             src = "saved brief" if item.source == "saved_brief" else "rule-based"
             with st.expander(f"Why ({src})"):
                 if item.uncertainty:
