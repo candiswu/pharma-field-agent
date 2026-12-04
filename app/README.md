@@ -47,7 +47,7 @@ Run each in its own terminal, from the repo root:
 | Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory, own call plan only |
 | Command Center | `brand_demo` | `change-me-brand` | Brand insights, Lineage, About |
 | Command Center | `leader_demo` | `change-me-leader` | Field leadership, Lineage, About |
-| Command Center | `safety_demo` | `change-me-safety` | Drug-safety queue, Lineage, About |
+| Command Center | `safety_demo` | `change-me-safety` | Safety queue, Data lineage, About |
 | Command Center | `ops_demo` | `change-me-ops` | AI operations, Quality, Lineage, About |
 | Command Center | `admin_demo` | `change-me-admin` | Every Command Center page (demo only) |
 
@@ -60,15 +60,16 @@ the metrics the business case says a pharma org already tracks (`docs/BUSINESS_C
 
 ### Rep Assistant
 
-The sidebar has a **demo clock** (Jan 1 – Jun 30, 2026; default May 15). The app shows only what the rep could
+Pages are in the top bar (one tap on a phone); the sidebar holds only the account and the **demo clock**
+(Jan 1 – Jun 30, 2026; default May 15). The app shows only what the rep could
 have known at 8:00 that morning: notes, follow-ups, call plan, goals, payer policies and Rx data are all filtered by
 when they became available ("no future leakage").
 
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
-| **Today's follow-ups** | The rep | Who to contact first today: drug-safety items, then unanswered office requests or own promises, then items waiting on another team. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
-| **Pre-call brief** | The rep, before a visit | What to bring and ask: recap, open items with evidence and speaker, ≤ 3 objectives, a separate safety box, Rx trend with its "data as of" date, and the **payer PA requirements in the HCP's region** (plan-level only, never a patient's coverage) | Rep time on pre-call planning; open requests left without follow-up |
-| **After-call results** | The rep, after a visit | Which next steps to take from their latest notes, each with who handles it, plus a separate safety result | Time to resolve access issues (days from note to routed action); field AE report completeness |
+| **Today** | The rep | Who to contact first today: a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting (demo: this session only). Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
+| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, ≤ 3 objectives, open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
+| **Log a call** | The rep, after a visit | Note in, next steps and a separate safety check out. Demo: pick one of your saved notes and see its saved result (no live model call) | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |
 
 ### Command Center
@@ -77,18 +78,18 @@ when they became available ("no future leakage").
 |---|---|---|---|
 | **Brand insights** | Brand team, insights & analytics | Which access problems, education needs and objections to act on. Theme counts only, shown only when a group has ≥ 5 notes from ≥ 3 reps (A14); a labeled demo threshold exists because the pilot has 2 reps | Brand decisions informed by field voice (time from field theme to brand action) |
 | **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk (ESTIMATE, A10)**. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
-| **Drug-safety queue** | Drug safety intake (simulated) | Whether a field-sourced report is complete and on time; incomplete AI results are queued for manual review | Field AE report completeness and timeliness |
-| **AI operations** | Commercial ops, IT, data science | Whether to scale, to how many reps, at what cost | Cost to serve the field with AI |
-| **Quality** | AI operations, compliance | Whether a prompt or model version may become the default: dev and held-out pass rates per prompt version, rule-based baseline (not scored yet), safety-screen recall/precision, and the eval-gate result | Field AE report completeness (safety recall on held-out, zero misses is the bar); open-item recall vs a rule-based baseline |
+| **Safety queue** | Drug safety intake (simulated) | What to work first: a worklist sorted by the 1-business-day target (A4), with a countdown and the missing case elements per report. Lists everything either independent check sends to review, and incomplete runs for manual review | Field AE report completeness and timeliness |
+| **Cost and scale** (AI operations) | Commercial ops, IT, data science | Whether to scale, to how many reps, at what cost | Cost to serve the field with AI |
+| **Quality** | AI operations, compliance | Whether a prompt or model version may become the default: dev and held-out pass rates per prompt version, rule-based baseline (not scored yet), safety-screen recall/precision, and the eval-gate result; the per-note comparison of the two safety checks | Field AE report completeness (safety recall on held-out, zero misses is the bar); open-item recall vs a rule-based baseline |
 | **Lineage** | Everyone internal, auditors | Whether to trust a number: dataset → rule → cited source (title, date, limitations), with rules that rest on **PROPOSED** or still-open assumptions flagged | None of its own: it makes every other number auditable |
 | **About** | Everyone internal | Who may see what, and why | — |
 
 ## 5. Suggested 4-minute demo path
 
-1. Rep Assistant as `rep2` → Today's follow-ups → open the top HCP's **Pre-call brief** (safety box first, evidence
-   with speaker, payer PA table) → **My territory**.
-2. Sign out, sign in as `rep1`: a completely different list; rep 2's HCPs are not selectable anywhere.
-3. Command Center as `admin_demo` → **Drug-safety queue** → **Field leadership** (goal gap and revenue at risk by
+1. Rep Assistant as `rep1` → **Today** (red safety banner for Dr. Kowalski; mark a to-do Done) → **Visit prep**
+   (safety first, 3 objectives, open items) → **Log a call** (pick a note, Get next steps) → **My territory**.
+2. Sign out, sign in as `rep2`: a completely different list; rep 1's HCPs are not selectable anywhere.
+3. Command Center as `admin_demo` → **Overview** → **Safety queue** → **Field leadership** (goal gap and revenue at risk by
    territory) → **Quality** (held-out caveat, eval gate) → **Lineage** (open a rule, see its dated source).
 
 ## 6. Checks

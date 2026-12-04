@@ -17,9 +17,9 @@ from cc_data import (
 )
 
 page_setup(
-    "Lineage",
-    "Anyone who must trust a number (brand, leadership, compliance, auditors) checks which rule "
-    "produced the synthetic data behind it and which dated source, if any, that rule rests on.",
+    "Data lineage",
+    "Anyone who must trust a number: which rule built the synthetic data behind it and which dated source it rests on.",
+    section="Reference",
 )
 require("lineage")
 

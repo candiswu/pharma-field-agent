@@ -2,8 +2,9 @@ import streamlit as st
 from cc_common import footer, page_setup
 
 page_setup(
-    "About the Command Center",
-    "Anyone internal checks who may see what here and why, before trusting or sharing a number.",
+    "About and access",
+    "Who may see what in the Command Center, and why.",
+    section="Reference",
 )
 
 st.markdown(
@@ -25,7 +26,7 @@ app (professor's feedback, SPEC v1.12).
   to judge a report (A4). It shows no commercial actions or Rx data.
 
 **Numbers are honest about what they are.** Dollar figures are labeled estimates (A10) with
-adjustable assumptions and the formula on screen. Costs are cost-equivalents from real runs.
+fixed, sourced assumptions, their stated range and the formula on screen. Costs are cost-equivalents from real runs.
 Missing records stay unknown; failed model outputs are kept as *incomplete*, never as
 "no action" or "no safety concern".
 
@@ -35,11 +36,13 @@ Missing records stay unknown; failed model outputs are kept as *incomplete*, nev
 |---|---|
 | Brand insights | brand, admin |
 | Field leadership | field_leadership, admin |
-| Drug-safety queue | drug_safety, admin |
-| AI operations | ai_ops, admin |
+| Safety queue | drug_safety, admin |
+| Cost and scale (AI operations) | ai_ops, admin |
 | Quality | ai_ops, admin |
-| Lineage | every internal role |
-| About | everyone |
+| Data lineage | every internal role |
+| Overview, About | everyone |
+
+The sidebar lists only the pages your role may open; each page also checks the role itself.
 
 The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
 not production authentication.

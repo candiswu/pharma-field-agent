@@ -406,6 +406,91 @@ def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
 
 # ---------- drug-safety queue: second, independent screen (trust layer, A4) ----------
 
+
+def hcp_names(data_dir: Path = DATA) -> dict[str, dict]:
+    """hcp_id -> {hcp_name, site_name} for display (X1: names first, IDs secondary)."""
+    return {
+        r["hcp_id"]: {"hcp_name": r["hcp_name"], "site_name": r["site_name"]}
+        for r in _csv(data_dir / "hcps.csv")
+    }
+
+
+def safety_worklist(
+    runs: dict[str, dict],
+    screens: dict[str, dict] | None,
+    as_of: datetime,
+    data_dir: Path = DATA,
+) -> list[dict]:
+    """S1: the drug-safety intake worklist as of a date, most urgent first.
+
+    One row per thing a reviewer must look at:
+    - `flag`: a source record the main assistant flagged (deadline = end of the next business day
+      after the rep learned it, A4; a company convention, not regulation);
+    - `review`: a note that only the second, independent check sent to review (a person decides);
+    - `incomplete`: a run that failed validation (manual review; never "no concern").
+    A flag on an eval-only history (no follow-up log in the pilot data) is `no_log`: forwarding
+    unknown, never counted as missed.
+    Only records known by `as_of` are listed. Forwarding counts only if logged by `as_of`.
+    """
+    meta = notes_meta(data_dir)
+    queue = safety_queue(runs, data_dir)
+    out: list[dict] = []
+    flagged_keys: set[str] = set()
+    for i in queue:
+        if i["kind"] == "incomplete":
+            out.append({**i, "state": "incomplete", "due": None, "learned_at": None})
+            continue
+        flagged_keys.add(i["key"])
+        flagged_keys.update(rid for rid, _ in i["evidence"])
+        learned = i["occurred_at"] or i["flagged_at"]
+        if learned is None or learned > as_of:
+            continue
+        due = _next_business_day_end(learned)
+        fwd = i["forwarded_at"] if i["forwarded_at"] and i["forwarded_at"] <= as_of else None
+        if fwd:
+            state = "forwarded_on_time" if fwd <= due else "forwarded_late"
+        elif i["key"] not in meta:
+            # Eval-only history with no follow-up log in this data set: forwarding is unknown,
+            # not "missed" (missing history stays unknown).
+            state = "no_log"
+        else:
+            state = "overdue" if as_of > due else "due"
+        out.append({**i, "state": state, "due": due, "learned_at": learned, "forwarded_at": fwd})
+    for d in dual_check(runs, screens, data_dir):
+        if not d["needs_review"] or d["note_id"] in flagged_keys:
+            continue
+        if d["screen_split"] in TEST_BENCH_SPLITS:
+            continue
+        m = meta.get(d["note_id"], {})
+        learned = _dt(m.get("occurred_at")) or _dt(d.get("available_at"))
+        if learned is None or learned > as_of:
+            continue
+        out.append(
+            {
+                "key": d["note_id"],
+                "kind": "review",
+                "state": "review",
+                "result": d["decision"],
+                "hcp_id": d["hcp_id"],
+                "speaker_role": d["speaker_role"],
+                "learned_at": learned,
+                "due": _next_business_day_end(learned),
+                "evidence": [(d["note_id"], ex) for ex in dict.fromkeys(d["screen_excerpts"])],
+                "elements_missing": [],
+                "why": d["rules_reason"] or d["classifier_reason"] or "",
+                "main_flagged": d["main"] in FLAG_RESULTS,
+            }
+        )
+    rank = {"overdue": 0, "due": 1, "review": 2, "incomplete": 3, "no_log": 4}
+    rank |= {"forwarded_late": 5, "forwarded_on_time": 6}
+
+    def key(r: dict):
+        due = r.get("due") or datetime.max
+        return (rank[r["state"]], due, r["key"])
+
+    return sorted(out, key=key)
+
+
 SAFETY_SCREEN_RUNS = ROOT / "runs/safety_screen"
 FLAG_RESULTS = ("potential_safety_information", "unclear_review_needed")
 # Splits that are test benches, not field notes: scored on the Quality page, never queued.
