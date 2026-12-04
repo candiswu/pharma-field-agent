@@ -37,6 +37,8 @@ SETS = {
     "v1": APPROVED_RUNS,
     "v2": {**APPROVED_RUNS, "H011": "20261118-091800", "H012": "20261118-091800"},
 }
+# v3 = v2 + pilot_v5 (H015-H039), batch gen-v5-1 approved by Kira 2026-12-03.
+SETS["v3"] = {**SETS["v2"], **{f"H0{n}": "gen-v5-1" for n in range(15, 40)}}
 FILES = {"notes.csv": "note_id", "followup_events.csv": "event_id"}
 
 
