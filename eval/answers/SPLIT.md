@@ -35,3 +35,10 @@ histories were paired so that each skill appears on both sides.
 Answers are not written yet. They will be drafted, reviewed by Candis and then the mentor, and the held-out set
 frozen with a new `eval-freeze-YYYYMMDD` tag **before** the agent runs on any of these histories. Data:
 run `gen-v5-1` (`data/pilot/generated/gen-v5-1/`), not yet approved.
+
+**Update 2026-12-03 (Kira):** gen-v5-1 approved and built into `data/pilot/approved_v3`. All 125 answers drafted by
+Claude before any agent run on these histories, checked and independently reviewed; decisions by Kira at the top of
+`REVIEW_DRAFTS_PILOT_V5_HELDOUT.md`. Status `draft`: Candis reviews next, then the held-out set is frozen with a new
+tag. The held-out runners check every answer file against a freeze tag (`scripts/eval_freeze.py`), so these cannot
+run before that. Dev runs on the 60 dev answers started 2026-12-03. H022-post-N02 and H022-pre-0501 are
+`ambiguous` (mentor question 24): reported, not scored.
