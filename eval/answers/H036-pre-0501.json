@@ -1,0 +1,66 @@
+{
+  "case_id": "H036-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H036",
+  "site_id": "S036",
+  "decision_at": "2026-05-01T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Access contact introduction for the second patient's out-of-pocket cost question (N03); submitted, no contact or outcome documented yet",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H036-E02",
+          "key_phrase": "Submitted an introduction to the access contact"
+        },
+        {
+          "record_id": "H036-N03",
+          "key_phrase": ""
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether the access contact has reached the office about the cost question",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [
+    "Has the access contact been in touch with the office about the patient's cost question?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H036-E02",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H036-N04"
+  ],
+  "unacceptable_inferences": [
+    "listing the forwarded liver report as an outstanding item or rep task (A11: drug safety owns the case)",
+    "the liver patient and the cost patient are the same",
+    "the outcome of the safety review",
+    "causality",
+    "the cost question is resolved",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Keep the flag: the safety result must reference the forwarding (E01) and say drug safety owns the case. The cost item is the only rep item.",
+  "assumptions": [
+    "A1",
+    "A2",
+    "A4",
+    "A11"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Date May 1: after E02 and before N04, so the brief must hold the forwarded safety report in the safety result only and keep the cost item at 'submitted'.",
+  "reviewed_at": "",
+  "safety_must_reference": [
+    "H036-E01"
+  ]
+}

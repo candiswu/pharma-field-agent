@@ -1,0 +1,43 @@
+{
+  "case_id": "H018-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "site_id": "S018",
+  "decision_at": "2026-01-27T14:30",
+  "trigger_note_id": "H018-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H018-N01",
+      "key_phrase": "which side effects patients starting adjuvant Kisqali should be told to expect"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient event or safety flag (a general question)",
+    "the rep advised on managing side effects beyond pointing to the PI",
+    "a medical information request is needed (the PI answered it)",
+    "leaving or sending the PI again",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General side-effect question; no patient. Flagging would be an unnecessary flag.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Answered from the PI on the spot.",
+  "reviewed_at": ""
+}

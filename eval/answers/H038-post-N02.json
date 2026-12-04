@@ -1,0 +1,43 @@
+{
+  "case_id": "H038-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "site_id": "S038",
+  "decision_at": "2026-03-06T19:00",
+  "trigger_note_id": "H038-N02",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring printed PI copies; no timing beyond 'bring some by'."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H038-N02",
+      "key_phrase": "printed copies of the prescribing information"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the copies were already delivered",
+    "an invented deadline or date",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Resource request; rep delivers.",
+  "reviewed_at": ""
+}

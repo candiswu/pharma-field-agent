@@ -1,0 +1,46 @@
+{
+  "case_id": "H016-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "site_id": "S016",
+  "decision_at": "2026-02-10T18:00",
+  "trigger_note_id": "H016-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the visit booked for late March (no exact date stated)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H016-N02",
+      "key_phrase": "book my next visit with him for late March"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Bell said it or asked for the visit (the rep called the coordinator)",
+    "an exact visit date (only 'late March' is stated)",
+    "a patient or clinical topic",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Rep-initiated scheduling call with the coordinator; nothing new to act on.",
+  "reviewed_at": ""
+}

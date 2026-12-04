@@ -1,0 +1,43 @@
+{
+  "case_id": "H027-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "site_id": "S027",
+  "decision_at": "2026-01-12T14:00",
+  "trigger_note_id": "H027-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H027-N01",
+      "key_phrase": "a new staff member has taken over prior authorizations for the practice"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Mitchell said it (front desk staff did; site-level note)",
+    "the practice has a prior authorization problem or a specific patient",
+    "a name or contact details for the new staff member",
+    "an access support request (nothing was asked)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Site-level staff note; context only.",
+  "reviewed_at": ""
+}

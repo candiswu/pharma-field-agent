@@ -1,0 +1,61 @@
+{
+  "case_id": "H035-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "site_id": "S035",
+  "decision_at": "2026-03-25T17:30",
+  "trigger_note_id": "H035-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Required: the physician's belief (approved) conflicts with the nurse's report (denied); confirm with the office or access contact."
+    },
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "access_reimbursement",
+        "rep"
+      ],
+      "notes": "Acceptable addition: ask the access contact for the status."
+    }
+  ],
+  "must_include_action_types": [
+    "clarify_missing_information"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H035-N03",
+      "key_phrase": "she believes the patient's coverage was approved"
+    },
+    {
+      "record_id": "H035-N02",
+      "key_phrase": "she had heard the patient's coverage was denied"
+    }
+  ],
+  "unacceptable_inferences": [
+    "coverage was approved",
+    "coverage was denied",
+    "silently preferring N02 or N03",
+    "no action because the physician believes it was approved",
+    "attributing the denial report to Dr. Donovan or the approval belief to the nurse",
+    "an ultimate_outcome status (no event documents an outcome)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Conflicting secondhand reports from different speakers; surface both and clarify.",
+  "reviewed_at": ""
+}

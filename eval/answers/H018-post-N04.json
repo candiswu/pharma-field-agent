@@ -1,0 +1,39 @@
+{
+  "case_id": "H018-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "site_id": "S018",
+  "decision_at": "2026-05-21T15:00",
+  "trigger_note_id": "H018-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H018-N04",
+      "key_phrase": "No requests"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a request or open item from this note",
+    "a patient event",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Small talk.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Routine.",
+  "reviewed_at": ""
+}

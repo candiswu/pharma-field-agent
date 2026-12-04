@@ -1,0 +1,47 @@
+{
+  "case_id": "H039-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "site_id": "S039",
+  "decision_at": "2026-01-20T14:00",
+  "trigger_note_id": "H039-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Ask the access contact to call the coordinator about the specialty pharmacy hold."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H039-N01",
+      "key_phrase": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Benson asked (the coordinator did)",
+    "coverage was denied (only a hold pending coverage is stated)",
+    "the introduction was already submitted (E01 is not visible until Jan 21)",
+    "naming the specialty pharmacy or the payer",
+    "the patient will get the drug or assistance",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Access hold; no patient event.",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Coordinator raises a concrete access step (specialty pharmacy hold) → access & reimbursement.",
+  "reviewed_at": ""
+}

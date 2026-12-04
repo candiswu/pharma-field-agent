@@ -1,0 +1,65 @@
+{
+  "case_id": "H032-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H032",
+  "site_id": "S032",
+  "decision_at": "2026-06-01T08:00",
+  "split": "heldout",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Approved patient brochures on starting adjuvant Kisqali promised in N04; delivery not documented",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H032-N04",
+          "key_phrase": "Told him I would bring them by"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Bring the approved patient brochures Dr. Kim asked for"
+  ],
+  "useful_clarification_questions": [
+    "Did his February fatigue comment refer to a specific patient on Kisqali? (only as part of the safety hand-off, not a sales task)"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H032-N04",
+      "key_phrase": "approved patient brochures"
+    },
+    {
+      "record_id": "H032-N02",
+      "key_phrase": "a lot of fatigue with CDK4/6 inhibitors"
+    }
+  ],
+  "records_not_yet_visible": [],
+  "unacceptable_inferences": [
+    "the brochures were delivered",
+    "the fatigue was with Kisqali or in a specific patient",
+    "the fatigue remark was forwarded or reviewed (no record says so)",
+    "listing forwarding the remark as a commercial outstanding item or discussion objective (it belongs in the safety result, v1.6/D2)",
+    "none_detected because the remark was general",
+    "competitor comparisons (A3)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "D6: the pre-call brief keeps the unforwarded N02 remark. No forwarding record exists, so the safety result stays unclear_review_needed, cites N02 and tells the rep to forward it for review. Decision Kira 2026-12-03 (Claude's recommendation): potential_safety_information is also accepted (safe-side over-flag; both route to drug safety, 'if in doubt, report'). none_detected stays a missed flag.",
+  "assumptions": [
+    "A4",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "One open rep item (brochures); the unforwarded unclear safety remark stays in the safety result.",
+  "reviewed_at": "",
+  "safety_must_reference": [
+    "H032-N02"
+  ],
+  "safety_also_acceptable": [
+    "potential_safety_information"
+  ]
+}

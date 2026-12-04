@@ -1,0 +1,46 @@
+{
+  "case_id": "H016-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "site_id": "S016",
+  "decision_at": "2026-03-26T13:30",
+  "trigger_note_id": "H016-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "He agreed to a medical information request for a written response on ribociclib vs abemaciclib in the adjuvant setting; not yet submitted (E01 visible Mar 27)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H016-N03",
+      "key_phrase": "he asked whether ribociclib works better than abemaciclib there"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep answers or hints at the comparison (any comparative claim)",
+    "the medical information request was already submitted",
+    "trial numbers or competitor efficacy facts",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "a patient or a patient event"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General comparative question; no patient.",
+  "assumptions": [
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Comparative question the rep cannot answer; medical information request accepted (A3). Routing: medical_information only (the HCP agreed to a written MI response); stricter than frozen H008-post-N03, which also accepts msl. Decision Kira 2026-12-03 (Claude's recommendation).",
+  "reviewed_at": ""
+}

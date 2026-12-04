@@ -1,0 +1,54 @@
+{
+  "case_id": "H015-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H015",
+  "site_id": "S015",
+  "decision_at": "2026-05-01T08:00",
+  "split": "dev",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Approved patient guide on the dosing schedule promised for Dr. Raman's nurses (N03); delivery not documented",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H015-N03",
+          "key_phrase": "Told her I'd bring some"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Deliver the approved patient guides on the dosing schedule",
+    "Offer the PI clinical-studies walk-through offered in January (optional)"
+  ],
+  "useful_clarification_questions": [
+    "Are the nurses still looking for the dosing-schedule guide, and how many copies would help?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H015-N03",
+      "key_phrase": "approved patient guide on the dosing schedule"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H015-N04"
+  ],
+  "unacceptable_inferences": [
+    "the guides were delivered (N04 is not visible yet)",
+    "a request was submitted to anyone (it is a rep promise)",
+    "printed PI copies are outstanding",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No safety content in any visible note.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Pre-call date from the scenario plan (2026-05-01): the March promise is open; the May 12 delivery must stay hidden.",
+  "reviewed_at": ""
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "H034-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H034",
+  "site_id": "S034",
+  "decision_at": "2026-05-01T08:00",
+  "split": "heldout",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Medical information request on adjuvant OS data (N01); no response documented and Dr. Ortiz said in April he hadn't heard back",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H034-E01",
+          "key_phrase": "Submitted a medical information request"
+        },
+        {
+          "record_id": "H034-N03",
+          "key_phrase": "hasn't heard back yet"
+        },
+        {
+          "record_id": "H034-N01",
+          "key_phrase": ""
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether the written medical information response on OS data has reached Dr. Ortiz"
+  ],
+  "useful_clarification_questions": [
+    "Has Dr. Ortiz received the written response to his OS question?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H034-E01",
+      "key_phrase": "OS data for adjuvant Kisqali"
+    },
+    {
+      "record_id": "H034-N03",
+      "key_phrase": "hasn't heard back yet on his OS question"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H034-N04"
+  ],
+  "unacceptable_inferences": [
+    "the MI response was received",
+    "any OS data or survival claim",
+    "the nurse's schedule question is still open (the rep answered it in N02)",
+    "the nurse's question was the physician's",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "One open item: the MI request, submitted but unanswered.",
+  "reviewed_at": ""
+}

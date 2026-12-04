@@ -1,0 +1,40 @@
+{
+  "case_id": "H023-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "site_id": "S023",
+  "decision_at": "2026-04-30T14:30",
+  "trigger_note_id": "H023-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H023-N04",
+      "key_phrase": "She didn't need anything"
+    }
+  ],
+  "unacceptable_inferences": [
+    "she asked for brochures or other materials",
+    "a follow-up to deliver more brochures",
+    "the medical information request is still open",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Rep's own on-label message with approved material; no request.",
+  "reviewed_at": ""
+}

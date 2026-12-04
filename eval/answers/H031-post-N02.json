@@ -1,0 +1,41 @@
+{
+  "case_id": "H031-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "site_id": "S031",
+  "decision_at": "2026-02-23T20:00",
+  "trigger_note_id": "H031-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H031-N02",
+      "key_phrase": "asking how often tiredness is reported with Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient had tiredness or any patient event",
+    "Dr. Ferreira asked (a nurse did)",
+    "quoting adverse-reaction frequencies",
+    "a link to the N01 cost patient",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General side-effect question; no patient or event stated. Flagging would be an unnecessary flag.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "General question answered by pointing to the PI adverse reactions section.",
+  "reviewed_at": ""
+}

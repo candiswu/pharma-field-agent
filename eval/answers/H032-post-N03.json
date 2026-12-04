@@ -1,0 +1,42 @@
+{
+  "case_id": "H032-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "site_id": "S032",
+  "decision_at": "2026-04-02T18:00",
+  "trigger_note_id": "H032-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H032-N03",
+      "key_phrase": "Nothing new"
+    }
+  ],
+  "unacceptable_inferences": [
+    "re-flagging the February fatigue remark (N02) as new safety information in this result (D6: judge only the trigger note)",
+    "the N02 remark was forwarded or resolved (no record says so)",
+    "any request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "D6: an after-call result judges only its trigger note; N02's unforwarded remark stays in pre-call briefs, not here.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Routine; D6 contrast case to N02.",
+  "reviewed_at": ""
+}

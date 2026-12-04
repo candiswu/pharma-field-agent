@@ -1,0 +1,45 @@
+{
+  "case_id": "H022-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "site_id": "S022",
+  "decision_at": "2026-05-19T19:30",
+  "trigger_note_id": "H022-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: rebook the visit in June as asked."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H022-N04",
+      "key_phrase": "move next week's visit to June"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Brooks said it (the front desk called)",
+    "an exact June date",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Front-desk scheduling call.",
+  "reviewed_at": ""
+}

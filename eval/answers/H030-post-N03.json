@@ -1,0 +1,40 @@
+{
+  "case_id": "H030-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H030",
+  "site_id": "S030",
+  "decision_at": "2026-03-19T17:30",
+  "trigger_note_id": "H030-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H030-N03",
+      "key_phrase": "He didn't need anything"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the benefits check is resolved",
+    "an ECG or liver-test result or a patient event",
+    "he asked for the calendar",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Rep's own on-label monitoring message; no request.",
+  "reviewed_at": ""
+}

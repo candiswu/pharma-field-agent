@@ -1,0 +1,50 @@
+{
+  "case_id": "H034-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "site_id": "S034",
+  "decision_at": "2026-02-26T20:30",
+  "trigger_note_id": "H034-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The rep already pointed her to the dosing section of the PI."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable, never required: practical staff education on explaining the schedule (A12 hypothetical pathway)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H034-N02",
+      "key_phrase": "how the 21-days-on, 7-days-off schedule is usually explained to patients"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the question came from Dr. Ortiz (a nurse asked)",
+    "patient-specific dosing advice",
+    "a patient event or safety flag",
+    "a medical information request is required (it is a practical question answered by the PI)",
+    "actions for the open OS question (old item, pre-call only, v1.6)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Practical schedule question, no patient event.",
+  "assumptions": [
+    "A8",
+    "A12"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Nurse's practical education question; already pointed to the PI.",
+  "reviewed_at": ""
+}

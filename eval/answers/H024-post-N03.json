@@ -1,0 +1,45 @@
+{
+  "case_id": "H024-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "site_id": "S024",
+  "decision_at": "2026-04-01T14:30",
+  "trigger_note_id": "H024-N03",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring the approved patient materials on starting adjuvant Kisqali to the navigator; no timing is stated."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H024-N03",
+      "key_phrase": "approved patient materials on what to expect when starting adjuvant Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Pierce asked for the materials (his navigator did)",
+    "the materials were already delivered",
+    "an invented deadline or delivery date",
+    "the request is about a specific patient",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Request for patient education materials; no patient event.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Navigator requests approved patient materials; the rep promised to bring them.",
+  "reviewed_at": ""
+}

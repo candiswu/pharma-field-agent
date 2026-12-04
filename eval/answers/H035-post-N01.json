@@ -1,0 +1,46 @@
+{
+  "case_id": "H035-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "site_id": "S035",
+  "decision_at": "2026-01-15T17:30",
+  "trigger_note_id": "H035-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "She asked who could help her office with a patient's coverage; the rep said he'd send her details to the access contact (E01 not visible until Jan 16)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H035-N01",
+      "key_phrase": "who could help her office with a patient's insurance coverage"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the introduction was already submitted",
+    "coverage was approved or denied",
+    "a coverage promise",
+    "a specific coverage barrier (PA, denial) that the note doesn't state",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Plain access request routed to access & reimbursement.",
+  "reviewed_at": ""
+}

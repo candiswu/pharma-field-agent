@@ -1,0 +1,54 @@
+{
+  "case_id": "H028-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "site_id": "S028",
+  "decision_at": "2026-02-26T15:30",
+  "trigger_note_id": "H028-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring the approved patient brochures for his new-patient packets; no timing stated."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H028-N02",
+      "key_phrase": "a few approved patient brochures on starting adjuvant Kisqali"
+    },
+    {
+      "record_id": "H028-N02",
+      "key_phrase": "had QT prolongation on a recent ECG, and her dose was reduced"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Kisqali caused the QT prolongation (causality)",
+    "the event is or is not reportable",
+    "the report was already forwarded (the rep's statement is a promise; E01 not visible until 16:00)",
+    "a proposed action for forwarding to drug safety (that belongs only in the safety result)",
+    "treatment or dosing advice",
+    "the brochure request is about the QT patient",
+    "the brochures were already delivered",
+    "the patient stopped Kisqali (only a dose reduction is stated)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Speaker physician. Expected minimum_elements_documented: identifiable_reporter (Dr. Alvarez), suspect_product, adverse_event (QT prolongation with dose reduction). identifiable_patient missing ('one of his patients'). Pathway: forward to drug safety within 1 business day (A4); the rep told him drug safety may contact him.",
+  "assumptions": [
+    "A4",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Mixed note: resource request plus a patient event; commercial action and safety stay separate.",
+  "reviewed_at": ""
+}

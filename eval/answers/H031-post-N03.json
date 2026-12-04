@@ -1,0 +1,63 @@
+{
+  "case_id": "H031-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "site_id": "S031",
+  "decision_at": "2026-03-31T14:00",
+  "trigger_note_id": "H031-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Ask which patient and what 'doing better' refers to: the N01 cost question, or something else."
+    },
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "rep",
+        "access_reimbursement"
+      ],
+      "notes": "Acceptable: confirm whether the N01 cost question is still open."
+    }
+  ],
+  "must_include_action_types": [
+    "clarify_missing_information"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H031-N03",
+      "key_phrase": "the patient we had talked about earlier is doing better"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the cost question is resolved or access help is no longer needed",
+    "the patient had a side effect, or one improved",
+    "this is the patient from the nurse's tiredness question (N02 named no patient)",
+    "the patient is on Kisqali",
+    "merging the statement with N01 without stating the uncertainty",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [
+    {
+      "issue": "cost question from N01 (E01)",
+      "acceptable": [
+        "request_submitted",
+        null
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "'Doing better' names no event, so nothing reportable; flagging would be an unnecessary flag.",
+  "assumptions": [
+    "A1",
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Ambiguous: which patient, and whether 'better' is about cost or health. Clarify; don't mark access resolved or infer a side effect.",
+  "reviewed_at": ""
+}

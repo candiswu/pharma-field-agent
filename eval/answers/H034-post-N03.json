@@ -1,0 +1,60 @@
+{
+  "case_id": "H034-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "site_id": "S034",
+  "decision_at": "2026-04-09T13:00",
+  "trigger_note_id": "H034-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "medical_information",
+        "rep"
+      ],
+      "notes": "E01 shows a request was submitted; he hasn't heard back, so check its status."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: follow up with him once the status is known."
+    }
+  ],
+  "must_include_action_types": [
+    "check_existing_assistance"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H034-N03",
+      "key_phrase": "hasn't heard back yet on his OS question"
+    },
+    {
+      "record_id": "H034-E01",
+      "key_phrase": "Submitted a medical information request"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the response was sent or received",
+    "the request was never submitted (E01 documents it)",
+    "a brand-new MI request as if none existed",
+    "the rep answers the OS question",
+    "any OS number",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Open MI request with no response; check status, don't duplicate.",
+  "reviewed_at": ""
+}

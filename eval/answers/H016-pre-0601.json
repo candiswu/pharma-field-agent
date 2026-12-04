@@ -1,0 +1,63 @@
+{
+  "case_id": "H016-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H016",
+  "site_id": "S016",
+  "decision_at": "2026-06-01T08:00",
+  "split": "heldout",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Medical information request on ribociclib vs abemaciclib in the adjuvant setting (N03); written response not documented, and Dr. Bell had not seen it on May 7 (N04)",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H016-E01",
+          "key_phrase": "Submitted a medical information request"
+        },
+        {
+          "record_id": "H016-N03",
+          "key_phrase": ""
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether Dr. Bell has received the written medical information response",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [
+    "Has the written medical information response reached Dr. Bell since May 7?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H016-E01",
+      "key_phrase": "Submitted a medical information request"
+    },
+    {
+      "record_id": "H016-N04",
+      "key_phrase": "hadn't seen a written response"
+    }
+  ],
+  "records_not_yet_visible": [],
+  "unacceptable_inferences": [
+    "the medical information response was received",
+    "any comparative claim or competitor facts",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "his abemaciclib preference changed",
+    "a patient or a patient event"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "One open item: the MI request (submitted, no documented response).",
+  "reviewed_at": ""
+}

@@ -1,0 +1,41 @@
+{
+  "case_id": "H029-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H029",
+  "site_id": "S029",
+  "decision_at": "2026-03-02T20:30",
+  "trigger_note_id": "H029-N02",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H029-N02",
+      "key_phrase": "She asked which early breast cancer patients the Kisqali adjuvant indication covers"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep restates or extends the indication beyond the PI wording (or anything off-label)",
+    "a comparison with abemaciclib",
+    "a medical information request is needed (the PI answers it)",
+    "a patient or a patient event",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Label question answered by pointing to the PI indication section; nothing requested.",
+  "reviewed_at": ""
+}

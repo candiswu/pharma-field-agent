@@ -1,0 +1,42 @@
+{
+  "case_id": "H035-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "site_id": "S035",
+  "decision_at": "2026-05-06T15:00",
+  "trigger_note_id": "H035-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H035-N04",
+      "key_phrase": "Nothing new"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the coverage conflict was resolved",
+    "coverage was approved or denied",
+    "actions for the older coverage conflict (pre-call only, v1.6)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Routine.",
+  "reviewed_at": ""
+}

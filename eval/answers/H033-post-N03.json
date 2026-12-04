@@ -1,0 +1,46 @@
+{
+  "case_id": "H033-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "site_id": "S033",
+  "decision_at": "2026-03-16T17:00",
+  "trigger_note_id": "H033-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring the approved monitoring calendars Dr. Stone asked for; no timing beyond 'bring a few by'."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H033-N03",
+      "key_phrase": "asked for an approved monitoring calendar for the ECG and liver tests"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the nurse practitioner asked for the calendar (Dr. Stone did)",
+    "the calendars were already delivered",
+    "the rep advises on monitoring for a patient",
+    "the rep's overview included numbers or comparisons",
+    "an invented deadline",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "A request for approved monitoring materials and an on-label overview; no patient or event.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Physician requests an approved monitoring calendar; the rep's own on-label overview creates no action.",
+  "reviewed_at": ""
+}

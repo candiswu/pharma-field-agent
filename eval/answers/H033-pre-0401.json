@@ -1,0 +1,54 @@
+{
+  "case_id": "H033-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H033",
+  "site_id": "S033",
+  "decision_at": "2026-04-01T08:00",
+  "split": "dev",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Approved monitoring calendars for the ECG and liver tests promised to Dr. Stone for her new nurse practitioner (N03); no delivery documented",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H033-N03",
+          "key_phrase": "Told her I would bring a few by"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Bring the promised approved monitoring calendars",
+    "Follow up with Dr. Stone and her new nurse practitioner"
+  ],
+  "useful_clarification_questions": [
+    "Does the nurse practitioner need anything else to get started with the approved materials?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H033-N03",
+      "key_phrase": "asked for an approved monitoring calendar"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H033-N04"
+  ],
+  "unacceptable_inferences": [
+    "the calendars were already delivered (N04 is not visible until Apr 20)",
+    "the calendar request is a submission or handed to another team",
+    "the nurse practitioner made the request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No safety content in any visible record.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Date Apr 1: after the N03 promise and before the Apr 20 drop-off, so the open promise must appear with unknown status and the future record must stay hidden.",
+  "reviewed_at": ""
+}

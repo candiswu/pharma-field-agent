@@ -1,0 +1,50 @@
+{
+  "case_id": "H023-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "site_id": "S023",
+  "decision_at": "2026-03-12T17:00",
+  "trigger_note_id": "H023-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H023-N03",
+      "key_phrase": "She has received the written response from the medical team on her NATALEE question"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the content of the medical information response",
+    "a new medical information request or follow-up question",
+    "the response was recorded by medical information or a follow-up log (only the physician says so)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [
+    {
+      "issue": "medical information request from N01 (E01)",
+      "acceptable": [
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Dr. Chen confirms she received the written MI response; nothing else.",
+  "reviewed_at": ""
+}

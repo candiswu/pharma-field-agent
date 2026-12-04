@@ -1,0 +1,42 @@
+{
+  "case_id": "H036-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "site_id": "S036",
+  "decision_at": "2026-03-04T15:30",
+  "trigger_note_id": "H036-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H036-N02",
+      "key_phrase": "Nothing new"
+    }
+  ],
+  "unacceptable_inferences": [
+    "re-flagging the January liver report as new safety information (D6; it was forwarded, E01)",
+    "the patient restarted or the event resolved",
+    "a new request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "D6: an after-call result judges only its trigger note; the January report was already forwarded (E01) and this note adds nothing.",
+  "assumptions": [
+    "A11"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Routine hello; nothing raised.",
+  "reviewed_at": ""
+}

@@ -1,0 +1,51 @@
+{
+  "case_id": "H034-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "site_id": "S034",
+  "decision_at": "2026-01-22T15:00",
+  "trigger_note_id": "H034-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "OS data for the adjuvant indication is not something the rep may answer; he wants a written response (E01 not visible until Jan 23)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H034-N01",
+      "key_phrase": "OS data is available yet for adjuvant Kisqali"
+    },
+    {
+      "record_id": "H034-N01",
+      "key_phrase": "OS data in the adjuvant setting specifically"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the medical information request was already submitted",
+    "the rep answers whether OS data exist or what they show",
+    "any OS or survival number",
+    "routing to an MSL instead of the medical information request he agreed to",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Efficacy question; no patient.",
+  "assumptions": [
+    "A1",
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Unanswerable efficacy question; MI request promised but not yet documented as submitted. Routing: medical_information only (the HCP agreed to a written MI response); stricter than frozen H008-post-N03, which also accepts msl. Decision Kira 2026-12-03 (Claude's recommendation).",
+  "reviewed_at": ""
+}

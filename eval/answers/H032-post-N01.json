@@ -1,0 +1,42 @@
+{
+  "case_id": "H032-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "site_id": "S032",
+  "decision_at": "2026-01-08T18:00",
+  "trigger_note_id": "H032-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H032-N01",
+      "key_phrase": "prescribing both CDK4/6 options"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Kim's prescribing split, volume or market share",
+    "a comparison between the CDK4/6 options (A3)",
+    "a request (none was made)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Competitor usage statement with no patient event.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Competitor mention, no request: no additional action.",
+  "reviewed_at": ""
+}

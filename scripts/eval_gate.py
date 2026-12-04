@@ -74,12 +74,12 @@ def batch_part(batch: Path) -> tuple[dict, dict, dict]:
 
 
 def main_only_safety(batch: Path, split: str) -> dict:
-    from run_safety_screen import load_answers, main_agent_result, metrics
+    from run_safety_screen import main_agent_result, metrics, scored_answers
 
     from pfna.schemas import SafetyResult
 
     rows = [{"expected": SafetyResult(a["safety_expectation"]),
-             "main": main_agent_result(batch, a["case_id"])} for a in load_answers(split)]  # fmt: skip
+             "main": main_agent_result(batch, a["case_id"])} for a in scored_answers(split, batch)]  # fmt: skip
     return metrics(rows, "main")
 
 

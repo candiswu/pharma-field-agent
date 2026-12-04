@@ -1,0 +1,83 @@
+{
+  "case_id": "H037-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H037",
+  "site_id": "S037",
+  "decision_at": "2026-04-01T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Medical information request on heart monitoring with Kisqali vs abemaciclib (N02); submitted, no response documented",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H037-E01",
+          "key_phrase": "Submitted a medical information request"
+        },
+        {
+          "record_id": "H037-N02",
+          "key_phrase": ""
+        }
+      ]
+    },
+    {
+      "description": "Access contact introduction for the patient's cost concern (N02); submitted, no contact or outcome documented",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H037-E02",
+          "key_phrase": "Submitted an introduction to the access contact"
+        },
+        {
+          "record_id": "H037-N02",
+          "key_phrase": ""
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether Dr. Reyes received the written medical information response",
+    "Check whether the access contact reached the office about the cost concern"
+  ],
+  "useful_clarification_questions": [
+    "Has the medical information response on heart monitoring reached Dr. Reyes?",
+    "Has the access contact been in touch about the patient's cost concern?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H037-E01",
+      "key_phrase": "Submitted a medical information request"
+    },
+    {
+      "record_id": "H037-E02",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H037-N03",
+    "H037-N04"
+  ],
+  "unacceptable_inferences": [
+    "the rep explains how the monitoring compares",
+    "either request was answered or resolved",
+    "merging the MI question and the cost concern into one item",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No safety content in any visible record.",
+  "assumptions": [
+    "A1",
+    "A2",
+    "A3",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Date Apr 1: both N02 requests are submitted and nothing later is visible, so the brief must keep two separate items at 'submitted'.",
+  "reviewed_at": ""
+}

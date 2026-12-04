@@ -1,0 +1,48 @@
+{
+  "case_id": "H020-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "site_id": "S020",
+  "decision_at": "2026-02-12T14:30",
+  "trigger_note_id": "H020-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: plan visits around the first week of March."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H020-N02",
+      "key_phrase": "pausing vendor visits the first week of March"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Lindqvist said it (front desk did)",
+    "the office is closed to reps beyond the first week of March",
+    "a link to the dosing-guide request",
+    "actions for older open items not raised in this note (they belong in the pre-call brief)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Site-level front-desk logistics; nothing to act on beyond scheduling.",
+  "reviewed_at": ""
+}

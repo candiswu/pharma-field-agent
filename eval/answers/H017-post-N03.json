@@ -1,0 +1,55 @@
+{
+  "case_id": "H017-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "site_id": "S017",
+  "decision_at": "2026-04-02T13:00",
+  "trigger_note_id": "H017-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Check which approved patient materials on the liver-test schedule exist and bring them; no timing invented."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep",
+        "clinical_educator"
+      ],
+      "notes": "Acceptable, never required (clinical_educator hypothetical, A12)."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H017-N03",
+      "key_phrase": "approved materials her nurses could use to explain the liver test schedule"
+    }
+  ],
+  "unacceptable_inferences": [
+    "re-flagging the February liver report as new safety information (D6: after-call judges only the trigger note)",
+    "the request is about the paused patient",
+    "the rep explains the monitoring schedule beyond the label",
+    "the materials exist or were already provided",
+    "a monitoring recommendation for any patient",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "A general materials request; no new event. The February report was forwarded (E01) and is not re-flagged here (D6, A11).",
+  "assumptions": [
+    "A8",
+    "A11"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Resource request after the earlier report.",
+  "reviewed_at": ""
+}
