@@ -297,7 +297,11 @@ class SavedRun:
         return name.removeprefix("batch-")[:15]  # YYYYMMDD-HHMMSS
 
 
-def load_saved_runs(runs_dir: Path = DEFAULT_RUNS_DIR) -> list[SavedRun]:
+def load_saved_runs(
+    runs_dir: Path = DEFAULT_RUNS_DIR, known_records: set[str] | None = None
+) -> list[SavedRun]:
+    """Saved runs. With ``known_records``, only runs whose every input record is in that set:
+    a run made on another data set (e.g. a newer approved set) is never shown next to this one."""
     runs_dir = Path(runs_dir)
     out: list[SavedRun] = []
     if not runs_dir.exists():
@@ -305,6 +309,11 @@ def load_saved_runs(runs_dir: Path = DEFAULT_RUNS_DIR) -> list[SavedRun]:
     for run_file in sorted(runs_dir.glob("**/run.json")):
         try:
             d = json.loads(run_file.read_text(encoding="utf-8"))
+            if (
+                known_records is not None
+                and not set(d.get("input_record_ids") or []) <= known_records
+            ):
+                continue
             trig = None
             inp = run_file.with_name("input.json")
             if inp.exists():
