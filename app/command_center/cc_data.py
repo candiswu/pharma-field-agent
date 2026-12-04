@@ -311,8 +311,16 @@ def followthrough(data_dir: Path = DATA, territories: dict | None = None) -> lis
 # ---------- drug-safety queue ----------
 
 
-def latest_case_runs(root: Path = REC_RUNS) -> dict[str, dict]:
-    """case_id -> latest run.json across batch-* folders (batch names sort by time)."""
+def _record_ids(data_dir: Path = DATA) -> set[str]:
+    return set(notes_meta(data_dir)) | {e["event_id"] for e in events(data_dir)}
+
+
+def latest_case_runs(root: Path = REC_RUNS, data_dir: Path = DATA) -> dict[str, dict]:
+    """case_id -> latest run.json across batch-* folders (batch names sort by time).
+
+    Only runs whose every input record is in the app's data set: a run made on another (newer)
+    approved set is never mixed into this one."""
+    known = _record_ids(data_dir)
     out: dict[str, dict] = {}
     for b in sorted(p for p in root.glob("batch-*") if p.is_dir()):
         meta = (
@@ -322,6 +330,8 @@ def latest_case_runs(root: Path = REC_RUNS) -> dict[str, dict]:
         )
         for case in sorted(p for p in b.iterdir() if (p / "run.json").exists()):
             run = json.loads((case / "run.json").read_text(encoding="utf-8"))
+            if not set(run.get("input_record_ids") or []) <= known:
+                continue
             run["_batch"] = b.name
             run["_split"] = meta.get("split")
             out[case.name] = run
@@ -498,13 +508,14 @@ TEST_BENCH_SPLITS = frozenset({"stress"})
 _LEVEL = {"none_detected": 0, "unclear_review_needed": 1, "potential_safety_information": 2}
 
 
-def screen_notes(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
+def screen_notes(root: Path = SAFETY_SCREEN_RUNS, data_dir: Path = DATA) -> dict[str, dict]:
     """note_id -> the latest saved dual-screen result for that note (runs/safety_screen/*/notes).
 
     Reads only the runtime per-note outputs (rules layer, classifier layer, combined result),
     never score.json case rows, which carry the answer key's expected values. Test-bench runs
     (e.g. the safety stress set) are skipped: their fictional notes are not queue items.
     """
+    known = set(notes_meta(data_dir))  # only notes in the app's data set
     out: dict[str, dict] = {}
     for run in sorted(p for p in root.glob("*") if (p / "notes").is_dir()):
         meta = (
@@ -516,6 +527,8 @@ def screen_notes(root: Path = SAFETY_SCREEN_RUNS) -> dict[str, dict]:
             continue
         for f in sorted((run / "notes").glob("*.json")):
             d = json.loads(f.read_text(encoding="utf-8"))
+            if d.get("note_id") not in known:
+                continue
             d["_run"] = run.name
             d["_split"] = meta.get("split")
             out[d["note_id"]] = d

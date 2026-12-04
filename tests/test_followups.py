@@ -529,3 +529,26 @@ def test_log_a_call_shows_saved_result_only_after_asking():
     at.run()
     assert not at.exception
     assert any("Next steps" == s.value for s in at.subheader)
+
+
+def test_runs_from_another_data_set_are_not_mixed_in(tmp_path):
+    """A run made on a newer approved set (records this app's data lacks) is skipped."""
+    for name, ids in [("old", ["N01"]), ("new", ["N01", "H015-N01"])]:
+        d = tmp_path / f"batch-20261203-000000-dev-{name}" / "H001-post-N01"
+        d.mkdir(parents=True)
+        (d / "run.json").write_text(json.dumps({
+            "run_id": name, "mode": "post_interaction", "hcp_id": "H001",
+            "decision_at": "2026-05-04T16:00:00", "status": "complete", "result": {},
+            "validation_errors": [], "input_record_ids": ids, "prompt_version": "v"}))  # fmt: skip
+    assert len(fu.load_saved_runs(tmp_path)) == 2
+    assert [r.run_id for r in fu.load_saved_runs(tmp_path, known_records={"N01"})] == ["old"]
+
+
+def test_command_center_uses_only_runs_on_its_data_set():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app" / "command_center"))
+    import cc_data
+
+    known = set(cc_data.notes_meta()) | {e["event_id"] for e in cc_data.events()}
+    for run in cc_data.latest_case_runs().values():
+        assert set(run["input_record_ids"]) <= known
+    assert set(cc_data.screen_notes()) <= set(cc_data.notes_meta())

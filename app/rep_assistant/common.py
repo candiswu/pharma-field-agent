@@ -60,7 +60,8 @@ STATUS_LABEL = {
 
 @st.cache_resource(show_spinner=False)
 def _base():
-    return fu.load_dataset(), fu.load_saved_runs(), load_context()
+    ds = fu.load_dataset()
+    return ds, fu.load_saved_runs(known_records=set(ds.records_by_id)), load_context()
 
 
 @st.cache_resource(show_spinner=False)
