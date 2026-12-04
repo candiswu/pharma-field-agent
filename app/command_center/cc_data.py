@@ -3,7 +3,8 @@
 Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
-- data/pilot/approved_v2/          (notes metadata, follow-up events)
+- demo_crm/validated/              (Proposed SPEC v1.15: the demo CRM's validated layer = the golden
+                                   approved_v2 notes + live notes a reviewer approved; pfna.crm)
 - data/pilot/brand/brand_v3/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
 - data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
@@ -24,7 +25,12 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data/pilot/approved_v2"
+GOLDEN = ROOT / "data/pilot/approved_v2"  # read only; the demo CRM is copied from it on reset
+
+from pfna import crm  # noqa: E402
+
+crm.ensure()
+DATA = crm.validated_dir()  # validated layer only: the Command Center never reads unreviewed notes
 BRAND = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
 CONTEXT_SET = ROOT / "data/pilot/context/ctx_v1"
 INSIGHTS_RUNS = ROOT / "runs/insights"
@@ -491,6 +497,7 @@ def safety_worklist(
                 "main_flagged": d["main"] in FLAG_RESULTS,
             }
         )
+    out.extend(live_safety_items(as_of))
     rank = {"overdue": 0, "due": 1, "review": 2, "incomplete": 3, "no_log": 4}
     rank |= {"forwarded_late": 5, "forwarded_on_time": 6}
 
@@ -1035,3 +1042,103 @@ def rules_lineage(
             basis = "no citation"
         out.append({"rule": name, "text": text, "basis": basis, **r})
     return out
+
+
+# ---------- demo CRM: live notes (Proposed SPEC v1.15) ----------
+
+
+def live_safety_items(as_of: datetime) -> list[dict]:
+    """Safety flags on notes reps wrote live, in the worklist's shape. They reach drug safety at
+    once, before (and regardless of) the Field data review. A failed check is listed as
+    `incomplete`, never dropped."""
+    out = []
+    for f in crm.live_safety_flags():
+        learned = _dt(f["occurred_at"])
+        if learned is None or learned > as_of:
+            continue
+        rec = f.get("recommendation") or {}
+        res = (rec.get("result") or {}).get("safety") or {}
+        scr = f.get("screen") or {}
+        if f["safety_result"] is None:
+            out.append(
+                {
+                    "key": f["note_id"], "kind": "incomplete", "state": "incomplete",
+                    "due": None, "learned_at": learned, "hcp_id": f["hcp_id"],
+                    "errors": [f.get("errors") or "a safety check failed"], "evidence": [],
+                    "elements_missing": [], "live": True,
+                }
+            )  # fmt: skip
+            continue
+        due = _next_business_day_end(learned)
+        fwd = _dt(f["forwarded_at"]) if f.get("forwarded_at") else None
+        fwd = fwd if fwd and fwd <= as_of else None
+        state = (
+            ("forwarded_on_time" if fwd <= due else "forwarded_late")
+            if fwd
+            else ("overdue" if as_of > due else "due")
+        )
+        evidence = [(e["record_id"], e["excerpt"]) for e in res.get("evidence") or []]
+        for layer in ("rules", "classifier"):
+            for ex in (scr.get(layer) or {}).get("excerpts") or []:
+                evidence.append((f["note_id"], ex))
+        documented = set(res.get("minimum_elements_documented") or [])
+        out.append(
+            {
+                "key": f["note_id"],
+                "kind": "flag",
+                "state": state,
+                "result": f["safety_result"],
+                "hcp_id": f["hcp_id"],
+                "speaker_role": f["speaker_role"],
+                "learned_at": learned,
+                "due": due,
+                "forwarded_at": fwd,
+                "evidence": list(dict.fromkeys(evidence)),
+                "elements_missing": [x for x in MIN_CASE_ELEMENTS if x not in documented]
+                if res
+                else list(MIN_CASE_ELEMENTS),
+                "product_or_event": res.get("product_or_event_as_documented"),
+                "missing_details": res.get("missing_details") or [],
+                "pathway": res.get("proposed_pathway"),
+                "why": "; ".join(
+                    x
+                    for x in (
+                        (scr.get("rules") or {}).get("reason"),
+                        (scr.get("classifier") or {}).get("reason"),
+                    )
+                    if x
+                ),  # fmt: skip
+                "main_flagged": (res.get("result") or "none_detected") != "none_detected",
+                "live": True,
+            }
+        )
+    return out
+
+
+def load_insights(run_dir: Path | None) -> dict | None:
+    """The saved insights run plus every live note a Field data reviewer approved or corrected.
+
+    Live notes join only after review (validated layer). Their final, reviewed tags are used, in
+    the same row shape as the batch run, so every page counts them the same way."""
+    from pfna.insights import ExtractionRecord, NoteExtraction, load_run, theme_rows
+    from pfna.schemas import Note
+
+    if run_dir is None:
+        return None
+    ins = load_run(run_dir)
+    live = crm.validated_live_tags()
+    if not live:
+        return ins
+    terr = territory_of()
+    records, notes = [], []
+    for row, tags in live:
+        note = Note.model_validate({k: row[k] or None for k in (
+            "note_id", "hcp_id", "site_id", "rep_id", "speaker_role", "occurred_at",
+            "available_at", "channel", "text")})  # fmt: skip
+        ext = NoteExtraction.model_validate(tags)
+        rec = ExtractionRecord(note.note_id, "complete", ext, raw_output="(reviewed)")
+        records.append(rec)
+        notes.append(note)
+    ins = {**ins, "records": ins["records"] + [r.to_json() for r in records]}
+    ins["themes"] = ins["themes"] + theme_rows(records, notes, terr)
+    return ins

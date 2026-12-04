@@ -1,23 +1,243 @@
-"""Log a call (R1, B2): note in, next steps and a separate safety check out.
+"""Log a call (R1, B2): write a note, get next steps and a separate safety check.
 
-Demo: the rep picks one of their own saved notes and sees its saved after-call result. No live model
-call is made, and nothing is written anywhere.
+Live (Proposed SPEC v1.15): the note is saved in the demo CRM and processed by the AI at once
+(`pfna.live`, on the Claude API by default). The rep's next steps are private to the rep and are not
+reviewed; the rep can rate each one. Safety flags go to drug safety at once. The note's tags wait for
+the Field data reviewer before anything reaches the Command Center.
 """
 
 from __future__ import annotations
+
+from datetime import datetime
 
 import common
 import pfna_ui as ui
 import streamlit as st
 
+from pfna import crm, live
 from pfna import followups as fu
-from pfna.schemas import PostInteractionResult
+from pfna.schemas import PostInteractionResult, RunRecord
 
-ds, plan, runs = common.data()
 user = common.current_user()
 now = common.decision_at()
 
-ui.header("Log a call", "Jot what happened. Get next steps and a safety check in seconds.")
+ui.header("Log a call", "Write what happened. Get next steps and a safety check in seconds.")
+
+SPEAKERS = {
+    "physician": "The doctor",
+    "nurse": "A nurse",
+    "coordinator": "A coordinator",
+    "navigator": "A navigator",
+    "office_staff": "Office staff",
+    "unknown": "Not sure / several people",
+}
+CHANNELS = {"in_person": "In person", "phone": "Phone", "virtual": "Video call"}
+DOWN_REASONS = [
+    "Not relevant",
+    "Already done",
+    "Wrong person handles this",
+    "Gets the facts wrong",
+    "Too vague",
+    "Other",
+]
+
+mode = st.segmented_control(
+    "Mode", ["Write a note", "Saved calls"], default="Write a note", label_visibility="collapsed"
+)
+
+
+def render_result(res: PostInteractionResult, ds, key: str, note_id: str | None) -> None:
+    common.show_safety(res.safety, ds, where="this note")
+    st.subheader("Next steps")
+    st.caption("Private to you. You decide; nothing is sent.")
+    rated = crm.ratings_for(note_id, user["rep_id"]) if note_id else {}
+    for n_act, a in enumerate(res.proposed_actions):
+        who = common.HANDLER_LABEL.get(a.handled_by.value, "") if a.handled_by else ""
+        with ui.card(f"act-{key}-{n_act}"):
+            ui.row(
+                ui.name(common.ACTION_LABEL[a.action_type.value]),
+                *([ui.chip(who, "gray")] if who else []),
+                *([ui.meta(a.timing)] if a.timing else []),
+            )
+            st.markdown(common.esc(a.rationale))
+            if a.evidence:
+                with st.expander("Why"):
+                    common.show_evidence(common.evidence_views(a.evidence, ds))
+            if note_id:
+                _rate(note_id, n_act, a, rated.get(str(n_act)))
+    if res.findings:
+        st.subheader("What was said")
+        for f in res.findings:
+            ui.row(ui.chip(f"speaker: {f.speaker_role.value.replace('_', ' ')}", "gray"))
+            st.markdown(common.esc(f.summary))
+    if res.missing_information:
+        st.subheader("Still unknown")
+        st.markdown("\n".join(f"- {common.esc(m)}" for m in res.missing_information))
+
+
+def _rate(note_id: str, n: int, a, prev: dict | None) -> None:
+    """X2, per suggestion: private thumbs up/down with a reason. It never hides the suggestion."""
+    k = f"rate-{note_id}-{n}"
+    if prev is not None and k not in st.session_state:
+        st.session_state[k] = prev["rating"]
+
+    def save() -> None:
+        val = st.session_state.get(k)
+        reason = st.session_state.get(f"{k}-why", "") if val == 0 else ""
+        crm.rate(
+            note_id=note_id, rep_id=user["rep_id"], item_key=str(n), item_text=a.rationale,
+            action_type=a.action_type.value, rating=val, reason=reason or "",
+        )  # fmt: skip
+
+    c1, c2 = st.columns([1, 3], vertical_alignment="center")
+    with c1:
+        st.feedback("thumbs", key=k, on_change=save)
+    val = st.session_state.get(k)
+    with c2:
+        if val == 0:
+            if prev and prev.get("reason") and f"{k}-why" not in st.session_state:
+                st.session_state[f"{k}-why"] = prev["reason"]
+            st.selectbox(
+                "Why not useful?", [""] + DOWN_REASONS, key=f"{k}-why", on_change=save,
+                label_visibility="collapsed", placeholder="Why not useful?",
+            )  # fmt: skip
+        elif val == 1:
+            st.caption("Thanks. Only totals across all reps are ever shared.")
+        else:
+            st.caption("Useful? Your rating is private.")
+
+
+def show_live(note_id: str) -> None:
+    ds, _, _ = common.data()
+    r = crm.ai_result(note_id)
+    note = crm.get_note(note_id)
+    if r is None or note is None:
+        st.info("No result saved for this note yet.")
+        return
+    st.markdown(f"> “{common.esc(note['text'])}”")
+    st.caption(
+        f"{note_id} · {SPEAKERS.get(note['speaker_role'], note['speaker_role'])} · "
+        f"{common.fmt_day(datetime.fromisoformat(note['occurred_at']))} · saved in the CRM"
+    )
+    flagged = r["safety_result"] in ("potential_safety_information", "unclear_review_needed")
+    if flagged or r["safety_result"] is None:
+        st.error(
+            "**Drug safety can see this note in their queue now.** Still follow your company's "
+            "drug-safety process (report within 1 business day). This is not a sales to-do.",
+            icon=":material/health_and_safety:",
+        )
+        fwd = crm.safety_forwarded(note_id)
+        if fwd:
+            st.caption(
+                f"You recorded forwarding it on {common.fmt_day(datetime.fromisoformat(fwd))}."
+            )
+        elif st.button("I forwarded it to drug safety", key=f"fwd-{note_id}",
+                       icon=":material/forward_to_inbox:"):  # fmt: skip
+            at = datetime.combine(now.date(), datetime.now().time().replace(microsecond=0))
+            crm.record_safety_forward(note_id=note_id, at=max(at, datetime.fromisoformat(
+                note["occurred_at"])))  # fmt: skip
+            st.rerun()
+    rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None
+    if rec is None or rec.result is None:
+        st.warning(
+            "**Incomplete**: the AI result failed or did not pass its checks, so no next steps are "
+            "shown. That does not mean no action or no safety concern; read your note again."
+        )
+        common.safety_unavailable("this note")
+        if r.get("errors"):
+            with st.expander("What failed"):
+                st.code(r["errors"][:2000])
+        return
+    screen = r["screen_json"] or {}
+    if screen.get("result") in ("potential_safety_information", "unclear_review_needed") and (
+        rec.result.safety.result.value == "none_detected"
+    ):
+        st.warning(
+            "**The independent second safety check flagged this note.** A person in drug safety "
+            "will decide.",
+            icon=":material/health_and_safety:",
+        )
+    render_result(rec.result, ds, f"live-{note_id}", note_id)
+    st.caption(
+        f"Processed in {r['latency_s']:.0f} s · {r['backend']} · about ${r['cost_usd']:.3f} "
+        "for this note"
+    )
+
+
+if mode == "Write a note":
+    hcp_id = common.pick_hcp()
+    if hcp_id is None:
+        st.stop()
+    ds, plan, _ = common.data()
+    fu.assert_on_plan(user["rep_id"], hcp_id, plan)  # defense in depth
+    with st.form("new-note", clear_on_submit=True, border=True):
+        c1, c2 = st.columns(2)
+        speaker = c1.selectbox(
+            "Who did you speak with?", list(SPEAKERS), format_func=SPEAKERS.get,
+            help="The person whose words the note mainly records. Their words are never "
+            "attributed to someone else.",
+        )  # fmt: skip
+        channel = c2.selectbox("How?", list(CHANNELS), format_func=CHANNELS.get)
+        text = st.text_area(
+            "Your note",
+            height=160,
+            placeholder="What was discussed, any requests, what you promised. No patient names.",
+        )
+        go = st.form_submit_button(
+            "Save and get next steps", type="primary", icon=":material/bolt:", width="stretch"
+        )
+    if go:
+        if len(text.strip()) < 10:
+            st.warning("Write a little more first.")
+        else:
+            at = datetime.combine(now.date(), datetime.now().time().replace(microsecond=0))
+            note_id = crm.add_note(
+                rep_id=user["rep_id"], hcp_id=hcp_id, speaker_role=speaker, channel=channel,
+                text=text, occurred_at=at,
+            )  # fmt: skip
+            with st.spinner("Checking safety, reading the note, checking every quote…"):
+                live.process_note(note_id)
+            st.session_state["live_note"] = note_id
+    picked = st.session_state.get("live_note")
+    mine = crm.live_notes(user["rep_id"])
+    if mine:
+        ids = [n["note_id"] for n in mine]
+        if picked not in ids:
+            picked = ids[0]
+        names = {h: r["hcp_name"] for h, r in ds.hcps.items()}
+        picked = st.selectbox(
+            "Your notes",
+            ids,
+            index=ids.index(picked),
+            format_func=lambda i: next(
+                f"{n['note_id']} · {names.get(n['hcp_id'], n['hcp_id'])} · "
+                f"{common.fmt_day(datetime.fromisoformat(n['occurred_at']))}"
+                for n in mine
+                if n["note_id"] == i
+            ),
+        )
+        show_live(picked)
+    common.how_it_works(
+        [
+            "**Saved first:** your note goes into the CRM exactly as written. Then the AI runs: "
+            "an independent safety check, your next steps with a separate safety result, and "
+            "proposed tags (who said it, the topic, any access problem).",
+            "**Private to you:** your next steps and your thumbs up/down are yours. Your manager "
+            "never sees them; AI operations sees only totals across all reps.",
+            "**Safety does not wait:** any flag is visible to drug safety at once. You still follow "
+            "your company's process.",
+            "**Reviewed before it counts:** a Field data reviewer checks the tags (not your "
+            "name: they see the territory only) before the note reaches brand or field reports.",
+            "Each statement keeps its speaker. Every quote is re-checked word for word; a result "
+            "that fails is marked incomplete, never 'no action'.",
+            "The note is dated on the demo day, so it shows on Today from the next demo day on.",
+            "Runs on the Claude API with a hard $1.00 demo limit (config/budget.yaml).",
+        ]
+    )
+    st.stop()
+
+# ----------------------------------------------------------------- saved calls (pilot history)
+ds, plan, runs = common.data()
 hcp_id = common.pick_hcp()
 if hcp_id is None:
     st.stop()
@@ -43,7 +263,7 @@ run_id = st.selectbox(
     "Call",
     list(by_id),
     format_func=lambda r: _label(by_id[r]),
-    help="Demo: choose one of your saved notes. A live version would start from a blank note.",
+    help="Pilot history: one of your saved notes and the result saved for it.",
 )
 c = by_id[run_id]
 trig = ds.records_by_id.get(c.run.trigger_note_id or "")
@@ -72,44 +292,5 @@ if not c.ok:
 
 res = c.result
 assert isinstance(res, PostInteractionResult)
-common.show_safety(res.safety, ds, where="this note")
-
-st.subheader("Next steps")
-st.caption("You decide; nothing is sent.")
-for n_act, a in enumerate(res.proposed_actions):
-    who = common.HANDLER_LABEL.get(a.handled_by.value, "") if a.handled_by else ""
-    with ui.card(f"act-{n_act}"):
-        ui.row(
-            ui.name(common.ACTION_LABEL[a.action_type.value]),
-            *([ui.chip(who, "gray")] if who else []),
-            *([ui.meta(a.timing)] if a.timing else []),
-        )
-        st.markdown(common.esc(a.rationale))
-        if a.evidence:
-            with st.expander("Why"):
-                common.show_evidence(common.evidence_views(a.evidence, ds))
-
-if res.findings:
-    st.subheader("What was said")
-    for f in res.findings:
-        ui.row(ui.chip(f"speaker: {f.speaker_role.value.replace('_', ' ')}", "gray"))
-        st.markdown(common.esc(f.summary))
-if res.missing_information:
-    st.subheader("Still unknown")
-    st.markdown("\n".join(f"- {common.esc(m)}" for m in res.missing_information))
-
+render_result(res, ds, f"saved-{run_id}", None)
 common.feedback(f"call-{run_id}", "result")
-
-common.how_it_works(
-    [
-        "In this demo you pick one of your saved notes and see the result that was saved for it. "
-        "A live version would analyze the note you type; nothing here calls a model.",
-        "The safety check is separate from the next steps and is never replaced by them.",
-        "Each statement keeps its speaker: a nurse's or coordinator's words are never attributed "
-        "to the doctor.",
-        "Every quote is re-checked word for word against the note before it is shown. A result "
-        "that fails is marked incomplete, never 'no action'.",
-        "The assistant never writes messages to doctors and never gives patient treatment advice.",
-        f"Prompt version of this result: {c.run.prompt_version or '?'}.",
-    ]
-)

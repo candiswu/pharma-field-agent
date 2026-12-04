@@ -11,12 +11,13 @@ from cc_data import (
     access_issues,
     batch_stats,
     latest_case_runs,
+    load_insights,  # noqa: E402
     safety_worklist,
     screen_notes,
     territory_of,
 )
 
-from pfna.insights import latest_run, load_run
+from pfna.insights import latest_run
 
 role = current_role()
 page_setup(
@@ -28,7 +29,7 @@ page_setup(
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
 SAFETY_DAY = datetime(2026, 5, 5, 9, 0)  # the safety queue's default demo clock
 run_dir = latest_run(INSIGHTS_RUNS)
-ins = load_run(run_dir) if run_dir else None
+ins = load_insights(run_dir) if run_dir else None
 
 
 def _safety() -> str:
@@ -52,6 +53,12 @@ def _brand() -> str:
     return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} themes"
 
 
+def _review() -> str:
+    from pfna import crm
+
+    return f"{crm.review_summary()['pending']} new notes waiting"
+
+
 def _ops() -> str:
     stats = [b for b in batch_stats() if b.get("mean_cost_usd") is not None]
     return f"${stats[-1]['mean_cost_usd']:.3f} per case, latest batch" if stats else "No runs yet"
@@ -64,6 +71,8 @@ CARDS = [
      "Where should access support go first, next to each territory's goal gap?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
      "Which access barriers, questions and competitor mentions recur?", _brand),
+    ("data_review", "pages/8_Field_data_review.py", "Field data review",
+     "Is the AI's reading of each new note right before it reaches any report?", _review),
     ("ai_ops", "pages/4_AI_operations.py", "Cost and scale",
      "What would PFNA cost for N reps, and how fast is it?", _ops),
     ("quality", "pages/5_Quality.py", "Quality",

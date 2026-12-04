@@ -52,4 +52,19 @@ alignment and goals from the data spine `data/pilot/context/ctx_v1`; saved model
 `runs/`. Details: `docs/worklog/command-center.md`.
 """
 )
+st.subheader("Demo database")
+from cc_common import current_role  # noqa: E402
+
+from pfna import crm  # noqa: E402
+
+info = crm.meta()
+st.caption(
+    f"Demo CRM copied from `{info.get('source_dir')}` (golden data, read only) on "
+    f"{info.get('reset_at', '?')[:16].replace('T', ' ')}. {len(crm.live_notes())} live notes since."
+)
+if current_role() == "admin":
+    if st.button("Reset demo (erase live notes, ratings, reviews and marks)",
+                 icon=":material/restart_alt:"):  # fmt: skip
+        crm.reset()
+        st.success("Reset: the demo starts again from the golden data.")
 footer()

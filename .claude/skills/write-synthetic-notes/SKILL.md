@@ -12,6 +12,20 @@ Read SPEC §3, §5, §8, §9 and `docs/ASSUMPTIONS.md` first.
 2. **Generation** only through `scripts/generate_notes.py`, which logs prompt version, model ID, settings, raw output, usage, and timestamp to `runs/generation/`.
 3. **Review** with the `data-reviewer` subagent, then a human. Record decisions in `data/pilot/generated/<run_id>/review_log.csv`, then list approved runs in `data/pilot/generated/APPROVED.md` and move superseded runs to the `archive/` folders. Full workflow: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`.
 
+## Who reads the notes (added 2026-12-04)
+The same notes feed the Rep Assistant (follow-ups, visit prep, log a call, my territory), a Field data
+review step (checks the AI's speaker, theme, topic and access issue) and the Command Center (brand
+insights, field leadership, safety queue, AI operations). Screen-by-screen needs and a proposed coverage
+checklist: `docs/synthetic_data/SYNTHETIC_DATA_AGENT.md`, "Who uses this data". Most important (Proposed
+unless noted):
+- **Write call notes, not dashboard input.** No counts, theme/topic labels or status tags in note text;
+  those are derived later. Generator v7 (proposed, not used yet) says this.
+- **Plan for aggregation and status.** Spread notes over all months (June is thin in approved_v3) and
+  across reps so topics can reach A14 (>= 5 notes from >= 3 reps); give access issues later office
+  statements or follow-up events so status can be open, resolved or unknown.
+- **Speaker exact, safety realistic** (already agreed rules): the reviewer checks the speaker against the
+  text; potential safety information stays a minority, mixed into calls about something else.
+
 ## Note content rules
 - Retrospective rep documentation in a rep's voice — not transcripts, not invented dialogue.
 - Record the **actual speaker role** (physician, nurse, coordinator, navigator, office staff). Never move a staff member's view onto the physician.

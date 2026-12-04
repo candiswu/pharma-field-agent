@@ -12,12 +12,13 @@ from cc_data import (
     followthrough,
     goal_gap,
     hcp_names,
+    load_insights,  # noqa: E402
     revenue_at_risk,
     rx_as_of,
     territory_of,
 )
 
-from pfna.insights import latest_run, load_run
+from pfna.insights import latest_run
 
 page_setup(
     "Field leadership",
@@ -31,7 +32,7 @@ if run_dir is None:
     st.warning("No insights run yet.")
     footer()
     st.stop()
-run = load_run(run_dir)
+run = load_insights(run_dir)
 
 as_of_date = st.columns([1, 3])[0].date_input(
     "Data as of", value=datetime(2026, 6, 30).date(),

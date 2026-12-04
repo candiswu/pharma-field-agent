@@ -30,6 +30,7 @@ ROLES = {
     "field_leadership": "Field leadership (district / regional manager)",
     "drug_safety": "Drug safety intake (simulated)",
     "ai_ops": "Commercial ops / AI operations",
+    "data_review": "Field data review (insights analyst / data steward)",
     "admin": "Demo admin (all internal pages)",
 }
 BLOCKED_ROLES = {"rep", "field_rep", "sales_rep"}
@@ -41,8 +42,10 @@ PAGE_ROLES = {
     "drug_safety": {"drug_safety", "admin"},
     "ai_ops": {"ai_ops", "admin"},
     "quality": {"ai_ops", "admin"},
+    # Checks the AI's tags on new notes before they reach any report (Proposed SPEC v1.15).
+    "data_review": {"data_review", "admin"},
     # Lineage shows only rules and public sources (no notes, no Rx): open to every internal role.
-    "lineage": {"brand", "field_leadership", "drug_safety", "ai_ops", "admin"},
+    "lineage": {"brand", "field_leadership", "drug_safety", "ai_ops", "data_review", "admin"},
 }
 
 

@@ -13,6 +13,7 @@ from datetime import date, datetime, time
 import pfna_ui as ui
 import streamlit as st
 
+from pfna import crm
 from pfna import followups as fu
 from pfna.brand import load_brand
 from pfna.context import load_context
@@ -58,16 +59,34 @@ STATUS_LABEL = {
 # ------------------------------------------------------------------ data (cached, read-only)
 
 
-@st.cache_resource(show_spinner=False)
-def _base():
-    ds = fu.load_dataset()
+# The data now comes from the demo CRM (pfna.crm): the golden data set copied into one database
+# that both apps share, plus every note the rep writes. `crm.version()` changes on every write, so
+# the cached copies below are rebuilt after a new note, a mark or a review.
+
+
+def crm_version() -> int:
+    crm.ensure()
+    return crm.version()
+
+
+@st.cache_resource(show_spinner=False, max_entries=4)
+def _base_v(v: int):
+    ds = fu.load_dataset(crm.rep_dir())
     return ds, fu.load_saved_runs(known_records=set(ds.records_by_id)), load_context()
 
 
-@st.cache_resource(show_spinner=False)
-def _plan(day: date) -> fu.CallPlan:
-    ds, _, ctx = _base()
+def _base():
+    return _base_v(crm_version())
+
+
+@st.cache_resource(show_spinner=False, max_entries=16)
+def _plan_v(day: date, v: int) -> fu.CallPlan:
+    ds, _, ctx = _base_v(v)
     return fu.call_plan_as_of(ds, datetime.combine(day, DAY_START), ctx)
+
+
+def _plan(day: date) -> fu.CallPlan:
+    return _plan_v(day, crm_version())
 
 
 def data():
@@ -242,17 +261,17 @@ def safety_unavailable(where: str) -> None:
     )
 
 
-@st.cache_data(show_spinner=False)
-def _open_counts(rep_id: str, day: date) -> dict[str, int]:
+@st.cache_data(show_spinner=False, max_entries=32)
+def _open_counts(rep_id: str, day: date, v: int = 0) -> dict[str, int]:
     """Documented open items per HCP on the rep's plan (same rules as Today). No Rx, no value."""
-    ds, runs, _ = _base()
-    plan = _plan(day)
+    ds, runs, _ = _base_v(v)
+    plan = _plan_v(day, v)
     now = datetime.combine(day, DAY_START)
     return {r.hcp_id: len(r.items) for r in fu.todays_followups(rep_id, now, ds, plan, runs)}
 
 
 def open_counts() -> dict[str, int]:
-    return _open_counts(current_user()["rep_id"], decision_at().date())
+    return _open_counts(current_user()["rep_id"], decision_at().date(), crm_version())
 
 
 def hcp_order(hcp_ids: list[str], counts: dict[str, int], names: dict[str, str]) -> list[str]:
@@ -289,7 +308,7 @@ def pick_hcp(label: str = "Doctor") -> str | None:
     return hcp_id
 
 
-# ------------------------------------------------------------------ demo stores (session only)
+# ------------------------------------------------------------------ marks (saved in the demo CRM)
 
 TODO_STATES = ["Done", "Handed off", "Waiting"]
 TODO_TONE = {"Done": "green", "Handed off": "gray", "Waiting": "amber"}
@@ -302,11 +321,22 @@ def todo_key(item: fu.OpenItem) -> str:
 
 
 def todo_marks() -> dict[str, str]:
-    """R2 demo store: what the rep marked this session. Never written to disk or to `data/`.
+    """R2: the rep's marks, saved in the demo CRM. Done and Handed off also write a follow-up
+    record (as a real CRM call log would), which closes the item and feeds follow-through time."""
+    return crm.marks(current_user()["rep_id"])
 
-    In a real deployment a mark would write a follow-up log entry in the CRM.
-    """
-    return st.session_state.setdefault("todo_marks", {})
+
+def save_mark(key: str, item: fu.OpenItem, state: str | None) -> None:
+    origin = item.evidence[0].record_id if item.evidence else None
+    crm.set_mark(
+        rep_id=current_user()["rep_id"],
+        item_key=key,
+        state=state,
+        reason=item.reason,
+        origin_record_id=origin,
+        hcp_id=item.hcp_id,
+        at=decision_at(),
+    )
 
 
 def feedback(key: str, what: str) -> None:

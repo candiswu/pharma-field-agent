@@ -11,13 +11,73 @@ Brand data: built on top of the notes (research → anchors → build, §13); no
 
 ## 1. Why it exists
 
-The PFNA app turns rep notes into follow-up recommendations. To build and evaluate it we need notes,
-but there is no public collection of real Kisqali rep notes. So we **generate research-informed
+PFNA is two apps on one shared data spine (SPEC v1.12): the **Rep Assistant** (front office) turns a
+rep's own notes into follow-up suggestions and visit prep, and the **Command Center** (back office)
+aggregates the same records for brand, field leadership, drug safety and AI operations. Both need
+notes, and there is no public collection of real Kisqali rep notes. So we **generate research-informed
 fictional notes** from scenario plans we write ourselves, where we already know what each note is
 meant to test.
 
 The app is only as good as this data. That is why the pipeline has several layers of checking
 before a note counts as usable.
+
+## Who uses this data (two apps, one data spine)
+
+Added 2026-12-04. Screens are from SPEC v1.12–v1.14 and `docs/ROADMAP_V2.md`; the mini-CRM and the
+Field data review role are new (Dec 4, not yet in SPEC). Rules below marked **Proposed** are not
+agreed yet.
+
+Generated data the apps read: `notes.csv` (note_id, hcp_id, site_id, rep_id, speaker_role,
+occurred_at, available_at, channel, text), `followup_events.csv` (event_id, originating_record_id,
+description, status_level, occurred_at, available_at), `hcps.csv`, the context set `ctx_v1`
+(calls, call plan, territories, goals, forecast, payers, formulary policies) and brand data
+(`brand_v3`, NBRx/NRx/TRx). The mini-CRM (stand-in for Veeva/Salesforce plus a warehouse) loads these;
+existing approved notes enter as "historical, already reviewed".
+
+| App / screen | Who | Reads | What it implies for generation |
+|---|---|---|---|
+| Rep Assistant: **Today's follow-ups** | Rep (own call plan only) | open items from notes + follow-up events, call plan | Open items need dated evidence in a note or event; safety items show as a banner, not a to-do (v1.13). |
+| Rep Assistant: **Visit prep** | Rep | that HCP's earlier notes, events, ctx_v1, brand trend | Histories need several notes over months so a brief has something to summarize; missing history stays unknown. |
+| Rep Assistant: **Log a call / write a note** (new) | Rep types a note; AI returns private suggestions the rep rates up/down; safety flags go to the safety queue | the typed note + that HCP's history | Generated notes are the reference for what a typed note looks like, so they must read like real CRM notes in a rep's own voice. |
+| Rep Assistant: **My territory** | Rep | ctx_v1 territory, call plan, goals; brand data | Every note's HCP must be aligned to the rep's territory in ctx_v1. |
+| **Field data review** (new) | Reviewer; does not see the rep's name (a project privacy choice by Candis, not an industry standard) | note text + the AI's proposed speaker, theme, topic, access issue | Speaker must be exact and stated in the text, because the reviewer checks it against the text. Theme/topic must be readable from what happened, never from labels in the text. |
+| Command Center: **Brand insights** | Brand team (no note text) | reviewed themes/topics, aggregated | A14: a cell shows only with >= 5 notes from >= 3 reps (A18: per topic × month and topic × region). Topics need enough notes spread across R01–R03. |
+| Command Center: **Field leadership** | Field leaders | reviewed open access issues per territory vs goal gap; follow-through time; A10/A19 dollar estimate | An access issue's status (open / resolved / unknown) comes only from later office statements or follow-up events. Follow-through time = note date to the follow-up event date, so events need realistic dates. |
+| Command Center: **Safety queue** | Drug safety | safety flags, forwarding records, minimum case elements (A4) | Safety items must be realistic and not in every note; some should lack case elements, and forwarding records allow the 1-business-day check (A4). |
+| Command Center: **AI operations** | AI/analytics owner | runs, cost, quality, eval gate | Volume and variety matter more than any single note; eval answers stay in `eval/` and never shape note text. |
+
+What this means for the notes (findings from `data/pilot/approved_v3`, 144 notes, 3 reps):
+- **Dates across all months.** The period is Jan–Jun 2026, but June has only 5 of 144 notes (Jan 30,
+  Feb 30, Mar 28, Apr 25, May 26). Month views and the latest visit prep look empty in June.
+- **Reps are uneven.** R01 60, R02 52, R03 32 notes. A14 needs 3 reps per cell, so R03's thin share
+  limits which cells can show.
+- **Access status cannot resolve yet.** All 30 follow-up events are `rep_recorded` and 22 are
+  `request_submitted` (8 blank); none records a later outcome. Field leadership can only show "open"
+  or "unknown" unless later notes or events say otherwise.
+- **Nothing in note text exists only to serve a dashboard.** Notes describe what happened in the
+  call. Counts, themes, topics and statuses are derived later by the AI and the reviewer, not
+  written into the text.
+
+### Coverage checklist for the next batch (Proposed, for Candis's approval)
+
+All items are proposals derived from the screens above; none is agreed yet.
+1. **Proposed:** spread `occurred_at` across all six months, with June at roughly the same share as
+   other months.
+2. **Proposed:** balance notes across R01–R03 so each main topic has >= 5 notes from >= 3 reps
+   (A14) in more than one month; a topic that cannot reach that is fine, but should be a choice.
+3. **Proposed:** for access issues, plan a later note (office statement) or follow-up event in some
+   histories that resolves the issue, in some that keeps it open, and leave some with no later
+   record (status stays unknown). Never infer an outcome the plan doesn't state.
+4. **Proposed:** give follow-up events realistic, varied gaps after their note so follow-through time
+   is not constant.
+5. **Proposed:** keep potential safety information in a minority of notes, mixed into calls about
+   something else (v1.14), with some missing case elements (A4).
+6. **Proposed:** keep speaker roles exact; include some staff speakers so the reviewer has real
+   speaker checks, while staying physician-centered (mentor feedback, SPEC v1.8).
+7. **Proposed:** every HCP in a new history must be aligned to a territory in the context set before
+   generation, or ctx_v1 must be rebuilt.
+8. Existing rules unchanged: no meals or in-service words (A7), oral therapy only, no invented company
+   roles (A12), hidden intent never in notes, no Rx numbers or trends in notes (SPEC v1.11).
 
 ## 2. The big picture
 
@@ -60,6 +120,7 @@ badly, but it can't move a date or change who said something without a check cat
 | File | What it is |
 |---|---|
 | `prompts/generation/generate_history_v6.md` | **Generator system prompt.** How notes must read, what never to write, output JSON format. Currently used: v6 (v5 added the no-meals rule, A7; v6 adds the mentor's Nov 20 rules: oral therapy only, no invented company roles or programs, practical questions recorded without patient-specific advice, cost raised in plain words). |
+| `prompts/generation/generate_history_v7.md` | **Proposed, not used** (2026-12-04): v6 plus one paragraph saying the notes are later read by the rep, a reviewer and back-office views, so they must read like real CRM notes (no counts, theme labels or status tags). Switch only after Candis approves, and delete its header comment then (the pipeline sends the file as-is). |
 | `prompts/generation/review_history_v4.md` | **AI reviewer system prompt.** Issue types and when something is an error vs. a warning. v4 adds `oral_route`, `invented_role`, `treatment_advice`, `financial_detail` (all errors). |
 | `data/scenarios/pilot_v1.yaml` | Scenario plan for H002–H004 (approved). |
 | `data/scenarios/pilot_v2.yaml` | Scenario plan for H005–H010 (H005–H009 approved; H010 proposed, not yet approved). Renamed from `pilot_v2_draft.yaml` on Nov 17. |
