@@ -82,11 +82,11 @@ led = Ledger().state()
 limit = (BudgetConfig.load().phases.get("live_demo") or {}).get("limit_usd")
 spent = led.spent(phase="live_demo")
 k = st.columns(4)
-k[0].metric("Live notes processed", lc["notes"], help="Notes reps wrote in the Rep Assistant.")
-k[1].metric("Cost per note", f"${lc['mean_usd']:.3f}" if lc["mean_usd"] is not None else "—",
+k[0].metric("Live notes", lc["notes"], help="Notes reps wrote in the Rep Assistant.")
+k[1].metric("Per note", f"${lc['mean_usd']:.3f}" if lc["mean_usd"] is not None else "—",
             help="All three steps: safety check (Haiku), next steps (Opus), tags (Sonnet).")  # fmt: skip
-k[2].metric("Time per note", f"{lc['mean_latency_s']:.0f} s" if lc["mean_latency_s"] else "—")
-k[3].metric("API spend, live demo", f"${spent:.2f}" + (f" of ${limit:.2f}" if limit else ""),
+k[2].metric("Time", f"{lc['mean_latency_s']:.0f} s" if lc["mean_latency_s"] else "—")
+k[3].metric("API spent", f"${spent:.2f}" + (f" of ${limit:.2f}" if limit else ""),
             help="From the budget ledger (runs/budget/ledger.jsonl), phase live_demo.")  # fmt: skip
 st.caption(
     "Billed on the Claude API at list price with a hard cap (config/budget.yaml). Each note runs "
