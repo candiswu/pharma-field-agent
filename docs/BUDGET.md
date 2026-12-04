@@ -24,6 +24,15 @@ and is not counted here; `mock` is free.
 | Resume without regenerating | each finished history is checkpointed (`result.json`); `--run-id X --resume` skips it |
 | Old unbudgeted client retired | `pfna.model_client.AnthropicClient` now refuses to construct |
 
+## Live demo phase (SPEC v1.15)
+
+`live_demo`: **$1.00**, set by Candis on 2026-12-04 inside the existing $5 allocation (the total is unchanged).
+Used only by the Rep Assistant's "Write a note" (`src/pfna/live.py`): per note one Opus call (next steps,
+`recommendation`), one Haiku call (`safety_screen`) and one Sonnet call (`insight_tags`), plus at most one repair
+each. Measured about $0.05 per note, so the phase covers roughly 15–20 demo notes. Reservations are released as
+each call settles. The allocation is a **lifetime** cap for this app, not a monthly or daily one; the Console's
+organization spend limit (below) is the monthly one.
+
 ## Files
 
 | Path | What it is |
