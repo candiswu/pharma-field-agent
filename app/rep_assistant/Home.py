@@ -11,30 +11,31 @@ from pathlib import Path
 
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # so pages can `import common`
-_SRC = Path(__file__).resolve().parents[2] / "src"  # the engine, without needing `pip install -e .`
-if str(_SRC) not in sys.path:
-    sys.path.insert(0, str(_SRC))
+_HERE = Path(__file__).resolve().parent
+for _p in (_HERE, _HERE.parent, _HERE.parents[1] / "src"):  # pages, shared UI, the engine
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 import common  # noqa: E402
+import pfna_ui as ui  # noqa: E402
 
 st.set_page_config(page_title="Rep Assistant", page_icon=":material/assignment:", layout="centered")
+ui.style()
 
 if "user" not in st.session_state:
     common.login_form()
     common.footer()
     st.stop()
 
-HERE = Path(__file__).resolve().parent / "views"
+VIEWS = _HERE / "views"
 pages = [
-    st.Page(
-        HERE / "followups.py", title="Today's follow-ups", icon=":material/today:", default=True
-    ),
-    st.Page(HERE / "brief.py", title="Pre-call brief", icon=":material/description:"),
-    st.Page(HERE / "after_call.py", title="After-call results", icon=":material/task_alt:"),
-    st.Page(HERE / "territory.py", title="My territory", icon=":material/map:"),
+    st.Page(VIEWS / "followups.py", title="Today", icon=":material/today:", default=True),
+    st.Page(VIEWS / "brief.py", title="Visit prep", icon=":material/description:"),
+    st.Page(VIEWS / "after_call.py", title="Log a call", icon=":material/edit_note:"),
+    st.Page(VIEWS / "territory.py", title="My territory", icon=":material/map:"),
 ]
-nav = st.navigation(pages)
+# Top navigation: one tap between pages on a phone; the sidebar only holds account and demo clock.
+nav = st.navigation(pages, position="top")
 common.sidebar()
 nav.run()
 common.footer()

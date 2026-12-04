@@ -219,7 +219,10 @@ def test_command_center_never_reads_eval_or_scenarios():
 
 
 def test_every_page_has_footer_and_who_line():
-    for page in [APP / "Home.py", *sorted((APP / "pages").glob("*.py"))]:
+    # Home.py is now only the role-based router (and sign-in, which has its own footer); the
+    # landing content moved to overview.py.
+    assert "footer()" in (APP / "Home.py").read_text()
+    for page in [APP / "overview.py", *sorted((APP / "pages").glob("*.py"))]:
         src = page.read_text()
         assert "footer()" in src and "page_setup(" in src, page.name
 
@@ -241,12 +244,13 @@ NO_RUN = pytest.mark.skipif(
 
 @NO_RUN
 @pytest.mark.parametrize(
-    "page", ["Home.py", *[p.name for p in sorted((APP / "pages").glob("*.py"))]]
+    "page",
+    ["Home.py", "overview.py", *[p.name for p in sorted((APP / "pages").glob("*.py"))]],
 )
 def test_pages_render_without_errors(page):
     from streamlit.testing.v1 import AppTest
 
-    path = APP / page if page == "Home.py" else APP / "pages" / page
+    path = APP / page if page in ("Home.py", "overview.py") else APP / "pages" / page
     at = AppTest.from_file(str(path), default_timeout=60)
     at.session_state["cc_role"] = "admin"
     at.session_state["cc_user"] = "test"

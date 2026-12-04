@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -410,12 +411,14 @@ def test_app_smoke_login_and_rep_isolation():
         at.run()
         assert not at.exception, page
         if page == "views/territory.py":
-            text = " ".join(m.value for m in at.markdown)
+            text = " ".join(m.value for m in (*at.title, *at.markdown))
             assert "Central" in text and "North" not in text  # own territory only
             continue
-        assert set(at.selectbox[0].options) <= {
+        own = {
             f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
         }
+        for label in at.selectbox[0].options:  # R7 may append " · N open" to the label
+            assert label.split(" · ")[0] + " · " + label.split(" · ")[1] in own
     assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
 
 
@@ -442,3 +445,87 @@ def test_safety_item_is_a_banner_not_a_todo():
     assert all("not a sales to-do" in b for b in banners)
     rows = [m.value for m in at.markdown]
     assert not any("Potential safety information" in m for m in rows)  # never a task row
+
+
+# ---------- redesign: R2 marks (session only) and R7 picker order (never Rx) ----------
+
+
+def _rep_common():
+    for p in (ROOT / "app", ROOT / "app/rep_assistant"):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    import common
+
+    return common
+
+
+def test_picker_order_takes_only_open_counts_and_names():
+    """R7: doctors with open items first (in Today's order), then by name. No Rx input exists."""
+    import inspect
+
+    common = _rep_common()
+    assert list(inspect.signature(common.hcp_order).parameters) == ["hcp_ids", "counts", "names"]
+    names = {"H1": "Dr. A", "H2": "Dr. B", "H3": "Dr. C", "H4": "Dr. D"}
+    counts = {"H3": 1, "H1": 4}  # Today's order: H3 (e.g. safety) before H1
+    assert common.hcp_order(list(names), counts, names) == ["H3", "H1", "H2", "H4"]
+
+
+def _signed_in_rep1():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app/rep_assistant/Home.py"), default_timeout=60)
+    at.secrets["rep_users"] = {
+        "rep1": {
+            "rep_id": "R01",
+            "display_name": "Demo Rep 1",
+            "password_sha256": "15dac41b23868b3bda60f6960047d2c0884aff7d0e5c2e8bf19313930c42f247",
+        }
+    }
+    at.run()
+    at.text_input[0].input("rep1")
+    at.text_input[1].input("demo-r01")
+    at.button[0].click()
+    at.run()
+    assert not at.exception
+    return at
+
+
+def test_marking_a_todo_is_session_only_and_never_touches_data():
+    """R2: a mark lives in session state only; nothing under data/ or runs/ changes."""
+    import hashlib
+
+    def digest():
+        h = hashlib.sha256()
+        for d in ("data/pilot/approved_v2", "runs/recommendation"):
+            for p in sorted((ROOT / d).rglob("*")):
+                if p.is_file():
+                    h.update(p.read_bytes())
+        return h.hexdigest()
+
+    before = digest()
+    at = _signed_in_rep1()
+    common = _rep_common()
+    ds, runs = fu.load_dataset(), fu.load_saved_runs()
+    plan = fu.call_plan_as_of(ds, DEMO)
+    rows = fu.todays_followups("R01", DEMO, ds, plan, runs)
+    todo = next(i for r in rows for i in r.items if i.urgency != fu.Urgency.safety)
+    at.session_state["todo_marks"] = {common.todo_key(todo): "Done"}
+    at.run()
+    assert not at.exception
+    assert any("1 marked" in m.value for m in at.markdown)
+    assert digest() == before
+    # Safety banners have no mark control and stay banners.
+    assert all("not a sales to-do" in e.value for e in at.error)
+
+
+def test_log_a_call_shows_saved_result_only_after_asking():
+    """R1: Log a call shows the saved result for one of the rep's own notes; no model call."""
+    at = _signed_in_rep1()
+    at.switch_page("views/after_call.py")
+    at.run()
+    assert not at.exception
+    assert not any("Next steps" == s.value for s in at.subheader)
+    next(b for b in at.button if b.label == "Get next steps").click()
+    at.run()
+    assert not at.exception
+    assert any("Next steps" == s.value for s in at.subheader)
