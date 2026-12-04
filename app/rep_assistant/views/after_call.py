@@ -230,7 +230,7 @@ if mode == "Write a note":
             "name: they see the territory only) before the note reaches brand or field reports.",
             "Each statement keeps its speaker. Every quote is re-checked word for word; a result "
             "that fails is marked incomplete, never 'no action'.",
-            "The note is dated on the demo day, so it shows on Today from the next demo day on.",
+            "The note is dated on the demo day at the current clock time; Today shows it once it is before the 8:00 demo clock (else from the next demo day).",
             "Runs on the Claude API with a hard $1.00 demo limit (config/budget.yaml).",
         ]
     )
