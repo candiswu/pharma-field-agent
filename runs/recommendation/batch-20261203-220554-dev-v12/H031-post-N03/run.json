@@ -1,0 +1,84 @@
+{
+  "run_id": "H031-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "decision_at": "2026-03-31T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ferreira mentioned that a previously discussed patient is doing better; the note does not say which patient or what this refers to.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H031-N03",
+            "excerpt": "She mentioned that the patient we had talked about earlier is doing better."
+          }
+        ]
+      },
+      {
+        "summary": "The rep made a short stop at Northshore Oncology to see Dr. Ferreira.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H031-N03",
+            "excerpt": "Short stop at Northshore Oncology to see Dr. Ferreira."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note contains no request, question or logistics need. The earlier access introduction (H031-E01) is documented as submitted, and the note raises nothing new about it.",
+        "evidence": [
+          {
+            "record_id": "H031-N03",
+            "excerpt": "the patient we had talked about earlier is doing better"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferreira mentioned that a previously discussed patient is doing better; the note does not say which patient or what this refers to.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"She mentioned that the patient we had talked about earlier is doing better.\"}]},{\"summary\":\"The rep made a short stop at Northshore Oncology to see Dr. Ferreira.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"Short stop at Northshore Oncology to see Dr. Ferreira.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note contains no request, question or logistics need. The earlier access introduction (H031-E01) is documented as submitted, and the note raises nothing new about it.\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"the patient we had talked about earlier is doing better\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H031-N03",
+    "H031-N01",
+    "H031-N02",
+    "H031-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5013,
+    "output_tokens": 575,
+    "reported_cost_usd": 0.0324309,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.67,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.663
+}

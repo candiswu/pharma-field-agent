@@ -1,0 +1,83 @@
+{
+  "run_id": "H031-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "decision_at": "2026-02-23T20:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "A nurse in Dr. Ferreira's office asked a general question about how often tiredness is reported with Kisqali; no specific patient or event is described.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H031-N02",
+            "excerpt": "asking how often tiredness is reported with Kisqali"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the adverse reactions section of the PI, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H031-N02",
+            "excerpt": "Pointed her to the adverse reactions section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's general question was addressed by referral to the label, and the note records no further request. The earlier out-of-pocket cost item is not raised in this note and already has an access introduction on record (H031-E01).",
+        "evidence": [
+          {
+            "record_id": "H031-N02",
+            "excerpt": "Pointed her to the adverse reactions section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"A nurse in Dr. Ferreira's office asked a general question about how often tiredness is reported with Kisqali; no specific patient or event is described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H031-N02\",\"excerpt\":\"asking how often tiredness is reported with Kisqali\"}]},{\"summary\":\"The rep pointed the nurse to the adverse reactions section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N02\",\"excerpt\":\"Pointed her to the adverse reactions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The nurse's general question was addressed by referral to the label, and the note records no further request. The earlier out-of-pocket cost item is not raised in this note and already has an access introduction on record (H031-E01).\",\"evidence\":[{\"record_id\":\"H031-N02\",\"excerpt\":\"Pointed her to the adverse reactions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H031-N02",
+    "H031-N01",
+    "H031-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4921,
+    "output_tokens": 618,
+    "reported_cost_usd": 0.032578499999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.915,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.911
+}

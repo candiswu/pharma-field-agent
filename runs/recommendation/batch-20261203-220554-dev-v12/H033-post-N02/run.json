@@ -1,0 +1,82 @@
+{
+  "run_id": "H033-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-02-27T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Stone's front desk confirmed a visit for mid-March.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called Dr. Stone's front desk to arrange the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Called Dr. Stone's front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note only confirms a mid-March visit that is already scheduled, so no new request or gap needs action. The records do not say whether this visit is the introduction to the new nurse practitioner that Dr. Stone asked for in H033-N01; the pre-call brief covers that earlier item.",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone's front desk confirmed a visit for mid-March.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"}]},{\"summary\":\"The rep called Dr. Stone's front desk to arrange the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Called Dr. Stone's front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note only confirms a mid-March visit that is already scheduled, so no new request or gap needs action. The records do not say whether this visit is the introduction to the new nurse practitioner that Dr. Stone asked for in H033-N01; the pre-call brief covers that earlier item.\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N02",
+    "H033-N01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4790,
+    "output_tokens": 714,
+    "reported_cost_usd": 0.0334479,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.334,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.322
+}

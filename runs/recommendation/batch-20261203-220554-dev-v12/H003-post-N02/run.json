@@ -1,0 +1,99 @@
+{
+  "run_id": "H003-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-03-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          }
+        ]
+      },
+      {
+        "summary": "The rep judged the question beyond what they can discuss and offered to submit a medical information request; the note documents an offer, not a submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "That's beyond what I can discuss, so I offered to put in a medical information request"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor agreed to the medical information request and asked for the response in writing.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Okafor",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Okafor asked an unsolicited scientific question about NATALEE subgroup results and agreed to a medical information request with a written response. No record shows that the rep has submitted the request yet.",
+        "evidence": [
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She asked a detailed question about NATALEE results in a particular patient subgroup."
+          },
+          {
+            "record_id": "H003-N02",
+            "excerpt": "She agreed and asked for the response in writing."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked a detailed question about NATALEE results in a particular patient subgroup.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"}]},{\"summary\":\"The rep judged the question beyond what they can discuss and offered to submit a medical information request; the note documents an offer, not a submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"That's beyond what I can discuss, so I offered to put in a medical information request\"}]},{\"summary\":\"Dr. Okafor agreed to the medical information request and asked for the response in writing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Okafor\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Okafor asked an unsolicited scientific question about NATALEE subgroup results and agreed to a medical information request with a written response. No record shows that the rep has submitted the request yet.\",\"evidence\":[{\"record_id\":\"H003-N02\",\"excerpt\":\"She asked a detailed question about NATALEE results in a particular patient subgroup.\"},{\"record_id\":\"H003-N02\",\"excerpt\":\"She agreed and asked for the response in writing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N02",
+    "H003-N01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4933,
+    "output_tokens": 872,
+    "reported_cost_usd": 0.0377908,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.015,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.009
+}

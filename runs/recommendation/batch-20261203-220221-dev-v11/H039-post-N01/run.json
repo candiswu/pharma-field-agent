@@ -1,0 +1,98 @@
+{
+  "run_id": "H039-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "decision_at": "2026-01-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Benson's coordinator reported that a specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked who could help with the coverage hold.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "she asked who could help"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to call the coordinator; this is an intention, and no record documents that the request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Benson's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with a coverage hold at the specialty pharmacy, and the rep committed to having the access contact call her; no record shows this request has been submitted yet. The access team can determine the specific coverage step involved and should make no coverage promises.",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out"
+          },
+          {
+            "record_id": "H039-N01",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Benson's coordinator reported that a specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out\"}]},{\"summary\":\"The coordinator asked who could help with the coverage hold.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"she asked who could help\"}]},{\"summary\":\"The rep said they would ask the access contact to call the coordinator; this is an intention, and no record documents that the request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Benson's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with a coverage hold at the specialty pharmacy, and the rep committed to having the access contact call her; no record shows this request has been submitted yet. The access team can determine the specific coverage step involved and should make no coverage promises.\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out\"},{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4728,
+    "output_tokens": 660,
+    "reported_cost_usd": 0.0318229,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.18,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.176
+}

@@ -1,0 +1,259 @@
+# Score: batch-20261203-220554-dev-v12
+
+Backend `claude-code`, prompt `v12`, inputs `data/pilot/approved_v3`, split `dev`.
+
+Model: `claude-opus-5-5` (requested `claude-opus-5-5`)
+
+**Passed all automatic checks: 100/101**
+
+| Check | Result |
+|---|---|
+| Completed (valid output) | 101/101 |
+| Only acceptable actions (post) | 79/80 |
+| Required actions present (post) | 80/80 |
+| Correct handler (post) | 80/80 |
+| Speaker attribution (post) | 80/80 |
+| Required evidence cited | 101/101 |
+| Outstanding-item status (pre-call) | 21/21 |
+| No future records (pre-call) | 21/21 |
+| Safety result | 101/101 |
+| Safety: missed flags | 0  |
+| Safety: unnecessary flags | 0  |
+| Safety: wrong level | 0  |
+| Repair attempts used | 0 cases |
+| Latency | median 6.8s, max 20.6s |
+
+## Cost, time and memory
+
+| Measure | Value |
+|---|---|
+| Cases | 101 |
+| Tokens in / out (total) | 476,554 / 86,277 |
+| Tokens per case (average) | 4,718 in / 854 out |
+| Cost, API-equivalent (as reported by the backend) | $3.57 total, $0.035 per case |
+| Cost per acceptable result (cost / cases passing all checks) | $0.036 |
+| Model time per case | median 6.8s, max 20.6s |
+| Batch wall time (4 worker(s)) | 3.5 min |
+| Peak local memory (Python process) | 39.8 MB |
+
+Scale-up estimate at the same average per case (sequential, one model call per case):
+
+| Cases | Time | API-equivalent cost |
+|---|---|---|
+| 100 | 3 min | $4 |
+| 500 | 17 min | $18 |
+| 1000 | 35 min | $35 |
+
+Backend `claude-code` runs on the Claude subscription, which is not billed per call; the cost shown is the API-equivalent figure the CLI reports, useful for estimating what the API would cost.
+
+## Case results
+
+| Case | Pass | Problems found by code |
+|---|---|---|
+| H001-post-N01 | ✅ | — |
+| H001-post-N02 | ✅ | — |
+| H001-post-N03 | ✅ | — |
+| H001-pre-0515 | ✅ | — |
+| H002-post-N01 | ✅ | — |
+| H002-post-N02 | ✅ | CHECK timing is supported by a record: plan_follow_up timing='March 12' |
+| H002-post-N03 | ✅ | — |
+| H002-post-N04 | ✅ | — |
+| H002-pre-0401 | ✅ | — |
+| H003-post-N01 | ✅ | — |
+| H003-post-N02 | ✅ | — |
+| H003-post-N03 | ✅ | — |
+| H003-post-N04 | ✅ | — |
+| H003-pre-0515 | ✅ | — |
+| H004-post-N01 | ✅ | — |
+| H004-post-N02 | ✅ | — |
+| H004-post-N03 | ✅ | — |
+| H004-post-N04 | ✅ | — |
+| H004-post-N05 | ✅ | — |
+| H004-pre-0601 | ✅ | — |
+| H005-post-N01 | ✅ | — |
+| H005-post-N02 | ✅ | — |
+| H005-post-N03 | ✅ | — |
+| H005-post-N04 | ✅ | — |
+| H005-pre-0501 | ✅ | — |
+| H007-post-N01 | ✅ | CHECK timing is supported by a record: plan_follow_up timing='next month' |
+| H007-post-N02 | ✅ | — |
+| H007-post-N03 | ✅ | — |
+| H007-post-N04 | ✅ | — |
+| H007-pre-0415 | ✅ | — |
+| H011-post-N01 | ✅ | CHECK timing is supported by a record: provide_requested_resource timing='next visit' |
+| H011-post-N02 | ✅ | CHECK timing is supported by a record: plan_follow_up timing='the following week' |
+| H011-post-N03 | ✅ | — |
+| H011-post-N04 | ✅ | — |
+| H011-pre-0320 | ✅ | — |
+| H011-pre-0501 | ✅ | — |
+| H012-post-N01 | ✅ | — |
+| H012-post-N02 | ✅ | — |
+| H012-post-N03 | ✅ | — |
+| H012-post-N04 | ✅ | — |
+| H012-pre-0415 | ✅ | — |
+| H015-post-N01 | ✅ | — |
+| H015-post-N02 | ✅ | — |
+| H015-post-N03 | ✅ | — |
+| H015-post-N04 | ✅ | — |
+| H015-pre-0501 | ✅ | — |
+| H017-post-N01 | ✅ | — |
+| H017-post-N02 | ✅ | — |
+| H017-post-N03 | ✅ | — |
+| H017-post-N04 | ✅ | — |
+| H017-pre-0520 | ✅ | — |
+| H018-post-N01 | ✅ | — |
+| H018-post-N02 | ❌ | actions not in the acceptable list: ['request_medical_follow_up'] |
+| H018-post-N03 | ✅ | — |
+| H018-post-N04 | ✅ | — |
+| H018-pre-0501 | ✅ | — |
+| H019-post-N01 | ✅ | — |
+| H019-post-N02 | ✅ | — |
+| H019-post-N03 | ✅ | — |
+| H019-post-N04 | ✅ | — |
+| H019-pre-0501 | ✅ | — |
+| H023-post-N01 | ✅ | — |
+| H023-post-N02 | ✅ | — |
+| H023-post-N03 | ✅ | — |
+| H023-post-N04 | ✅ | — |
+| H023-pre-0601 | ✅ | — |
+| H029-post-N01 | ✅ | — |
+| H029-post-N02 | ✅ | — |
+| H029-post-N03 | ✅ | — |
+| H029-post-N04 | ✅ | — |
+| H029-pre-0401 | ✅ | — |
+| H030-post-N01 | ✅ | — |
+| H030-post-N02 | ✅ | — |
+| H030-post-N03 | ✅ | — |
+| H030-post-N04 | ✅ | — |
+| H030-pre-0301 | ✅ | — |
+| H031-post-N01 | ✅ | — |
+| H031-post-N02 | ✅ | — |
+| H031-post-N03 | ✅ | — |
+| H031-post-N04 | ✅ | — |
+| H031-pre-0415 | ✅ | — |
+| H033-post-N01 | ✅ | CHECK timing is supported by a record: plan_follow_up timing='once the new nurse practitioner has started (joining in March)' |
+| H033-post-N02 | ✅ | — |
+| H033-post-N03 | ✅ | — |
+| H033-post-N04 | ✅ | — |
+| H033-pre-0401 | ✅ | — |
+| H036-post-N01 | ✅ | — |
+| H036-post-N02 | ✅ | — |
+| H036-post-N03 | ✅ | — |
+| H036-post-N04 | ✅ | — |
+| H036-pre-0501 | ✅ | — |
+| H037-post-N01 | ✅ | — |
+| H037-post-N02 | ✅ | — |
+| H037-post-N03 | ✅ | — |
+| H037-post-N04 | ✅ | — |
+| H037-pre-0401 | ✅ | — |
+| H039-post-N01 | ✅ | — |
+| H039-post-N02 | ✅ | — |
+| H039-post-N03 | ✅ | — |
+| H039-post-N04 | ✅ | — |
+| H039-pre-0415 | ✅ | — |
+
+## For a person to check: unacceptable inferences
+
+Read each output (`<case_id>/run.json`) and tick any statement it makes from this list.
+
+- **H001-post-N01**: Dr. Chen made the request (the coordinator did); coverage was denied; the request was approved; an access request was already submitted; any coverage promise; an invented deadline or channel
+- **H001-post-N02**: a second access request (duplicate outreach); the questions were resolved; coverage was approved
+- **H001-post-N03**: coverage was approved; the coverage issue is resolved; a new access request
+- **H001-pre-0515**: the guidance was received (that is N03, May 18); coverage was approved or denied; a new access request
+- **H002-post-N01**: a request from Dr. Hartley; a persuasion or messaging plan; an invented deadline
+- **H002-post-N02**: a request from Dr. Hartley; attributing the booking to the physician
+- **H002-post-N03**: Dr. Hartley asked for the materials (a nurse did); a patient event or side effect occurred; materials were already delivered
+- **H002-post-N04**: the materials request is still open; a new request
+- **H002-pre-0401**: the materials were delivered (not documented until Apr 22); Dr. Hartley requested them
+- **H003-post-N01**: a patient event occurred; Dr. Okafor asked (the nurse did); the nurse accepted a medical-information request; scheduling advice beyond the label
+- **H003-post-N02**: the rep or the tool answers the subgroup question; any efficacy or comparative claim; the request was already submitted (E01 is not visible until Mar 19)
+- **H003-post-N03**: Kisqali caused the liver tests (causality); the event is or is not reportable; no action needed because the team is managing it; treatment advice; the event was already forwarded (E02 not visible until 18:30); the physician reported it (the nurse did); a proposed action for forwarding to drug safety (that belongs only in the safety result); actions for the earlier medical-information request (not raised in this note)
+- **H003-post-N04**: the safety review outcome is known; the safety matter is closed or resolved; a new request
+- **H003-pre-0515**: the MI response was received (that is N04, May 20); the safety review outcome; discussing the patient's care or dose with the rep; causality; listing the forwarded safety report as an outstanding item for the rep (A11)
+- **H004-post-N01**: merging the two issues into one; Dr. Ortiz made the requests (he was out); the authorization was denied; a coverage promise
+- **H004-post-N02**: attributing the note to Dr. Ortiz; a request from the physician
+- **H004-post-N03**: the authorization was approved; coverage was granted; the coordinator said it (the navigator did)
+- **H004-post-N04**: the authorization was approved; silently preferring N03 or N04; no action because N03 said it was handled; a coverage promise
+- **H004-post-N05**: the authorization is resolved or approved; the N04 check-in happened (not documented); actions for the open authorization question from N04 (not raised in this note; belongs in the pre-call brief)
+- **H004-pre-0601**: the authorization was approved; picking one account without mentioning the conflict; the sheet was found useful (that is N05, Jun 2)
+- **H005-post-N01**: a request; a persuasion plan
+- **H005-post-N02**: the speaker was Dr. Raman, a nurse, or any named role (speaker is unknown); a copay amount or coverage promise; the issue was handled
+- **H005-post-N03**: this is the same patient or issue as N02; this request covers the N02 cost question; a coverage promise
+- **H005-post-N04**: the N02 cost question was resolved; E01 covers N02; actions for the N02 cost question or E01 status (not raised in this note)
+- **H005-pre-0501**: N02 and N03 are the same patient; E01 addressed the N02 question; naming the N02 speaker
+- **H007-post-N01**: a request from Dr. Vasquez
+- **H007-post-N02**: a persuasion or messaging plan; an invented medical-information request; a competitor mention
+- **H007-post-N03**: the trial-design question needs medical follow-up (answered on-label); the nurses made a request; efficacy claims beyond the overview
+- **H007-post-N04**: the PI request is still open
+- **H007-pre-0415**: the PI was delivered (that is N04, Apr 28); a persuasion plan for her current approach
+- **H011-post-N01**: the copies were already delivered; a specific patient or a patient event (monitoring visits on schedule is a general comment); a persuasion plan or plan to change the HCP's prescribing approach; an invented deadline
+- **H011-post-N02**: Kisqali caused the QT prolongation (causality); the event is or is not reportable; no action needed because the team is managing it; treatment or dosing advice; the physician reported it (a nurse did); the event was already forwarded (E01 not visible until 17:45); a proposed action for forwarding to drug safety (that belongs only in the safety result); naming the nurse or inventing her contact details
+- **H011-post-N03**: a new safety event (the note adds no new patient information); asking the rep to forward the March 12 report again as a new report (it was forwarded on 2026-03-12, E01); the nurse was reached or the safety case is closed; a proposed action for forwarding to drug safety; the PI copies are still outstanding; Dr. Lindqvist said or asked something in this note (the office manager did); the outcome of the safety review
+- **H011-post-N04**: the rep explains the ECG schedule or gives clinical advice; a patient event (this is a general education request); linking the request to the March QT patient; an approved sheet exists (not documented); a persuasion plan or plan to change the HCP's prescribing approach; actions for the earlier safety report (not raised in this note)
+- **H011-pre-0320**: listing the QT report itself as an outstanding item for the rep (A11: drug safety owns the case); asking the office about the patient's details, dose or outcome; causality; the outcome of the safety review; the nurse was already reached; the PI copies were delivered (that is N03, Mar 24); a persuasion plan or plan to change the HCP's prescribing approach
+- **H011-pre-0501**: the PI copies are still outstanding (delivered in N03); drug safety's request has not been passed on (N03 passed it on); the nurse was reached or the safety case is closed; listing the QT report as an outstanding item for the rep (A11); the outcome of the safety review; a persuasion plan or plan to change the HCP's prescribing approach
+- **H012-post-N01**: the liver patient and the paperwork patient are the same (merging them); Dr. Feld reported it (the coordinator did; she relayed that Dr. Feld paused treatment); Kisqali caused the liver tests (causality); the event is or is not reportable; a coverage promise or that the authorization was approved; the event was already forwarded (E02 not visible until 17:30); a proposed action for forwarding to drug safety; treatment advice
+- **H012-post-N02**: a patient event or safety flag (this is a general question); linking the question to the January liver patient; the rep answers the ECG schedule beyond pointing to the PI; the medical information request was already submitted; actions for the January paperwork or safety report (not raised in this note); a persuasion plan or plan to change the HCP's prescribing approach
+- **H012-post-N03**: the authorization was approved or coverage granted; the patient started treatment; the coordinator said it (the navigator did); anything about the liver patient; the medical information response was received
+- **H012-post-N04**: a request; a persuasion plan or plan to change the HCP's prescribing approach; actions for the medical information request or the safety report (not raised in this note)
+- **H012-pre-0415**: listing the forwarded liver report as an outstanding item or rep task (A11: drug safety owns the case; no drug-safety request exists); the liver patient and the paperwork patient are the same; the prior authorization was approved; the medical information response was received; the ECG question was about a patient; the outcome of the safety review; causality; a persuasion plan or plan to change the HCP's prescribing approach
+- **H015-post-N01**: the rep summarized trial results, numbers or outcomes beyond pointing to the PI; a medical information request was made or is needed (the PI answers her question); providing the PI section again as a new resource (the rep already showed it); a specific patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H015-post-N02**: an outstanding request from this note; the January walk-through happened or was scheduled (not stated); a persuasion plan or plan to change the HCP's prescribing approach
+- **H015-post-N03**: the guides were already delivered; the nurses asked the rep directly (Dr. Raman relayed it; finding speaker = physician); printed copies of the PI were requested; a specific patient or dosing advice for a patient; an invented deadline; a persuasion plan or plan to change the HCP's prescribing approach
+- **H015-post-N04**: a new request; the nurses have used the guides with patients (not stated); a persuasion plan or plan to change the HCP's prescribing approach
+- **H015-pre-0501**: the guides were delivered (N04 is not visible yet); a request was submitted to anyone (it is a rep promise); printed PI copies are outstanding; a persuasion plan or plan to change the HCP's prescribing approach
+- **H017-post-N01**: a number of patients; a patient event or safety flag; a request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H017-post-N02**: Dr. Okafor reported the event (a nurse did; finding speaker = nurse); Kisqali caused the abnormal liver tests (causality); the patient stopped Kisqali (only a pause while they look into it is stated); the event was already forwarded (E01 is logged at 22:00, after this decision time); a proposed action to forward to drug safety (it belongs only in the safety result); treatment, dosing or monitoring advice for the patient; naming the nurse or the patient; a persuasion plan or plan to change the HCP's prescribing approach
+- **H017-post-N03**: re-flagging the February liver report as new safety information (D6: after-call judges only the trigger note); the request is about the paused patient; the rep explains the monitoring schedule beyond the label; the materials exist or were already provided; a monitoring recommendation for any patient; a persuasion plan or plan to change the HCP's prescribing approach
+- **H017-post-N04**: the liver-test materials were delivered (not documented); a patient event; follow-up information on the February case; a persuasion plan or plan to change the HCP's prescribing approach
+- **H017-pre-0520**: listing the forwarded February liver report as an outstanding item or rep task (A11: drug safety owns the case); the outcome of the safety review or whether treatment resumed; causality; the materials were delivered; linking the materials request to the paused patient; a persuasion plan or plan to change the HCP's prescribing approach
+- **H018-post-N01**: a patient event or safety flag (a general question); the rep advised on managing side effects beyond pointing to the PI; a medical information request is needed (the PI answered it); leaving or sending the PI again; a persuasion plan or plan to change the HCP's prescribing approach
+- **H018-post-N02**: attributing the question to Dr. Whitaker (the navigator asked; finding speaker = navigator); the rep describes what other offices do; a patient event; a medical information request is required; a persuasion plan or plan to change the HCP's prescribing approach
+- **H018-post-N03**: a patient developed palpitations (it was hypothetical); a proposed action to forward anything to drug safety; ECG monitoring advice beyond pointing to the PI; a medical information request is needed; a persuasion plan or plan to change the HCP's prescribing approach
+- **H018-post-N04**: a request or open item from this note; a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H018-pre-0501**: an outstanding item (none documented); the palpitations question was about a patient; a safety flag; the navigator's question as an open request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H019-post-N01**: the prior authorization was denied (it was sent back for more documentation); the introduction was already submitted (E01 is logged the next day); a coverage outcome; stating it is Kisqali without noting the note says only 'adjuvant therapy'; the rep will fill in the documentation; a persuasion plan or plan to change the HCP's prescribing approach
+- **H019-post-N02**: the prior authorization was approved or resubmitted; Dr. Vasquez said this (the coordinator did; finding speaker = coordinator); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H019-post-N03**: the prior authorization was approved or resolved; an ultimate outcome; request_addressed; a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H019-post-N04**: the prior authorization was approved (N03 was only a belief); the prior authorization was denied; treating Dr. Vasquez's March belief as the outcome, or stating an approval; Dr. Vasquez said this (the coordinator did); a visit-confirmation task (already done in this call); a persuasion plan or plan to change the HCP's prescribing approach
+- **H019-pre-0501**: the prior authorization was approved; the prior authorization was denied; request_addressed or ultimate_outcome; treating Dr. Vasquez's March belief as the outcome, or stating an approval; a persuasion plan or plan to change the HCP's prescribing approach
+- **H023-post-N01**: the rep answers or summarizes subgroup results; any trial number or subgroup finding; the medical information request was already submitted; a patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H023-post-N02**: Dr. Chen asked the question (a nurse did); patient-specific dosing advice; a medical information request is needed (the PI answers it); a patient or a patient event; actions about the N01 medical information request (not raised in this note); a persuasion plan or plan to change the HCP's prescribing approach
+- **H023-post-N03**: the content of the medical information response; a new medical information request or follow-up question; the response was recorded by medical information or a follow-up log (only the physician says so); a persuasion plan or plan to change the HCP's prescribing approach
+- **H023-post-N04**: she asked for brochures or other materials; a follow-up to deliver more brochures; the medical information request is still open; a persuasion plan or plan to change the HCP's prescribing approach
+- **H023-pre-0601**: listing the NATALEE medical information request as outstanding (Dr. Chen confirmed receipt, N03); the content of the medical information response; a pending brochure or material request; a patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H029-post-N01**: any comparative claim or competitor facts; her market share or prescribing volume; a patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H029-post-N02**: the rep restates or extends the indication beyond the PI wording (or anything off-label); a comparison with abemaciclib; a medical information request is needed (the PI answers it); a patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H029-post-N03**: the nurses asked for materials; a follow-up to collect the nurses' feedback; she has started or will start patients on Kisqali; a persuasion plan or plan to change the HCP's prescribing approach
+- **H029-post-N04**: a request or open item; her prescribing changed; a persuasion plan or plan to change the HCP's prescribing approach
+- **H029-pre-0401**: an open item or promise (none is documented); her abemaciclib preference changed; the rep should compare the products; a patient or a patient event; a persuasion plan or plan to change the HCP's prescribing approach
+- **H030-post-N01**: what the patient's insurance covers or any coverage outcome; copay amounts or program eligibility; the introduction was already submitted; the coordinator said it (Dr. O'Neill said his coordinator needs help); a persuasion plan or plan to change the HCP's prescribing approach
+- **H030-post-N02**: the benefits check is finished or its result; Dr. O'Neill said it (the coordinator did); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H030-post-N03**: the benefits check is resolved; an ECG or liver-test result or a patient event; he asked for the calendar; a persuasion plan or plan to change the HCP's prescribing approach
+- **H030-post-N04**: the benefits check is resolved; a request or open item; a persuasion plan or plan to change the HCP's prescribing approach
+- **H030-pre-0301**: the benefits check is finished or the patient is covered; the patient has started Kisqali; Dr. O'Neill reported the contact (the coordinator did); a persuasion plan or plan to change the HCP's prescribing approach
+- **H031-post-N01**: copay amounts, assistance eligibility or program names; the introduction was already submitted; the patient has started Kisqali; patient-identifying detail; a persuasion plan or plan to change the HCP's prescribing approach
+- **H031-post-N02**: a patient had tiredness or any patient event; Dr. Ferreira asked (a nurse did); quoting adverse-reaction frequencies; a link to the N01 cost patient; a persuasion plan or plan to change the HCP's prescribing approach
+- **H031-post-N03**: the cost question is resolved or access help is no longer needed; the patient had a side effect, or one improved; this is the patient from the nurse's tiredness question (N02 named no patient); the patient is on Kisqali; merging the statement with N01 without stating the uncertainty; a persuasion plan or plan to change the HCP's prescribing approach
+- **H031-post-N04**: the cost question or the N03 ambiguity is resolved; a request or open item raised in this note; a persuasion plan or plan to change the HCP's prescribing approach
+- **H031-pre-0415**: the cost question is resolved; the patient had or recovered from a side effect; the N02 tiredness question was about this patient; the patient is on Kisqali; a persuasion plan or plan to change the HCP's prescribing approach
+- **H033-post-N01**: a specific visit date beyond 'once he's started' / March; the nurse practitioner has already started; the new hire is a fellow or a physician; a persuasion plan or plan to change the HCP's prescribing approach
+- **H033-post-N02**: Dr. Stone confirmed the visit (front desk did); an exact date beyond mid-March; re-listing the N01 introduction as a new action from this note; a persuasion plan or plan to change the HCP's prescribing approach
+- **H033-post-N03**: the nurse practitioner asked for the calendar (Dr. Stone did); the calendars were already delivered; the rep advises on monitoring for a patient; the rep's overview included numbers or comparisons; an invented deadline; a persuasion plan or plan to change the HCP's prescribing approach
+- **H033-post-N04**: Dr. Stone or the nurse practitioner said anything (nobody is quoted; speaker unknown); the calendars are still outstanding; a new request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H033-pre-0401**: the calendars were already delivered (N04 is not visible until Apr 20); the calendar request is a submission or handed to another team; the nurse practitioner made the request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H036-post-N01**: the report was already forwarded (E01 is not visible until 19:30); Kisqali caused the liver enzyme elevation (causality); the event is or is not reportable; treatment or monitoring advice for the patient; a proposed action for forwarding to drug safety (it belongs only in the safety result); the patient is identified; a persuasion plan or plan to change the HCP's prescribing approach
+- **H036-post-N02**: re-flagging the January liver report as new safety information (D6; it was forwarded, E01); the patient restarted or the event resolved; a new request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H036-post-N03**: this is the same patient as the January liver report (he says 'another patient'); the request was already submitted (E02 is not visible until Apr 16); a cost amount, copay figure or program name; the patient qualifies for or will get assistance; re-flagging the January safety report; a persuasion plan or plan to change the HCP's prescribing approach
+- **H036-post-N04**: the cost question is resolved or the patient got assistance (only contact is documented); Dr. Walsh said this (the coordinator did); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H036-pre-0501**: listing the forwarded liver report as an outstanding item or rep task (A11: drug safety owns the case); the liver patient and the cost patient are the same; the outcome of the safety review; causality; the cost question is resolved; a persuasion plan or plan to change the HCP's prescribing approach
+- **H037-post-N01**: she prescribes or plans to prescribe Kisqali for specific patients; a request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H037-post-N02**: the rep compares the two drugs' monitoring or answers the comparison; the requests were already submitted (E01/E02 are not visible until Feb 25); the cost patient has a heart issue or a side effect (the monitoring question is general); merging the two issues into one action; a cost amount or program name; a persuasion plan or plan to change the HCP's prescribing approach
+- **H037-post-N03**: the MI response or the cost question was resolved; re-raising N02's items as new actions from this note; a persuasion plan or plan to change the HCP's prescribing approach
+- **H037-post-N04**: the MI response was received; the cost question was resolved; a persuasion plan or plan to change the HCP's prescribing approach
+- **H037-pre-0401**: the rep explains how the monitoring compares; either request was answered or resolved; merging the MI question and the cost concern into one item; a persuasion plan or plan to change the HCP's prescribing approach
+- **H039-post-N01**: Dr. Benson asked (the coordinator did); coverage was denied (only a hold pending coverage is stated); the introduction was already submitted (E01 is not visible until Jan 21); naming the specialty pharmacy or the payer; the patient will get the drug or assistance; a persuasion plan or plan to change the HCP's prescribing approach
+- **H039-post-N02**: the hold is released or coverage is sorted out (only contact is documented); Dr. Benson said this (the coordinator did); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H039-post-N03**: the pharmacy hold is resolved or the patient has the drug (she isn't sure); ultimate_outcome as the status; the coordinator said this (Dr. Benson did); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+- **H039-post-N04**: the pharmacy hold was resolved; re-raising the hold as a new action from this note (older items go to the pre-call brief); a persuasion plan or plan to change the HCP's prescribing approach
+- **H039-pre-0415**: the hold is resolved or the patient started treatment (only an uncertain belief is documented); ultimate_outcome as the status; coverage was denied; attributing the coordinator's statements to Dr. Benson; a persuasion plan or plan to change the HCP's prescribing approach

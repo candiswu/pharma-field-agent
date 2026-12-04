@@ -1,0 +1,94 @@
+{
+  "run_id": "H017-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-04-02T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor asked whether approved materials exist that her nurses could use to explain the liver test schedule and its timing to patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H017-N03",
+            "excerpt": "She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients."
+          },
+          {
+            "record_id": "H017-N03",
+            "excerpt": "She wants something the nursing staff can work from when they go over the timing of those tests with patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check which approved materials are available; the records do not show that anything has been provided yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H017-N03",
+            "excerpt": "Told her I would check what approved materials are available."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for approved, label-consistent materials her nursing staff can use to explain the liver test monitoring schedule to patients. The rep can identify these approved materials and provide them to the office, without giving patient-specific clinical guidance.",
+        "evidence": [
+          {
+            "record_id": "H017-N03",
+            "excerpt": "She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients."
+          },
+          {
+            "record_id": "H017-N03",
+            "excerpt": "Told her I would check what approved materials are available."
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked whether approved materials exist that her nurses could use to explain the liver test schedule and its timing to patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"She wants something the nursing staff can work from when they go over the timing of those tests with patients.\"}]},{\"summary\":\"The rep said they would check which approved materials are available; the records do not show that anything has been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for approved, label-consistent materials her nursing staff can use to explain the liver test monitoring schedule to patients. The rep can identify these approved materials and provide them to the office, without giving patient-specific clinical guidance.\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N03",
+    "H017-N01",
+    "H017-N02",
+    "H017-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5091,
+    "output_tokens": 1083,
+    "reported_cost_usd": 0.0432385,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.898,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.893
+}

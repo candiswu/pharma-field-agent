@@ -1,0 +1,74 @@
+{
+  "run_id": "H029-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H029",
+  "decision_at": "2026-05-27T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief end-of-clinic conversation with Dr. Laurent at Ridgeway Oncology; the rep recorded general conversation and no requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H029-N04",
+            "excerpt": "General conversation. No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item to act on. This does not mean any earlier item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H029-N04",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Brief end-of-clinic conversation with Dr. Laurent at Ridgeway Oncology; the rep recorded general conversation and no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"General conversation. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item to act on. This does not mean any earlier item is resolved.\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H029-N04",
+    "H029-N01",
+    "H029-N02",
+    "H029-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5085,
+    "output_tokens": 297,
+    "reported_cost_usd": 0.0275098,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.487,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.481
+}

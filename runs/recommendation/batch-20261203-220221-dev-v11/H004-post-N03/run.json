@@ -1,0 +1,88 @@
+{
+  "run_id": "H004-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-03-03T18:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact; the records do not document the specific outcome.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question"
+          }
+        ]
+      },
+      {
+        "summary": "The navigator stated that no further help is needed on this authorization.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The navigator reports that the January authorization issue was addressed after the access contact introduction and that no further help is needed. This does not confirm a specific coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The navigator reported that the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact; the records do not document the specific outcome.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact.\"},{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question\"}]},{\"summary\":\"The navigator stated that no further help is needed on this authorization.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"No further help needed.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The navigator reports that the January authorization issue was addressed after the access contact introduction and that no further help is needed. This does not confirm a specific coverage outcome.\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"No further help needed.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N03",
+    "H004-N01",
+    "H004-N02",
+    "H004-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5042,
+    "output_tokens": 659,
+    "reported_cost_usd": 0.034382,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.643,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.639
+}

@@ -1,0 +1,89 @@
+{
+  "run_id": "H031-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H031",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-28 Dr. Ferreira said a patient was worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help, and the rep submitted an introduction to the access contact the next day. On 2026-02-23 one of her nurses asked how often tiredness is reported with Kisqali, and the rep pointed her to the adverse reactions section of the PI. At a short stop on 2026-03-31, Dr. Ferreira mentioned the patient discussed earlier is doing better. No record documents whether the access contact reached the office or how the cost question was resolved.",
+    "recap_evidence": [
+      {
+        "record_id": "H031-N01",
+        "excerpt": "She said a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that."
+      },
+      {
+        "record_id": "H031-E01",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Ferreira's office regarding a patient's out-of-pocket cost question."
+      },
+      {
+        "record_id": "H031-N02",
+        "excerpt": "Call from one of Dr. Ferreira's nurses asking how often tiredness is reported with Kisqali. Pointed her to the adverse reactions section of the PI."
+      },
+      {
+        "record_id": "H031-N03",
+        "excerpt": "She mentioned that the patient we had talked about earlier is doing better."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Ferreira's office asked who could help with a patient's out-of-pocket cost concern. The rep submitted an introduction to the access contact, but no later record documents contact with the office or a resolution.",
+        "known_status": "request_submitted",
+        "uncertainty": "It is unknown whether the access contact reached the office or whether the patient's cost question was addressed. The 2026-03-31 remark that the patient is 'doing better' does not document any access outcome.",
+        "evidence": [
+          {
+            "record_id": "H031-N01",
+            "excerpt": "asked who could help with that. Said I would put her office in touch with the access contact."
+          },
+          {
+            "record_id": "H031-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ferreira's office regarding a patient's out-of-pocket cost question."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Ferreira's office whether the access contact has connected with them about the patient's out-of-pocket cost question, and route any remaining affordability needs to access & reimbursement without making coverage promises.",
+      "Ask whether the nurse who called about how often tiredness is reported needs anything beyond the PI adverse reactions section, and route any in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the access contact confirmed reaching Dr. Ferreira's office since the 2026-01-29 introduction, and if so, who at the office was the point of contact?",
+      "Does the 2026-03-31 comment that the patient 'is doing better' refer to anything beyond the cost concern? If it describes a health event for a patient on Kisqali, it would need to be screened for safety."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-28 Dr. Ferreira said a patient was worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help, and the rep submitted an introduction to the access contact the next day. On 2026-02-23 one of her nurses asked how often tiredness is reported with Kisqali, and the rep pointed her to the adverse reactions section of the PI. At a short stop on 2026-03-31, Dr. Ferreira mentioned the patient discussed earlier is doing better. No record documents whether the access contact reached the office or how the cost question was resolved.\",\"recap_evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"She said a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that.\"},{\"record_id\":\"H031-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ferreira's office regarding a patient's out-of-pocket cost question.\"},{\"record_id\":\"H031-N02\",\"excerpt\":\"Call from one of Dr. Ferreira's nurses asking how often tiredness is reported with Kisqali. Pointed her to the adverse reactions section of the PI.\"},{\"record_id\":\"H031-N03\",\"excerpt\":\"She mentioned that the patient we had talked about earlier is doing better.\"}],\"outstanding_items\":[{\"description\":\"Dr. Ferreira's office asked who could help with a patient's out-of-pocket cost concern. The rep submitted an introduction to the access contact, but no later record documents contact with the office or a resolution.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"It is unknown whether the access contact reached the office or whether the patient's cost question was addressed. The 2026-03-31 remark that the patient is 'doing better' does not document any access outcome.\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"asked who could help with that. Said I would put her office in touch with the access contact.\"},{\"record_id\":\"H031-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ferreira's office regarding a patient's out-of-pocket cost question.\"}]}],\"discussion_objectives\":[\"Ask Dr. Ferreira's office whether the access contact has connected with them about the patient's out-of-pocket cost question, and route any remaining affordability needs to access & reimbursement without making coverage promises.\",\"Ask whether the nurse who called about how often tiredness is reported needs anything beyond the PI adverse reactions section, and route any in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has the access contact confirmed reaching Dr. Ferreira's office since the 2026-01-29 introduction, and if so, who at the office was the point of contact?\",\"Does the 2026-03-31 comment that the patient 'is doing better' refer to anything beyond the cost concern? If it describes a health event for a patient on Kisqali, it would need to be screened for safety.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H031-N01",
+    "H031-N02",
+    "H031-N03",
+    "H031-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3714,
+    "output_tokens": 1405,
+    "reported_cost_usd": 0.034504099999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.426,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.422
+}

@@ -1,0 +1,97 @@
+{
+  "run_id": "H002-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-03-12T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An oncology nurse asked whether printed, patient-friendly starter materials exist that explain what to expect early in therapy, including the monitoring visits.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          }
+        ]
+      },
+      {
+        "summary": "The rep met with the care team, and Dr. Hartley attended only part of the meeting.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Met with the care team. Dr. Hartley stayed for part of it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check which approved materials are available and get back to the nurse; the note does not document that this has happened.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "the oncology nurse who asked",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for approved, patient-friendly printed starter materials on early therapy and monitoring visits, and the rep committed to check availability. The rep can identify approved materials and follow up with her directly.",
+        "evidence": [
+          {
+            "record_id": "H002-N03",
+            "excerpt": "printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits"
+          },
+          {
+            "record_id": "H002-N03",
+            "excerpt": "Told her I would check which approved materials are available and get back to her."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An oncology nurse asked whether printed, patient-friendly starter materials exist that explain what to expect early in therapy, including the monitoring visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"}]},{\"summary\":\"The rep met with the care team, and Dr. Hartley attended only part of the meeting.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"}]},{\"summary\":\"The rep said they would check which approved materials are available and get back to the nurse; the note does not document that this has happened.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"the oncology nurse who asked\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for approved, patient-friendly printed starter materials on early therapy and monitoring visits, and the rep committed to check availability. The rep can identify approved materials and follow up with her directly.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N03",
+    "H002-N01",
+    "H002-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4964,
+    "output_tokens": 875,
+    "reported_cost_usd": 0.0380539,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.357,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.352
+}

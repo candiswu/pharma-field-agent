@@ -1,0 +1,74 @@
+{
+  "run_id": "H023-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H023",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Chen's January question on node-negative patients in NATALEE was routed to medical information (submitted 2026-01-19), and by 2026-03-12 she had received the written response with no follow-up questions. In February, one of her nurses asked how practices usually explain the 21-days-on, 7-days-off schedule, and the rep pointed her to the dosing section of the PI. At the most recent visit on 2026-04-30, the rep showed Dr. Chen the approved patient brochure on starting adjuvant Kisqali, and she did not need anything.",
+    "recap_evidence": [
+      {
+        "record_id": "H023-E01",
+        "excerpt": "Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE."
+      },
+      {
+        "record_id": "H023-N03",
+        "excerpt": "She has received the written response from the medical team on her NATALEE question and had no follow-up questions."
+      },
+      {
+        "record_id": "H023-N02",
+        "excerpt": "Call from one of Dr. Chen's nurses asking how practices usually explain the 21-days-on, 7-days-off schedule. Pointed her to the dosing section of the PI."
+      },
+      {
+        "record_id": "H023-N04",
+        "excerpt": "Showed her the approved patient brochure on starting adjuvant Kisqali. She didn't need anything."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Briefly check in with Dr. Chen on whether she or her staff have any new questions or resource needs since the 2026-04-30 visit, routing any in-depth scientific questions to medical information or an MSL.",
+      "Ask whether the nurse who called on 2026-02-09 about explaining the 21-days-on, 7-days-off schedule has any remaining practical questions, and mention that clinical educator support (a hypothetical prototype pathway) can be offered if the office wants it."
+    ],
+    "clarification_questions": [
+      "Which nurse called on 2026-02-09, and did the PI dosing section fully answer her question, or would the office want clinical educator support (hypothetical prototype pathway)?",
+      "Is there any interaction with Dr. Chen's office after 2026-04-30 that is not in these records, given the gap before the upcoming visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Chen's January question on node-negative patients in NATALEE was routed to medical information (submitted 2026-01-19), and by 2026-03-12 she had received the written response with no follow-up questions. In February, one of her nurses asked how practices usually explain the 21-days-on, 7-days-off schedule, and the rep pointed her to the dosing section of the PI. At the most recent visit on 2026-04-30, the rep showed Dr. Chen the approved patient brochure on starting adjuvant Kisqali, and she did not need anything.\",\"recap_evidence\":[{\"record_id\":\"H023-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE.\"},{\"record_id\":\"H023-N03\",\"excerpt\":\"She has received the written response from the medical team on her NATALEE question and had no follow-up questions.\"},{\"record_id\":\"H023-N02\",\"excerpt\":\"Call from one of Dr. Chen's nurses asking how practices usually explain the 21-days-on, 7-days-off schedule. Pointed her to the dosing section of the PI.\"},{\"record_id\":\"H023-N04\",\"excerpt\":\"Showed her the approved patient brochure on starting adjuvant Kisqali. She didn't need anything.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Briefly check in with Dr. Chen on whether she or her staff have any new questions or resource needs since the 2026-04-30 visit, routing any in-depth scientific questions to medical information or an MSL.\",\"Ask whether the nurse who called on 2026-02-09 about explaining the 21-days-on, 7-days-off schedule has any remaining practical questions, and mention that clinical educator support (a hypothetical prototype pathway) can be offered if the office wants it.\"],\"clarification_questions\":[\"Which nurse called on 2026-02-09, and did the PI dosing section fully answer her question, or would the office want clinical educator support (hypothetical prototype pathway)?\",\"Is there any interaction with Dr. Chen's office after 2026-04-30 that is not in these records, given the gap before the upcoming visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N01",
+    "H023-N02",
+    "H023-N03",
+    "H023-N04",
+    "H023-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3848,
+    "output_tokens": 1036,
+    "reported_cost_usd": 0.0272976,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.479,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.475
+}

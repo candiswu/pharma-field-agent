@@ -1,0 +1,86 @@
+{
+  "run_id": "H029-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H029",
+  "decision_at": "2026-03-02T20:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Laurent asked which early breast cancer patients the Kisqali adjuvant indication covers.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H029-N02",
+            "excerpt": "She asked which early breast cancer patients the Kisqali adjuvant indication covers."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the indication section of the prescribing information, and she read the wording directly during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H029-N02",
+            "excerpt": "Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly."
+          },
+          {
+            "record_id": "H029-N02",
+            "excerpt": "She looked it over for a few minutes between patients before going back to clinic."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The indication question was addressed during the visit by showing her the indication wording in the prescribing information, and the note records no further request. This does not confirm she has no further questions.",
+        "evidence": [
+          {
+            "record_id": "H029-N02",
+            "excerpt": "showed her where it sits in the PI so she could read the wording directly"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent asked which early breast cancer patients the Kisqali adjuvant indication covers.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"She asked which early breast cancer patients the Kisqali adjuvant indication covers.\"}]},{\"summary\":\"The rep pointed her to the indication section of the prescribing information, and she read the wording directly during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She looked it over for a few minutes between patients before going back to clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The indication question was addressed during the visit by showing her the indication wording in the prescribing information, and the note records no further request. This does not confirm she has no further questions.\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"showed her where it sits in the PI so she could read the wording directly\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H029-N02",
+    "H029-N01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4885,
+    "output_tokens": 642,
+    "reported_cost_usd": 0.0327649,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.02,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.017
+}

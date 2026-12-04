@@ -1,0 +1,109 @@
+{
+  "run_id": "H037-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H037",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Reyes (Seaside Cancer Specialists) mentioned on 2026-01-13 that she had been discussing adjuvant options with appropriate patients and had no requests. On 2026-02-24 she asked how Kisqali heart monitoring compares with abemaciclib's; the rep did not compare them and offered a medical information request. She also asked who can help a patient worried about cost. On 2026-02-25 the rep recorded submitting both the medical information request and an introduction to the access contact.",
+    "recap_evidence": [
+      {
+        "record_id": "H037-N01",
+        "excerpt": "She mentioned she has been discussing adjuvant options with appropriate patients in her clinic. No requests."
+      },
+      {
+        "record_id": "H037-N02",
+        "excerpt": "She asked how the heart monitoring needed with Kisqali compares with what abemaciclib requires. Told her I can't compare the two and offered to submit a medical information request for her question."
+      },
+      {
+        "record_id": "H037-N02",
+        "excerpt": "She also brought up a patient who is worried about cost and asked who can help with that."
+      },
+      {
+        "record_id": "H037-E01",
+        "excerpt": "Submitted a medical information request for Dr. Reyes's question on heart monitoring with Kisqali versus abemaciclib."
+      },
+      {
+        "record_id": "H037-E02",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Reyes's office regarding a patient's cost concern."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Medical information request on heart monitoring with Kisqali versus abemaciclib was submitted. No record shows a response reaching Dr. Reyes.",
+        "known_status": "request_submitted",
+        "uncertainty": "Unknown whether medical information has responded or whether Dr. Reyes received the response.",
+        "evidence": [
+          {
+            "record_id": "H037-N02",
+            "excerpt": "She asked how the heart monitoring needed with Kisqali compares with what abemaciclib requires."
+          },
+          {
+            "record_id": "H037-E01",
+            "excerpt": "Submitted a medical information request for Dr. Reyes's question on heart monitoring with Kisqali versus abemaciclib."
+          }
+        ]
+      },
+      {
+        "description": "An introduction to the access contact was submitted for the office's patient cost concern. No record shows the access contact reaching the office or any outcome.",
+        "known_status": "request_submitted",
+        "uncertainty": "Unknown whether the access contact connected with the office. The patient's cost or coverage outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H037-N02",
+            "excerpt": "She also brought up a patient who is worried about cost and asked who can help with that. Said I'd have the access contact reach out to her office about it."
+          },
+          {
+            "record_id": "H037-E02",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Reyes's office regarding a patient's cost concern."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Reyes received the medical information response to her heart monitoring question, and if not, offer to follow up with medical information.",
+      "Confirm whether the access contact has reached her office about the patient's cost concern, and if not, offer to re-route the request to access & reimbursement without discussing coverage outcomes.",
+      "Ask whether she has any new requests or questions for this visit."
+    ],
+    "clarification_questions": [
+      "Has a medical information response for Dr. Reyes's heart monitoring question been logged or delivered since 2026-02-25?",
+      "Has the access contact confirmed reaching Dr. Reyes's office about the patient's cost concern?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Reyes (Seaside Cancer Specialists) mentioned on 2026-01-13 that she had been discussing adjuvant options with appropriate patients and had no requests. On 2026-02-24 she asked how Kisqali heart monitoring compares with abemaciclib's; the rep did not compare them and offered a medical information request. She also asked who can help a patient worried about cost. On 2026-02-25 the rep recorded submitting both the medical information request and an introduction to the access contact.\",\"recap_evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"She mentioned she has been discussing adjuvant options with appropriate patients in her clinic. No requests.\"},{\"record_id\":\"H037-N02\",\"excerpt\":\"She asked how the heart monitoring needed with Kisqali compares with what abemaciclib requires. Told her I can't compare the two and offered to submit a medical information request for her question.\"},{\"record_id\":\"H037-N02\",\"excerpt\":\"She also brought up a patient who is worried about cost and asked who can help with that.\"},{\"record_id\":\"H037-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Reyes's question on heart monitoring with Kisqali versus abemaciclib.\"},{\"record_id\":\"H037-E02\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Reyes's office regarding a patient's cost concern.\"}],\"outstanding_items\":[{\"description\":\"Medical information request on heart monitoring with Kisqali versus abemaciclib was submitted. No record shows a response reaching Dr. Reyes.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Unknown whether medical information has responded or whether Dr. Reyes received the response.\",\"evidence\":[{\"record_id\":\"H037-N02\",\"excerpt\":\"She asked how the heart monitoring needed with Kisqali compares with what abemaciclib requires.\"},{\"record_id\":\"H037-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Reyes's question on heart monitoring with Kisqali versus abemaciclib.\"}]},{\"description\":\"An introduction to the access contact was submitted for the office's patient cost concern. No record shows the access contact reaching the office or any outcome.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Unknown whether the access contact connected with the office. The patient's cost or coverage outcome is unknown.\",\"evidence\":[{\"record_id\":\"H037-N02\",\"excerpt\":\"She also brought up a patient who is worried about cost and asked who can help with that. Said I'd have the access contact reach out to her office about it.\"},{\"record_id\":\"H037-E02\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Reyes's office regarding a patient's cost concern.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Reyes received the medical information response to her heart monitoring question, and if not, offer to follow up with medical information.\",\"Confirm whether the access contact has reached her office about the patient's cost concern, and if not, offer to re-route the request to access & reimbursement without discussing coverage outcomes.\",\"Ask whether she has any new requests or questions for this visit.\"],\"clarification_questions\":[\"Has a medical information response for Dr. Reyes's heart monitoring question been logged or delivered since 2026-02-25?\",\"Has the access contact confirmed reaching Dr. Reyes's office about the patient's cost concern?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H037-N01",
+    "H037-N02",
+    "H037-E01",
+    "H037-E02"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 1419,
+    "reported_cost_usd": 0.0349338,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.106,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.102
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Brief end-of-clinic conversation with Dr. Laurent at Ridgeway Oncology; the rep recorded general conversation and no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"General conversation. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item to act on. This does not mean any earlier item is resolved.\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5085,
+      "output_tokens": 297,
+      "reported_cost_usd": 0.0275098,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.4805400840014045
+  }
+]

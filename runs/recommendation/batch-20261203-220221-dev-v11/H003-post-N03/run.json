@@ -1,0 +1,108 @@
+{
+  "run_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay; the note does not record whether a new time was set.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "The rest of the call was about finding a new visit time."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse mentioned that a patient on adjuvant Kisqali had elevated liver tests and that the team held the dose, which is potential safety information.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+          },
+          {
+            "record_id": "H003-N03",
+            "excerpt": "She gave no further details and said the team is managing it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked to move the rep's next visit to Kestrel Bay, so the rep should confirm the new visit time with the office. The note does not say whether a time was agreed.",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "called to reschedule my next visit to Kestrel Bay"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests at a recent check, dose held",
+      "missing_details": [
+        "patient identifiers (e.g. age, initials, sex)",
+        "specific lab values and test dates",
+        "event onset date and dosing details",
+        "outcome and current status of the event",
+        "nurse's name and contact details for drug safety follow-up",
+        "concomitant medications and relevant history"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse called to reschedule the rep's next visit to Kestrel Bay; the note does not record whether a new time was set.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"},{\"record_id\":\"H003-N03\",\"excerpt\":\"The rest of the call was about finding a new visit time.\"}]},{\"summary\":\"The nurse mentioned that a patient on adjuvant Kisqali had elevated liver tests and that the team held the dose, which is potential safety information.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"},{\"record_id\":\"H003-N03\",\"excerpt\":\"She gave no further details and said the team is managing it.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked to move the rep's next visit to Kestrel Bay, so the rep should confirm the new visit time with the office. The note does not say whether a time was agreed.\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"called to reschedule my next visit to Kestrel Bay\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver tests at a recent check, dose held\",\"missing_details\":[\"patient identifiers (e.g. age, initials, sex)\",\"specific lab values and test dates\",\"event onset date and dosing details\",\"outcome and current status of the event\",\"nurse's name and contact details for drug safety follow-up\",\"concomitant medications and relevant history\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N03",
+    "H003-N01",
+    "H003-N02",
+    "H003-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5176,
+    "output_tokens": 1151,
+    "reported_cost_usd": 0.045291,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.422,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.415
+}

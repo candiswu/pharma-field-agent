@@ -1,0 +1,90 @@
+{
+  "run_id": "H023-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-02-09T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule, which is a practical oral-therapy education question.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the dosing section of the PI; the records do not show whether that answered how practices explain the schedule.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The nurse asked how practices explain the 21-on/7-off schedule, and the PI reference covers the label but may not cover that. The rep could offer a clinical educator connection for practical, label-based dosing-schedule education for office staff, if the nurse wants it.",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          },
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule, which is a practical oral-therapy education question.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"}]},{\"summary\":\"The rep pointed the nurse to the dosing section of the PI; the records do not show whether that answered how practices explain the schedule.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The nurse asked how practices explain the 21-on/7-off schedule, and the PI reference covers the label but may not cover that. The rep could offer a clinical educator connection for practical, label-based dosing-schedule education for office staff, if the nurse wants it.\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"},{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N02",
+    "H023-N01",
+    "H023-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4955,
+    "output_tokens": 944,
+    "reported_cost_usd": 0.0393873,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.875,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.868
+}

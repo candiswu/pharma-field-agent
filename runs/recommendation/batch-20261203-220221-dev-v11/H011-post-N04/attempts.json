@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist asked whether there is an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]},{\"summary\":\"Dr. Lindqvist said the printed PI copies the rep dropped off in March have been useful, which closes that earlier request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the printed PI copies have been useful\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the printed PI copies Dr. Lindqvist requested in February\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Check whether an approved patient-facing piece explaining ECG monitoring visits exists and, if so, provide it to Dr. Lindqvist. If none exists, tell her so; the rep should not create or adapt materials.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5392,
+      "output_tokens": 991,
+      "reported_cost_usd": 0.043828599999999995,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.254891124997812
+  }
+]

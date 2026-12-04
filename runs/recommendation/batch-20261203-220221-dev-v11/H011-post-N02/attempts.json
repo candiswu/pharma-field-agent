@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"A nurse from Dr. Lindqvist's office (name not recorded) asked to move the rep's next visit to the following week.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"}]},{\"summary\":\"The nurse said in passing that a patient of Dr. Lindqvist on adjuvant Kisqali had a routine ECG showing a prolonged QT interval, and the team adjusted the dose.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"}]},{\"summary\":\"The nurse said the team is managing it and gave no further details.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"She said the team is managing it and gave no other details.\"}]},{\"summary\":\"The rep spent the rest of the call setting the new visit date.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"Remainder of the call was spent settling the new visit date.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"following week (per the nurse's request)\",\"rationale\":\"The nurse asked to move the visit, and the note says a new date was settled. The rep can update the visit schedule to the new date.\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"asking to push my next visit to the following week\"},{\"record_id\":\"H011-N02\",\"excerpt\":\"Remainder of the call was spent settling the new visit date.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); prolonged QT interval on routine ECG, dose adjusted\",\"missing_details\":[\"Patient identifiers (age, sex, initials)\",\"Name of the reporting nurse\",\"Date of ECG and onset\",\"QT measurement values\",\"Kisqali dose before and after adjustment, and start date\",\"Concomitant medications and relevant history\",\"Outcome and current status\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4946,
+      "output_tokens": 1446,
+      "reported_cost_usd": 0.0493323,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 11.809536457996728
+  }
+]
