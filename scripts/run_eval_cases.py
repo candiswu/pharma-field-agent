@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from eval_freeze import require_frozen  # noqa: E402
 from run_recommendation import DEFAULT_CC_MODEL, build_client  # noqa: E402
 
 from pfna.retrieval import load_events, load_notes  # noqa: E402
@@ -81,6 +82,8 @@ def main() -> int:
             cases.append((a["case_id"], {k: a.get(k) for k in RUN_FIELDS}))
     if not cases:
         raise SystemExit("no matching cases")
+    if args.split == "heldout":
+        require_frozen([cid for cid, _ in cases])
 
     data = Path(args.data_dir).resolve()  # relative paths (e.g. data/pilot/approved_v2) work too
     notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
