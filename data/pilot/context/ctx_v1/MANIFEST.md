@@ -4,7 +4,7 @@ Fictional. Built by `scripts/generate_context_data.py` (no model calls) on top o
 
 - Rules sha f513289d1b6f4322, seed 20261124; period 2026-01-01 to 2026-06-30
 - Note sets: data/pilot/approved_v2, data/pilot/generated/gen-v5-1, data/pilot/generated/smoke-1 (152 notes)
-- Calls: 276 (anchor 5, noted 152, plan 119); channels: email 19, in_person 190, phone 45, virtual 22
+- Calls: 275 (anchor 5, noted 152, plan 118); channels: email 19, in_person 189, phone 45, virtual 22
 - Territories: 3; aligned HCPs: 38; call-plan rows: 76; goal rows: 18
 - Payers: 10; policy rows: 19
 - Anchors: 18 (all satisfied; details in `anchors.csv`)
