@@ -54,6 +54,11 @@ password_sha256 = "PASTE-HASH-HERE"
 rep_id = "R02"
 display_name = "Demo Rep 2"
 password_sha256 = "PASTE-HASH-HERE"
+
+[rep_users.rep3]
+rep_id = "R03"
+display_name = "Demo Rep 3 (South)"
+password_sha256 = "PASTE-HASH-HERE"
 ```
 
 **Command Center** (demo-grade login with a plain-text password, which is why the app stays invite-only):
