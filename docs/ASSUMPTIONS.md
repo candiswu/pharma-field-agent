@@ -68,6 +68,10 @@ them by ID (e.g. `A1`) so they can be swapped when the mentor or an expert answe
 20. Do the synthetic territory, goal and payer rules look realistic: territory size, calls per HCP per month, NBRx goals, Part D/Medicaid PA for Kisqali? (A30)
 21. Are A31–A34 right: discontinuation with no reason, "we already reported it", follow-up info on a forwarded case, and product complaints without symptoms? Ideally checked by a PV reviewer. (A31–A34)
 
+## Questions for the mentor (added 2026-12-03, from the held-out answer review)
+24. A physician mentions that a patient **stopped a competitor's CDK4/6 inhibitor** (abemaciclib) because of a side effect and asks about switching to Kisqali (H022-N02). Does a Novartis rep report that, refer the HCP to the other manufacturer or FDA MedWatch, or treat it as not Kisqali safety information? Until answered, H022-post-N02 and H022-pre-0501 are marked `ambiguous` (reported, not scored). (A4, A6)
+25. A physician says that **in general** he sees a lot of fatigue with CDK4/6 inhibitors across his practice, with no patient or drug named, and he prescribes both (H032-N02). Is that something the rep forwards to drug safety ("if in doubt, report"), or general commentary? Interim: `unclear_review_needed` expected, `potential_safety_information` also accepted; `none_detected` counts as a missed flag. (A4)
+
 ## Questions for the team (added 2026-12-02, after the professor's pilot_v5 review)
 22. The professor gives the rep's safety-forwarding deadline as **3 business days**; A4 (S014) and the prompts use **1 business day**. Companies differ. Keep 1 day (stricter), switch to 3, or say "within the company deadline" without a number? (A4) — **decided 2026-12-02 (Kira): keep 1 business day, note the 1–3 day range**
 23. May a note name the call format — lunch-and-learn, in-service, virtual visit — while still leaving out meals and hospitality? The professor lists these formats as missing; A7 and the `MEAL` check currently reject the words. (A7) — **decided 2026-12-02 (Kira): keep A7; add the formats without the words**

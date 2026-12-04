@@ -42,6 +42,9 @@ from pfna.safety_screen import (  # noqa: E402
 )
 from pfna.schemas import RunStatus, SafetyResult  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from eval_freeze import require_frozen  # noqa: E402
+
 DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_DATA = "data/pilot/approved_v2"
 # The main agent's latest saved batch per split (its own `safety` result is compared, not re-run).
@@ -88,6 +91,8 @@ def cmd_run(args) -> int:
                 "honest. If a rerun is truly needed (e.g. a crash), pass --heldout-rerun-reason."
             )
     answers = load_answers(args.split)
+    if args.split == "heldout":
+        require_frozen([a["case_id"] for a in answers])
     data = ROOT / args.data_dir
     notes = notes_for_split(load_notes(data / "notes.csv"), answers)
     if args.note:
