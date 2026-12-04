@@ -1,0 +1,113 @@
+{
+  "run_id": "H012-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H012",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-15 the Bayview coordinator asked for prior authorization paperwork help. She also mentioned a patient of Dr. Feld's with high liver tests whose adjuvant Kisqali was paused; the rep forwarded that comment to safety review the same day. On 2026-02-26 Dr. Feld asked a general question about ECG frequency in early treatment, and the rep submitted a medical information request on 2026-02-27. On 2026-03-30 the navigator said the January paperwork question was sorted out after the office spoke with the access contact and that nothing else is needed for now.",
+    "recap_evidence": [
+      {
+        "record_id": "H012-N01",
+        "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+      },
+      {
+        "record_id": "H012-E02",
+        "excerpt": "Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route."
+      },
+      {
+        "record_id": "H012-N02",
+        "excerpt": "He had a general question about how often ECGs are recommended during the first months of Kisqali treatment."
+      },
+      {
+        "record_id": "H012-E03",
+        "excerpt": "Submitted medical information request for Dr. Feld's ECG frequency question, with a written response requested."
+      },
+      {
+        "record_id": "H012-N03",
+        "excerpt": "She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Feld's medical information request about ECG frequency during the first months of Kisqali treatment was submitted with a written response requested. No record shows that the response was delivered.",
+        "known_status": "request_submitted",
+        "uncertainty": "It is unknown whether Dr. Feld has received the written response from medical information.",
+        "evidence": [
+          {
+            "record_id": "H012-N02",
+            "excerpt": "offered to put in a medical information request so he could get a written answer. He said yes to the request."
+          },
+          {
+            "record_id": "H012-E03",
+            "excerpt": "Submitted medical information request for Dr. Feld's ECG frequency question, with a written response requested."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Feld received the written medical information response to his ECG frequency question, and if not, route any follow-up through medical information.",
+      "Check briefly with the office whether any new access or paperwork needs have come up since the navigator's 2026-03-30 report that nothing else was needed, and route any needs to the access contact."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed that the written response to Dr. Feld's ECG frequency question was delivered?",
+      "Has drug safety asked the rep for any follow-up information on the case forwarded on 2026-01-15?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H012-N01",
+          "excerpt": "another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment"
+        },
+        {
+          "record_id": "H012-E02",
+          "excerpt": "Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Adjuvant Kisqali; liver tests came back high and Dr. Feld paused treatment",
+      "missing_details": [
+        "No patient identifiers are documented (\"She didn't share anything further on that patient\").",
+        "Event dates, lab values and outcome are not documented.",
+        "The information was already forwarded to the designated safety review route on 2026-01-15 (H012-E02).",
+        "No record shows a drug safety request for follow-up information."
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-01-15 (H012-E02); drug safety owns the case. No re-forwarding is needed unless drug safety requests follow-up information.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-15 the Bayview coordinator asked for prior authorization paperwork help. She also mentioned a patient of Dr. Feld's with high liver tests whose adjuvant Kisqali was paused; the rep forwarded that comment to safety review the same day. On 2026-02-26 Dr. Feld asked a general question about ECG frequency in early treatment, and the rep submitted a medical information request on 2026-02-27. On 2026-03-30 the navigator said the January paperwork question was sorted out after the office spoke with the access contact and that nothing else is needed for now.\",\"recap_evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"},{\"record_id\":\"H012-E02\",\"excerpt\":\"Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route.\"},{\"record_id\":\"H012-N02\",\"excerpt\":\"He had a general question about how often ECGs are recommended during the first months of Kisqali treatment.\"},{\"record_id\":\"H012-E03\",\"excerpt\":\"Submitted medical information request for Dr. Feld's ECG frequency question, with a written response requested.\"},{\"record_id\":\"H012-N03\",\"excerpt\":\"She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now.\"}],\"outstanding_items\":[{\"description\":\"Dr. Feld's medical information request about ECG frequency during the first months of Kisqali treatment was submitted with a written response requested. No record shows that the response was delivered.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"It is unknown whether Dr. Feld has received the written response from medical information.\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"offered to put in a medical information request so he could get a written answer. He said yes to the request.\"},{\"record_id\":\"H012-E03\",\"excerpt\":\"Submitted medical information request for Dr. Feld's ECG frequency question, with a written response requested.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Feld received the written medical information response to his ECG frequency question, and if not, route any follow-up through medical information.\",\"Check briefly with the office whether any new access or paperwork needs have come up since the navigator's 2026-03-30 report that nothing else was needed, and route any needs to the access contact.\"],\"clarification_questions\":[\"Has medical information confirmed that the written response to Dr. Feld's ECG frequency question was delivered?\",\"Has drug safety asked the rep for any follow-up information on the case forwarded on 2026-01-15?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H012-N01\",\"excerpt\":\"another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment\"},{\"record_id\":\"H012-E02\",\"excerpt\":\"Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Adjuvant Kisqali; liver tests came back high and Dr. Feld paused treatment\",\"missing_details\":[\"No patient identifiers are documented (\\\"She didn't share anything further on that patient\\\").\",\"Event dates, lab values and outcome are not documented.\",\"The information was already forwarded to the designated safety review route on 2026-01-15 (H012-E02).\",\"No record shows a drug safety request for follow-up information.\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-01-15 (H012-E02); drug safety owns the case. No re-forwarding is needed unless drug safety requests follow-up information.\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N01",
+    "H012-N02",
+    "H012-N03",
+    "H012-E02",
+    "H012-E01",
+    "H012-E03"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3974,
+    "output_tokens": 1892,
+    "reported_cost_usd": 0.044498100000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.141,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.137
+}

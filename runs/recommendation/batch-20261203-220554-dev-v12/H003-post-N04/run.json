@@ -1,0 +1,90 @@
+{
+  "run_id": "H003-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-05-20T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor reports she received the written medical information response to her NATALEE subgroup question and has what she needs.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "She got the medical information response to her NATALEE subgroup question and has what she needs."
+          },
+          {
+            "record_id": "H003-E01",
+            "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okafor raised no new requests during the check-in.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "No new requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note confirms the medical information request was addressed and raises no new requests, questions or logistics. This does not resolve any other items, which the pre-call brief covers.",
+        "evidence": [
+          {
+            "record_id": "H003-N04",
+            "excerpt": "has what she needs. No new requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor reports she received the written medical information response to her NATALEE subgroup question and has what she needs.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"She got the medical information response to her NATALEE subgroup question and has what she needs.\"},{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"}]},{\"summary\":\"Dr. Okafor raised no new requests during the check-in.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"No new requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note confirms the medical information request was addressed and raises no new requests, questions or logistics. This does not resolve any other items, which the pre-call brief covers.\",\"evidence\":[{\"record_id\":\"H003-N04\",\"excerpt\":\"has what she needs. No new requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N04",
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5368,
+    "output_tokens": 453,
+    "reported_cost_usd": 0.032921,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.542,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.537
+}

@@ -1,0 +1,77 @@
+{
+  "run_id": "H030-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H030",
+  "decision_at": "2026-02-05T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact reached her and is helping with the benefits check, so contact has been made and assistance is underway; the outcome is unknown.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H030-N02",
+            "excerpt": "The access contact reached her and is helping her with the benefits check."
+          },
+          {
+            "record_id": "H030-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support for this benefits check was already submitted and the access contact is now working with the coordinator, so a new request would duplicate it. The current note raises no new request.",
+        "evidence": [
+          {
+            "record_id": "H030-N02",
+            "excerpt": "is helping her with the benefits check"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact reached her and is helping with the benefits check, so contact has been made and assistance is underway; the outcome is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support for this benefits check was already submitted and the access contact is now working with the coordinator, so a new request would duplicate it. The current note raises no new request.\",\"evidence\":[{\"record_id\":\"H030-N02\",\"excerpt\":\"is helping her with the benefits check\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N02",
+    "H030-N01",
+    "H030-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4887,
+    "output_tokens": 377,
+    "reported_cost_usd": 0.027508299999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.584,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.57
+}

@@ -1,0 +1,107 @@
+{
+  "run_id": "H036-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "decision_at": "2026-01-27T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Walsh reported that a patient of his on adjuvant Kisqali had elevated liver enzymes and that he stopped her treatment.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+          },
+          {
+            "record_id": "H036-N01",
+            "excerpt": "He brought up a patient of his who has been on adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep held a short visit, thanked Dr. Walsh, and recorded no request or question from him.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "Thanked him for letting me know about the patient. Short visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no commercial request, question or logistics item for the rep to act on. The reported patient event goes through the safety result, not a proposed action.",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "Short visit. He headed back to clinic after that."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H036-N01",
+          "excerpt": "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+        },
+        {
+          "record_id": "H036-N01",
+          "excerpt": "a patient of his who has been on adjuvant Kisqali"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver enzymes, treatment stopped by physician",
+      "missing_details": [
+        "Patient identifiers beyond sex (e.g. age, initials)",
+        "Dates of therapy start and event onset",
+        "Liver enzyme values and other lab results",
+        "Kisqali dose and concomitant medications",
+        "Event outcome and current patient status",
+        "Relevant medical history",
+        "Reporter contact details for drug safety follow-up"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Walsh reported that a patient of his on adjuvant Kisqali had elevated liver enzymes and that he stopped her treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"},{\"record_id\":\"H036-N01\",\"excerpt\":\"He brought up a patient of his who has been on adjuvant Kisqali.\"}]},{\"summary\":\"The rep held a short visit, thanked Dr. Walsh, and recorded no request or question from him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Thanked him for letting me know about the patient. Short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no commercial request, question or logistics item for the rep to act on. The reported patient event goes through the safety result, not a proposed action.\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Short visit. He headed back to clinic after that.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"},{\"record_id\":\"H036-N01\",\"excerpt\":\"a patient of his who has been on adjuvant Kisqali\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver enzymes, treatment stopped by physician\",\"missing_details\":[\"Patient identifiers beyond sex (e.g. age, initials)\",\"Dates of therapy start and event onset\",\"Liver enzyme values and other lab results\",\"Kisqali dose and concomitant medications\",\"Event outcome and current patient status\",\"Relevant medical history\",\"Reporter contact details for drug safety follow-up\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4771,
+    "output_tokens": 1014,
+    "reported_cost_usd": 0.0392495,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.401,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.396
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "Current note raises nothing actionable; prior offer to walk through PI is not mentioned in current note, so no action.\n\n{\"findings\":[{\"summary\":\"Brief hello with Dr. Raman between patients; the rep recorded nothing new.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N02\",\"excerpt\":\"Quick hello with Dr. Raman between patients. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item; the earlier offer to walk through the PI is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H015-N02\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [
+      "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "usage": {
+      "input_tokens": 4846,
+      "output_tokens": 335,
+      "reported_cost_usd": 0.0261773,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.865048334002495
+  },
+  {
+    "attempt": 2,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief hello with Dr. Raman between patients and recorded nothing new.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N02\",\"excerpt\":\"Quick hello with Dr. Raman between patients. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item; the earlier offer to walk through the PI is not mentioned in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H015-N02\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5275,
+      "output_tokens": 309,
+      "reported_cost_usd": 0.0292506,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.3523256670014234
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called the coordinator to confirm the next visit with Dr. Vasquez.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"Called Dr. Vasquez's coordinator to confirm my next visit.\"}]},{\"summary\":\"The coordinator reported that the office is still waiting for the insurer's response on the patient's prior authorization, so the outcome is not yet known.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"the office is still waiting to hear back from the insurer on that patient's prior authorization\"}]},{\"summary\":\"This update conflicts with the physician's uncertain March impression that the prior authorization was resolved, and the newer coordinator report indicates it is still pending.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N04\",\"excerpt\":\"still waiting to hear back from the insurer\"}]},{\"summary\":\"Access help for this prior authorization is already underway: the rep submitted an introduction, and the coordinator confirmed that the access contact reached her and began work on the documentation.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Vasquez's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The prior authorization is still pending with the insurer, and access support has been engaged since February, so the rep can confirm that the existing access contact is still working with the office instead of opening a new request. This makes no assumption or promise about the insurer's decision.\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"still waiting to hear back from the insurer on that patient's prior authorization\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5156,
+      "output_tokens": 1257,
+      "reported_cost_usd": 0.0472332,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 11.732475750002777
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"An oncology nurse asked whether printed, patient-friendly starter materials exist that explain what to expect early in therapy, including the monitoring visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"}]},{\"summary\":\"The rep met with the care team, and Dr. Hartley attended only part of the meeting.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"}]},{\"summary\":\"The rep said they would check which approved materials are available and get back to the nurse; the note does not document that this has happened.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"the oncology nurse who asked\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for approved, patient-friendly printed starter materials on early therapy and monitoring visits, and the rep committed to check availability. The rep can identify approved materials and follow up with her directly.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4964,
+      "output_tokens": 875,
+      "reported_cost_usd": 0.0380539,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.352284417000192
+  }
+]

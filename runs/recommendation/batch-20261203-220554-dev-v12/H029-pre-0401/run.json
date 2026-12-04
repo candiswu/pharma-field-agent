@@ -1,0 +1,87 @@
+{
+  "run_id": "H029-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H029",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Both prior visits with Dr. Laurent at Ridgeway Oncology were brief and fit between patients. On 2026-01-26 she said she currently uses abemaciclib for her node-positive adjuvant patients. On 2026-03-02 she asked which early breast cancer patients the Kisqali adjuvant indication covers. The rep showed her the indication section of the prescribing information, and she read it for a few minutes before returning to clinic.",
+    "recap_evidence": [
+      {
+        "record_id": "H029-N01",
+        "excerpt": "She mentioned she currently uses abemaciclib for her node-positive adjuvant patients. Brief visit; she headed back to clinic after."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "She asked which early breast cancer patients the Kisqali adjuvant indication covers."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "She looked it over for a few minutes between patients before going back to clinic."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Laurent asked which early breast cancer patients the Kisqali adjuvant indication covers. The rep pointed her to the indication section of the PI during the same visit.",
+        "known_status": "request_addressed",
+        "uncertainty": "No record shows whether the PI wording fully answered her question or whether she has follow-up questions.",
+        "evidence": [
+          {
+            "record_id": "H029-N02",
+            "excerpt": "She asked which early breast cancer patients the Kisqali adjuvant indication covers."
+          },
+          {
+            "record_id": "H029-N02",
+            "excerpt": "Pointed her to the indication section of the prescribing information"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Laurent whether the PI indication section answered her 2026-03-02 question about which early breast cancer patients the adjuvant indication covers, and route any in-depth or off-label scientific questions to medical information or an MSL.",
+      "Keep the visit short and fit it around her clinic schedule, since both prior visits were brief and between patients."
+    ],
+    "clarification_questions": [
+      "Did Dr. Laurent raise any follow-up questions after reading the indication wording on 2026-03-02 that were not recorded, and would she want them routed to medical information or an MSL?",
+      "Is there a preferred time or format for meeting Dr. Laurent, given that both prior visits were cut short by clinic?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Both prior visits with Dr. Laurent at Ridgeway Oncology were brief and fit between patients. On 2026-01-26 she said she currently uses abemaciclib for her node-positive adjuvant patients. On 2026-03-02 she asked which early breast cancer patients the Kisqali adjuvant indication covers. The rep showed her the indication section of the prescribing information, and she read it for a few minutes before returning to clinic.\",\"recap_evidence\":[{\"record_id\":\"H029-N01\",\"excerpt\":\"She mentioned she currently uses abemaciclib for her node-positive adjuvant patients. Brief visit; she headed back to clinic after.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She asked which early breast cancer patients the Kisqali adjuvant indication covers.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She looked it over for a few minutes between patients before going back to clinic.\"}],\"outstanding_items\":[{\"description\":\"Dr. Laurent asked which early breast cancer patients the Kisqali adjuvant indication covers. The rep pointed her to the indication section of the PI during the same visit.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"No record shows whether the PI wording fully answered her question or whether she has follow-up questions.\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"She asked which early breast cancer patients the Kisqali adjuvant indication covers.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"Pointed her to the indication section of the prescribing information\"}]}],\"discussion_objectives\":[\"Ask Dr. Laurent whether the PI indication section answered her 2026-03-02 question about which early breast cancer patients the adjuvant indication covers, and route any in-depth or off-label scientific questions to medical information or an MSL.\",\"Keep the visit short and fit it around her clinic schedule, since both prior visits were brief and between patients.\"],\"clarification_questions\":[\"Did Dr. Laurent raise any follow-up questions after reading the indication wording on 2026-03-02 that were not recorded, and would she want them routed to medical information or an MSL?\",\"Is there a preferred time or format for meeting Dr. Laurent, given that both prior visits were cut short by clinic?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H029-N01",
+    "H029-N02"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3591,
+    "output_tokens": 1368,
+    "reported_cost_usd": 0.0339136,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.737,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.731
+}

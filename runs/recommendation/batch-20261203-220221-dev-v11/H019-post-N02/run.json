@@ -1,0 +1,87 @@
+{
+  "run_id": "H019-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-02-11T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports the access contact reached her and they have started on the prior authorization documentation together.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          }
+        ]
+      },
+      {
+        "summary": "This updates the access introduction the rep submitted on 2026-01-15 for the prior authorization the plan sent back; contact has been made and work is underway, but the authorization outcome is unknown.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Vasquez's office"
+          },
+          {
+            "record_id": "H019-N01",
+            "excerpt": "the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway with the coordinator working on the prior authorization documentation, and the current note makes no new request. This does not mean the prior authorization is resolved.",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "the two of them have started on the prior authorization documentation together"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports the access contact reached her and they have started on the prior authorization documentation together.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]},{\"summary\":\"This updates the access introduction the rep submitted on 2026-01-15 for the prior authorization the plan sent back; contact has been made and work is underway, but the authorization outcome is unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Vasquez's office\"},{\"record_id\":\"H019-N01\",\"excerpt\":\"the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support is already underway with the coordinator working on the prior authorization documentation, and the current note makes no new request. This does not mean the prior authorization is resolved.\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"the two of them have started on the prior authorization documentation together\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N02",
+    "H019-N01",
+    "H019-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4955,
+    "output_tokens": 509,
+    "reported_cost_usd": 0.030656799999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.142,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.138
+}

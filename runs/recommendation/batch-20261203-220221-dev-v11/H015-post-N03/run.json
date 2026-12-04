@@ -1,0 +1,87 @@
+{
+  "run_id": "H015-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H015",
+  "decision_at": "2026-03-24T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Raman said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H015-N03",
+            "excerpt": "She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the guides; this is a stated intention, and the records do not show that the guides have been delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H015-N03",
+            "excerpt": "Told her I'd bring some."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician relayed her nurses' request for an approved patient dosing-schedule guide, and the rep committed to bring some. The rep can supply approved patient materials directly, and no record shows a delivery yet.",
+        "evidence": [
+          {
+            "record_id": "H015-N03",
+            "excerpt": "approved patient guide on the dosing schedule"
+          },
+          {
+            "record_id": "H015-N03",
+            "excerpt": "Told her I'd bring some."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Raman said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients.\"}]},{\"summary\":\"The rep said they would bring the guides; this is a stated intention, and the records do not show that the guides have been delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"Told her I'd bring some.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician relayed her nurses' request for an approved patient dosing-schedule guide, and the rep committed to bring some. The rep can supply approved patient materials directly, and no record shows a delivery yet.\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"approved patient guide on the dosing schedule\"},{\"record_id\":\"H015-N03\",\"excerpt\":\"Told her I'd bring some.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H015-N03",
+    "H015-N01",
+    "H015-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4951,
+    "output_tokens": 853,
+    "reported_cost_usd": 0.037512899999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.59,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.584
+}

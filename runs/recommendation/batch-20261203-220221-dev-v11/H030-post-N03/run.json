@@ -1,0 +1,84 @@
+{
+  "run_id": "H030-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H030",
+  "decision_at": "2026-03-19T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep showed Dr. O'Neill the approved label monitoring calendar for ECG and liver tests during a brief hello.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "Showed him the approved monitoring calendar for the ECG and liver tests in the label."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. O'Neill made no request during this visit.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "He didn't need anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics issue; the earlier benefits-check help is already underway and is not raised here.",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "He didn't need anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep showed Dr. O'Neill the approved label monitoring calendar for ECG and liver tests during a brief hello.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"Showed him the approved monitoring calendar for the ECG and liver tests in the label.\"}]},{\"summary\":\"Dr. O'Neill made no request during this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"He didn't need anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no request, question or logistics issue; the earlier benefits-check help is already underway and is not raised here.\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"He didn't need anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N03",
+    "H030-N01",
+    "H030-N02",
+    "H030-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4989,
+    "output_tokens": 377,
+    "reported_cost_usd": 0.0282645,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.571,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.567
+}

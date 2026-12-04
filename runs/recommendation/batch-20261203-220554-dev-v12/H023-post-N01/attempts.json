@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chen asked how node-negative patients fared in NATALEE compared with the overall trial population.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"She asked how node-negative patients fared in NATALEE compared with the overall trial population.\"}]},{\"summary\":\"The rep declined to discuss the question, offered a medical information request, and reviewed the question wording with Dr. Chen; no submission is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"offered to submit a medical information request so the medical team could respond to her directly\"},{\"record_id\":\"H023-N01\",\"excerpt\":\"Went over the wording of her question with her before I left\"}]},{\"summary\":\"Dr. Chen agreed to have the medical team respond to her directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"She agreed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Chen\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Chen agreed to a medical information request on her unsolicited subgroup question, which the rep cannot discuss. The note documents an offer and agreement, not a submission, so the request still needs to be submitted using the wording confirmed with her.\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"offered to submit a medical information request so the medical team could respond to her directly. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4772,
+      "output_tokens": 621,
+      "reported_cost_usd": 0.0313,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.71130387499943
+  }
+]

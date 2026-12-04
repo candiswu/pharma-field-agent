@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone asked for an approved ECG and liver-test monitoring calendar to use with patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients.\"}]},{\"summary\":\"The rep met Dr. Stone and the new nurse practitioner and reviewed the adjuvant indication and dosing schedule with the approved visual aid, completing the introduction requested in February.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Met with Dr. Stone and her new nurse practitioner at Hillcrest.\"},{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]},{\"summary\":\"The rep promised to bring some calendars by; the records do not show that this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Stone\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Stone requested an approved monitoring calendar and the rep committed to bringing some by. The rep can provide approved materials directly.\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4944,
+      "output_tokens": 1060,
+      "reported_cost_usd": 0.0416452,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.971786583999346
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the approved dosing-schedule patient guides at Oakmont, fulfilling the request Dr. Raman made in March for her nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N04\",\"excerpt\":\"dropped off the approved patient guides on the dosing schedule that Dr. Raman asked for in March for her nurses\"},{\"record_id\":\"H015-N03\",\"excerpt\":\"her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients\"}]},{\"summary\":\"The rep recorded no new questions at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N04\",\"excerpt\":\"No new questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note documents delivery of the requested dosing-schedule guides and raises no new request or question. This does not confirm how the nurses will use the guides.\",\"evidence\":[{\"record_id\":\"H015-N04\",\"excerpt\":\"dropped off the approved patient guides on the dosing schedule\"},{\"record_id\":\"H015-N04\",\"excerpt\":\"No new questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5045,
+      "output_tokens": 655,
+      "reported_cost_usd": 0.034304,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.926826999999321
+  }
+]

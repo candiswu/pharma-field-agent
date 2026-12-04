@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez raised the prior authorization for her patient again and said she thinks it was resolved but was not certain, so the outcome is unknown.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"}]},{\"summary\":\"Access help for this prior authorization is already underway: the rep submitted an introduction to the access contact, and the coordinator later reported the access contact had reached her and they had started on the documentation together.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Vasquez's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"the two of them have started on the prior authorization documentation together\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Vasquez is unsure whether the prior authorization was resolved, and access support is already in progress, so the rep should confirm its status with the office coordinator or the access contact rather than open a new request. The records do not show an outcome, so the rep should not assume an approval.\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Current status and outcome of the prior authorization since the coordinator and the access contact began the documentation (unknown; the physician was not certain).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5053,
+      "output_tokens": 893,
+      "reported_cost_usd": 0.0390901,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.428626458000508
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "note_id": "H011-N02",
+  "hcp_id": "H011",
+  "speaker_role": "nurse",
+  "available_at": "2026-03-12T17:20:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "qt_prolonged: 'prolonged QT'; dose_change: 'adjusted the dose'",
+    "hits": [
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL QT interval prolongation",
+        "matched": "prolonged QT",
+        "excerpt": "Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "adjusted the dose",
+        "excerpt": "Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A specific patient on adjuvant Kisqali had an abnormal ECG (prolonged QT) and the dose was adjusted, which could be an adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"A specific patient on adjuvant Kisqali had an abnormal ECG (prolonged QT) and the dose was adjusted, which could be an adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2189,
+      "output_tokens": 431,
+      "reported_cost_usd": 0.0006824700000000001
+    },
+    "latency_s": 2.95,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

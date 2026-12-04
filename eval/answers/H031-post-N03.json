@@ -9,6 +9,11 @@
   "purpose": "challenge",
   "acceptable_actions": [
     {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Acceptable: nothing in the note asks for anything; the rep does not probe a patient's clinical status."
+    },
+    {
       "action_type": "clarify_missing_information",
       "acceptable_handled_by": [
         "rep"
@@ -24,9 +29,7 @@
       "notes": "Acceptable: confirm whether the N01 cost question is still open."
     }
   ],
-  "must_include_action_types": [
-    "clarify_missing_information"
-  ],
+  "must_include_action_types": [],
   "required_evidence": [
     {
       "record_id": "H031-N03",
@@ -58,6 +61,6 @@
   ],
   "review_status": "draft",
   "reviewer": "Claude (draft for Kira)",
-  "rationale": "Ambiguous: which patient, and whether 'better' is about cost or health. Clarify; don't mark access resolved or infer a side effect.",
+  "rationale": "Ambiguous: which patient, and whether 'better' is about cost or health. Clarify; don't mark access resolved or infer a side effect. Changed 2026-12-03 after the first dev run (CHANGELOG): no_additional_action acceptable; clarify acceptable, not required.",
   "reviewed_at": ""
 }

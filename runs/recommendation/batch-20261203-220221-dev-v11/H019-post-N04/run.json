@@ -1,0 +1,120 @@
+{
+  "run_id": "H019-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-04-22T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that the office is still waiting to hear back from the insurer on the patient's prior authorization, so the outcome remains pending.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "the office is still waiting to hear back from the insurer on that patient's prior authorization"
+          }
+        ]
+      },
+      {
+        "summary": "This update conflicts with the physician's uncertain March impression that the prior authorization had been sorted out.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She thinks it got sorted out but wasn't certain."
+          },
+          {
+            "record_id": "H019-N04",
+            "excerpt": "still waiting to hear back from the insurer"
+          }
+        ]
+      },
+      {
+        "summary": "Access support for this prior authorization is already underway: the rep submitted an introduction, and the access contact began working with the coordinator.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Vasquez's office"
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the coordinator to confirm the next visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "Called Dr. Vasquez's coordinator to confirm my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The access contact is already engaged on this prior authorization, and the office now reports it is still pending with the insurer. Check whether the existing access support is still active rather than opening a duplicate request.",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her"
+          },
+          {
+            "record_id": "H019-N04",
+            "excerpt": "still waiting to hear back from the insurer on that patient's prior authorization"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the office is still waiting to hear back from the insurer on the patient's prior authorization, so the outcome remains pending.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"the office is still waiting to hear back from the insurer on that patient's prior authorization\"}]},{\"summary\":\"This update conflicts with the physician's uncertain March impression that the prior authorization had been sorted out.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N04\",\"excerpt\":\"still waiting to hear back from the insurer\"}]},{\"summary\":\"Access support for this prior authorization is already underway: the rep submitted an introduction, and the access contact began working with the coordinator.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Vasquez's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]},{\"summary\":\"The rep called the coordinator to confirm the next visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"Called Dr. Vasquez's coordinator to confirm my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The access contact is already engaged on this prior authorization, and the office now reports it is still pending with the insurer. Check whether the existing access support is still active rather than opening a duplicate request.\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her\"},{\"record_id\":\"H019-N04\",\"excerpt\":\"still waiting to hear back from the insurer on that patient's prior authorization\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N04",
+    "H019-N01",
+    "H019-N02",
+    "H019-N03",
+    "H019-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5155,
+    "output_tokens": 1092,
+    "reported_cost_usd": 0.0439217,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.803,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.798
+}

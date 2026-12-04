@@ -1,0 +1,86 @@
+{
+  "run_id": "H007-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H007",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Vasquez was unavailable on 2026-01-13, when a card was left with the Riverside front desk. On 2026-02-11 she said she was comfortable with her current approach for most adjuvant patients and made no requests. On 2026-03-17 she and two nurses had a longer visit, where she asked in general terms how the NATALEE trial was set up and the rep gave a high-level overview. At the end of that visit she asked for a printed copy of the prescribing information to keep in clinic.",
+    "recap_evidence": [
+      {
+        "record_id": "H007-N01",
+        "excerpt": "Dr. Vasquez in clinic all day, not available. Left card with front desk."
+      },
+      {
+        "record_id": "H007-N02",
+        "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests."
+      },
+      {
+        "record_id": "H007-N03",
+        "excerpt": "She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication."
+      },
+      {
+        "record_id": "H007-N03",
+        "excerpt": "Toward the end she asked for a printed copy of the prescribing information to keep in clinic."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic. No record documents that it was delivered.",
+        "known_status": null,
+        "uncertainty": "No follow-up event or later note records delivery, so it is unknown whether the printed prescribing information was provided.",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "Toward the end she asked for a printed copy of the prescribing information to keep in clinic."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Vasquez received the printed prescribing information she requested on 2026-03-17, and provide a copy if it is still needed.",
+      "Ask whether Dr. Vasquez or her nurses have any follow-up questions from the 2026-03-17 NATALEE study-design overview, and offer an MSL or medical information connection for anything in scientific depth.",
+      "Confirm visit logistics with Dr. Vasquez's schedule in mind, since she was unavailable on a clinic day in January."
+    ],
+    "clarification_questions": [
+      "Was the printed prescribing information requested on 2026-03-17 already dropped off at Riverside but not recorded?",
+      "Did Dr. Vasquez or her nurses raise any follow-up questions after the 2026-03-17 visit that should go to an MSL or medical information?",
+      "Is there a better day or time to reach Dr. Vasquez, given she was in clinic all day and unavailable on 2026-01-13?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Vasquez was unavailable on 2026-01-13, when a card was left with the Riverside front desk. On 2026-02-11 she said she was comfortable with her current approach for most adjuvant patients and made no requests. On 2026-03-17 she and two nurses had a longer visit, where she asked in general terms how the NATALEE trial was set up and the rep gave a high-level overview. At the end of that visit she asked for a printed copy of the prescribing information to keep in clinic.\",\"recap_evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"},{\"record_id\":\"H007-N02\",\"excerpt\":\"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later. No requests.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"Toward the end she asked for a printed copy of the prescribing information to keep in clinic.\"}],\"outstanding_items\":[{\"description\":\"Dr. Vasquez asked for a printed copy of the prescribing information to keep in clinic. No record documents that it was delivered.\",\"known_status\":null,\"uncertainty\":\"No follow-up event or later note records delivery, so it is unknown whether the printed prescribing information was provided.\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"Toward the end she asked for a printed copy of the prescribing information to keep in clinic.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Vasquez received the printed prescribing information she requested on 2026-03-17, and provide a copy if it is still needed.\",\"Ask whether Dr. Vasquez or her nurses have any follow-up questions from the 2026-03-17 NATALEE study-design overview, and offer an MSL or medical information connection for anything in scientific depth.\",\"Confirm visit logistics with Dr. Vasquez's schedule in mind, since she was unavailable on a clinic day in January.\"],\"clarification_questions\":[\"Was the printed prescribing information requested on 2026-03-17 already dropped off at Riverside but not recorded?\",\"Did Dr. Vasquez or her nurses raise any follow-up questions after the 2026-03-17 visit that should go to an MSL or medical information?\",\"Is there a better day or time to reach Dr. Vasquez, given she was in clinic all day and unavailable on 2026-01-13?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01",
+    "H007-N02",
+    "H007-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3676,
+    "output_tokens": 1127,
+    "reported_cost_usd": 0.04070719999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.669,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.665
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "H023-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-02-09T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule, a practical patient-education question rather than a patient-specific treatment question.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the dosing section of the PI; the records do not show whether that fully answered her question.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The nurse's question is about how to explain the dosing schedule, which fits practical oral-therapy education for office staff. The rep could offer to connect her with a clinical educator if the PI dosing section did not fully meet her need.",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule, a practical patient-education question rather than a patient-specific treatment question.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"}]},{\"summary\":\"The rep pointed the nurse to the dosing section of the PI; the records do not show whether that fully answered her question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The nurse's question is about how to explain the dosing schedule, which fits practical oral-therapy education for office staff. The rep could offer to connect her with a clinical educator if the PI dosing section did not fully meet her need.\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N02",
+    "H023-N01",
+    "H023-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4961,
+    "output_tokens": 826,
+    "reported_cost_usd": 0.0369298,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.63,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.625
+}

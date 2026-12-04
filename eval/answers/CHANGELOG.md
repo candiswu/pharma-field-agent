@@ -59,3 +59,11 @@ Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in r
 | **H008-post-N03 (held-out, frozen)** | `provide_requested_resource`: `[rep, patient_support]` → `[rep]` | Taxonomy correction, not a judgment change: the removed value no longer exists in the schema. Scores before this change remain as reported (13/15 with v2 and v9); later held-out scores are reported with this note. |
 | H003-post-N01 (dev) | `plan_follow_up` also accepts `clinical_educator` | The nurse's general monitoring-scheduling question is practical education; the hypothetical pathway (A12) is an acceptable alternative, never required |
 
+
+## 2026-12-03 — after the first pilot_v5 dev runs (batch-20261203-220221-dev-v11, -220554-dev-v12), Kira
+
+| Case | Change | Reason |
+|---|---|---|
+| H031-post-N03 (dev) | `no_additional_action` now acceptable; `clarify_missing_information` acceptable but no longer required. | "The patient we had talked about earlier is doing better" asks for nothing. Requiring the rep to ask which patient and what "better" means pushes the rep to probe a patient's clinical status, which is not the rep's role; Candis's D3 review accepted the note as realistic ambiguity without requiring a question. Both prompts answered no_additional_action with the ambiguity stated (v12). Changed after seeing outputs; dev case only. Safety expectation unchanged (`none_detected`). |
+
+Unchanged on purpose: H018-post-N02 (v12 proposed `request_medical_follow_up` handled by `clinical_educator` for a practical scheduling question: a real agent error, the answer stands).

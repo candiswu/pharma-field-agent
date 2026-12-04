@@ -1,0 +1,94 @@
+{
+  "run_id": "H012-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "decision_at": "2026-03-30T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The navigator reported that the January prior authorization paperwork question was resolved after the office spoke with the access contact, which updates the coordinator's request from H012-N01 and the introduction submitted in H012-E01.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "the paperwork question from January got sorted out once the office spoke with the access contact"
+          },
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+          },
+          {
+            "record_id": "H012-E01",
+            "excerpt": "Submitted introduction to the access contact for the coordinator's prior authorization paperwork question."
+          }
+        ]
+      },
+      {
+        "summary": "The navigator said the office needs nothing else for now.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "nothing else is needed for now"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The navigator reports the paperwork question was sorted out and that nothing else is needed for now. The current note raises no new request; this does not confirm the ultimate coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "nothing else is needed for now"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The navigator reported that the January prior authorization paperwork question was resolved after the office spoke with the access contact, which updates the coordinator's request from H012-N01 and the introduction submitted in H012-E01.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"the paperwork question from January got sorted out once the office spoke with the access contact\"},{\"record_id\":\"H012-N01\",\"excerpt\":\"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"},{\"record_id\":\"H012-E01\",\"excerpt\":\"Submitted introduction to the access contact for the coordinator's prior authorization paperwork question.\"}]},{\"summary\":\"The navigator said the office needs nothing else for now.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The navigator reports the paperwork question was sorted out and that nothing else is needed for now. The current note raises no new request; this does not confirm the ultimate coverage outcome.\",\"evidence\":[{\"record_id\":\"H012-N03\",\"excerpt\":\"nothing else is needed for now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N03",
+    "H012-N01",
+    "H012-N02",
+    "H012-E02",
+    "H012-E01",
+    "H012-E03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5269,
+    "output_tokens": 759,
+    "reported_cost_usd": 0.038291399999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.012,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.006
+}

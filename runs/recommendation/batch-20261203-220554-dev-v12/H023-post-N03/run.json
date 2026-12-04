@@ -1,0 +1,88 @@
+{
+  "run_id": "H023-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-03-12T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Chen confirmed she received the written medical team response to her NATALEE question and had no follow-up questions.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H023-N03",
+            "excerpt": "She has received the written response from the medical team on her NATALEE question and had no follow-up questions."
+          },
+          {
+            "record_id": "H023-E01",
+            "excerpt": "Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE."
+          }
+        ]
+      },
+      {
+        "summary": "The rep stopped in to see Dr. Chen.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N03",
+            "excerpt": "Stopped in to see Dr. Chen."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The medical information request was submitted and Dr. Chen confirms she received the response, with no follow-up questions; the current note raises nothing else actionable.",
+        "evidence": [
+          {
+            "record_id": "H023-N03",
+            "excerpt": "had no follow-up questions"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chen confirmed she received the written medical team response to her NATALEE question and had no follow-up questions.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N03\",\"excerpt\":\"She has received the written response from the medical team on her NATALEE question and had no follow-up questions.\"},{\"record_id\":\"H023-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE.\"}]},{\"summary\":\"The rep stopped in to see Dr. Chen.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N03\",\"excerpt\":\"Stopped in to see Dr. Chen.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The medical information request was submitted and Dr. Chen confirms she received the response, with no follow-up questions; the current note raises nothing else actionable.\",\"evidence\":[{\"record_id\":\"H023-N03\",\"excerpt\":\"had no follow-up questions\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N03",
+    "H023-N01",
+    "H023-N02",
+    "H023-E01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5051,
+    "output_tokens": 445,
+    "reported_cost_usd": 0.030135899999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.713,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.707
+}

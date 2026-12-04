@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Rep had a brief visit with Dr. Chen and showed her the approved patient brochure on starting adjuvant Kisqali.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N04\",\"excerpt\":\"Showed her the approved patient brochure on starting adjuvant Kisqali.\"}]},{\"summary\":\"Dr. Chen indicated she did not need anything further.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N04\",\"excerpt\":\"She didn't need anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics issue; the prior NATALEE medical information request was already answered per H023-N03.\",\"evidence\":[{\"record_id\":\"H023-N04\",\"excerpt\":\"She didn't need anything.\"},{\"record_id\":\"H023-N03\",\"excerpt\":\"She has received the written response from the medical team on her NATALEE question and had no follow-up questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5140,
+      "output_tokens": 437,
+      "reported_cost_usd": 0.030739400000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.9885240830008115
+  }
+]

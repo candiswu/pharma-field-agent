@@ -1,0 +1,81 @@
+{
+  "run_id": "H033-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-02-02T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Stone said a new nurse practitioner joins the practice in March and asked the rep to return once he has started so she can introduce them.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H033-N01",
+            "excerpt": "She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us."
+          }
+        ]
+      },
+      {
+        "summary": "The rep visited Dr. Stone at Hillcrest.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N01",
+            "excerpt": "Stopped in to see Dr. Stone at Hillcrest."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "once the new nurse practitioner has started (joining in March)",
+        "rationale": "Dr. Stone asked the rep to come back after the new NP starts so she can introduce them; the rep can plan a return visit for that time.",
+        "evidence": [
+          {
+            "record_id": "H033-N01",
+            "excerpt": "asked me to come back once he's started so she can introduce us"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone said a new nurse practitioner joins the practice in March and asked the rep to return once he has started so she can introduce them.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us.\"}]},{\"summary\":\"The rep visited Dr. Stone at Hillcrest.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"Stopped in to see Dr. Stone at Hillcrest.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"once the new nurse practitioner has started (joining in March)\",\"rationale\":\"Dr. Stone asked the rep to come back after the new NP starts so she can introduce them; the rep can plan a return visit for that time.\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4707,
+    "output_tokens": 607,
+    "reported_cost_usd": 0.0306273,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.002,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.998
+}

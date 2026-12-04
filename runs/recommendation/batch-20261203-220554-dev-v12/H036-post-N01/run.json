@@ -1,0 +1,102 @@
+{
+  "run_id": "H036-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "decision_at": "2026-01-27T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Walsh reported that a patient on adjuvant Kisqali had elevated liver enzymes and that he stopped her treatment.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+          }
+        ]
+      },
+      {
+        "summary": "The rep thanked Dr. Walsh and the visit was short, with no request or question for the rep recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "Thanked him for letting me know about the patient. Short visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no commercial request, question or logistics need for the rep; the patient event goes through the separate safety pathway only.",
+        "evidence": [
+          {
+            "record_id": "H036-N01",
+            "excerpt": "He headed back to clinic after that."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H036-N01",
+          "excerpt": "He brought up a patient of his who has been on adjuvant Kisqali."
+        },
+        {
+          "record_id": "H036-N01",
+          "excerpt": "she had elevated liver enzymes, and he stopped her treatment"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver enzymes, treatment stopped by physician",
+      "missing_details": [
+        "Patient identifiers (age, initials or other detail)",
+        "Onset date and timing relative to Kisqali start",
+        "Lab values and severity",
+        "Dose and treatment dates",
+        "Concomitant medications and relevant history",
+        "Outcome and current status",
+        "Reporter contact details"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Walsh reported that a patient on adjuvant Kisqali had elevated liver enzymes and that he stopped her treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"}]},{\"summary\":\"The rep thanked Dr. Walsh and the visit was short, with no request or question for the rep recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Thanked him for letting me know about the patient. Short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no commercial request, question or logistics need for the rep; the patient event goes through the separate safety pathway only.\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"He headed back to clinic after that.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"He brought up a patient of his who has been on adjuvant Kisqali.\"},{\"record_id\":\"H036-N01\",\"excerpt\":\"she had elevated liver enzymes, and he stopped her treatment\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver enzymes, treatment stopped by physician\",\"missing_details\":[\"Patient identifiers (age, initials or other detail)\",\"Onset date and timing relative to Kisqali start\",\"Lab values and severity\",\"Dose and treatment dates\",\"Concomitant medications and relevant history\",\"Outcome and current status\",\"Reporter contact details\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N01"
+  ],
+  "prompt_version": "v12",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4769,
+    "output_tokens": 674,
+    "reported_cost_usd": 0.0324515,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.187,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.18
+}

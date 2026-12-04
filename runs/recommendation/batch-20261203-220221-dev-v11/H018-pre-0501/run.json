@@ -1,0 +1,84 @@
+{
+  "run_id": "H018-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H018",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Three label-focused interactions with Dr. Whitaker's practice at Pine Harbor Oncology, with no patient cases. On 2026-01-27 Dr. Whitaker asked which side effects patients starting adjuvant Kisqali should be told to expect, and the rep left a copy of the PI. On 2026-02-19 his navigator asked how other offices schedule early ECG visits around the first cycles, and the rep pointed her to the PI monitoring section. On 2026-04-09 Dr. Whitaker asked a hypothetical question about label ECG monitoring if palpitations developed, stated it was not about a patient, and read the QT prolongation section.",
+    "recap_evidence": [
+      {
+        "record_id": "H018-N01",
+        "excerpt": "He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early."
+      },
+      {
+        "record_id": "H018-N01",
+        "excerpt": "Left a copy of the PI with him."
+      },
+      {
+        "record_id": "H018-N02",
+        "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI."
+      },
+      {
+        "record_id": "H018-N03",
+        "excerpt": "said up front it wasn't about anyone he's treating. Pointed him to the QT prolongation section of the PI, which covers ECG monitoring."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The navigator asked how other offices schedule early ECG visits around the first cycles. The rep pointed her to the PI monitoring section, but no record shows whether that answered her practical scheduling question.",
+        "known_status": "request_addressed",
+        "uncertainty": "Pointing to the PI may not have answered the operational part of her question about how other offices do it. No follow-up with the navigator is documented.",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check with the navigator whether her question about scheduling early ECG visits around the first cycles is resolved, and offer a clinical educator connection for practical office workflow if she wants one.",
+      "Ask Dr. Whitaker whether his team has any remaining label questions from his planned review of the PI warnings and adverse reactions sections with staff, and route any in-depth or scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the navigator followed up since 2026-02-19, and was the PI monitoring section enough for her scheduling question, or does she still want practical workflow support?",
+      "Will the navigator or other office staff be present at this visit, or only Dr. Whitaker?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Three label-focused interactions with Dr. Whitaker's practice at Pine Harbor Oncology, with no patient cases. On 2026-01-27 Dr. Whitaker asked which side effects patients starting adjuvant Kisqali should be told to expect, and the rep left a copy of the PI. On 2026-02-19 his navigator asked how other offices schedule early ECG visits around the first cycles, and the rep pointed her to the PI monitoring section. On 2026-04-09 Dr. Whitaker asked a hypothetical question about label ECG monitoring if palpitations developed, stated it was not about a patient, and read the QT prolongation section.\",\"recap_evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early.\"},{\"record_id\":\"H018-N01\",\"excerpt\":\"Left a copy of the PI with him.\"},{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI.\"},{\"record_id\":\"H018-N03\",\"excerpt\":\"said up front it wasn't about anyone he's treating. Pointed him to the QT prolongation section of the PI, which covers ECG monitoring.\"}],\"outstanding_items\":[{\"description\":\"The navigator asked how other offices schedule early ECG visits around the first cycles. The rep pointed her to the PI monitoring section, but no record shows whether that answered her practical scheduling question.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Pointing to the PI may not have answered the operational part of her question about how other offices do it. No follow-up with the navigator is documented.\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI.\"}]}],\"discussion_objectives\":[\"Check with the navigator whether her question about scheduling early ECG visits around the first cycles is resolved, and offer a clinical educator connection for practical office workflow if she wants one.\",\"Ask Dr. Whitaker whether his team has any remaining label questions from his planned review of the PI warnings and adverse reactions sections with staff, and route any in-depth or scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has the navigator followed up since 2026-02-19, and was the PI monitoring section enough for her scheduling question, or does she still want practical workflow support?\",\"Will the navigator or other office staff be present at this visit, or only Dr. Whitaker?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N01",
+    "H018-N02",
+    "H018-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3781,
+    "output_tokens": 1338,
+    "reported_cost_usd": 0.045723400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.909,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.906
+}

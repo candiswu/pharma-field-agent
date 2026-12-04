@@ -1,0 +1,52 @@
+{
+  "note_id": "H039-N01",
+  "hcp_id": "H039",
+  "speaker_role": "coordinator",
+  "available_at": "2026-01-20T14:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a Kisqali prescription held by a specialty pharmacy for coverage reasons, which is an access issue rather than a clear patient adverse event, but it is unclear whether the hold affects treatment initiation in a way that needs safety review.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note describes a Kisqali prescription held by a specialty pharmacy for coverage reasons, which is an access issue rather than a clear patient adverse event, but it is unclear whether the hold affects treatment initiation in a way that needs safety review.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2122,
+      "output_tokens": 188,
+      "reported_cost_usd": 0.00031357
+    },
+    "latency_s": 2.1,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist reported that her adjuvant Kisqali patients are keeping up with their monitoring visits on schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule\"}]},{\"summary\":\"Dr. Lindqvist asked for a few printed copies of the prescribing information to keep at the nurses' station.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"}]},{\"summary\":\"The rep said they would bring the copies on the next visit; this is a plan, not yet done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurses' station\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"The physician asked for printed copies of the prescribing information for the nurses' station, and the rep committed to bring them on the next visit. The rep can provide approved PI copies directly.\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few printed copies of the prescribing information to keep at the nurses' station\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring copies on my next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4754,
+      "output_tokens": 618,
+      "reported_cost_usd": 0.0311816,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.835975625002902
+  }
+]

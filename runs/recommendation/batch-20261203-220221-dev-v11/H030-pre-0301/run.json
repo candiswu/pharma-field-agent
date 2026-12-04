@@ -1,0 +1,88 @@
+{
+  "run_id": "H030-pre-0301",
+  "mode": "pre_call",
+  "hcp_id": "H030",
+  "decision_at": "2026-03-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-09 Dr. O'Neill at Brookside said his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription, and an access contact call was offered. The rep recorded submitting an introduction to the access contact on 2026-01-12. On 2026-02-05 the coordinator called to say the access contact had reached her and is helping with the benefits check. No record documents the outcome of the benefits check.",
+    "recap_evidence": [
+      {
+        "record_id": "H030-N01",
+        "excerpt": "his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription"
+      },
+      {
+        "record_id": "H030-E01",
+        "excerpt": "Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office."
+      },
+      {
+        "record_id": "H030-N02",
+        "excerpt": "The access contact reached her and is helping her with the benefits check."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Benefits check for adjuvant Kisqali requested by Dr. O'Neill for his coordinator. The access contact reached the coordinator and is helping, but no outcome is documented.",
+        "known_status": "contact_made",
+        "uncertainty": "The benefits check result and whether the coordinator still needs help are not documented after 2026-02-05.",
+        "evidence": [
+          {
+            "record_id": "H030-N01",
+            "excerpt": "his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription"
+          },
+          {
+            "record_id": "H030-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check question"
+          },
+          {
+            "record_id": "H030-N02",
+            "excerpt": "The access contact reached her and is helping her with the benefits check."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check with Dr. O'Neill's coordinator whether the benefits check help from the access contact is complete or still in progress, and do not discuss any coverage outcome.",
+      "Ask whether the office has any further access-related needs that should go to the access & reimbursement contact."
+    ],
+    "clarification_questions": [
+      "Has the access contact or the coordinator reported anything about the benefits check since 2026-02-05?",
+      "Is the coordinator available during the visit, or should the follow-up go to Dr. O'Neill?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-09 Dr. O'Neill at Brookside said his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription, and an access contact call was offered. The rep recorded submitting an introduction to the access contact on 2026-01-12. On 2026-02-05 the coordinator called to say the access contact had reached her and is helping with the benefits check. No record documents the outcome of the benefits check.\",\"recap_evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office.\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}],\"outstanding_items\":[{\"description\":\"Benefits check for adjuvant Kisqali requested by Dr. O'Neill for his coordinator. The access contact reached the coordinator and is helping, but no outcome is documented.\",\"known_status\":\"contact_made\",\"uncertainty\":\"The benefits check result and whether the coordinator still needs help are not documented after 2026-02-05.\",\"evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}]}],\"discussion_objectives\":[\"Check with Dr. O'Neill's coordinator whether the benefits check help from the access contact is complete or still in progress, and do not discuss any coverage outcome.\",\"Ask whether the office has any further access-related needs that should go to the access & reimbursement contact.\"],\"clarification_questions\":[\"Has the access contact or the coordinator reported anything about the benefits check since 2026-02-05?\",\"Is the coordinator available during the visit, or should the follow-up go to Dr. O'Neill?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N01",
+    "H030-N02",
+    "H030-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3594,
+    "output_tokens": 956,
+    "reported_cost_usd": 0.03645,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.82,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.807
+}

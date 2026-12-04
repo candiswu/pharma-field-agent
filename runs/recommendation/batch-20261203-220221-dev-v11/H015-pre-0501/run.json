@@ -1,0 +1,101 @@
+{
+  "run_id": "H015-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H015",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-13 Dr. Raman at Oakmont Breast Oncology asked about the NATALEE enrolled population and treatment duration; the rep pointed her to the clinical studies section of the PI and offered to walk through it on a later visit. The 2026-02-18 contact was a brief hello with nothing new documented. On 2026-03-24 she said her nurses want an approved patient guide on the dosing schedule for starting patients, and the rep said they would bring some. No records after 2026-03-24 exist before the 2026-05-01 decision time.",
+    "recap_evidence": [
+      {
+        "record_id": "H015-N01",
+        "excerpt": "She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted."
+      },
+      {
+        "record_id": "H015-N01",
+        "excerpt": "Offered to walk through it with her on my next visit."
+      },
+      {
+        "record_id": "H015-N02",
+        "excerpt": "Quick hello with Dr. Raman between patients. Nothing new."
+      },
+      {
+        "record_id": "H015-N03",
+        "excerpt": "her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Raman's nurses asked for an approved patient guide on the dosing schedule. The rep said they would bring some; not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record documents delivery. Quantity, format and recipient are also not documented.",
+        "evidence": [
+          {
+            "record_id": "H015-N03",
+            "excerpt": "her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
+          }
+        ]
+      },
+      {
+        "description": "The rep offered to walk Dr. Raman through the PI clinical studies section on NATALEE enrollment and treatment duration. The rep offered this; not documented as done.",
+        "known_status": null,
+        "uncertainty": "The 2026-02-18 contact documents nothing new, so the walkthrough is not recorded. It is unknown whether she still wants it or has questions beyond the PI.",
+        "evidence": [
+          {
+            "record_id": "H015-N01",
+            "excerpt": "Offered to walk through it with her on my next visit."
+          },
+          {
+            "record_id": "H015-N02",
+            "excerpt": "Nothing new."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Provide the approved patient dosing-schedule guide that the nurses requested, and confirm who should receive it and how many copies they need.",
+      "Offer the walkthrough of the PI clinical studies section on NATALEE enrollment and treatment duration that was promised, and route any question beyond the PI to medical information or an MSL.",
+      "Ask whether the nurses would like practical oral-therapy start-up education from a clinical educator (hypothetical pathway, A12)."
+    ],
+    "clarification_questions": [
+      "Was the approved patient dosing guide delivered after 2026-03-24 without being recorded, and if not, how many copies and in what format do the nurses need?",
+      "Does Dr. Raman still want the PI clinical studies walkthrough, or does she have deeper NATALEE questions that should go to medical information or an MSL?",
+      "Which nurse or staff member should be the contact for the patient guide and any educator follow-up?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-13 Dr. Raman at Oakmont Breast Oncology asked about the NATALEE enrolled population and treatment duration; the rep pointed her to the clinical studies section of the PI and offered to walk through it on a later visit. The 2026-02-18 contact was a brief hello with nothing new documented. On 2026-03-24 she said her nurses want an approved patient guide on the dosing schedule for starting patients, and the rep said they would bring some. No records after 2026-03-24 exist before the 2026-05-01 decision time.\",\"recap_evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted.\"},{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"},{\"record_id\":\"H015-N02\",\"excerpt\":\"Quick hello with Dr. Raman between patients. Nothing new.\"},{\"record_id\":\"H015-N03\",\"excerpt\":\"her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.\"}],\"outstanding_items\":[{\"description\":\"Dr. Raman's nurses asked for an approved patient guide on the dosing schedule. The rep said they would bring some; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record documents delivery. Quantity, format and recipient are also not documented.\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.\"}]},{\"description\":\"The rep offered to walk Dr. Raman through the PI clinical studies section on NATALEE enrollment and treatment duration. The rep offered this; not documented as done.\",\"known_status\":null,\"uncertainty\":\"The 2026-02-18 contact documents nothing new, so the walkthrough is not recorded. It is unknown whether she still wants it or has questions beyond the PI.\",\"evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"},{\"record_id\":\"H015-N02\",\"excerpt\":\"Nothing new.\"}]}],\"discussion_objectives\":[\"Provide the approved patient dosing-schedule guide that the nurses requested, and confirm who should receive it and how many copies they need.\",\"Offer the walkthrough of the PI clinical studies section on NATALEE enrollment and treatment duration that was promised, and route any question beyond the PI to medical information or an MSL.\",\"Ask whether the nurses would like practical oral-therapy start-up education from a clinical educator (hypothetical pathway, A12).\"],\"clarification_questions\":[\"Was the approved patient dosing guide delivered after 2026-03-24 without being recorded, and if not, how many copies and in what format do the nurses need?\",\"Does Dr. Raman still want the PI clinical studies walkthrough, or does she have deeper NATALEE questions that should go to medical information or an MSL?\",\"Which nurse or staff member should be the contact for the patient guide and any educator follow-up?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H015-N01",
+    "H015-N02",
+    "H015-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3659,
+    "output_tokens": 1403,
+    "reported_cost_usd": 0.0459131,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.672,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.667
+}

@@ -1,0 +1,97 @@
+{
+  "run_id": "H019-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-03-18T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez raised the prior authorization for her patient again and said she thinks it was resolved but was not certain, so the outcome is unknown.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She thinks it got sorted out but wasn't certain."
+          }
+        ]
+      },
+      {
+        "summary": "Access help for this prior authorization is already underway: the rep submitted an introduction to the access contact, and the coordinator later reported the access contact had reached her and they had started on the documentation together.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Vasquez's office"
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "the two of them have started on the prior authorization documentation together"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Vasquez is unsure whether the prior authorization was resolved, and access support is already in progress, so the rep should confirm its status with the office coordinator or the access contact rather than open a new request. The records do not show an outcome, so the rep should not assume an approval.",
+        "evidence": [
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain."
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Current status and outcome of the prior authorization since the coordinator and the access contact began the documentation (unknown; the physician was not certain)."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez raised the prior authorization for her patient again and said she thinks it was resolved but was not certain, so the outcome is unknown.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"}]},{\"summary\":\"Access help for this prior authorization is already underway: the rep submitted an introduction to the access contact, and the coordinator later reported the access contact had reached her and they had started on the documentation together.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Vasquez's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"the two of them have started on the prior authorization documentation together\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Vasquez is unsure whether the prior authorization was resolved, and access support is already in progress, so the rep should confirm its status with the office coordinator or the access contact rather than open a new request. The records do not show an outcome, so the rep should not assume an approval.\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Current status and outcome of the prior authorization since the coordinator and the access contact began the documentation (unknown; the physician was not certain).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N03",
+    "H019-N01",
+    "H019-N02",
+    "H019-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5053,
+    "output_tokens": 893,
+    "reported_cost_usd": 0.0390901,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.434,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.429
+}

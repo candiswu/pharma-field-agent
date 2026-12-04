@@ -1,0 +1,102 @@
+{
+  "run_id": "H001-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-18T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction."
+          }
+        ]
+      },
+      {
+        "summary": "The coverage decision outcome remains unknown; the coordinator gave no update on it.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision."
+          }
+        ]
+      },
+      {
+        "summary": "Access support introduction was previously submitted and the access contact reached the office navigator, so assistance for this issue was already underway.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted for the request originating in N01"
+          },
+          {
+            "record_id": "N02",
+            "excerpt": "the access contact reached their navigator yesterday"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator confirmed the requested process guidance was received and declined another introduction; no new request was raised. This does not mean the coverage decision is resolved, as its outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "doesn't need another introduction"
+          },
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"}]},{\"summary\":\"The coverage decision outcome remains unknown; the coordinator gave no update on it.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"She did not provide an update on the coverage decision.\"}]},{\"summary\":\"Access support introduction was previously submitted and the access contact reached the office navigator, so assistance for this issue was already underway.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted for the request originating in N01\"},{\"record_id\":\"N02\",\"excerpt\":\"the access contact reached their navigator yesterday\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The coordinator confirmed the requested process guidance was received and declined another introduction; no new request was raised. This does not mean the coverage decision is resolved, as its outcome is unknown.\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"doesn't need another introduction\"},{\"record_id\":\"N03\",\"excerpt\":\"She did not provide an update on the coverage decision.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N03",
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5025,
+    "output_tokens": 574,
+    "reported_cost_usd": 0.052043299999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.363,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.346
+}

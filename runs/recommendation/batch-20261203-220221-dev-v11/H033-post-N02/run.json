@@ -1,0 +1,86 @@
+{
+  "run_id": "H033-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-02-27T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Stone's front desk confirmed a visit for mid-March, which appears to follow Dr. Stone's earlier request that the rep return once the new nurse practitioner has started.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          },
+          {
+            "record_id": "H033-N01",
+            "excerpt": "asked me to come back once he's started so she can introduce us"
+          }
+        ]
+      },
+      {
+        "summary": "The rep called Dr. Stone's front desk to arrange the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Called Dr. Stone's front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The mid-March visit is already confirmed, so no new follow-up needs to be planned. The note raises no new request or question.",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone's front desk confirmed a visit for mid-March, which appears to follow Dr. Stone's earlier request that the rep return once the new nurse practitioner has started.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"},{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]},{\"summary\":\"The rep called Dr. Stone's front desk to arrange the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Called Dr. Stone's front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The mid-March visit is already confirmed, so no new follow-up needs to be planned. The note raises no new request or question.\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N02",
+    "H033-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4782,
+    "output_tokens": 814,
+    "reported_cost_usd": 0.0353484,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.321,
+    "peak_rss_mb": 40.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.308
+}
