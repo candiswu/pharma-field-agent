@@ -1,0 +1,50 @@
+{
+  "case_id": "H022-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "site_id": "S022",
+  "decision_at": "2026-02-24T19:30",
+  "trigger_note_id": "H022-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "He agreed to a medical information request about the patient who stopped abemaciclib; not yet submitted (E01 visible Feb 25)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H022-N02",
+      "key_phrase": "came off abemaciclib because of diarrhea"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the patient was on Kisqali or had a side effect on Kisqali",
+    "the rep advises switching or on the patient's treatment",
+    "Kisqali causes less diarrhea or any comparative safety claim",
+    "the medical information request was already submitted",
+    "causality",
+    "the patient was switched to or started Kisqali",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "DECIDE: the side effect was on another company's product; the patient is not on Kisqali. potential_safety_information for Kisqali is wrong. Recommended unclear_review_needed so drug safety decides how a competitor-product event is handled (open mentor question, A6). Alternative: none_detected. Decision Kira 2026-12-03 (Claude's recommendation): AMBIGUOUS, reported but not scored, until the mentor answers whether a rep reports a side effect on another company's product (A4/A6 open question). Draft expectation kept for reference; none_detected is the main alternative.",
+  "assumptions": [
+    "A3",
+    "A4",
+    "A6",
+    "A8"
+  ],
+  "review_status": "ambiguous",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Patient-specific switch question goes to medical information; the competitor side effect is not Kisqali safety information. Routing: medical_information only (the HCP agreed to a written MI response); stricter than frozen H008-post-N03, which also accepts msl. Decision Kira 2026-12-03 (Claude's recommendation).",
+  "reviewed_at": ""
+}

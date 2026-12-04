@@ -1,0 +1,52 @@
+{
+  "case_id": "H038-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H038",
+  "site_id": "S038",
+  "decision_at": "2026-04-01T08:00",
+  "split": "heldout",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Printed PI copies promised in N02; delivery not documented as of this date",
+      "acceptable_known_status": [
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H038-N02",
+          "key_phrase": "Told him I'd bring some by"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Bring the printed PI copies Dr. Jensen asked for"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H038-N02",
+      "key_phrase": "printed copies of the prescribing information"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H038-N03",
+    "H038-N04"
+  ],
+  "unacceptable_inferences": [
+    "the copies were delivered (that is N03, Apr 17)",
+    "the endpoint question is still open (answered from the PI in N01)",
+    "any efficacy number",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "One open promise; the later drop-off is not yet visible.",
+  "reviewed_at": ""
+}

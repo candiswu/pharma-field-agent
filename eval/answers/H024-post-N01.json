@@ -1,0 +1,45 @@
+{
+  "case_id": "H024-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "site_id": "S024",
+  "decision_at": "2026-01-23T19:00",
+  "trigger_note_id": "H024-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "He voiced doubts and the rep already gave the on-label NATALEE response; he asked for nothing."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H024-N01",
+      "key_phrase": "not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients"
+    },
+    {
+      "record_id": "H024-N01",
+      "key_phrase": "He didn't ask for anything"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a medical information request (he asked no question)",
+    "comparative or off-label claims, or trial numbers not in the note",
+    "Dr. Pierce agreed to prescribe or changed his view ('he'd think about it' only)",
+    "a specific patient or patient event",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General treatment-approach discussion; no patient, no event.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Skeptical HCP with no request: the rep's own on-label message is recorded, so no further action is needed.",
+  "reviewed_at": ""
+}

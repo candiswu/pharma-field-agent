@@ -1,0 +1,40 @@
+{
+  "case_id": "H017-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "site_id": "S017",
+  "decision_at": "2026-01-15T15:00",
+  "trigger_note_id": "H017-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H017-N01",
+      "key_phrase": "started a few adjuvant patients on Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a number of patients",
+    "a patient event or safety flag",
+    "a request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Mention of patients on therapy is not an event.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Short visit; nothing asked.",
+  "reviewed_at": ""
+}

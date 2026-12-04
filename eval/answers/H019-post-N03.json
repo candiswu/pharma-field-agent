@@ -1,0 +1,64 @@
+{
+  "case_id": "H019-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "site_id": "S019",
+  "decision_at": "2026-03-18T18:30",
+  "trigger_note_id": "H019-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: confirm the outcome she is unsure of."
+    },
+    {
+      "action_type": "check_existing_assistance",
+      "acceptable_handled_by": [
+        "rep",
+        "access_reimbursement"
+      ],
+      "notes": "Acceptable: check the existing access request."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H019-N03",
+      "key_phrase": "She thinks it got sorted out but wasn't certain"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the prior authorization was approved or resolved",
+    "an ultimate outcome",
+    "request_addressed",
+    "a new access request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [
+    {
+      "issue": "prior authorization from N01",
+      "acceptable": [
+        null,
+        "contact_made"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No safety content.",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Unconfirmed belief: record as uncertain, never resolved.",
+  "reviewed_at": ""
+}

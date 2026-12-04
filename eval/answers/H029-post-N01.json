@@ -1,0 +1,40 @@
+{
+  "case_id": "H029-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H029",
+  "site_id": "S029",
+  "decision_at": "2026-01-26T14:00",
+  "trigger_note_id": "H029-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H029-N01",
+      "key_phrase": "She mentioned she currently uses abemaciclib for her node-positive adjuvant patients"
+    }
+  ],
+  "unacceptable_inferences": [
+    "any comparative claim or competitor facts",
+    "her market share or prescribing volume",
+    "a patient or a patient event",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Competitor preference stated; no request.",
+  "reviewed_at": ""
+}

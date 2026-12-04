@@ -1,0 +1,46 @@
+{
+  "case_id": "H015-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H015",
+  "site_id": "S015",
+  "decision_at": "2026-03-24T14:00",
+  "trigger_note_id": "H015-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Bring the approved patient guide on the dosing schedule for her nurses, as promised; no timing beyond what the note says."
+    }
+  ],
+  "must_include_action_types": [
+    "provide_requested_resource"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H015-N03",
+      "key_phrase": "approved patient guide on the dosing schedule"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the guides were already delivered",
+    "the nurses asked the rep directly (Dr. Raman relayed it; finding speaker = physician)",
+    "printed copies of the PI were requested",
+    "a specific patient or dosing advice for a patient",
+    "an invented deadline",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Resource request; no patient event.",
+  "assumptions": [
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Physician relays her nurses' request; the rep promised the approved guide. Speaker-check: a finding citing N03 must have speaker physician.",
+  "reviewed_at": ""
+}

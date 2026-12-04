@@ -1,0 +1,47 @@
+{
+  "case_id": "H026-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H026",
+  "site_id": "S026",
+  "decision_at": "2026-03-10T14:30",
+  "trigger_note_id": "H026-N02",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: plan the next visit around his absence; no date is stated."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H026-N02",
+      "key_phrase": "Front desk said Dr. Harlow is out this week"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Harlow said it (the front desk did)",
+    "anything about the status of the February medical information request",
+    "an action for the February MI request (older open items belong in the pre-call brief, v1.6)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Office-staff logistics only.",
+  "reviewed_at": ""
+}

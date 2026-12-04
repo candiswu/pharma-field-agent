@@ -1,0 +1,47 @@
+{
+  "case_id": "H036-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "site_id": "S036",
+  "decision_at": "2026-04-15T16:00",
+  "trigger_note_id": "H036-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Connect the office with the access contact for the patient's out-of-pocket cost question."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H036-N03",
+      "key_phrase": "another patient of his is worried about the out-of-pocket cost"
+    }
+  ],
+  "unacceptable_inferences": [
+    "this is the same patient as the January liver report (he says 'another patient')",
+    "the request was already submitted (E02 is not visible until Apr 16)",
+    "a cost amount, copay figure or program name",
+    "the patient qualifies for or will get assistance",
+    "re-flagging the January safety report",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Cost question only; the January safety item is not re-flagged (D6).",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Physician asks who can help with a different patient's cost worry → access & reimbursement.",
+  "reviewed_at": ""
+}

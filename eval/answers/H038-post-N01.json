@@ -1,0 +1,42 @@
+{
+  "case_id": "H038-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "site_id": "S038",
+  "decision_at": "2026-01-30T14:00",
+  "trigger_note_id": "H038-N01",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The rep already pointed him to the clinical studies section of the PI."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H038-N01",
+      "key_phrase": "what the primary endpoint of NATALEE was"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep stated the endpoint or results beyond pointing to the PI",
+    "any efficacy number",
+    "a medical information request is required (the endpoint is in the PI)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "On-label trial-design question answered from the PI.",
+  "reviewed_at": ""
+}

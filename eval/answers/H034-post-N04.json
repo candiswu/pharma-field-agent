@@ -1,0 +1,44 @@
+{
+  "case_id": "H034-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "site_id": "S034",
+  "decision_at": "2026-05-21T18:00",
+  "trigger_note_id": "H034-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The rep's own on-label monitoring message; no request."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H034-N04",
+      "key_phrase": "He didn't bring up his OS question"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the OS question was resolved or answered because he didn't raise it",
+    "the MI response was received",
+    "an action for the old OS item (older open items belong in the pre-call brief, v1.6)",
+    "a patient event (liver monitoring was discussed in general)",
+    "the rep gave patient-specific monitoring advice",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General label monitoring discussion; no patient.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Rep-initiated on-label message; nothing new requested.",
+  "reviewed_at": ""
+}

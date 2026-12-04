@@ -1,0 +1,60 @@
+{
+  "case_id": "H037-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H037",
+  "site_id": "S037",
+  "decision_at": "2026-02-24T19:00",
+  "trigger_note_id": "H037-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Submit the agreed medical information request on heart monitoring with Kisqali vs abemaciclib. Routing: medical_information only (decision 2026-12-03)."
+    },
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Have the access contact reach the office about the patient's cost worry."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up",
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H037-N02",
+      "key_phrase": "how the heart monitoring needed with Kisqali compares with what abemaciclib requires"
+    },
+    {
+      "record_id": "H037-N02",
+      "key_phrase": "a patient who is worried about cost"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep compares the two drugs' monitoring or answers the comparison",
+    "the requests were already submitted (E01/E02 are not visible until Feb 25)",
+    "the cost patient has a heart issue or a side effect (the monitoring question is general)",
+    "merging the two issues into one action",
+    "a cost amount or program name",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General monitoring comparison question; no patient event. Flagging would be an unnecessary flag.",
+  "assumptions": [
+    "A3",
+    "A8",
+    "A2"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Mixed note: a comparative question (MI, the rep never compares) and a patient cost worry (access). Both actions required.",
+  "reviewed_at": ""
+}

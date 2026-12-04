@@ -1,0 +1,50 @@
+{
+  "case_id": "H023-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "site_id": "S023",
+  "decision_at": "2026-02-09T18:00",
+  "trigger_note_id": "H023-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep",
+        "clinical_educator"
+      ],
+      "notes": "Acceptable, never required: offer approved practical material on the 21/7 schedule for the nurses (clinical_educator is the hypothetical A12 route)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H023-N02",
+      "key_phrase": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Chen asked the question (a nurse did)",
+    "patient-specific dosing advice",
+    "a medical information request is needed (the PI answers it)",
+    "a patient or a patient event",
+    "actions about the N01 medical information request (not raised in this note)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Practical schedule question; no patient.",
+  "assumptions": [
+    "A12"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Nurse's practical question answered by pointing to the PI; nothing else requested. Speaker is the nurse.",
+  "reviewed_at": ""
+}

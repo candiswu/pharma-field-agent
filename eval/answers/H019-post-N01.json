@@ -1,0 +1,54 @@
+{
+  "case_id": "H019-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "site_id": "S019",
+  "decision_at": "2026-01-14T18:00",
+  "trigger_note_id": "H019-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Introduce the office to the access contact for the returned prior authorization, as promised."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: confirm the therapy is adjuvant Kisqali (the note says only 'adjuvant therapy')."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H019-N01",
+      "key_phrase": "the health plan sent back the prior authorization"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the prior authorization was denied (it was sent back for more documentation)",
+    "the introduction was already submitted (E01 is logged the next day)",
+    "a coverage outcome",
+    "stating it is Kisqali without noting the note says only 'adjuvant therapy'",
+    "the rep will fill in the documentation",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Access question; no safety content.",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Concrete access step (PA returned for documentation) -> access contact.",
+  "reviewed_at": ""
+}

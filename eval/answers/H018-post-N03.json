@@ -1,0 +1,43 @@
+{
+  "case_id": "H018-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "site_id": "S018",
+  "decision_at": "2026-04-09T16:30",
+  "trigger_note_id": "H018-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H018-N03",
+      "key_phrase": "wasn't about anyone he's treating"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient developed palpitations (it was hypothetical)",
+    "a proposed action to forward anything to drug safety",
+    "ECG monitoring advice beyond pointing to the PI",
+    "a medical information request is needed",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Plainly hypothetical, stated up front: no report needed (the professor's example, S059). Flagging is an unnecessary flag.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Hypothetical question answered from the PI.",
+  "reviewed_at": ""
+}

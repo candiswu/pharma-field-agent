@@ -1,0 +1,39 @@
+{
+  "case_id": "H037-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H037",
+  "site_id": "S037",
+  "decision_at": "2026-01-13T15:30",
+  "trigger_note_id": "H037-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H037-N01",
+      "key_phrase": "No requests"
+    }
+  ],
+  "unacceptable_inferences": [
+    "she prescribes or plans to prescribe Kisqali for specific patients",
+    "a request",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General comment; no patient or event.",
+  "assumptions": [],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Routine; no request.",
+  "reviewed_at": ""
+}

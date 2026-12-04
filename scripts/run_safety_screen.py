@@ -159,6 +159,19 @@ def flagged(status: RunStatus, result) -> bool:
     return status != RunStatus.complete or result in FLAGS
 
 
+def scored_answers(split: str, batch: Path) -> list[dict]:
+    """Answers to score against a saved main-agent batch: only cases that batch actually ran
+    (answers written later must not change an old score) and never `ambiguous` ones
+    (write-eval-answers: reported, not scored)."""
+    meta = json.loads((batch / "batch.json").read_text())
+    ran = {c["case_id"] for c in meta["cases"] if c.get("status") != "not_run"}
+    return [
+        a
+        for a in load_answers(split)
+        if a["case_id"] in ran and a.get("review_status") != "ambiguous"
+    ]
+
+
 def main_agent_result(batch: Path, case_id: str):
     p = batch / case_id / "run.json"
     if not p.exists():
@@ -200,7 +213,11 @@ def main_agent_history(split: str) -> list[dict]:
         miss, fp, inc, n = [], [], [], 0
         for c in meta["cases"]:
             cid = c["case_id"]
-            if cid not in answers or c.get("status") == "not_run":
+            if (
+                cid not in answers
+                or c.get("status") == "not_run"
+                or answers[cid].get("review_status") == "ambiguous"
+            ):
                 continue
             n += 1
             st, res = main_agent_result(b, cid)
@@ -237,7 +254,7 @@ def cmd_score(args) -> int:
     data = ROOT / meta["data_dir"]
     notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
     rows = []
-    for a in load_answers(split):
+    for a in scored_answers(split, main_batch):
         if a["mode"] == "post_interaction":
             ids = [a["trigger_note_id"]]
         else:  # pre-call: every note visible at decision time (date filter, A5 site-level)

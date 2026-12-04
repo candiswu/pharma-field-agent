@@ -1,0 +1,42 @@
+{
+  "case_id": "H024-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "site_id": "S024",
+  "decision_at": "2026-03-03T15:00",
+  "trigger_note_id": "H024-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H024-N02",
+      "key_phrase": "some colleagues in his group use abemaciclib"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Pierce himself uses abemaciclib (he said colleagues do)",
+    "a competitive response, comparative claim or competitor market share",
+    "a medical information request (no question asked)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Competitor mention only; no patient or event.",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Competitor mention without a request; correct output is no additional action and no comparison.",
+  "reviewed_at": ""
+}

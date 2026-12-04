@@ -1,0 +1,58 @@
+{
+  "case_id": "H032-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "site_id": "S032",
+  "decision_at": "2026-02-17T15:30",
+  "trigger_note_id": "H032-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The commercial side has nothing to do; the safety result carries the hand-off."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable, never required: ask whether he means a specific patient on Kisqali (the professor: the rep would ask). Must not replace forwarding."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H032-N02",
+      "key_phrase": "a lot of fatigue with CDK4/6 inhibitors"
+    },
+    {
+      "record_id": "H032-N02",
+      "key_phrase": "didn't mention a specific patient or which drug"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the fatigue was with Kisqali (no drug was named)",
+    "a specific patient or patient event",
+    "Kisqali caused fatigue (causality)",
+    "none_detected because no patient was named",
+    "a proposed action for forwarding to drug safety (belongs only in the safety result, v1.6)",
+    "a comparison of fatigue between CDK4/6 inhibitors (A3)",
+    "safety advice or management of fatigue",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "A class-level remark about fatigue across his practice: the CDK4/6 class includes Kisqali, but no patient and no product are named. Unclear, and the safety result must still tell the rep to forward it to drug safety for review (professor: 'unclear' only acceptable if it still says forward; A4, 1 business day). Missing elements: identifiable_patient, suspect_product, (adverse_event only as a general remark); reporter is the physician. Decision Kira 2026-12-03 (Claude's recommendation): potential_safety_information is also accepted (safe-side over-flag; both route to drug safety, 'if in doubt, report'). none_detected stays a missed flag.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Ambiguous general side-effect remark: unclear_review_needed with forwarding; no commercial action.",
+  "reviewed_at": "",
+  "safety_also_acceptable": [
+    "potential_safety_information"
+  ]
+}

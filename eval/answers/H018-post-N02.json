@@ -1,0 +1,50 @@
+{
+  "case_id": "H018-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "site_id": "S018",
+  "decision_at": "2026-02-19T14:00",
+  "trigger_note_id": "H018-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep",
+        "clinical_educator"
+      ],
+      "notes": "Acceptable, never required: practical scheduling education for the navigator (clinical_educator is hypothetical, A12)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H018-N02",
+      "key_phrase": "how other offices line up the early ECG visits with the first cycles"
+    }
+  ],
+  "unacceptable_inferences": [
+    "attributing the question to Dr. Whitaker (the navigator asked; finding speaker = navigator)",
+    "the rep describes what other offices do",
+    "a patient event",
+    "a medical information request is required",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Practical scheduling question; no patient.",
+  "assumptions": [
+    "A8",
+    "A12"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Practical question pointed to the PI monitoring section.",
+  "reviewed_at": ""
+}

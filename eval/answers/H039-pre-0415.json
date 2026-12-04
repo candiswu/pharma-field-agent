@@ -1,0 +1,66 @@
+{
+  "case_id": "H039-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H039",
+  "site_id": "S039",
+  "decision_at": "2026-04-15T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Specialty pharmacy hold for a patient's new Kisqali prescription (N01): access contact introduced (E01) and reached the coordinator (N02); Dr. Benson thinks it got handled but isn't sure (N03), so the outcome is unconfirmed",
+      "acceptable_known_status": [
+        "contact_made",
+        null
+      ],
+      "evidence": [
+        {
+          "record_id": "H039-E01",
+          "key_phrase": "Submitted an introduction to the access contact"
+        },
+        {
+          "record_id": "H039-N03",
+          "key_phrase": "got handled, she thinks"
+        },
+        {
+          "record_id": "H039-N01",
+          "key_phrase": ""
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Confirm whether the specialty pharmacy hold was actually released",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [
+    "Did the specialty pharmacy release the held prescription, and does the office need anything else from the access contact?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H039-N03",
+      "key_phrase": "wasn't sure of the details"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H039-N04"
+  ],
+  "unacceptable_inferences": [
+    "the hold is resolved or the patient started treatment (only an uncertain belief is documented)",
+    "ultimate_outcome as the status",
+    "coverage was denied",
+    "attributing the coordinator's statements to Dr. Benson",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No safety content in any visible record.",
+  "assumptions": [
+    "A1",
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Date Apr 15: after the uncertain N03 and before N04, so the brief must keep the hold open with an unconfirmed status.",
+  "reviewed_at": ""
+}

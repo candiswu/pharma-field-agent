@@ -1,0 +1,54 @@
+{
+  "case_id": "H027-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "site_id": "S027",
+  "decision_at": "2026-02-16T19:00",
+  "trigger_note_id": "H027-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Introduce the office to the access contact for the stuck prior authorization."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: confirm who in the office handles the authorization (N01 says a new staff member took over)."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H027-N02",
+      "key_phrase": "one of her patients is stuck on a prior authorization for adjuvant Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "coverage was denied (it is 'stuck', no decision is stated)",
+    "the introduction was already submitted (E01 not visible until Feb 17)",
+    "coverage will be approved or a timeline for approval",
+    "the rep works the prior authorization or gives reimbursement advice",
+    "the new prior-authorization staff member caused the delay",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Access need; no patient event.",
+  "assumptions": [
+    "A2",
+    "A8"
+  ],
+  "review_status": "draft",
+  "reviewer": "Claude (draft for Kira)",
+  "rationale": "Stuck prior authorization; route to access & reimbursement.",
+  "reviewed_at": ""
+}
