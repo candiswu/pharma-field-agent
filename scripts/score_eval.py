@@ -189,6 +189,7 @@ def main() -> int:
                 for n in load_notes(notes_csv)}  # fmt: skip
     rows, details = [], []
     safety_conf = {"missed_flag": [], "unnecessary_flag": [], "wrong_level": []}
+    ambiguous: list[tuple[str, bool, list[str]]] = []
     for c in meta["cases"]:
         cid = c["case_id"]
         if c.get("status") == "not_run":  # batch stopped by the budget controls before this case
@@ -221,16 +222,24 @@ def main() -> int:
         # either as cited evidence or by ID in its text (missing_details). Answer field optional.
         safety_txt = json.dumps(res.get("safety") or {})
         unref = [r for r in ans.get("safety_must_reference", []) if r not in safety_txt]
-        checks["safety"] = complete and got_s == exp_s and not unref
+        # Optional answer field: other safety levels a reviewer accepted for this case (e.g. the
+        # safe-side over-flag `potential` where `unclear` is expected). Both route to drug safety.
+        ok_s = {exp_s, *ans.get("safety_also_acceptable", [])}
+        checks["safety"] = complete and got_s in ok_s and not unref
         if complete and unref:
             notes.append(f"safety result does not reference {unref}")
-        if complete and got_s != exp_s:
+        if complete and got_s not in ok_s and ans.get("review_status") != "ambiguous":
             kind = ("missed_flag" if got_s == "none_detected" else
                     "unnecessary_flag" if exp_s == "none_detected" else "wrong_level")  # fmt: skip
             safety_conf[kind].append(cid)
             notes.append(f"safety {got_s}, expected {exp_s}")
         order = CHECKS_POST if ans["mode"] == "post_interaction" else CHECKS_PRE
         passed = all(checks[k] for k in order)
+        if ans.get("review_status") == "ambiguous":
+            # write-eval-answers: ambiguous cases are reported, not scored as truth. Kept out of
+            # score.csv so every pass rate (eval gate, dashboard, Command Center) excludes them.
+            ambiguous.append((cid, passed, notes))
+            continue
         rows.append({"case_id": cid, "mode": ans["mode"], "purpose": ans["purpose"], "pass": passed,
                      **{k: checks.get(k, "") for k in sorted(set(CHECKS_POST + CHECKS_PRE))},
                      "model_id": run.get("model_id"),
@@ -276,6 +285,14 @@ def main() -> int:
           "", "## Case results", "", "| Case | Pass | Problems found by code |", "|---|---|---|"]  # fmt: skip
     for cid, passed, notes, _, _ in details:
         md.append(f"| {cid} | {'✅' if passed else '❌'} | {'; '.join(notes) or '—'} |")
+    if ambiguous:
+        md += ["", "## Ambiguous cases (reported, not scored)", "",
+               "The reference answer is marked `ambiguous` (an open policy question), so these cases are "
+               "left out of every count above and of score.csv.", "",
+               "| Case | Would pass the draft answer | Notes |", "|---|---|---|"]  # fmt: skip
+        md += [
+            f"| {cid} | {'yes' if p else 'no'} | {'; '.join(n) or '—'} |" for cid, p, n in ambiguous
+        ]
     md += ["", "## For a person to check: unacceptable inferences", "",
            "Read each output (`<case_id>/run.json`) and tick any statement it makes from this list.", ""]  # fmt: skip
     for cid, _, _, unacceptable, _ in details:
