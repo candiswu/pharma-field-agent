@@ -490,9 +490,12 @@ def _signed_in_rep1():
     return at
 
 
-def test_marking_a_todo_is_session_only_and_never_touches_data():
-    """R2: a mark lives in session state only; nothing under data/ or runs/ changes."""
+def test_marks_are_saved_in_the_demo_crm_and_never_touch_golden_data():
+    """R2 (Proposed SPEC v1.15): a mark is saved in the demo CRM; Done/Handed off also write the
+    rep's follow-up record there. Nothing under data/ or runs/recommendation changes."""
     import hashlib
+
+    from pfna import crm
 
     def digest():
         h = hashlib.sha256()
@@ -503,25 +506,36 @@ def test_marking_a_todo_is_session_only_and_never_touches_data():
         return h.hexdigest()
 
     before = digest()
-    at = _signed_in_rep1()
+    crm.reset()
     common = _rep_common()
     ds, runs = fu.load_dataset(), fu.load_saved_runs()
     plan = fu.call_plan_as_of(ds, DEMO)
     rows = fu.todays_followups("R01", DEMO, ds, plan, runs)
     todo = next(i for r in rows for i in r.items if i.urgency != fu.Urgency.safety)
-    at.session_state["todo_marks"] = {common.todo_key(todo): "Done"}
-    at.run()
+    crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Waiting",
+                 reason=todo.reason, origin_record_id=todo.evidence[0].record_id,
+                 hcp_id=todo.hcp_id, at=DEMO)  # fmt: skip
+    at = _signed_in_rep1()
     assert not at.exception
     assert any("1 marked" in m.value for m in at.markdown)
+    # Done writes the rep's follow-up record into the CRM's views, not into the golden data.
+    crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Done",
+                 reason=todo.reason, origin_record_id=todo.evidence[0].record_id,
+                 hcp_id=todo.hcp_id, at=DEMO)  # fmt: skip
+    assert "LIVE-E" in (crm.rep_dir() / "followup_events.csv").read_text(encoding="utf-8")
+    assert "LIVE-E" in (crm.validated_dir() / "followup_events.csv").read_text(encoding="utf-8")
     assert digest() == before
     # Safety banners have no mark control and stay banners.
     assert all("not a sales to-do" in e.value for e in at.error)
+    crm.reset()
 
 
 def test_log_a_call_shows_saved_result_only_after_asking():
     """R1: Log a call shows the saved result for one of the rep's own notes; no model call."""
     at = _signed_in_rep1()
     at.switch_page("views/after_call.py")
+    at.run()
+    at.segmented_control[0].set_value("Saved calls")
     at.run()
     assert not at.exception
     assert not any("Next steps" == s.value for s in at.subheader)
@@ -552,3 +566,27 @@ def test_command_center_uses_only_runs_on_its_data_set():
     for run in cc_data.latest_case_runs().values():
         assert set(run["input_record_ids"]) <= known
     assert set(cc_data.screen_notes()) <= set(cc_data.notes_meta())
+
+
+def test_written_note_is_saved_and_a_failed_ai_run_is_incomplete_never_no_action(monkeypatch):
+    """Proposed SPEC v1.15: a written note is saved in the CRM; when the AI fails, the rep sees
+    'incomplete' and the note is queued for drug safety, never 'no action / no concern'."""
+    from pfna import crm
+
+    crm.reset()
+    monkeypatch.setenv("PFNA_LIVE_BACKEND", "mock")
+    at = _signed_in_rep1()
+    at.switch_page("views/after_call.py")
+    at.run()
+    at.text_area[0].input("Nurse said one patient on therapy mentioned feeling dizzy last week.")
+    next(b for b in at.button if b.label == "Save and get next steps").click()
+    at.run()
+    assert not at.exception
+    notes = crm.live_notes("R01")
+    assert len(notes) == 1 and notes[0]["review_status"] == "pending"
+    assert any("Incomplete" in w.value for w in at.warning)
+    assert any("Drug safety can see this note" in e.value for e in at.error)
+    assert crm.live_safety_flags()[0]["note_id"] == notes[0]["note_id"]
+    # Only reviewed notes reach the Command Center's validated layer.
+    assert notes[0]["note_id"] not in (crm.validated_dir() / "notes.csv").read_text()
+    crm.reset()

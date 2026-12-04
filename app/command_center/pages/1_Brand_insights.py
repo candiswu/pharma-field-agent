@@ -2,7 +2,10 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from cc_common import footer, how_it_works, page_setup, require, ui
-from cc_data import INSIGHTS_RUNS
+from cc_data import (
+    INSIGHTS_RUNS,
+    load_insights,  # noqa: E402
+)
 
 from pfna.insights import (
     A14_MIN_NOTES,
@@ -14,7 +17,6 @@ from pfna.insights import (
     Threshold,
     aggregate,
     latest_run,
-    load_run,
 )
 
 page_setup(
@@ -29,7 +31,7 @@ if run_dir is None:
     st.warning("No insights run yet. Run `python scripts/run_insights.py --backend claude-code`.")
     footer()
     st.stop()
-run = load_run(run_dir)
+run = load_insights(run_dir)
 m, u = run["manifest"], run["usage"]
 # Never display note text, rep IDs or HCP IDs on this page: drop them right away.
 rows = [{k: v for k, v in t.items() if k not in ("evidence", "label")} for t in run["themes"]]

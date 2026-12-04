@@ -15,11 +15,12 @@ from cc_data import (
     INSIGHTS_RUNS,
     hcp_names,
     latest_case_runs,
+    load_insights,  # noqa: E402
     safety_worklist,
     screen_notes,
 )
 
-from pfna.insights import latest_run, load_run
+from pfna.insights import latest_run
 
 page_setup(
     "Safety queue",
@@ -166,7 +167,7 @@ if no_log:
 # Second look: safety themes the insights run saw in notes that no queue item covers.
 run_dir = latest_run(INSIGHTS_RUNS)
 if run_dir:
-    run = load_run(run_dir)
+    run = load_insights(run_dir)
     covered = {i["key"] for i in items} | {rid for i in items for rid, _ in i.get("evidence", [])}
     extra = sorted(
         {t["note_id"] for t in run["themes"] if t["theme_type"] == "safety_theme"} - covered

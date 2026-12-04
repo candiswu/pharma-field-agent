@@ -21,6 +21,11 @@ phases:                       # limit per phase; reserved phases are protected f
   recommendation_eval:
     limit_usd: null           # off: only the data-generation agent runs for now
     protected_reserve_usd: null
+  live_demo:
+    limit_usd: 1.00           # Set 2026-12-04 by Candis: "$1.00 for live demo limit inside the existing $5".
+                              # Rep Assistant "Write a note": one live note = recommendation (Opus) +
+                              # safety classifier (Haiku) + insight tags (Sonnet), about $0.04 measured
+                              # per note on the subscription runs; the total $5 allocation is unchanged.
 
 run_limit_usd: 5.00           # cap for any single run (a run is one command invocation)
 
@@ -43,6 +48,12 @@ calls:
     model: claude-opus-5-5
     max_tokens: 8000
     effort: medium
+  safety_screen:               # independent second safety check (small model; rules run without a model)
+    model: claude-haiku-5-5
+    max_tokens: 1500
+  insight_tags:                # proposed topic/theme/speaker tags that the Field data reviewer checks
+    model: claude-sonnet-5-5
+    max_tokens: 3000
 
 limits:
   max_retries_not_processed: 2   # only for errors where the API did not process the request

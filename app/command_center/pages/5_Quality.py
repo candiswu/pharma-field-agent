@@ -255,6 +255,53 @@ st.warning(
 
 
 # ---- eval gate ----
+st.subheader("Signals from live use (totals across all reps)")
+from pfna import crm  # noqa: E402
+
+rs = crm.review_summary()
+rt = crm.ratings_summary()
+q = st.columns(2)
+with q[0]:
+    st.markdown("**Reps' thumbs on suggestions, by suggestion type**")
+    if rt:
+        st.dataframe(
+            pd.DataFrame(rt).rename(
+                columns={
+                    "action_type": "Suggestion type",
+                    "ratings": "Ratings",
+                    "thumbs_up": "Useful",
+                    "thumbs_down": "Not useful",
+                }  # fmt: skip
+            ),
+            hide_index=True,
+            width="stretch",
+        )
+        why = crm.down_reasons()
+        if why:
+            st.caption("Why not useful: " + ", ".join(f"{w['reason']} ({w['n']})" for w in why))
+    else:
+        st.caption("No ratings yet.")
+with q[1]:
+    st.markdown("**Field data review: how often the AI's tags were right**")
+    d = rs["decisions"]
+    total = sum(d.values())
+    if total:
+        st.metric("Approved without change", f"{d.get('approve', 0)} / {total}")
+        if rs["corrected_fields"]:
+            st.caption(
+                "Corrected: "
+                + ", ".join(
+                    f"{k.replace('_', ' ')} ({v})" for k, v in rs["corrected_fields"].items()
+                )
+            )
+    else:
+        st.caption("No reviews yet.")
+st.caption(
+    "Never shown per rep or per note: ratings are private to the rep, and this page sees only "
+    "totals. These signals guide the next prompt version, which must still pass the eval gate "
+    "below before it becomes the default. The model is not trained on notes."
+)
+
 st.subheader("Eval gate: can a new version become the default?")
 st.markdown(
     "The gate compares a *candidate* (new prompt, model or check) with the current *baseline* on "

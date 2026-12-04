@@ -2,9 +2,16 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 from cc_common import footer, page_setup, require
-from cc_data import INSIGHTS_RUNS, REC_RUNS, annual_cost, batch_stats, stage_latency
+from cc_data import (
+    INSIGHTS_RUNS,
+    REC_RUNS,
+    annual_cost,
+    batch_stats,
+    load_insights,  # noqa: E402
+    stage_latency,
+)
 
-from pfna.insights import latest_run, load_run
+from pfna.insights import latest_run
 
 page_setup(
     "Cost and scale",
@@ -22,7 +29,7 @@ stats = pd.DataFrame(batch_stats())
 dev = stats[stats.split == "dev"]
 latest = dev.iloc[-1] if not dev.empty else stats.iloc[-1]
 run_dir = latest_run(INSIGHTS_RUNS)
-ins = load_run(run_dir) if run_dir else None
+ins = load_insights(run_dir) if run_dir else None
 
 st.subheader("Latency and cost by stage")
 st.caption(f"Recommendation stages from batch `{latest['batch']}`; insights from the latest run.")
@@ -66,6 +73,27 @@ if ins:
         f"complete, {ins['usage']['speaker_warnings']} speaker warnings."
     )
 
+st.subheader("Live notes on the Claude API (measured)")
+from pfna import crm  # noqa: E402
+from pfna.budget import BudgetConfig, Ledger  # noqa: E402
+
+lc = crm.live_costs()
+led = Ledger().state()
+limit = (BudgetConfig.load().phases.get("live_demo") or {}).get("limit_usd")
+spent = led.spent(phase="live_demo")
+k = st.columns(4)
+k[0].metric("Live notes processed", lc["notes"], help="Notes reps wrote in the Rep Assistant.")
+k[1].metric("Cost per note", f"${lc['mean_usd']:.3f}" if lc["mean_usd"] is not None else "—",
+            help="All three steps: safety check (Haiku), next steps (Opus), tags (Sonnet).")  # fmt: skip
+k[2].metric("Time per note", f"{lc['mean_latency_s']:.0f} s" if lc["mean_latency_s"] else "—")
+k[3].metric("API spend, live demo", f"${spent:.2f}" + (f" of ${limit:.2f}" if limit else ""),
+            help="From the budget ledger (runs/budget/ledger.jsonl), phase live_demo.")  # fmt: skip
+st.caption(
+    "Billed on the Claude API at list price with a hard cap (config/budget.yaml). Each note runs "
+    "three model calls; a call is reserved at its worst-case cost before it is sent, so the cap "
+    "can never be passed. The cost per note includes any repair attempts."
+)
+
 st.subheader("Projected cost for N reps per year")
 pre = stages[stages.stage == "Pre-call brief"]["cost_per_run_usd"]
 post = stages[stages.stage == "After-call result"]["cost_per_run_usd"]
@@ -95,6 +123,13 @@ st.code(
     "per month)",
     language=None,
 )
+if lc["mean_usd"]:
+    live_year = reps * calls * weeks * lc["mean_usd"]
+    st.markdown(
+        f"**Check against live notes:** {reps} × {calls:g} × {weeks:g} notes × "
+        f"${lc['mean_usd']:.3f} measured per live note (after-call steps only, no pre-call brief) "
+        f"= **${live_year:,.0f} per year** (${live_year / reps / 12:,.2f} per rep per month)."
+    )
 st.caption(
     "Calls per week and working weeks are unsourced placeholders (assumption A16 in "
     "docs/ASSUMPTIONS.md); change them. Cost per brief is measured on the current "

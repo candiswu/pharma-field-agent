@@ -48,13 +48,9 @@ else:
     st.caption("No open item is documented; that doesn't prove nothing is pending.")
 
 
-def _set_mark(key: str) -> None:
-    """Runs only when the rep taps a mark, before the page re-renders (R2, session only)."""
-    picked = st.session_state.get(f"mark-{key}")
-    if picked:
-        marks[key] = picked
-    else:
-        marks.pop(key, None)
+def _set_mark(key: str, item: fu.OpenItem) -> None:
+    """Runs only when the rep taps a mark, before the page re-renders (R2). Saved in the CRM."""
+    common.save_mark(key, item, st.session_state.get(f"mark-{key}") or None)
 
 
 TONE = {
@@ -116,7 +112,7 @@ for row in rows:
                     key=f"mark-{key}",
                     label_visibility="collapsed",
                     on_change=_set_mark,
-                    args=(key,),
+                    args=(key, item),
                 )
             src = "saved brief" if item.source == "saved_brief" else "rule-based"
             with st.expander(f"Why ({src})"):
@@ -148,9 +144,10 @@ common.how_it_works(
         "arrived after it, these rules are used: " + "; ".join(common.esc(r) for r in fu.RULES),
         "A drug-safety flag already forwarded to drug safety (per your follow-up log) is not a "
         "to-do here; drug safety owns it. It still shows on the visit-prep brief.",
-        "**Marks (Done / Handed off / Waiting)** are kept for this session only in the demo. In a "
-        "real deployment a mark would log a follow-up in the CRM, which also feeds the manager's "
-        "follow-through time.",
+        "**Marks (Done / Handed off / Waiting)** are saved in the CRM. Done and Handed off are "
+        "logged as your follow-up record, exactly as you report it (not reviewed: it is your "
+        "own record, not an AI reading). It closes the item and feeds your manager's "
+        "follow-through time by territory. Waiting only marks the item.",
         "Missing history stays unknown: an item with no record of completion stays open.",
     ]
 )
