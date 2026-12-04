@@ -39,7 +39,7 @@ ui.row(
 st.write("")
 
 SPEAKERS = [s.value for s in SpeakerRole]
-THEMES = [t.value for t in ThemeType]
+THEMES = [t.value for t in ThemeType if t != ThemeType.safety_theme]  # safety: not here
 ACCESS = ["(none)", "resolved_per_office", "still_open_per_office"]
 
 
@@ -85,6 +85,14 @@ for item in queue:
             st.caption("No theme found (e.g. a routine call). Approve if that is right.")
         edited = []
         for i, t in enumerate(themes):
+            if t["theme_type"] == ThemeType.safety_theme.value:
+                # Safety is drug safety's call: shown, passed through unchanged, never edited here.
+                ui.row(
+                    ui.chip("safety theme", "red"),
+                    ui.meta(f"{nice(t['topic'])} · kept as is; drug safety owns it"),
+                )
+                edited.append(t)
+                continue
             c = st.columns([1.1, 1.3, 1, 0.6], vertical_alignment="bottom")
             tt = c[0].selectbox("Theme", THEMES, index=THEMES.index(t["theme_type"]),
                                 format_func=nice, key=f"{nid}-tt-{i}")  # fmt: skip

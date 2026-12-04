@@ -29,15 +29,20 @@ page_setup(
 )
 require("drug_safety")
 
+from pfna import crm  # noqa: E402
+
+# Default demo clock: May 5, or the day of the newest note a rep wrote live (so it shows at once).
+_live = [datetime.fromisoformat(n["occurred_at"]).date() for n in crm.live_notes()]
+_default = max([datetime(2026, 5, 5).date(), *_live])
 top = st.columns([1, 3])
 day = top[0].date_input(
     "As of (demo clock)",
-    value=datetime(2026, 5, 5).date(),
+    value=_default,
     min_value=datetime(2026, 1, 1).date(),
     max_value=datetime(2026, 7, 31).date(),
     help="The fictional data runs Jan–Jun 2026. Only records known by this morning are listed.",
 )
-as_of = datetime.combine(day, time(9, 0))
+as_of = datetime.combine(day, time(23, 59)) if day in _live else datetime.combine(day, time(9, 0))
 
 items = safety_worklist(latest_case_runs(), screen_notes(), as_of)
 names = hcp_names()
@@ -194,6 +199,9 @@ how_it_works(
         "How the two checks compare (agreement, which layer fired, held-out recall) is on the "
         "Quality page for AI operations.",
         "Flags on eval-only histories have no follow-up log, so their forwarding is unknown.",
+        "**Live notes** (written in the Rep Assistant) appear here as soon as they are saved, "
+        "before any data review. On a day with live notes the queue opens at the end of that day "
+        "so they are visible; other days show the queue at 9:00.",
         "Second look: the brand insights run also labels safety themes; any note it labels that "
         "no check covers is shown as a warning above.",
     ]
