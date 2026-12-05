@@ -101,7 +101,8 @@ def test_correction_keeps_the_ai_original_and_counts_the_field(db):
 
 
 def test_reviewer_never_sees_the_rep(db):
-    _live_note()
+    nid = _live_note()
+    crm.confirm_note(nid)
     item = crm.review_queue()[0]
     assert "rep_id" not in item
     assert not any("R01" == v for v in item.values())
@@ -150,3 +151,47 @@ def test_ratings_are_reported_only_in_total(db):
     assert rows == [{"action_type": "request_access_support", "ratings": 1, "thumbs_up": 0,
                      "thumbs_down": 1}]  # fmt: skip
     assert "rep_id" not in rows[0]
+
+
+# ---------- mentor, Dec 4: the rep validates the record; a person checks only a subset (A36) ----------
+
+
+def test_unconfirmed_record_waits_for_the_rep_but_safety_does_not(db):
+    nid = _live_note()
+    assert crm.get_note(nid)["review_status"] == "awaiting_rep"
+    assert crm.review_queue() == []  # nothing for the reviewer before the rep confirms
+    assert nid not in (crm.validated_dir() / "notes.csv").read_text()
+    assert [f["note_id"] for f in crm.live_safety_flags()] == [nid]  # drug safety sees it now
+    assert crm.review_summary()["awaiting_rep"] == 1
+
+
+def test_safety_flag_sends_the_record_to_a_person(db):
+    nid = _live_note()
+    reasons = crm.confirm_note(nid)
+    assert any("safety" in r for r in reasons)
+    assert [i["note_id"] for i in crm.review_queue()] == [nid]
+    assert crm.review_queue()[0]["reasons"] == reasons
+
+
+def test_fully_certain_record_is_accepted_without_a_person(db):
+    nid = _live_note(safety="none_detected")  # LIVE-0001: not in the random audit
+    assert crm.confirm_note(nid) == []
+    assert crm.review_queue() == []
+    assert nid in (crm.validated_dir() / "notes.csv").read_text()
+    assert crm.review_summary()["decisions"] == {"auto_accept": 1}
+
+
+def test_rep_problem_or_unclear_speaker_goes_to_a_person(db):
+    nid = _live_note(safety="none_detected")
+    assert crm.confirm_note(nid, rep_problem="wrong doctor")[0].startswith("the rep says")
+    note = {"note_id": "X", "speaker_role": "physician"}
+    res = {"status": "complete", "tags_status": "complete", "safety_result": "none_detected",
+           "tags_json": json.dumps(TAGS)}  # fmt: skip
+    assert crm.review_reasons(note, res) == ["the AI's speaker differs from the rep's record"]
+    assert "the AI run was incomplete" in crm.review_reasons(note, None)
+
+
+def test_confirming_twice_changes_nothing(db):
+    nid = _live_note()
+    first = crm.confirm_note(nid)
+    assert crm.confirm_note(nid, rep_problem="late change") == first

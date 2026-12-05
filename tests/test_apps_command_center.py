@@ -153,10 +153,13 @@ def test_research_note_citations_resolve():
                 assert key in rn, f"{path.name}:{r['rule']} cites {key}, not in research notes"
 
 
-def test_lineage_page_shows_source_rows_for_every_role():
-    for role in ("brand", "field_leadership", "drug_safety", "ai_ops"):
+def test_lineage_page_is_for_the_platform_owner_only():
+    # Mentor, Dec 4: lineage and data quality are not for business users.
+    for role in ("brand", "field_leadership", "drug_safety", "data_review"):
         at = _page("6_Lineage.py", role=role)
-        assert not at.error
+        assert any("does not have access" in e.value for e in at.error)
+    at = _page("6_Lineage.py", role="ai_ops")
+    assert not at.error
     at = _page("6_Lineage.py")
     at.selectbox[0].select("Prescription data (brand_v3)").run()
     text = _text(at)

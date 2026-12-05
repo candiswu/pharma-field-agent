@@ -16,6 +16,7 @@ from cc_data import (
     revenue_at_risk,
     rx_as_of,
     territory_of,
+    value_protected,
 )
 
 from pfna.insights import latest_run
@@ -59,17 +60,25 @@ df["nbrx_latest"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("nbrx_latest"))
 df["trx_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("trx_3m"))
 
 n_open = int(df.open.sum())
+n_resolved = int((df["status"] == "resolved_per_office").sum())
+low = float(d["value_conservative_usd"])
 with ui.card("fl-kpis"):
-    c1, c2, c3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
     c1.metric("Access issues raised", len(df))
     c2.metric("Open or unknown", n_open)
     c3.metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}")
+    c4.metric(
+        "Value protected (estimate)",
+        f"${value_protected(n_resolved, abandon, value):,.0f}",
+        help=f"{n_resolved} issue(s) the office reports resolved.",
+    )
     st.caption(
-        f"Estimate (A10) = open issues × {abandon:.0%} chance a patient never starts × "
-        f"${value:,.0f} per patient who starts. Abandonment range "
-        f"{float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%}: at those ends the "
-        f"estimate is ${revenue_at_risk(n_open, float(d['abandon_rate_low']), value):,.0f}–"
-        f"${revenue_at_risk(n_open, float(d['abandon_rate_high']), value):,.0f}. "
+        f"Each open access issue is one patient start at stake: {abandon:.0%} of patients never "
+        f"start when access stalls (S066) × ${value:,.0f} lifetime value per patient (A10, list "
+        f"price, lower bound) = ${abandon * value:,.0f} per issue. Resolved issues count the same "
+        f"amount as value protected. With the conservative ${low:,.0f} per patient: "
+        f"${revenue_at_risk(n_open, abandon, low):,.0f} at risk. Abandonment range "
+        f"{float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%}. "
         f"Rx data through {rx_month or 'none yet'} (about 14 days' lag, A13)."
     )
 
@@ -214,6 +223,13 @@ how_it_works(
         f"{d['value_source']}. Rx volume is shown beside the estimate to prioritise, not "
         "multiplied in: one access issue is about one patient start, so multiplying by volume "
         "would double count.",
+        "**Lifetime value per patient (mentor, Dec 4):** list price per 28-day cycle × expected "
+        "cycles = $15,200 × (62.8% who finish 39 cycles + 19.7% who stop for side effects after "
+        "about 4.5) ≈ 25 cycles ≈ "
+        f"${value:,.0f}. Patients who stop for other reasons count as 0, so it is a lower bound; "
+        "net revenue after rebates is lower and not public. **Value protected** = issues the "
+        "office reports resolved × the same rate × the same value: an estimate of what the "
+        "follow-through protected, not proof that PFNA caused the start.",
         "Revenue at risk is shown next to the goal gap, not subtracted from it: an open access "
         "issue is a start at stake, not a start lost.",
         "Goals are fictional: the brand forecast split across territories by a market-potential "

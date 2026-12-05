@@ -44,8 +44,9 @@ PAGE_ROLES = {
     "quality": {"ai_ops", "admin"},
     # Checks the AI's tags on new notes before they reach any report (Proposed SPEC v1.15).
     "data_review": {"data_review", "admin"},
-    # Lineage shows only rules and public sources (no notes, no Rx): open to every internal role.
-    "lineage": {"brand", "field_leadership", "drug_safety", "ai_ops", "data_review", "admin"},
+    # Lineage (rules and sources behind each number) is the platform owner's view: mentor, Dec 4,
+    # "data quality and lineage are not for business people". Business users get plain numbers.
+    "lineage": {"ai_ops", "admin"},
 }
 
 

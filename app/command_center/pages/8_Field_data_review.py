@@ -26,14 +26,16 @@ require("data_review")
 
 summary = crm.review_summary()
 dec = summary["decisions"]
-m = st.columns(5)
-m[0].metric("Waiting", summary["pending"])
-m[1].metric("Approved", dec.get("approve", 0))
-m[2].metric("Corrected", dec.get("correct", 0))
-m[3].metric("Rejected", dec.get("reject", 0))
-m[4].metric("Historical", summary["historical"], help="Pilot notes loaded as already reviewed.")
+m = st.columns(6)
+m[0].metric("Need a person", summary["pending"])
+m[1].metric("Auto-accepted", dec.get("auto_accept", 0),
+            help="The rep confirmed it and every certainty rule passed (A36).")  # fmt: skip
+m[2].metric("Approved", dec.get("approve", 0))
+m[3].metric("Corrected", dec.get("correct", 0))
+m[4].metric("Rejected", dec.get("reject", 0))
+m[5].metric("Rep yet to confirm", summary.get("awaiting_rep", 0))
 ui.row(
-    ui.chip("Pilot: review 100% of new notes", "gray"),
+    ui.chip("A person checks only uncertain or safety notes + 1 in 10 at random", "gray"),
     ui.meta("Rep names hidden · safety handled by drug safety"),
 )
 st.write("")
@@ -62,6 +64,8 @@ for item in queue:
             ui.chip(nice(item["channel"]), "gray"),
         )
         st.caption(f"{nid} · recorded speaker: {nice(item['speaker_role'])}")
+        if item.get("reasons"):
+            st.markdown("**Why a person checks this:** " + "; ".join(item["reasons"]) + ".")
         st.markdown(f"> {ui.e(item['text'])}")
         if item["safety_result"] in ("potential_safety_information", "unclear_review_needed"):
             ui.row(ui.chip("Safety flag: already with drug safety, not reviewed here", "red"))
@@ -145,8 +149,14 @@ for item in queue:
 how_it_works(
     [
         "**Who does this in a company:** an insights analyst or data steward in commercial "
-        "operations. Pilot: every new note is reviewed (100%). Later (to be decided): notes where "
-        "the checks disagree plus a random ~10% sample, with the correction rate tracked.",
+        "operations. Nobody can read every note (mentor, Dec 4), so a person sees only a subset "
+        "(A36): after the rep confirms the call record, it comes here if the AI run or its tags "
+        "failed, any safety check flagged it, the two safety checks disagree, it changes an access "
+        "status, the speaker is unclear or differs from the rep's record, the rep said something "
+        "is wrong, or it falls in the 1-in-10 random audit. Everything else is accepted "
+        "automatically and counted as auto-accepted.",
+        "The random audit measures how often the auto-accepted records would have been "
+        "corrected; if that rate rises, the rules get stricter.",
         "**Approve:** the AI's tags enter the validated layer; Brand insights (subject to A14) and "
         "Field leadership count the note from then on.",
         "**Correct:** your tags enter instead. The AI's original is kept, so AI operations can see "

@@ -62,11 +62,17 @@ TONE = {
 for row in rows:
     with ui.card(f"hcp-{row.hcp_id}"):
         top = row.top_urgency
-        ui.row(
-            ui.name(row.hcp_name),
-            ui.meta(row.site_name),
-            ui.chip(fu.URGENCY_LABEL[top], TONE[top]),
-        )
+        # Mentor, Dec 4: click the doctor to see what is happening, then talk it through.
+        if st.button(
+            f"**{row.hcp_name}**",
+            key=f"name-{row.hcp_id}",
+            type="tertiary",
+            icon=":material/person:",
+            help="Open this doctor's visit prep: safety, 3 talking points, open items.",
+        ):
+            st.session_state["hcp_id"] = row.hcp_id
+            st.switch_page("views/brief.py")
+        ui.row(ui.meta(row.site_name), ui.chip(fu.URGENCY_LABEL[top], TONE[top]))
         st.caption(f"Oldest open item {row.oldest_age} days")
 
         # D2 (SPEC v1.13): safety items are a separate banner, never a to-do row (SPEC v1.6:
@@ -121,7 +127,7 @@ for row in rows:
                 common.show_evidence(item.evidence)
 
         if st.button(
-            "Prep this visit",
+            "Prep this visit: 3 talking points",
             key=f"open-{row.hcp_id}",
             icon=":material/arrow_forward:",
             help=row.source_note,
