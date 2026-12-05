@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist asked for a dosing guide for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"}]},{\"summary\":\"The rep said they would bring approved copies on the next visit; this is a plan, not a completed delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}]},{\"summary\":\"A January site-level note recorded an unnamed person saying an unspecified doctor wanted dosing guides; the current request now confirms the request from Dr. Lindqvist himself.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Lindqvist's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for a dosing guide for his nurses, and the rep committed to bringing approved copies. Delivery is not yet documented.\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"},{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4984,
+      "output_tokens": 867,
+      "reported_cost_usd": 0.0380321,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.027836749999551
+  }
+]

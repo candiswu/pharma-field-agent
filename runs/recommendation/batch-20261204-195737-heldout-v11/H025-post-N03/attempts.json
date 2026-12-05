@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Siddiqui asked for approved materials on ECG monitoring that she could give to her nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses.\"}]},{\"summary\":\"The rep said they would check what is available; the records do not document that any materials have been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"Told her I would check on what's available.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Siddiqui asked for approved ECG monitoring materials for her nurses, and the rep has so far only said they would check. The rep can look for approved, on-label materials and provide them; any clinical or patient-specific question would go to medical information instead.\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses.\"},{\"record_id\":\"H025-N03\",\"excerpt\":\"Told her I would check on what's available.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5068,
+      "output_tokens": 971,
+      "reported_cost_usd": 0.040855100000000005,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.584235125003033
+  }
+]

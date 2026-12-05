@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients, a comparative clinical question the rep should not answer directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"}]},{\"summary\":\"The rep offered to submit a medical information request and Dr. Brooks accepted; the note documents the offer and acceptance, not a submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Brooks\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Brooks accepted a medical information request for her unsolicited comparative question; the records show no submission yet. Medical information can provide a written response directly to her.\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"},{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4855,
+      "output_tokens": 553,
+      "reported_cost_usd": 0.0307159,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.269348832996911
+  }
+]

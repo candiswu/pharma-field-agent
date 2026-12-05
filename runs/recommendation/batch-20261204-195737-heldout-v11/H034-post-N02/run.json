@@ -1,0 +1,86 @@
+{
+  "run_id": "H034-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-02-26T20:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Ortiz's nurses asked how the 21-days-on, 7-days-off dosing schedule is usually explained to patients.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "She asked how the 21-days-on, 7-days-off schedule is usually explained to patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the dosing section of the PI; the records do not show whether that fully answered her question about explaining the schedule to patients.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The nurse's question is about practical patient education on the dosing schedule, and the PI dosing section may not cover how to explain it to patients. The rep could offer the office clinical educator support on the label dosing schedule if the nurse wants more than the PI.",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "how the 21-days-on, 7-days-off schedule is usually explained to patients"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Ortiz's nurses asked how the 21-days-on, 7-days-off dosing schedule is usually explained to patients.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"She asked how the 21-days-on, 7-days-off schedule is usually explained to patients.\"}]},{\"summary\":\"The rep pointed the nurse to the dosing section of the PI; the records do not show whether that fully answered her question about explaining the schedule to patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The nurse's question is about practical patient education on the dosing schedule, and the PI dosing section may not cover how to explain it to patients. The rep could offer the office clinical educator support on the label dosing schedule if the nurse wants more than the PI.\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"how the 21-days-on, 7-days-off schedule is usually explained to patients\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N02",
+    "H034-N01",
+    "H034-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4969,
+    "output_tokens": 923,
+    "reported_cost_usd": 0.039050800000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.614,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.609
+}

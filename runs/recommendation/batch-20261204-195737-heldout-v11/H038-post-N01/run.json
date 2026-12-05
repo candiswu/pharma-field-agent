@@ -1,0 +1,81 @@
+{
+  "run_id": "H038-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "decision_at": "2026-01-30T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Jensen asked what the primary endpoint of the NATALEE trial was.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "He asked what the primary endpoint of NATALEE was."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed him to the clinical studies section of the PI, and the note records no further question or request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep addressed the question during the visit by pointing to the clinical studies section of the PI, and the note records no further request. If Dr. Jensen later asks for a deeper scientific discussion or a written answer, that could go to medical information or the MSL.",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "Pointed him to the clinical studies section of the PI"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Jensen asked what the primary endpoint of the NATALEE trial was.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"He asked what the primary endpoint of NATALEE was.\"}]},{\"summary\":\"The rep pointed him to the clinical studies section of the PI, and the note records no further question or request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep addressed the question during the visit by pointing to the clinical studies section of the PI, and the note records no further request. If Dr. Jensen later asks for a deeper scientific discussion or a written answer, that could go to medical information or the MSL.\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4720,
+    "output_tokens": 571,
+    "reported_cost_usd": 0.0299592,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.62,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.617
+}

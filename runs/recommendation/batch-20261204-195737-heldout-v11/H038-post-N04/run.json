@@ -1,0 +1,78 @@
+{
+  "run_id": "H038-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "decision_at": "2026-06-02T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief between-patient greeting with Dr. Jensen; the rep recorded nothing new raised.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H038-N04",
+            "excerpt": "Quick hello with Dr. Jensen between patients. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item; the earlier PI print request was documented as dropped off on 2026-04-17.",
+        "evidence": [
+          {
+            "record_id": "H038-N04",
+            "excerpt": "Nothing new."
+          },
+          {
+            "record_id": "H038-N03",
+            "excerpt": "Dropped off the printed PI copies for Dr. Jensen."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Brief between-patient greeting with Dr. Jensen; the rep recorded nothing new raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N04\",\"excerpt\":\"Quick hello with Dr. Jensen between patients. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item; the earlier PI print request was documented as dropped off on 2026-04-17.\",\"evidence\":[{\"record_id\":\"H038-N04\",\"excerpt\":\"Nothing new.\"},{\"record_id\":\"H038-N03\",\"excerpt\":\"Dropped off the printed PI copies for Dr. Jensen.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N04",
+    "H038-N01",
+    "H038-N02",
+    "H038-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4955,
+    "output_tokens": 347,
+    "reported_cost_usd": 0.027391099999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.057,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.053
+}

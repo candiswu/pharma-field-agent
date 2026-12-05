@@ -1,0 +1,90 @@
+{
+  "run_id": "H025-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-04-14T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Siddiqui asked for approved materials on ECG monitoring that she could give to her nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H025-N03",
+            "excerpt": "She asked for approved materials on ECG monitoring that she could give her nurses."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would check what is available; the records do not document that any materials have been provided yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H025-N03",
+            "excerpt": "Told her I would check on what's available."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Siddiqui asked for approved ECG monitoring materials for her nurses, and the rep has so far only said they would check. The rep can look for approved, on-label materials and provide them; any clinical or patient-specific question would go to medical information instead.",
+        "evidence": [
+          {
+            "record_id": "H025-N03",
+            "excerpt": "She asked for approved materials on ECG monitoring that she could give her nurses."
+          },
+          {
+            "record_id": "H025-N03",
+            "excerpt": "Told her I would check on what's available."
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Siddiqui asked for approved materials on ECG monitoring that she could give to her nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses.\"}]},{\"summary\":\"The rep said they would check what is available; the records do not document that any materials have been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"Told her I would check on what's available.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Siddiqui asked for approved ECG monitoring materials for her nurses, and the rep has so far only said they would check. The rep can look for approved, on-label materials and provide them; any clinical or patient-specific question would go to medical information instead.\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses.\"},{\"record_id\":\"H025-N03\",\"excerpt\":\"Told her I would check on what's available.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N03",
+    "H025-N01",
+    "H025-N02",
+    "H025-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5068,
+    "output_tokens": 971,
+    "reported_cost_usd": 0.040855100000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.589,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.584
+}

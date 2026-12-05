@@ -1,0 +1,73 @@
+{
+  "run_id": "H021-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H021",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The three notes on Dr. Holloway at Eastbrook Oncology are labeled speaker \"physician\" but read as visit notes in the rep's voice. On 2026-01-29 the NATALEE results were reviewed with the approved visual aid; she said she is comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. The 2026-03-05 visit was a brief hello with nothing new. On 2026-04-16 she said the clinic has been very busy and she has what she needs for now.",
+    "recap_evidence": [
+      {
+        "record_id": "H021-N01",
+        "excerpt": "Reviewed the NATALEE results with her using the approved visual aid"
+      },
+      {
+        "record_id": "H021-N01",
+        "excerpt": "She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions."
+      },
+      {
+        "record_id": "H021-N02",
+        "excerpt": "Quick hello with Dr. Holloway. Nothing new."
+      },
+      {
+        "record_id": "H021-N03",
+        "excerpt": "She mentioned the clinic has been very busy lately and said she has what she needs for now."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Keep the visit brief and respect the clinic's workload, since Dr. Holloway said on 2026-04-16 that the clinic has been very busy.",
+      "Ask whether Dr. Holloway or her office has any new questions or resource requests, since none are documented in the records.",
+      "Confirm how Dr. Holloway prefers future visits to be scheduled given the busy clinic."
+    ],
+    "clarification_questions": [
+      "The notes are labeled speaker \"physician\" but read as written by the rep; who actually authored them, and are any statements in them attributed to the wrong person?",
+      "Have there been any contacts with Dr. Holloway or Eastbrook Oncology staff since 2026-04-16 that are not in these records, such as new requests?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The three notes on Dr. Holloway at Eastbrook Oncology are labeled speaker \\\"physician\\\" but read as visit notes in the rep's voice. On 2026-01-29 the NATALEE results were reviewed with the approved visual aid; she said she is comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. The 2026-03-05 visit was a brief hello with nothing new. On 2026-04-16 she said the clinic has been very busy and she has what she needs for now.\",\"recap_evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"Reviewed the NATALEE results with her using the approved visual aid\"},{\"record_id\":\"H021-N01\",\"excerpt\":\"She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions.\"},{\"record_id\":\"H021-N02\",\"excerpt\":\"Quick hello with Dr. Holloway. Nothing new.\"},{\"record_id\":\"H021-N03\",\"excerpt\":\"She mentioned the clinic has been very busy lately and said she has what she needs for now.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Keep the visit brief and respect the clinic's workload, since Dr. Holloway said on 2026-04-16 that the clinic has been very busy.\",\"Ask whether Dr. Holloway or her office has any new questions or resource requests, since none are documented in the records.\",\"Confirm how Dr. Holloway prefers future visits to be scheduled given the busy clinic.\"],\"clarification_questions\":[\"The notes are labeled speaker \\\"physician\\\" but read as written by the rep; who actually authored them, and are any statements in them attributed to the wrong person?\",\"Have there been any contacts with Dr. Holloway or Eastbrook Oncology staff since 2026-04-16 that are not in these records, such as new requests?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H021-N01",
+    "H021-N02",
+    "H021-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3633,
+    "output_tokens": 877,
+    "reported_cost_usd": 0.03528730000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.696,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.69
+}

@@ -1,0 +1,86 @@
+{
+  "run_id": "H038-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "decision_at": "2026-03-06T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Jensen asked for printed copies of the prescribing information to keep in the clinic.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H038-N02",
+            "excerpt": "He asked for printed copies of the prescribing information to keep in the clinic."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring printed PI copies; this is a stated intention, not documented delivery.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H038-N02",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Jensen requested printed copies of the prescribing information for the clinic and the rep committed to bringing them; no record shows they have been delivered yet.",
+        "evidence": [
+          {
+            "record_id": "H038-N02",
+            "excerpt": "He asked for printed copies of the prescribing information to keep in the clinic."
+          },
+          {
+            "record_id": "H038-N02",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Jensen asked for printed copies of the prescribing information to keep in the clinic.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic.\"}]},{\"summary\":\"The rep said they would bring printed PI copies; this is a stated intention, not documented delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Jensen requested printed copies of the prescribing information for the clinic and the rep committed to bringing them; no record shows they have been delivered yet.\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic.\"},{\"record_id\":\"H038-N02\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N02",
+    "H038-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4823,
+    "output_tokens": 464,
+    "reported_cost_usd": 0.028709000000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.139,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.134
+}

@@ -1,0 +1,82 @@
+{
+  "run_id": "H024-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "decision_at": "2026-03-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "He mentioned some colleagues in his group use abemaciclib in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that Dr. Pierce made no request during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "Didn't ask for anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a comment about colleagues' practice with no request, question or logistics issue to act on. Proposing actions to change the HCP's or his group's treatment choices would be persuasion, which is out of scope.",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "Didn't ask for anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"He mentioned some colleagues in his group use abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"The rep recorded that Dr. Pierce made no request during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a comment about colleagues' practice with no request, question or logistics issue to act on. Proposing actions to change the HCP's or his group's treatment choices would be persuasion, which is out of scope.\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N02",
+    "H024-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4935,
+    "output_tokens": 415,
+    "reported_cost_usd": 0.028628200000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.416,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.411
+}

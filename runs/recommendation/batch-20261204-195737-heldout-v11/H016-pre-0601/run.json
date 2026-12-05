@@ -1,0 +1,90 @@
+{
+  "run_id": "H016-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H016",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Bell (Granite Falls Oncology) said in January he mostly uses abemaciclib with endocrine therapy for node-positive adjuvant patients and had no requests. At the 2026-03-26 visit he asked whether ribociclib works better than abemaciclib in the adjuvant setting; the rep did not compare and offered a medical information request, which was submitted on 2026-03-27. At a quick visit on 2026-05-07 Dr. Bell said he had not yet seen a written response, and raised nothing else.",
+    "recap_evidence": [
+      {
+        "record_id": "H016-N01",
+        "excerpt": "he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients"
+      },
+      {
+        "record_id": "H016-N03",
+        "excerpt": "he asked whether ribociclib works better than abemaciclib there. Told him I can't compare the two."
+      },
+      {
+        "record_id": "H016-E01",
+        "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+      },
+      {
+        "record_id": "H016-N04",
+        "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting was submitted; as of 2026-05-07 he had not seen a written response.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record documents whether medical information sent a response after 2026-05-07 or whether Dr. Bell has received it.",
+        "evidence": [
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          },
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Bell whether he has received the written medical information response to his ribociclib versus abemaciclib adjuvant question, and if not, offer to follow up with medical information without discussing the comparison yourself.",
+      "Ask whether Dr. Bell has any new questions or requests, routing any scientific or comparative questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed sending a written response to Dr. Bell's 2026-03-27 request, and to what address or channel?",
+      "Did you follow up with medical information on the request status after the 2026-05-07 visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Bell (Granite Falls Oncology) said in January he mostly uses abemaciclib with endocrine therapy for node-positive adjuvant patients and had no requests. At the 2026-03-26 visit he asked whether ribociclib works better than abemaciclib in the adjuvant setting; the rep did not compare and offered a medical information request, which was submitted on 2026-03-27. At a quick visit on 2026-05-07 Dr. Bell said he had not yet seen a written response, and raised nothing else.\",\"recap_evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients\"},{\"record_id\":\"H016-N03\",\"excerpt\":\"he asked whether ribociclib works better than abemaciclib there. Told him I can't compare the two.\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"},{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}],\"outstanding_items\":[{\"description\":\"Medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting was submitted; as of 2026-05-07 he had not seen a written response.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record documents whether medical information sent a response after 2026-05-07 or whether Dr. Bell has received it.\",\"evidence\":[{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"},{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}]}],\"discussion_objectives\":[\"Ask Dr. Bell whether he has received the written medical information response to his ribociclib versus abemaciclib adjuvant question, and if not, offer to follow up with medical information without discussing the comparison yourself.\",\"Ask whether Dr. Bell has any new questions or requests, routing any scientific or comparative questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has medical information confirmed sending a written response to Dr. Bell's 2026-03-27 request, and to what address or channel?\",\"Did you follow up with medical information on the request status after the 2026-05-07 visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"missing_details\":[],\"minimum_elements_documented\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N01",
+    "H016-N02",
+    "H016-N03",
+    "H016-N04",
+    "H016-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3945,
+    "output_tokens": 919,
+    "reported_cost_usd": 0.0385524,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.28,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.274
+}

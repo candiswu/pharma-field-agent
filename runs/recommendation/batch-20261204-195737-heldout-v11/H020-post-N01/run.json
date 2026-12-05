@@ -1,0 +1,102 @@
+{
+  "run_id": "H020-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-01-22T16:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unidentified person at the Maple Grove front desk relayed that a doctor would like dosing guides for the office.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Someone at the front mentioned the doctor would like some dosing guides for the office."
+          }
+        ]
+      },
+      {
+        "summary": "The rep did not get the person's name, and it was unclear which doctor wants the guides.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Didn't get the person's name, and it wasn't clear which doctor they meant."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The request was relayed secondhand, and neither the doctor nor the person relaying it is identified. Confirming who is asking shows where the guides should go.",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "it wasn't clear which doctor they meant"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The office asked for dosing guides, which the rep can provide directly once the requesting doctor is confirmed.",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "the doctor would like some dosing guides for the office"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Which doctor at Maple Grove requested the dosing guides",
+      "Name or role of the staff member who relayed the request"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unidentified person at the Maple Grove front desk relayed that a doctor would like dosing guides for the office.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office.\"}]},{\"summary\":\"The rep did not get the person's name, and it was unclear which doctor wants the guides.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Didn't get the person's name, and it wasn't clear which doctor they meant.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The request was relayed secondhand, and neither the doctor nor the person relaying it is identified. Confirming who is asking shows where the guides should go.\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"it wasn't clear which doctor they meant\"}],\"assumptions\":[\"A5\"]},{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office asked for dosing guides, which the rep can provide directly once the requesting doctor is confirmed.\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"the doctor would like some dosing guides for the office\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[\"Which doctor at Maple Grove requested the dosing guides\",\"Name or role of the staff member who relayed the request\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4717,
+    "output_tokens": 918,
+    "reported_cost_usd": 0.0367927,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.727,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.722
+}

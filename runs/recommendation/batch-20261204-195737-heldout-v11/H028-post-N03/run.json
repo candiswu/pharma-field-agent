@@ -1,0 +1,78 @@
+{
+  "run_id": "H028-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "decision_at": "2026-04-06T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep delivered the patient brochures Dr. Alvarez requested on February 26, handing them to him directly, which fulfills that request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N03",
+            "excerpt": "Dropped off the patient brochures Dr. Alvarez had asked for and handed them to him directly"
+          },
+          {
+            "record_id": "H028-N02",
+            "excerpt": "He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets. I said I would bring them."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note documents delivery of the requested brochures and raises no new request, question or logistics issue. This does not close any other matter.",
+        "evidence": [
+          {
+            "record_id": "H028-N03",
+            "excerpt": "handed them to him directly at Coastal Breast Oncology"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the patient brochures Dr. Alvarez requested on February 26, handing them to him directly, which fulfills that request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N03\",\"excerpt\":\"Dropped off the patient brochures Dr. Alvarez had asked for and handed them to him directly\"},{\"record_id\":\"H028-N02\",\"excerpt\":\"He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets. I said I would bring them.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note documents delivery of the requested brochures and raises no new request, question or logistics issue. This does not close any other matter.\",\"evidence\":[{\"record_id\":\"H028-N03\",\"excerpt\":\"handed them to him directly at Coastal Breast Oncology\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N03",
+    "H028-N01",
+    "H028-N02",
+    "H028-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5084,
+    "output_tokens": 619,
+    "reported_cost_usd": 0.033914400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.407,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.404
+}

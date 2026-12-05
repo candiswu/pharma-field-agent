@@ -1,0 +1,84 @@
+{
+  "run_id": "H024-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "decision_at": "2026-05-13T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Pierce said his view hasn't changed and he is still weighing it patient by patient.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N04",
+            "excerpt": "Dr. Pierce said his view hasn't changed. Still weighing it patient by patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H024-N04",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records Dr. Pierce's unchanged view and no requests, questions or logistics to act on. The navigator's earlier materials request (H024-N03) is not mentioned in this note and is left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H024-N04",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce said his view hasn't changed and he is still weighing it patient by patient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"Dr. Pierce said his view hasn't changed. Still weighing it patient by patient.\"}]},{\"summary\":\"The rep recorded that no requests were made during this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records Dr. Pierce's unchanged view and no requests, questions or logistics to act on. The navigator's earlier materials request (H024-N03) is not mentioned in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N04",
+    "H024-N01",
+    "H024-N02",
+    "H024-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5126,
+    "output_tokens": 484,
+    "reported_cost_usd": 0.0316015,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.578,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.572
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff at Crestview told the rep that Dr. Harlow is out this week.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Front desk said Dr. Harlow is out this week.\"}]},{\"summary\":\"The rep stopped by Crestview but did not see Dr. Harlow.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Stopped by Crestview.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Harlow was out this week, so the rep may plan another visit after his return. No return date is documented.\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Front desk said Dr. Harlow is out this week.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4847,
+      "output_tokens": 644,
+      "reported_cost_usd": 0.0324735,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.897242166996875
+  }
+]

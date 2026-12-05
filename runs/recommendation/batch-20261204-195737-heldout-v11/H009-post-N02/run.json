@@ -1,0 +1,89 @@
+{
+  "run_id": "H009-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-02-24T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients, a comparative clinical question the rep should not answer directly.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "She asked how Kisqali and abemaciclib compare for her adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request and Dr. Brooks accepted; the note documents the offer and acceptance, not a submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "Offered to put in a medical information request so she could get a response directly; she accepted."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Brooks",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Brooks accepted a medical information request for her unsolicited comparative question; the records show no submission yet. Medical information can provide a written response directly to her.",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "She asked how Kisqali and abemaciclib compare for her adjuvant patients."
+          },
+          {
+            "record_id": "H009-N02",
+            "excerpt": "Offered to put in a medical information request so she could get a response directly; she accepted."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients, a comparative clinical question the rep should not answer directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"}]},{\"summary\":\"The rep offered to submit a medical information request and Dr. Brooks accepted; the note documents the offer and acceptance, not a submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Brooks\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Brooks accepted a medical information request for her unsolicited comparative question; the records show no submission yet. Medical information can provide a written response directly to her.\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"},{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N02",
+    "H009-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4855,
+    "output_tokens": 553,
+    "reported_cost_usd": 0.0307159,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.273,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.269
+}

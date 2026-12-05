@@ -1,0 +1,90 @@
+{
+  "run_id": "H028-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H028",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Alvarez at Coastal Breast Oncology said on 2026-01-19 that he had started adjuvant Kisqali in a few patients. On 2026-02-26 he asked for approved patient brochures on starting adjuvant Kisqali for his new-patient packets, and he mentioned a patient's QT prolongation with a dose reduction. The rep forwarded that report to the safety review route the same day. The rep handed him the brochures directly on 2026-04-06, and no records document any interaction since then.",
+    "recap_evidence": [
+      {
+        "record_id": "H028-N01",
+        "excerpt": "He mentioned he has now started adjuvant Kisqali in a few of his patients."
+      },
+      {
+        "record_id": "H028-N02",
+        "excerpt": "He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets."
+      },
+      {
+        "record_id": "H028-E01",
+        "excerpt": "Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route."
+      },
+      {
+        "record_id": "H028-N03",
+        "excerpt": "Dropped off the patient brochures Dr. Alvarez had asked for and handed them to him directly at Coastal Breast Oncology."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Check with Dr. Alvarez whether the patient brochures delivered on 2026-04-06 cover his new-patient packet needs, and note any new resource requests he raises.",
+      "Confirm visit logistics and who in the office should receive any future approved materials."
+    ],
+    "clarification_questions": [
+      "Has there been any contact with Dr. Alvarez or Coastal Breast Oncology since 2026-04-06 that is not in these records?",
+      "Is there a specific purpose or request driving this visit that should shape the agenda?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H028-N02",
+          "excerpt": "one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced"
+        },
+        {
+          "record_id": "H028-E01",
+          "excerpt": "Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); QT prolongation on a recent ECG, dose reduced",
+      "missing_details": [
+        "identifiable patient details (patient described only as one of his patients, female)",
+        "event onset date and outcome",
+        "Already forwarded to the designated safety review route on 2026-02-26 (H028-E01); no record shows drug safety asking the rep for follow-up information"
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-02-26 (H028-E01); drug safety owns the case, and the rep does not need to forward it again.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Alvarez at Coastal Breast Oncology said on 2026-01-19 that he had started adjuvant Kisqali in a few patients. On 2026-02-26 he asked for approved patient brochures on starting adjuvant Kisqali for his new-patient packets, and he mentioned a patient's QT prolongation with a dose reduction. The rep forwarded that report to the safety review route the same day. The rep handed him the brochures directly on 2026-04-06, and no records document any interaction since then.\",\"recap_evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"He mentioned he has now started adjuvant Kisqali in a few of his patients.\"},{\"record_id\":\"H028-N02\",\"excerpt\":\"He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets.\"},{\"record_id\":\"H028-E01\",\"excerpt\":\"Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route.\"},{\"record_id\":\"H028-N03\",\"excerpt\":\"Dropped off the patient brochures Dr. Alvarez had asked for and handed them to him directly at Coastal Breast Oncology.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Check with Dr. Alvarez whether the patient brochures delivered on 2026-04-06 cover his new-patient packet needs, and note any new resource requests he raises.\",\"Confirm visit logistics and who in the office should receive any future approved materials.\"],\"clarification_questions\":[\"Has there been any contact with Dr. Alvarez or Coastal Breast Oncology since 2026-04-06 that is not in these records?\",\"Is there a specific purpose or request driving this visit that should shape the agenda?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced\"},{\"record_id\":\"H028-E01\",\"excerpt\":\"Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); QT prolongation on a recent ECG, dose reduced\",\"missing_details\":[\"identifiable patient details (patient described only as one of his patients, female)\",\"event onset date and outcome\",\"Already forwarded to the designated safety review route on 2026-02-26 (H028-E01); no record shows drug safety asking the rep for follow-up information\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-02-26 (H028-E01); drug safety owns the case, and the rep does not need to forward it again.\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N01",
+    "H028-N02",
+    "H028-N03",
+    "H028-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3785,
+    "output_tokens": 1275,
+    "reported_cost_usd": 0.0444886,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.202,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.196
+}

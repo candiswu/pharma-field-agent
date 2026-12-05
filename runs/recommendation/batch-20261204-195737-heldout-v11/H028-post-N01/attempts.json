@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Alvarez said he has now started adjuvant Kisqali in a few of his patients; no question, request or issue was raised.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"He mentioned he has now started adjuvant Kisqali in a few of his patients.\"}]},{\"summary\":\"The rep stopped in to see Dr. Alvarez at Coastal Breast Oncology.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"Stopped in to see Dr. Alvarez at Coastal Breast Oncology.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note reports only that the physician has started adjuvant Kisqali in some patients, with no request, question, access issue or logistics item to act on. This does not mean any future need is resolved.\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"he has now started adjuvant Kisqali in a few of his patients\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4705,
+      "output_tokens": 455,
+      "reported_cost_usd": 0.027574,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.543226041998423
+  }
+]

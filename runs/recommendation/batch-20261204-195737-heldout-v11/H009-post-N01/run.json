@@ -1,0 +1,81 @@
+{
+  "run_id": "H009-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-01-15T17:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks said she uses abemaciclib for most of her high-risk adjuvant patients and is comfortable with it; she did not make a request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H009-N01",
+            "excerpt": "She said she's been using abemaciclib for most of her high-risk adjuvant patients and is comfortable with it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep briefly reviewed the Kisqali adjuvant indication, and no questions or requests were raised.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N01",
+            "excerpt": "Went over the Kisqali adjuvant indication briefly. No questions or requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note documents no questions, requests or logistics to act on. The physician's stated treatment preference is not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H009-N01",
+            "excerpt": "No questions or requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks said she uses abemaciclib for most of her high-risk adjuvant patients and is comfortable with it; she did not make a request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N01\",\"excerpt\":\"She said she's been using abemaciclib for most of her high-risk adjuvant patients and is comfortable with it.\"}]},{\"summary\":\"The rep briefly reviewed the Kisqali adjuvant indication, and no questions or requests were raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N01\",\"excerpt\":\"Went over the Kisqali adjuvant indication briefly. No questions or requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note documents no questions, requests or logistics to act on. The physician's stated treatment preference is not a basis for any action.\",\"evidence\":[{\"record_id\":\"H009-N01\",\"excerpt\":\"No questions or requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4725,
+    "output_tokens": 501,
+    "reported_cost_usd": 0.0286496,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.737,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.733
+}
