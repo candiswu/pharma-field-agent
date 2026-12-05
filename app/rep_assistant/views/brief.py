@@ -1,6 +1,6 @@
 """Visit prep (B2): the pre-call brief, ordered for a two-minute read (R4).
 
-Safety first and separate, then up to 3 objectives, then open items (including anything that
+Safety first and separate, then 3 talking points (with their evidence), then open items (including anything that
 arrived after the saved brief, shown inline: R6). Recap, questions, prescriptions and payer access
 sit below in collapsed sections. Empty sections are hidden (R5).
 """
@@ -55,12 +55,22 @@ else:
     # Safety first and separate: a commercial item never replaces it.
     common.show_safety(brief.safety, ds, where="records up to the brief date")
 
-    st.subheader("Objectives for this visit")
+    # Mentor, Dec 4: three talking points, and the rep can open the evidence behind them.
+    st.subheader("3 talking points")
     if brief.discussion_objectives:
         st.markdown(
             "\n".join(
                 f"{i}. {common.esc(o)}" for i, o in enumerate(brief.discussion_objectives[:3], 1)
             )
+        )
+        ev = [e for oi in brief.outstanding_items for e in oi.evidence] + list(brief.recap_evidence)
+        if ev:
+            with st.expander("Why these points: open the evidence", icon=":material/search:"):
+                st.caption("The records the brief is built on, quoted word for word.")
+                common.show_evidence(common.evidence_views(ev, ds))
+        st.caption(
+            "Use only MLR-approved materials and on-label messages. These points are what to "
+            "follow up on, not words to say to the doctor."
         )
     else:
         st.caption("None proposed.")

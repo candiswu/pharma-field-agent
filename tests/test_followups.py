@@ -400,7 +400,7 @@ def test_app_smoke_login_and_rep_isolation():
     at.button[0].click()
     at.run()
     assert not at.exception
-    shown = " ".join(m.value for m in at.markdown)
+    shown = " ".join([m.value for m in at.markdown] + [b.label for b in at.button])
     ds = fu.load_dataset()
     plan = fu.call_plan_as_of(ds, DEMO)
     for hid in plan.hcps_for("R01"):
@@ -579,14 +579,21 @@ def test_written_note_is_saved_and_a_failed_ai_run_is_incomplete_never_no_action
     at.switch_page("views/after_call.py")
     at.run()
     at.text_area[0].input("Nurse said one patient on therapy mentioned feeling dizzy last week.")
-    next(b for b in at.button if b.label == "Save and get next steps").click()
+    next(b for b in at.button if b.label == "Add record").click()
     at.run()
     assert not at.exception
     notes = crm.live_notes("R01")
-    assert len(notes) == 1 and notes[0]["review_status"] == "pending"
-    assert any("Incomplete" in w.value for w in at.warning)
+    assert len(notes) == 1 and notes[0]["review_status"] == "awaiting_rep"
+    # Safety does not wait for the rep's confirmation (mentor, Dec 4).
     assert any("Drug safety can see this note" in e.value for e in at.error)
     assert crm.live_safety_flags()[0]["note_id"] == notes[0]["note_id"]
+    # The rep validates the record; only then the next steps (here: incomplete) appear.
+    next(b for b in at.button if b.label == "Confirm and submit").click()
+    at.run()
+    assert not at.exception
+    notes = crm.live_notes("R01")
+    assert notes[0]["review_status"] == "pending"  # failed run → a person checks it (A36)
+    assert any("Incomplete" in w.value for w in at.warning)
     # Only reviewed notes reach the Command Center's validated layer.
     assert notes[0]["note_id"] not in (crm.validated_dir() / "notes.csv").read_text()
     crm.reset()

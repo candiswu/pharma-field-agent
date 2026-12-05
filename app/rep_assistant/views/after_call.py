@@ -1,4 +1,8 @@
-"""Log a call (R1, B2): write a note, get next steps and a separate safety check.
+"""Log a call (R1, B2): add a call record, confirm it, get next steps and a separate safety check.
+
+Mentor, Dec 4: the rep adds a record and is the one who validates the call: after the AI reads
+the note, the rep checks the reading and clicks "Confirm and submit" (or says what is wrong)
+before the record moves on. Safety never waits for that click.
 
 Live (Proposed SPEC v1.15): the note is saved in the demo CRM and processed by the AI at once
 (`pfna.live`, on the Claude API by default). The rep's next steps are private to the rep and are not
@@ -8,6 +12,7 @@ the Field data reviewer before anything reaches the Command Center.
 
 from __future__ import annotations
 
+import json
 from datetime import datetime
 
 import common
@@ -21,7 +26,7 @@ from pfna.schemas import PostInteractionResult, RunRecord
 user = common.current_user()
 now = common.decision_at()
 
-ui.header("Log a call", "Write what happened. Get next steps and a safety check in seconds.")
+ui.header("Log a call", "Add a call record, confirm it, and get your next steps.")
 
 SPEAKERS = {
     "physician": "The doctor",
@@ -41,9 +46,61 @@ DOWN_REASONS = [
     "Other",
 ]
 
-mode = st.segmented_control(
-    "Mode", ["Write a note", "Saved calls"], default="Write a note", label_visibility="collapsed"
-)
+NEW = "Add a call record"
+mode = st.segmented_control("Mode", [NEW, "Saved calls"], default=NEW, label_visibility="collapsed")
+PROBLEMS = [
+    "Wrong doctor or office",
+    "Wrong person quoted",
+    "Topic read wrongly",
+    "Something is missing",
+    "Other",
+]
+
+
+def confirm_block(note: dict, r: dict) -> bool:
+    """The rep validates the record. Returns True once it is confirmed."""
+    nid = note["note_id"]
+    if note.get("review_status") != "awaiting_rep":
+        reasons = json.loads(note.get("review_reasons") or "[]")
+        when = (note.get("rep_confirmed_at") or "")[:16].replace("T", " ")
+        st.success(
+            f"**Record submitted** {when}. "
+            + ("A data reviewer checks the AI's reading before it counts in reports."
+               if reasons else "The AI's reading was certain, so it counts in reports now."),
+            icon=":material/task_alt:",
+        )  # fmt: skip
+        return True
+    st.subheader("Check your call record")
+    st.caption("You validate the call. Nothing moves on until you confirm.")
+    tags = r.get("tags_json") or {}
+    themes = tags.get("themes", []) if isinstance(tags, dict) else []
+    with ui.card(f"rec-{nid}"):
+        st.markdown(f"**Who you spoke with:** {SPEAKERS.get(note['speaker_role'], note['speaker_role'])}"
+                    f" · **How:** {CHANNELS.get(note['channel'], note['channel'])}")  # fmt: skip
+        if themes:
+            st.markdown("**The AI read it as:**")
+            for t in themes:
+                st.markdown(
+                    f"- {common.esc(t['topic'].replace('_', ' '))} "
+                    f"({common.esc(t['theme_type'].replace('_', ' '))}), said by the "
+                    f"{common.esc(t['speaker_role'].replace('_', ' '))}: "
+                    f"“{common.esc(t['evidence'])}”"
+                )
+        elif r.get("tags_status") == "complete":
+            st.markdown("**The AI read it as:** a routine call, no topic to report.")
+        else:
+            st.markdown("**The AI could not read the topics.** A data reviewer will look at it.")
+    c1, c2 = st.columns(2)
+    if c1.button("Confirm and submit", key=f"ok-{nid}", type="primary", width="stretch",
+                 icon=":material/check:"):  # fmt: skip
+        crm.confirm_note(nid)
+        st.rerun()
+    with c2.popover("Something's wrong", width="stretch", icon=":material/flag:"):
+        why = st.selectbox("What is wrong?", PROBLEMS, key=f"why-{nid}")
+        if st.button("Submit for a person to check", key=f"bad-{nid}"):
+            crm.confirm_note(nid, rep_problem=why)
+            st.rerun()
+    return False
 
 
 def render_result(res: PostInteractionResult, ds, key: str, note_id: str | None) -> None:
@@ -137,6 +194,8 @@ def show_live(note_id: str) -> None:
             crm.record_safety_forward(note_id=note_id, at=max(at, datetime.fromisoformat(
                 note["occurred_at"])))  # fmt: skip
             st.rerun()
+    if not confirm_block(note, r):
+        return
     rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None
     if rec is None or rec.result is None:
         st.warning(
@@ -164,7 +223,7 @@ def show_live(note_id: str) -> None:
     )
 
 
-if mode == "Write a note":
+if mode == NEW:
     hcp_id = common.pick_hcp()
     if hcp_id is None:
         st.stop()
@@ -184,7 +243,7 @@ if mode == "Write a note":
             placeholder="What was discussed, any requests, what you promised. No patient names.",
         )
         go = st.form_submit_button(
-            "Save and get next steps", type="primary", icon=":material/bolt:", width="stretch"
+            "Add record", type="primary", icon=":material/add_circle:", width="stretch"
         )
     if go:
         if len(text.strip()) < 10:
@@ -222,12 +281,16 @@ if mode == "Write a note":
             "**Saved first:** your note goes into the CRM exactly as written. Then the AI runs: "
             "an independent safety check, your next steps with a separate safety result, and "
             "proposed tags (who said it, the topic, any access problem).",
+            "**You validate the call:** check how the AI read it, then **Confirm and submit** (or "
+            "say what is wrong). Your next steps appear after you confirm.",
             "**Private to you:** your next steps and your thumbs up/down are yours. Your manager "
             "never sees them; AI operations sees only totals across all reps.",
             "**Safety does not wait:** any flag is visible to drug safety at once. You still follow "
             "your company's process.",
-            "**Reviewed before it counts:** a Field data reviewer checks the tags (not your "
-            "name: they see the territory only) before the note reaches brand or field reports.",
+            "**Checked before it counts:** a confirmed record whose reading is certain counts in "
+            "brand and field reports at once; anything uncertain, any safety flag, anything you "
+            "flag, and 1 in 10 at random go to a Field data reviewer first (they see the "
+            "territory, not your name).",
             "Each statement keeps its speaker. Every quote is re-checked word for word; a result "
             "that fails is marked incomplete, never 'no action'.",
             "The note is dated on the demo day at the current clock time; Today shows it once it is before the 8:00 demo clock (else from the next demo day).",

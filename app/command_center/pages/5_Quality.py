@@ -283,8 +283,13 @@ with q[0]:
         st.caption("No ratings yet.")
 with q[1]:
     st.markdown("**Field data review: how often the AI's tags were right**")
-    d = rs["decisions"]
+    d = {k: v for k, v in rs["decisions"].items() if k != "auto_accept"}  # people only
     total = sum(d.values())
+    if rs["decisions"].get("auto_accept"):
+        st.caption(
+            f"{rs['decisions']['auto_accept']} record(s) were accepted without a person (A36) and "
+            "are not counted below; the random audit checks them."
+        )
     if total:
         st.metric("Approved without change", f"{d.get('approve', 0)} / {total}")
         if rs["corrected_fields"]:

@@ -22,6 +22,7 @@ existing loaders work unchanged.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import shutil
@@ -54,8 +55,10 @@ CREATE TABLE notes (
   note_id TEXT PRIMARY KEY, hcp_id TEXT, site_id TEXT, rep_id TEXT, speaker_role TEXT,
   occurred_at TEXT, available_at TEXT, channel TEXT, text TEXT,
   origin TEXT NOT NULL,            -- historical | live
-  review_status TEXT NOT NULL,     -- historical | pending | approved | corrected | rejected
-  created_at TEXT
+  review_status TEXT NOT NULL,     -- historical | awaiting_rep | pending | approved | corrected | rejected
+  created_at TEXT,
+  rep_confirmed_at TEXT,           -- the rep validated the call record (mentor, Dec 4)
+  review_reasons TEXT              -- JSON list: why a person must check it ([] = auto-accepted)
 );
 CREATE TABLE events (
   event_id TEXT PRIMARY KEY, hcp_id TEXT, site_id TEXT, originating_record_id TEXT,
@@ -110,11 +113,21 @@ def validated_dir(crm_dir: Path | None = None) -> Path:
 def connect(crm_dir: Path | None = None):
     con = sqlite3.connect(db_path(crm_dir), timeout=10)
     con.row_factory = sqlite3.Row
+    _migrate(con)
     try:
         yield con
         con.commit()
     finally:
         con.close()
+
+
+def _migrate(con) -> None:
+    """Add the Dec 4 columns to a demo database made before them (gitignored, so no reset)."""
+    cols = {r[1] for r in con.execute("PRAGMA table_info(notes)")}
+    if cols and "rep_confirmed_at" not in cols:
+        con.execute("ALTER TABLE notes ADD COLUMN rep_confirmed_at TEXT")
+        con.execute("ALTER TABLE notes ADD COLUMN review_reasons TEXT")
+        con.commit()
 
 
 def _read_csv(path: Path) -> list[dict]:
@@ -142,7 +155,7 @@ def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
             )
         for r in _read_csv(source_dir / "notes.csv"):
             con.execute(
-                "INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,'historical','historical',NULL)",
+                "INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,'historical','historical',NULL,NULL,NULL)",
                 tuple(r[c] for c in NOTE_COLS),
             )
         for r in _read_csv(source_dir / "followup_events.csv"):
@@ -235,7 +248,10 @@ def add_note(
     occurred_at: datetime,
     crm_dir: Path | None = None,
 ) -> str:
-    """Save a call note exactly as the rep wrote it. Returns the new note ID (LIVE-0001, ...)."""
+    """Save a call note exactly as the rep wrote it. Returns the new note ID (LIVE-0001, ...).
+
+    The record waits for the rep to confirm it (`confirm_note`) before it goes to review or
+    reports. Safety does not wait: a flag on the note is visible to drug safety at once."""
     text = text.strip()
     if len(text) < 10:
         raise ValueError("note is too short to save")
@@ -245,7 +261,7 @@ def add_note(
         note_id = f"LIVE-{n + 1:04d}"
         at = occurred_at.isoformat(timespec="seconds")
         con.execute(
-            "INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,'live','pending',?)",
+            "INSERT INTO notes VALUES (?,?,?,?,?,?,?,?,?,'live','awaiting_rep',?,NULL,NULL)",
             (note_id, hcp_id, site_id, rep_id, speaker_role, at, at, channel, text, _now()),
         )
         _bump(con)
@@ -435,12 +451,13 @@ def _territory(hcp_or_site: str, territories: dict[str, str] | None) -> str:
 def review_queue(
     territories: dict[str, str] | None = None, crm_dir: Path | None = None
 ) -> list[dict]:
-    """Live notes waiting for review, oldest first. No rep ID or name: territory only."""
+    """Live notes a person must check (routed by `review_reasons`), oldest first. No rep ID or
+    name: territory only. Notes the rep has not confirmed yet, and auto-accepted ones, are not here."""
     with connect(crm_dir) as con:
         rows = con.execute(
             "SELECT n.note_id, n.hcp_id, n.site_id, n.speaker_role, n.channel, n.occurred_at,"
-            " n.text, h.hcp_name, h.site_name, a.tags_json, a.tags_status, a.safety_result,"
-            " a.errors FROM notes n LEFT JOIN hcps h ON h.hcp_id = n.hcp_id"
+            " n.text, n.review_reasons, h.hcp_name, h.site_name, a.tags_json, a.tags_status,"
+            " a.safety_result, a.errors FROM notes n LEFT JOIN hcps h ON h.hcp_id = n.hcp_id"
             " LEFT JOIN ai_results a ON a.note_id = n.note_id"
             " WHERE n.origin = 'live' AND n.review_status = 'pending' ORDER BY n.created_at"
         ).fetchall()
@@ -448,9 +465,82 @@ def review_queue(
     for r in rows:
         d = dict(r)
         d["tags"] = json.loads(d.pop("tags_json")) if d.get("tags_json") else None
+        d["reasons"] = json.loads(d.pop("review_reasons") or "[]")
         d["territory"] = _territory(d["hcp_id"], territories)
         out.append(d)
     return out
+
+
+AUDIT_SHARE = 10  # A36: 1 in 10 otherwise-certain notes still goes to a person (random audit)
+FLAGS = ("potential_safety_information", "unclear_review_needed")
+
+
+def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> list[str]:
+    """A36 (mentor, Dec 4: nobody can read everything): why a person must check this record.
+
+    An empty list means the AI is fully certain by every rule below, so the tags are accepted
+    without a person. Deterministic rules, not a model's self-reported confidence."""
+    out: list[str] = []
+    if rep_problem:
+        out.append(f"the rep says something is wrong: {rep_problem}")
+    if result is None or result.get("status") != "complete":
+        out.append("the AI run was incomplete")
+    tags = (result or {}).get("tags_json")
+    if isinstance(tags, str):
+        tags = json.loads(tags) if tags else None
+    if not tags or (result or {}).get("tags_status") != "complete":
+        out.append("the AI could not produce valid tags")
+    safety = (result or {}).get("safety_result")
+    if safety is None or safety in FLAGS:
+        out.append("safety flag on this note (drug safety already has it)")
+    screen = (result or {}).get("screen_json")
+    rec = (result or {}).get("recommendation_json")
+    if isinstance(screen, str):
+        screen = json.loads(screen) if screen else None
+    if isinstance(rec, str):
+        rec = json.loads(rec) if rec else None
+    main = (((rec or {}).get("result") or {}).get("safety") or {}).get("result")
+    if screen and main and screen.get("result") and screen["result"] != main:
+        out.append("the two safety checks disagree")
+    if tags:
+        if tags.get("access_status_update"):
+            out.append("it changes an access status (moves Field leadership numbers)")
+        roles = {t.get("speaker_role") for t in tags.get("themes", [])}
+        if "unknown" in roles or (roles and roles != {note.get("speaker_role")}):
+            out.append("the AI's speaker differs from the rep's record")
+    if not out and int(hashlib.sha256(note["note_id"].encode()).hexdigest(), 16) % AUDIT_SHARE == 0:
+        out.append(f"random audit (1 in {AUDIT_SHARE})")
+    return out
+
+
+def confirm_note(note_id: str, *, rep_problem: str = "", crm_dir: Path | None = None) -> list[str]:
+    """The rep validates the call record (mentor, Dec 4). Then it is routed: to a person if any
+    `review_reasons` apply, otherwise accepted automatically. Returns the reasons."""
+    note = get_note(note_id, crm_dir)
+    if note is None or note["origin"] != "live":
+        raise KeyError(note_id)
+    if note["review_status"] != "awaiting_rep":
+        return json.loads(note["review_reasons"] or "[]")
+    reasons = review_reasons(note, ai_result(note_id, crm_dir), rep_problem.strip())
+    with connect(crm_dir) as con:
+        con.execute(
+            "UPDATE notes SET rep_confirmed_at = ?, review_reasons = ?, review_status = ?"
+            " WHERE note_id = ?",
+            (_now(), json.dumps(reasons), "pending" if reasons else "approved", note_id),
+        )
+        if not reasons:
+            row = con.execute(
+                "SELECT tags_json FROM ai_results WHERE note_id = ?", (note_id,)
+            ).fetchone()
+            con.execute(
+                "INSERT INTO reviews (note_id, reviewer, decision, before_json, after_json,"
+                " changed_fields, created_at) VALUES (?,?,?,?,?,?,?)",
+                (note_id, "auto (fully certain)", "auto_accept", row["tags_json"],
+                 row["tags_json"], "[]", _now()),
+            )  # fmt: skip
+        _bump(con)
+    export(crm_dir)
+    return reasons
 
 
 def review(
@@ -587,11 +677,14 @@ def review_summary(crm_dir: Path | None = None) -> dict:
         pending = con.execute(
             "SELECT COUNT(*) FROM notes WHERE origin='live' AND review_status='pending'"
         ).fetchone()[0]
+        awaiting_rep = con.execute(
+            "SELECT COUNT(*) FROM notes WHERE origin='live' AND review_status='awaiting_rep'"
+        ).fetchone()[0]
         historical = con.execute(
             "SELECT COUNT(*) FROM notes WHERE review_status='historical'"
         ).fetchone()[0]
     return {"decisions": dec, "corrected_fields": fields, "pending": pending,
-            "historical": historical}  # fmt: skip
+            "awaiting_rep": awaiting_rep, "historical": historical}  # fmt: skip
 
 
 def live_costs(crm_dir: Path | None = None) -> dict:
