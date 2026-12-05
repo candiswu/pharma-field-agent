@@ -23,6 +23,7 @@ from cc_data import (  # noqa: E402
     INSIGHTS_RUNS,
     OPEN_STATUSES,
     access_issues,
+    baseline_comparison,
     dollar_defaults,
     hcp_names,
     latest_case_runs,
@@ -47,6 +48,16 @@ def _pct(x: float) -> str:
     return f"{x:.1%}".replace(".0%", "%")
 
 
+def _cost(score_md: Path) -> dict:
+    """Per-case cost and median time, as the scorer reported them for the batch."""
+    import re
+
+    s = score_md.read_text(encoding="utf-8")
+    per = re.search(r"\$([0-9.]+) per case", s)
+    med = re.search(r"Model time per case \| median ([0-9.]+)s", s)
+    return {"per_case": float(per.group(1)), "median_s": float(med.group(1))}
+
+
 def build() -> str:
     d = dollar_defaults()
     ltv = d["lifetime_value"]
@@ -65,6 +76,7 @@ def build() -> str:
     rep = validate(DATA, ROOT / "data/pilot/context/ctx_v1", ROOT / "data/pilot/brand/brand_v3",
                    ROOT / "eval/answers")  # fmt: skip
     lv = ltv["inputs"]
+    cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
 
     rows = [
         ("Data", "Doctors (approved_v3)", f"{len(hcp_names())}", "data/pilot/approved_v3/hcps.csv"),
@@ -75,6 +87,9 @@ def build() -> str:
         ("Quality", "Safety recall, held-out (main agent OR second check)", f"{_pct(m['safety_recall_heldout'])} ({c['heldout_expected_flags']} of {c['heldout_expected_flags']})", gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety precision, held-out (system)", _pct(m["safety_precision_heldout"]), gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety recall, dev (system)", f"{_pct(m['safety_recall_dev'])} ({c['dev_expected_flags']} of {c['dev_expected_flags']})", gate["built_from"]["dev_screen"]),
+        *[("Quality", f"Keyword rules vs AI, {b['split']}: {b['check'].lower()}", b["cases"], f"runs/baseline/{b['baseline batch']}")
+          for b in baseline_comparison() if b["check"] in ("Passed every check", "Open items with right status (pre-call)")],
+        ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
         ("Safety", "Forwarded within 24 hours", f"{on_time} of {len(judged)}", "Overview (target: 24 h, A4)"),
         ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S012"),

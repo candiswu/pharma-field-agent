@@ -1,0 +1,92 @@
+{
+  "run_id": "H027-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-03-30T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_access_support",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "Keyword match: request_medical_follow_up",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v1)",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v1)",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_access_support\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H027-N03\", \"excerpt\": \"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI.\"}]}, {\"summary\": \"Keyword match: request_medical_follow_up\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H027-N03\", \"excerpt\": \"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_access_support\", \"handled_by\": \"access_reimbursement\", \"rationale\": \"keyword rule (baseline-rules-v1)\", \"evidence\": [{\"record_id\": \"H027-N03\", \"excerpt\": \"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI.\"}]}, {\"action_type\": \"request_medical_follow_up\", \"handled_by\": \"medical_information\", \"rationale\": \"keyword rule (baseline-rules-v1)\", \"evidence\": [{\"record_id\": \"H027-N03\", \"excerpt\": \"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N03",
+    "H027-N01",
+    "H027-N02",
+    "H027-E01"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0001
+}
