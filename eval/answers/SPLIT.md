@@ -40,5 +40,5 @@ run `gen-v5-1` (`data/pilot/generated/gen-v5-1/`), not yet approved.
 Claude before any agent run on these histories, checked and independently reviewed; decisions by Kira at the top of
 `REVIEW_DRAFTS_PILOT_V5_HELDOUT.md`. Status `draft`: Candis reviews next, then the held-out set is frozen with a new
 tag. The held-out runners check every answer file against a freeze tag (`scripts/eval_freeze.py`), so these cannot
-run before that. Dev runs on the 60 dev answers started 2026-12-03. H022-post-N02 and H022-pre-0501 are
-`ambiguous` (mentor question 24): reported, not scored.
+run before that. Dev runs on the 60 dev answers started 2026-12-03. H022-post-N02 and H022-pre-0501 were
+`ambiguous` until Dec 4; decided then (question 24, SPEC v1.16) and scored like the rest.

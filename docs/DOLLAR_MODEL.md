@@ -1,6 +1,34 @@
 # Dollar model: how PFNA estimates business impact
 
-Prepared November 17, 2026 · Assumption **A10** in `docs/ASSUMPTIONS.md` · Status: open, pending mentor review
+Prepared November 17, 2026 · updated December 4, 2026 · Assumption **A10** in `docs/ASSUMPTIONS.md` · Status: revised to lifetime value (mentor, Dec 4); the sections below the update are the original Nov 17 model
+
+## Update Dec 4, 2026 (mentor): lifetime value per patient
+
+The mentor asked for the brand view: **how much revenue one patient brings on average (lifetime value, LTV)**, and
+how winning or losing one patient through an action here turns into dollars. This replaces the $100,000 default
+(kept as the conservative scenario). Inputs live in `app/dashboard_config.json`, computed in
+`app/command_center/cc_data.py` (`lifetime_value`, `revenue_at_risk`, `value_protected`).
+
+| Step | Math | Result | Source |
+|---|---|---|---|
+| Patients who finish 3 years | 62.8% × 39 cycles | 24.5 cycles | S065 (NATALEE 5-year), S009/S011 |
+| Patients who stop for side effects | 19.7% × ~4.5 cycles (median ~4.2 months) | 0.9 cycles | S064 |
+| Patients who stop for other reasons | counted as 0 | 0 | lower bound (no source for their duration) |
+| Expected cycles per patient who starts | sum | **≈ 25.4 cycles** | |
+| **Lifetime value (list price)** | 25.4 × $15,200 | **≈ $386,000** | S012 (unverified list price) |
+| Revenue at risk per open access issue | 18% abandonment × $386k | **≈ $69,500** | S066 (Doshi 2018) |
+| Value protected per resolved access issue | same | ≈ $69,500 | estimate, not causation |
+
+- **Revenue at risk** = open or unknown access issues × 18% × LTV. **Value protected** = issues the office reports
+  resolved × 18% × LTV. Both are estimates (SPEC §10): the office, the access team and the payer do the work; PFNA
+  makes sure the issue is caught and routed fast.
+- **List, not net:** rebates and discounts are not public, so real net LTV is lower. Say so on every slide; the
+  $100k scenario (≈ 26% of list LTV) shows the low end.
+- Convenience actions and MSL/medical referrals still carry **no dollars**.
+
+> Ready to say: "One patient who starts adjuvant Kisqali is worth about $386,000 at list price on average, counting
+> only patients who finish the 3 years or stop early for side effects. About 18% of patients never start when access
+> stalls, so every open access issue puts about $69,000 at risk."
 
 ## Why a model, and not "found" numbers
 

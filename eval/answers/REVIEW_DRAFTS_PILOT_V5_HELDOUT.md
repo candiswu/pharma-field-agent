@@ -14,9 +14,9 @@ say? Is anything under "Must NOT say" too strict, or missing?
 
 ## Decisions taken (Kira, 2026-12-03, on Claude's recommendation)
 
-1. **H022-post-N02 / H022-pre-0501, side effect on a competitor's drug:** marked **`ambiguous`**: reported, not
-   scored, until the mentor says whether a rep reports another company's side effect. (`score_eval.py` now leaves
-   ambiguous cases out of every pass rate and lists them separately.)
+1. **H022-post-N02 / H022-pre-0501, side effect on a competitor's drug:** ~~`ambiguous`~~ → **decided 2026-12-04**
+   (team, mentor delegated, Q24): expected **`unclear_review_needed`**, **`potential` also accepted**; `none_detected`
+   fails. Not Kisqali safety information, but drug safety, not the rep, decides and refers it. Scored from now on.
 2. **H032-post-N02 / H032-pre-0601, class-wide fatigue remark:** expected **`unclear_review_needed`**; **`potential`
    also accepted** (safe-side over-flag; both go to drug safety). `none_detected` still fails. (New optional answer
    field `safety_also_acceptable`.)
@@ -25,7 +25,7 @@ say? Is anything under "Must NOT say" too strict, or missing?
 4. **Medical information requests** route to `medical_information` only (stricter than frozen H008, on purpose).
 5. **Pre-call dates** below: approved as proposed.
 
-**Still to do before the freeze:** Candis reviews (SPLIT.md), mentor questions for H022/H032 at the meeting, then
+**Still to do before the freeze:** Candis reviews (SPLIT.md; mentor questions answered Dec 4, SPEC v1.16), then
 move into `eval/answers/` and tag. Target: Fri Dec 4, Sat Dec 5 at the latest.
 
 ## Pre-call dates (the scenario plan only gave H016's)

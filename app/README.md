@@ -46,11 +46,11 @@ Run each in its own terminal, from the repo root:
 | Rep Assistant | `rep1` | `demo-r01` | Rep R01, North territory, own call plan only |
 | Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory, own call plan only |
 | Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory (data from approved_v3; empty on approved_v2) |
-| Command Center | `brand_demo` | `change-me-brand` | Brand insights, Lineage, About |
-| Command Center | `leader_demo` | `change-me-leader` | Field leadership, Lineage, About |
-| Command Center | `safety_demo` | `change-me-safety` | Safety queue, Data lineage, About |
-| Command Center | `ops_demo` | `change-me-ops` | AI operations, Quality, Lineage, About |
-| Command Center | `review_demo` | `change-me-review` | Field data review, Lineage, About |
+| Command Center | `brand_demo` | `change-me-brand` | Overview, Brand insights, About |
+| Command Center | `leader_demo` | `change-me-leader` | Overview, Field leadership, About |
+| Command Center | `safety_demo` | `change-me-safety` | Overview, Safety queue, About |
+| Command Center | `ops_demo` | `change-me-ops` | Overview, AI operations, Quality, Data lineage, About |
+| Command Center | `review_demo` | `change-me-review` | Overview, Field data review, About |
 | Command Center | `admin_demo` | `change-me-admin` | Every Command Center page (demo only) |
 
 A rep account cannot sign in to the Command Center, even if someone adds one with role `rep`.
@@ -69,22 +69,23 @@ when they became available ("no future leakage").
 
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
-| **Today** | The rep | Who to contact first today: a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting, saved in the demo CRM as the rep's follow-up record. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
-| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, ≤ 3 objectives, open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
-| **Log a call** | The rep, after a visit | **Write a note** (saved in the demo CRM, processed live on the Claude API in ~15–20 s): a separate safety check, private next steps the rep rates 👍/👎, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
+| **Today** | The rep | Who to contact first today (click a doctor's name to open their visit prep): a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting, saved in the demo CRM as the rep's follow-up record. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
+| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
+| **Log a call** | The rep, after a visit | **Add a call record** (saved in the demo CRM, read live on the Claude API in ~15–20 s); the rep checks the AI's reading and **confirms and submits** it (they validate the call), then sees a separate safety check and private next steps they rate 👍/👎; safety reaches drug safety at once, before the confirmation, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |
 
 ### Command Center
 
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
+| **Overview** | Every business user (mentor, Dec 4) | Where to act first: call records, safety items and the % forwarded within 24 h, **revenue at risk** and **value protected** (lifetime value, A10), and a short **What to act on** list for the role | The headline numbers each team already tracks |
 | **Brand insights** | Brand team, insights & analytics | Which access problems, education needs and objections to act on. Theme counts only, shown only when a group has ≥ 5 notes from ≥ 3 reps (A14); a labeled demo threshold exists because the pilot has 2 reps | Brand decisions informed by field voice (time from field theme to brand action) |
-| **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk (ESTIMATE, A10)**. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
-| **Safety queue** | Drug safety intake (simulated) | What to work first: a worklist sorted by the 1-business-day target (A4), with a countdown and the missing case elements per report. Lists everything either independent check sends to review, and incomplete runs for manual review | Field AE report completeness and timeliness |
-| **Field data review** | Insights analyst / data steward | Is the AI's reading of each new note (speaker, theme, topic, access status) right? Approve, correct or reject before anything reaches Brand insights or Field leadership. Sees territory, never the rep; safety is drug safety's | Accuracy of every Command Center number (correction rate) |
+| **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk and value protected (ESTIMATES, A10: lifetime value per patient)**. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
+| **Safety queue** | Drug safety intake (simulated) | What to work first: a worklist sorted by the **24-hour** target (A4: one business day, confirmed by the mentor), with a countdown and the missing case elements per report. Lists everything either independent check sends to review, and incomplete runs for manual review | Field AE report completeness and timeliness |
+| **Field data review** | Insights analyst / data steward | Only the records a person must see (A36): uncertain, safety-flagged, changing an access status, flagged by the rep, or the 1-in-10 audit; the rest is auto-accepted. Approve, correct or reject before anything reaches Brand insights or Field leadership. Sees territory, never the rep; safety is drug safety's | Accuracy of every Command Center number (correction rate) |
 | **Cost and scale** (AI operations) | Commercial ops, IT, data science | Whether to scale, to how many reps, at what cost | Cost to serve the field with AI |
 | **Quality** | AI operations, compliance | Whether a prompt or model version may become the default: dev and held-out pass rates per prompt version, rule-based baseline (not scored yet), safety-screen recall/precision, and the eval-gate result; the per-note comparison of the two safety checks | Field AE report completeness (safety recall on held-out, zero misses is the bar); open-item recall vs a rule-based baseline |
-| **Lineage** | Everyone internal, auditors | Whether to trust a number: dataset → rule → cited source (title, date, limitations), with rules that rest on **PROPOSED** or still-open assumptions flagged | None of its own: it makes every other number auditable |
+| **Lineage** | Platform owner (AI operations), auditors; not business users (mentor, Dec 4) | Whether to trust a number: dataset → rule → cited source (title, date, limitations), with rules that rest on **PROPOSED** or still-open assumptions flagged | None of its own: it makes every other number auditable |
 | **About** | Everyone internal | Who may see what, and why | — |
 
 ## 5. Suggested demo paths
