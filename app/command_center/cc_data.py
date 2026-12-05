@@ -4,7 +4,7 @@ Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
 - demo_crm/validated/              (Proposed SPEC v1.15: the demo CRM's validated layer = the golden
-                                   approved_v2 notes + live notes a reviewer approved; pfna.crm)
+                                   approved_v3 notes + live notes a reviewer approved; pfna.crm)
 - data/pilot/brand/brand_v3/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
 - data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GOLDEN = ROOT / "data/pilot/approved_v2"  # read only; the demo CRM is copied from it on reset
+GOLDEN = ROOT / "data/pilot/approved_v3"  # read only; the demo CRM is copied from it on reset
 
 from pfna import crm  # noqa: E402
 

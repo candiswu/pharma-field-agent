@@ -6,7 +6,7 @@ Backends:
 
 There is deliberately no `api` backend: this run must not spend API credits (docs/BUDGET.md).
 
-Reads ONLY an approved input set (default data/pilot/approved_v2), never eval/ or data/scenarios/.
+Reads ONLY an approved input set (default data/pilot/approved_v3), never eval/ or data/scenarios/.
 Writes runs/insights/<run_id>/:
   manifest.json       what ran (data, prompt, model, as-of date, territory mapping)
   extractions.jsonl   one record per note: status, themes, raw model output, errors, usage
@@ -52,7 +52,7 @@ from pfna.model_client import ModelResponse  # noqa: E402
 from pfna.retrieval import load_notes  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
-DEFAULT_DATA = ROOT / "data/pilot/approved_v2"
+DEFAULT_DATA = ROOT / "data/pilot/approved_v3"
 # Region mapping: the data spine's agreed territory alignment (ctx_v1), read as of --as-of, so the
 # Brand insights and Field leadership pages put every HCP in the same region. A CSV with
 # hcp_id,territory columns (e.g. Kira's older data/dashboard/territories.csv) still works.
