@@ -208,6 +208,38 @@ def test_access_status_comes_only_from_records():
     assert issue.status == "no_followup_logged"  # unknown, not "dropped" or "resolved"
 
 
+def _theme(note_id: str, topic: str) -> dict:
+    return {"note_id": note_id, "theme_type": "access_barrier", "topic": topic,
+            "mentions_earlier_request": False, "territory": "South"}  # fmt: skip
+
+
+def test_same_open_access_issue_is_counted_once():
+    # approved_v3 H019: one prior authorization; N03 and N04 talk about it again while it is open.
+    ins = {
+        "themes": [_theme(f"H019-N0{i}", "prior_authorization") for i in (1, 3, 4)],
+        "records": [],
+    }
+    (issue,) = cc_data.access_issues(ins)
+    assert issue.note_id == "H019-N01" and issue.also_raised_in == ["H019-N03", "H019-N04"]
+
+
+def test_different_access_topics_at_one_office_stay_separate():
+    # H005: out-of-pocket cost (N02) and support paperwork (N03); never assume the same patient.
+    ins = {"themes": [_theme("H005-N02", "patient_out_of_pocket_cost"),
+                      _theme("H005-N03", "support_program_paperwork")], "records": []}  # fmt: skip
+    assert [i.note_id for i in cc_data.access_issues(ins)] == ["H005-N02", "H005-N03"]
+
+
+def test_same_topic_after_resolution_is_a_new_issue():
+    # H035-N03 (physician) reports the coverage resolved; a later same-topic request is new.
+    rec = {"note_id": "H035-N03", "status": "complete",
+           "extraction": {"access_status_update": {"status": "resolved_per_office",
+                                                   "speaker_role": "physician"}}}  # fmt: skip
+    ins = {"themes": [_theme("H035-N01", "coverage_process"), _theme("H035-N04", "coverage_process")],
+           "records": [rec]}  # fmt: skip
+    assert [i.note_id for i in cc_data.access_issues(ins)] == ["H035-N01", "H035-N04"]
+
+
 # ---- isolation and app smoke ----
 
 

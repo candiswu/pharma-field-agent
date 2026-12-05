@@ -34,6 +34,7 @@ The team is learning agent development — explain unfamiliar concepts briefly a
   leadership, safety queue, AI ops). Never put the two in one app (professor, Nov 2026). Dollar view required (A10).
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
 - Data check (run after any data change): `python scripts/validate_data.py` (0 errors required; warnings explained in the output)
+- Numbers for slides/Q&A: `python scripts/numbers_sheet.py` → `docs/NUMBERS.md` (same code as the apps; re-run after any data or run change)
 - Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v3 --stage build` (current set; `--backend claude-code` re-extracts anchors) · rules in `config/brand_rules.yaml`, research in `research/brand_data/`
 - Paid API scripts live in `scripts/` and always require approval. `--backend api` is budget-controlled (docs/BUDGET.md):
   estimate first with `python scripts/budget.py estimate ...`, check `python scripts/budget.py status`; never raise limits in
