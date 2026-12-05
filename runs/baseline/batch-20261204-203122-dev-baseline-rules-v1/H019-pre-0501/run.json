@@ -1,0 +1,101 @@
+{
+  "run_id": "H019-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H019",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "4 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H019-N04",
+        "excerpt": "Called Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H019-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through."
+          },
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ruiz's office regarding a patient's prior authorization that the plan sent back for more documentation."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H019-N02",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H019-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She mentioned the prior authorization for her patient."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H019-N04",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"4 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H019-N04\", \"excerpt\": \"Called Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H019-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H019-N01\", \"excerpt\": \"She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through.\"}, {\"record_id\": \"H019-E01\", \"excerpt\": \"Submitted an introduction to the access contact for Dr. Ruiz's office regarding a patient's prior authorization that the plan sent back for more documentation.\"}]}, {\"description\": \"request access support raised in H019-N02\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H019-N02\", \"excerpt\": \"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]}, {\"description\": \"request access support raised in H019-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H019-N03\", \"excerpt\": \"She mentioned the prior authorization for her patient.\"}]}, {\"description\": \"request access support raised in H019-N04\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H019-N04\", \"excerpt\": \"She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N01",
+    "H019-N02",
+    "H019-N03",
+    "H019-N04",
+    "H019-E01"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}

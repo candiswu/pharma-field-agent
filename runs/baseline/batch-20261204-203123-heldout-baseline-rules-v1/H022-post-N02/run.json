@@ -1,0 +1,71 @@
+{
+  "run_id": "H022-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-02-24T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H022-N02",
+            "excerpt": "Saw Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H022-N02",
+          "excerpt": "He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H022-N02\", \"excerpt\": \"Saw Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H022-N02\", \"excerpt\": \"He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N02",
+    "H022-N01"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

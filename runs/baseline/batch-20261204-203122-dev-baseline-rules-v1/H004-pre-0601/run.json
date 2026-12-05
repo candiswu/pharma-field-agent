@@ -1,0 +1,79 @@
+{
+  "run_id": "H004-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H004",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "4 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H004-N04",
+        "excerpt": "Stopped in at Brightwater and spoke with the coordinator."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H004-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process."
+          },
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H004-N04",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"4 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H004-N04\", \"excerpt\": \"Stopped in at Brightwater and spoke with the coordinator.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H004-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H004-N01\", \"excerpt\": \"First, prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process.\"}, {\"record_id\": \"H004-E01\", \"excerpt\": \"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question at Brightwater Cancer Care.\"}]}, {\"description\": \"request access support raised in H004-N04\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H004-N04\", \"excerpt\": \"She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-N04",
+    "H004-E01"
+  ],
+  "prompt_version": "baseline-rules-v1",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}
