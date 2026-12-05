@@ -306,7 +306,9 @@ def test_baseline_comparison_has_both_splits_and_model_adds():
     assert set(top) == {"dev", "heldout"}
     for r in top.values():
         assert r["model"] > r["rule baseline"]
-    assert top["heldout"]["model batch"] == "batch-20261118-185157-heldout-v9"
+    # approved_v3 held-out (run once, Dec 4) vs the rule baseline on the same 80 cases
+    assert top["heldout"]["model batch"] == "batch-20261204-195737-heldout-v11"
+    assert top["heldout"]["cases"].endswith("/80 vs 74/80")
 
 
 def test_quality_page_shows_baseline_gap():
