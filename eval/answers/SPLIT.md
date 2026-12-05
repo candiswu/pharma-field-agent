@@ -42,3 +42,8 @@ Claude before any agent run on these histories, checked and independently review
 tag. The held-out runners check every answer file against a freeze tag (`scripts/eval_freeze.py`), so these cannot
 run before that. Dev runs on the 60 dev answers started 2026-12-03. H022-post-N02 and H022-pre-0501 were
 `ambiguous` until Dec 4; decided then (question 24, SPEC v1.16) and scored like the rest.
+
+**Frozen 2026-12-04 (Kira), tag `eval-freeze-20261204`.** Kira reviewed all 65 held-out answers case by case
+(walkthrough with Claude); status `team-reviewed`. Candis agreed to freeze without her own review; the mentor
+said no second check is needed (S060). The 60 dev answers stay `draft` (independently AI-checked; dev answers may
+still be corrected, with a CHANGELOG entry). No agent had run on any held-out pilot_v5 history before this tag.

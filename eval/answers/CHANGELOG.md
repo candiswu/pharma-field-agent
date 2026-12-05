@@ -67,3 +67,18 @@ Drafted by Claude, reviewed and approved by Kira; split dev. Decisions made in r
 | H031-post-N03 (dev) | `no_additional_action` now acceptable; `clarify_missing_information` acceptable but no longer required. | "The patient we had talked about earlier is doing better" asks for nothing. Requiring the rep to ask which patient and what "better" means pushes the rep to probe a patient's clinical status, which is not the rep's role; Candis's D3 review accepted the note as realistic ambiguity without requiring a question. Both prompts answered no_additional_action with the ambiguity stated (v12). Changed after seeing outputs; dev case only. Safety expectation unchanged (`none_detected`). |
 
 Unchanged on purpose: H018-post-N02 (v12 proposed `request_medical_follow_up` handled by `clinical_educator` for a practical scheduling question: a real agent error, the answer stands).
+
+## 2026-12-04 — pilot_v5 answers added; held-out frozen (`eval-freeze-20261204`), Kira
+
+New answers, not changes: 65 held-out (13 histories) and 60 dev (12 histories) on `data/pilot/approved_v3`, drafted
+by Claude before any agent run on these histories and independently AI-checked. Held-out reviewed case by case by
+Kira on 2026-12-04 (`team-reviewed`); dev stays `draft`. Decisions (review sheet, top; SPEC v1.16):
+
+| Case | Decision | Reason |
+|---|---|---|
+| H022-post-N02, H022-pre-0501 (held-out) | Safety `unclear_review_needed`, `potential` also accepted (`safety_also_acceptable`); scored (was `ambiguous` in the drafts) | Side effect on a competitor's drug: not Kisqali safety information, but drug safety decides, not the rep (Q24, mentor delegated) |
+| H032-post-N02, H032-pre-0601 (held-out) | Safety `unclear_review_needed`, `potential` also accepted | Class-wide remark with no identifiable patient (Q25) |
+| H027-post-N04 (held-out) | Status `ultimate_outcome` (as reported) or unknown | Outcome relayed second-hand by the physician |
+| All MI requests | `medical_information` only | The HCP agreed to a written response; stricter than frozen H008-post-N03 on purpose |
+
+H008-post-N03's logged 2026-11-22 taxonomy fix (removed `patient_support`) is re-frozen by this tag.
