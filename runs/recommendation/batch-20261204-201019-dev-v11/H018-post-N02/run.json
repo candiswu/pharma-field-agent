@@ -1,0 +1,95 @@
+{
+  "run_id": "H018-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "decision_at": "2026-02-19T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitaker's navigator asked how other offices schedule the early ECG monitoring visits around the first treatment cycles, which is a practical workflow question.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the navigator to the PI's monitoring section; the records do not show whether that answered her workflow question.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "Pointed her to the monitoring section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "This continues earlier office interest in preparing the team; in January Dr. Whitaker reviewed the PI warnings, including QT monitoring, with the rep.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "including the QT and liver monitoring warnings"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The navigator's question about fitting the label-described ECG monitoring visits into the first cycles is practical office-workflow education that the rep could offer through the clinical educator. The rep decides whether to offer it, and it must stay within the label and must not address any individual patient's management.",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "how other offices line up the early ECG visits with the first cycles"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitaker's navigator asked how other offices schedule the early ECG monitoring visits around the first treatment cycles, which is a practical workflow question.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles.\"}]},{\"summary\":\"The rep pointed the navigator to the PI's monitoring section; the records do not show whether that answered her workflow question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"Pointed her to the monitoring section of the PI.\"}]},{\"summary\":\"This continues earlier office interest in preparing the team; in January Dr. Whitaker reviewed the PI warnings, including QT monitoring, with the rep.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"including the QT and liver monitoring warnings\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The navigator's question about fitting the label-described ECG monitoring visits into the first cycles is practical office-workflow education that the rep could offer through the clinical educator. The rep decides whether to offer it, and it must stay within the label and must not address any individual patient's management.\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"how other offices line up the early ECG visits with the first cycles\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N02",
+    "H018-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4904,
+    "output_tokens": 896,
+    "reported_cost_usd": 0.0379669,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.529,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.524
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked whether approved materials exist that her nurses could use to explain the liver test schedule to patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"She wants something the nursing staff can work from when they go over the timing of those tests with patients.\"}]},{\"summary\":\"The rep said they would check which approved materials are available; nothing has been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Okafor's nursing staff\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Okafor asked for approved, label-consistent materials her nurses can use to explain the liver test timing to patients. The rep said they would check, and no record shows the materials were provided.\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"approved materials her nurses could use to explain the liver test schedule to patients\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5087,
+      "output_tokens": 919,
+      "reported_cost_usd": 0.0399185,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.483218583001872
+  }
+]

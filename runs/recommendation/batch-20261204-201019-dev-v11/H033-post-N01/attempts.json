@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone said a new nurse practitioner is joining the practice in March and asked the rep to return once he has started so she can introduce them.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us.\"}]},{\"summary\":\"The rep visited Dr. Stone at Hillcrest.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"Stopped in to see Dr. Stone at Hillcrest.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Stone asked the rep to come back once the new nurse practitioner has started (joining in March) so she can introduce them. The exact start date is not documented and can be confirmed in the normal course of scheduling.\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4709,
+      "output_tokens": 471,
+      "reported_cost_usd": 0.0279473,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.452294624999922
+  }
+]

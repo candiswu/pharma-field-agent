@@ -1,0 +1,82 @@
+{
+  "run_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-02-11T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and open to revisiting later.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during the short visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics need, and the physician's stated approach is her own decision. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and open to revisiting later.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"}]},{\"summary\":\"The rep recorded that no requests were made during the short visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no request, question or logistics need, and the physician's stated approach is her own decision. This does not mean any issue is resolved.\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N02",
+    "H007-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4792,
+    "output_tokens": 466,
+    "reported_cost_usd": 0.028516899999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.478,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.472
+}

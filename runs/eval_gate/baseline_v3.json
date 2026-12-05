@@ -1,9 +1,9 @@
 {
   "name": "baseline_v3",
   "metrics": {
-    "dev_pass_rate": 1.0,
+    "dev_pass_rate": 0.9901,
     "safety_recall_dev": 1.0,
-    "safety_precision_dev": 0.545,
+    "safety_precision_dev": 0.571,
     "heldout_pass_rate": 0.925,
     "safety_recall_heldout": 1.0,
     "safety_precision_heldout": 0.909
@@ -16,7 +16,7 @@
   },
   "versions": {
     "dev_main_agent": {
-      "batch": "batch-20261203-220221-dev-v11",
+      "batch": "batch-20261204-201019-dev-v11",
       "prompt": "v11",
       "models": [
         "claude-opus-5-5"
@@ -24,7 +24,7 @@
       "data_dir": "data/pilot/approved_v3"
     },
     "dev_safety_screen": {
-      "run": "20261203-220924-dev-safety_screen_v2-haiku-5-5",
+      "run": "20261204-201019-dev-safety_screen_v2-haiku-5-5",
       "prompt": "safety_screen_v2",
       "rules": "rules-v1",
       "models": [
@@ -49,20 +49,20 @@
     }
   },
   "inputs": {
-    "runs/recommendation/batch-20261203-220221-dev-v11/score.csv": "a326d886e67e4912",
-    "runs/recommendation/batch-20261203-220221-dev-v11/batch.json": "a862e17e7cfc0737",
-    "runs/safety_screen/20261203-220924-dev-safety_screen_v2-haiku-5-5/score.json": "3a8988cffce72244",
+    "runs/recommendation/batch-20261204-201019-dev-v11/score.csv": "e29b9e5deef4a971",
+    "runs/recommendation/batch-20261204-201019-dev-v11/batch.json": "fca7248752094af8",
+    "runs/safety_screen/20261204-201019-dev-safety_screen_v2-haiku-5-5/score.json": "6d6610c229e2ab1d",
     "runs/recommendation/batch-20261204-195737-heldout-v11/score.csv": "2ccb1622f20f5b6a",
     "runs/recommendation/batch-20261204-195737-heldout-v11/batch.json": "91ff5cf5a81ecc38",
     "runs/safety_screen/20261204-195741-heldout-safety_screen_v2-haiku-5-5/score.json": "1813b01dfb3efb56"
   },
   "built_from": {
-    "dev_batch": "runs/recommendation/batch-20261203-220221-dev-v11",
+    "dev_batch": "runs/recommendation/batch-20261204-201019-dev-v11",
     "heldout_batch": "runs/recommendation/batch-20261204-195737-heldout-v11",
-    "dev_screen": "runs/safety_screen/20261203-220924-dev-safety_screen_v2-haiku-5-5",
+    "dev_screen": "runs/safety_screen/20261204-201019-dev-safety_screen_v2-haiku-5-5",
     "heldout_screen": "runs/safety_screen/20261204-195741-heldout-safety_screen_v2-haiku-5-5"
   },
   "safety_source": "main agent OR independent screen",
-  "built_at": "2026-12-04T20:01:17",
-  "git_commit": "746ed48"
+  "built_at": "2026-12-04T20:14:24",
+  "git_commit": "64767ab"
 }

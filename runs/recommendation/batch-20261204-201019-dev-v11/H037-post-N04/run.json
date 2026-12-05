@@ -1,0 +1,76 @@
+{
+  "run_id": "H037-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H037",
+  "decision_at": "2026-05-19T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep had a brief general conversation with Dr. Reyes at Seaside Cancer Specialists and no request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H037-N04",
+            "excerpt": "General conversation for a few minutes before she headed back to clinic. Nothing requested."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item; older items (medical information request and access introduction) are covered by the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H037-N04",
+            "excerpt": "Nothing requested."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep had a brief general conversation with Dr. Reyes at Seaside Cancer Specialists and no request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H037-N04\",\"excerpt\":\"General conversation for a few minutes before she headed back to clinic. Nothing requested.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note raises no request, question or logistics item; older items (medical information request and access introduction) are covered by the pre-call brief.\",\"evidence\":[{\"record_id\":\"H037-N04\",\"excerpt\":\"Nothing requested.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H037-N04",
+    "H037-N01",
+    "H037-N02",
+    "H037-N03",
+    "H037-E01",
+    "H037-E02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5236,
+    "output_tokens": 328,
+    "reported_cost_usd": 0.0293896,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.771,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.765
+}

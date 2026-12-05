@@ -1,0 +1,91 @@
+{
+  "run_id": "H039-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "decision_at": "2026-02-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that the access contact has reached her about the specialty pharmacy hold, so contact has been made, but the hold's resolution and the coverage outcome are not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "She said the access contact reached her about the pharmacy hold."
+          },
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold"
+          }
+        ]
+      },
+      {
+        "summary": "The rep followed up by phone with Dr. Benson's coordinator about the earlier access request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "Followed up by phone with Dr. Benson's coordinator."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The access introduction was already submitted and the access contact has reached the coordinator, and the current note raises no new request. Starting another access request would duplicate assistance already underway; this does not mean the pharmacy hold is resolved.",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "the access contact reached her about the pharmacy hold"
+          },
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the access contact has reached her about the specialty pharmacy hold, so contact has been made, but the hold's resolution and the coverage outcome are not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"}]},{\"summary\":\"The rep followed up by phone with Dr. Benson's coordinator about the earlier access request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"Followed up by phone with Dr. Benson's coordinator.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The access introduction was already submitted and the access contact has reached the coordinator, and the current note raises no new request. Starting another access request would duplicate assistance already underway; this does not mean the pharmacy hold is resolved.\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"the access contact reached her about the pharmacy hold\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N02",
+    "H039-N01",
+    "H039-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4903,
+    "output_tokens": 709,
+    "reported_cost_usd": 0.034280200000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.367,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.363
+}

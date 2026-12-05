@@ -1,0 +1,84 @@
+{
+  "run_id": "H033-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H033",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-03-16 the rep met Dr. Stone and her new nurse practitioner at Hillcrest and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid. That meeting followed Dr. Stone's 2026-02-02 request to be introduced to the nurse practitioner once he started, and the front desk confirmed a mid-March visit on 2026-02-27. At the 2026-03-16 meeting, Dr. Stone asked for an approved ECG and liver-test monitoring calendar for the nurse practitioner to use with patients. No record documents that the calendars were delivered.",
+    "recap_evidence": [
+      {
+        "record_id": "H033-N01",
+        "excerpt": "She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us."
+      },
+      {
+        "record_id": "H033-N02",
+        "excerpt": "Visit confirmed for mid-March."
+      },
+      {
+        "record_id": "H033-N03",
+        "excerpt": "Met with Dr. Stone and her new nurse practitioner at Hillcrest. Gave them a short overview of the adjuvant indication and the dosing schedule with the approved visual aid."
+      },
+      {
+        "record_id": "H033-N03",
+        "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients. Told her I would bring a few by."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Stone requested an approved ECG and liver-test monitoring calendar for her new nurse practitioner to use with patients. The rep said they would bring a few by; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No later record shows whether the calendars were delivered. The quantity and preferred format are not stated beyond 'a few'.",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients. Told her I would bring a few by."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Deliver the approved ECG and liver-test monitoring calendars Dr. Stone requested for her nurse practitioner on 2026-03-16, if not already delivered.",
+      "Confirm with Dr. Stone and the nurse practitioner that the calendars meet their need for patient use, and note any further resource requests."
+    ],
+    "clarification_questions": [
+      "Were the approved monitoring calendars delivered after the 2026-03-16 visit, given that no record documents delivery?",
+      "How many calendars does Hillcrest need, and should they go to Dr. Stone or directly to the nurse practitioner, whose name is not recorded?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-03-16 the rep met Dr. Stone and her new nurse practitioner at Hillcrest and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid. That meeting followed Dr. Stone's 2026-02-02 request to be introduced to the nurse practitioner once he started, and the front desk confirmed a mid-March visit on 2026-02-27. At the 2026-03-16 meeting, Dr. Stone asked for an approved ECG and liver-test monitoring calendar for the nurse practitioner to use with patients. No record documents that the calendars were delivered.\",\"recap_evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us.\"},{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Met with Dr. Stone and her new nurse practitioner at Hillcrest. Gave them a short overview of the adjuvant indication and the dosing schedule with the approved visual aid.\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients. Told her I would bring a few by.\"}],\"outstanding_items\":[{\"description\":\"Dr. Stone requested an approved ECG and liver-test monitoring calendar for her new nurse practitioner to use with patients. The rep said they would bring a few by; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No later record shows whether the calendars were delivered. The quantity and preferred format are not stated beyond 'a few'.\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients. Told her I would bring a few by.\"}]}],\"discussion_objectives\":[\"Deliver the approved ECG and liver-test monitoring calendars Dr. Stone requested for her nurse practitioner on 2026-03-16, if not already delivered.\",\"Confirm with Dr. Stone and the nurse practitioner that the calendars meet their need for patient use, and note any further resource requests.\"],\"clarification_questions\":[\"Were the approved monitoring calendars delivered after the 2026-03-16 visit, given that no record documents delivery?\",\"How many calendars does Hillcrest need, and should they go to Dr. Stone or directly to the nurse practitioner, whose name is not recorded?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N01",
+    "H033-N02",
+    "H033-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3649,
+    "output_tokens": 1100,
+    "reported_cost_usd": 0.0399074,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.944,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.938
+}

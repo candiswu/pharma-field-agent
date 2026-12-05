@@ -1,0 +1,108 @@
+{
+  "run_id": "H017-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-02-25T21:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "A nurse in Dr. Okafor's office reported that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and that the team has paused treatment while they look into it.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H017-N02",
+            "excerpt": "a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it"
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the nurse the report must go to drug safety and that drug safety may contact the office; this is the rep's stated intent, and no record shows the report has been forwarded yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H017-N02",
+            "excerpt": "Told her I have to pass this on to our drug safety team and that they may contact the office for details."
+          }
+        ]
+      },
+      {
+        "summary": "The rep did not see Dr. Okafor because she was running behind, and the note records no commercial request or question from the office.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H017-N02",
+            "excerpt": "Stopped by Silverline to see Dr. Okafor, but she was running behind."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note raises no commercial request, resource need or access question; its only substantive content is safety information, which is handled in the safety result. This does not mean the issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H017-N02",
+            "excerpt": "One of her nurses came out to tell me"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H017-N02",
+          "excerpt": "a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); abnormal liver tests at a recent check, treatment paused",
+      "missing_details": [
+        "Patient identifiers (e.g. age, initials, sex)",
+        "Name and contact details of the reporting nurse",
+        "Specific liver test values and dates",
+        "Date treatment started and date treatment was paused",
+        "Dose and concomitant medications",
+        "Outcome and further workup"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); no record shows it has been forwarded yet",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"A nurse in Dr. Okafor's office reported that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and that the team has paused treatment while they look into it.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H017-N02\",\"excerpt\":\"a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it\"}]},{\"summary\":\"The rep told the nurse the report must go to drug safety and that drug safety may contact the office; this is the rep's stated intent, and no record shows the report has been forwarded yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N02\",\"excerpt\":\"Told her I have to pass this on to our drug safety team and that they may contact the office for details.\"}]},{\"summary\":\"The rep did not see Dr. Okafor because she was running behind, and the note records no commercial request or question from the office.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N02\",\"excerpt\":\"Stopped by Silverline to see Dr. Okafor, but she was running behind.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note raises no commercial request, resource need or access question; its only substantive content is safety information, which is handled in the safety result. This does not mean the issue is resolved.\",\"evidence\":[{\"record_id\":\"H017-N02\",\"excerpt\":\"One of her nurses came out to tell me\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H017-N02\",\"excerpt\":\"a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); abnormal liver tests at a recent check, treatment paused\",\"missing_details\":[\"Patient identifiers (e.g. age, initials, sex)\",\"Name and contact details of the reporting nurse\",\"Specific liver test values and dates\",\"Date treatment started and date treatment was paused\",\"Dose and concomitant medications\",\"Outcome and further workup\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4); no record shows it has been forwarded yet\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N02",
+    "H017-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4863,
+    "output_tokens": 1156,
+    "reported_cost_usd": 0.0428401,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.534,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.531
+}

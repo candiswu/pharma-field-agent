@@ -1,0 +1,85 @@
+{
+  "run_id": "H015-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H015",
+  "decision_at": "2026-01-13T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Desai asked which patients were enrolled in NATALEE and how long treatment lasted.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H015-N01",
+            "excerpt": "She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the clinical studies section of the prescribing information and offered to walk through it on the next visit; the records do not show whether she accepted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H015-N01",
+            "excerpt": "Pointed her to the clinical studies section of the prescribing information"
+          },
+          {
+            "record_id": "H015-N01",
+            "excerpt": "Offered to walk through it with her on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The rep offered to walk through the PI clinical studies section with Dr. Desai at the next visit, so this belongs on the next-call plan. If she asks for more than the PI describes, route that question to medical information instead of answering it in the field.",
+        "evidence": [
+          {
+            "record_id": "H015-N01",
+            "excerpt": "Offered to walk through it with her on my next visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Desai asked which patients were enrolled in NATALEE and how long treatment lasted.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted.\"}]},{\"summary\":\"The rep pointed her to the clinical studies section of the prescribing information and offered to walk through it on the next visit; the records do not show whether she accepted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"Pointed her to the clinical studies section of the prescribing information\"},{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep offered to walk through the PI clinical studies section with Dr. Desai at the next visit, so this belongs on the next-call plan. If she asks for more than the PI describes, route that question to medical information instead of answering it in the field.\",\"evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H015-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4778,
+    "output_tokens": 768,
+    "reported_cost_usd": 0.0344388,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.757,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.752
+}

@@ -1,0 +1,74 @@
+{
+  "note_id": "H012-N01",
+  "hcp_id": "H012",
+  "speaker_role": "coordinator",
+  "available_at": "2026-01-15T17:00:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.",
+      "Feld paused treatment."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "liver_abnormal: 'liver tests come back high'; dose_change: 'paused treatment'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL hepatobiliary toxicity",
+        "matched": "liver tests come back high",
+        "excerpt": "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "paused treatment",
+        "excerpt": "Feld paused treatment.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Toward the end of the call she mentioned that another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "Reports an abnormal liver test result in a patient on adjuvant Kisqali that led to treatment being paused, which is a potential adverse event requiring drug-safety review.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"Toward the end of the call she mentioned that another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"adverse_event\"], \"reason\": \"Reports an abnormal liver test result in a patient on adjuvant Kisqali that led to treatment being paused, which is a potential adverse event requiring drug-safety review.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2172,
+      "output_tokens": 179,
+      "reported_cost_usd": 0.00031906999999999997
+    },
+    "latency_s": 1.88,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

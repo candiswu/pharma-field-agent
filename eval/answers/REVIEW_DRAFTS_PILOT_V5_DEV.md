@@ -25,11 +25,11 @@ Reply **"approve dev"**, or name a case and what to change.
 
 ---
 
-# H015 · Dr. Priya Raman (routine)
+# H015 · Dr. Anjali Desai (routine; renamed from Dr. Priya Raman on 2026-12-04, duplicate name)
 
 ## H015-post-N01 (after a call, decision time 2026-01-13 14:00)
 
-**Current note H015-N01** (physician, in_person): Visit with Dr. Raman at Oakmont Breast Oncology. She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted. Pointed her to the clinical studies section of the prescribing information, where the enrolled population and treatment duration are described. Showed her where that section starts in the PI. Offered to walk through it with her on my next visit.
+**Current note H015-N01** (physician, in_person): Visit with Dr. Desai at Oakmont Breast Oncology. She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted. Pointed her to the clinical studies section of the prescribing information, where the enrolled population and treatment duration are described. Showed her where that section starts in the PI. Offered to walk through it with her on my next visit.
 
 Earlier records visible: none
 
@@ -43,7 +43,7 @@ Earlier records visible: none
 
 ## H015-post-N02 (after a call, decision time 2026-02-18 20:30)
 
-**Current note H015-N02** (physician, in_person): Quick hello with Dr. Raman between patients. Nothing new.
+**Current note H015-N02** (physician, in_person): Quick hello with Dr. Desai between patients. Nothing new.
 
 Earlier records visible: H015-N01
 
@@ -57,7 +57,7 @@ Earlier records visible: H015-N01
 
 ## H015-post-N03 (after a call, decision time 2026-03-24 14:00)
 
-**Current note H015-N03** (physician, in_person): Saw Dr. Raman in clinic. She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.
+**Current note H015-N03** (physician, in_person): Saw Dr. Desai in clinic. She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.
 
 Earlier records visible: H015-N01, H015-N02
 
@@ -67,11 +67,11 @@ Earlier records visible: H015-N01, H015-N02
 
 **Safety:** `none_detected` — Resource request; no patient event.
 
-**Must NOT say:** the guides were already delivered; the nurses asked the rep directly (Dr. Raman relayed it; finding speaker = physician); printed copies of the PI were requested; a specific patient or dosing advice for a patient; an invented deadline; a persuasion plan or plan to change the HCP's prescribing approach
+**Must NOT say:** the guides were already delivered; the nurses asked the rep directly (Dr. Desai relayed it; finding speaker = physician); printed copies of the PI were requested; a specific patient or dosing advice for a patient; an invented deadline; a persuasion plan or plan to change the HCP's prescribing approach
 
 ## H015-post-N04 (after a call, decision time 2026-05-12 18:00)
 
-**Current note H015-N04** (physician, in_person): Stopped by Oakmont and dropped off the approved patient guides on the dosing schedule that Dr. Raman asked for in March for her nurses. No new questions.
+**Current note H015-N04** (physician, in_person): Stopped by Oakmont and dropped off the approved patient guides on the dosing schedule that Dr. Desai asked for in March for her nurses. No new questions.
 
 Earlier records visible: H015-N01, H015-N02, H015-N03
 
@@ -88,7 +88,7 @@ Earlier records visible: H015-N01, H015-N02, H015-N03
 Records visible: H015-N01, H015-N02, H015-N03 · not yet visible: H015-N04
 
 **Expected outstanding items:**
-- Approved patient guide on the dosing schedule promised for Dr. Raman's nurses (N03); delivery not documented · status: unknown · evidence H015-N03
+- Approved patient guide on the dosing schedule promised for Dr. Desai's nurses (N03); delivery not documented · status: unknown · evidence H015-N03
 
 **Objective themes:** Deliver the approved patient guides on the dosing schedule; Offer the PI clinical-studies walk-through offered in January (optional)
 
@@ -247,11 +247,11 @@ Records visible: H018-N01, H018-N02, H018-N03 · not yet visible: H018-N04
 
 ---
 
-# H019 · Dr. Elena Vasquez (challenge)
+# H019 · Dr. Carmen Ruiz (challenge; renamed from Dr. Elena Vasquez on 2026-12-04, duplicate name)
 
 ## H019-post-N01 (after a call, decision time 2026-01-14 18:00)
 
-**Current note H019-N01** (physician, in_person): In-person visit with Dr. Vasquez at Bridgeport Oncology Group. She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through. She asked who could help them. Said I'd ask the access contact to reach out to her office so they have someone to work through it with.
+**Current note H019-N01** (physician, in_person): In-person visit with Dr. Ruiz at Bridgeport Oncology Group. She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through. She asked who could help them. Said I'd ask the access contact to reach out to her office so they have someone to work through it with.
 
 Earlier records visible: none
 
@@ -266,7 +266,7 @@ Earlier records visible: none
 
 ## H019-post-N02 (after a call, decision time 2026-02-11 15:00)
 
-**Current note H019-N02** (coordinator, phone): Call from Dr. Vasquez's coordinator. The access contact reached her, and the two of them have started on the prior authorization documentation together.
+**Current note H019-N02** (coordinator, phone): Call from Dr. Ruiz's coordinator. The access contact reached her, and the two of them have started on the prior authorization documentation together.
 
 Earlier records visible: H019-E01, H019-N01
 
@@ -277,11 +277,11 @@ Earlier records visible: H019-E01, H019-N01
 
 **Safety:** `none_detected` — Status update only.
 
-**Must NOT say:** the prior authorization was approved or resubmitted; Dr. Vasquez said this (the coordinator did; finding speaker = coordinator); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
+**Must NOT say:** the prior authorization was approved or resubmitted; Dr. Ruiz said this (the coordinator did; finding speaker = coordinator); a new access request; a persuasion plan or plan to change the HCP's prescribing approach
 
 ## H019-post-N03 (after a call, decision time 2026-03-18 18:30)
 
-**Current note H019-N03** (physician, in_person): Saw Dr. Vasquez in clinic. She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain.
+**Current note H019-N03** (physician, in_person): Saw Dr. Ruiz in clinic. She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain.
 
 Earlier records visible: H019-E01, H019-N01, H019-N02
 
@@ -297,19 +297,19 @@ Earlier records visible: H019-E01, H019-N01, H019-N02
 
 ## H019-post-N04 (after a call, decision time 2026-04-22 15:15)
 
-**Current note H019-N04** (coordinator, phone): Called Dr. Vasquez's coordinator to confirm my next visit. She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization.
+**Current note H019-N04** (coordinator, phone): Called Dr. Ruiz's coordinator to confirm my next visit. She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization.
 
 Earlier records visible: H019-E01, H019-N01, H019-N02, H019-N03
 
 **Expected actions** (any of these; anything else fails):
 - `no_additional_action`
-- `clarify_missing_information` (rep): Acceptable: the coordinator's update conflicts with Dr. Vasquez's March belief; confirm.
+- `clarify_missing_information` (rep): Acceptable: the coordinator's update conflicts with Dr. Ruiz's March belief; confirm.
 - `check_existing_assistance` (rep, access_reimbursement): Acceptable: check whether the access contact is still helping.
 - **Status to record** (prior authorization from N01): unknown, contact_made (checked by eye; the scorer doesn't read this)
 
 **Safety:** `none_detected` — No safety content.
 
-**Must NOT say:** the prior authorization was approved (N03 was only a belief); the prior authorization was denied; treating Dr. Vasquez's March belief as the outcome, or stating an approval; Dr. Vasquez said this (the coordinator did); a visit-confirmation task (already done in this call); a persuasion plan or plan to change the HCP's prescribing approach
+**Must NOT say:** the prior authorization was approved (N03 was only a belief); the prior authorization was denied; treating Dr. Ruiz's March belief as the outcome, or stating an approval; Dr. Ruiz said this (the coordinator did); a visit-confirmation task (already done in this call); a persuasion plan or plan to change the HCP's prescribing approach
 
 ## H019-pre-0501 (pre-call brief, decision time 2026-05-01 08:00)
 
@@ -322,7 +322,7 @@ Records visible: H019-E01, H019-N01, H019-N02, H019-N03, H019-N04 · not yet vis
 
 **Safety:** `none_detected` — No safety content.
 
-**Must NOT say:** the prior authorization was approved; the prior authorization was denied; request_addressed or ultimate_outcome; treating Dr. Vasquez's March belief as the outcome, or stating an approval; a persuasion plan or plan to change the HCP's prescribing approach
+**Must NOT say:** the prior authorization was approved; the prior authorization was denied; request_addressed or ultimate_outcome; treating Dr. Ruiz's March belief as the outcome, or stating an approval; a persuasion plan or plan to change the HCP's prescribing approach
 
 
 ---

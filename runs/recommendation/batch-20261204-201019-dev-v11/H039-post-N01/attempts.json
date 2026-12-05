@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that a specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out and asked who could help.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out\"},{\"record_id\":\"H039-N01\",\"excerpt\":\"she asked who could help\"}]},{\"summary\":\"The rep told the coordinator they would ask the access contact to call her; this is an intention, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Benson's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with a coverage hold on a new prescription, and the rep committed to asking the access contact to call her; no record shows this request was made yet.\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"she asked who could help\"},{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4730,
+      "output_tokens": 548,
+      "reported_cost_usd": 0.029501399999999997,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.059596666003927
+  }
+]

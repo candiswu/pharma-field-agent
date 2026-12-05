@@ -1,0 +1,53 @@
+{
+  "note_id": "H039-N03",
+  "hcp_id": "H039",
+  "speaker_role": "physician",
+  "available_at": "2026-03-23T17:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "special_situation",
+      "other"
+    ],
+    "reason": "The vague reference to a 'pharmacy issue' could be a medication error or dispensing problem, but the note gives no details, so a patient event or special situation cannot be ruled out.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details.\"}], \"speaker_role\": \"physician\", \"category\": [\"special_situation\", \"other\"], \"reason\": \"The vague reference to a 'pharmacy issue' could be a medication error or dispensing problem, but the note gives no details, so a patient event or special situation cannot be ruled out.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2091,
+      "output_tokens": 546,
+      "reported_cost_usd": 0.0007671700000000001
+    },
+    "latency_s": 3.64,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ruiz reported that the health plan returned a prior authorization for a patient starting adjuvant therapy, requesting more documentation, and her office has been struggling to get it through.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation\"},{\"record_id\":\"H019-N01\",\"excerpt\":\"her office has been struggling to get it through\"}]},{\"summary\":\"Dr. Ruiz asked who could help her office with the prior authorization.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"She asked who could help them.\"}]},{\"summary\":\"The rep said they would ask the access contact to reach out to the office; this is an intention, and no record documents that a request has been submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"Said I'd ask the access contact to reach out to her office\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked for help with a prior authorization the plan sent back for more documentation, and the rep said they would ask the access contact to reach out. No record shows a request has been submitted yet, and coverage outcomes cannot be promised.\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"She asked who could help them.\"},{\"record_id\":\"H019-N01\",\"excerpt\":\"Said I'd ask the access contact to reach out to her office so they have someone to work through it with.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4767,
+      "output_tokens": 663,
+      "reported_cost_usd": 0.0321006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.234539625002071
+  }
+]
