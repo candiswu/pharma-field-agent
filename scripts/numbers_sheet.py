@@ -1,0 +1,112 @@
+"""One sheet with every number we present, computed by the same code the apps use.
+
+Slides, the demo and Q&A should quote this sheet, so a figure on a slide always matches the app.
+No model calls: it reads saved runs and data only. Evaluation numbers come from the eval-gate
+scorecard (built from scored runs); runtime code never reads it.
+
+    python scripts/numbers_sheet.py            # writes docs/NUMBERS.md
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app/command_center"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from cc_data import (  # noqa: E402
+    DATA,
+    INSIGHTS_RUNS,
+    OPEN_STATUSES,
+    access_issues,
+    dollar_defaults,
+    hcp_names,
+    latest_case_runs,
+    load_insights,
+    notes_meta,
+    revenue_at_risk,
+    safety_worklist,
+    screen_notes,
+    territory_of,
+    value_protected,
+)
+from validate_data import validate  # noqa: E402
+
+from pfna.insights import latest_run  # noqa: E402
+
+END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
+GATE = ROOT / "runs/eval_gate/baseline_v3.json"
+OUT = ROOT / "docs/NUMBERS.md"
+
+
+def _pct(x: float) -> str:
+    return f"{x:.1%}".replace(".0%", "%")
+
+
+def build() -> str:
+    d = dollar_defaults()
+    ltv = d["lifetime_value"]
+    value, rate = float(d["value_per_patient_usd"]), float(d["abandon_rate"])
+    run_dir = latest_run(INSIGHTS_RUNS)
+    ins = load_insights(run_dir)
+    issues = access_issues(ins, as_of=END, territories=territory_of(END))
+    n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
+    n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+    items = safety_worklist(latest_case_runs(), screen_notes(), END)
+    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
+    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
+    meta = notes_meta()
+    gate = json.loads(GATE.read_text())
+    m, c = gate["metrics"], gate["counts"]
+    rep = validate(DATA, ROOT / "data/pilot/context/ctx_v1", ROOT / "data/pilot/brand/brand_v3",
+                   ROOT / "eval/answers")  # fmt: skip
+    lv = ltv["inputs"]
+
+    rows = [
+        ("Data", "Doctors (approved_v3)", f"{len(hcp_names())}", "data/pilot/approved_v3/hcps.csv"),
+        ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v3/notes.csv"),
+        ("Data", "Data-check results", f"{sum(rep.checks.values()):,} checks, {len(rep.errors)} errors, {len(rep.warnings)} warnings (explained)", "scripts/validate_data.py"),
+        ("Quality", "Dev cases passing every check", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
+        ("Quality", "Held-out cases passing (never tuned on, run once)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),
+        ("Quality", "Safety recall, held-out (main agent OR second check)", f"{_pct(m['safety_recall_heldout'])} ({c['heldout_expected_flags']} of {c['heldout_expected_flags']})", gate["built_from"]["heldout_screen"]),
+        ("Quality", "Safety precision, held-out (system)", _pct(m["safety_precision_heldout"]), gate["built_from"]["heldout_screen"]),
+        ("Quality", "Safety recall, dev (system)", f"{_pct(m['safety_recall_dev'])} ({c['dev_expected_flags']} of {c['dev_expected_flags']})", gate["built_from"]["dev_screen"]),
+        ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
+        ("Safety", "Forwarded within 24 hours", f"{on_time} of {len(judged)}", "Overview (target: 24 h, A4)"),
+        ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S012"),
+        ("Dollars", "Expected cycles per starting patient", f"{ltv['expected_cycles']:.1f} = {lv['share_complete_course']:.1%} × {lv['cycles_full_course']} + {lv['share_stop_side_effects']:.1%} × {lv['cycles_before_side_effect_stop']}", "S064, S065"),
+        ("Dollars", "Lifetime value per patient (lower bound)", f"${value:,.0f}", "A10 (mentor, Dec 4)"),
+        ("Dollars", "Conservative scenario per patient", f"${float(d['value_conservative_usd']):,.0f}", "A10"),
+        ("Dollars", "Chance an access problem means the patient never starts", _pct(rate), "S066 (Doshi 2018)"),
+        ("Dollars", "At risk per open access issue", f"${rate * value:,.0f}", "18% × LTV"),
+        ("Dollars", "Open or unknown access issues (Jun 30)", f"{n_open}", f"insights run {run_dir.name}"),
+        ("Dollars", "Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}", "Overview"),
+        ("Dollars", "Access issues the office reports resolved", f"{n_res}", f"insights run {run_dir.name}"),
+        ("Dollars", "Value protected (estimate, not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview"),
+        ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
+    ]  # fmt: skip
+    lines = [
+        "# Numbers sheet (quote these in slides and Q&A)",
+        "",
+        f"Generated by `python scripts/numbers_sheet.py` on {datetime.now():%Y-%m-%d %H:%M}, "
+        "from the same code the Command Center uses. All data is fictional; dollars are labeled "
+        "estimates (A10). Re-run after any data or run change.",
+        "",
+        "| Area | Number | Value | From |",
+        "|---|---|---|---|",
+        *[f"| {a} | {n} | **{v}** | `{s}` |" for a, n, v, s in rows],
+        "",
+        "Test notes are enriched with safety cases on purpose; in real field notes about 1% carry "
+        "a safety signal (mentor, A35).",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    OUT.write_text(build(), encoding="utf-8")
+    print(OUT.read_text())

@@ -162,6 +162,7 @@ df["Topic"] = df["topic"].str.replace("_", " ").str.capitalize()
 df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
 df["Status"] = df["status_label"]
 df["Status from"] = df["status_source"]
+df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
 df["NBRx (latest month)"] = df["nbrx_latest"]
 df["TRx (3 months)"] = df["trx_3m"]
 df["Territory"] = df["territory"]
@@ -174,8 +175,24 @@ st.dataframe(
     width="stretch",
 )
 with st.expander("All issues, including resolved"):
+    st.caption(
+        "One row per access problem. A later note at the same office about the same kind of "
+        'problem, while it is still open, updates that row ("Also raised in") instead of '
+        "counting again, so dollars are not double counted."
+    )
     st.dataframe(
-        df[["Doctor", "Practice", "Territory", "Raised", "Topic", "Status", "Status from"]],
+        df[
+            [
+                "Doctor",
+                "Practice",
+                "Territory",
+                "Raised",
+                "Topic",
+                "Status",
+                "Status from",
+                "Also raised in",
+            ]
+        ],
         hide_index=True,
         width="stretch",
     )

@@ -30,6 +30,18 @@ how winning or losing one patient through an action here turns into dollars. Thi
 > only patients who finish the 3 years or stop early for side effects. About 18% of patients never start when access
 > stalls, so every open access issue puts about $69,000 at risk."
 
+### How access issues are counted (Dec 4, Kira; Candis to confirm)
+
+One access problem counts once. A later note at the same office about the **same kind** of problem
+(same topic), while the first is not yet reported resolved, updates that issue instead of adding a
+new one. Different kinds of problems stay separate, because we never assume two notes are about the
+same patient (H005). Before this rule, follow-up notes such as "she thinks it got sorted out" were
+sometimes tagged as new requests: H019 counted 3 times, H035 and H039 twice. That overstated revenue
+at risk by about $208k, and the total moved between AI runs ($1.04M, then $973k). With the rule, both
+runs give the same result: **11 open issues = $764,280 at risk; 3 resolved = $208,440 protected**
+(lifetime value $386k × 18%). Current figures always come from `docs/NUMBERS.md`
+(`python scripts/numbers_sheet.py`).
+
 ## Why a model, and not "found" numbers
 
 PFNA runs on fictional data that we write ourselves. If the synthetic-data agent wrote "5 access issues

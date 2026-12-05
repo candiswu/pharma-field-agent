@@ -20,7 +20,7 @@ import csv
 import json
 import re
 import statistics
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -191,6 +191,9 @@ class AccessIssue:
     status_source: str  # record that set the status, e.g. "H004-N04 (coordinator)"
     status_at: datetime | None
     handoff_days: float | None  # note -> first non-safety follow-up event
+    # later notes at the same office about the same kind of problem, raised while this one was
+    # still open: counted as updates to this issue, not as new issues (no double counting)
+    also_raised_in: list[str] = field(default_factory=list)
 
 
 STATUS_LABELS = {
@@ -215,6 +218,12 @@ def access_issues(
     latest record wins. Nothing is inferred: no record → "no follow-up logged (unknown)".
     ``territories`` (hcp/site → name, from ``territory_of``) overrides the territory saved in the
     insights run, which used an older proposed mapping.
+
+    No double counting (Kira, Dec 4; Candis to confirm): a later note at the same HCP/site with the
+    same topic, raised while an earlier issue there is not yet resolved, is an update to that issue
+    (listed in ``also_raised_in``), not a new one. Different topics stay separate, because we never
+    infer that two notes are about the same patient (H005). This keeps the dollar figures a lower
+    bound and stops them from moving when the AI tags a follow-up as a new request.
     """
     meta = notes_meta(data_dir)
     evs = [e for e in events(data_dir) if not is_safety_forward(e)]
@@ -242,12 +251,29 @@ def access_issues(
             )
 
     out = []
-    for note_id, t in issue_notes.items():
+    open_by: dict[
+        tuple[str, str], tuple[AccessIssue, list]
+    ] = {}  # (hcp/site, topic) -> issue, hist
+    for note_id, t in sorted(issue_notes.items(), key=lambda x: _dt(meta[x[0]]["available_at"])):
         m = meta[note_id]
         raised = _dt(m["available_at"])
         if raised > as_of:
             continue
         key = m["hcp_id"] or m["site_id"]
+        prev = open_by.get((key, t["topic"]))
+        if prev:
+            earlier = [h for h in prev[1] if h[0] <= raised]
+            if not earlier or earlier[-1][1] != "resolved_per_office":
+                issue, hist = prev
+                issue.also_raised_in.append(note_id)
+                for e in evs:  # a hand-off recorded on the later note updates the same issue
+                    at = _dt(e["available_at"])
+                    if e["originating_record_id"] == note_id and at <= as_of:
+                        hist.append((at, "handed_off", f"{e['event_id']} (rep recorded)"))
+                hist.sort(key=lambda h: h[0])
+                if hist:
+                    issue.status_at, issue.status, issue.status_source = hist[-1]
+                continue
         hist = []
         first_event = None
         for e in evs:
@@ -280,7 +306,8 @@ def access_issues(
                 else None,
             )
         )
-    # Several issues at one HCP may share one later status note; that is reported, not merged.
+        open_by[(key, t["topic"])] = (out[-1], hist)
+    # Issues with different topics at one HCP may share one later status note; reported, not merged.
     return sorted(out, key=lambda i: i.raised_at)
 
 
