@@ -186,8 +186,9 @@ if run_dir:
 
 how_it_works(
     [
-        "**Target:** the rep forwards potential safety information within 1 business day of "
-        "learning it (A4: a company convention; the regulatory clock is separate). 'Past target' "
+        "**Target: 24 hours.** The rep forwards potential safety information within 24 hours "
+        "(one business day) of learning it; a deadline on a weekend moves to Monday (A4, "
+        "confirmed by the mentor Dec 4; a company convention, the regulatory clock is separate). 'Past target' "
         "means no forward is on record by the demo date.",
         "**What is listed:** every record the main assistant flagged, every note that only the "
         "second, independent check (keyword rules + a small model) sent to review, and every run "
