@@ -10,9 +10,9 @@ Why this order: held-out answers must be frozen **before** anyone sees the agent
 ## 0. Put the answers in place (needs Kira's OK; `eval/answers/` is ask-first)
 
 - Copy the 65 held-out drafts (`heldout_v5/drafts/`) and the 60 dev drafts (`dev_v5/drafts/`) into `eval/answers/`;
-  set `review_status` (`team-reviewed`; H022 pair stays `ambiguous`), `reviewer`, `reviewed_at`.
+  set `review_status` (`team-reviewed`; the H022 pair is decided since Dec 4, Q24), `reviewer`, `reviewed_at`.
 - `eval/answers/SPLIT.md`: pilot_v5 answers written, reviewed and frozen; data `approved_v3`.
-- `eval/answers/CHANGELOG.md`: new-answer entry with the decisions (H022 ambiguous, H032 `safety_also_acceptable`,
+- `eval/answers/CHANGELOG.md`: new-answer entry with the decisions (H022 decided Dec 4 with `safety_also_acceptable`, H032 `safety_also_acceptable`,
   H027 status, MI-only routing), and a note that H008-post-N03's logged Nov 22 taxonomy fix is re-frozen by this tag.
 - Review sheets: `eval/answers/REVIEW_DRAFTS_PILOT_V5_HELDOUT.md` and `…_DEV.md` (like the H011–H012 one).
 
@@ -49,7 +49,7 @@ python scripts/run_safety_screen.py run --split heldout --allow-heldout --data-d
 python scripts/run_safety_screen.py score runs/safety_screen/<heldout run>
 ```
 
-78 held-out cases (15 old + 63 scored new; the 2 H022 cases are reported, not scored).
+80 held-out cases (15 old + 65 new), all scored.
 
 ## 4. New eval-gate baseline
 

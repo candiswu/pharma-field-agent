@@ -1,4 +1,4 @@
-# Mentor demo walkthrough: one note, end to end (SPEC v1.15)
+# Mentor demo walkthrough: one note, end to end (SPEC v1.15, updated v1.16 after the Dec 4 mentor feedback)
 
 For Candis's 8:00 meeting, Dec 4. About 6 minutes. All data is fictional. Branch `candis/mini-crm` (built on Kira's
 PR #17). Apps run on `approved_v2` until the pilot_v5 held-out answers are frozen.
@@ -39,13 +39,13 @@ operations sees cost and quality, in totals only.
 
 | # | Screen (login) | Do | Say |
 |---|---|---|---|
-| 1 | Rep Assistant · `rep1` / `demo-r01` → **Today** | Point at the red safety banner and one to-do; mark it **Handed off** | "Today lists only doctors on my call plan, ordered by open items, never by prescribing value. A mark is saved in the CRM as my follow-up record." |
-| 2 | **Log a call** → Write a note | Doctor: Dr. Martin Kowalski. Who: **A nurse**. Type the note below. **Save and get next steps** | "I just submit; I don't edit what the AI says. The note is saved first, exactly as I wrote it." |
-| 3 | (result, ~15 s) | Show the red banner, the safety block with missing case elements, the next step "Request access support → Access & reimbursement", and "What was said" with speaker **nurse** | "The safety part is separate and can't be outweighed by a sales action. The nurse's words stay the nurse's." |
+| 1 | Rep Assistant · `rep1` / `demo-r01` → **Today** | Point at the red safety banner and one to-do; mark it **Handed off**. Then **click the doctor's name** → Visit prep: **3 talking points**, open "Why these points" to show the evidence | "Today lists only doctors on my call plan, ordered by open items, never by prescribing value. I click a doctor, see what's happening, and every talking point shows the notes behind it." |
+| 2 | **Log a call** → **Add a call record** | Doctor: Dr. Martin Kowalski. Who: **A nurse**. Type the note below. **Add record** | "The note is saved first, exactly as I wrote it. The AI reads it in about 15 seconds." |
+| 3 | (result, ~15 s) | The red banner is there already. Under **Check your call record**, show how the AI read it (topics, said by the **nurse**), then **Confirm and submit**. Now the safety block with missing case elements and the next step "Request access support → Access & reimbursement" appear | "Drug safety has it before I even confirm. I validate the call: I'm the one who was there. Then I get my next steps. The nurse's words stay the nurse's." |
 | 4 | same | 👎 one suggestion, reason "Wrong person handles this". Then **I forwarded it to drug safety** | "My rating is private. Only totals across all reps reach AI operations, so it improves the assistant without monitoring me." |
-| 5 | Command Center · `admin_demo` / `change-me-admin` → **Safety queue** | The note is listed with "Due in …" and missing elements; it's already in the safety queue | "Safety does not wait for any review. The target is 1 business day (A4, a company convention)." |
-| 6 | **Field data review** | Show the note with territory but **no rep name**; the safety theme is read only. **Approve as proposed** (or change "Said by" and **Save corrections**) | "In a company this is an insights analyst or data steward. Reviewing every note is the pilot setting (100%); the AI does the reading, the person confirms. Hiding the rep's name is our privacy choice so reps keep writing honest notes." |
-| 7 | **Field leadership** | Open access issues in North went up by one (as of Jun 30) | "Only reviewed data reaches managers, by territory, never as a rep ranking." |
+| 5 | Command Center · `admin_demo` / `change-me-admin` → **Safety queue** | The note is listed with "Due in …" and missing elements; it's already in the safety queue | "Safety does not wait for any review. The target is 24 hours, one business day (A4, confirmed by our mentor)." |
+| 6 | **Field data review** | Show the note with territory but **no rep name**, and the line **"Why a person checks this: safety flag…"**. **Approve as proposed** (or change "Said by" and **Save corrections**). Point at **Auto-accepted** | "Nobody can read every note, so a person sees only what the AI isn't sure about, anything with a safety flag, anything the rep flagged, and 1 in 10 at random as an audit. The rest is accepted automatically. Hiding the rep's name is our privacy choice so reps keep writing honest notes." |
+| 7 | **Overview**, then **Field leadership** | Overview: call records, safety items (forwarded within 24 h), **revenue at risk** and **value protected**, and "What to act on". Field leadership: open access issues in North went up by one | "One patient on adjuvant Kisqali is worth about $386k at list price on average; 18% never start when access stalls, so each open issue is about $69k at risk. Only checked data reaches managers, by territory, never as a rep ranking." |
 | 8 | **Brand insights** | Default A14 view; switch to Demo view to show prior-auth counts | "Brand sees themes only when ≥ 5 notes from ≥ 3 reps support them. With 2 reps in this data set, A14 hides everything; the demo view is labeled." |
 | 9 | **Cost and scale**, then **Quality** | Live notes: cost per note (~$0.05), time (~16 s), API spent vs $1.00. Quality: thumbs by suggestion type, review corrections | "This runs on the Claude API, like a real deployment, with a hard cap. The model isn't trained on notes: ratings and corrections guide the next prompt version, which must pass the eval gate." |
 
@@ -57,9 +57,8 @@ operations sees cost and quality, in totals only.
 
 ## Questions the mentor may ask
 
-- **Why does a reviewer look at every note?** It's the pilot. The review measures how often the AI is right
-  (the correction rate on Quality). Once that is known, review can drop to disagreements and a sample (to be
-  decided).
+- **Why doesn't a reviewer look at every note?** (Mentor, Dec 4.) A person sees only uncertain, safety-flagged or rep-flagged records and a 1-in-10 random audit (A36). The audit measures how often the auto-accepted ones would have been corrected. (Earlier answer, before Dec 4: the review measures how often the AI is right
+  (the correction rate on Quality).)
 - **Does the AI learn from the notes?** No training on notes. It improves through more context per doctor,
   aggregate signals (ratings, corrections) and human-reviewed prompt versions that must pass the eval gate.
 - **Why the API and not a subscription?** A company product runs on the API, with a budget, an audit log and
