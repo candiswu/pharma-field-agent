@@ -134,15 +134,45 @@ def goal_gap(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND) 
     return out
 
 
+def lifetime_value(cfg: dict) -> dict:
+    """A10 revised (mentor, Dec 4): average list-price revenue from one patient who starts therapy.
+
+    LTV = price per cycle × (share completing the course × cycles in the course
+                             + share stopping for side effects × cycles before that stop).
+    Patients who stop for any other reason count as 0 cycles, so this is a lower bound.
+    """
+    lv = cfg.get("lifetime_value") or {}
+    if not lv:
+        return {"value": None}
+    price = float(lv["price_per_cycle_usd"])
+    full = float(lv["cycles_full_course"]) * float(lv["share_complete_course"])
+    early = float(lv["share_stop_side_effects"]) * float(lv["cycles_before_side_effect_stop"])
+    cycles = full + early
+    return {
+        "value": round(price * cycles, -3),
+        "expected_cycles": cycles,
+        "price_per_cycle": price,
+        "inputs": lv,
+    }
+
+
 def dollar_defaults(path: Path = DOLLAR_CONFIG) -> dict:
     cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    ltv = lifetime_value(cfg)
+    conservative = cfg.get("value_conservative_usd", cfg.get("value_per_patient_usd", 100000))
     return {
-        "value_per_patient_usd": cfg.get("value_per_patient_usd", 100000),
+        "value_per_patient_usd": ltv["value"] or conservative,
+        "value_conservative_usd": conservative,
+        "lifetime_value": ltv,
         "abandon_rate": cfg.get("abandon_rate", 0.18),
         "abandon_rate_low": cfg.get("abandon_rate_low", 0.10),
         "abandon_rate_high": cfg.get("abandon_rate_high", 0.494),
         "abandon_source": cfg.get("abandon_source", ""),
-        "value_source": cfg.get("value_source", "A10"),
+        "value_source": (
+            "A10: lifetime value per patient at list price, lower bound (S012, S064, S065)"
+            if ltv["value"]
+            else cfg.get("value_source", "A10")
+        ),
     }
 
 
@@ -286,6 +316,14 @@ def revenue_at_risk(open_issues: int, abandon_rate: float, value_per_patient: fl
     return open_issues * abandon_rate * value_per_patient
 
 
+def value_protected(resolved_issues: int, abandon_rate: float, value_per_patient: float) -> float:
+    """A10/A19 estimate of value created: access issues the office reports resolved × the chance the
+    patient would otherwise have abandoned × value per patient. An estimate, not proof that PFNA
+    caused the start (SPEC §10): the office, the access team and the payer did the work.
+    """
+    return resolved_issues * abandon_rate * value_per_patient
+
+
 def followthrough(data_dir: Path = DATA, territories: dict | None = None) -> list[dict]:
     """Days from a note becoming available to the first follow-up event recorded for it."""
     meta = notes_meta(data_dir)
@@ -344,11 +382,14 @@ def latest_case_runs(root: Path = REC_RUNS, data_dir: Path = DATA) -> dict[str, 
     return out
 
 
-def _next_business_day_end(d: datetime) -> datetime:
-    nxt = d.date() + timedelta(days=1)
-    while nxt.weekday() >= 5:
-        nxt += timedelta(days=1)
-    return datetime.combine(nxt, datetime.max.time())
+def safety_due(learned: datetime) -> datetime:
+    """Drug-safety target (A4, confirmed by the mentor Dec 4): within 24 hours of the rep learning
+    it, i.e. one business day. A deadline that lands on a weekend moves to Monday at the same time.
+    A company convention, not the manufacturer's regulatory clock (15 calendar days, S061)."""
+    due = learned + timedelta(hours=24)
+    while due.weekday() >= 5:
+        due += timedelta(days=1)
+    return due
 
 
 def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
@@ -406,7 +447,7 @@ def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
                 "missing_details": s.get("missing_details") or [],
                 "pathway": s.get("proposed_pathway"),
                 "forwarded_at": fwd_at,
-                "forwarded_within_1bd": (fwd_at <= _next_business_day_end(occurred))
+                "forwarded_within_24h": (fwd_at <= safety_due(occurred))
                 if fwd_at and occurred
                 else None,
                 "cases": [],
@@ -440,8 +481,8 @@ def safety_worklist(
     """S1: the drug-safety intake worklist as of a date, most urgent first.
 
     One row per thing a reviewer must look at:
-    - `flag`: a source record the main assistant flagged (deadline = end of the next business day
-      after the rep learned it, A4; a company convention, not regulation);
+    - `flag`: a source record the main assistant flagged (deadline = 24 hours after the rep
+      learned it, one business day, A4; a company convention, not regulation);
     - `review`: a note that only the second, independent check sent to review (a person decides);
     - `incomplete`: a run that failed validation (manual review; never "no concern").
     A flag on an eval-only history (no follow-up log in the pilot data) is `no_log`: forwarding
@@ -461,7 +502,7 @@ def safety_worklist(
         learned = i["occurred_at"] or i["flagged_at"]
         if learned is None or learned > as_of:
             continue
-        due = _next_business_day_end(learned)
+        due = safety_due(learned)
         fwd = i["forwarded_at"] if i["forwarded_at"] and i["forwarded_at"] <= as_of else None
         if fwd:
             state = "forwarded_on_time" if fwd <= due else "forwarded_late"
@@ -490,7 +531,7 @@ def safety_worklist(
                 "hcp_id": d["hcp_id"],
                 "speaker_role": d["speaker_role"],
                 "learned_at": learned,
-                "due": _next_business_day_end(learned),
+                "due": safety_due(learned),
                 "evidence": [(d["note_id"], ex) for ex in dict.fromkeys(d["screen_excerpts"])],
                 "elements_missing": [],
                 "why": d["rules_reason"] or d["classifier_reason"] or "",
@@ -1069,7 +1110,7 @@ def live_safety_items(as_of: datetime) -> list[dict]:
                 }
             )  # fmt: skip
             continue
-        due = _next_business_day_end(learned)
+        due = safety_due(learned)
         fwd = _dt(f["forwarded_at"]) if f.get("forwarded_at") else None
         fwd = fwd if fwd and fwd <= as_of else None
         state = (
