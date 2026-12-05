@@ -82,3 +82,13 @@ Kira on 2026-12-04 (`team-reviewed`); dev stays `draft`. Decisions (review sheet
 | All MI requests | `medical_information` only | The HCP agreed to a written response; stricter than frozen H008-post-N03 on purpose |
 
 H008-post-N03's logged 2026-11-22 taxonomy fix (removed `patient_support`) is re-frozen by this tag.
+
+## 2026-12-04 — data name fix on two dev histories (Kira)
+
+| Case | Change | Reason |
+|---|---|---|
+| H015-post-N03, H015-pre-0501 (dev) | "Dr. Raman" → "Dr. Desai" in quotes and inferences | H015 renamed (its full name duplicated H005); the note text changed the same way, so quotes stay verbatim |
+| H019-post-N02, H019-post-N04, H019-pre-0501 (dev) | "Dr. Vasquez" → "Dr. Ruiz" | H019 renamed (duplicated H007) |
+
+No judgment changed. Held-out answers and held-out records are untouched (byte-identical). Dev runs re-run on the
+renamed data.

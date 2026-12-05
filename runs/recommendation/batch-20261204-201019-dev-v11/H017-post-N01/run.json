@@ -1,0 +1,81 @@
+{
+  "run_id": "H017-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-01-15T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor said she has started a few adjuvant patients on Kisqali so far.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H017-N01",
+            "excerpt": "She mentioned she has started a few adjuvant patients on Kisqali so far."
+          }
+        ]
+      },
+      {
+        "summary": "The rep had a short visit at Silverline Cancer Center with no request, question or logistics issue recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H017-N01",
+            "excerpt": "Short visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question, access issue or logistics item to act on. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H017-N01",
+            "excerpt": "She mentioned she has started a few adjuvant patients on Kisqali so far. Short visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor said she has started a few adjuvant patients on Kisqali so far.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H017-N01\",\"excerpt\":\"She mentioned she has started a few adjuvant patients on Kisqali so far.\"}]},{\"summary\":\"The rep had a short visit at Silverline Cancer Center with no request, question or logistics issue recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N01\",\"excerpt\":\"Short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request, question, access issue or logistics item to act on. This does not mean any issue is resolved.\",\"evidence\":[{\"record_id\":\"H017-N01\",\"excerpt\":\"She mentioned she has started a few adjuvant patients on Kisqali so far. Short visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4705,
+    "output_tokens": 397,
+    "reported_cost_usd": 0.026406699999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.378,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.373
+}

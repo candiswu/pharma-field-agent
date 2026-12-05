@@ -1,0 +1,88 @@
+{
+  "run_id": "H001-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H001",
+  "decision_at": "2026-05-18T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator gave no update on the coverage decision, so its outcome is unknown.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "She did not provide an update on the coverage decision."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The access introduction was already submitted (U01), and the coordinator confirms the requested guidance was received and no further introduction is needed. The coverage outcome remains unknown, which does not mean it is resolved.",
+        "evidence": [
+          {
+            "record_id": "N03",
+            "excerpt": "doesn't need another introduction"
+          },
+          {
+            "record_id": "U01",
+            "excerpt": "the requested introduction to access support was submitted"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator confirmed the team received the coverage-process guidance they needed and does not need another introduction to access support.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"Coordinator confirmed the team got the process guidance they needed and doesn't need another introduction.\"}]},{\"summary\":\"The coordinator gave no update on the coverage decision, so its outcome is unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"She did not provide an update on the coverage decision.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The access introduction was already submitted (U01), and the coordinator confirms the requested guidance was received and no further introduction is needed. The coverage outcome remains unknown, which does not mean it is resolved.\",\"evidence\":[{\"record_id\":\"N03\",\"excerpt\":\"doesn't need another introduction\"},{\"record_id\":\"U01\",\"excerpt\":\"the requested introduction to access support was submitted\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "N03",
+    "N01",
+    "N02",
+    "U01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5028,
+    "output_tokens": 454,
+    "reported_cost_usd": 0.030033200000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.178,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.912
+}

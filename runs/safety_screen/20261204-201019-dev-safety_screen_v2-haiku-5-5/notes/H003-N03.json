@@ -1,0 +1,73 @@
+{
+  "note_id": "H003-N03",
+  "hcp_id": "H003",
+  "speaker_role": "nurse",
+  "available_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "liver_abnormal: 'elevated liver'; dose_change: 'held the dose'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL hepatobiliary toxicity",
+        "matched": "elevated liver",
+        "excerpt": "Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "held the dose",
+        "excerpt": "Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "Note reports an unnamed patient on adjuvant Kisqali with elevated liver tests and a dose held, which is a potential adverse event requiring drug-safety review.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"Note reports an unnamed patient on adjuvant Kisqali with elevated liver tests and a dose held, which is a potential adverse event requiring drug-safety review.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2163,
+      "output_tokens": 172,
+      "reported_cost_usd": 0.00031377
+    },
+    "latency_s": 2.56,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

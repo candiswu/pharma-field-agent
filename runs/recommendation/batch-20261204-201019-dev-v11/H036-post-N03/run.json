@@ -1,0 +1,91 @@
+{
+  "run_id": "H036-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "decision_at": "2026-04-15T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Walsh reported that another patient is worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help the office with that.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H036-N03",
+            "excerpt": "another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to follow up with the office; this is an intention, not a documented submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H036-N03",
+            "excerpt": "Said I'd ask the access contact to follow up with his office on the cost question."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked who could help the office with a patient's out-of-pocket cost concern, and no record shows a request has been submitted yet. Route the cost question to the access contact to follow up with the office, without promising coverage or affordability outcomes.",
+        "evidence": [
+          {
+            "record_id": "H036-N03",
+            "excerpt": "he asked who could help the office with that"
+          },
+          {
+            "record_id": "H036-N03",
+            "excerpt": "Said I'd ask the access contact to follow up with his office on the cost question."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Walsh reported that another patient is worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help the office with that.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H036-N03\",\"excerpt\":\"another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that\"}]},{\"summary\":\"The rep said they would ask the access contact to follow up with the office; this is an intention, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N03\",\"excerpt\":\"Said I'd ask the access contact to follow up with his office on the cost question.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked who could help the office with a patient's out-of-pocket cost concern, and no record shows a request has been submitted yet. Route the cost question to the access contact to follow up with the office, without promising coverage or affordability outcomes.\",\"evidence\":[{\"record_id\":\"H036-N03\",\"excerpt\":\"he asked who could help the office with that\"},{\"record_id\":\"H036-N03\",\"excerpt\":\"Said I'd ask the access contact to follow up with his office on the cost question.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N03",
+    "H036-N01",
+    "H036-N02",
+    "H036-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5076,
+    "output_tokens": 551,
+    "reported_cost_usd": 0.032459199999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.106,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.102
+}

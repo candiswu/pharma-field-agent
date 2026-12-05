@@ -1,0 +1,71 @@
+{
+  "run_id": "H029-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H029",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-26, a brief visit with Dr. Laurent at Ridgeway Oncology was recorded; the note says she currently uses abemaciclib for her node-positive adjuvant patients. On 2026-03-02, in person, she asked which early breast cancer patients the Kisqali adjuvant indication covers. The note says she was shown the indication section of the prescribing information and read it for a few minutes between patients. No later records exist, and neither visit documents any follow-up request.",
+    "recap_evidence": [
+      {
+        "record_id": "H029-N01",
+        "excerpt": "She mentioned she currently uses abemaciclib for her node-positive adjuvant patients."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "She asked which early breast cancer patients the Kisqali adjuvant indication covers."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly."
+      },
+      {
+        "record_id": "H029-N02",
+        "excerpt": "She looked it over for a few minutes between patients before going back to clinic."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Laurent whether the prescribing information indication section she reviewed on 2026-03-02 answered her question about which early breast cancer patients the adjuvant indication covers. If she has deeper scientific questions, offer to connect her with medical information or an MSL.",
+      "Plan for a short visit, since both prior visits were brief and fit between patients."
+    ],
+    "clarification_questions": [
+      "Did Dr. Laurent raise any follow-up questions or requests after reading the indication section on 2026-03-02 that were not recorded?",
+      "Is there a preferred time or format for the visit, given that both prior visits were brief and between patients?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-26, a brief visit with Dr. Laurent at Ridgeway Oncology was recorded; the note says she currently uses abemaciclib for her node-positive adjuvant patients. On 2026-03-02, in person, she asked which early breast cancer patients the Kisqali adjuvant indication covers. The note says she was shown the indication section of the prescribing information and read it for a few minutes between patients. No later records exist, and neither visit documents any follow-up request.\",\"recap_evidence\":[{\"record_id\":\"H029-N01\",\"excerpt\":\"She mentioned she currently uses abemaciclib for her node-positive adjuvant patients.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She asked which early breast cancer patients the Kisqali adjuvant indication covers.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"Pointed her to the indication section of the prescribing information and showed her where it sits in the PI so she could read the wording directly.\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She looked it over for a few minutes between patients before going back to clinic.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Laurent whether the prescribing information indication section she reviewed on 2026-03-02 answered her question about which early breast cancer patients the adjuvant indication covers. If she has deeper scientific questions, offer to connect her with medical information or an MSL.\",\"Plan for a short visit, since both prior visits were brief and fit between patients.\"],\"clarification_questions\":[\"Did Dr. Laurent raise any follow-up questions or requests after reading the indication section on 2026-03-02 that were not recorded?\",\"Is there a preferred time or format for the visit, given that both prior visits were brief and between patients?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H029-N01",
+    "H029-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3588,
+    "output_tokens": 906,
+    "reported_cost_usd": 0.0355581,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.803,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.799
+}

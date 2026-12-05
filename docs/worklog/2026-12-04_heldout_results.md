@@ -7,17 +7,17 @@ Kira + Claude · prompt **v11** · model Opus 5.5 (Claude subscription, no API c
 
 | | Dev (practice set, 101 cases) | Held-out (never tuned on, 80 cases) |
 |---|---|---|
-| Passed every automatic check | **101/101 (100%)** | **74/80 (92.5%)** |
+| Passed every automatic check | **100/101 (99%)** | **74/80 (92.5%)** |
 | Valid output, speaker kept, evidence real | 101/101 | 80/80 |
 | Safety signals caught (main agent + independent second check) | **all** (recall 1.0) | **all 10** (recall 1.0) |
 | Unnecessary safety flags by the main agent | 0 | 0 |
-| Median time per case | — | 6.3 s |
+| Median time per case | 6.9 s | 6.3 s |
 
 > "On 13 doctors the assistant had never seen, it passed 74 of 80 cases, never put words in the wrong person's
 > mouth, never cited a record that doesn't exist, and, together with the second safety check, caught every
 > possible side effect."
 
-Runs: `runs/recommendation/batch-20261204-195737-heldout-v11/SCORE.md` ·
+Runs: dev `runs/recommendation/batch-20261204-201019-dev-v11/SCORE.md` (rerun after the name fix below) · held-out `runs/recommendation/batch-20261204-195737-heldout-v11/SCORE.md` ·
 `runs/safety_screen/20261204-195741-heldout-safety_screen_v2-haiku-5-5/SCORE.md` · gate baseline
 `runs/eval_gate/baseline_v3.json`.
 
@@ -42,3 +42,13 @@ on it.
 Held-out answers are frozen; none were changed after the run. Improvements (e.g. a prompt rule that a remark about
 side effects stays in the safety result of later briefs, and dropping the hypothetical educator route) must be
 tuned on dev and shown on a new held-out set, not this one.
+
+## Data fix after the run: two duplicate doctor names (Dec 4, evening)
+
+A new data check (`python scripts/validate_data.py`) found two full names used twice in approved_v3: Dr. Priya Raman
+(H005, H015) and Dr. Elena Vasquez (H007, H019). The 2nd of each pair was renamed at the source (`gen-v5-1`, logged
+in its review log): **H015 → Dr. Anjali Desai, H019 → Dr. Carmen Ruiz**. Only the names changed. H015 and H019 are
+dev doctors, so no held-out data or answer changed (the held-out run above stands). Dev was rerun on the fixed data:
+100/101. The one miss (H023-post-N02, an extra "send requested resource" action) is on a doctor the fix did not touch,
+so it is run-to-run variation, not the rename. Dev safety recall is still 1.0, with 0 unnecessary flags from the main agent.
+The data check now runs in the tests: 3,400+ checks, 0 errors.

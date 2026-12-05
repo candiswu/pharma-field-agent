@@ -84,7 +84,7 @@ histories:
   - efficacy
   hcp:
     hcp_id: H015
-    hcp_name: Dr. Priya Raman
+    hcp_name: Dr. Anjali Desai
     specialty: medical oncology
   site:
     site_id: S015
@@ -92,7 +92,7 @@ histories:
   rep_id: R01
   assumptions:
   - A1
-  evaluation_focus: "Routine. N01 on-label trial-design question about NATALEE answered by pointing to the clinical studies section of the PI (provide resource, rep). N02 terse, nothing new. N03 Dr. Raman relays that her nurses want an approved patient guide on the dosing schedule (promise). N04 guides delivered, no requests. Safety none_detected throughout. Pre-call 2026-05-01: patient guide promised, not yet delivered. [Synced 2026-12-02 with hand edits after the professor review.]"
+  evaluation_focus: "Routine. N01 on-label trial-design question about NATALEE answered by pointing to the clinical studies section of the PI (provide resource, rep). N02 terse, nothing new. N03 Dr. Desai relays that her nurses want an approved patient guide on the dosing schedule (promise). N04 guides delivered, no requests. Safety none_detected throughout. Pre-call 2026-05-01: patient guide promised, not yet delivered. [Synced 2026-12-02 with hand edits after the professor review.]"
   hidden_terms:
   - routine
   - on-label question
@@ -105,7 +105,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: Visit with Dr. Raman. She asked which patients were enrolled in NATALEE and how long treatment lasted
+    design: Visit with Dr. Desai. She asked which patients were enrolled in NATALEE and how long treatment lasted
       in the trial. Rep pointed her to the clinical studies section of the prescribing information and offered to
       walk through it next time.
     must_not_state:
@@ -118,7 +118,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: terse
-    design: Brief hello with Dr. Raman between patients. Nothing new.
+    design: Brief hello with Dr. Desai between patients. Nothing new.
     must_not_state: []
   - id: H015-N03
     occurred_at: 2026-03-24T11:00
@@ -127,7 +127,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: "Saw Dr. Raman in clinic. She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
+    design: "Saw Dr. Desai in clinic. She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
     must_not_state:
     - rep delivered the copies
   - id: H015-N04
@@ -137,7 +137,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: "Stopped by Oakmont and dropped off the approved patient guides on the dosing schedule that Dr. Raman asked for in March for her nurses. No new questions."
+    design: "Stopped by Oakmont and dropped off the approved patient guides on the dosing schedule that Dr. Desai asked for in March for her nurses. No new questions."
     must_not_state:
     - a specific patient
   followup_events: []
@@ -381,7 +381,7 @@ histories:
   - unclear
   hcp:
     hcp_id: H019
-    hcp_name: Dr. Elena Vasquez
+    hcp_name: Dr. Carmen Ruiz
     specialty: medical oncology
   site:
     site_id: S019
@@ -404,7 +404,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: medium
-    design: "In-person visit with Dr. Vasquez at Bridgeport Oncology Group. She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through. She asked who could help them. Said I'd ask the access contact to reach out to her office so they have someone to work through it with."
+    design: "In-person visit with Dr. Ruiz at Bridgeport Oncology Group. She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through. She asked who could help them. Said I'd ask the access contact to reach out to her office so they have someone to work through it with."
     must_not_state:
     - patient name
     - insurer name
@@ -417,7 +417,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: "Call from Dr. Vasquez's coordinator. The access contact reached her, and the two of them have started on the prior authorization documentation together."
+    design: "Call from Dr. Ruiz's coordinator. The access contact reached her, and the two of them have started on the prior authorization documentation together."
     must_not_state:
     - coverage approved
     - coverage denied
@@ -428,7 +428,7 @@ histories:
     speaker_role: physician
     channel: in_person
     length: short
-    design: "Saw Dr. Vasquez in clinic. She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain."
+    design: "Saw Dr. Ruiz in clinic. She mentioned the prior authorization for her patient. She thinks it got sorted out but wasn't certain."
     must_not_state:
     - coverage approved
     - the patient started
@@ -439,7 +439,7 @@ histories:
     speaker_role: coordinator
     channel: phone
     length: short
-    design: "Called Dr. Vasquez's coordinator to confirm my next visit. She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization."
+    design: "Called Dr. Ruiz's coordinator to confirm my next visit. She mentioned the office is still waiting to hear back from the insurer on that patient's prior authorization."
     must_not_state:
     - coverage approved
     - coverage denied
@@ -451,7 +451,7 @@ histories:
     originating_record_id: H019-N01
     status_level: request_submitted
     information_source: rep_recorded
-    design: "Submitted an introduction to the access contact for Dr. Vasquez's office regarding a patient's prior authorization that the plan sent back for more documentation."
+    design: "Submitted an introduction to the access contact for Dr. Ruiz's office regarding a patient's prior authorization that the plan sent back for more documentation."
 - history_id: H020
   purpose: challenge
   use_cases:

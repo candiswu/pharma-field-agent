@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Brief end-of-clinic conversation with Dr. Laurent; the note records no requests, questions, or logistics.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"General conversation. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises nothing actionable; older items are covered by the pre-call brief.\",\"evidence\":[{\"record_id\":\"H029-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5084,
+      "output_tokens": 279,
+      "reported_cost_usd": 0.0271488,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.431923458003439
+  }
+]

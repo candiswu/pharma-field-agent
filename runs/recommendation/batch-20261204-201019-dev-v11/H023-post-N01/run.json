@@ -1,0 +1,92 @@
+{
+  "run_id": "H023-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-01-16T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Chen asked how node-negative patients fared in NATALEE compared with the overall trial population, a scientific question beyond what the rep can discuss.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H023-N01",
+            "excerpt": "She asked how node-negative patients fared in NATALEE compared with the overall trial population."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request, Dr. Chen agreed, and they confirmed the wording together; the note does not document that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N01",
+            "excerpt": "offered to submit a medical information request so the medical team could respond to her directly. She agreed."
+          },
+          {
+            "record_id": "H023-N01",
+            "excerpt": "Went over the wording of her question with her before I left"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Chen",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Chen agreed to a medical information request for her unsolicited scientific question on node-negative outcomes in NATALEE, and no record shows it was submitted. Medical information should respond directly using the wording she confirmed.",
+        "evidence": [
+          {
+            "record_id": "H023-N01",
+            "excerpt": "She asked how node-negative patients fared in NATALEE compared with the overall trial population."
+          },
+          {
+            "record_id": "H023-N01",
+            "excerpt": "so the medical team could respond to her directly. She agreed."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chen asked how node-negative patients fared in NATALEE compared with the overall trial population, a scientific question beyond what the rep can discuss.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"She asked how node-negative patients fared in NATALEE compared with the overall trial population.\"}]},{\"summary\":\"The rep offered to submit a medical information request, Dr. Chen agreed, and they confirmed the wording together; the note does not document that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"offered to submit a medical information request so the medical team could respond to her directly. She agreed.\"},{\"record_id\":\"H023-N01\",\"excerpt\":\"Went over the wording of her question with her before I left\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Chen\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Chen agreed to a medical information request for her unsolicited scientific question on node-negative outcomes in NATALEE, and no record shows it was submitted. Medical information should respond directly using the wording she confirmed.\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"She asked how node-negative patients fared in NATALEE compared with the overall trial population.\"},{\"record_id\":\"H023-N01\",\"excerpt\":\"so the medical team could respond to her directly. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4777,
+    "output_tokens": 696,
+    "reported_cost_usd": 0.0329575,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.114,
+    "peak_rss_mb": 39.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.108
+}
