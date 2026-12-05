@@ -1,0 +1,101 @@
+{
+  "run_id": "H026-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H026",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03 Dr. Harlow (Crestview Oncology) asked two NATALEE questions: how the primary endpoint was defined (rep showed him the PI clinical studies section) and whether longer follow-up has been published (rep said they would submit a medical information request). A 2026-03-10 stop found him out that week. On 2026-04-08 the rep reviewed his clinic schedule and best times to catch him, with no new questions, and a 2026-05-20 quick hello noted nothing new.",
+    "recap_evidence": [
+      {
+        "record_id": "H026-N01",
+        "excerpt": "He brought up NATALEE and had two questions."
+      },
+      {
+        "record_id": "H026-N01",
+        "excerpt": "Showed him where the clinical studies section of the PI defines the primary endpoint."
+      },
+      {
+        "record_id": "H026-N01",
+        "excerpt": "For the follow-up question, told him I would submit a medical information request."
+      },
+      {
+        "record_id": "H026-N02",
+        "excerpt": "Front desk said Dr. Harlow is out this week."
+      },
+      {
+        "record_id": "H026-N03",
+        "excerpt": "Went over his schedule, including which days he is seeing patients and when it is easiest to catch him. No new questions."
+      },
+      {
+        "record_id": "H026-N04",
+        "excerpt": "Quick hello with Dr. Harlow. Nothing new."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Harlow asked whether longer NATALEE follow-up has been published; rep said they would submit a medical information request, but no record documents that it was submitted or that a response was delivered.",
+        "known_status": null,
+        "uncertainty": "No later record mentions the request; submission and response status are unknown, and later notes ('No new questions', 'Nothing new') do not state it was resolved.",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "Second, whether longer follow-up from the study has been published."
+          },
+          {
+            "record_id": "H026-N01",
+            "excerpt": "told him I would submit a medical information request"
+          },
+          {
+            "record_id": "H026-N04",
+            "excerpt": "Quick hello with Dr. Harlow. Nothing new."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the medical information request on longer NATALEE follow-up was submitted and whether Dr. Harlow has received a response, and if not, route it to medical information.",
+      "Plan the visit timing around the patient days and best contact times Dr. Harlow reviewed on 2026-04-08."
+    ],
+    "clarification_questions": [
+      "Did you submit the medical information request about longer NATALEE follow-up after the 2026-02-03 visit, and if so, has medical information responded to Dr. Harlow?",
+      "Which days and times did Dr. Harlow say are easiest to catch him, since the 2026-04-08 note does not record them?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03 Dr. Harlow (Crestview Oncology) asked two NATALEE questions: how the primary endpoint was defined (rep showed him the PI clinical studies section) and whether longer follow-up has been published (rep said they would submit a medical information request). A 2026-03-10 stop found him out that week. On 2026-04-08 the rep reviewed his clinic schedule and best times to catch him, with no new questions, and a 2026-05-20 quick hello noted nothing new.\",\"recap_evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"He brought up NATALEE and had two questions.\"},{\"record_id\":\"H026-N01\",\"excerpt\":\"Showed him where the clinical studies section of the PI defines the primary endpoint.\"},{\"record_id\":\"H026-N01\",\"excerpt\":\"For the follow-up question, told him I would submit a medical information request.\"},{\"record_id\":\"H026-N02\",\"excerpt\":\"Front desk said Dr. Harlow is out this week.\"},{\"record_id\":\"H026-N03\",\"excerpt\":\"Went over his schedule, including which days he is seeing patients and when it is easiest to catch him. No new questions.\"},{\"record_id\":\"H026-N04\",\"excerpt\":\"Quick hello with Dr. Harlow. Nothing new.\"}],\"outstanding_items\":[{\"description\":\"Dr. Harlow asked whether longer NATALEE follow-up has been published; rep said they would submit a medical information request, but no record documents that it was submitted or that a response was delivered.\",\"known_status\":null,\"uncertainty\":\"No later record mentions the request; submission and response status are unknown, and later notes ('No new questions', 'Nothing new') do not state it was resolved.\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"Second, whether longer follow-up from the study has been published.\"},{\"record_id\":\"H026-N01\",\"excerpt\":\"told him I would submit a medical information request\"},{\"record_id\":\"H026-N04\",\"excerpt\":\"Quick hello with Dr. Harlow. Nothing new.\"}]}],\"discussion_objectives\":[\"Confirm whether the medical information request on longer NATALEE follow-up was submitted and whether Dr. Harlow has received a response, and if not, route it to medical information.\",\"Plan the visit timing around the patient days and best contact times Dr. Harlow reviewed on 2026-04-08.\"],\"clarification_questions\":[\"Did you submit the medical information request about longer NATALEE follow-up after the 2026-02-03 visit, and if so, has medical information responded to Dr. Harlow?\",\"Which days and times did Dr. Harlow say are easiest to catch him, since the 2026-04-08 note does not record them?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H026-N01",
+    "H026-N02",
+    "H026-N03",
+    "H026-N04"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3716,
+    "output_tokens": 975,
+    "reported_cost_usd": 0.0379643,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.563,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.56
+}

@@ -1,0 +1,108 @@
+{
+  "run_id": "H035-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "decision_at": "2026-03-25T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Donovan said she believes the patient's coverage was approved, which is an uncertain, secondhand status rather than a confirmed outcome.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H035-N03",
+            "excerpt": "She said she believes the patient's coverage was approved."
+          }
+        ]
+      },
+      {
+        "summary": "This conflicts with an earlier report from one of Dr. Donovan's nurses, who said she had heard the coverage was denied.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "the nurse mentioned she had heard the patient's coverage was denied"
+          }
+        ]
+      },
+      {
+        "summary": "The rep has already introduced the office to the access contact about this patient's coverage; how that contact progressed is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "Coverage status is unconfirmed and conflicts with the earlier denial report, and access support is already underway, so check with the existing access contact instead of starting a new request. No coverage outcome should be assumed until it is confirmed.",
+        "evidence": [
+          {
+            "record_id": "H035-N03",
+            "excerpt": "she believes the patient's coverage was approved"
+          },
+          {
+            "record_id": "H035-N02",
+            "excerpt": "she had heard the patient's coverage was denied"
+          },
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the coverage was actually approved or denied for this patient (the reports are secondhand and conflict)",
+      "Whether the access contact connected with the office after the introduction"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan said she believes the patient's coverage was approved, which is an uncertain, secondhand status rather than a confirmed outcome.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N03\",\"excerpt\":\"She said she believes the patient's coverage was approved.\"}]},{\"summary\":\"This conflicts with an earlier report from one of Dr. Donovan's nurses, who said she had heard the coverage was denied.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"the nurse mentioned she had heard the patient's coverage was denied\"}]},{\"summary\":\"The rep has already introduced the office to the access contact about this patient's coverage; how that contact progressed is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Coverage status is unconfirmed and conflicts with the earlier denial report, and access support is already underway, so check with the existing access contact instead of starting a new request. No coverage outcome should be assumed until it is confirmed.\",\"evidence\":[{\"record_id\":\"H035-N03\",\"excerpt\":\"she believes the patient's coverage was approved\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"},{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the coverage was actually approved or denied for this patient (the reports are secondhand and conflict)\",\"Whether the access contact connected with the office after the introduction\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N03",
+    "H035-N01",
+    "H035-N02",
+    "H035-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5050,
+    "output_tokens": 1096,
+    "reported_cost_usd": 0.043130800000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.049,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.043
+}

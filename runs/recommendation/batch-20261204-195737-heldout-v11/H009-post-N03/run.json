@@ -1,0 +1,126 @@
+{
+  "run_id": "H009-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-04-07T14:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse asked to move the April team meeting to May.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse asked the rep to bring printed Kisqali prescribing information so the team has copies on hand.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "asked me to bring printed Kisqali prescribing information so they have copies on hand"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio; she did not pose a specific question for a written answer.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "the team has been talking about how monitoring differs between Kisqali and Verzenio"
+          }
+        ]
+      },
+      {
+        "summary": "The rep agreed to bring the PI to the May meeting; a related comparison question from Dr. Brooks already went to medical information, and its response status is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "Agreed to bring the PI to the May meeting."
+          },
+          {
+            "record_id": "H009-E01",
+            "excerpt": "Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Summit Valley team",
+        "handled_by": "rep",
+        "timing": "May team meeting",
+        "rationale": "The nurse asked for printed Kisqali PI copies, and the rep agreed to bring them to the May meeting. The rep provides the PI only and does not discuss comparative monitoring; any specific comparative question from the team would go to medical information.",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "asked me to bring printed Kisqali prescribing information so they have copies on hand"
+          },
+          {
+            "record_id": "H009-N03",
+            "excerpt": "Agreed to bring the PI to the May meeting."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "May",
+        "rationale": "The nurse moved the April team meeting to May, so the rep should reschedule the visit.",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked to move the April team meeting to May.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}]},{\"summary\":\"The nurse asked the rep to bring printed Kisqali prescribing information so the team has copies on hand.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"asked me to bring printed Kisqali prescribing information so they have copies on hand\"}]},{\"summary\":\"The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio; she did not pose a specific question for a written answer.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"the team has been talking about how monitoring differs between Kisqali and Verzenio\"}]},{\"summary\":\"The rep agreed to bring the PI to the May meeting; a related comparison question from Dr. Brooks already went to medical information, and its response status is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"},{\"record_id\":\"H009-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Brooks's question on Kisqali vs. abemaciclib in adjuvant patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Summit Valley team\",\"handled_by\":\"rep\",\"timing\":\"May team meeting\",\"rationale\":\"The nurse asked for printed Kisqali PI copies, and the rep agreed to bring them to the May meeting. The rep provides the PI only and does not discuss comparative monitoring; any specific comparative question from the team would go to medical information.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"asked me to bring printed Kisqali prescribing information so they have copies on hand\"},{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May\",\"rationale\":\"The nurse moved the April team meeting to May, so the rep should reschedule the visit.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N03",
+    "H009-N01",
+    "H009-N02",
+    "H009-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5093,
+    "output_tokens": 1390,
+    "reported_cost_usd": 0.049418899999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.241,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.236
+}

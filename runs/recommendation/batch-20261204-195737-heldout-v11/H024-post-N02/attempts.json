@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"He mentioned some colleagues in his group use abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"The rep recorded that Dr. Pierce made no request during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a comment about colleagues' practice with no request, question or logistics issue to act on. Proposing actions to change the HCP's or his group's treatment choices would be persuasion, which is out of scope.\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4935,
+      "output_tokens": 415,
+      "reported_cost_usd": 0.028628200000000003,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.411390083005244
+  }
+]

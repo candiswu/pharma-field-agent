@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz reports he has not yet received a response to his OS question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}]},{\"summary\":\"The rep submitted a medical information request for this OS question on 2026-01-23; the records do not show whether a response was sent or delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N01\",\"excerpt\":\"OS data in the adjuvant setting specifically\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request for this question is already on record, so the rep should check its status with medical information rather than submit a duplicate. The check should confirm whether a written response was sent and how it was delivered, since Dr. Ortiz says he has not received one.\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"he hasn't heard back yet on his OS question\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether medical information has sent a response to the 2026-01-23 request, and how it was delivered\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5052,
+      "output_tokens": 712,
+      "reported_cost_usd": 0.035502799999999994,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.446370459001628
+  }
+]

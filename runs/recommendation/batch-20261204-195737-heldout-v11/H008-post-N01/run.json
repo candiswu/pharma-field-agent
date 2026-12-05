@@ -1,0 +1,102 @@
+{
+  "run_id": "H008-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-01-20T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that a new adjuvant patient's prior authorization needs supporting paperwork from the office and asked if someone could walk her through what is usually needed.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "A new adjuvant patient's prior authorization needs supporting paperwork from the office"
+          },
+          {
+            "record_id": "H008-N01",
+            "excerpt": "she wanted to know if someone could walk her through what's usually needed"
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the coordinator they would connect her with the access contact; no referral or submission is documented yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Told her I'd connect her with our access contact"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Osei was not on the call.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Dr. Osei wasn't on the call."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for guidance on prior authorization supporting paperwork, and the rep promised to connect her with the access contact, but no referral is documented as done. Routing this to access/reimbursement follows through on that commitment without promising coverage.",
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "she wanted to know if someone could walk her through what's usually needed"
+          },
+          {
+            "record_id": "H008-N01",
+            "excerpt": "Told her I'd connect her with our access contact"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that a new adjuvant patient's prior authorization needs supporting paperwork from the office and asked if someone could walk her through what is usually needed.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"A new adjuvant patient's prior authorization needs supporting paperwork from the office\"},{\"record_id\":\"H008-N01\",\"excerpt\":\"she wanted to know if someone could walk her through what's usually needed\"}]},{\"summary\":\"The rep told the coordinator they would connect her with the access contact; no referral or submission is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"Told her I'd connect her with our access contact\"}]},{\"summary\":\"Dr. Osei was not on the call.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"Dr. Osei wasn't on the call.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for guidance on prior authorization supporting paperwork, and the rep promised to connect her with the access contact, but no referral is documented as done. Routing this to access/reimbursement follows through on that commitment without promising coverage.\",\"evidence\":[{\"record_id\":\"H008-N01\",\"excerpt\":\"she wanted to know if someone could walk her through what's usually needed\"},{\"record_id\":\"H008-N01\",\"excerpt\":\"Told her I'd connect her with our access contact\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4752,
+    "output_tokens": 650,
+    "reported_cost_usd": 0.0318019,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.71,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.705
+}

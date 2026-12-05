@@ -1,0 +1,81 @@
+{
+  "run_id": "H025-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-01-30T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Siddiqui reported that things are going smoothly with her adjuvant patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "She said things are going smoothly with her adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep noted that no requests were made during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item that needs follow-up. This does not mean all issues are resolved.",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Siddiqui reported that things are going smoothly with her adjuvant patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"She said things are going smoothly with her adjuvant patients.\"}]},{\"summary\":\"The rep noted that no requests were made during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item that needs follow-up. This does not mean all issues are resolved.\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4712,
+    "output_tokens": 354,
+    "reported_cost_usd": 0.0255877,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.039,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.035
+}

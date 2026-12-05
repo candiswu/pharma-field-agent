@@ -1,0 +1,88 @@
+{
+  "run_id": "H035-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "decision_at": "2026-01-15T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told her the area access contact can work with her staff and said they would send the office's details; this is an intent, not a documented submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "Told her the access contact for her area can work with her staff and that I'd send them her office's details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked for help with a patient's insurance coverage, and the rep committed to connecting the office with the area access contact; no record shows this referral has been made yet. Coverage-process help belongs to access and reimbursement, with no coverage outcome promised.",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H035-N01",
+            "excerpt": "that I'd send them her office's details"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told her the area access contact can work with her staff and said they would send the office's details; this is an intent, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"Told her the access contact for her area can work with her staff and that I'd send them her office's details.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked for help with a patient's insurance coverage, and the rep committed to connecting the office with the area access contact; no record shows this referral has been made yet. Coverage-process help belongs to access and reimbursement, with no coverage outcome promised.\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"},{\"record_id\":\"H035-N01\",\"excerpt\":\"that I'd send them her office's details\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4781,
+    "output_tokens": 549,
+    "reported_cost_usd": 0.0300451,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.404,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.396
+}

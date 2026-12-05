@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell said he currently mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients and is comfortable with that approach.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients\"},{\"record_id\":\"H016-N01\",\"excerpt\":\"He said he is comfortable with it and it fits how his practice runs at the moment\"}]},{\"summary\":\"The rep noted that Dr. Bell made no requests during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records the physician's current treatment approach and explicitly states no requests, questions or logistics needing follow-up. Proposing plans to change his prescribing approach would be out of scope.\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4796,
+      "output_tokens": 467,
+      "reported_cost_usd": 0.028553600000000002,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.601440082995396
+  }
+]

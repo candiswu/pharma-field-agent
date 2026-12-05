@@ -1,0 +1,74 @@
+{
+  "run_id": "H026-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H026",
+  "decision_at": "2026-05-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief check-in with Dr. Harlow; the rep recorded no new questions, requests or issues.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H026-N04",
+            "excerpt": "Quick hello with Dr. Harlow. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises nothing actionable; the earlier medical information request from H026-N01 is not mentioned here and is left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H026-N04",
+            "excerpt": "Nothing new."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Brief check-in with Dr. Harlow; the rep recorded no new questions, requests or issues.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Quick hello with Dr. Harlow. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises nothing actionable; the earlier medical information request from H026-N01 is not mentioned here and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H026-N04",
+    "H026-N01",
+    "H026-N02",
+    "H026-N03"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5009,
+    "output_tokens": 308,
+    "reported_cost_usd": 0.027086100000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.638,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.633
+}

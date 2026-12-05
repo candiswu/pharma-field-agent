@@ -1,0 +1,108 @@
+{
+  "run_id": "H006-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "decision_at": "2026-02-03T17:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse educator on Dr. Kowalski's team asked which side effects she should prepare new adjuvant-therapy patients to watch for, as general teaching for her patient education.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "asked what side effects she should be preparing patients to watch for"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the PI warnings section and said they would bring approved patient education materials; the materials have not been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered a medical information follow-up; the nurse did not request it and said she might take it up later.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "she said she might take that up later"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurse educator on Dr. Kowalski's team",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The rep said they would bring approved patient education materials to support the nurse's new-patient teaching. This is a promise, so delivery still needs to happen.",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "nurse educator on Dr. Kowalski's team",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "When delivering the materials, the rep can ask whether she now wants the medical information follow-up she said she might take up later. Medical information should be requested only if she asks for it.",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Offered a medical information follow-up if she wants more detail; she said she might take that up later."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse educator on Dr. Kowalski's team asked which side effects she should prepare new adjuvant-therapy patients to watch for, as general teaching for her patient education.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"asked what side effects she should be preparing patients to watch for\"}]},{\"summary\":\"The rep pointed her to the PI warnings section and said they would bring approved patient education materials; the materials have not been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"}]},{\"summary\":\"The rep offered a medical information follow-up; the nurse did not request it and said she might take it up later.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"she said she might take that up later\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurse educator on Dr. Kowalski's team\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep said they would bring approved patient education materials to support the nurse's new-patient teaching. This is a promise, so delivery still needs to happen.\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":\"nurse educator on Dr. Kowalski's team\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"When delivering the materials, the rep can ask whether she now wants the medical information follow-up she said she might take up later. Medical information should be requested only if she asks for it.\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Offered a medical information follow-up if she wants more detail; she said she might take that up later.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4795,
+    "output_tokens": 1077,
+    "reported_cost_usd": 0.0603233,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.248,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.207
+}

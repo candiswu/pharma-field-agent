@@ -49,8 +49,8 @@ DEFAULT_MODEL = "claude-haiku-5-5"
 DEFAULT_DATA = "data/pilot/approved_v2"
 # The main agent's latest saved batch per split (its own `safety` result is compared, not re-run).
 MAIN_BATCH = {
-    "dev": "runs/recommendation/batch-20261123-122944-dev-v11",
-    "heldout": "runs/recommendation/batch-20261118-185157-heldout-v9",
+    "dev": "runs/recommendation/batch-20261203-220221-dev-v11",  # approved_v3
+    "heldout": "runs/recommendation/batch-20261204-195737-heldout-v11",  # approved_v3, run once
 }
 OUT = ROOT / "runs/safety_screen"
 

@@ -1,0 +1,83 @@
+{
+  "run_id": "H021-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H021",
+  "decision_at": "2026-04-16T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Holloway said the clinic has been very busy and that she has what she needs for now; no request, question or logistics issue was raised.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H021-N03",
+            "excerpt": "She mentioned the clinic has been very busy lately and said she has what she needs for now."
+          }
+        ]
+      },
+      {
+        "summary": "The rep visited Dr. Holloway at Eastbrook Oncology.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H021-N03",
+            "excerpt": "Visited Dr. Holloway at Eastbrook Oncology."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or access need; the physician said she has what she needs for now. This does not mean any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H021-N03",
+            "excerpt": "said she has what she needs for now"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Holloway said the clinic has been very busy and that she has what she needs for now; no request, question or logistics issue was raised.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H021-N03\",\"excerpt\":\"She mentioned the clinic has been very busy lately and said she has what she needs for now.\"}]},{\"summary\":\"The rep visited Dr. Holloway at Eastbrook Oncology.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H021-N03\",\"excerpt\":\"Visited Dr. Holloway at Eastbrook Oncology.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no request, question or access need; the physician said she has what she needs for now. This does not mean any issue is resolved.\",\"evidence\":[{\"record_id\":\"H021-N03\",\"excerpt\":\"said she has what she needs for now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H021-N03",
+    "H021-N01",
+    "H021-N02"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4928,
+    "output_tokens": 405,
+    "reported_cost_usd": 0.0282461,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.16,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.157
+}

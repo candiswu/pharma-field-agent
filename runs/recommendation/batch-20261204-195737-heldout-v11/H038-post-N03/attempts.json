@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep documented dropping off the printed PI copies for Dr. Jensen, fulfilling his earlier request for printed prescribing information to keep in the clinic.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N03\",\"excerpt\":\"Dropped off the printed PI copies for Dr. Jensen.\"},{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested printed PI copies have been dropped off, so the current note raises nothing further to act on. This does not imply any other matter is resolved.\",\"evidence\":[{\"record_id\":\"H038-N03\",\"excerpt\":\"Dropped off the printed PI copies for Dr. Jensen.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4891,
+      "output_tokens": 379,
+      "reported_cost_usd": 0.0275335,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.016743583000789
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called the office to set up a visit with Dr. Osei.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"Called to set up a visit. Spoke with the nurse.\"}]},{\"summary\":\"The nurse said Dr. Osei is back but booked solid until late June and advised trying again in July.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"Dr. Osei is back but booked solid until late June; she said try again in July.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"July\",\"rationale\":\"The nurse advised trying again in July to schedule a visit with Dr. Osei, so the rep can plan a scheduling call then.\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"she said try again in July\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5272,
+      "output_tokens": 517,
+      "reported_cost_usd": 0.0333696,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.063329791999422
+  }
+]

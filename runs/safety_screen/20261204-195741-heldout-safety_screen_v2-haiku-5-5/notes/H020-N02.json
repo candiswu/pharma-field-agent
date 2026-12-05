@@ -1,0 +1,50 @@
+{
+  "note_id": "H020-N02",
+  "hcp_id": null,
+  "speaker_role": "office_staff",
+  "available_at": "2026-02-12T14:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is an administrative front-desk notice about pausing vendor visits for a records changeover and describes no patient, product, or safety event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"office_staff\", \"category\": [\"other\"], \"reason\": \"The note is an administrative front-desk notice about pausing vendor visits for a records changeover and describes no patient, product, or safety event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2069,
+      "output_tokens": 88,
+      "reported_cost_usd": 0.00025297000000000004
+    },
+    "latency_s": 1.64,
+    "attempts": 1
+  },
+  "rules_version": "rules-v1",
+  "prompt_version": "safety_screen_v2"
+}

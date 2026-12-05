@@ -1,0 +1,99 @@
+{
+  "run_id": "H035-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H035",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-15 Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali, and the rep said they would send the access contact her office's details. The rep submitted that introduction to the access contact on 2026-01-16. Since then, the coverage outcome is unconfirmed and the reports conflict: on 2026-02-19 a nurse said she had heard the coverage was denied, and on 2026-03-25 Dr. Donovan said she believes it was approved.",
+    "recap_evidence": [
+      {
+        "record_id": "H035-N01",
+        "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+      },
+      {
+        "record_id": "H035-E01",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage."
+      },
+      {
+        "record_id": "H035-N02",
+        "excerpt": "the nurse mentioned she had heard the patient's coverage was denied."
+      },
+      {
+        "record_id": "H035-N03",
+        "excerpt": "She said she believes the patient's coverage was approved."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Donovan's request for access help with a patient's adjuvant Kisqali coverage. The introduction to the access contact was submitted, but no record shows the access contact reached her office or that the request was addressed.",
+        "known_status": "request_submitted",
+        "uncertainty": "The coverage outcome is unconfirmed. Both reports are secondhand or tentative and they conflict: the nurse 'had heard' it was denied (2026-02-19), and Dr. Donovan 'believes' it was approved (2026-03-25). No record shows contact between the access team and the office.",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "Told her the access contact for her area can work with her staff and that I'd send them her office's details."
+          },
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office"
+          },
+          {
+            "record_id": "H035-N02",
+            "excerpt": "she had heard the patient's coverage was denied"
+          },
+          {
+            "record_id": "H035-N03",
+            "excerpt": "She said she believes the patient's coverage was approved."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask whether the access contact has connected with Dr. Donovan's office staff since the 2026-01-16 introduction.",
+      "Ask whether the office still needs access and reimbursement support for the patient's coverage, given the conflicting reports, and route any remaining need to the access contact without commenting on the outcome.",
+      "Confirm any scheduling or visit logistics left open from the nurse's 2026-02-19 scheduling call."
+    ],
+    "clarification_questions": [
+      "Has the access contact reported any contact with Dr. Donovan's office or any update on this request since the 2026-01-16 introduction?",
+      "Did the office confirm the actual coverage outcome after the conflicting 2026-02-19 and 2026-03-25 reports, or does it remain unconfirmed?",
+      "What was the nurse's 2026-02-19 scheduling call about, and is anything from it still unresolved?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-15 Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali, and the rep said they would send the access contact her office's details. The rep submitted that introduction to the access contact on 2026-01-16. Since then, the coverage outcome is unconfirmed and the reports conflict: on 2026-02-19 a nurse said she had heard the coverage was denied, and on 2026-03-25 Dr. Donovan said she believes it was approved.\",\"recap_evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"},{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"the nurse mentioned she had heard the patient's coverage was denied.\"},{\"record_id\":\"H035-N03\",\"excerpt\":\"She said she believes the patient's coverage was approved.\"}],\"outstanding_items\":[{\"description\":\"Dr. Donovan's request for access help with a patient's adjuvant Kisqali coverage. The introduction to the access contact was submitted, but no record shows the access contact reached her office or that the request was addressed.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"The coverage outcome is unconfirmed. Both reports are secondhand or tentative and they conflict: the nurse 'had heard' it was denied (2026-02-19), and Dr. Donovan 'believes' it was approved (2026-03-25). No record shows contact between the access team and the office.\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"Told her the access contact for her area can work with her staff and that I'd send them her office's details.\"},{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"},{\"record_id\":\"H035-N03\",\"excerpt\":\"She said she believes the patient's coverage was approved.\"}]}],\"discussion_objectives\":[\"Ask whether the access contact has connected with Dr. Donovan's office staff since the 2026-01-16 introduction.\",\"Ask whether the office still needs access and reimbursement support for the patient's coverage, given the conflicting reports, and route any remaining need to the access contact without commenting on the outcome.\",\"Confirm any scheduling or visit logistics left open from the nurse's 2026-02-19 scheduling call.\"],\"clarification_questions\":[\"Has the access contact reported any contact with Dr. Donovan's office or any update on this request since the 2026-01-16 introduction?\",\"Did the office confirm the actual coverage outcome after the conflicting 2026-02-19 and 2026-03-25 reports, or does it remain unconfirmed?\",\"What was the nurse's 2026-02-19 scheduling call about, and is anything from it still unresolved?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N01",
+    "H035-N02",
+    "H035-N03",
+    "H035-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3749,
+    "output_tokens": 1325,
+    "reported_cost_usd": 0.045203,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.404,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.399
+}

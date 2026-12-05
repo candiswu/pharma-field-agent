@@ -1,0 +1,93 @@
+{
+  "run_id": "H027-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-05-11T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Mitchell relayed that her coordinator told her coverage came through for the patient whose prior authorization had been stuck, an update on the issue raised in H027-N02 and introduced to the access contact in H027-E01.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck"
+          },
+          {
+            "record_id": "H027-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+          }
+        ]
+      },
+      {
+        "summary": "The physician made no other requests during this visit.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note reports that the previously stuck prior authorization now has coverage and contains no new request, so no new commercial action is needed. This does not represent any coverage commitment by the company.",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "the coverage came through for the patient whose prior authorization had been stuck"
+          },
+          {
+            "record_id": "H027-N04",
+            "excerpt": "No other requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mitchell relayed that her coordinator told her coverage came through for the patient whose prior authorization had been stuck, an update on the issue raised in H027-N02 and introduced to the access contact in H027-E01.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"}]},{\"summary\":\"The physician made no other requests during this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note reports that the previously stuck prior authorization now has coverage and contains no new request, so no new commercial action is needed. This does not represent any coverage commitment by the company.\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"the coverage came through for the patient whose prior authorization had been stuck\"},{\"record_id\":\"H027-N04\",\"excerpt\":\"No other requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N04",
+    "H027-N01",
+    "H027-N02",
+    "H027-N03",
+    "H027-E01"
+  ],
+  "prompt_version": "v11",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5129,
+    "output_tokens": 520,
+    "reported_cost_usd": 0.0323253,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.128,
+    "peak_rss_mb": 38.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.122
+}
