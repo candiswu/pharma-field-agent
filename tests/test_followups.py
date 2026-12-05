@@ -403,8 +403,10 @@ def test_app_smoke_login_and_rep_isolation():
     shown = " ".join([m.value for m in at.markdown] + [b.label for b in at.button])
     ds = fu.load_dataset()
     plan = fu.call_plan_as_of(ds, DEMO)
-    for hid in plan.hcps_for("R01"):
-        assert ds.hcps[hid]["hcp_name"] not in shown  # rep 2 never sees rep 1's HCPs
+    # By doctor ID, not name: approved_v3 has two different doctors named Dr. Priya Raman (H005, H015).
+    on_screen = {b.key.removeprefix("name-") for b in at.button if (b.key or "").startswith("name-")}
+    assert on_screen and on_screen <= set(plan.hcps_for("R02"))  # rep 2 never sees rep 1's HCPs
+    assert not on_screen & set(plan.hcps_for("R01"))
     assert any(ds.hcps[h]["hcp_name"] in shown for h in plan.hcps_for("R02"))
     for page in ("views/brief.py", "views/after_call.py", "views/territory.py"):
         at.switch_page(page)

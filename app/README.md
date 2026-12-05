@@ -45,7 +45,7 @@ Run each in its own terminal, from the repo root:
 |---|---|---|---|
 | Rep Assistant | `rep1` | `demo-r01` | Rep R01, North territory, own call plan only |
 | Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory, own call plan only |
-| Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory (data from approved_v3; empty on approved_v2) |
+| Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory |
 | Command Center | `brand_demo` | `change-me-brand` | Overview, Brand insights, About |
 | Command Center | `leader_demo` | `change-me-leader` | Overview, Field leadership, About |
 | Command Center | `safety_demo` | `change-me-safety` | Overview, Safety queue, About |

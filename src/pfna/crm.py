@@ -32,7 +32,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_DIR = ROOT / "data/pilot/approved_v2"  # golden set the apps are on until the v3 freeze
+SOURCE_DIR = ROOT / "data/pilot/approved_v3"  # golden set (held-out frozen and run Dec 4)
 CRM_DIR = Path(os.environ.get("PFNA_CRM_DIR", ROOT / "demo_crm"))
 
 NOTE_COLS = [
