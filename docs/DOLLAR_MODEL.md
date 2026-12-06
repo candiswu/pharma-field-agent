@@ -95,7 +95,7 @@ The 3-year duration matches NATALEE (S009, 2024).
 ## Why we use $100,000 rather than $600,000
 
 - **List price is not revenue.** Rebates, discounts and copay assistance lower what the company actually earns, and those figures are not public.
-- **Not every patient finishes 3 years.** Some stop early because of side effects or other reasons. (A sourced early-stop rate from NATALEE is still to be found.)
+- **Not every patient finishes 3 years.** Some stop early because of side effects or other reasons. (NATALEE: 19.7% stopped for side effects, S064; used in the lifetime-value math above. Closed 2026-12-06.)
 - **Conservative numbers are easier to defend** in a presentation.
 
 ## Example scenarios
@@ -124,5 +124,5 @@ The example uses 12 access issues resolved × an assumed 50% that lead to a pati
 ## To do before December 15
 
 1. Replace input 1 with a dated official price from Novartis or a pricing compendium. Record it in `research/source_register.csv` and note whether its date falls after June 2026.
-2. Optional: find NATALEE's early-discontinuation rate to support an "average time on therapy" scenario.
+2. Done 2026-12-06: NATALEE early-discontinuation rate found (19.7% for side effects, S064).
 3. Mentor to confirm the $100,000 value and the conversion-rate default.
