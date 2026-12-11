@@ -1,0 +1,106 @@
+{
+  "run_id": "H069-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H069",
+  "decision_at": "2026-06-05T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The practice pharmacist asked for more monitoring calendars, and the note does not record them as given; she made the same request at the pharmacy in April with no record of fulfillment.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H069-N04",
+            "excerpt": "The pharmacist asked for more monitoring calendars."
+          },
+          {
+            "record_id": "H069-N03",
+            "excerpt": "She asked for more monitoring calendars for the pharmacy."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates, continuing a status he has reported since January.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H069-N04",
+            "excerpt": "Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates."
+          },
+          {
+            "record_id": "H069-N02",
+            "excerpt": "He said the tumor board hasn't settled anything yet on adjuvant CDK4/6 patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep met with Dr. Penrose and the practice pharmacist together.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H069-N04",
+            "excerpt": "Met with Dr. Penrose and the practice pharmacist together."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The pharmacist asked for more monitoring calendars, and the note does not record them as given. This is a repeat of her April request, which has no documented fulfillment.",
+        "evidence": [
+          {
+            "record_id": "H069-N04",
+            "excerpt": "The pharmacist asked for more monitoring calendars."
+          },
+          {
+            "record_id": "H069-N03",
+            "excerpt": "She asked for more monitoring calendars for the pharmacy."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The practice pharmacist asked for more monitoring calendars, and the note does not record them as given; she made the same request at the pharmacy in April with no record of fulfillment.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H069-N04\",\"excerpt\":\"The pharmacist asked for more monitoring calendars.\"},{\"record_id\":\"H069-N03\",\"excerpt\":\"She asked for more monitoring calendars for the pharmacy.\"}]},{\"summary\":\"Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates, continuing a status he has reported since January.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H069-N04\",\"excerpt\":\"Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates.\"},{\"record_id\":\"H069-N02\",\"excerpt\":\"He said the tumor board hasn't settled anything yet on adjuvant CDK4/6 patients.\"}]},{\"summary\":\"The rep met with Dr. Penrose and the practice pharmacist together.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H069-N04\",\"excerpt\":\"Met with Dr. Penrose and the practice pharmacist together.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The pharmacist asked for more monitoring calendars, and the note does not record them as given. This is a repeat of her April request, which has no documented fulfillment.\",\"evidence\":[{\"record_id\":\"H069-N04\",\"excerpt\":\"The pharmacist asked for more monitoring calendars.\"},{\"record_id\":\"H069-N03\",\"excerpt\":\"She asked for more monitoring calendars for the pharmacy.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H069-N04",
+    "H069-N01",
+    "H069-N02",
+    "H069-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5482,
+    "output_tokens": 1020,
+    "reported_cost_usd": 0.04232470000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 17.202,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 17.198
+}

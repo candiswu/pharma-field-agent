@@ -1,0 +1,92 @@
+{
+  "run_id": "H075-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H075",
+  "decision_at": "2026-03-04T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Oduya asked for the approved dosing card and the patient brochure.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H075-N01",
+            "excerpt": "Asked for the approved dosing card and the patient brochure"
+          }
+        ]
+      },
+      {
+        "summary": "The rep left both requested materials with Dr. Oduya, so nothing he asked for is outstanding.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H075-N01",
+            "excerpt": "left both with him"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Oduya said most of his patients have lung or GI cancers but he sees some breast cancer patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H075-N01",
+            "excerpt": "most of his patients have lung or GI cancers but he sees some breast cancer patients"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician's only request was fulfilled during the visit, and the current note raises no other question, access need or logistics item. The nurse educator's earlier request for more calendars is a separate site-level item that this note does not mention, so the pre-call brief covers it.",
+        "evidence": [
+          {
+            "record_id": "H075-N01",
+            "excerpt": "left both with him"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oduya asked for the approved dosing card and the patient brochure.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H075-N01\",\"excerpt\":\"Asked for the approved dosing card and the patient brochure\"}]},{\"summary\":\"The rep left both requested materials with Dr. Oduya, so nothing he asked for is outstanding.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H075-N01\",\"excerpt\":\"left both with him\"}]},{\"summary\":\"Dr. Oduya said most of his patients have lung or GI cancers but he sees some breast cancer patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H075-N01\",\"excerpt\":\"most of his patients have lung or GI cancers but he sees some breast cancer patients\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician's only request was fulfilled during the visit, and the current note raises no other question, access need or logistics item. The nurse educator's earlier request for more calendars is a separate site-level item that this note does not mention, so the pre-call brief covers it.\",\"evidence\":[{\"record_id\":\"H075-N01\",\"excerpt\":\"left both with him\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H075-N01",
+    "H074-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5301,
+    "output_tokens": 651,
+    "reported_cost_usd": 0.0335477,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.226,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.218
+}

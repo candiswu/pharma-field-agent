@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kessler's nurse practitioner asked how Kisqali's adjuvant indication differs from abemaciclib's in terms of which patients each covers.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"She asked how it differs from abemaciclib's adjuvant indication in terms of which patients each one covers.\"}]},{\"summary\":\"The rep reviewed the adjuvant indication with the approved visual aid, declined to compare products, and offered a medical information request, which the NP accepted; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"Told her I'm not able to compare the two products and offered to submit a medical information request on her behalf. She agreed.\"}]},{\"summary\":\"This visit follows up on Dr. Kessler's earlier request that the rep meet her nurse practitioner.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H064-N01\",\"excerpt\":\"She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The NP agreed to have a medical information request submitted on her unsolicited comparative question, which the rep cannot answer. The note documents only the offer and her agreement, not a submission.\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"offered to submit a medical information request on her behalf. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5273,
+      "output_tokens": 649,
+      "reported_cost_usd": 0.03317189999999999,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.768227915978059
+  }
+]

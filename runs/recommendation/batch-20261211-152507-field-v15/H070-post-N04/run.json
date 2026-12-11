@@ -1,0 +1,117 @@
+{
+  "run_id": "H070-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H070",
+  "decision_at": "2026-06-18T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Fairbanks asked for the approved NATALEE summary to pass along to a new colleague joining the practice.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H070-N04",
+            "excerpt": "Dr. Fairbanks has a new colleague joining the practice and asked for the approved NATALEE summary to pass along."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Fairbanks's nurse asked for patient brochures for the office.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H070-N04",
+            "excerpt": "The nurse asked for patient brochures for the office."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would mail both items, but no record shows either was sent.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H070-N04",
+            "excerpt": "Told them I'd mail both."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Fairbanks",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Fairbanks asked for the approved NATALEE summary to share with a new colleague. The rep said they would mail it, but no record shows it was sent.",
+        "evidence": [
+          {
+            "record_id": "H070-N04",
+            "excerpt": "asked for the approved NATALEE summary to pass along"
+          },
+          {
+            "record_id": "H070-N04",
+            "excerpt": "Told them I'd mail both."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "the office",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for patient brochures for the office. The rep said they would mail them, but no record shows they were sent.",
+        "evidence": [
+          {
+            "record_id": "H070-N04",
+            "excerpt": "The nurse asked for patient brochures for the office."
+          },
+          {
+            "record_id": "H070-N04",
+            "excerpt": "Told them I'd mail both."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Fairbanks asked for the approved NATALEE summary to pass along to a new colleague joining the practice.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H070-N04\",\"excerpt\":\"Dr. Fairbanks has a new colleague joining the practice and asked for the approved NATALEE summary to pass along.\"}]},{\"summary\":\"Dr. Fairbanks's nurse asked for patient brochures for the office.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H070-N04\",\"excerpt\":\"The nurse asked for patient brochures for the office.\"}]},{\"summary\":\"The rep said they would mail both items, but no record shows either was sent.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-N04\",\"excerpt\":\"Told them I'd mail both.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Fairbanks\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Fairbanks asked for the approved NATALEE summary to share with a new colleague. The rep said they would mail it, but no record shows it was sent.\",\"evidence\":[{\"record_id\":\"H070-N04\",\"excerpt\":\"asked for the approved NATALEE summary to pass along\"},{\"record_id\":\"H070-N04\",\"excerpt\":\"Told them I'd mail both.\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"recipient\":\"the office\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for patient brochures for the office. The rep said they would mail them, but no record shows they were sent.\",\"evidence\":[{\"record_id\":\"H070-N04\",\"excerpt\":\"The nurse asked for patient brochures for the office.\"},{\"record_id\":\"H070-N04\",\"excerpt\":\"Told them I'd mail both.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N04",
+    "H070-N01",
+    "H070-N02",
+    "H070-N03",
+    "H070-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5542,
+    "output_tokens": 1077,
+    "reported_cost_usd": 0.043791100000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.332,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.298
+}

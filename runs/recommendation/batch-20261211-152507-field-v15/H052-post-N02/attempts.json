@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Solberg confirmed the medical information letter responding to her earlier side-effect comparison question was received.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"She mentioned the medical information letter came through.\"},{\"record_id\":\"H052-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib.\"}]},{\"summary\":\"Dr. Solberg asked for patient brochures.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"Asked for patient brochures\"}]},{\"summary\":\"The rep left a handful of patient brochures with Dr. Solberg, fulfilling the request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"left a handful with her\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The medical information request is documented as received by the physician, and the requested brochures were left during the visit. The current note raises no new request or open item.\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"She mentioned the medical information letter came through.\"},{\"record_id\":\"H052-N02\",\"excerpt\":\"Asked for patient brochures, left a handful with her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5329,
+      "output_tokens": 550,
+      "reported_cost_usd": 0.0316549,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.4393137079896405
+  }
+]

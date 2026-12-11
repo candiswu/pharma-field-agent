@@ -1,0 +1,90 @@
+{
+  "run_id": "H062-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-06-08T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Two of Dr. Ostrander's nurses asked for monitoring calendars to keep at the office, and the note does not record them as provided.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H062-N05",
+            "excerpt": "The nurses asked for monitoring calendars to keep at the office."
+          }
+        ]
+      },
+      {
+        "summary": "The rep met with Dr. Ostrander and two nurses at Lakemont, and the physician raised no questions.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N05",
+            "excerpt": "Met with Dr. Ostrander and two of his nurses at Lakemont."
+          },
+          {
+            "record_id": "H062-N05",
+            "excerpt": "Dr. Ostrander had no questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurses requested monitoring calendars for the office, and the note does not record them as given. The rep can provide approved monitoring calendar materials directly.",
+        "evidence": [
+          {
+            "record_id": "H062-N05",
+            "excerpt": "The nurses asked for monitoring calendars to keep at the office."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Two of Dr. Ostrander's nurses asked for monitoring calendars to keep at the office, and the note does not record them as provided.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H062-N05\",\"excerpt\":\"The nurses asked for monitoring calendars to keep at the office.\"}]},{\"summary\":\"The rep met with Dr. Ostrander and two nurses at Lakemont, and the physician raised no questions.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N05\",\"excerpt\":\"Met with Dr. Ostrander and two of his nurses at Lakemont.\"},{\"record_id\":\"H062-N05\",\"excerpt\":\"Dr. Ostrander had no questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurses requested monitoring calendars for the office, and the note does not record them as given. The rep can provide approved monitoring calendar materials directly.\",\"evidence\":[{\"record_id\":\"H062-N05\",\"excerpt\":\"The nurses asked for monitoring calendars to keep at the office.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N05",
+    "H062-N01",
+    "H062-N02",
+    "H062-N03",
+    "H062-N04",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5621,
+    "output_tokens": 680,
+    "reported_cost_usd": 0.036655,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.318,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.299
+}

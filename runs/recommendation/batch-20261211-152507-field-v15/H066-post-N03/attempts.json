@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Gulfbreeze to reach the coordinator, did not reach her, and left a message; the note does not state the call's purpose.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Called Gulfbreeze for the coordinator.\"},{\"record_id\":\"H066-N03\",\"excerpt\":\"Left a message.\"}]},{\"summary\":\"The front desk said the coordinator was with a patient.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Front desk said she was with a patient.\"}]},{\"summary\":\"For context, the rep already submitted an introduction to the access contact on 2026-02-18 for the coordinator's prior authorization request; its outcome is not recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only an unanswered call and a message left, with no new request or issue, and access help for the earlier prior authorization request is already underway. This does not mean the earlier item is resolved.\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Left a message.\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5454,
+      "output_tokens": 962,
+      "reported_cost_usd": 0.0407823,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 12.785192957991967
+  }
+]

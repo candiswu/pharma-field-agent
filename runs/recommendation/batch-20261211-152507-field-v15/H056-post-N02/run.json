@@ -1,0 +1,90 @@
+{
+  "run_id": "H056-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H056",
+  "decision_at": "2026-03-03T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the warnings and dosage and administration sections of the PI, and she said she would review them.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "Pointed her to the warnings and the dosage and administration sections of the PI"
+          },
+          {
+            "record_id": "H056-N02",
+            "excerpt": "She said she'd look through those sections."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep answered on-label by pointing the nurse to the relevant PI sections, and nothing further was requested; the monitoring calendar was already left with Dr. Hargrove in January.",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "where the LFT monitoring and dose modification guidance are laid out"
+          },
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change\"}]},{\"summary\":\"The rep pointed the nurse to the warnings and dosage and administration sections of the PI, and she said she would review them.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"Pointed her to the warnings and the dosage and administration sections of the PI\"},{\"record_id\":\"H056-N02\",\"excerpt\":\"She said she'd look through those sections.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The rep answered on-label by pointing the nurse to the relevant PI sections, and nothing further was requested; the monitoring calendar was already left with Dr. Hargrove in January.\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"where the LFT monitoring and dose modification guidance are laid out\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N02",
+    "H056-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5310,
+    "output_tokens": 511,
+    "reported_cost_usd": 0.0308129,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.071,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.064
+}

@@ -1,0 +1,136 @@
+{
+  "run_id": "H066-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H066",
+  "decision_at": "2026-05-28T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse navigator asked for Kisqali patient brochures to hand out at new-patient visits.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "The navigator asked for Kisqali patient brochures that she can hand out at new-patient visits."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ellingsworth asked for a copy of the monitoring calendar for the office.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "Dr. Ellingsworth asked for a copy of the monitoring calendar for the office."
+          }
+        ]
+      },
+      {
+        "summary": "The rep did not get to ask about the prior authorizations; an access introduction was submitted in February, but its status since then is not recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "I didn't get a chance to ask about the prior authorizations before we wrapped up"
+          },
+          {
+            "record_id": "H066-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurse navigator",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The navigator requested Kisqali patient brochures, and the note does not record them as given.",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "The navigator asked for Kisqali patient brochures"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Ellingsworth's office",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Ellingsworth requested a copy of the monitoring calendar for the office, and the note does not record it as given.",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "asked for a copy of the monitoring calendar for the office"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The current note raises the prior authorizations, and an access introduction was already submitted in February. Check the status of that assistance with the access contact instead of starting a duplicate request.",
+        "evidence": [
+          {
+            "record_id": "H066-N04",
+            "excerpt": "I didn't get a chance to ask about the prior authorizations"
+          },
+          {
+            "record_id": "H066-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorizations"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the access contact reached the coordinator and the current status of the two prior authorizations"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse navigator asked for Kisqali patient brochures to hand out at new-patient visits.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"The navigator asked for Kisqali patient brochures that she can hand out at new-patient visits.\"}]},{\"summary\":\"Dr. Ellingsworth asked for a copy of the monitoring calendar for the office.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"Dr. Ellingsworth asked for a copy of the monitoring calendar for the office.\"}]},{\"summary\":\"The rep did not get to ask about the prior authorizations; an access introduction was submitted in February, but its status since then is not recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"I didn't get a chance to ask about the prior authorizations before we wrapped up\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurse navigator\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The navigator requested Kisqali patient brochures, and the note does not record them as given.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"The navigator asked for Kisqali patient brochures\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Ellingsworth's office\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Ellingsworth requested a copy of the monitoring calendar for the office, and the note does not record it as given.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"asked for a copy of the monitoring calendar for the office\"}],\" assumptions\":[],\"assumptions\":[]},{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The current note raises the prior authorizations, and an access introduction was already submitted in February. Check the status of that assistance with the access contact instead of starting a duplicate request.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"I didn't get a chance to ask about the prior authorizations\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the access contact reached the coordinator and the current status of the two prior authorizations\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H066-N04",
+    "H066-N01",
+    "H066-N02",
+    "H066-N03",
+    "H066-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5627,
+    "output_tokens": 1390,
+    "reported_cost_usd": 0.050889000000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.43,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.33
+}

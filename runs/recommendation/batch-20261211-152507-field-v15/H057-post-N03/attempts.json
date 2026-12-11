@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chu said prior authorizations for oral cancer drugs are holding up his patients' starts.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"He said prior authorizations for oral cancer drugs are holding up his patients' starts.\"}]},{\"summary\":\"The rep offered to connect the office with the access contact, and Dr. Chu asked that they call his authorization staff directly; no record shows the connection has been made.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"}]},{\"summary\":\"The rep held a scheduled virtual visit and shared the approved NATALEE summary piece on screen.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"Shared the approved NATALEE summary piece on screen.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Chu's authorization staff\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Dr. Chu reported prior authorization delays for oral cancer drug starts and asked that the access contact call his authorization staff directly. The rep's offer is not a submission, so the referral still needs to be made, with no coverage outcome promised.\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"Offered to connect his office with our access contact; he asked that they call his authorization staff directly.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5321,
+      "output_tokens": 611,
+      "reported_cost_usd": 0.032866,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.079255541000748
+  }
+]

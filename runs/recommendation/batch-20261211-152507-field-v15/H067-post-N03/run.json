@@ -1,0 +1,74 @@
+{
+  "run_id": "H067-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H067",
+  "decision_at": "2026-04-27T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Quintero asked the rep for dosing cards for his nurses, and the note does not record that they were given.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H067-N03",
+            "excerpt": "He asked for dosing cards for his nurses."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Quintero's nurses",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for a specific material (dosing cards for his nurses) that the note does not record as provided. The rep can supply approved dosing cards directly.",
+        "evidence": [
+          {
+            "record_id": "H067-N03",
+            "excerpt": "He asked for dosing cards for his nurses."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Quintero asked the rep for dosing cards for his nurses, and the note does not record that they were given.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H067-N03\",\"excerpt\":\"He asked for dosing cards for his nurses.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Quintero's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for a specific material (dosing cards for his nurses) that the note does not record as provided. The rep can supply approved dosing cards directly.\",\"evidence\":[{\"record_id\":\"H067-N03\",\"excerpt\":\"He asked for dosing cards for his nurses.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H067-N03",
+    "H067-N01",
+    "H067-N02",
+    "H067-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5430,
+    "output_tokens": 343,
+    "reported_cost_usd": 0.0283623,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.889,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.874
+}

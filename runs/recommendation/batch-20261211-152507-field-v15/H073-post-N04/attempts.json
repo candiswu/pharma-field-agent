@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the dosing card on screen during a scheduled virtual visit with Dr. Mosley and his office manager.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H073-N04\",\"excerpt\":\"Reviewed the dosing card on screen.\"}]},{\"summary\":\"Dr. Mosley said the coverage paperwork for that patient went through, which is an update on the access issue his coordinator raised in February; the records do not say whether this means submitted or approved.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H073-N04\",\"excerpt\":\"Dr. Mosley mentioned the coverage paperwork for that patient went through.\"},{\"record_id\":\"H073-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the coverage paperwork Dr. Mosley's coordinator raised.\"}]},{\"summary\":\"The office manager asked how to book the next visit.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H073-N04\",\"excerpt\":\"Office manager asked how to book the next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office manager asked how to book the next visit, so the rep can explain the booking process and arrange the next appointment. This is routine logistics the rep handles directly.\",\"evidence\":[{\"record_id\":\"H073-N04\",\"excerpt\":\"Office manager asked how to book the next visit.\"}],\"assumptions\":[]},{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"Dr. Mosley reported that the coverage paperwork went through, and he made no new access request; access support was already introduced in February. This does not confirm the final coverage outcome.\",\"evidence\":[{\"record_id\":\"H073-N04\",\"excerpt\":\"the coverage paperwork for that patient went through\"},{\"record_id\":\"H073-E01\",\"excerpt\":\"Sent an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5505,
+      "output_tokens": 1144,
+      "reported_cost_usd": 0.0449106,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.567333832994336
+  }
+]

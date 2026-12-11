@@ -1,0 +1,95 @@
+{
+  "run_id": "H053-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H053",
+  "decision_at": "2026-01-28T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the dosing card with Dr. Albright.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H053-N01",
+            "excerpt": "Reviewed the dosing card with him: 21 days on and 7 days off."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Albright asked the rep to brief his nurses on the monitoring schedule.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H053-N01",
+            "excerpt": "He asked if I could brief his nurses on the monitoring schedule."
+          }
+        ]
+      },
+      {
+        "summary": "The rep set up the nurse briefing with the office manager; the note does not record that the briefing has taken place.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H053-N01",
+            "excerpt": "Set that up with the office manager before leaving."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "Dr. Albright's nurses",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked the rep to brief his nurses on the monitoring schedule, and the rep has arranged it with the office manager. Plan to deliver the briefing as arranged, staying within the label's monitoring schedule.",
+        "evidence": [
+          {
+            "record_id": "H053-N01",
+            "excerpt": "He asked if I could brief his nurses on the monitoring schedule."
+          },
+          {
+            "record_id": "H053-N01",
+            "excerpt": "Set that up with the office manager before leaving."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the dosing card with Dr. Albright.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"Reviewed the dosing card with him: 21 days on and 7 days off.\"}]},{\"summary\":\"Dr. Albright asked the rep to brief his nurses on the monitoring schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"}]},{\"summary\":\"The rep set up the nurse briefing with the office manager; the note does not record that the briefing has taken place.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"Set that up with the office manager before leaving.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"Dr. Albright's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked the rep to brief his nurses on the monitoring schedule, and the rep has arranged it with the office manager. Plan to deliver the briefing as arranged, staying within the label's monitoring schedule.\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"},{\"record_id\":\"H053-N01\",\"excerpt\":\"Set that up with the office manager before leaving.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5102,
+    "output_tokens": 811,
+    "reported_cost_usd": 0.03490530000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.326,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.247
+}

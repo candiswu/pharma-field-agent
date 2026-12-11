@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner confirmed she received the medical information response, closing the loop on the request submitted 2026-03-20.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"She confirmed she received it.\"},{\"record_id\":\"H064-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Kessler's nurse practitioner\"}]},{\"summary\":\"The nurse practitioner reported that the insurer is asking for a reauthorization for a patient on treatment about a year and asked who could help the office's authorization staff.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"the insurer is asking for a reauthorization for a patient who has been on treatment for about a year, and asked who could help the office's authorization staff with it\"}]},{\"summary\":\"The rep said they would have the access contact reach out; no referral to access support is documented as made yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"Told her I'd have the access contact get in touch.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"the office's authorization staff\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The nurse practitioner asked who could help the office's authorization staff with an insurer reauthorization; the rep's promise to connect the access contact is not yet documented as done.\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"asked who could help the office's authorization staff with it\"},{\"record_id\":\"H064-N03\",\"excerpt\":\"Told her I'd have the access contact get in touch.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5526,
+      "output_tokens": 679,
+      "reported_cost_usd": 0.035847500000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.129409999994095
+  }
+]
