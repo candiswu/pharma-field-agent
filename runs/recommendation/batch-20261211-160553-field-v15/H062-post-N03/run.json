@@ -1,0 +1,98 @@
+{
+  "run_id": "H062-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-03-25T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called the Lakemont coordinator to check on the access contact hand-off for the benefits check she had asked about in February.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "Called the coordinator at Lakemont to see whether the access contact had reached her."
+          },
+          {
+            "record_id": "H062-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported that the patient's coverage came through and the patient is set to start, so no access need remains open in this note.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "She said the patient's coverage came through and the patient is set to start."
+          }
+        ]
+      },
+      {
+        "summary": "The note does not record whether the access contact actually reached the coordinator; only the coverage outcome is documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "to see whether the access contact had reached her"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator reports coverage came through and the patient is set to start, and the note raises no new request. Whether the access contact reached her is unknown but does not change a next step.",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "the patient's coverage came through and the patient is set to start"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called the Lakemont coordinator to check on the access contact hand-off for the benefits check she had asked about in February.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"Called the coordinator at Lakemont to see whether the access contact had reached her.\"},{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"}]},{\"summary\":\"The coordinator reported that the patient's coverage came through and the patient is set to start, so no access need remains open in this note.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"}]},{\"summary\":\"The note does not record whether the access contact actually reached the coordinator; only the coverage outcome is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"to see whether the access contact had reached her\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The coordinator reports coverage came through and the patient is set to start, and the note raises no new request. Whether the access contact reached her is unknown but does not change a next step.\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"the patient's coverage came through and the patient is set to start\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N03",
+    "H062-N01",
+    "H062-N02",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5416,
+    "output_tokens": 766,
+    "reported_cost_usd": 0.0221609,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.314,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.31
+}

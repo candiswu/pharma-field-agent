@@ -298,68 +298,6 @@
    "salt": 0
   }
  },
- "H013": {
-  "pattern": "occasional",
-  "allowed": [
-   "declining",
-   "new_writer",
-   "noisy",
-   "not_reported",
-   "occasional",
-   "rising",
-   "steady"
-  ],
-  "salt": 0,
-  "soft_misses": [],
-  "stated_anchors": [
-   {
-    "record_id": "H013-N02",
-    "month": "2026-02",
-    "fact": "patient_about_to_start",
-    "certainty": "stated",
-    "quote": "She brought up a patient who is about to start adjuvant therapy and is worried about the out-of-pocket cost."
-   },
-   {
-    "record_id": "H013-N03",
-    "month": "2026-03",
-    "fact": "patient_about_to_start",
-    "certainty": "stated",
-    "quote": "The access contact reached her last week, and they're working through the options for the patient Dr. Moreno mentioned."
-   }
-  ],
-  "class": {
-   "other_share_target": 0.27,
-   "basis": "default",
-   "salt": 0
-  }
- },
- "H014": {
-  "pattern": "occasional",
-  "allowed": [
-   "declining",
-   "new_writer",
-   "noisy",
-   "occasional",
-   "rising",
-   "steady"
-  ],
-  "salt": 0,
-  "soft_misses": [],
-  "stated_anchors": [
-   {
-    "record_id": "H014-N02",
-    "month": "2026-03",
-    "fact": "patient_on_therapy_event",
-    "certainty": "stated",
-    "quote": "a patient on adjuvant Kisqali has been very tired and nauseous since starting, and that the team is keeping an eye on it"
-   }
-  ],
-  "class": {
-   "other_share_target": 0.5,
-   "basis": "default",
-   "salt": 0
-  }
- },
  "H015": {
   "pattern": "steady",
   "allowed": [
@@ -1837,7 +1775,7 @@
     "month": "2026-03",
     "fact": "has_patients_on_therapy",
     "certainty": "stated",
-    "quote": "the patient he'd brought up in January got help with her cost through the manufacturer's support program and has started treatment."
+    "quote": "the patient he'd brought up in January got help with her cost and has started treatment."
    }
   ],
   "class": {
@@ -2951,7 +2889,6 @@
   "S066": "in_office_dispensing",
   "S07": "in_office_dispensing",
   "S072": "in_office_dispensing",
-  "S08": "in_office_dispensing",
-  "S14": "in_office_dispensing"
+  "S08": "in_office_dispensing"
  }
 }

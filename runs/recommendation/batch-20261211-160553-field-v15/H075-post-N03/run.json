@@ -1,0 +1,93 @@
+{
+  "run_id": "H075-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H075",
+  "decision_at": "2026-06-02T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Oduya said the patient his coordinator had discussed with the rep has started treatment; the note does not say how the earlier prior authorization request was resolved.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H075-N03",
+            "excerpt": "the patient his coordinator spoke to me about has started treatment"
+          },
+          {
+            "record_id": "H075-N02",
+            "excerpt": "the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali"
+          }
+        ]
+      },
+      {
+        "summary": "The rep noted that this was a brief hallway encounter and that Dr. Oduya raised no other questions or requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H075-N03",
+            "excerpt": "No other questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note is a status update with no request, question or logistics need. The access hand-off for this patient was already made (H075-E01), so no new assistance is needed.",
+        "evidence": [
+          {
+            "record_id": "H075-N03",
+            "excerpt": "No other questions."
+          },
+          {
+            "record_id": "H075-E01",
+            "excerpt": "Sent an introduction to the access contact regarding the prior authorization"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oduya said the patient his coordinator had discussed with the rep has started treatment; the note does not say how the earlier prior authorization request was resolved.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"the patient his coordinator spoke to me about has started treatment\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali\"}]},{\"summary\":\"The rep noted that this was a brief hallway encounter and that Dr. Oduya raised no other questions or requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note is a status update with no request, question or logistics need. The access hand-off for this patient was already made (H075-E01), so no new assistance is needed.\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"},{\"record_id\":\"H075-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the prior authorization\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H075-N03",
+    "H074-N02",
+    "H075-N01",
+    "H075-N02",
+    "H075-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5632,
+    "output_tokens": 614,
+    "reported_cost_usd": 0.0192394,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.404,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.397
+}

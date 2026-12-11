@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hargrove said the ECG and liver test schedule is the main reason she hasn't used Kisqali much, because she wants to keep things simple for her patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients.\"}]},{\"summary\":\"The rep reviewed the approved dosing card and left the approved monitoring calendar, which puts the ECG and lab visits on one page.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off.\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar, which puts the ECG and lab visits on one page.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician raised a concern but made no request, and the rep already left the approved monitoring calendar that covers it. Planning to change her prescribing approach would be persuasion, which is out of scope.\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar, which puts the ECG and lab visits on one page.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5169,
+      "output_tokens": 671,
+      "reported_cost_usd": 0.0203507,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.204476958984742
+  }
+]

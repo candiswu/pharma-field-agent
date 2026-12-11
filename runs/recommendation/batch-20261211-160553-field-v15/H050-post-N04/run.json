@@ -1,0 +1,93 @@
+{
+  "run_id": "H050-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-03-04T14:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Moreno's coordinator reported that the prior authorization was approved and the patient has received her first fill, which resolves the access issue raised earlier.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N04",
+            "excerpt": "She said the prior authorization came through and the patient has her first fill."
+          },
+          {
+            "record_id": "H050-N02",
+            "excerpt": "a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week"
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the coordinator to check whether the office still needed access help.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N04",
+            "excerpt": "Called Dr. Moreno's coordinator to see if the office still needed anything on access."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator reports the prior authorization came through and the first fill happened, and the note raises no new request. The access contact already worked this issue, so no further action is needed.",
+        "evidence": [
+          {
+            "record_id": "H050-N04",
+            "excerpt": "the prior authorization came through and the patient has her first fill"
+          },
+          {
+            "record_id": "H050-N03",
+            "excerpt": "The access contact reached her."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Moreno's coordinator reported that the prior authorization was approved and the patient has received her first fill, which resolves the access issue raised earlier.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N04\",\"excerpt\":\"She said the prior authorization came through and the patient has her first fill.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week\"}]},{\"summary\":\"The rep called the coordinator to check whether the office still needed access help.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N04\",\"excerpt\":\"Called Dr. Moreno's coordinator to see if the office still needed anything on access.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The coordinator reports the prior authorization came through and the first fill happened, and the note raises no new request. The access contact already worked this issue, so no further action is needed.\",\"evidence\":[{\"record_id\":\"H050-N04\",\"excerpt\":\"the prior authorization came through and the patient has her first fill\"},{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N04",
+    "H050-N01",
+    "H050-N02",
+    "H050-N03",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5551,
+    "output_tokens": 516,
+    "reported_cost_usd": 0.0173203,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.03,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.998
+}

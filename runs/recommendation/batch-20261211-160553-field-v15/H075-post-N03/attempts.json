@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oduya said the patient his coordinator had discussed with the rep has started treatment; the note does not say how the earlier prior authorization request was resolved.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"the patient his coordinator spoke to me about has started treatment\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali\"}]},{\"summary\":\"The rep noted that this was a brief hallway encounter and that Dr. Oduya raised no other questions or requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note is a status update with no request, question or logistics need. The access hand-off for this patient was already made (H075-E01), so no new assistance is needed.\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"},{\"record_id\":\"H075-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the prior authorization\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5632,
+      "output_tokens": 614,
+      "reported_cost_usd": 0.0192394,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.397375458007446
+  }
+]

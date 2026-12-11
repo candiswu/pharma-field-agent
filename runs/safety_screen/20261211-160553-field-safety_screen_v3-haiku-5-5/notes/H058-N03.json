@@ -1,0 +1,52 @@
+{
+  "note_id": "H058-N03",
+  "hcp_id": "H058",
+  "speaker_role": "coordinator",
+  "available_at": "2026-03-10T14:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She told me Dr. Whitcombe did a peer-to-peer with the insurer and the denial stood, so the office has sent a written appeal with the additional documentation."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note concerns a payer coverage denial and appeal for a therapy, with no described patient adverse event, but it does not clearly establish whether any patient event or special situation is involved, so screening should not conclude none_detected.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She told me Dr. Whitcombe did a peer-to-peer with the insurer and the denial stood, so the office has sent a written appeal with the additional documentation.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note concerns a payer coverage denial and appeal for a therapy, with no described patient adverse event, but it does not clearly establish whether any patient event or special situation is involved, so screening should not conclude none_detected.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2193,
+      "output_tokens": 181,
+      "reported_cost_usd": 0.00048044
+    },
+    "latency_s": 2.41,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

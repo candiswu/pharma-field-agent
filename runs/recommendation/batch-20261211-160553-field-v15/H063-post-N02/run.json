@@ -1,0 +1,107 @@
+{
+  "run_id": "H063-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H063",
+  "decision_at": "2026-03-16T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse asked how other offices fit ECG and liver test monitoring visits into their schedules, and the rep went over the monitoring calendar with her cycle by cycle.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H063-N02",
+            "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules."
+          },
+          {
+            "record_id": "H063-N02",
+            "excerpt": "Went over the monitoring calendar with her, cycle by cycle."
+          }
+        ]
+      },
+      {
+        "summary": "This continues the monitoring-visit scheduling difficulty Dr. Banerjee raised in January, which the rep addressed then with the approved monitoring calendar.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Banerjee asked for materials that help patients manage side effects at home, and the note records that the rep left the patient brochure with her.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H063-N02",
+            "excerpt": "Dr. Banerjee asked for materials that help patients manage side effects at home."
+          },
+          {
+            "record_id": "H063-N02",
+            "excerpt": "Left the patient brochure with Dr. Banerjee."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The nurse's question about fitting ECG and liver test visits into the schedule is a practical monitoring-workflow question, and scheduling has come up across two visits. The rep could offer the office staff an on-label session on the monitoring-visit workflow as the label describes it, if the office wants one.",
+        "evidence": [
+          {
+            "record_id": "H063-N02",
+            "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules."
+          },
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked how other offices fit ECG and liver test monitoring visits into their schedules, and the rep went over the monitoring calendar with her cycle by cycle.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules.\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"Went over the monitoring calendar with her, cycle by cycle.\"}]},{\"summary\":\"This continues the monitoring-visit scheduling difficulty Dr. Banerjee raised in January, which the rep addressed then with the approved monitoring calendar.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"}]},{\"summary\":\"Dr. Banerjee asked for materials that help patients manage side effects at home, and the note records that the rep left the patient brochure with her.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H063-N02\",\"excerpt\":\"Dr. Banerjee asked for materials that help patients manage side effects at home.\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"Left the patient brochure with Dr. Banerjee.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The nurse's question about fitting ECG and liver test visits into the schedule is a practical monitoring-workflow question, and scheduling has come up across two visits. The rep could offer the office staff an on-label session on the monitoring-visit workflow as the label describes it, if the office wants one.\",\"evidence\":[{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules.\"},{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N02",
+    "H063-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5317,
+    "output_tokens": 1359,
+    "reported_cost_usd": 0.0340394,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.961,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.956
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "H064-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H064",
+  "decision_at": "2026-05-14T12:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse practitioner confirmed she received the medical information response submitted on her behalf.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H064-N03",
+            "excerpt": "She confirmed she received it."
+          },
+          {
+            "record_id": "H064-E01",
+            "excerpt": "Submitted a medical information request for Dr. Kessler's nurse practitioner"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse practitioner reported the insurer is asking for a reauthorization for a patient on treatment about a year and asked who could help the office's authorization staff.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H064-N03",
+            "excerpt": "the insurer is asking for a reauthorization for a patient who has been on treatment for about a year, and asked who could help the office's authorization staff with it"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would have the access contact get in touch; no submission is documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H064-N03",
+            "excerpt": "Told her I'd have the access contact get in touch."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "office's authorization staff",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The NP asked who could help the office's authorization staff with an insurer reauthorization; the rep's promise to connect the access contact is not yet documented as done.",
+        "evidence": [
+          {
+            "record_id": "H064-N03",
+            "excerpt": "asked who could help the office's authorization staff with it"
+          },
+          {
+            "record_id": "H064-N03",
+            "excerpt": "Told her I'd have the access contact get in touch."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner confirmed she received the medical information response submitted on her behalf.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"She confirmed she received it.\"},{\"record_id\":\"H064-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Kessler's nurse practitioner\"}]},{\"summary\":\"The nurse practitioner reported the insurer is asking for a reauthorization for a patient on treatment about a year and asked who could help the office's authorization staff.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"the insurer is asking for a reauthorization for a patient who has been on treatment for about a year, and asked who could help the office's authorization staff with it\"}]},{\"summary\":\"The rep said they would have the access contact get in touch; no submission is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"Told her I'd have the access contact get in touch.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"office's authorization staff\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The NP asked who could help the office's authorization staff with an insurer reauthorization; the rep's promise to connect the access contact is not yet documented as done.\",\"evidence\":[{\"record_id\":\"H064-N03\",\"excerpt\":\"asked who could help the office's authorization staff with it\"},{\"record_id\":\"H064-N03\",\"excerpt\":\"Told her I'd have the access contact get in touch.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H064-N03",
+    "H064-N01",
+    "H064-N02",
+    "H064-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5527,
+    "output_tokens": 655,
+    "reported_cost_usd": 0.0199327,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.813,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.81
+}

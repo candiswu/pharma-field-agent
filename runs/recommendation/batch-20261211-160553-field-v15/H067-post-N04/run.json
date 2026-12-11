@@ -1,0 +1,109 @@
+{
+  "run_id": "H067-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H067",
+  "decision_at": "2026-06-15T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The practice's financial counselor asked who to call with coverage questions for new patients, and the rep gave her the access contact's details.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "The financial counselor asked who she should call with coverage questions for new patients going forward; gave her the access contact's details."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Quintero's nurse practitioner asked for monitoring calendars for the clinic; the note does not record them as provided.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "His NP asked for monitoring calendars for the clinic."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Quintero raised no questions at this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "Dr. Quintero had no questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The NP asked for monitoring calendars for the clinic, and the note does not record them as given. The rep can supply approved monitoring calendars directly.",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "His NP asked for monitoring calendars for the clinic."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep already answered the financial counselor's question by giving her the access contact's details, and no specific coverage case was raised.",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "gave her the access contact's details"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The practice's financial counselor asked who to call with coverage questions for new patients, and the rep gave her the access contact's details.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"The financial counselor asked who she should call with coverage questions for new patients going forward; gave her the access contact's details.\"}]},{\"summary\":\"Dr. Quintero's nurse practitioner asked for monitoring calendars for the clinic; the note does not record them as provided.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"His NP asked for monitoring calendars for the clinic.\"}]},{\"summary\":\"Dr. Quintero raised no questions at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"Dr. Quintero had no questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The NP asked for monitoring calendars for the clinic, and the note does not record them as given. The rep can supply approved monitoring calendars directly.\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"His NP asked for monitoring calendars for the clinic.\"}],\"assumptions\":[]},{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep already answered the financial counselor's question by giving her the access contact's details, and no specific coverage case was raised.\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"gave her the access contact's details\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H067-N04",
+    "H067-N01",
+    "H067-N02",
+    "H067-N03",
+    "H067-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5574,
+    "output_tokens": 881,
+    "reported_cost_usd": 0.04029590000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.322,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.318
+}

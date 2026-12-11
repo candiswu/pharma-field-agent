@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner asked for monitoring calendars for new patients, and the rep left some with her, so the request is recorded as fulfilled.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H077-N03\",\"excerpt\":\"The NP asked for monitoring calendars to give new patients, so I left a few with her.\"}]},{\"summary\":\"Dr. Ferraro asked where the label covers QT prolongation, which is a general label question rather than a report about a patient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H077-N03\",\"excerpt\":\"Dr. Ferraro wanted to know where the label covers QT prolongation.\"}]},{\"summary\":\"The rep answered on-label by walking Dr. Ferraro through the Warnings and Precautions section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H077-N03\",\"excerpt\":\"Walked him through the warnings and precautions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The NP's calendar request was fulfilled at the visit, and the QT label question was answered on-label from the PI with nothing more requested. Neither item needs follow-up.\",\"evidence\":[{\"record_id\":\"H077-N03\",\"excerpt\":\"so I left a few with her\"},{\"record_id\":\"H077-N03\",\"excerpt\":\"Walked him through the warnings and precautions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5380,
+      "output_tokens": 729,
+      "reported_cost_usd": 0.021493,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.667086665984243
+  }
+]

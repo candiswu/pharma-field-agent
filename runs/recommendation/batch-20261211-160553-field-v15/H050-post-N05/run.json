@@ -1,0 +1,110 @@
+{
+  "run_id": "H050-post-N05",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-06-09T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep showed Dr. Moreno and her nurse the 21 days on, 7 days off schedule on the dosing card.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N05",
+            "excerpt": "Showed both of them the 21 days on, 7 days off schedule on the dosing card."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse asked for more patient brochures.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H050-N05",
+            "excerpt": "The nurse asked for more patient brochures."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Moreno asked for the approved patient material on the 3-year treatment course to share with new patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H050-N05",
+            "excerpt": "Dr. Moreno asked for the approved patient material on the 3-year treatment course so she can share it with new patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for more patient brochures and the note does not record them as provided. The rep can supply approved brochures directly.",
+        "evidence": [
+          {
+            "record_id": "H050-N05",
+            "excerpt": "The nurse asked for more patient brochures."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Moreno asked for approved patient material on the 3-year treatment course and the note does not record it as given. The rep can provide the approved material directly.",
+        "evidence": [
+          {
+            "record_id": "H050-N05",
+            "excerpt": "Dr. Moreno asked for the approved patient material on the 3-year treatment course"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep showed Dr. Moreno and her nurse the 21 days on, 7 days off schedule on the dosing card.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N05\",\"excerpt\":\"Showed both of them the 21 days on, 7 days off schedule on the dosing card.\"}]},{\"summary\":\"The nurse asked for more patient brochures.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H050-N05\",\"excerpt\":\"The nurse asked for more patient brochures.\"}]},{\"summary\":\"Dr. Moreno asked for the approved patient material on the 3-year treatment course to share with new patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H050-N05\",\"excerpt\":\"Dr. Moreno asked for the approved patient material on the 3-year treatment course so she can share it with new patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for more patient brochures and the note does not record them as provided. The rep can supply approved brochures directly.\",\"evidence\":[{\"record_id\":\"H050-N05\",\"excerpt\":\"The nurse asked for more patient brochures.\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Moreno asked for approved patient material on the 3-year treatment course and the note does not record it as given. The rep can provide the approved material directly.\",\"evidence\":[{\"record_id\":\"H050-N05\",\"excerpt\":\"Dr. Moreno asked for the approved patient material on the 3-year treatment course\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N05",
+    "H050-N01",
+    "H050-N02",
+    "H050-N03",
+    "H050-N04",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5698,
+    "output_tokens": 682,
+    "reported_cost_usd": 0.020834799999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.934,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.927
+}

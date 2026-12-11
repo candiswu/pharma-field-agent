@@ -1,0 +1,107 @@
+{
+  "run_id": "H050-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-02-10T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep delivered the monitoring calendars that Dr. Moreno had requested for her nursing staff, which fulfills the earlier request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff."
+          },
+          {
+            "record_id": "H050-N01",
+            "excerpt": "She asked for monitoring calendars for her nurses."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Moreno's coordinator said a new patient's adjuvant Kisqali prescription has been waiting on the insurer's prior authorization for more than a week, and she asked for help.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week"
+          },
+          {
+            "record_id": "H050-N02",
+            "excerpt": "She asked whether anyone could help the office with it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the access contact, but no submission or contact is documented yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "Said I would put her in touch with our access contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Moreno's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with a prior authorization that has been pending for more than a week. The rep committed to connecting her with the access contact, and no records show that this has happened yet.",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "She asked whether anyone could help the office with it."
+          },
+          {
+            "record_id": "H050-N02",
+            "excerpt": "Said I would put her in touch with our access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the monitoring calendars that Dr. Moreno had requested for her nursing staff, which fulfills the earlier request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff.\"},{\"record_id\":\"H050-N01\",\"excerpt\":\"She asked for monitoring calendars for her nurses.\"}]},{\"summary\":\"Dr. Moreno's coordinator said a new patient's adjuvant Kisqali prescription has been waiting on the insurer's prior authorization for more than a week, and she asked for help.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"She asked whether anyone could help the office with it.\"}]},{\"summary\":\"The rep said they would connect the coordinator with the access contact, but no submission or contact is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"Said I would put her in touch with our access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Moreno's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with a prior authorization that has been pending for more than a week. The rep committed to connecting her with the access contact, and no records show that this has happened yet.\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"She asked whether anyone could help the office with it.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"Said I would put her in touch with our access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N02",
+    "H050-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5273,
+    "output_tokens": 978,
+    "reported_cost_usd": 0.0263547,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.305,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.27
+}

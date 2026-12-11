@@ -1,0 +1,86 @@
+{
+  "run_id": "H071-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H071",
+  "decision_at": "2026-03-27T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse asked that future visits be virtual because the office is short-staffed.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H071-N02",
+            "excerpt": "The nurse asked that future visits be virtual, since the office is short-staffed."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now, which matches his position in the prior note.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H071-N02",
+            "excerpt": "Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now."
+          },
+          {
+            "record_id": "H071-N01",
+            "excerpt": "in early breast cancer he has mostly used abemaciclib"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked that future visits be virtual, so the rep can schedule upcoming contact with Seagrass virtually. This is a logistics change only, with no attempt to change the physician's treatment choice.",
+        "evidence": [
+          {
+            "record_id": "H071-N02",
+            "excerpt": "The nurse asked that future visits be virtual"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked that future visits be virtual because the office is short-staffed.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H071-N02\",\"excerpt\":\"The nurse asked that future visits be virtual, since the office is short-staffed.\"}]},{\"summary\":\"Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now, which matches his position in the prior note.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H071-N02\",\"excerpt\":\"Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now.\"},{\"record_id\":\"H071-N01\",\"excerpt\":\"in early breast cancer he has mostly used abemaciclib\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The nurse asked that future visits be virtual, so the rep can schedule upcoming contact with Seagrass virtually. This is a logistics change only, with no attempt to change the physician's treatment choice.\",\"evidence\":[{\"record_id\":\"H071-N02\",\"excerpt\":\"The nurse asked that future visits be virtual\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H071-N02",
+    "H071-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5277,
+    "output_tokens": 596,
+    "reported_cost_usd": 0.0189241,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.856,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.852
+}

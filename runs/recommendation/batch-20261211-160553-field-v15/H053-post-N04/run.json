@@ -1,0 +1,75 @@
+{
+  "run_id": "H053-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H053",
+  "decision_at": "2026-06-03T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off monitoring calendars at the front desk for the nursing team; the note records no request, question or issue.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H053-N04",
+            "excerpt": "Dropped off monitoring calendars at the front desk for the nursing team."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note only records the rep delivering monitoring calendars and raises nothing actionable. Older open items, such as the requested session for new nurses and the extra dosing cards, are left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H053-N04",
+            "excerpt": "Dropped off monitoring calendars at the front desk"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off monitoring calendars at the front desk for the nursing team; the note records no request, question or issue.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N04\",\"excerpt\":\"Dropped off monitoring calendars at the front desk for the nursing team.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note only records the rep delivering monitoring calendars and raises nothing actionable. Older open items, such as the requested session for new nurses and the extra dosing cards, are left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H053-N04\",\"excerpt\":\"Dropped off monitoring calendars at the front desk\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N04",
+    "H053-N01",
+    "H053-N02",
+    "H053-N03",
+    "H053-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5564,
+    "output_tokens": 518,
+    "reported_cost_usd": 0.017216699999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.52,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.516
+}
