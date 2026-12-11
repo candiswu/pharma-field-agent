@@ -32,9 +32,9 @@
 # Physician speaker in 60 of 96 notes (62%); H050, H061 (pharmacy) and H062 (coverage) are under half by design.
 # Group conversations: 17 of 96 notes (~1 in 5, mentor S059), each person's words attributed; speaker_role = main speaker.
 # Drug facts: F1-F5 as in pilot_v6, plus F6 (NATALEE enrolled population, incl. stage IIA node-negative grade 3 or grade 2
-#   with high-risk features) and F7 (3-year treatment duration), both verified 2026-12-11 against the Novartis US PI
-#   "Revised: 7/2026" (sections 2 and 14.1; same revision as S074). F5 re-verified there (400 mg once daily, 21 days on,
-#   7 days off in 28-day cycles). The rep never compares with abemaciclib; comparisons and patient-specific questions go
+#   with high-risk features) and F7 (3-year treatment duration), verified word for word 2026-12-11 in the label in force
+#   during the period: S024, FDA SPL version 27, effective 2025-12-15 (sections 2 and 14.1); identical in the 7/2026
+#   revision (S074, cross-check only: it postdates the notes). F5's 21 days on / 7 days off also confirmed in S024. The rep never compares with abemaciclib; comparisons and patient-specific questions go
 #   to medical information, after pointing to the PI where the label answers it.
 # Safety realism: 2 notes with potential safety information (H053-N02 nurse, forwarded; H069-N03 pharmacist, hidden
 #   plural form, no forward) and 2 general side-effect questions with no event (H056-N02, H065-N02): about 2% of notes,
@@ -102,12 +102,12 @@ facts_allowed:
     that was either node-positive or node-negative with histologic grade 3, or grade 2 with additional high-risk features
     such as high risk by gene signature testing.
   sources:
-  - S074
+  - S024
 - id: F7
   text: In early breast cancer, treatment with Kisqali continues for 3 years or until disease recurrence or unacceptable
     toxicity.
   sources:
-  - S074
+  - S024
 global_hidden_terms:
 - scenario
 - evaluation
@@ -373,8 +373,8 @@ histories:
     channel: in_person
     length: medium
     design: 'Dr. Solberg asked whether NATALEE enrolled any patients without node involvement. Showed her the study population
-      on the approved visual aid: stage IIA node-negative patients were included if their tumors were grade 3, or grade 2
-      with other high-risk features, plus stage IIB and III. Pointed her to the clinical studies section of the PI.'
+      on the approved visual aid: besides stage IIB and III, stage IIA patients were eligible if node-positive, or if node-negative
+      with grade 3 disease or grade 2 with other high-risk features. Pointed her to the clinical studies section of the PI.'
     must_not_state:
     - a specific patient
     - any comparison
@@ -1473,8 +1473,7 @@ histories:
     channel: in_person
     length: medium
     design: Dr. Achterberg's nurse asked what the label says about ECG monitoring when patients take other medicines that
-      can affect heart rhythm. Pointed her to the warnings and drug interactions sections of the PI. It was a general question
-      about the label.
+      can affect heart rhythm. Pointed her to the warnings and drug interactions sections of the PI.
     must_not_state:
     - a patient had
     - Dr. Achterberg asked
@@ -1806,8 +1805,8 @@ histories:
     speaker_role: pharmacist
     channel: in_person
     length: medium
-    design: Stopped by the Tidewater practice pharmacy and left dosing cards with the pharmacist. Talking about refills, she
-      mentioned in passing that a few of their patients on Kisqali needed dose changes after their ECGs. She asked for more
+    design: Stopped by the Tidewater practice pharmacy and left dosing cards with the pharmacist. We were talking about refills
+      when she said a few of their patients on Kisqali needed dose changes after their ECGs. She asked for more
       monitoring calendars.
     must_not_state:
     - Dr. Penrose said
@@ -2097,8 +2096,8 @@ histories:
     channel: phone
     length: medium
     design: Dr. Mosley's coordinator returned my call. She said a patient's insurer wants documentation of the patient's high-risk
-      features before it will approve adjuvant Kisqali, and asked who can help with the paperwork. Connected her with our
-      access contact by email.
+      features before it will approve adjuvant Kisqali, and asked who can help with the paperwork. Told her I'd put her in touch
+      with our access contact by email.
     must_not_state:
     - the insurer's name
     - patient details

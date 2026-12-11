@@ -60,8 +60,9 @@ ECG and liver test monitoring warnings (S002, S003), NATALEE (S001), 400 mg once
 aromatase inhibitor (S024), and abemaciclib's node-positive adjuvant approval as something only a doctor or staff
 mentions (S007, S008). New: F6, who NATALEE enrolled (stage IIB-III, or stage IIA node-positive, or node-negative
 with grade 3 or grade 2 plus high-risk features), and F7, treatment for 3 years or until recurrence or unacceptable
-toxicity. F5, F6 and F7 were checked word for word on 2026-12-11 against the Novartis US PI "Revised: 7/2026"
-(sections 2 and 14.1), the same revision as S074. The rep never compares the two drugs; comparison and patient-specific questions go to
+toxicity. F5, F6 and F7 were checked word for word on 2026-12-11 against the label in force during the pilot period
+(S024, FDA SPL version 27, effective 2025-12-15, sections 2 and 14.1) and are identical in the 7/2026 revision (S074,
+which postdates the notes and is a cross-check only, so no future leakage). The rep never compares the two drugs; comparison and patient-specific questions go to
 medical information.
 
 Real-world basis (each history lists its sources in the hidden field `realism_basis`):
@@ -98,7 +99,17 @@ side-effect questions (about 2% of the new notes), closer to the ~1% of real not
 realistic topics across reps on purpose. That shows the privacy mechanism working at district scale; it is not a field
 finding.
 
-## What changes after generation (steps 3-5, not started)
+## Generation and review (done 2026-12-11)
+- gen-v7-1 (H050-H062) and gen-v7-2 (H063-H073): 96 notes, 17 events, R04-R09 15-17 notes each, physician speaker 62%.
+  Two runs because the first hit the per-run token cap at H063; that partial H063 was dropped (gen-v7-2 has it whole).
+- Independent data-reviewer on each run: 87 accept, 23 edit, 0 reject. 21 records were edited with the reviewer's text
+  (the other two edits were to gen-v7-1's dropped H063). The reasons are in `review_log.csv`. Plan designs H065-N02,
+  H069-N03 and H073-N02 were fixed.
+- F6/F7 re-cited to S024 (FDA label, 2025-12-15, verified word for word) instead of S074 (7/2026, after the notes).
+- SPEC §8/§12 synced with A7 as revised in v1.18 (the call format may be named).
+- **Waiting on Kira:** sign-off in `docs/worklog/gen-v7-signoff.md`.
+
+## What changes after sign-off (steps 3-5, not started)
 1. Generate with `--backend claude-code` (Claude subscription, no API credits); brand data builds automatically.
 2. Review: `data-reviewer` agent, then Kira signs off every record in `review_log.csv`.
 3. Context set `ctx_v3`: T04-T09 in `territory_rules.yaml` for ctx_v3 only (ctx_v1/ctx_v2 must rebuild

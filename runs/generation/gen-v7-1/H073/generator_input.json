@@ -1,0 +1,115 @@
+{
+ "history_id": "H073",
+ "hcp": {
+  "hcp_id": "H073",
+  "hcp_name": "Dr. Everett Mosley",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S073",
+  "site_name": "Palm Hollow Cancer Center"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  },
+  {
+   "id": "F6",
+   "text": "NATALEE enrolled adults with HR-positive/HER2-negative early breast cancer that was stage IIB-III, or stage IIA that was either node-positive or node-negative with histologic grade 3, or grade 2 with additional high-risk features such as high risk by gene signature testing."
+  },
+  {
+   "id": "F7",
+   "text": "In early breast cancer, treatment with Kisqali continues for 3 years or until disease recurrence or unacceptable toxicity."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H073-N01",
+   "date": "2026-01-13",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Everett Mosley and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Quick visit with Dr. Mosley; nothing new.",
+   "must_not_state": [
+    "a request"
+   ]
+  },
+  {
+   "note_id": "H073-N02",
+   "date": "2026-02-25",
+   "speaker_role": "coordinator",
+   "channel": "phone",
+   "about": "Dr. Everett Mosley and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Dr. Mosley's coordinator returned my call. She said a patient's insurer wants documentation of the patient's high-risk features before it will approve adjuvant Kisqali, and asked who can help with the paperwork. Connected her with our access contact by email.",
+   "must_not_state": [
+    "the insurer's name",
+    "patient details",
+    "Dr. Mosley said"
+   ]
+  },
+  {
+   "note_id": "H073-N03",
+   "date": "2026-04-09",
+   "speaker_role": "office_staff",
+   "channel": "in_person",
+   "about": "the whole practice (site-level)",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Stopped at Palm Hollow. The front desk said the practice now takes rep drop-offs only, with visits by appointment.",
+   "must_not_state": [
+    "Dr. Mosley said"
+   ]
+  },
+  {
+   "note_id": "H073-N04",
+   "date": "2026-06-23",
+   "speaker_role": "physician",
+   "channel": "virtual",
+   "about": "Dr. Everett Mosley and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Scheduled virtual visit with Dr. Mosley and his office manager. Went through the approved dosing card. Dr. Mosley said the coverage paperwork for that patient went through; the office manager asked how to book the next visit.",
+   "must_not_state": [
+    "the access contact did it",
+    "patient details"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H073-E01",
+   "date": "2026-02-26",
+   "related_note_id": "H073-N02",
+   "content": "Submitted an introduction to the access contact for the coverage paperwork Dr. Mosley's coordinator raised."
+  }
+ ]
+}
