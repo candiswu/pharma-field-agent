@@ -1,0 +1,100 @@
+{
+  "run_id": "H057-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H057",
+  "decision_at": "2026-04-15T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Chu said prior authorizations for oral cancer drugs are delaying his patients' treatment starts.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H057-N03",
+            "excerpt": "prior authorizations for oral cancer drugs are holding up his patients' starts"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Chu asked that the access contact call his authorization staff directly.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H057-N03",
+            "excerpt": "he asked that they call his authorization staff directly"
+          }
+        ]
+      },
+      {
+        "summary": "The rep held a scheduled virtual visit, shared the approved NATALEE summary piece, and offered to connect the office with the access contact; no submission is documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H057-N03",
+            "excerpt": "Offered to connect his office with our access contact"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Chu's authorization staff",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "Dr. Chu named prior authorization delays and asked that the access contact call his authorization staff directly. The rep's offer is only documented as an offer, so no request has been submitted yet.",
+        "evidence": [
+          {
+            "record_id": "H057-N03",
+            "excerpt": "prior authorizations for oral cancer drugs are holding up his patients' starts"
+          },
+          {
+            "record_id": "H057-N03",
+            "excerpt": "he asked that they call his authorization staff directly"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chu said prior authorizations for oral cancer drugs are delaying his patients' treatment starts.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"prior authorizations for oral cancer drugs are holding up his patients' starts\"}]},{\"summary\":\"Dr. Chu asked that the access contact call his authorization staff directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"}]},{\"summary\":\"The rep held a scheduled virtual visit, shared the approved NATALEE summary piece, and offered to connect the office with the access contact; no submission is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"Offered to connect his office with our access contact\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Chu's authorization staff\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Dr. Chu named prior authorization delays and asked that the access contact call his authorization staff directly. The rep's offer is only documented as an offer, so no request has been submitted yet.\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"prior authorizations for oral cancer drugs are holding up his patients' starts\"},{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H057-N03",
+    "H057-N01",
+    "H057-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5322,
+    "output_tokens": 613,
+    "reported_cost_usd": 0.019164699999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.647,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.644
+}

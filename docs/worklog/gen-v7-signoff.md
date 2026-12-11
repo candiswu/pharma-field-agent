@@ -1,12 +1,18 @@
-# pilot_v7 (gen-v7-1 H050–H062, gen-v7-2 H063–H073, gen-v7-3 H074–H077): sign-off (pending Kira)
+# pilot_v7 (gen-v7-1 H050–H062, gen-v7-2 H063–H073, gen-v7-3 H074–H077): sign-off (approved by Kira 2026-12-11, one batch approval)
 
 Generated 2026-12-11 with generator v8 / reviewer v5 (Opus, Claude subscription, `--backend claude-code`) from
 `data/scenarios/pilot_v7.yaml` (approved by Kira 2026-12-11). Purpose: six new reps (R04–R09, A39 proposed, SPEC v1.24)
 so themes can reach the A14 privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors) in the Standard view. H074–H077 close the
 mentor's remaining coverage gaps (Kira: "close all gaps").
 
+**How the approval was given:** Kira read this table and the known limits, asked for the two style fixes, and then
+approved all records at once ("i approve", 2026-12-11). That is a batch approval after the data-reviewer passes, not a
+line-by-line read by a person; the review logs record it as "Kira (approved all, 2026-12-11)". A final data-reviewer
+pass after approval led to four more edits (H062-N05, H064-N04, H067-N04 speaker; H067-N02 wording), approved by Kira
+("ok fix the error").
+
 **Totals:** 28 doctors, 108 notes, 18 follow-up events. Notes per rep: R04 17, R05 22, R06 16, R07 16, R08 16, R09 21.
-The physician is the speaker in 68 of 108 notes (63%). Group conversations: 19 of 108 (about 1 in 5).
+The physician is the speaker in 65 of 108 notes (60%; 68 before the final review retagged three group notes where staff did the talking). Group conversations: 19 of 108 (about 1 in 5).
 
 **Review:** each run had an independent `data-reviewer` pass. Totals were 95 accept, 27 edit and 0 reject:
 - gen-v7-1: 55 accept, 13 edit

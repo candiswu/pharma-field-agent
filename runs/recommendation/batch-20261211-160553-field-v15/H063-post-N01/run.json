@@ -1,0 +1,81 @@
+{
+  "run_id": "H063-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H063",
+  "decision_at": "2026-01-26T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits and that this makes her hesitant to start patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed NATALEE results with the approved visual aid and walked through the approved monitoring calendar; the note records no specific material requested or left.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician raised a practical scheduling barrier for label-described ECG monitoring visits. On the next contact, the rep could ask whether the office would find approved practical monitoring-schedule material useful for its scheduling staff, without trying to change her treatment choices.",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits and that this makes her hesitant to start patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients\"}]},{\"summary\":\"The rep reviewed NATALEE results with the approved visual aid and walked through the approved monitoring calendar; the note records no specific material requested or left.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician raised a practical scheduling barrier for label-described ECG monitoring visits. On the next contact, the rep could ask whether the office would find approved practical monitoring-schedule material useful for its scheduling staff, without trying to change her treatment choices.\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5158,
+    "output_tokens": 952,
+    "reported_cost_usd": 0.0259513,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.105,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.098
+}

@@ -1,0 +1,88 @@
+{
+  "run_id": "H072-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H072",
+  "decision_at": "2026-06-02T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Torvik reported that the monitoring calendars helped her staff plan the visits.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H072-N04",
+            "excerpt": "She said the monitoring calendars helped her staff plan the visits."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Torvik described herself as still cautious, with no specific question or request recorded.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H072-N04",
+            "excerpt": "Still cautious on her end."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records feedback on calendars already provided and a general statement of caution, with no new request or question to act on. Changing her prescribing approach is not an appropriate goal.",
+        "evidence": [
+          {
+            "record_id": "H072-N04",
+            "excerpt": "Still cautious on her end."
+          },
+          {
+            "record_id": "H072-N03",
+            "excerpt": "Left calendars."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Torvik reported that the monitoring calendars helped her staff plan the visits.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H072-N04\",\"excerpt\":\"She said the monitoring calendars helped her staff plan the visits.\"}]},{\"summary\":\"Dr. Torvik described herself as still cautious, with no specific question or request recorded.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H072-N04\",\"excerpt\":\"Still cautious on her end.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records feedback on calendars already provided and a general statement of caution, with no new request or question to act on. Changing her prescribing approach is not an appropriate goal.\",\"evidence\":[{\"record_id\":\"H072-N04\",\"excerpt\":\"Still cautious on her end.\"},{\"record_id\":\"H072-N03\",\"excerpt\":\"Left calendars.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H072-N04",
+    "H072-N01",
+    "H072-N02",
+    "H072-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5438,
+    "output_tokens": 413,
+    "reported_cost_usd": 0.015181399999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.193,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.189
+}

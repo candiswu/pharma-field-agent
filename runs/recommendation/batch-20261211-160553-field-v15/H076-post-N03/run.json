@@ -1,0 +1,87 @@
+{
+  "run_id": "H076-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H076",
+  "decision_at": "2026-06-10T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep held a virtual visit with Dr. Halvorsen and reviewed the dosing card; no questions were raised.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H076-N03",
+            "excerpt": "Quick review of the dosing card."
+          },
+          {
+            "record_id": "H076-N03",
+            "excerpt": "No questions."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Halvorsen remarked that it had been a while since she and the rep last spoke; no request accompanied the remark.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H076-N03",
+            "excerpt": "She mentioned it had been a while since we last spoke."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a dosing card review with no questions or requests, so nothing actionable is raised. The earlier brochure requests (including Dr. Ferraro's in H076-N02) were fulfilled and are not mentioned in the current note.",
+        "evidence": [
+          {
+            "record_id": "H076-N03",
+            "excerpt": "No questions."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep held a virtual visit with Dr. Halvorsen and reviewed the dosing card; no questions were raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H076-N03\",\"excerpt\":\"Quick review of the dosing card.\"},{\"record_id\":\"H076-N03\",\"excerpt\":\"No questions.\"}]},{\"summary\":\"Dr. Halvorsen remarked that it had been a while since she and the rep last spoke; no request accompanied the remark.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H076-N03\",\"excerpt\":\"She mentioned it had been a while since we last spoke.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a dosing card review with no questions or requests, so nothing actionable is raised. The earlier brochure requests (including Dr. Ferraro's in H076-N02) were fulfilled and are not mentioned in the current note.\",\"evidence\":[{\"record_id\":\"H076-N03\",\"excerpt\":\"No questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H076-N03",
+    "H076-N01",
+    "H076-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5352,
+    "output_tokens": 448,
+    "reported_cost_usd": 0.015877199999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.884,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.88
+}

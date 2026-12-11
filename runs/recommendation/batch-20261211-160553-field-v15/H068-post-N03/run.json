@@ -1,0 +1,90 @@
+{
+  "run_id": "H068-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H068",
+  "decision_at": "2026-05-08T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H068-N03",
+            "excerpt": "Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to call the coordinator; no record documents that the request was submitted or that contact was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H068-N03",
+            "excerpt": "Told her I'd ask our access contact to give her a call."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Lumley's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with prior authorization paperwork, and the rep's stated intent to involve the access contact is not yet documented as submitted. Routing to access and reimbursement so they can contact the coordinator matches what the note records.",
+        "evidence": [
+          {
+            "record_id": "H068-N03",
+            "excerpt": "asked who can help with prior authorization paperwork for a new Kisqali patient"
+          },
+          {
+            "record_id": "H068-N03",
+            "excerpt": "Told her I'd ask our access contact to give her a call."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient.\"}]},{\"summary\":\"The rep said they would ask the access contact to call the coordinator; no record documents that the request was submitted or that contact was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"Told her I'd ask our access contact to give her a call.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Lumley's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with prior authorization paperwork, and the rep's stated intent to involve the access contact is not yet documented as submitted. Routing to access and reimbursement so they can contact the coordinator matches what the note records.\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"asked who can help with prior authorization paperwork for a new Kisqali patient\"},{\"record_id\":\"H068-N03\",\"excerpt\":\"Told her I'd ask our access contact to give her a call.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H068-N03",
+    "H068-N01",
+    "H068-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5324,
+    "output_tokens": 557,
+    "reported_cost_usd": 0.0180389,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.614,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.61
+}

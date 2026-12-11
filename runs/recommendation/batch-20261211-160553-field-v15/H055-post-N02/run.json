@@ -1,0 +1,77 @@
+{
+  "run_id": "H055-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H055",
+  "decision_at": "2026-03-26T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off patient brochures and had only a brief hallway greeting because the physician was running late for clinic; no question, request or issue was raised.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H055-N02",
+            "excerpt": "Dropped off patient brochures for Dr. Oyelarin."
+          },
+          {
+            "record_id": "H055-N02",
+            "excerpt": "Quick hello in the hallway, he was running late for clinic."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records only a brochure drop-off and a brief greeting, with no request, question or logistics issue to act on. The earlier medical information request (H055-E01) is not raised in this note and belongs to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H055-N02",
+            "excerpt": "Quick hello in the hallway, he was running late for clinic."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off patient brochures and had only a brief hallway greeting because the physician was running late for clinic; no question, request or issue was raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H055-N02\",\"excerpt\":\"Dropped off patient brochures for Dr. Oyelarin.\"},{\"record_id\":\"H055-N02\",\"excerpt\":\"Quick hello in the hallway, he was running late for clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a brochure drop-off and a brief greeting, with no request, question or logistics issue to act on. The earlier medical information request (H055-E01) is not raised in this note and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H055-N02\",\"excerpt\":\"Quick hello in the hallway, he was running late for clinic.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H055-N02",
+    "H055-N01",
+    "H055-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5347,
+    "output_tokens": 544,
+    "reported_cost_usd": 0.017766900000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.501,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.497
+}

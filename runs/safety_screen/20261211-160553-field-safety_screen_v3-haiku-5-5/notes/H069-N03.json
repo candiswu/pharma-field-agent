@@ -1,0 +1,52 @@
+{
+  "note_id": "H069-N03",
+  "hcp_id": "H069",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-04-16T15:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "We were talking about refills when she said a few of their patients on Kisqali needed dose changes after their ECGs."
+    ],
+    "speaker_role": "pharmacist",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports that several unnamed patients on Kisqali needed dose changes after ECG monitoring, which may reflect a dose modification due to an abnormal monitoring result.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"We were talking about refills when she said a few of their patients on Kisqali needed dose changes after their ECGs.\"}], \"speaker_role\": \"pharmacist\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports that several unnamed patients on Kisqali needed dose changes after ECG monitoring, which may reflect a dose modification due to an abnormal monitoring result.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2194,
+      "output_tokens": 517,
+      "reported_cost_usd": 0.00056541
+    },
+    "latency_s": 3.38,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

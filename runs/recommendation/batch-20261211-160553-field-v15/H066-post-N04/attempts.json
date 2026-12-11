@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse navigator asked for Kisqali patient brochures to hand out at new-patient visits.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"The navigator asked for Kisqali patient brochures that she can hand out at new-patient visits.\"}]},{\"summary\":\"Dr. Ellingsworth asked for a copy of the monitoring calendar for the office.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"Dr. Ellingsworth asked for a copy of the monitoring calendar for the office.\"}]},{\"summary\":\"The rep did not get to ask about the prior authorizations; an access introduction was already submitted on 2026-02-18, and its outcome is unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"I didn't get a chance to ask about the prior authorizations before we wrapped up\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"handled_by\":\"rep\",\"rationale\":\"The navigator asked for Kisqali patient brochures, and the note does not record that any were given. The rep can supply approved brochures.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"The navigator asked for Kisqali patient brochures\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"handled_by\":\"rep\",\"rationale\":\"Dr. Ellingsworth asked for a copy of the monitoring calendar for the office, and the note does not record that one was provided.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"asked for a copy of the monitoring calendar for the office\"}],\"assumptions\":[]},{\"action_type\":\"check_existing_assistance\",\"handled_by\":\"rep\",\"rationale\":\"The current note raises the prior authorizations, and an access introduction is already underway. The rep should check its status rather than submit a duplicate request.\",\"evidence\":[{\"record_id\":\"H066-N04\",\"excerpt\":\"I didn't get a chance to ask about the prior authorizations\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Current status of the prior authorizations and whether the access contact has reached the coordinator\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"minimum_elements_documented\":[],\"missing_details\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5629,
+      "output_tokens": 1305,
+      "reported_cost_usd": 0.033136200000000005,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 11.105688457988435
+  }
+]

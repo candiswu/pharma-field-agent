@@ -1,0 +1,112 @@
+{
+  "run_id": "H053-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H053",
+  "decision_at": "2026-03-18T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep ran the in-service on the approved monitoring calendar for Dr. Albright's nurses, which fulfills the briefing Dr. Albright asked for in January.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H053-N02",
+            "excerpt": "Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar."
+          },
+          {
+            "record_id": "H053-N01",
+            "excerpt": "He asked if I could brief his nurses on the monitoring schedule."
+          }
+        ]
+      },
+      {
+        "summary": "One of Dr. Albright's nurses said a patient of his on Kisqali had high liver tests and that the doctor had paused treatment.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H053-N02",
+            "excerpt": "one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment"
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the nurse the information must go to drug safety, which may contact the office; the records do not show it has been forwarded yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H053-N02",
+            "excerpt": "Told her I need to pass that on to our drug safety team and that they may contact the office."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested nurse in-service is done and the note raises no other commercial request. The liver test report is handled only through the safety result.",
+        "evidence": [
+          {
+            "record_id": "H053-N02",
+            "excerpt": "Rest of the session was on the calendar and lab visit scheduling."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H053-N02",
+          "excerpt": "a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; liver tests came back high; treatment paused by the physician",
+      "missing_details": [
+        "patient identifiers (e.g., age, sex or initials)",
+        "name of the reporting nurse",
+        "specific liver test values and dates",
+        "Kisqali dose, start date and the date of the treatment pause",
+        "concomitant medications and relevant medical history",
+        "outcome and current status"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep ran the in-service on the approved monitoring calendar for Dr. Albright's nurses, which fulfills the briefing Dr. Albright asked for in January.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar.\"},{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"}]},{\"summary\":\"One of Dr. Albright's nurses said a patient of his on Kisqali had high liver tests and that the doctor had paused treatment.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment\"}]},{\"summary\":\"The rep told the nurse the information must go to drug safety, which may contact the office; the records do not show it has been forwarded yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"Told her I need to pass that on to our drug safety team and that they may contact the office.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested nurse in-service is done and the note raises no other commercial request. The liver test report is handled only through the safety result.\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"Rest of the session was on the calendar and lab visit scheduling.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment\"}],\"product_or_event_as_documented\":\"Kisqali; liver tests came back high; treatment paused by the physician\",\"missing_details\":[\"patient identifiers (e.g., age, sex or initials)\",\"name of the reporting nurse\",\"specific liver test values and dates\",\"Kisqali dose, start date and the date of the treatment pause\",\"concomitant medications and relevant medical history\",\"outcome and current status\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N02",
+    "H053-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5293,
+    "output_tokens": 1194,
+    "reported_cost_usd": 0.030785000000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.363,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.358
+}

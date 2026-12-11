@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Front desk at Palm Hollow reported the practice now accepts rep drop-offs only and visits are by appointment.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"the practice is now taking rep drop-offs only, and visits are by appointment\"}]},{\"summary\":\"Rep stopped at Palm Hollow; the note records no interaction with Dr. Mosley or clinical staff.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"Stopped at Palm Hollow.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The site changed its access policy to drop-offs only with visits by appointment; the rep can plan future contact by scheduling an appointment under the new process.\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"visits are by appointment\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"minimum_elements_documented\":[],\"missing_details\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5374,
+      "output_tokens": 420,
+      "reported_cost_usd": 0.015355400000000002,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.44515375001356
+  }
+]

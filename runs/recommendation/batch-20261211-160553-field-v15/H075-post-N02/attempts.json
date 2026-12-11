@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oduya's coordinator reported that the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report, and she asked who could help.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H075-N02\",\"excerpt\":\"the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"She wanted to know who could help her with it.\"}]},{\"summary\":\"The rep gave the coordinator the access contact's details and told her the access team would call her; the note does not record that a referral was submitted or that the access team has made contact.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H075-N02\",\"excerpt\":\"Gave her our access contact's details and let her know they would call her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"the coordinator who works with Dr. Oduya\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator needs help with a prior authorization the insurer returned with a request for the pathology report, and the rep told her the access team would call her. The note documents only the rep's statement, so the hand-off to access and reimbursement still needs to be submitted.\",\"evidence\":[{\"record_id\":\"H075-N02\",\"excerpt\":\"is asking for the pathology report\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"let her know they would call her\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5464,
+      "output_tokens": 849,
+      "reported_cost_usd": 0.023943300000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.855005291989073
+  }
+]

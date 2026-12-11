@@ -1,0 +1,91 @@
+{
+  "run_id": "H059-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H059",
+  "decision_at": "2026-02-02T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the NATALEE summary with Dr. Marchetti using approved material.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H059-N01",
+            "excerpt": "Went through the NATALEE summary with the approved material."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Marchetti said he mostly uses abemaciclib for his node-positive patients and is comfortable with it.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H059-N01",
+            "excerpt": "He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it."
+          }
+        ]
+      },
+      {
+        "summary": "The note records no requests from the office.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H059-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no requests, questions or logistics needing follow-up; the physician's stated treatment preference is his decision and is not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H059-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the NATALEE summary with Dr. Marchetti using approved material.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H059-N01\",\"excerpt\":\"Went through the NATALEE summary with the approved material.\"}]},{\"summary\":\"Dr. Marchetti said he mostly uses abemaciclib for his node-positive patients and is comfortable with it.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H059-N01\",\"excerpt\":\"He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it.\"}]},{\"summary\":\"The note records no requests from the office.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H059-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no requests, questions or logistics needing follow-up; the physician's stated treatment preference is his decision and is not a basis for any action.\",\"evidence\":[{\"record_id\":\"H059-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H059-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5092,
+    "output_tokens": 462,
+    "reported_cost_usd": 0.0160738,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.45,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.441
+}

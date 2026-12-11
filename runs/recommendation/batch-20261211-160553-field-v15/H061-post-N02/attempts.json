@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The pharmacist reported a new adjuvant Kisqali prescription is on hold pending insurance coverage confirmation and is taking longer than usual.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H061-N02\",\"excerpt\":\"a new adjuvant Kisqali prescription is on hold while the pharmacy confirms what the patient's insurance will cover\"}]},{\"summary\":\"The pharmacist asked whether someone could help with the benefits check.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H061-N02\",\"excerpt\":\"She asked whether someone could help with the benefits check.\"}]},{\"summary\":\"The rep said they would have the access contact call the pharmacist directly; no submission is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H061-N02\",\"excerpt\":\"Told her I would have our access contact call her directly.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"pharmacist\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The pharmacist asked for help with a benefits check on a held prescription, and the rep's promise to connect her with the access contact is not yet documented as submitted. The rep may choose to route this request to the access team for a direct call to the pharmacist.\",\"evidence\":[{\"record_id\":\"H061-N02\",\"excerpt\":\"She asked whether someone could help with the benefits check.\"},{\"record_id\":\"H061-N02\",\"excerpt\":\"Told her I would have our access contact call her directly.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5266,
+      "output_tokens": 624,
+      "reported_cost_usd": 0.0193565,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.321590415987885
+  }
+]

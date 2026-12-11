@@ -1,0 +1,98 @@
+{
+  "run_id": "H054-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H054",
+  "decision_at": "2026-01-15T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vance asked what help is available for patients worried about out-of-pocket costs for an oral cancer drug.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H054-N01",
+            "excerpt": "She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to have the access contact walk the office through the options; this is an offer, not a documented submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H054-N01",
+            "excerpt": "Offered to have our access contact walk her office through the options."
+          }
+        ]
+      },
+      {
+        "summary": "The rep presented NATALEE results using the approved visual aid.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H054-N01",
+            "excerpt": "Showed her the NATALEE results on the approved visual aid"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked about help for patients' out-of-pocket costs, and the rep offered an access contact walkthrough that no record shows was requested yet. The access team can review affordability options with the office without promising coverage.",
+        "evidence": [
+          {
+            "record_id": "H054-N01",
+            "excerpt": "She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug."
+          },
+          {
+            "record_id": "H054-N01",
+            "excerpt": "Offered to have our access contact walk her office through the options."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vance asked what help is available for patients worried about out-of-pocket costs for an oral cancer drug.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H054-N01\",\"excerpt\":\"She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug.\"}]},{\"summary\":\"The rep offered to have the access contact walk the office through the options; this is an offer, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H054-N01\",\"excerpt\":\"Offered to have our access contact walk her office through the options.\"}]},{\"summary\":\"The rep presented NATALEE results using the approved visual aid.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H054-N01\",\"excerpt\":\"Showed her the NATALEE results on the approved visual aid\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"handled_by\":\"access_reimbursement\",\"rationale\":\"The physician asked about help for patients' out-of-pocket costs, and the rep offered an access contact walkthrough that no record shows was requested yet. The access team can review affordability options with the office without promising coverage.\",\"evidence\":[{\"record_id\":\"H054-N01\",\"excerpt\":\"She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug.\"},{\"record_id\":\"H054-N01\",\"excerpt\":\"Offered to have our access contact walk her office through the options.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H054-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5135,
+    "output_tokens": 597,
+    "reported_cost_usd": 0.0187906,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.457,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.452
+}

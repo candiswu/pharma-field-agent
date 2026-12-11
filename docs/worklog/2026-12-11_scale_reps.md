@@ -119,7 +119,8 @@ finding.
   - ctx_v1/ctx_v2 rebuild byte-identical; only the rules fingerprint line in their MANIFEST changes.
   - Market-potential index = target-doctor count (the rule ctx_v2's 40/36/24 already follows).
   - Plan-only targets: 3-4 per new territory, so trial cycle reach is 57-90% (median about 80%).
-  - District forecast = ctx_v2's x 1.7702 (brand_v5 / brand_v4 NBRx, the same single-factor method as ctx_v2).
+  - District forecast = ctx_v2's x 1.7702 (brand_v5 / brand_v4 NBRx, the same single-factor method as ctx_v2); 1.7545
+    after the final review took smoke-1 out (see below).
   - Access-note classification and call anchors for the new notes are in `formulary_rules.yaml` and
     `calls_rules.yaml`, for Kira's review.
   - brand_v5 anchors were extracted (Claude subscription) into `data/pilot/brand/brand_v5/anchors/`.
@@ -169,6 +170,30 @@ finding.
   fixed: F2 cited only undated sources (now also S024 §5.3, all 7 plans); 108 notes without an agent run.
 - NUMBERS.md re-run: safety forwarded within 24 h is now 11 of 17 (the agent's two new safety findings). pytest 426 passed.
 - Presentation write-up: `docs/presentation/HOW_THE_DATA_WAS_MADE.md`.
+
+## Final review before merge (2026-12-11, Kira: "make sure no loopholes were made")
+- Two independent reviewers. data-reviewer on all 108 final notes: no blockers; 2 minor, both fixed: H062-N05,
+  H064-N04, H067-N04 retagged nurse / advanced_practice_provider / office_staff (staff did the talking); H067-N02 no
+  longer names a "manufacturer's support program" (only source S040 is undated). Kira approved the fix ("ok fix the
+  error", relayed from her other session). Review logs, plan and brand anchor updated; physician speaker 65 of 108.
+- Loophole reviewer: no blockers; 4 should-fix, all done:
+  1. ctx_v3 and brand_v5 no longer build on the unreviewed smoke-1 run (8 CRM calls, doctors H013/H014). ctx_v1/ctx_v2
+     unchanged. Forecast refactored like for like: brand_v5 / brand_v4 NBRx without H013/H014 = 1.7545 -> 130/137/144;
+     market-potential index T01 26, T02 25 (= target count). 115 prescribers, 105 reported.
+  2. audit_flow.py now requires the latest run per note to be complete, on prompt v15, to have seen the current text
+     and speaker and nothing after the decision time; the insights run must match the notes file's sha256 (new
+     `notes_sha256` in run_insights manifests). Reverse checks: every CRM call and every aligned or prescribing doctor
+     traces back to the set. Tested on the old runs: it flagged exactly the 4 changed notes.
+  3. Sign-off described as what it was: one batch approval after the reviewer passes (gen-v7-signoff.md,
+     build_input_set.py comment).
+  4. The facts stage is worded as the plan's facts; "What this audit does not prove" section added.
+- Reran on the final text (subscription): agent `batch-20261211-160553-field-v15` 108/108 complete (safety: H053-N02,
+  H069-N03); safety screen `20261211-160553-field-…` (94 none, 14 unclear); insights `20261211-160656-claude-code`
+  (16 of 27 topics meet A14). Audit 292/292 on all 10 stages, reverse checks clean; pytest 426 passed.
+- **Run-to-run variation (say it):** the insights rerun changed access themes on 13 notes and topics on 41 of 292;
+  open/unknown access 21 -> 26, resolved 14 -> 12, revenue at risk $1,466,640 -> $1,815,840 (NUMBERS.md re-run).
+  Some changes look wrong (H067-N04, a general who-to-call question, is now read as a barrier; H045-N02's first fill
+  is no longer read as resolved). Not fixed here: this is what the field data review step is for.
 
 ## Earlier plan (kept for the record)
  (steps 3-5, not started)

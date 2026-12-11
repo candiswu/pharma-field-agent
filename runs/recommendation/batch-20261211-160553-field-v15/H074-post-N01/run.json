@@ -1,0 +1,115 @@
+{
+  "run_id": "H074-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H074",
+  "decision_at": "2026-02-10T12:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep gave the approved NATALEE presentation at Harborline's clinical staff meeting, attended by Dr. Kanwar, her practice partner Dr. Oduya, and the practice's nurse educator.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Gave the approved NATALEE presentation at Harborline's clinical staff meeting. Dr. Kanwar was there with her practice partner, Dr. Oduya, and the practice's nurse educator."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Kanwar asked whether node-negative patients were in the trial, and the rep answered from the approved study population slide.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Dr. Kanwar asked whether patients without nodal involvement were in the trial. Went back to the study population slide with her and walked through who was enrolled"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Oduya asked how long treatment lasts, and the rep showed the treatment duration on the slide.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Dr. Oduya asked how long treatment lasts. Showed him the treatment duration on the slide"
+          }
+        ]
+      },
+      {
+        "summary": "The practice's nurse educator asked for patient materials to use when teaching new patients.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "the nurse educator asked for patient materials she can use when she teaches new patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said brochures and monitoring calendars would be brought on the next visit; the note does not record them as provided yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Told her I would bring brochures and monitoring calendars on the next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "practice's nurse educator",
+        "handled_by": "rep",
+        "timing": "next visit",
+        "rationale": "The nurse educator asked for patient materials for teaching new patients, and the rep said approved brochures and monitoring calendars would come on the next visit. The note records this only as a plan, not as delivered.",
+        "evidence": [
+          {
+            "record_id": "H074-N01",
+            "excerpt": "the nurse educator asked for patient materials she can use when she teaches new patients"
+          },
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Told her I would bring brochures and monitoring calendars on the next visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep gave the approved NATALEE presentation at Harborline's clinical staff meeting, attended by Dr. Kanwar, her practice partner Dr. Oduya, and the practice's nurse educator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"Gave the approved NATALEE presentation at Harborline's clinical staff meeting. Dr. Kanwar was there with her practice partner, Dr. Oduya, and the practice's nurse educator.\"}]},{\"summary\":\"Dr. Kanwar asked whether node-negative patients were in the trial, and the rep answered from the approved study population slide.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"Dr. Kanwar asked whether patients without nodal involvement were in the trial. Went back to the study population slide with her and walked through who was enrolled\"}]},{\"summary\":\"Dr. Oduya asked how long treatment lasts, and the rep showed the treatment duration on the slide.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"Dr. Oduya asked how long treatment lasts. Showed him the treatment duration on the slide\"}]},{\"summary\":\"The practice's nurse educator asked for patient materials to use when teaching new patients.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"the nurse educator asked for patient materials she can use when she teaches new patients\"}]},{\"summary\":\"The rep said brochures and monitoring calendars would be brought on the next visit; the note does not record them as provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"Told her I would bring brochures and monitoring calendars on the next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"practice's nurse educator\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"The nurse educator asked for patient materials for teaching new patients, and the rep said approved brochures and monitoring calendars would come on the next visit. The note records this only as a plan, not as delivered.\",\"evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"the nurse educator asked for patient materials she can use when she teaches new patients\"},{\"record_id\":\"H074-N01\",\"excerpt\":\"Told her I would bring brochures and monitoring calendars on the next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5318,
+    "output_tokens": 1147,
+    "reported_cost_usd": 0.029799400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.55,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.546
+}

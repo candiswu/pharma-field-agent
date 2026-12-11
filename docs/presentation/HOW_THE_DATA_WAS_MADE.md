@@ -37,9 +37,9 @@ none was skipped.
 | 5 | **Rule checks** | Code rejects banned content automatically: food/meals (A7), infusion wording (oral drug), notes that leak plan labels, and dates out of order. | `src/pfna_gen/checks.py` |
 | 6 | **AI reviewer** | A second prompt (reviewer v5) checks speaker, facts and realism, and sends notes back for rewriting. | `review.json` per history |
 | 7 | **Independent review agent** | A separate reviewer that never saw how the data was made reads plans and notes. For the newest 108 notes it ran 5 passes, with no reject and no drug-fact errors (details below). | `docs/worklog/2026-12-11_scale_reps.md` |
-| 8 | **Human sign-off** | A person accepts or edits every record. For v7 that was 80 accepted and 46 edited, each with a written reason. | `data/pilot/generated/*/review_log.csv`, `docs/worklog/gen-v7-signoff.md` |
+| 8 | **Human sign-off** | Every record has a person's decision (accept or edit) in its review log, and every edit has a written reason. For the 108 newest notes, Kira read the sign-off table and approved all records in one batch, after the reviewer passes. That is a batch approval, not a line-by-line read. Totals: 78 accepted, 48 edited. | `data/pilot/generated/*/review_log.csv`, `docs/worklog/gen-v7-signoff.md` |
 | 9 | **Approved set** | Only runs listed in `APPROVED.md` are combined, and earlier sets are carried over unchanged. The result: **292 notes, 74 doctors, 9 reps, Jan to Jun 2026.** | `data/pilot/approved_v5/` |
-| 10 | **CRM + territories** | Each note becomes one CRM call. Each doctor belongs to one of 9 territories with a call plan and goals. | `data/pilot/context/ctx_v3/`, `config/territory_rules.yaml` |
+| 10 | **CRM + territories** | Each note becomes one CRM call. Each doctor belongs to one of 9 territories with a call plan and goals. Only approved notes are used: an old unreviewed test run (smoke-1) was taken out of the current sets in the final review. | `data/pilot/context/ctx_v3/`, `config/territory_rules.yaml` |
 | 11 | **Synthetic Rx data** | Monthly prescription estimates per doctor follow Kisqali's real direction: uptake since the Sept 2024 adjuvant approval, with share and trend held within sourced bands. The build fails if the data leaves those bands. | `data/pilot/brand/brand_v5/MANIFEST.md`, `config/brand_rules.yaml` |
 | 12 | **Model runs** | Three AI steps read every approved note (next section). | `runs/insights/`, `runs/safety_screen/`, `runs/recommendation/` |
 | 13 | **Audit** | One script follows each note through all 10 checkable stages and fails if any note misses one. | `scripts/audit_flow.py` → `docs/DATA_FLOW_AUDIT.md` |
@@ -48,9 +48,9 @@ none was skipped.
 
 | Step | What it does | Latest run | Result |
 |---|---|---|---|
-| Brand insights | Reads each note for topic, theme, speaker and access issue. Topics are shown only when they meet the privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors, A14). | `runs/insights/20261211-151427-claude-code` | 292 of 292 read; **17 of 28 topics** now meet the minimum (6 before scaling) |
-| Safety screen | A second, independent check for potential safety information (a smaller model). It feeds the drug-safety queue. | `runs/safety_screen/20261211-151427-field-…` | Both real safety notes in the new set were flagged |
-| Recommendation agent | The product itself: findings, follow-up actions and a separate safety field for each note. | eval batches + `runs/recommendation/batch-20261211-152507-field-v15` | 292 of 292 complete |
+| Brand insights | Reads each note for topic, theme, speaker and access issue. Topics are shown only when they meet the privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors, A14). | `runs/insights/20261211-160656-claude-code` | 292 of 292 read; **16 of 27 topics** now meet the minimum (6 before scaling) |
+| Safety screen | A second, independent check for potential safety information (a smaller model). It feeds the drug-safety queue. | `runs/safety_screen/20261211-160553-field-…` | Both real safety notes in the new set were flagged |
+| Recommendation agent | The product itself: findings, follow-up actions and a separate safety field for each note. | eval batches + `runs/recommendation/batch-20261211-160553-field-v15` | 292 of 292 complete |
 
 **Two kinds of recommendation runs:**
 - **Graded (eval).** These use approved_v4 and answer keys written before the run. The official held-out score is
@@ -69,7 +69,7 @@ Spot check of the field run, worth mentioning in Q&A:
 ## How the newest 108 notes were made (scaling to 9 reps)
 
 - **Why we scaled.** Brand insights hides any topic seen by fewer than 3 reps (the privacy minimum). With 3 reps,
-  most topics were hidden. With 9 territories (North/Central/South regions, A39), 17 of 28 topics show.
+  most topics were hidden. With 9 territories (North/Central/South regions, A39), 16 of 27 topics show.
 - **Planned first:** 28 doctor stories (H050–H077) in `pilot_v7.yaml`, made in 3 generation runs. They include
   the cases the mentor said were missing:
   - pharmacists
@@ -87,10 +87,27 @@ Spot check of the field run, worth mentioning in Q&A:
   | 2–3. Runs 1 and 2 | 110 records | 87 accept, 23 edit, 0 reject |
   | 4. Gap notes (H074–H077) | 12 records | 8 accept, 4 edit, 0 reject |
   | 5. Our own rewording | the reworded openings and endings | 9 fixes, all applied |
+  | 6. Final check before merge | all 108 final notes against the label | No blockers. 2 minor items, both fixed (below) |
 
 - **Two style problems fixed before sign-off:** too many notes opened with "Went through the approved…", and group
   visits ended the same way. Both were reworded and re-reviewed.
 - **Signed off** on 2026-12-11. The apps then moved to approved_v5 / ctx_v3 / brand_v5, and all three AI steps were rerun.
+
+**Final review before merge.** Two independent reviewers ran on the finished data:
+- **Note text against the label.** No blockers. It found 2 minor items:
+  - 3 group notes were tagged as the physician speaking when staff did the talking. They are now tagged nurse,
+    nurse practitioner and office staff.
+  - One note named a manufacturer support program, but the only source for that is undated. It now just says the
+    patient got help with her cost.
+- **Loopholes in the pipeline and the audit.** Every agent run and safety screen still read the right data, and
+  every quote was verbatim (1,228 agent, 74 screen, 265 insights). It found 4 weaknesses, all fixed:
+  1. The context and Rx data still contained 2 doctors from an old unreviewed test run. They were removed, and the
+     district forecast was re-derived with the same method.
+  2. The audit accepted any latest run. It now requires a complete run on the current prompt that saw the current
+     text and speaker.
+  3. The sign-off was described as per-record, but it was a batch approval. It is now described honestly.
+  4. The facts check covers the plan, not the note text. It is now worded that way.
+- **Reruns.** After the fixes, the agent, the safety screen and insights were rerun on the final text.
 
 ## The audit (what to say if someone asks "how do you know?")
 
@@ -99,15 +116,29 @@ Spot check of the field run, worth mentioning in Q&A:
 | Check | Notes that pass |
 |---|---|
 | Designed in a plan | 292/292 |
-| Every allowed fact has a source usable by the note's date | 292/292 |
-| A person approved it | 292/292 |
+| Every drug fact the plan allows has a source usable by the note's date | 292/292 |
+| A person approved it (accept or edit in the review log) | 292/292 |
 | The app shows exactly the approved text | 292/292 |
 | One CRM call carries it | 292/292 |
 | The doctor sits in a territory | 292/292 |
 | The doctor has Rx rows, or is listed as not reported | 292/292 |
-| Brand insights read it | 292/292 |
-| The safety screen checked it | 292/292 |
-| The agent ran on it | 292/292 |
+| Brand insights read it from the current notes file (fingerprint match), quotes verbatim | 292/292 |
+| The latest safety screen is complete, saw the current speaker, excerpts verbatim | 292/292 |
+| The latest agent run is complete, on prompt v15, saw the current text and speaker, and saw nothing dated after its decision time | 292/292 |
+
+Reverse checks also pass. No CRM call points to a note outside the set, and no doctor has a territory or Rx rows
+without being in the set (plan-only target doctors excepted).
+
+**What the audit does not prove** (say it before someone asks):
+- **Insights vary from run to run.** Brand insights is an AI reading. Rerunning it on the same notes changed the
+  access themes on 13 notes and the topics on 41 of 292. That moved the open access issues from 21 to 26, and
+  revenue at risk from $1.47M to $1.82M. The apps show the latest run on the final text. This is why the Rep
+  Assistant's field data review step has a person check the AI's theme, topic and access status: the headline is
+  an estimate from an AI reading, not a count.
+- **Note text vs facts.** The audit checks that each fact the plan allows has a dated source. That the note text
+  stays within those facts was checked by the independent reviewer, not by the script.
+- **Human review.** For the newest notes, the human review was a batch approval.
+- **Source status.** The register still marks the plan's sources "unreviewed" by the team or mentor.
 
 The audit found two real gaps, and both are now fixed:
 1. **Undated sources.** One label fact (F2, the QT/ECG and liver-test monitoring warnings) cited two sources with no

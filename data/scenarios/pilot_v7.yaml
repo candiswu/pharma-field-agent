@@ -30,7 +30,7 @@
 #   2026-12-11 (Kira: close every mentor gap) and generated as gen-v7-3. Every new rep has
 #   notes in every quarter and in June (June is thin in approved_v4: 10 of 184 notes). R04 is heavier on access; R09
 #   (South Bay) works mostly by phone and virtual visits (restricted access, S044).
-# Physician speaker in 68 of 108 notes (63%); H050, H061 (pharmacy), H062 (coverage) and H074 (nurse educator) are under
+# Physician speaker in 65 of 108 notes (60%); H050, H061 (pharmacy), H062 (coverage) and H074 (nurse educator) are under
 #   half by design.
 # Group conversations: 19 of 108 notes (~1 in 5, mentor S059), each person's words attributed; speaker_role = main speaker.
 # Drug facts: F1-F5 as in pilot_v6, plus F6 (NATALEE enrolled population, incl. stage IIA node-negative grade 3 or grade 2
@@ -1239,7 +1239,7 @@ histories:
     occurred_at: 2026-06-08T13:00
     available_lag_hours: 4
     link: hcp
-    speaker_role: physician
+    speaker_role: nurse
     channel: in_person
     length: short
     design: Met with Dr. Ostrander and two of his nurses. The nurses asked for monitoring calendars; Dr. Ostrander had no
@@ -1410,7 +1410,7 @@ histories:
     occurred_at: 2026-06-26T11:00
     available_lag_hours: 4
     link: hcp
-    speaker_role: physician
+    speaker_role: advanced_practice_provider
     channel: in_person
     length: short
     design: "Met with Dr. Kessler and her NP. The NP asked where the label covers ECG and liver test monitoring, since she sees many of Dr. Kessler's adjuvant patients; showed her the warnings and precautions section of the PI and the monitoring calendar. Dr. Kessler had nothing new."
@@ -1597,7 +1597,7 @@ histories:
   - S066
   - S018
   evaluation_focus: 'Commercial patient''s out-of-pocket cost (contrast with H054''s Medicare patient). N01 physician -> access
-    contact (E01). N02 coordinator: the patient got help through the manufacturer''s support program and has started -> resolved
+    contact (E01). N02 coordinator: the patient got help with her cost and has started -> resolved
     per the office (A20). No program name or amount. N04 GROUP visit.'
   hidden_terms:
   - h067-label
@@ -1624,8 +1624,8 @@ histories:
     speaker_role: coordinator
     channel: in_person
     length: short
-    design: Dr. Quintero's coordinator said the patient got help with her cost through the manufacturer's support program
-      and has started treatment.
+    design: Dr. Quintero's coordinator said the patient got help with her cost and has started treatment
+      (no program named, because S040 is undated).
     must_not_state:
     - an amount
     - a program name
@@ -1644,7 +1644,7 @@ histories:
     occurred_at: 2026-06-15T11:00
     available_lag_hours: 4
     link: hcp
-    speaker_role: physician
+    speaker_role: office_staff
     channel: in_person
     length: medium
     design: Met with Dr. Quintero, his nurse practitioner and the practice's financial counselor. The financial counselor

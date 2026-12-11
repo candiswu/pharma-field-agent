@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import statistics
 import sys
@@ -282,6 +283,8 @@ def main() -> int:
         "as_of": as_of.isoformat(),
         "notes_in_set": len(all_notes),
         "notes_processed": len(notes),
+        # fingerprint of the notes file read, so an audit can prove the run saw the current text
+        "notes_sha256": hashlib.sha256((data_dir / "notes.csv").read_bytes()).hexdigest(),
         "territories_file": str(Path(args.territories).resolve().relative_to(ROOT)),
         "territories_source": f"{Path(args.territories).name} alignment (as of run date)"
         if Path(args.territories).is_dir()

@@ -1,0 +1,72 @@
+{
+  "note_id": "H063-N04",
+  "hcp_id": "H063",
+  "speaker_role": "physician",
+  "available_at": "2026-06-22T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Banerjee asked where the label covers the side effects seen in the trial.",
+      "Showed her the adverse reactions section and the warnings and precautions section of the PI."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "side_effect_words: 'side effects'; side_effect_words: 'adverse reactions'",
+    "hits": [
+      {
+        "rule_id": "side_effect_words",
+        "category": "adverse_event",
+        "basis": "SPEC7 explicit side-effect wording",
+        "matched": "side effects",
+        "excerpt": "Banerjee asked where the label covers the side effects seen in the trial.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "side_effect_words",
+        "category": "adverse_event",
+        "basis": "SPEC7 explicit side-effect wording",
+        "matched": "adverse reactions",
+        "excerpt": "Showed her the adverse reactions section and the warnings and precautions section of the PI.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a physician asking about label adverse reaction and warnings sections for trial side effects and receiving calendars for nurses; it reports no patient event, hold, hospitalization, or special situation.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a physician asking about label adverse reaction and warnings sections for trial side effects and receiving calendars for nurses; it reports no patient event, hold, hospitalization, or special situation.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2165,
+      "output_tokens": 109,
+      "reported_cost_usd": 0.00021294
+    },
+    "latency_s": 2.26,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

@@ -1,0 +1,108 @@
+{
+  "run_id": "H060-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H060",
+  "decision_at": "2026-04-23T16:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse practitioner requested monitoring calendars, which the rep left.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H060-N03",
+            "excerpt": "The NP asked for monitoring calendars"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse requested patient brochures, which the rep left.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H060-N03",
+            "excerpt": "the nurse asked for patient brochures. Left both."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H060-N03",
+            "excerpt": "Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep went through the approved dosing card with the group, including the 28-day cycle.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H060-N03",
+            "excerpt": "went through the approved dosing card with the group, including the 28-day cycle"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested calendars and brochures were left, and the rep answered the dosing-schedule question on-label with the approved dosing card. The note records no further request.",
+        "evidence": [
+          {
+            "record_id": "H060-N03",
+            "excerpt": "Left both."
+          },
+          {
+            "record_id": "H060-N03",
+            "excerpt": "went through the approved dosing card with the group"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner requested monitoring calendars, which the rep left.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"The NP asked for monitoring calendars\"}]},{\"summary\":\"The nurse requested patient brochures, which the rep left.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"the nurse asked for patient brochures. Left both.\"}]},{\"summary\":\"Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients\"}]},{\"summary\":\"The rep went through the approved dosing card with the group, including the 28-day cycle.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"went through the approved dosing card with the group, including the 28-day cycle\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested calendars and brochures were left, and the rep answered the dosing-schedule question on-label with the approved dosing card. The note records no further request.\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"Left both.\"},{\"record_id\":\"H060-N03\",\"excerpt\":\"went through the approved dosing card with the group\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N03",
+    "H060-N01",
+    "H060-N02",
+    "H060-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5483,
+    "output_tokens": 616,
+    "reported_cost_usd": 0.0192746,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.142,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.134
+}

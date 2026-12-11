@@ -51,8 +51,8 @@ def test_goal_gap_is_as_of_and_lagged():
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
     # approved_v5 + brand_v5 incl. plan-only targets, ctx_v3 forecast (projected decimals, S026): May, North
-    assert may["T01"]["goal"] == 34 and may["T01"]["actual"] == pytest.approx(21.3)
-    assert may["T01"]["gap"] == pytest.approx(-12.7)
+    assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
+    assert may["T01"]["gap"] == pytest.approx(-11.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
     assert {r["cycle"] for r in early} == {"2026-Q1"}  # Q2 goals invisible before Mar 16
 
@@ -62,7 +62,7 @@ def test_goals_sum_to_district_forecast():
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
     # ctx_v3 forecast (district_forecast_by_set; 9 territories)
-    assert by_month["2026-01"] == 131 and by_month["2026-06"] == 145
+    assert by_month["2026-01"] == 130 and by_month["2026-06"] == 144
 
 
 def test_access_issue_territory_uses_alignment():

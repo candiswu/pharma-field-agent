@@ -1,0 +1,50 @@
+{
+  "note_id": "H060-N02",
+  "hcp_id": "H060",
+  "speaker_role": "physician",
+  "available_at": "2026-03-12T18:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a physician asking a medical information question about NATALEE long-term results and no patient adverse event, special situation, product complaint, or existing safety case is reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a physician asking a medical information question about NATALEE long-term results and no patient adverse event, special situation, product complaint, or existing safety case is reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2148,
+      "output_tokens": 98,
+      "reported_cost_usd": 0.00020841
+    },
+    "latency_s": 1.7,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}
