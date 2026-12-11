@@ -38,14 +38,18 @@ def db(tmp_path, monkeypatch):
     return tmp_path / "crm"
 
 
-def _live_note(safety="potential_safety_information") -> str:
+def _live_note(safety="potential_safety_information", screen: str | None = None, tags=None) -> str:
+    """A live note with a complete AI run. `screen` = the second safety check's result (default:
+    agrees with the main check)."""
     nid = crm.add_note(rep_id="R01", hcp_id="H002", speaker_role="nurse", channel="in_person",
                        text=TEXT, occurred_at=datetime(2026, 6, 16, 14, 0))  # fmt: skip
     crm.save_ai_result(
         nid,
         {
             "status": "complete",
-            "tags_json": json.dumps({**TAGS, "note_id": nid}),
+            "recommendation_json": json.dumps({"result": {"safety": {"result": safety}}}),
+            "screen_json": json.dumps({"result": screen or safety}),
+            "tags_json": json.dumps({**(tags or TAGS), "note_id": nid}),
             "tags_status": "complete",
             "safety_result": safety,
             "backend": "test",
@@ -102,7 +106,7 @@ def test_correction_keeps_the_ai_original_and_counts_the_field(db):
 
 def test_reviewer_never_sees_the_rep(db):
     nid = _live_note()
-    crm.confirm_note(nid)
+    crm.confirm_note(nid, rep_problem="wrong doctor")  # sends it to a person
     item = crm.review_queue()[0]
     assert "rep_id" not in item
     assert not any("R01" == v for v in item.values())
@@ -153,7 +157,7 @@ def test_ratings_are_reported_only_in_total(db):
     assert "rep_id" not in rows[0]
 
 
-# ---------- mentor, Dec 4: the rep validates the record; a person checks only a subset (A36) ----------
+# ---------- mentor, Dec 4: the rep validates the record; a person checks only real uncertainty (A36) ----------
 
 
 def test_unconfirmed_record_waits_for_the_rep_but_safety_does_not(db):
@@ -165,16 +169,32 @@ def test_unconfirmed_record_waits_for_the_rep_but_safety_does_not(db):
     assert crm.review_summary()["awaiting_rep"] == 1
 
 
-def test_safety_flag_sends_the_record_to_a_person(db):
+def test_safety_flag_alone_is_auto_accepted_but_stays_with_drug_safety(db):
+    """Both safety checks agree on a flag: no uncertainty, so no person reviews the tags; drug
+    safety still has the flag."""
     nid = _live_note()
+    assert crm.confirm_note(nid) == []
+    assert crm.review_queue() == []
+    assert crm.get_note(nid)["review_status"] == "approved"
+    assert [f["note_id"] for f in crm.live_safety_flags()] == [nid]
+
+
+def test_safety_checks_that_disagree_send_the_record_to_a_person(db):
+    nid = _live_note(safety="none_detected", screen="potential_safety_information")
     reasons = crm.confirm_note(nid)
-    assert any("safety" in r for r in reasons)
+    assert reasons == ["the two safety checks disagree"]
     assert [i["note_id"] for i in crm.review_queue()] == [nid]
     assert crm.review_queue()[0]["reasons"] == reasons
 
 
+def test_access_status_change_alone_needs_no_person(db):
+    upd = {"status": "resolved_per_office", "evidence": "two patients are stuck on prior auth"}
+    nid = _live_note(safety="none_detected", tags={**TAGS, "access_status_update": upd})
+    assert crm.confirm_note(nid) == []
+
+
 def test_fully_certain_record_is_accepted_without_a_person(db):
-    nid = _live_note(safety="none_detected")  # LIVE-0001: not in the random audit
+    nid = _live_note(safety="none_detected")
     assert crm.confirm_note(nid) == []
     assert crm.review_queue() == []
     assert nid in (crm.validated_dir() / "notes.csv").read_text()
@@ -189,11 +209,21 @@ def test_rep_problem_or_unclear_speaker_goes_to_a_person(db):
            "tags_json": json.dumps(TAGS)}  # fmt: skip
     assert crm.review_reasons(note, res) == ["the AI's speaker differs from the rep's record"]
     assert "the AI run was incomplete" in crm.review_reasons(note, None)
+    unknown = {**TAGS, "themes": [{**TAGS["themes"][0], "speaker_role": "unknown"}]}
+    res_unknown = {**res, "tags_json": json.dumps(unknown)}
+    assert crm.review_reasons({**note, "speaker_role": "unknown"}, res_unknown) == [
+        "the AI's speaker differs from the rep's record"
+    ]
+    assert crm.review_reasons(note, {**res, "safety_result": None}) == [
+        "a safety check could not finish",
+        "the AI's speaker differs from the rep's record",
+    ]
 
 
 def test_confirming_twice_changes_nothing(db):
-    nid = _live_note()
+    nid = _live_note(safety="none_detected", screen="potential_safety_information")
     first = crm.confirm_note(nid)
+    assert first
     assert crm.confirm_note(nid, rep_problem="late change") == first
 
 
@@ -236,3 +266,24 @@ def test_removing_one_theme_does_not_mark_the_others_corrected():
         "access_status_update": None,
     }
     assert crm._changed_fields(before, corrected) == ["speaker_role"]
+
+
+def test_each_reset_starts_a_new_version_so_apps_never_show_stale_data(db):
+    """The apps cache the CRM by its version number. When a reset restarted the count at 0, the
+    same writes brought back the same number and the app showed data from before the reset
+    (seen in the Dec 7 class demo). Each reset must start from a number never used before."""
+    _live_note()
+    before = crm.version()
+    crm.reset()
+    _live_note()
+    assert crm.version() != before
+
+
+def test_tests_never_use_the_real_demo_crm():
+    """Sandbox rule (tests/conftest.py): a test run never reads or resets demo_crm/, the copy the
+    apps are demoed from, including paths the Command Center computes when it is imported."""
+    import cc_data
+
+    real = crm.ROOT / "demo_crm"
+    assert crm.CRM_DIR != real
+    assert real not in cc_data.DATA.parents

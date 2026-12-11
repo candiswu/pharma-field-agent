@@ -9,6 +9,7 @@ dependencies = ["pydantic>=2", "anthropic", "python-dotenv", "pyyaml", "streamli
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
 notebook = ["jupyterlab", "ipykernel", "nbconvert", "matplotlib"]
+voice = ["faster-whisper==1.2.1"]  # optional record button: requirements-voice.txt
 
 [tool.pytest.ini_options]
 pythonpath = ["src", "."]

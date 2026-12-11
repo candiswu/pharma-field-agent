@@ -115,9 +115,40 @@ def test_quality_page_states_heldout_caveat_and_baseline_gap():
     assert "Gate PASSED" in text
 
 
+def _refused(at) -> bool:
+    return any("isn't part of your view" in i.value for i in at.info)
+
+
 def test_quality_page_refuses_brand_role():
     at = _page("5_Quality.py", role="brand")
-    assert any("does not have access" in e.value for e in at.error)
+    assert _refused(at)
+
+
+def test_three_personas_map_old_accounts_and_refuse_reps():
+    """Candis, Dec 11: Leadership and Drug safety are the demo logins; Admin is internal."""
+    import cc_common
+
+    assert set(cc_common.ROLES) == {"leadership", "drug_safety", "admin"}
+    for old, new in {"brand": "leadership", "field_leadership": "leadership",
+                     "ai_ops": "admin", "data_review": "admin", "drug_safety": "drug_safety",
+                     "admin": "admin"}.items():  # fmt: skip
+        assert cc_common.persona(old) == new
+    for blocked in ("rep", "field_rep", "sales_rep", "nobody", None):
+        assert cc_common.persona(blocked) is None
+    pr = cc_common.PAGE_ROLES
+    leadership = {k for k, v in pr.items() if "leadership" in v}
+    assert leadership == {"brand_insights", "field_leadership", "drug_safety"}
+    assert {k for k, v in pr.items() if "drug_safety" in v} == {"drug_safety"}
+    assert all("admin" in v for v in pr.values())
+
+
+def test_leadership_sees_the_safety_queue_read_only():
+    at = _page("3_Drug_safety_queue.py", role="field_leadership")
+    assert not _refused(at)
+    assert "View only" in _text(at)
+    assert [b.label for b in at.button] == ["Sign out"]  # no actions on the queue for anyone
+    for page in ("4_AI_operations.py", "8_Field_data_review.py", "7_About.py"):
+        assert _refused(_page(page, role="brand")), page
 
 
 # ---------- lineage (C6) ----------
@@ -158,11 +189,12 @@ def test_research_note_citations_resolve():
 
 def test_lineage_page_is_for_the_platform_owner_only():
     # Mentor, Dec 4: lineage and data quality are not for business users.
-    for role in ("brand", "field_leadership", "drug_safety", "data_review"):
+    for role in ("brand", "field_leadership", "drug_safety"):
         at = _page("6_Lineage.py", role=role)
-        assert any("does not have access" in e.value for e in at.error)
-    at = _page("6_Lineage.py", role="ai_ops")
-    assert not at.error
+        assert _refused(at)
+    for role in ("ai_ops", "data_review"):  # both act as the Admin (platform team) persona
+        at = _page("6_Lineage.py", role=role)
+        assert not at.error and not _refused(at)
     at = _page("6_Lineage.py")
     at.selectbox[0].select("Prescription data (brand_v4)").run()
     text = _text(at)
@@ -281,10 +313,25 @@ def test_safety_worklist_deadline_is_next_business_day():
             assert i["due"].weekday() < 5
 
 
+def test_safety_demo_day_is_apr_13_with_reports_a_few_days_late():
+    """Candis, Dec 11: the demo safety example is only a few days past target."""
+    if cc_data.crm.live_notes():
+        pytest.skip("a live note moves the demo clock")
+    day = cc_data.safety_demo_as_of()
+    assert day == datetime(2026, 4, 13, 9, 0)
+    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), day)
+    by_key = {i["key"]: i for i in w}
+    for key in ("H006-N03", "H045-N03"):
+        assert by_key[key]["state"] == "overdue"
+        assert (day.date() - by_key[key]["due"].date()).days == 4  # due Thu Apr 9, now Mon
+
+
 def test_safety_page_is_a_worklist_with_missing_elements():
     at = _page("3_Drug_safety_queue.py", role="drug_safety")
     text = _text(at)
-    assert "Past target by" in text and "Missing:" in text
+    assert "Past target by 4 days" in text and "Missing:" in text
+    assert "Older reports still without a forward on record" in text  # older items stay listed
+    assert "eval case" not in text and "Pathway:" not in text
     assert "Two independent checks per note" not in [s.value for s in at.subheader]
     assert not any("TRx" in str(df.value.columns.tolist()) for df in at.dataframe)  # no Rx here
 
@@ -294,7 +341,7 @@ def test_field_leadership_has_no_sliders_and_readable_columns():
         pytest.skip("no insights run saved")
     at = _page("2_Field_leadership.py", role="field_leadership")
     assert not at.slider  # L1: fixed A10 values, range stated in text
-    assert "Abandonment range" in _text(at)
+    assert "The share never picked up ranges" in _text(at)
     cols = " ".join(str(df.value.columns.tolist()) for df in at.dataframe)
     assert "Doctor" in cols and "Days open" in cols
     assert "status_source" not in cols and "nbrx_latest" not in cols  # L2

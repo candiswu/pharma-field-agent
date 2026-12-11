@@ -3,7 +3,7 @@ from datetime import datetime, time
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, how_it_works, page_setup, require, ui
+from cc_common import footer, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     MIN_CLASS_STARTS,
@@ -43,7 +43,9 @@ require("field_leadership")
 
 run_dir = latest_run(INSIGHTS_RUNS)
 if run_dir is None:
-    st.warning("No insights run yet.")
+    st.info(
+        "Field insights are not ready yet. They appear after the next analysis of field notes; check back tomorrow or ask the platform team."
+    )
     footer()
     st.stop()
 run = load_insights(run_dir)
@@ -88,14 +90,13 @@ with ui.card("fl-scorecard"):
     if not pub.empty:
         att = pub["actual"].sum() / pub["goal"].sum()
         s[0].metric("NBRx attainment, year to date", f"{att:.0%}",
-                    help="New-to-brand patients vs goal, all published months (goal = fictional forecast split, "
-                         "T7/T8). NBRx goals are used in incentive-compensation plans (S025); quotas are set "
-                         "top-down from the forecast (S045).")  # fmt: skip
+                    help="New-to-brand patients vs goal, all published months. Goals are the brand forecast "
+                         "split across territories, the basis of incentive pay.")  # fmt: skip
     has_class = not trm.empty and "class_nbrx" in trm
     if has_class:
         s[1].metric("Kisqali share of new CDK4/6 patients", f"{trm.nbrx.sum() / trm.class_nbrx.sum():.0%}",
-                    help="Year to date. Real-world reference: Novartis says Kisqali has above 60% of new "
-                         "adjuvant CDK4/6 patients in the US (manufacturer claim, S084).")  # fmt: skip
+                    help="Year to date. For reference, Novartis reports more than 60% of new adjuvant "
+                         "CDK4/6 patients in the US (company figure).")  # fmt: skip
     if not trm.empty:
         by_m = trm.groupby("month")[["trx"]].sum()
         if len(by_m) >= 4:
@@ -104,15 +105,15 @@ with ui.card("fl-scorecard"):
                 "TRx trend", f"{g:+.0%}", help="Last two published months vs the first two."
             )
     s[3].metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}",
-                help="Open or unknown access issues x abandonment x lifetime value (A10). Detail below.")  # fmt: skip
+                help="Open access issues × 18% chance a patient never starts × lifetime value per "
+                     "patient. Detail below.")  # fmt: skip
     if sk["flags"]:
         s[4].metric("Safety flags forwarded on time", f"{sk['on_time']} of {sk['flags']}",
-                    help="Flags forwarded to drug safety within one business day (A4), out of all flags; a flag "
-                         "never forwarded counts as late (same basis as the Overview). Detail below.")  # fmt: skip
+                    help="Flags forwarded to drug safety within one business day, out of all flags. A flag "
+                         "never forwarded counts as late. Detail below.")  # fmt: skip
     st.caption(
-        "Who: district and regional sales leaders. Decision: where to coach, where to send access support. "
-        "Results (NBRx, share, TRx) arrive with a lag; field execution below is what the team controls now "
-        "(calls are a proxy for engagement, not an outcome, S085)."
+        "Results (new patients, share, prescriptions) arrive with a lag; field execution below is what the "
+        "team controls now. Calls show engagement, not outcomes."
     )
 
 # ---- 2. Brand performance: does the territory follow the brand's real trend? ----
@@ -187,16 +188,13 @@ else:
                  {c: st.column_config.NumberColumn(format="%.1f") for c in ("NBRx YTD", "Kisqali TRx (3 mo)")})  # fmt: skip
     st.caption(
         (
-            "Synthetic data shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: new patients "
-            "level off at a high share while TRx keeps rising, because patients stay on therapy for up to 3 years "
-            "(S009, S039) and abemaciclib has been approved for adjuvant use longer (S007, S010). Direction only: "
-            "Novartis reports global Kisqali sales (all settings) still growing in early 2026 but more slowly (S083) "
-            "and a US new-patient share above 60% (manufacturer claim, S084). Values are synthetic and projected "
-            "(S026, A13). "
+            "Fictional data shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: new patients "
+            "level off at a high share while total prescriptions keep rising, because patients stay on therapy "
+            "for up to 3 years and abemaciclib has been approved for adjuvant use longer. "
             if has_class
-            else "Older brand set without the market trend or the CDK4/6 class. "
+            else "This data set has no CDK4/6 class totals. "
         )
-        + "Published monthly, about two weeks after month end. Territories are listed, never ranked (R2)."
+        + "Published monthly, about two weeks after month end. Territories are listed, never ranked."
     )
     if "Attainment YTD" in tt and tt["Attainment YTD"].notna().any():
         st.markdown("**NBRx attainment by territory, year to date**")
@@ -217,16 +215,15 @@ else:
         )
         st.altair_chart((att_bars + att_rule).properties(height=130), width="stretch")
         st.caption(
-            "Orange line: 100% of goal. Who: the district manager. Decision: which territory needs coaching or "
-            "access support this month. Goals are fictional forecast splits (T7/T8); attainment drives incentive "
-            "plans (S025). Territories in fixed order, not ranked (R2)."
+            "Orange line: 100% of goal. Use it to decide which territory needs coaching or access support this "
+            "month. Territories in fixed order, not ranked."
         )
 
-# ---- 2b. Adoption segments (PROPOSED A37): where each territory's target doctors are on Kisqali ----
-st.subheader("Adoption segments (proposed)")
+# ---- 2b. Adoption segments (thresholds still to confirm with the team): target doctors by Kisqali use ----
+st.subheader("Adoption segments")
 seg_rows, no_rx = adoption_segments(as_of)
 if not seg_rows:
-    st.write("No published class data on this date (needs a brand set with the CDK4/6 class).")
+    st.info("No published CDK4/6 class data on this date yet. Pick a later date.")
 else:
     seg = pd.DataFrame(seg_rows)
     seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#D8CBB0", "#BDBDBD"]
@@ -269,14 +266,12 @@ else:
     st.caption(
         "Segment = Kisqali's share of the doctor's new CDK4/6 patients, year to date in published data: "
         f"{SEGMENT_CUTS[0]:.0%} or more Kisqali-first, {SEGMENT_CUTS[1]:.0%} to {SEGMENT_CUTS[0]:.0%} uses both, "
-        "under that mainly abemaciclib (proposed thresholds, A37); fewer than "
+        "under that mainly abemaciclib; fewer than "
         f"{MIN_CLASS_STARTS} CDK4/6 starts = too few to judge (a share on one or two patients swings on a single "
-        "patient). Who: district manager and brand team. "
-        "Decision: where reps spend call time and which access or medical questions to prepare for. "
-        "Metric that moves: share of new CDK4/6 patients and reach on the target list. "
-        "Counts only: a descriptive grouping for planning, not a ranking of doctors (v1 scope)."
+        "patient). Use it to plan where reps spend call time and which access or medical questions to "
+        "prepare for. Counts only: a grouping for planning, not a ranking of doctors."
         + (
-            f" Not shown: {sum(no_rx.values())} target doctors with no prescription data in the demo set "
+            f" Not shown: {sum(no_rx.values())} target doctors with no prescription data yet "
             f"({', '.join(f'{t} {n}' for t, n in sorted(no_rx.items()))}); unknown, not zero."
             if no_rx
             else ""
@@ -301,8 +296,7 @@ else:
     )  # fmt: skip
     st.caption(
         "Reach = target doctors with at least one call this cycle; adherence = calls on targets / planned calls to "
-        "date. Leaders use these to act before results arrive; calls are a proxy for engagement, not an outcome "
-        "(S085). "
+        "date. Leaders use these to act before results arrive; calls show engagement, not outcomes. "
         "Calls come from the CRM call log; call content is never shown here."
     )
 
@@ -318,14 +312,14 @@ with ui.card("fl-kpis"):
         help=f"{n_resolved} issue(s) the office reports resolved.",
     )
     st.caption(
-        f"Each open access issue is one patient start at stake: {abandon:.0%} of approved oral cancer "
-        f"prescriptions were abandoned within 90 days (S066: all oral oncology drugs, 2014-15; applied per "
-        f"open issue, A19) × ${value:,.0f} lifetime value per patient (A10, list "
-        f"price, lower bound) = ${abandon * value:,.0f} per issue. Resolved issues count the same "
+        f"Estimates. Each open access issue is one patient start at stake: about {abandon:.0%} of approved "
+        f"oral cancer prescriptions are never picked up × ${value:,.0f} lifetime value per patient "
+        f"(list price) = ${abandon * value:,.0f} per issue. Resolved issues count the same "
         f"amount as value protected. With the conservative ${low:,.0f} per patient: "
-        f"${revenue_at_risk(n_open, abandon, low):,.0f} at risk. Abandonment range "
-        f"{float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%}. "
-        f"Rx data through {rx_month or 'none yet'} (about 14 days' lag, A13)."
+        f"${revenue_at_risk(n_open, abandon, low):,.0f} at risk. The share never picked up ranges "
+        f"{float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%} with the patient's "
+        "out-of-pocket cost. "
+        f"Prescription data through {rx_month or 'none yet'} (published about two weeks after month end)."
     )
 
 st.subheader("Goal gap and access issues by territory")
@@ -483,7 +477,7 @@ else:
         "Days from a note to the rep's first recorded follow-up. By territory, never by rep."
     )
 
-# ---- 5. Safety reporting compliance (A4): counts and timeliness only ----
+# ---- 5. Safety reporting compliance: counts and timeliness only ----
 st.subheader("Safety reporting compliance")
 k = st.columns(4)
 k[0].metric("Potential safety reports from field notes", sk["flags"])
@@ -493,9 +487,8 @@ k[2].metric("Forwarded within one business day",
 k[3].metric("Not yet forwarded", sk["not_forwarded"] + sk["incomplete"],
             help="Includes AI checks that could not finish: a failed check is never 'no concern'.")  # fmt: skip
 st.caption(
-    "Who: sales leadership and compliance. Decision: training or follow-up where reports are late. Target: one "
-    "business day (A4, company convention confirmed by the mentor; the regulatory clock is separate). Case details "
-    "stay with drug safety (Drug safety queue page). No public benchmark exists for field timeliness."
+    "Target: reps forward potential safety information to drug safety within one business day. Use this to "
+    "plan training or follow-up where reports are late. Case details stay with drug safety."
 )
 
 # ---- 6. AI assistant adoption: real usage, never filled in ----
@@ -508,53 +501,27 @@ a[1].metric("Suggestions rated helpful",
             f"{ad['helpful']}/{ad['ratings']}" if ad["ratings"] else "no ratings yet")  # fmt: skip
 a[2].metric("Next steps done or handed off", ad["marked_done"] + ad["marked_handed_off"])
 if heldout:
-    a[3].metric("Accuracy on held-out test cases", f"{heldout[-1]['pass_rate']:.0%}",
-                help=f"Latest held-out batch {heldout[-1]['batch']}, prompt {heldout[-1]['prompt_version']}.")  # fmt: skip
+    a[3].metric("Accuracy on test cases it never saw", f"{heldout[-1]['pass_rate']:.0%}",
+                help="Share of unseen test cases where the assistant passed every check.")  # fmt: skip
 st.caption(
-    "Who: sales leadership and AI operations. Decision: keep, coach or change the rollout. The industry frames "
-    "adoption as usage, satisfaction and time (vendor-reported example: 27% less call preparation and follow-up time, S087; reps "
-    "spend about two-thirds of their time away from customers, S088). This prototype measures usage directly; "
-    f"time saved is not measured yet. {ad['reviews']} AI tag reviews so far, {ad['reviews_kept']} kept unchanged."
+    "Use it to keep, coach or change the rollout. Usage is measured directly; time saved is not measured yet "
+    "(one vendor reports 27% less call preparation and follow-up time with a field assistant)."
 )
 
-with st.expander("Not on this page on purpose"):
+with st.expander("How the dollar estimates work", icon=":material/help:"):
     st.markdown(
-        "- **Time to first fill, prior-authorization approval and abandonment rates.** Consultancies propose time to "
-        "fill as a field measure (S085) and specialty pharmacies track it (S086); these come from hub, "
-        "pharmacy and claims data that is kept away from sales (hub firewall, S081). Leadership would see only aggregated, lagged versions; this prototype uses "
-        "field-reported access issues instead.\n"
-        "- **Rep rankings or rep names.** Territories only (R2).\n"
-        "- **Note text and safety case details.** They stay with the rep and with drug safety."
+        f"- **Revenue at risk** = open or unknown access issues × {abandon:.0%} (share of approved oral "
+        f"cancer prescriptions never picked up) × ${value:,.0f} lifetime value per patient.\n"
+        "- **Lifetime value per patient** = $15,280 list price per 28-day cycle × about 25 expected "
+        "cycles (most patients finish 3 years of treatment; about 1 in 5 stop early for side effects). "
+        "Net revenue after rebates is lower.\n"
+        "- **Value protected** = access issues the office reports resolved × the same rate × the same "
+        "value. Both are estimates of what is at stake, not proof of what the assistant caused.\n"
+        "- One access issue is treated as one patient start; prescription volume is shown beside it to "
+        "prioritise, not multiplied in."
     )
-
-how_it_works(
-    [
-        "No note text and no rep names on this page. Access issues come from the insights run; "
-        "status comes only from records (follow-up events, or a later note where the office "
-        "states the status). Missing records stay unknown.",
-        "**Revenue at risk is an estimate, not a finding (A10).** Abandonment default "
-        f"{abandon:.0%} (range {float(d['abandon_rate_low']):.0%}–"
-        f"{float(d['abandon_rate_high']):.0%}): {d['abandon_source']}. Value per patient: "
-        f"{d['value_source']}. Rx volume is shown beside the estimate to prioritise, not "
-        "multiplied in: one access issue is about one patient start, so multiplying by volume "
-        "would double count.",
-        "**Lifetime value per patient (mentor, Dec 4):** list price per 28-day cycle × expected "
-        "cycles = $15,280 (Novartis list price, S094) × (62.8% who finish 39 cycles + 19.7% who stop for side effects after "
-        "about 4.5) ≈ 25 cycles ≈ "
-        f"${value:,.0f}. Patients who stop for other reasons count as 0, so it is a lower bound; "
-        "net revenue after rebates is lower and not public. **Value protected** = issues the "
-        "office reports resolved × the same rate × the same value: an estimate of what the "
-        "follow-through protected, not proof that PFNA caused the start.",
-        "Revenue at risk is shown next to the goal gap, not subtracted from it: an open access "
-        "issue is a start at stake, not a start lost.",
-        "Goals are fictional: the brand forecast split across territories by a market-potential "
-        "index (data spine, PROPOSED T7/T8). Actual = synthetic NBRx for doctors aligned "
-        "to the territory (data-spine alignment).",
-        "Each territory has one rep in this pilot, so the territory table is a manager view only, "
-        "never shown to reps.",
-        "Follow-through counts hand-offs to access or medical information and safety forwards. "
-        "Notes with no follow-up event are not counted there; they appear as 'No follow-up "
-        "logged (unknown)' in the issue status.",
-    ]
+st.caption(
+    "No note text and no rep names on this page. Missing records stay unknown, never assumed."
 )
+
 footer()

@@ -22,11 +22,11 @@ existing loaders work unchanged.
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import os
 import shutil
 import sqlite3
+import time
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -169,7 +169,7 @@ def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
             src = str(source_dir)
         con.executemany(
             "INSERT INTO meta VALUES (?,?)",
-            [("source_dir", src), ("reset_at", _now()), ("version", "0")],
+            [("source_dir", src), ("reset_at", _now()), ("version", str(time.time_ns()))],
         )
     export(d)
 
@@ -482,15 +482,19 @@ def review_queue(
     return out
 
 
-AUDIT_SHARE = 10  # A36: 1 in 10 otherwise-certain notes still goes to a person (random audit)
 FLAGS = ("potential_safety_information", "unclear_review_needed")
 
 
 def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> list[str]:
-    """A36 (mentor, Dec 4: nobody can read everything): why a person must check this record.
+    """A36, narrowed Dec 11 (Candis: review "only for really uncertain scenarios"): why a person
+    must check this record. Mentor, Dec 4: nobody can read everything.
 
-    An empty list means the AI is fully certain by every rule below, so the tags are accepted
-    without a person. Deterministic rules, not a model's self-reported confidence."""
+    A person checks a confirmed record only when the AI run or its tags failed or were incomplete,
+    the two safety checks disagree, the speaker is unclear, or the rep said something is wrong.
+    A safety flag alone does not send it here: drug safety already has every flag, whatever this
+    returns. A change to an access status and the old 1-in-10 random audit no longer do either.
+    An empty list means the tags are accepted without a person. Deterministic rules, not a model's
+    self-reported confidence."""
     out: list[str] = []
     if rep_problem:
         out.append(f"the rep says something is wrong: {rep_problem}")
@@ -501,9 +505,9 @@ def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> li
         tags = json.loads(tags) if tags else None
     if not tags or (result or {}).get("tags_status") != "complete":
         out.append("the AI could not produce valid tags")
-    safety = (result or {}).get("safety_result")
-    if safety is None or safety in FLAGS:
-        out.append("safety flag on this note (drug safety already has it)")
+    if result is not None and result.get("safety_result") is None:
+        # A safety check that could not finish is never "no concern" (drug safety has it too).
+        out.append("a safety check could not finish")
     screen = (result or {}).get("screen_json")
     rec = (result or {}).get("recommendation_json")
     if isinstance(screen, str):
@@ -514,19 +518,16 @@ def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> li
     if screen and main and screen.get("result") and screen["result"] != main:
         out.append("the two safety checks disagree")
     if tags:
-        if tags.get("access_status_update"):
-            out.append("it changes an access status (moves Field leadership numbers)")
         roles = {t.get("speaker_role") for t in tags.get("themes", [])}
         if "unknown" in roles or (roles and roles != {note.get("speaker_role")}):
             out.append("the AI's speaker differs from the rep's record")
-    if not out and int(hashlib.sha256(note["note_id"].encode()).hexdigest(), 16) % AUDIT_SHARE == 0:
-        out.append(f"random audit (1 in {AUDIT_SHARE})")
     return out
 
 
 def confirm_note(note_id: str, *, rep_problem: str = "", crm_dir: Path | None = None) -> list[str]:
-    """The rep validates the call record (mentor, Dec 4). Then it is routed: to a person if any
-    `review_reasons` apply, otherwise accepted automatically. Returns the reasons."""
+    """The rep validates the call record (mentor, Dec 4). Then it is routed: to a person only if
+    `review_reasons` finds real uncertainty, otherwise accepted automatically (safety flags still
+    reach drug safety either way). Returns the reasons."""
     note = get_note(note_id, crm_dir)
     if note is None or note["origin"] != "live":
         raise KeyError(note_id)

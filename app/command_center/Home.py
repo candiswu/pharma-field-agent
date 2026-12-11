@@ -37,11 +37,11 @@ PAGES = [
     ("Commercial", "brand_insights", P / "1_Brand_insights.py", "Brand insights", ":material/insights:"),
     ("Commercial", "field_leadership", P / "2_Field_leadership.py", "Field leadership", ":material/groups:"),
     ("Drug safety", "drug_safety", P / "3_Drug_safety_queue.py", "Safety queue", ":material/health_and_safety:"),
-    ("Field data review", "data_review", P / "8_Field_data_review.py", "Field data review", ":material/fact_check:"),
-    ("AI operations", "ai_ops", P / "4_AI_operations.py", "Cost and scale", ":material/payments:"),
-    ("AI operations", "quality", P / "5_Quality.py", "Quality", ":material/verified:"),
-    ("AI operations", "lineage", P / "6_Lineage.py", "Data lineage", ":material/account_tree:"),
-    ("Reference", None, P / "7_About.py", "About and access", ":material/info:"),
+    ("Platform team", "data_review", P / "8_Field_data_review.py", "Field data review", ":material/fact_check:"),
+    ("Platform team", "ai_ops", P / "4_AI_operations.py", "Cost and scale", ":material/payments:"),
+    ("Platform team", "quality", P / "5_Quality.py", "Quality", ":material/verified:"),
+    ("Platform team", "lineage", P / "6_Lineage.py", "Data lineage", ":material/account_tree:"),
+    ("Platform team", "about", P / "7_About.py", "About and access", ":material/info:"),
 ]  # fmt: skip
 
 nav: dict[str, list] = {}
