@@ -1,0 +1,92 @@
+{
+  "run_id": "H050-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-02-12T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact reached her about the prior authorization the rep introduced on 2026-02-11, so contact has been made.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "The access contact reached her."
+          },
+          {
+            "record_id": "H050-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reports that the insurer asked for the pathology report and the office is sending it; the prior authorization outcome is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "Insurer has asked for the pathology report and the office is sending it over."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access assistance for this prior authorization is already underway, the access contact has reached the coordinator, and the office is handling the insurer's request itself. The current note raises no new request for the rep.",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "The access contact reached her."
+          },
+          {
+            "record_id": "H050-N03",
+            "excerpt": "the office is sending it over"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact reached her about the prior authorization the rep introduced on 2026-02-11, so contact has been made.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her.\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"}]},{\"summary\":\"The coordinator reports that the insurer asked for the pathology report and the office is sending it; the prior authorization outcome is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"Insurer has asked for the pathology report and the office is sending it over.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access assistance for this prior authorization is already underway, the access contact has reached the coordinator, and the office is handling the insurer's request itself. The current note raises no new request for the rep.\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her.\"},{\"record_id\":\"H050-N03\",\"excerpt\":\"the office is sending it over\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N03",
+    "H050-N01",
+    "H050-N02",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5457,
+    "output_tokens": 627,
+    "reported_cost_usd": 0.056626499999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.963,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.946
+}

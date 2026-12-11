@@ -1,0 +1,92 @@
+{
+  "run_id": "H051-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H051",
+  "decision_at": "2026-03-11T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H051-N02",
+            "excerpt": "Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left the nurse a dozen monitoring calendars, so the request is recorded as fulfilled.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H051-N02",
+            "excerpt": "Left her a dozen."
+          }
+        ]
+      },
+      {
+        "summary": "For context, the physician earlier described the early ECG and liver test visits as burdensome for patients who drive a long way, and the rep showed him the approved monitoring calendar then.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H051-N01",
+            "excerpt": "the ECG and liver test visits early in treatment are a lot to ask of his patients"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's request for monitoring calendars was fulfilled at the visit, and the current note raises nothing else to act on.",
+        "evidence": [
+          {
+            "record_id": "H051-N02",
+            "excerpt": "Left her a dozen."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits.\"}]},{\"summary\":\"The rep left the nurse a dozen monitoring calendars, so the request is recorded as fulfilled.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Left her a dozen.\"}]},{\"summary\":\"For context, the physician earlier described the early ECG and liver test visits as burdensome for patients who drive a long way, and the rep showed him the approved monitoring calendar then.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H051-N01\",\"excerpt\":\"the ECG and liver test visits early in treatment are a lot to ask of his patients\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The nurse's request for monitoring calendars was fulfilled at the visit, and the current note raises nothing else to act on.\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Left her a dozen.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H051-N02",
+    "H051-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5253,
+    "output_tokens": 611,
+    "reported_cost_usd": 0.0322306,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.286,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.282
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep left approved dosing cards with the practice pharmacist at the Tidewater practice pharmacy.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"left approved dosing cards with the pharmacist\"}]},{\"summary\":\"The pharmacist said several Kisqali patients needed dose changes after their ECGs, which may be safety information.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"she said a few of their patients on Kisqali needed dose changes after their ECGs\"}]},{\"summary\":\"The pharmacist asked for more monitoring calendars for the pharmacy, and the note does not record them as given.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"She asked for more monitoring calendars for the pharmacy.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"pharmacist\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The pharmacist asked for more monitoring calendars for the pharmacy, and the note does not record them as provided. The rep can supply approved monitoring calendars directly.\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"She asked for more monitoring calendars for the pharmacy.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"a few of their patients on Kisqali needed dose changes after their ECGs\"}],\"product_or_event_as_documented\":\"Kisqali; a few patients needed dose changes after their ECGs (specific ECG findings not documented)\",\"missing_details\":[\"identifiable patient details (age, initials or other identifiers; number of patients not specified)\",\"specific ECG findings or event description\",\"dates of onset and of the dose changes\",\"dose before and after the change\",\"outcome\",\"other medications and relevant history\",\"reporter name and contact details\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5364,
+      "output_tokens": 1102,
+      "reported_cost_usd": 0.043044,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 18.522618999995757
+  }
+]

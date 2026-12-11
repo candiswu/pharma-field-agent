@@ -1,0 +1,92 @@
+{
+  "run_id": "H052-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H052",
+  "decision_at": "2026-05-19T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Solberg asked whether NATALEE included patients without nodal involvement.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H052-N03",
+            "excerpt": "Dr. Solberg asked if NATALEE included any patients without nodal involvement."
+          }
+        ]
+      },
+      {
+        "summary": "The rep answered on-label using the approved visual aid's study population and pointed her to the clinical studies section of the PI; no further request was recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H052-N03",
+            "excerpt": "Showed her the study population on the approved visual aid"
+          },
+          {
+            "record_id": "H052-N03",
+            "excerpt": "Pointed her to the clinical studies section of the PI for the full criteria."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The question was answered on-label with the approved visual aid and a PI reference, and nothing more was requested. The earlier medical information request was submitted and the letter arrived, so nothing is pending there.",
+        "evidence": [
+          {
+            "record_id": "H052-N03",
+            "excerpt": "Pointed her to the clinical studies section of the PI for the full criteria."
+          },
+          {
+            "record_id": "H052-N02",
+            "excerpt": "She mentioned the medical information letter came through."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Solberg asked whether NATALEE included patients without nodal involvement.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N03\",\"excerpt\":\"Dr. Solberg asked if NATALEE included any patients without nodal involvement.\"}]},{\"summary\":\"The rep answered on-label using the approved visual aid's study population and pointed her to the clinical studies section of the PI; no further request was recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H052-N03\",\"excerpt\":\"Showed her the study population on the approved visual aid\"},{\"record_id\":\"H052-N03\",\"excerpt\":\"Pointed her to the clinical studies section of the PI for the full criteria.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The question was answered on-label with the approved visual aid and a PI reference, and nothing more was requested. The earlier medical information request was submitted and the letter arrived, so nothing is pending there.\",\"evidence\":[{\"record_id\":\"H052-N03\",\"excerpt\":\"Pointed her to the clinical studies section of the PI for the full criteria.\"},{\"record_id\":\"H052-N02\",\"excerpt\":\"She mentioned the medical information letter came through.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H052-N03",
+    "H052-N01",
+    "H052-N02",
+    "H052-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5502,
+    "output_tokens": 518,
+    "reported_cost_usd": 0.03239089999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.059,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.053
+}

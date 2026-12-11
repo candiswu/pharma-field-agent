@@ -1,0 +1,95 @@
+{
+  "run_id": "H068-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H068",
+  "decision_at": "2026-02-04T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The physician said a three-year course is a hard sell for her patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H068-N01",
+            "excerpt": "She said a three-year course is a hard sell for her patients"
+          }
+        ]
+      },
+      {
+        "summary": "The physician said she mostly uses abemaciclib for her node-positive patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H068-N01",
+            "excerpt": "she mostly uses abemaciclib for her node-positive patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the NATALEE data and adjuvant indication with the approved visual aid, and no request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H068-N01",
+            "excerpt": "Went through the NATALEE data and the adjuvant indication with the approved visual aid."
+          },
+          {
+            "record_id": "H068-N01",
+            "excerpt": "No request."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician made no request or question, and the note raises no access, resource or logistics need; her stated treatment preferences are not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H068-N01",
+            "excerpt": "No request."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The physician said a three-year course is a hard sell for her patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"She said a three-year course is a hard sell for her patients\"}]},{\"summary\":\"The physician said she mostly uses abemaciclib for her node-positive patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"she mostly uses abemaciclib for her node-positive patients\"}]},{\"summary\":\"The rep reviewed the NATALEE data and adjuvant indication with the approved visual aid, and no request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"Went through the NATALEE data and the adjuvant indication with the approved visual aid.\"},{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician made no request or question, and the note raises no access, resource or logistics need; her stated treatment preferences are not a basis for any action.\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H068-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5123,
+    "output_tokens": 508,
+    "reported_cost_usd": 0.029163599999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.646,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.609
+}

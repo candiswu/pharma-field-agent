@@ -187,6 +187,8 @@ def model_line(rows: list[dict], meta: dict) -> str:
 def main() -> int:
     batch = Path(sys.argv[1])
     meta = json.loads((batch / "batch.json").read_text())
+    if meta.get("split") == "field":
+        raise SystemExit("Field batches have no answer key and are never scored.")
     notes_csv = ROOT / meta["data_dir"] / "notes.csv"
     speakers = {n.note_id: n.speaker_role.value if hasattr(n.speaker_role, "value") else n.speaker_role
                 for n in load_notes(notes_csv)}  # fmt: skip

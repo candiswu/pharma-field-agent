@@ -160,6 +160,16 @@ finding.
    screen on the new notes; then `python scripts/numbers_sheet.py`.
 9. Tell Candis: the headline numbers change (doctors, notes, themes shown, territories).
 
+## Same flow for every note (done 2026-12-11, Kira: "everything had a flow to it")
+- Recommendation agent run on the 108 new notes: `runs/recommendation/batch-20261211-152507-field-v15` (prompt v15,
+  claude-opus-5-5, claude-code backend), 108/108 complete. Field split: shown in the apps, never scored.
+  Spot check: H053-N02 and H069-N03 routed to drug safety; H075's returned PA to the access team; H077-N02 treats the
+  wrong-account fix as record-keeping.
+- `scripts/audit_flow.py` (saved files only) → `docs/DATA_FLOW_AUDIT.md`: 292/292 on all 10 stages. Gaps it found and
+  fixed: F2 cited only undated sources (now also S024 §5.3, all 7 plans); 108 notes without an agent run.
+- NUMBERS.md re-run: safety forwarded within 24 h is now 11 of 17 (the agent's two new safety findings). pytest 426 passed.
+- Presentation write-up: `docs/presentation/HOW_THE_DATA_WAS_MADE.md`.
+
 ## Earlier plan (kept for the record)
  (steps 3-5, not started)
 1. Generate with `--backend claude-code` (Claude subscription, no API credits); brand data builds automatically.

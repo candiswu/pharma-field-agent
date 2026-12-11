@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The physician said a three-year course is a hard sell for her patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"She said a three-year course is a hard sell for her patients\"}]},{\"summary\":\"The physician said she mostly uses abemaciclib for her node-positive patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"she mostly uses abemaciclib for her node-positive patients\"}]},{\"summary\":\"The rep reviewed the NATALEE data and adjuvant indication with the approved visual aid, and no request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"Went through the NATALEE data and the adjuvant indication with the approved visual aid.\"},{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician made no request or question, and the note raises no access, resource or logistics need; her stated treatment preferences are not a basis for any action.\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5123,
+      "output_tokens": 508,
+      "reported_cost_usd": 0.029163599999999998,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.608604125009151
+  }
+]

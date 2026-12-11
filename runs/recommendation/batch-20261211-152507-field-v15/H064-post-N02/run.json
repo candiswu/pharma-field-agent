@@ -1,0 +1,95 @@
+{
+  "run_id": "H064-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H064",
+  "decision_at": "2026-03-19T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Kessler's nurse practitioner asked how Kisqali's adjuvant indication differs from abemaciclib's in terms of which patients each covers.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H064-N02",
+            "excerpt": "She asked how it differs from abemaciclib's adjuvant indication in terms of which patients each one covers."
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the adjuvant indication with the approved visual aid, declined to compare products, and offered a medical information request, which the NP accepted; the note does not record that it was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H064-N02",
+            "excerpt": "Told her I'm not able to compare the two products and offered to submit a medical information request on her behalf. She agreed."
+          }
+        ]
+      },
+      {
+        "summary": "This visit follows up on Dr. Kessler's earlier request that the rep meet her nurse practitioner.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H064-N01",
+            "excerpt": "She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The NP agreed to have a medical information request submitted on her unsolicited comparative question, which the rep cannot answer. The note documents only the offer and her agreement, not a submission.",
+        "evidence": [
+          {
+            "record_id": "H064-N02",
+            "excerpt": "offered to submit a medical information request on her behalf. She agreed."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kessler's nurse practitioner asked how Kisqali's adjuvant indication differs from abemaciclib's in terms of which patients each covers.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"She asked how it differs from abemaciclib's adjuvant indication in terms of which patients each one covers.\"}]},{\"summary\":\"The rep reviewed the adjuvant indication with the approved visual aid, declined to compare products, and offered a medical information request, which the NP accepted; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"Told her I'm not able to compare the two products and offered to submit a medical information request on her behalf. She agreed.\"}]},{\"summary\":\"This visit follows up on Dr. Kessler's earlier request that the rep meet her nurse practitioner.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H064-N01\",\"excerpt\":\"She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The NP agreed to have a medical information request submitted on her unsolicited comparative question, which the rep cannot answer. The note documents only the offer and her agreement, not a submission.\",\"evidence\":[{\"record_id\":\"H064-N02\",\"excerpt\":\"offered to submit a medical information request on her behalf. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H064-N02",
+    "H064-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5273,
+    "output_tokens": 649,
+    "reported_cost_usd": 0.03317189999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.774,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.768
+}
