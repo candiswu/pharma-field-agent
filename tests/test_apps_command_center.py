@@ -50,9 +50,9 @@ def test_goal_gap_is_as_of_and_lagged():
     june = [r for r in rows if r["month"] == "2026-06"]
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
-    # approved_v4 + brand_v4 incl. plan-only targets, ctx_v2 forecast (projected decimals, S026): May, North
-    assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
-    assert may["T01"]["gap"] == pytest.approx(-11.7)
+    # approved_v5 + brand_v5 incl. plan-only targets, ctx_v3 forecast (projected decimals, S026): May, North
+    assert may["T01"]["goal"] == 34 and may["T01"]["actual"] == pytest.approx(21.3)
+    assert may["T01"]["gap"] == pytest.approx(-12.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
     assert {r["cycle"] for r in early} == {"2026-Q1"}  # Q2 goals invisible before Mar 16
 
@@ -61,8 +61,8 @@ def test_goals_sum_to_district_forecast():
     by_month: dict[str, int] = {}
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
-    # ctx_v2 forecast (district_forecast_by_set)
-    assert by_month["2026-01"] == 74 and by_month["2026-06"] == 82
+    # ctx_v3 forecast (district_forecast_by_set; 9 territories)
+    assert by_month["2026-01"] == 131 and by_month["2026-06"] == 145
 
 
 def test_access_issue_territory_uses_alignment():
@@ -196,7 +196,7 @@ def test_lineage_page_is_for_the_platform_owner_only():
         at = _page("6_Lineage.py", role=role)
         assert not at.error and not _refused(at)
     at = _page("6_Lineage.py")
-    at.selectbox[0].select("Prescription data (brand_v4)").run()
+    at.selectbox[0].select("Prescription data (brand_v5)").run()
     text = _text(at)
     title = cc_data.source_register()["S025"]["title"]
     assert title in text  # expanders render their content in AppTest
@@ -384,7 +384,7 @@ def test_every_rn_key_resolves_to_a_registered_source():
 
 def test_lineage_page_shows_rn_as_source():
     at = _page("6_Lineage.py")
-    at.selectbox[0].select("Payers and PA policies (ctx_v2 formulary)").run()
+    at.selectbox[0].select("Payers and PA policies (ctx_v3 formulary)").run()
     text = _text(at)
     assert "S039:" in text and "cited as `RN1-11`" in text
     assert "not yet in the source register" not in text
@@ -434,8 +434,8 @@ def test_adoption_segments_counts_and_unknowns():
     rows, no_rx = cc_data.adoption_segments(datetime(2026, 6, 30, 23, 59))
     assert rows and {r["segment"] for r in rows} <= set(cc_data.SEGMENTS)
     assert not any("hcp_id" in r for r in rows)  # counts only, no doctor listed
-    # not-reported prescribers (3 note doctors + 4 plan-only targets in brand_v4) stay unknown, never zero
-    assert sum(no_rx.values()) == 7
+    # not-reported prescribers in brand_v5 (note doctors + plan-only targets, 9 territories) stay unknown, never zero
+    assert sum(no_rx.values()) == 10
     early, _ = cc_data.adoption_segments(datetime(2026, 1, 1))
     # lag: nothing published yet in early January
     assert sum(r["doctors"] for r in early) < sum(r["doctors"] for r in rows)

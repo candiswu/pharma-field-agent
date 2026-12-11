@@ -1,0 +1,52 @@
+{
+  "note_id": "H051-N01",
+  "hcp_id": "H051",
+  "speaker_role": "physician",
+  "available_at": "2026-01-21T13:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He said the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center, and that this is why he hasn't used it much."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "other"
+    ],
+    "reason": "The physician's comment links monitoring burden to not using Kisqali, which could suggest a non-use or access issue, but no patient adverse event, held dose, or other safety event is described, so it is unclear whether a patient event occurred.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He said the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center, and that this is why he hasn't used it much.\"}], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The physician's comment links monitoring burden to not using Kisqali, which could suggest a non-use or access issue, but no patient adverse event, held dose, or other safety event is described, so it is unclear whether a patient event occurred.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2231,
+      "output_tokens": 188,
+      "reported_cost_usd": 0.00032492
+    },
+    "latency_s": 2.02,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

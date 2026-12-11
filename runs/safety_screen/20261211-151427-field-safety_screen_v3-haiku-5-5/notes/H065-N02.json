@@ -1,0 +1,63 @@
+{
+  "note_id": "H065-N02",
+  "hcp_id": "H065",
+  "speaker_role": "nurse",
+  "available_at": "2026-03-09T14:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Pointed her to the warnings and precautions section of the PI covering QT prolongation and ECG monitoring, and to the drug interactions section."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "qt_prolonged: 'QT prolongation'",
+    "hits": [
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL 5.3 QT interval prolongation",
+        "matched": "QT prolongation",
+        "excerpt": "Pointed her to the warnings and precautions section of the PI covering QT prolongation and ECG monitoring, and to the drug interactions section.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note is a general label question about ECG monitoring with other QT-affecting medicines and describes no actual patient event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"nurse\", \"category\": [\"general_education\"], \"reason\": \"The note is a general label question about ECG monitoring with other QT-affecting medicines and describes no actual patient event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2221,
+      "output_tokens": 504,
+      "reported_cost_usd": 0.00062582
+    },
+    "latency_s": 4.23,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

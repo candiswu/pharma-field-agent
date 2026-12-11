@@ -127,7 +127,24 @@ finding.
   - `validate_data.py` knows R01-R09; `build_input_set.py` defines set v5.
 - **Waiting on Kira:** sign-off in `docs/worklog/gen-v7-signoff.md`.
 
-## Finish steps after Kira's sign-off (in order)
+## Done 2026-12-11 after Kira's sign-off ("i approve")
+- Review logs filled (accept/edit, "Kira (approved all, 2026-12-11)"); APPROVED.md updated; `approved_v5` built (every
+  approved_v4 row carried over unchanged); `ctx_v3` and `brand_v5` built (brand checks pass, 107/117 prescribers
+  reported).
+- Apps and scripts point at approved_v5 / ctx_v3 / brand_v5. The eval stays on approved_v4.
+- `validate_data.py`: 0 errors. H055-N02's planned misspelling is now a warning, not an error.
+- Insights run `20261211-151427-claude-code` (subscription, 292 notes, 0 incomplete): **17 of 28 topics meet A14
+  (was 6 of 28)**.
+- Safety screen `field` run on the 108 new notes: both real safety notes are flagged (H053-N02, H069-N03, the hidden
+  form), none is missed, and 14 more go to human review because the two checks disagree (16 of 108).
+- NUMBERS.md regenerated: 74 doctors, 292 notes, 46 safety queue items, 21 open/unknown access issues
+  ($1,466,640 at risk), 14 resolved.
+- Not done: the Rep Assistant demo sign-ins stay R01-R03 (the new reps feed the Hub's views). There are no new eval
+  cases for H050-H077.
+- **After merging into the main folder:** reset the demo CRM once (`python scripts/reset_demo.py`), because it was
+  seeded from approved_v4. Tell Candis that the headline numbers changed.
+
+## Finish steps after Kira's sign-off (in order, as planned)
 1. Fill `human_decision` / `reviewed_by` / `reviewed_at` in the three gen-v7 `review_log.csv` files; add the runs to
    `data/pilot/generated/APPROVED.md`.
 2. `python scripts/build_input_set.py --set v5`

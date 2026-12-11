@@ -1,0 +1,50 @@
+{
+  "note_id": "H056-N02",
+  "hcp_id": "H056",
+  "speaker_role": "nurse",
+  "available_at": "2026-03-03T17:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The nurse asked a general label question about liver test results requiring dose changes, with no report of an actual patient event, so it is not a patient adverse event or special situation.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"nurse\", \"category\": [\"general_education\"], \"reason\": \"The nurse asked a general label question about liver test results requiring dose changes, with no report of an actual patient event, so it is not a patient adverse event or special situation.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2201,
+      "output_tokens": 97,
+      "reported_cost_usd": 0.00027342
+    },
+    "latency_s": 3.45,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}
