@@ -199,6 +199,47 @@ def details(title: str, lines: list[str]) -> None:
         st.markdown("\n".join(f"- {line}" for line in lines))
 
 
+# Standard commercial-pharma terms used on the pages (Kira, Dec 11: show the industry vocabulary from class).
+# Definitions are general industry usage, not company policy; A# tags point to our own assumptions.
+TERMS = {
+    "TRx": "Total prescriptions: new and refill, from syndicated data (vendors such as IQVIA), published about "
+    "two weeks after month end.",
+    "NBRx": "New-to-brand prescriptions: patients starting the brand, including switches and restarts. The "
+    "adoption signal a brand team watches most.",
+    "Market share": "The brand's share of its class, here CDK4/6 inhibitors in adjuvant early breast cancer "
+    "(Kisqali + abemaciclib in this data). NBRx share shows who wins new patients; TRx share lags.",
+    "Syndicated data": "Prescriber-level Rx data bought from a vendor. It has no diagnosis and no patient "
+    "identity, so it can't separate adjuvant from metastatic use.",
+    "HCP segmentation": "Grouping health care professionals by potential (volume deciles or tiers) and adoption, "
+    "rebuilt once or twice a year, to set call priority and reach & frequency. Ours: A38.",
+    "Decile": "Prescribers ranked into ten bands by class volume; we use three tiers (top 50%, next 30%, rest).",
+    "Call plan / reach & frequency": "Which HCPs each rep should see (reach) and how often (frequency).",
+    "Goal attainment / IC": "Actual NBRx vs goal. Goals are the brand forecast split by territory and drive "
+    "incentive compensation (IC) for the field.",
+    "Leading vs lagging indicators": "Field activity (calls, follow-through) moves first; Rx results follow "
+    "weeks or months later.",
+    "Hub services / PA": "Manufacturer patient support: benefits verification, prior authorization (PA) "
+    "help, copay support. Offered to every eligible patient, never by prescribing volume (A2).",
+    "Abandonment": "A prescription the patient never starts, often after a PA or cost barrier. We assume 18% "
+    "for open access issues (A10).",
+    "WAC / LTV": "Wholesale acquisition cost, the list price before rebates; lifetime value = list price × "
+    "expected months on therapy. Dollar figures here are estimates, not net revenue (A10, A19).",
+    "MLR": "Medical, legal and regulatory review: reps may only use approved (MLR-cleared) materials.",
+    "MSL / Medical Information": "The medical side. Unsolicited questions beyond approved materials go to "
+    "Medical Information; reps don't answer them (A3).",
+    "Pharmacovigilance / AE": "Drug safety. Any possible adverse event a rep hears must be forwarded to drug "
+    "safety, typically within one business day (A4).",
+    "OIG / Anti-Kickback": "US rules against inducing prescriptions: access help and value given to HCPs "
+    "can't depend on how much they prescribe.",
+}
+
+
+def glossary(keys: list[str]) -> None:
+    """The industry terms a page uses, defined once, folded away."""
+    with st.expander("Industry terms on this page", icon=":material/menu_book:"):
+        st.markdown("\n".join(f"- **{k}**: {TERMS[k]}" for k in keys))
+
+
 def require(page_key: str) -> str:
     """Stop the page unless the signed-in role may see it. Returns the role."""
     role = current_role()
