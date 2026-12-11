@@ -30,8 +30,10 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 ## Commands
 - Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
 - Lint/format: `ruff check . && ruff format .`
-- Apps (SPEC v1.12, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Command Center** (back office: insights,
-  leadership, safety queue, AI ops). Never put the two in one app (professor, Nov 2026). Dollar view required (A10).
+- Apps (SPEC v1.12, v1.23, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Field Insights Hub**
+  (`app/command_center`, back office: Brand insights with HCP segments, Field leadership, drug safety's Safety queue).
+  Cost, quality and lineage are backend/presentation material, not Hub pages (Dec 11). Never put the two apps in one
+  (professor, Nov 2026). Dollar view required (A10).
 - Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
 - Data check (run after any data change): `python scripts/validate_data.py` (0 errors required; warnings explained in the output)
 - Numbers for slides/Q&A: `python scripts/numbers_sheet.py` → `docs/NUMBERS.md` (same code as the apps; re-run after any data or run change)

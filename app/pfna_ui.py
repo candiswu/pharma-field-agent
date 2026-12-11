@@ -52,6 +52,14 @@ div[data-testid="stCaptionContainer"] {{ color: {MUTED}; }}
 .pf-chip.gray {{ background: #F1F0EC; color: #4A4E54; border-color: #E4E1DA; }}
 .pf-brand {{ font-weight: 700; letter-spacing: -0.01em; font-size: 0.95rem; color: {INK}; }}
 .pf-brand span {{ color: #1F6B5A; }}
+
+/* Evidence (ui.evidence): the quote sits on the card, the speaker and date in a muted line under
+   it. NN/g (Explainable AI, 2025): sources next to the claim, styled apart from it. */
+.pf-quote {{ border-left: 3px solid #CFC9BC; padding: 0.1rem 0 0.1rem 0.75rem;
+  margin: 0.3rem 0 0.15rem 0; color: {INK}; font-size: 0.95rem; line-height: 1.45; }}
+.pf-quote .pf-who {{ display: block; color: {MUTED}; font-size: 0.78rem; margin-top: 0.2rem; }}
+.pf-note {{ font-size: 0.95rem; line-height: 1.55; color: {INK}; }}
+mark.pf-hl {{ background: #FCEFC0; padding: 0 0.15rem; border-radius: 3px; color: {INK}; }}
 </style>
 """
 
@@ -121,3 +129,132 @@ def meta(text: str) -> str:
 def brand_mark(product: str) -> None:
     """The PFNA wordmark for sidebars and sign-in pages."""
     st.markdown(f'<p class="pf-brand">PFNA <span>·</span> {e(product)}</p>', unsafe_allow_html=True)
+
+
+# ------------------------------------------------------------------ evidence (Dec 11 research)
+# Shown on the card by default instead of behind a "Why" dropdown: PAIR (explain next to the
+# recommendation), NN/g accordions (don't hide short, crucial content), NN/g progressive disclosure
+# (one extra level at most). The full note is one tap away with the quoted words highlighted.
+
+
+def quote_html(text: str, who: str, when: str) -> str:
+    who_when = " · ".join(x for x in (who, when) if x)
+    return (
+        f'<div class="pf-quote">“{e(text)}”'
+        + (f'<span class="pf-who">{e(who_when)}</span>' if who_when else "")
+        + "</div>"
+    )
+
+
+def highlight(full: str, excerpt: str) -> str:
+    """The full note, escaped, with the quoted words marked (first match, case-insensitive)."""
+    full_e, ex_e = e(full), e(excerpt.strip().strip("“”\"'"))
+    i = full_e.lower().find(ex_e.lower()) if ex_e else -1
+    if i < 0:
+        return f'<div class="pf-note">{full_e}</div>'
+    j = i + len(ex_e)
+    return (
+        f'<div class="pf-note">{full_e[:i]}<mark class="pf-hl">{full_e[i:j]}</mark>'
+        f"{full_e[j:]}</div>"
+    )
+
+
+def evidence(quotes: list[dict], key: str, show: int = 1) -> None:
+    """Quotes as {text, who, when, full (optional), ref (optional)}. The first `show` sit on the
+    card; the rest sit behind one labeled toggle (never a bare "Why")."""
+
+    def one(q: dict, k: str) -> None:
+        st.markdown(quote_html(q["text"], q.get("who", ""), q.get("when", "")),
+                    unsafe_allow_html=True)  # fmt: skip
+        full = q.get("full")
+        if full and full.strip() != q["text"].strip():
+            with st.popover("Full note", icon=":material/article:", type="tertiary", key=k):
+                if q.get("ref") or q.get("when"):
+                    st.caption(
+                        " · ".join(x for x in (q.get("who"), q.get("when"), q.get("ref")) if x)
+                    )
+                st.markdown(highlight(full, q["text"]), unsafe_allow_html=True)
+
+    for n, q in enumerate(quotes[:show]):
+        one(q, f"ev-{key}-{n}")
+    rest = quotes[show:]
+    if rest:
+        dates = ", ".join(dict.fromkeys(q.get("when", "") for q in rest if q.get("when")))
+        label = f"{len(rest)} more quote{'s' if len(rest) != 1 else ''}" + (
+            f" ({dates})" if dates else ""
+        )
+        with st.expander(label, key=f"evx-{key}"):
+            for n, q in enumerate(rest, start=show):
+                one(q, f"ev-{key}-{n}")
+
+
+# ------------------------------------------------------------------ maps (A40, Dec 11)
+
+TERRITORY_COLORS = {"North": "#257de0", "Central": "#f47230", "South": "#00b894"}  # validated order
+
+
+def _rgb(hex_: str, alpha: int = 215) -> list[int]:
+    h = hex_.lstrip("#")
+    return [int(h[i : i + 2], 16) for i in (0, 2, 4)] + [alpha]
+
+
+def legend(items: dict[str, str]) -> None:
+    """Colored dots with plain-ink labels (the label never wears the color)."""
+    dots = "".join(
+        f'<span style="display:inline-flex;align-items:center;gap:6px;margin-right:16px">'
+        f'<span style="width:10px;height:10px;border-radius:50%;background:{c};display:inline-block">'
+        f"</span>{e(label)}</span>"
+        for label, c in items.items()
+    )
+    st.markdown(f'<div style="font-size:0.85rem;color:{INK}">{dots}</div>', unsafe_allow_html=True)
+
+
+def map_points(points: list[dict], *, tooltip: str, key: str, height: int = 360) -> None:
+    """A light basemap with one dot per point. Each point: lat, lon, color (hex), radius (px) and
+    the fields the `tooltip` HTML names in {braces}. Values in points are escaped here."""
+    import math
+
+    import pydeck as pdk
+
+    if not points:
+        return
+    rows = []
+    for p in points:
+        row = {k: (e(v) if isinstance(v, str) else v) for k, v in p.items()}
+        row["fill"] = _rgb(p.get("color", "#5B6B7A"))
+        rows.append(row)
+    lats, lons = [p["lat"] for p in points], [p["lon"] for p in points]
+    mid_lat = (max(lats) + min(lats)) / 2
+    # Fit the points' height into ~70% of the map (Mercator stretches latitude ~1.3x in Ohio);
+    # the map is wide, so longitude rarely binds.
+    span = max(max(lats) - min(lats), (max(lons) - min(lons)) * 0.4, 0.2)
+    # deck.gl zoom counts 512-px tiles: zoom z shows 360 / (512 * 2**z) degrees per pixel.
+    zoom = max(4.5, min(10.0, math.log2(360 * height * 0.7 / (512 * 1.3 * span))))
+    m_per_px = 78271.52 * math.cos(math.radians(mid_lat)) / 2**zoom
+    for row, p in zip(rows, points, strict=True):
+        row["radius_m"] = float(p.get("radius", 6)) * m_per_px  # the intended size at first view
+    layer = pdk.Layer(
+        "ScatterplotLayer",
+        data=rows,
+        get_position="[lon, lat]",
+        get_fill_color="fill",
+        get_radius="radius_m",
+        radius_min_pixels=4,
+        radius_max_pixels=30,
+        stroked=True,
+        get_line_color=[255, 255, 255, 230],
+        line_width_min_pixels=1.5,
+        pickable=True,
+    )
+    view = pdk.ViewState(latitude=mid_lat,
+                         longitude=(max(lons) + min(lons)) / 2, zoom=zoom)  # fmt: skip
+    deck = pdk.Deck(
+        layers=[layer],
+        initial_view_state=view,
+        map_style=None,  # Streamlit picks its own light basemap (a set URL is ignored)
+        tooltip={
+            "html": tooltip,
+            "style": {"fontSize": "13px", "backgroundColor": INK, "color": "#FFFFFF"},
+        },  # fmt: skip
+    )
+    st.pydeck_chart(deck, height=height, key=key)

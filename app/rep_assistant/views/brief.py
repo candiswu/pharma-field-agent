@@ -1,11 +1,18 @@
 """Visit prep (B2): the pre-call brief, ordered for a two-minute read (R4).
 
-Safety first and separate, then 3 talking points (with their evidence), then open items (including anything that
-arrived after the saved brief, shown inline: R6). Recap, questions, prescriptions and payer access
-sit below in collapsed sections. Empty sections are hidden (R5).
+Safety first and separate, then 3 talking points (with their evidence), then open items (including
+anything that arrived after the saved brief, shown inline: R6). Recap, questions and prescriptions
+sit below, folded; payer rules only when this doctor has an open access item. Empty sections are
+hidden (R5).
+
+Dec 11 (Candis): a doctor with no saved AI prep (only 7 of 46 have one by Apr 13: briefs were made
+for the evaluation's dates) gets a prep from the notes themselves: the last visit, a free keyword
+safety check of every note, and the open items. No "safety screen not available" dead end.
 """
 
 from __future__ import annotations
+
+from datetime import datetime
 
 import common
 import pandas as pd
@@ -13,6 +20,7 @@ import pfna_ui as ui
 import streamlit as st
 
 from pfna import followups as fu
+from pfna.safety_screen import rule_screen
 from pfna.schemas import PreCallBrief
 
 ds, plan, runs = common.data()
@@ -42,7 +50,76 @@ with ui.card("hcp"):
             f"Prepared {common.fmt_day(checked.run.decision_at)} from your notes and follow-up log"
         )
     elif checked is None:
-        st.caption(f"No visit prep is ready for this doctor as of {common.fmt_day(now)}.")
+        st.caption(
+            "Prepared from your notes and follow-up log (no AI visit prep for this doctor yet)"
+        )
+
+notes = sorted(
+    (n for n in ds.notes if n.hcp_id == hcp_id and n.available_at <= now),
+    key=lambda n: n.occurred_at,
+)
+
+
+def notes_only_prep() -> None:
+    """No saved AI prep: the last visit and a free keyword safety check of every note."""
+    log = common.safety_decisions()
+    hits = [(n, rule_screen(n)) for n in notes]
+    hits = [(n, r) for n, r in hits if r.result is not None and r.result.value != "none_detected"]
+    open_safety, _ = common.split_safety(
+        [i for i in followups.items if i.urgency == fu.Urgency.safety]
+    )
+    if open_safety:
+        st.error(
+            f"**Safety:** {len(open_safety)} possible safety report(s) in your notes still need you. "
+            "They're listed under Open items below and on Today.",
+            icon=":material/health_and_safety:",
+        )
+    elif hits:
+        st.warning(
+            f"**Safety:** the keyword check found possible safety words in {len(hits)} of "
+            f"{len(notes)} notes. Read them below; if one is about a patient, it goes to drug safety.",
+            icon=":material/health_and_safety:",
+        )
+        for k, (n, r) in enumerate(hits):
+            d = log.get(n.note_id)
+            status = (
+                f"Drug safety took it in on {common.fmt_day(datetime.fromisoformat(d['decided_at']))}."
+                if d and d["decision"] == "taken_in"
+                else "Drug safety decided it is not a report."
+                if d and d["decision"] == "not_a_report"
+                else ""
+            )
+            ui.evidence(
+                [{"text": x, "who": common.SPEAKER.get(n.speaker_role.value,
+                                                       f"The {n.speaker_role.value.replace('_', ' ')}"),
+                  "when": common.fmt_day(n.occurred_at), "full": n.text,
+                  "ref": f"record {n.note_id}"} for x in r.excerpts],
+                key=f"kw-{k}",
+            )  # fmt: skip
+            if status:
+                st.caption(status)
+    else:
+        st.info(
+            f"**Safety:** the keyword check read all {len(notes)} of your notes about this doctor "
+            "and found no safety words. It's a screening aid, not a clearance: report anything you "
+            "hear through your company's drug-safety process.",
+            icon=":material/health_and_safety:",
+        )
+    if notes:
+        last = notes[-1]
+        st.subheader("Your last visit")
+        st.caption(
+            f"{common.fmt_day(last.occurred_at)} · {last.channel.replace('_', ' ')} · "
+            f"{len(notes)} note(s) on file"
+        )
+        ui.evidence(
+            [{"text": n.text,
+              "who": common.SPEAKER.get(n.speaker_role.value,
+                                        f"The {n.speaker_role.value.replace('_', ' ')}"),
+              "when": common.fmt_day(n.occurred_at)} for n in reversed(notes[-3:])],
+            key="last-visit",
+        )  # fmt: skip
+
 
 if brief is None:
     if checked is not None:
@@ -50,7 +127,7 @@ if brief is None:
             "This visit prep **didn't pass its checks**, so it isn't shown. That doesn't mean "
             "there's nothing to do: the open items below come straight from your notes."
         )
-    common.safety_unavailable("no visit prep ready")
+    notes_only_prep()
 else:
     assert isinstance(brief, PreCallBrief)
     # Safety first and separate: a commercial item never replaces it.
@@ -66,9 +143,8 @@ else:
         )
         ev = [e for oi in brief.outstanding_items for e in oi.evidence] + list(brief.recap_evidence)
         if ev:
-            with st.expander("Why these points: open the evidence", icon=":material/search:"):
-                st.caption("The records the brief is built on, quoted word for word.")
-                common.show_evidence(common.evidence_views(ev, ds))
+            st.caption("Where these points come from, word for word:")
+            common.show_evidence(common.evidence_views(ev, ds), key="points", show=2)
         st.caption(
             "Use only MLR-approved materials and on-label messages. These points are what to "
             "follow up on, not words to say to the doctor."
@@ -90,11 +166,12 @@ if brief is not None:
         with ui.card(f"oi-{n_oi}"):
             ui.row(ui.chip(status, "gray"))
             st.markdown(common.esc(oi.description))
+            common.show_evidence(common.evidence_views(oi.evidence, ds), key=f"oi-{n_oi}")
             if oi.uncertainty:
                 st.caption(f"Unknown: {oi.uncertainty}")
-            with st.expander("Why"):
-                common.show_evidence(common.evidence_views(oi.evidence, ds))
 newer = [i for i in followups.items if i.source == "rule_based"]
+_kept, _handled = common.split_safety([i for i in newer if i.urgency == fu.Urgency.safety])
+newer = [i for i in newer if i.urgency != fu.Urgency.safety or i in _kept]
 since = "New since the brief" if brief is not None else "From your notes"
 for n_new, item in enumerate(newer):
     shown_any = True
@@ -104,8 +181,7 @@ for n_new, item in enumerate(newer):
             "Follow your company's drug-safety process. This is not a sales to-do.",
             icon=":material/health_and_safety:",
         )
-        with st.expander("Why: safety evidence"):
-            common.show_evidence(item.evidence)
+        common.show_evidence(item.evidence, key=f"new-safety-{n_new}", show=2)
         continue
     with ui.card(f"new-{n_new}"):
         ui.row(
@@ -114,10 +190,9 @@ for n_new, item in enumerate(newer):
             ui.meta(f"{item.age_days} days"),
         )
         st.markdown(common.esc(item.reason))
-        with st.expander("Why"):
-            if item.uncertainty:
-                st.caption(f"Unknown: {item.uncertainty}")
-            common.show_evidence(item.evidence)
+        common.show_evidence(item.evidence, key=f"new-{n_new}")
+        if item.uncertainty:
+            st.caption(f"Unknown: {item.uncertainty}")
 if not shown_any:
     st.caption("None documented.")
 if brief is not None and view.newer_records and not newer:
@@ -129,19 +204,27 @@ if brief is not None and view.newer_records and not newer:
 if brief is not None:
     common.feedback(f"brief-{checked.run.run_id}", "brief")
 
-st.subheader("Background")
+# Dec 11 (Candis: "is the background section necessary?"): recap and questions help before a
+# visit; payer rules only matter when this doctor has an open access item; the fine print moved to
+# the app tour.
+has_more = brief is not None or fu.rx_trend(hcp_id, now).points
+if has_more:
+    st.subheader("Before you go")
 if brief is not None:
     with st.expander("Recap of past visits", expanded=False):
         st.markdown(common.esc(brief.recap))
         if brief.recap_evidence:
             st.caption("Evidence")
-            common.show_evidence(common.evidence_views(brief.recap_evidence, ds))
+            common.show_evidence(
+                common.evidence_views(brief.recap_evidence, ds), key="recap", show=3
+            )
     if brief.clarification_questions:
         with st.expander(f"Questions to clarify ({len(brief.clarification_questions)})"):
             st.markdown("\n".join(f"- {common.esc(q)}" for q in brief.clarification_questions))
 
 access = fu.payer_access(user["rep_id"], hcp_id, now, ds, plan, common.context())
-if access.policies:
+open_access = any(common.is_access(i) for i in followups.items if i.urgency != fu.Urgency.safety)
+if access.policies and open_access:
     pa = [p for p in access.policies if p.pa_required and p.in_effect]
     themes = sorted({c.replace("_", " ") for p in pa for c in p.criteria})
     share = f"{access.pa_lives_share:.0%}" if access.pa_lives_share is not None else "some"
@@ -184,7 +267,7 @@ trend = fu.rx_trend(hcp_id, now)
 klass = fu.rx_trend(hcp_id, now, measure="class_trx")
 abema = fu.rx_trend(hcp_id, now, measure="abemaciclib_trx")
 if trend.points:
-    with st.expander(f"Prescriptions · data as of {trend.as_of_month}"):
+    with st.expander(f"Prescriptions, for your planning (published data to {trend.as_of_month})"):
         df = pd.DataFrame(trend.points, columns=["month", "Kisqali TRx"]).set_index("month")
         if klass.points:
             c3 = pd.Series(dict(klass.points)).iloc[-3:].sum()
@@ -208,15 +291,3 @@ if trend.points:
                 else ""
             )
         )
-
-common.how_it_works(
-    [
-        "**Built from your own notes and follow-up log** as of this morning. Tap **Why** or "
-        "**open the evidence** to see the exact words each point comes from.",
-        "**Safety comes first and stands alone.** Talking points never replace it.",
-        "**Talking points use approved messaging only.** The assistant never writes messages to "
-        "doctors for you.",
-        "**Prescription numbers** are about two weeks behind and are for your planning only.",
-        "**Payer rules** are plan-level. You never see a patient's coverage.",
-    ]
-)

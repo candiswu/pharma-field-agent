@@ -10,23 +10,25 @@ from cc_data import (
     STATUS_LABELS,
     access_issues,
     adoption,
+    demo_day,
     dollar_defaults,
     field_execution,
     followthrough,
     goal_gap,
     hcp_names,
-    latest_case_runs,
     load_insights,  # noqa: E402
     revenue_at_risk,
     rx_as_of,
-    safety_kpis,
-    safety_queue,
+    safety_demo_as_of,
+    safety_summary,
     scores_by_version,
     territory_month_rx,
     territory_of,
     value_protected,
 )
 
+from pfna import geo
+from pfna.context import load_context
 from pfna.insights import latest_run
 
 page_setup(
@@ -47,8 +49,8 @@ if run_dir is None:
 run = load_insights(run_dir)
 
 as_of_date = st.columns([1, 3])[0].date_input(
-    "Data as of", value=datetime(2026, 6, 30).date(),
-    min_value=datetime(2026, 1, 1).date(), max_value=datetime(2026, 7, 31).date(),
+    "Data as of", value=demo_day(),
+    min_value=datetime(2026, 1, 1).date(), max_value=demo_day(),
 )  # fmt: skip
 as_of = datetime.combine(as_of_date, time(23, 59))
 
@@ -77,8 +79,8 @@ low = float(d["value_conservative_usd"])
 # ---- 1. Scorecard: the numbers a sales leader opens first (NBRx goals are used in incentive plans, S025) ----
 trm = pd.DataFrame(territory_month_rx(as_of))
 gg_all = pd.DataFrame(goal_gap(as_of))
-sk = safety_kpis([i for i in safety_queue(latest_case_runs())
-                  if i.get("occurred_at") is None or i["occurred_at"] <= as_of])  # fmt: skip
+# Same safety numbers as the Overview and the Safety queue on the same day (one summary function).
+sk = safety_summary(safety_demo_as_of() if as_of_date == demo_day() else as_of)
 st.subheader("Scorecard")
 with ui.card("fl-scorecard"):
     s = st.columns(5)
@@ -103,10 +105,10 @@ with ui.card("fl-scorecard"):
     s[3].metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}",
                 help="Open access issues × 18% chance a patient never starts × lifetime value per "
                      "patient. Detail below.")  # fmt: skip
-    if sk["flags"]:
-        s[4].metric("Safety flags forwarded on time", f"{sk['on_time']} of {sk['flags']}",
-                    help="Flags forwarded to drug safety within one business day, out of all flags. A flag "
-                         "never forwarded counts as late. Detail below.")  # fmt: skip
+    if sk["judged"]:
+        s[4].metric("Safety reports forwarded on time", f"{sk['on_time']} of {sk['judged']}",
+                    help="Forwarded to drug safety within one business day, out of reports whose deadline "
+                         "has passed. A report never forwarded counts as late. Detail below.")  # fmt: skip
     st.caption(
         "Results (new patients, share, prescriptions) arrive with a lag; field execution below is what the "
         "team controls now. Calls show engagement, not outcomes."
@@ -215,18 +217,18 @@ else:
             "month. Territories in fixed order, not ranked."
         )
 
-# ---- 2b. Segments moved to their own page (potential x adoption, Dec 11) ----
+# ---- 2b. Segments live on Brand insights (potential x adoption, Dec 11) ----
 st.subheader("HCP segments")
 st.caption(
     "Which groups of target doctors hold the opportunity (prescription volume × Kisqali use), what "
-    "reps hear from them, and the support each group needs."
+    "reps hear from them, and the support each group needs: Brand insights → HCP segments."
 )
 try:
     st.page_link(
-        "pages/9_HCP_segments.py", label="Open HCP segments", icon=":material/arrow_forward:"
+        "pages/1_Brand_insights.py", label="Open Brand insights", icon=":material/arrow_forward:"
     )
 except st.errors.StreamlitAPIException:  # page opened on its own (tests): no menu to link into
-    st.caption("Open **HCP segments** in the menu.")
+    st.caption("Open **Brand insights** in the menu.")
 
 # ---- 3. Field execution: leading indicators from the CRM call log ----
 st.subheader("Field execution (leading indicators)")
@@ -340,6 +342,53 @@ with st.expander("Goal vs actual by month"):
         )
         st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
+# ---- Where the open access issues are (A40, Candis Dec 11: fictional Ohio geography) ----
+locs = geo.site_locations()
+terr_name = {t.territory_id: t.territory_name for t in load_context().territories}
+if locs:
+    st.subheader("Where the open access issues are")
+    open_df = df[df["open"]]
+    by_city: dict[str, dict] = {}
+    for loc in locs.values():
+        c = by_city.setdefault(
+            loc["city"],
+            {
+                "lat": [],
+                "lon": [],
+                "sites": 0,
+                "open": 0,
+                "territory": terr_name.get(loc["territory_id"], ""),
+            },
+        )
+        c["lat"].append(loc["lat"])
+        c["lon"].append(loc["lon"])
+        c["sites"] += 1
+    for site_id in open_df["site_id"]:
+        if site_id in locs:
+            by_city[locs[site_id]["city"]]["open"] += 1
+    pts = []
+    for city, c in sorted(by_city.items()):
+        pts.append({
+            "lat": sum(c["lat"]) / len(c["lat"]), "lon": sum(c["lon"]) / len(c["lon"]),
+            "radius": 5 + 5 * c["open"] ** 0.5,  # area grows with the count
+            "color": ui.TERRITORY_COLORS.get(c["territory"], "#5B6B7A"),
+            "city": city, "territory": c["territory"], "sites": str(c["sites"]),
+            "open": str(c["open"]), "risk": f"${revenue_at_risk(c['open'], abandon, value):,.0f}",
+        })  # fmt: skip
+    ui.legend(ui.TERRITORY_COLORS)
+    ui.map_points(
+        pts,
+        tooltip="<b>{city}</b> · {territory}<br/>{sites} practices<br/>{open} open access issues"
+        "<br/>about {risk} at risk (estimate)",
+        key="district-map",
+        height=380,
+    )
+    st.caption(
+        "One dot per city, colored by territory (blue North, orange Central, green South); a bigger "
+        "dot means more open access issues. Use it to plan the access & reimbursement contact's "
+        "route. " + geo.CAPTION
+    )
+
 # ---- where to send access support first (L2: names, practice, topic, days open) ----
 st.subheader("Open access issues")
 st.caption(
@@ -430,15 +479,21 @@ else:
 # ---- 5. Safety reporting compliance: counts and timeliness only ----
 st.subheader("Safety reporting compliance")
 k = st.columns(4)
-k[0].metric("Potential safety reports from field notes", sk["flags"])
-k[1].metric("Forwarded to drug safety", sk["forwarded"])
-k[2].metric("Forwarded within one business day",
-            f"{sk['on_time_rate']:.0%}" if sk["on_time_rate"] is not None else "–")  # fmt: skip
-k[3].metric("Not yet forwarded", sk["not_forwarded"] + sk["incomplete"],
-            help="Includes AI checks that could not finish: a failed check is never 'no concern'.")  # fmt: skip
+k[0].metric(
+    "Forwarded within one business day",
+    f"{sk['on_time']} of {sk['judged']}" if sk["judged"] else "–",
+)
+k[1].metric("Forwarded late", sk["late"])
+k[2].metric("Never forwarded by the rep", sk["never"],
+            help="No forward on record from the rep. Reps should forward anything that might be safety "
+                 "information; drug safety decides.")  # fmt: skip
+k[3].metric("Reached drug safety on time",
+            f"{sk['reached_on_time']} of {sk['reach_judged']}" if sk["reach_judged"] else "–",
+            help="By the rep's forward or by drug safety taking it in from the assistant's flag.")  # fmt: skip
 st.caption(
     "Target: reps forward potential safety information to drug safety within one business day. Use this to "
-    "plan training or follow-up where reports are late. Case details stay with drug safety."
+    f"plan training where reports are late or missed. {sk['caught']} report(s) the rep never forwarded "
+    "still reached drug safety through the assistant's flag. Counts only: case details stay with drug safety."
 )
 
 # ---- 6. AI assistant adoption: real usage, never filled in ----

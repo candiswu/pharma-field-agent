@@ -17,6 +17,7 @@ import pytest
 
 _THROWAWAY = Path(tempfile.mkdtemp(prefix="pfna-test-crm-"))
 os.environ["PFNA_CRM_DIR"] = str(_THROWAWAY)  # read when pfna.crm is imported (and by subprocesses)
+os.environ["PFNA_SKIP_TOUR"] = "1"  # the Rep Assistant's first-sign-in tour would cover the pages
 
 from pfna import crm  # noqa: E402
 

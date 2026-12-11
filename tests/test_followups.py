@@ -405,7 +405,9 @@ def test_app_smoke_login_and_rep_isolation():
     plan = fu.call_plan_as_of(ds, DEMO)
     # By doctor ID, not name: approved_v3 has two different doctors named Dr. Priya Raman (H005, H015).
     on_screen = {
-        b.key.removeprefix("name-") for b in at.button if (b.key or "").startswith("name-")
+        b.key.removeprefix("name-").split("--")[0]
+        for b in at.button
+        if (b.key or "").startswith("name-")
     }
     assert on_screen and on_screen <= set(plan.hcps_for("R02"))  # rep 2 never sees rep 1's HCPs
     assert not on_screen & set(plan.hcps_for("R01"))
@@ -426,9 +428,28 @@ def test_app_smoke_login_and_rep_isolation():
     assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
 
 
-def test_safety_item_is_a_banner_not_a_todo():
+def _no_intake(crm) -> None:
+    """Drop drug safety's intake decisions (A39 seed), so a report still waits on the rep."""
+    with crm.connect() as con:
+        con.execute("DELETE FROM safety_triage")
+
+
+def test_report_drug_safety_already_has_leaves_the_reps_list(tmp_crm):
+    """Candis, Dec 11: no 75-day-old safety banner. Drug safety took Kowalski's Apr 8 report in on
+    Apr 9 through the assistant's flag, so on Apr 13 the rep sees a short note, not a to-do."""
+    at = _signed_in_rep1()
+    assert not at.exception
+    assert not any("Potential safety information" in e.value for e in at.error)
+    note = next(i.value for i in at.info if "Drug safety has it" in i.value)
+    assert "Dr. Martin Kowalski" in note and "hadn't forwarded" in note
+    assert not any(b.label == FORWARD for b in at.button)
+
+
+def test_safety_item_is_a_banner_not_a_todo(tmp_crm):
     """D2 (SPEC v1.13): unforwarded safety information shows as a red banner, never a to-do row."""
     from streamlit.testing.v1 import AppTest
+
+    _no_intake(tmp_crm)
 
     at = AppTest.from_file(str(ROOT / "app/rep_assistant/Home.py"), default_timeout=60)
     at.secrets["rep_users"] = {
@@ -517,12 +538,12 @@ def test_marks_are_saved_in_the_demo_crm_and_never_touch_golden_data():
     plan = fu.call_plan_as_of(ds, app_day)
     rows = fu.todays_followups("R01", app_day, ds, plan, runs)
     todo = next(i for r in rows for i in r.items if i.urgency != fu.Urgency.safety)
-    crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Waiting",
+    crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Not needed",
                  reason=todo.reason, origin_record_id=todo.evidence[0].record_id,
                  hcp_id=todo.hcp_id, at=app_day)  # fmt: skip
     at = _signed_in_rep1()
     assert not at.exception
-    assert any("1 marked" in m.value for m in at.markdown)
+    assert any("1 closed" in m.value for m in at.markdown)
     # Done writes the rep's follow-up record into the CRM's views, not into the golden data.
     crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Done",
                  reason=todo.reason, origin_record_id=todo.evidence[0].record_id,
@@ -623,6 +644,7 @@ FORWARD = "I forwarded it to drug safety"
 def test_rep_records_the_safety_forward_from_today_in_one_click(tmp_crm):
     """Mentor feedback (Dec 4): one click records that the rep forwarded potential safety
     information. Drug safety owns it from then on, so the banner leaves the rep's list."""
+    _no_intake(tmp_crm)  # drug safety hasn't taken it in yet
     at = _signed_in_rep1()  # Apr 13: H006 has potential safety information, not forwarded
     assert any("Potential safety information" in e.value for e in at.error)
     assert tmp_crm.safety_forwarded("H006-N03") is None
@@ -679,6 +701,7 @@ def test_two_identical_items_on_one_card_do_not_stop_the_page(tmp_crm, monkeypat
         return rows
 
     monkeypatch.setattr(fu, "todays_followups", doubled)
+    _no_intake(tmp_crm)
     at = _signed_in_rep1()  # fails if the page stopped with an error
     assert sum(b.label == FORWARD for b in at.button) == 2
 
@@ -731,3 +754,28 @@ def test_forwarded_flag_leaves_today(tmp_crm):
     assert any(i.hcp_id == "H006" for i in before)
     _, after = _safety_on("R01", "2026-04-14T08:00", tmp_crm)
     assert not any(i.hcp_id == "H006" for i in after)
+
+
+# ---------- Dec 11: Today reorganized, Visit prep without a saved brief ----------
+
+
+def test_today_keeps_old_items_folded_and_offers_not_needed():
+    at = _signed_in_rep1()
+    labels = [e.label for e in at.expander]
+    assert any("older items to check" in lab for lab in labels)  # Apr 13: many items > 30 days
+    assert "Not needed" in at.segmented_control[0].options
+    assert "Waiting" not in at.segmented_control[0].options
+
+
+def test_visit_prep_without_a_saved_brief_checks_the_notes_itself():
+    """Candis, Dec 11: Dr. Walsh (H036) has no AI prep before May 1. The page reads his notes with
+    the free keyword check instead of saying the safety screen is not available."""
+    at = _signed_in_rep1()
+    at.session_state["hcp_id"] = "H036"
+    at.switch_page("views/brief.py")
+    at.run()
+    assert not at.exception
+    shown = " ".join(x.value for x in (*at.info, *at.warning, *at.error, *at.caption))
+    assert "not available" not in shown
+    assert "keyword check" in shown
+    assert any(h.value == "Your last visit" for h in at.subheader)

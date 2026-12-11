@@ -37,5 +37,8 @@ pages = [
 # Top navigation: one tap between pages on a phone; the sidebar only holds account and demo clock.
 nav = st.navigation(pages, position="top")
 common.sidebar()
+import onboarding  # noqa: E402
+
+onboarding.maybe_show()
 nav.run()
 common.footer()
