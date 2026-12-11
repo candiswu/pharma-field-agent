@@ -30,7 +30,7 @@ def _note(text, speaker="coordinator"):
 
 
 def _batches(split):
-    return sorted(BASE.glob(f"batch-*-{split}-baseline-rules-v2"))
+    return sorted(BASE.glob(f"batch-*-{split}-baseline-rules-v3"))
 
 
 def test_keyword_rules_route_to_spec_handlers():

@@ -1,0 +1,78 @@
+{
+  "run_id": "H043-pre-0527",
+  "mode": "pre_call",
+  "hcp_id": "H043",
+  "decision_at": "2026-05-27T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H043-N03",
+        "excerpt": "Called Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H043-N02",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "Ashby mentioned that a patient's prior authorization for adjuvant Kisqali was denied and his office has filed an appeal."
+          },
+          {
+            "record_id": "H043-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the denied prior authorization and the peer-to-peer preparation Dr. Ashby asked about."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H043-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H043-N03",
+            "excerpt": "She said the access contact reached her, and the appeal is still waiting on the insurer."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H043-N03\", \"excerpt\": \"Called Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H043-N02\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H043-N02\", \"excerpt\": \"Ashby mentioned that a patient's prior authorization for adjuvant Kisqali was denied and his office has filed an appeal.\"}, {\"record_id\": \"H043-E01\", \"excerpt\": \"Submitted an introduction to the access contact regarding the denied prior authorization and the peer-to-peer preparation Dr. Ashby asked about.\"}]}, {\"description\": \"request access support raised in H043-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H043-N03\", \"excerpt\": \"She said the access contact reached her, and the appeal is still waiting on the insurer.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H043-N01",
+    "H043-N02",
+    "H043-N03",
+    "H043-E01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}

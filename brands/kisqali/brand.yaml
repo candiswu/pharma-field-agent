@@ -60,5 +60,5 @@ label_safety_rules:
   basis: LABEL 6.1 creatinine increased (33% in eBC)
 - rule_id: common_ar
   category: adverse_event
-  pattern: \b(?:nausea|nauseous|queasy|vomit\w*|threw\s+up|throwing\s+up|diarrh\w+|loose\s+stools|constipat\w+|fatigue|(?:feeling|felt|very|so|extremely)\s+tired|exhausted|asthenia|headaches?|hair\s+loss|alopecia|(?:hair\s+(?:is\s+|was\s+)?thinning|thinning\s+hair|losing\s+(?:her\s+|his\s+|their\s+)?hair)|dizz\w+|light[\s-]?headed|mouth\s+sores|stomatitis|(?:stomach|abdominal|belly)\s+pain)
+  pattern: \b(?:nausea|nauseous|queasy|vomit\w*|threw\s+up|throwing\s+up|diarrh\w+|loose\s+stools|constipat\w+|fatigue|(?:feeling|felt|very|so|extremely)\s+tired(?!\s+of\b)|exhausted|asthenia|headaches?|hair\s+loss|alopecia|(?:hair\s+(?:is\s+|was\s+)?thinning|thinning\s+hair|losing\s+(?:her\s+|his\s+|their\s+)?hair)|dizz\w+|light[\s-]?headed|mouth\s+sores|stomatitis|(?:stomach|abdominal|belly)\s+pain)
   basis: LABEL 6.1 eBC adverse reactions (nausea, fatigue, headache >= 20%; alopecia 15%; diarrhea, constipation, abdominal pain, asthenia)

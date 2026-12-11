@@ -63,3 +63,25 @@ def test_answer_quote_must_be_verbatim(tmp_path):
     a["required_evidence"][0]["key_phrase"] = "a phrase that is not in the note"
     (ans / "H020-post-N01.json").write_text(json.dumps(a))
     assert any("not in H020-N01" in e for e in validate(d, CTX, None, ans).errors)
+
+
+def test_follow_up_of_a_follow_up_is_traced_to_its_note(tmp_path):
+    """A follow-up that continues another follow-up is checked against the note at the start of the chain."""
+    d = _copy(tmp_path)
+    path = d / "followup_events.csv"
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    base = next(r for r in rows if r["event_id"] == "H003-E01")  # from note H003-N02, site S03
+    rows += [
+        {**base, "event_id": "H003-E90", "originating_record_id": "H003-E01", "site_id": "S99",
+         "occurred_at": "2026-03-25T09:00", "available_at": "2026-03-25T09:00"},  # wrong site for the root note
+        {**base, "event_id": "H003-E91", "originating_record_id": "H003-E92"},
+        {**base, "event_id": "H003-E92", "originating_record_id": "H003-E91"},  # loop: never reaches a note
+    ]  # fmt: skip
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    msgs = " ".join(validate(d, CTX, None, None).errors)
+    assert "H003-E90" in msgs and "origin H003-N02" in msgs
+    assert "H003-E91: chain from H003-E92 never reaches a note" in msgs

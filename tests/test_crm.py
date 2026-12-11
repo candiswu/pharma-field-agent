@@ -195,3 +195,44 @@ def test_confirming_twice_changes_nothing(db):
     nid = _live_note()
     first = crm.confirm_note(nid)
     assert crm.confirm_note(nid, rep_problem="late change") == first
+
+
+def _mark(key: str, state: str | None) -> None:
+    crm.set_mark(rep_id="R01", item_key=key, state=state, reason="test", origin_record_id="N-test",
+                 hcp_id="H002", at=datetime(2026, 6, 16, 15, 0))  # fmt: skip
+
+
+def _live_event_ids(d: Path) -> list[str]:
+    with crm.connect(d) as con:
+        return [r[0] for r in con.execute("SELECT event_id FROM events WHERE origin = 'live'")]
+
+
+def test_live_event_ids_stay_unique_after_a_mark_is_cleared(db):
+    """Clearing a mark deletes its event; numbering by count would then reuse a live ID."""
+    _mark("item-aaaaaa", "Done")
+    _mark("item-bbbbbb", "Done")
+    _mark("item-aaaaaa", None)  # deletes the first event
+    nid = _live_note()
+    crm.record_safety_forward(note_id=nid, at=datetime(2026, 6, 16, 16, 0))
+    _mark("item-cccccc", "Done")
+    ids = _live_event_ids(db)
+    assert len(ids) == 3 and len(set(ids)) == 3
+    numbers = sorted(int(i.split("-")[1][1:]) for i in ids)
+    assert numbers == [2, 3, 4]
+
+
+def test_removing_one_theme_does_not_mark_the_others_corrected():
+    """Themes are matched by evidence, not by position."""
+    t1 = TAGS["themes"][0]
+    t2 = {**t1, "theme_type": "education_need", "topic": "dosing_schedule",
+          "label": "Asked about the schedule", "evidence": "asked how the 21/7 schedule works"}  # fmt: skip
+    t3 = {**t1, "theme_type": "safety_theme", "topic": "side_effect_question",
+          "label": "Side-effect question", "speaker_role": "physician", "evidence": "one mentioned a rash"}  # fmt: skip
+    before = {"themes": [t1, t2, t3], "access_status_update": None}
+    after = {"themes": [t2, t3], "access_status_update": None}
+    assert crm._changed_fields(before, after) == ["theme added or removed"]
+    corrected = {
+        "themes": [t1, {**t2, "speaker_role": "physician"}, t3],
+        "access_status_update": None,
+    }
+    assert crm._changed_fields(before, corrected) == ["speaker_role"]

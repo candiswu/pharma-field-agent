@@ -1,0 +1,52 @@
+{
+  "note_id": "H040-N03",
+  "hcp_id": "H040",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-03-18T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it."
+    ],
+    "speaker_role": "pharmacist",
+    "categories": [
+      "other"
+    ],
+    "reason": "A new patient's first fill is on hold, which may reflect a treatment delay rather than an adverse event, and the note does not clearly describe a patient safety event, so it is flagged for reviewer confirmation rather than cleared.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it.\"}], \"speaker_role\": \"pharmacist\", \"category\": [\"other\"], \"reason\": \"A new patient's first fill is on hold, which may reflect a treatment delay rather than an adverse event, and the note does not clearly describe a patient safety event, so it is flagged for reviewer confirmation rather than cleared.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2187,
+      "output_tokens": 172,
+      "reported_cost_usd": 0.00030812
+    },
+    "latency_s": 2.27,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

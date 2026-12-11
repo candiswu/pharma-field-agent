@@ -1,0 +1,74 @@
+{
+  "run_id": "H006-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "decision_at": "2026-02-03T17:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: provide_requested_resource",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v3)",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H006-N01",
+          "excerpt": "She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: provide_requested_resource\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H006-N01\", \"excerpt\": \"Told her I'd bring approved patient education materials.\"}]}], \"proposed_actions\": [{\"action_type\": \"provide_requested_resource\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v3)\", \"evidence\": [{\"record_id\": \"H006-N01\", \"excerpt\": \"Told her I'd bring approved patient education materials.\"}]}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H006-N01\", \"excerpt\": \"She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}

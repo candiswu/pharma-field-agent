@@ -1,0 +1,50 @@
+{
+  "note_id": "H043-N03",
+  "hcp_id": "H043",
+  "speaker_role": "coordinator",
+  "available_at": "2026-03-25T18:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is an administrative update on an insurance access appeal and describes no patient event, special situation, product complaint, or existing safety case.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note is an administrative update on an insurance access appeal and describes no patient event, special situation, product complaint, or existing safety case.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2150,
+      "output_tokens": 235,
+      "reported_cost_usd": 0.0005945200000000001
+    },
+    "latency_s": 2.49,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

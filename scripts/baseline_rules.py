@@ -14,12 +14,16 @@ What it reads (never eval/answers or data/scenarios):
 - the approved notes and follow-up events, filtered by `pfna.retrieval.select_records`
   (available_at <= decision_at, same HCP and its site-level records; no future leakage).
 
-Rules (`baseline-rules-v2`; v1 identical except the safety rules, written from SPEC §5–§7 vocabularies, not tuned on held-out):
+Rules (`baseline-rules-v3`; v1–v3 differ only in the safety rules). The action rules were written from SPEC §5–§7
+vocabularies and never tuned on held-out. The safety rules are **post hoc on held-out since v2**: rules-v2 added lay
+terms after a held-out miss was known (A24), and rules-v3 removed four false alarms a code review found. Post hoc
+rules can only flatter the keyword baseline, so on held-out the gap between model and baseline is, if anything,
+understated:
 - Findings: each sentence of the current note that matches an action keyword, attributed to the
   note's own speaker, with the sentence as verbatim evidence (first sentence if nothing matches).
 - Actions: keyword families -> one action each, routed to the SPEC/A8 handler (table KEYWORDS).
   Nothing matched -> `no_additional_action`.
-- Safety: the trust layer's keyword rules (`pfna.safety_screen.rule_screen`, rules-v2 since baseline-rules-v2). Post-call:
+- Safety: the trust layer's keyword rules (`pfna.safety_screen.rule_screen`, rules-v3 since baseline-rules-v3). Post-call:
   the current note. Pre-call: the highest flag over every visible note (A28).
 - Pre-call outstanding items: every earlier note with an access or resource keyword, with the
   latest status level from follow-up events that name that note; no event -> status unknown.
@@ -48,8 +52,11 @@ from pfna.schemas import (  # noqa: E402
     SafetyResult,
 )
 
-VERSION = (
-    "baseline-rules-v2"  # v2 (2026-12-07): safety part uses rules-v2 (A24); action rules unchanged
+# v2 (2026-12-07): safety part uses rules-v2 (A24). v3 (2026-12-10): rules-v3. Action rules unchanged.
+VERSION = "baseline-rules-v3"
+POST_HOC_NOTE = (
+    "held-out safety keywords are post hoc (written after held-out results were seen, A24); "
+    "this can only flatter the keyword baseline"
 )
 REFERENCE = {  # model batch each split is compared with (same cases, same inputs)
     "dev": "runs/recommendation/batch-20261123-122944-dev-v11",
@@ -272,6 +279,7 @@ def main() -> int:
         "workers": 1,
         "data_dir": ref_meta["data_dir"],
         "reference_batch": ref.name,
+        "note": POST_HOC_NOTE if args.split == "heldout" else None,
         "created_at": started.isoformat(timespec="seconds"),
         "batch_wall_s": round(time.perf_counter() - t0, 3),
         "cases": status,

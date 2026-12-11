@@ -160,13 +160,34 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
     statuses = {s.value for s in StatusLevel} | {""}
     eid = {e["event_id"] for e in events}
     r.check("event_id unique", len(eid) == len(events), "duplicate event_id")
+    ev_by_id = {e["event_id"]: e for e in events}
+
+    def root_note(origin: str) -> str | None:
+        """The note a follow-up traces back to, following follow-up → follow-up links (None on a loop
+        or a missing record)."""
+        seen: set[str] = set()
+        while origin not in nid:
+            if origin in seen or origin not in ev_by_id:
+                return None
+            seen.add(origin)
+            origin = ev_by_id[origin]["originating_record_id"]
+        return origin
+
     for e in events:
         i, o = e["event_id"], e["originating_record_id"]
         occ, av = _dt(e["occurred_at"]), _dt(e["available_at"])
         r.check("event status valid", e["status_level"] in statuses, f"{i}: {e['status_level']}")
         r.check("event origin exists", o in nid or o in eid, f"{i}: origin {o} missing")
-        if o in nid:
-            src = nid[o]
+        root = root_note(o)
+        if o in eid:
+            r.check("follow-up chain traces to a note", root is not None,
+                    f"{i}: chain from {o} never reaches a note (loop or missing record)")  # fmt: skip
+            if o in ev_by_id:
+                r.check("event after the follow-up it continues",
+                        occ >= _dt(ev_by_id[o]["occurred_at"]), f"{i} is before {o}")  # fmt: skip
+        if root is not None:
+            src = nid[root]
+            o = root
             r.check("event same doctor/site as origin",
                     e["site_id"] == src["site_id"] and (not src["hcp_id"] or e["hcp_id"] in ("", src["hcp_id"])),
                     f"{i}: {e['hcp_id']}/{e['site_id']} vs origin {o} {src['hcp_id']}/{src['site_id']}")  # fmt: skip
@@ -195,7 +216,7 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
         hits = [x.rule_id for x in RULES if re.search(x.pattern, e["description"], re.I)]
         if not hits:
             continue
-        o = screened.get(e["originating_record_id"])
+        o = screened.get(root_note(e["originating_record_id"]) or "")
         r.check("safety words in a follow-up trace to a flagged note (A28)",
                 o is not None and rule_screen(o).result in FLAGS,
                 f"{e['event_id']}: {hits} but {e['originating_record_id']} is not flagged")  # fmt: skip

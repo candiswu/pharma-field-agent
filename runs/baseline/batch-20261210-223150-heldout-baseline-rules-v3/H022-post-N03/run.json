@@ -1,0 +1,63 @@
+{
+  "run_id": "H022-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-04-07T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H022-N03",
+            "excerpt": "Brief stop with Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H022-N03\", \"excerpt\": \"Brief stop with Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N03",
+    "H022-N01",
+    "H022-N02",
+    "H022-E01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0001
+}

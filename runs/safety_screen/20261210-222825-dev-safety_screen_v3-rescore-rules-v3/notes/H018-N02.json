@@ -1,0 +1,50 @@
+{
+  "note_id": "H018-N02",
+  "hcp_id": "H018",
+  "speaker_role": "navigator",
+  "available_at": "2026-02-19T14:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note only describes a navigator asking how other offices schedule early ECG visits relative to first cycles, and a pointer to the PI monitoring section; no patient event, held dose, hospitalization, or other special situation is reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"navigator\", \"category\": [\"general_education\"], \"reason\": \"The note only describes a navigator asking how other offices schedule early ECG visits relative to first cycles, and a pointer to the PI monitoring section; no patient event, held dose, hospitalization, or other special situation is reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2168,
+      "output_tokens": 118,
+      "reported_cost_usd": 0.00027732
+    },
+    "latency_s": 2.13,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

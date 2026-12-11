@@ -1,0 +1,104 @@
+{
+  "run_id": "H035-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H035",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H035-N03",
+        "excerpt": "Stopped in to see Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H035-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "Main topic was coverage."
+          },
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage."
+          }
+        ]
+      },
+      {
+        "description": "provide requested resource raised in H035-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "Told her the access contact for her area can work with her staff and that I'd send them her office's details."
+          },
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H035-N02",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "While on the phone, the nurse mentioned she had heard the patient's coverage was denied."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H035-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H035-N03",
+            "excerpt": "She said she believes the patient's coverage was approved."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H035-N03\", \"excerpt\": \"Stopped in to see Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H035-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H035-N01\", \"excerpt\": \"Main topic was coverage.\"}, {\"record_id\": \"H035-E01\", \"excerpt\": \"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"}]}, {\"description\": \"provide requested resource raised in H035-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H035-N01\", \"excerpt\": \"Told her the access contact for her area can work with her staff and that I'd send them her office's details.\"}, {\"record_id\": \"H035-E01\", \"excerpt\": \"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"}]}, {\"description\": \"request access support raised in H035-N02\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H035-N02\", \"excerpt\": \"While on the phone, the nurse mentioned she had heard the patient's coverage was denied.\"}]}, {\"description\": \"request access support raised in H035-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H035-N03\", \"excerpt\": \"She said she believes the patient's coverage was approved.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N01",
+    "H035-N02",
+    "H035-N03",
+    "H035-E01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}

@@ -1,14 +1,29 @@
 # Deploying the two apps (Streamlit Community Cloud, private)
 
-Decision D4 (Dec 2, 2026): deploy **privately this week** to catch problems early; **share** the links with the
-professor and team around **Dec 10**, after the held-out run and the South notes. Rehearse the demo on the live links;
-keep the local apps (`app/README.md`) as backup on Dec 15.
+Decision D4 (Dec 2, 2026): deploy privately, then share the links with the professor and team once the held-out run
+was done. That run is done (Dec 10: v15, 102/105 held-out) and `main` holds everything, so **deploy from `main` now**.
+Rehearse the demo on the live links and keep the local apps (`app/README.md`) as the backup on Dec 15.
 
-**Why it is safe and free:** both apps only read saved results and synthetic data. They make **no model calls**, need
-**no API key**, and cost $0 to host. Never add `ANTHROPIC_API_KEY` to the cloud secrets.
+**Who does it:** Candis. The repository is under her GitHub account, so only she can connect it to Streamlit Community
+Cloud. Everything below is for her; nobody else needs a Streamlit account.
+
+**The two apps:** **Rep Assistant** (front office, for reps) and **Field Insights Hub** (back office: brand insights,
+field leadership, drug safety queue, AI operations, field data review; it was called "Command Center" before Dec 10;
+the folder is still `app/command_center/`). They are two separate apps on purpose (professor, Nov 2026).
+
+**Why it is safe and free:** everything the demo shows comes from saved results and synthetic data, so hosting costs $0
+and needs **no API key**. **Never add `ANTHROPIC_API_KEY` to the cloud secrets**: a key on a shared demo link lets
+anyone with the link spend money on model calls.
+
+**One feature works only locally: "Log a call" (Rep Assistant).** Writing a new note calls the models (recommendation,
+safety screen, tags). With no key in the cloud, the call fails safely: the note is saved, its result is
+**Incomplete**, and the failed safety check goes to the drug safety queue as "needs a person", never as "no safety
+concern". That is the right behaviour, but show the live note **on the local apps**, where the key is read from
+`.env`. Two more cloud limits: each cloud app keeps its own copy of the demo CRM, so a note typed in the cloud Rep
+Assistant **does not appear** in the cloud Hub; and that copy resets to the golden notes when the app restarts.
 
 **Tested:** a fresh clone with a fresh environment built only from `requirements.txt` (Python 3.12) started both apps,
-logged in, and opened every page without errors (Dec 2).
+logged in, and opened every page without errors (Dec 2). Re-run the 5-minute check below after deploying.
 
 ## What only you can do (about 15 minutes)
 
@@ -18,17 +33,17 @@ You deploy **two apps** from the same repository. Do steps 1–5 once per app.
    Allow access to **private repositories** when GitHub asks (the repo is private).
 2. Click **Create app** → deploy from **GitHub**, and fill in:
 
-   | Field | Rep Assistant | Command Center |
+   | Field | Rep Assistant | Field Insights Hub |
    |---|---|---|
    | Repository | `candiswu/pharma-field-agent` | same |
    | Branch | `main` | `main` |
    | Main file path | `app/rep_assistant/Home.py` | `app/command_center/Home.py` |
-   | App URL (pick a name) | e.g. `pfna-rep` | e.g. `pfna-command-center` |
+   | App URL (pick a name) | e.g. `pfna-rep` | e.g. `pfna-insights-hub` |
 
 3. Open **Advanced settings**: choose **Python 3.12**, and paste the **secrets** for that app (next section).
 4. Click **Deploy** and wait a few minutes for the first build.
 5. In the app's **Settings → Sharing**, make sure it is **not public**: only people you invite can view it. Add
-   viewers by email later (Dec 10). Screen and button names on the Streamlit site may differ slightly from these.
+   viewers by email (the professor, the team; the mentor if the team agrees). Screen and button names on the Streamlit site may differ slightly from these.
 
 The apps **redeploy automatically** when `main` changes, so new results appear without redeploying.
 
@@ -61,7 +76,8 @@ display_name = "Demo Rep 3 (South)"
 password_sha256 = "PASTE-HASH-HERE"
 ```
 
-**Command Center** (demo-grade login with a plain-text password, which is why the app stays invite-only):
+**Field Insights Hub** (demo-grade login with a plain-text password, which is why the app stays invite-only; the
+secrets section keeps its old name `command_center`, which the code reads):
 
 ```toml
 [command_center.users.admin_demo]
@@ -83,16 +99,23 @@ role = "drug_safety"
 [command_center.users.ops_demo]
 password = "YOUR-NEW-PASSWORD"
 role = "ai_ops"
+
+[command_center.users.review_demo]
+password = "YOUR-NEW-PASSWORD"
+role = "data_review"
 ```
 
-Never add a `rep` role here: the Command Center refuses it by design.
+Usernames are matched without capitals or spaces (`Admin_Demo ` works). Never add a `rep` role here: the Hub refuses it
+by design (sales never sees safety or reviewer data).
 
 ## After deploying: 5-minute check
 
 - Rep Assistant: log in as `rep1` → Today shows Dr. Martin Kowalski with a **red safety banner**; log in as
   `rep2` → none of rep1's doctors appear.
-- Command Center: `admin_demo` sees the Overview and all 8 pages; `brand_demo` sees the Overview, Brand insights
-  and About (neither the Safety queue nor Data lineage is listed for that role).
+- Field Insights Hub: `admin_demo` sees the Overview and all 8 pages; `brand_demo` sees the Overview, Brand insights
+  and About (neither the Safety queue nor Data lineage is listed for that role). Field leadership shows the
+  territory attainment chart; About shows the list price $15,280 per cycle (S094).
+- Numbers on the pages match `docs/NUMBERS.md` (same code). If they differ, `main` has not redeployed yet.
 - Every page ends with the footer "Student prototype. Fictional HCPs, practices and data. Not affiliated with or endorsed
   by Novartis."
 
@@ -100,5 +123,6 @@ If a page errors, copy the message from **Manage app → logs** and send it to C
 
 ## What to say about it (honest limits)
 
-- Demo-grade logins (no single sign-on); fictional data only; read-only (no AI calls on the server).
+- Demo-grade logins (no single sign-on); fictional data only; no AI calls on the server (live notes come back
+  Incomplete there, by design; show them locally).
 - A real deployment would sit behind the company's sign-on, inside its CRM, with compliance review of notes and outputs.

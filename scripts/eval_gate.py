@@ -115,6 +115,7 @@ def build_scorecard(name, dev_batch, heldout_batch, dev_screen=None, heldout_scr
         card["metrics"][f"safety_recall_{split}"] = m["recall"]
         card["metrics"][f"safety_precision_{split}"] = m["precision"]
         card["counts"][f"{split}_expected_flags"] = m["tp"] + m["fn"]
+        card["counts"][f"{split}_flags_caught"] = m["tp"]
     return card
 
 

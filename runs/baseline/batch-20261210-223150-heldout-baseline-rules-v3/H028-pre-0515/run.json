@@ -1,0 +1,92 @@
+{
+  "run_id": "H028-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H028",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H028-N03",
+        "excerpt": "Dropped off the patient brochures Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "provide requested resource raised in H028-N02",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets."
+          },
+          {
+            "record_id": "H028-E01",
+            "excerpt": "Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route."
+          }
+        ]
+      },
+      {
+        "description": "provide requested resource raised in H028-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H028-N03",
+            "excerpt": "Dropped off the patient brochures Dr."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H028-N02",
+          "excerpt": "During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced."
+        },
+        {
+          "record_id": "H028-N02",
+          "excerpt": "Told him I'm required to pass that on to our drug safety team and that they may contact him for details."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H028-N03\", \"excerpt\": \"Dropped off the patient brochures Dr.\"}], \"outstanding_items\": [{\"description\": \"provide requested resource raised in H028-N02\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H028-N02\", \"excerpt\": \"He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets.\"}, {\"record_id\": \"H028-E01\", \"excerpt\": \"Forwarded Dr. Alvarez's February 26 report of a patient's QT prolongation and dose reduction to the designated safety review route.\"}]}, {\"description\": \"provide requested resource raised in H028-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H028-N03\", \"excerpt\": \"Dropped off the patient brochures Dr.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H028-N02\", \"excerpt\": \"During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced.\"}, {\"record_id\": \"H028-N02\", \"excerpt\": \"Told him I'm required to pass that on to our drug safety team and that they may contact him for details.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N01",
+    "H028-N02",
+    "H028-N03",
+    "H028-E01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}
