@@ -48,9 +48,10 @@ The sidebar lists only the pages your role may open; each page also checks the r
 The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
 not production authentication.
 
-**Data.** Fictional notes from `data/pilot/approved_v4` (46 doctors, 184 notes, 3 territories incl. South; revised to the
-mentor's Dec 2 review); synthetic Rx data `brand_v4` (Kisqali and abemaciclib, trend shaped to Kisqali's real direction);
-territories, call plan, goals and CRM calls from the data spine `data/pilot/context/ctx_v2`; saved model runs and scores in
+**Data.** Fictional notes from `data/pilot/approved_v5` (74 doctors, 292 notes, one district of 9 territories, one rep each;
+written to the mentor's Dec 2 review); synthetic Rx data `brand_v5` (Kisqali and abemaciclib, trend shaped to Kisqali's real
+direction); territories, call plan, goals and CRM calls from the data spine `data/pilot/context/ctx_v3`. The frozen held-out
+eval was run on `approved_v4` (the first 46 doctors) and is unchanged. Saved model runs and scores in
 `runs/`. Details: `docs/worklog/command-center.md`.
 """
 )

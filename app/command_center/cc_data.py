@@ -4,10 +4,10 @@ Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
 - demo_crm/validated/              (Proposed SPEC v1.15: the demo CRM's validated layer = the golden
-                                   approved_v4 notes + live notes a reviewer approved; pfna.crm)
-- data/pilot/brand/brand_v4/       (synthetic Rx data, available_at-dated)
+                                   approved_v5 notes + live notes a reviewer approved; pfna.crm)
+- data/pilot/brand/brand_v5/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
-- data/pilot/context/ctx_v2/       (territories, alignment, goals; via pfna.context, as-of)
+- data/pilot/context/ctx_v3/       (territories, alignment, goals; via pfna.context, as-of)
 - runs/safety_screen/ (per-note screen output for the safety queue; score.json aggregates for Quality),
   runs/eval_gate/, runs/baseline/ (Quality page; derived scores only)
 - config/*.yaml, research/source_register.csv, docs/ASSUMPTIONS.md (Lineage page)
@@ -26,7 +26,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GOLDEN = ROOT / "data/pilot/approved_v4"  # read only; the demo CRM is copied from it on reset
+GOLDEN = ROOT / "data/pilot/approved_v5"  # read only; the demo CRM is copied from it on reset
 
 from pfna import crm  # noqa: E402
 
@@ -34,8 +34,8 @@ crm.ensure()
 DATA = (
     crm.validated_dir()
 )  # validated layer only: the Field Insights Hub never reads unreviewed notes
-BRAND = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
-CONTEXT_SET = ROOT / "data/pilot/context/ctx_v2"
+BRAND = ROOT / "data/pilot/brand/brand_v5/brand_metrics.csv"
+CONTEXT_SET = ROOT / "data/pilot/context/ctx_v3"
 INSIGHTS_RUNS = ROOT / "runs/insights"
 REC_RUNS = ROOT / "runs/recommendation"
 DOLLAR_CONFIG = ROOT / "app/dashboard_config.json"
@@ -1186,10 +1186,10 @@ SOURCE_REGISTER = ROOT / "research/source_register.csv"
 ASSUMPTIONS = ROOT / "docs/ASSUMPTIONS.md"
 RESEARCH_NOTES = ROOT / "research/notes/2026-11-24_researcher_runs.md"
 LINEAGE_FILES = [
-    ("CRM call activity (ctx_v2 calls)", ROOT / "config/calls_rules.yaml"),
-    ("Territories, call plan, goals (ctx_v2)", ROOT / "config/territory_rules.yaml"),
-    ("Payers and PA policies (ctx_v2 formulary)", ROOT / "config/formulary_rules.yaml"),
-    ("Prescription data (brand_v4)", ROOT / "config/brand_rules.yaml"),
+    ("CRM call activity (ctx_v3 calls)", ROOT / "config/calls_rules.yaml"),
+    ("Territories, call plan, goals (ctx_v3)", ROOT / "config/territory_rules.yaml"),
+    ("Payers and PA policies (ctx_v3 formulary)", ROOT / "config/formulary_rules.yaml"),
+    ("Prescription data (brand_v5)", ROOT / "config/brand_rules.yaml"),
     ("Synthetic rep notes (generator)", ROOT / "docs/synthetic_data/SYNTHETIC_DATA_AGENT.md"),
 ]
 
