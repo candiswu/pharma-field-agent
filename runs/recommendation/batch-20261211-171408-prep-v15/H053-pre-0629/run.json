@@ -1,0 +1,125 @@
+{
+  "run_id": "H053-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H053",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-28 the rep reviewed the dosing card with Dr. Albright, who asked for a nurse briefing on monitoring. That briefing happened as an in-service on 2026-03-18, where a nurse reported a patient's high liver tests and paused treatment; the rep forwarded this to drug safety the same day. On 2026-04-22 the office manager asked for a follow-up session for two new nurses, and Dr. Albright asked for more dosing cards. The latest record (2026-06-03) documents only monitoring calendars dropped off at the front desk.",
+    "recap_evidence": [
+      {
+        "record_id": "H053-N01",
+        "excerpt": "He asked if I could brief his nurses on the monitoring schedule."
+      },
+      {
+        "record_id": "H053-N02",
+        "excerpt": "Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar."
+      },
+      {
+        "record_id": "H053-E01",
+        "excerpt": "Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment."
+      },
+      {
+        "record_id": "H053-N03",
+        "excerpt": "Office manager asked to schedule a follow-up session for two new nurses. Dr. Albright wants more dosing cards for the nurses' station."
+      },
+      {
+        "record_id": "H053-N04",
+        "excerpt": "Dropped off monitoring calendars at the front desk for the nursing team."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The office manager asked to schedule a follow-up session for two new nurses; no record documents that it was scheduled or held.",
+        "known_status": null,
+        "uncertainty": "Status unknown; the 2026-06-03 calendar drop-off is not documented as this session.",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Office manager asked to schedule a follow-up session for two new nurses."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Albright asked for more dosing cards for the nurses' station; no record documents delivery. The 2026-06-03 drop-off was monitoring calendars, not dosing cards.",
+        "known_status": null,
+        "uncertainty": "Not documented as delivered.",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Dr. Albright wants more dosing cards for the nurses' station."
+          },
+          {
+            "record_id": "H053-N04",
+            "excerpt": "Dropped off monitoring calendars at the front desk for the nursing team."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the office manager whether the follow-up session for the two new nurses is still needed and, if so, arrange a time.",
+      "Confirm whether Dr. Albright still wants more dosing cards for the nurses' station and arrange delivery.",
+      "Check that the monitoring calendars dropped off on 2026-06-03 reached the nursing team."
+    ],
+    "clarification_questions": [
+      "Was the follow-up session for the two new nurses requested on 2026-04-22 ever scheduled or held outside the documented records?",
+      "Were additional dosing cards delivered to the nurses' station at any point after 2026-04-22?",
+      "Who on the nursing team should the rep coordinate with for the new-nurse session: the office manager or a nurse lead?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H053-N02",
+          "excerpt": "one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment"
+        },
+        {
+          "record_id": "H053-E01",
+          "excerpt": "Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; liver tests came back high, and treatment was paused",
+      "missing_details": [
+        "Already forwarded to drug safety on 2026-03-18 (H053-E01); drug safety owns the case, and no record shows a drug-safety request for rep follow-up.",
+        "No patient identifiers are documented.",
+        "The reporting nurse is not named.",
+        "Lab values and dates of the event are not documented."
+      ],
+      "proposed_pathway": "Forwarded to drug safety (pharmacovigilance) on 2026-03-18 (H053-E01); drug safety owns the case, so the rep does not need to re-forward it (A11).",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-28 the rep reviewed the dosing card with Dr. Albright, who asked for a nurse briefing on monitoring. That briefing happened as an in-service on 2026-03-18, where a nurse reported a patient's high liver tests and paused treatment; the rep forwarded this to drug safety the same day. On 2026-04-22 the office manager asked for a follow-up session for two new nurses, and Dr. Albright asked for more dosing cards. The latest record (2026-06-03) documents only monitoring calendars dropped off at the front desk.\",\"recap_evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"},{\"record_id\":\"H053-N02\",\"excerpt\":\"Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar.\"},{\"record_id\":\"H053-E01\",\"excerpt\":\"Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment.\"},{\"record_id\":\"H053-N03\",\"excerpt\":\"Office manager asked to schedule a follow-up session for two new nurses. Dr. Albright wants more dosing cards for the nurses' station.\"},{\"record_id\":\"H053-N04\",\"excerpt\":\"Dropped off monitoring calendars at the front desk for the nursing team.\"}],\"outstanding_items\":[{\"description\":\"The office manager asked to schedule a follow-up session for two new nurses; no record documents that it was scheduled or held.\",\"known_status\":null,\"uncertainty\":\"Status unknown; the 2026-06-03 calendar drop-off is not documented as this session.\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Office manager asked to schedule a follow-up session for two new nurses.\"}]},{\"description\":\"Dr. Albright asked for more dosing cards for the nurses' station; no record documents delivery. The 2026-06-03 drop-off was monitoring calendars, not dosing cards.\",\"known_status\":null,\"uncertainty\":\"Not documented as delivered.\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Dr. Albright wants more dosing cards for the nurses' station.\"},{\"record_id\":\"H053-N04\",\"excerpt\":\"Dropped off monitoring calendars at the front desk for the nursing team.\"}]}],\"discussion_objectives\":[\"Confirm with the office manager whether the follow-up session for the two new nurses is still needed and, if so, arrange a time.\",\"Confirm whether Dr. Albright still wants more dosing cards for the nurses' station and arrange delivery.\",\"Check that the monitoring calendars dropped off on 2026-06-03 reached the nursing team.\"],\"clarification_questions\":[\"Was the follow-up session for the two new nurses requested on 2026-04-22 ever scheduled or held outside the documented records?\",\"Were additional dosing cards delivered to the nurses' station at any point after 2026-04-22?\",\"Who on the nursing team should the rep coordinate with for the new-nurse session: the office manager or a nurse lead?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment\"},{\"record_id\":\"H053-E01\",\"excerpt\":\"Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment.\"}],\"product_or_event_as_documented\":\"Kisqali; liver tests came back high, and treatment was paused\",\"missing_details\":[\"Already forwarded to drug safety on 2026-03-18 (H053-E01); drug safety owns the case, and no record shows a drug-safety request for rep follow-up.\",\"No patient identifiers are documented.\",\"The reporting nurse is not named.\",\"Lab values and dates of the event are not documented.\"],\"proposed_pathway\":\"Forwarded to drug safety (pharmacovigilance) on 2026-03-18 (H053-E01); drug safety owns the case, so the rep does not need to re-forward it (A11).\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N01",
+    "H053-N02",
+    "H053-N03",
+    "H053-N04",
+    "H053-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3931,
+    "output_tokens": 1959,
+    "reported_cost_usd": 0.0580464,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 18.428,
+    "peak_rss_mb": 37.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 18.423
+}

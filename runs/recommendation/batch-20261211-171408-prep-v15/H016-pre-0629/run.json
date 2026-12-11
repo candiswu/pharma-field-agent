@@ -1,0 +1,96 @@
+{
+  "run_id": "H016-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H016",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-20 Dr. Bell said he mostly uses abemaciclib with endocrine therapy for node-positive adjuvant patients; the rep showed the approved adjuvant visual aid and there were no requests. On 2026-03-26 he asked whether ribociclib works better than abemaciclib in the adjuvant setting; the rep said they can't compare the two and offered a medical information request, which was submitted on 2026-03-27. At the 2026-05-07 visit Dr. Bell said he hadn't seen a written response yet and raised nothing else.",
+    "recap_evidence": [
+      {
+        "record_id": "H016-N01",
+        "excerpt": "for now he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients"
+      },
+      {
+        "record_id": "H016-N03",
+        "excerpt": "he asked whether ribociclib works better than abemaciclib there. Told him I can't compare the two."
+      },
+      {
+        "record_id": "H016-E01",
+        "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+      },
+      {
+        "record_id": "H016-N04",
+        "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting was submitted. As of the last visit he had not seen a written response, and no later record documents delivery.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record after 2026-05-07 shows whether medical information sent a response or whether Dr. Bell received it.",
+        "evidence": [
+          {
+            "record_id": "H016-N03",
+            "excerpt": "Offered to submit a medical information request so he could get a written response to his question. He agreed"
+          },
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          },
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Bell whether he has received the written medical information response to his ribociclib versus abemaciclib adjuvant question, without discussing the comparison itself.",
+      "If he has not received it, tell him the rep will follow up with medical information on the status of the submitted request.",
+      "Ask whether he has any new questions or requests to route to the appropriate team."
+    ],
+    "clarification_questions": [
+      "Has the rep checked with medical information since 2026-05-07 on whether the response to Dr. Bell's request was sent, and to which address or channel?",
+      "Is a next visit with Dr. Bell currently booked? No record since the 2026-02-10 scheduling call shows a booking.",
+      "Has Dr. Bell or his office mentioned the medical information response in any contact not captured in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-20 Dr. Bell said he mostly uses abemaciclib with endocrine therapy for node-positive adjuvant patients; the rep showed the approved adjuvant visual aid and there were no requests. On 2026-03-26 he asked whether ribociclib works better than abemaciclib in the adjuvant setting; the rep said they can't compare the two and offered a medical information request, which was submitted on 2026-03-27. At the 2026-05-07 visit Dr. Bell said he hadn't seen a written response yet and raised nothing else.\",\"recap_evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"for now he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients\"},{\"record_id\":\"H016-N03\",\"excerpt\":\"he asked whether ribociclib works better than abemaciclib there. Told him I can't compare the two.\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"},{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}],\"outstanding_items\":[{\"description\":\"Medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting was submitted. As of the last visit he had not seen a written response, and no later record documents delivery.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record after 2026-05-07 shows whether medical information sent a response or whether Dr. Bell received it.\",\"evidence\":[{\"record_id\":\"H016-N03\",\"excerpt\":\"Offered to submit a medical information request so he could get a written response to his question. He agreed\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"},{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}]}],\"discussion_objectives\":[\"Ask Dr. Bell whether he has received the written medical information response to his ribociclib versus abemaciclib adjuvant question, without discussing the comparison itself.\",\"If he has not received it, tell him the rep will follow up with medical information on the status of the submitted request.\",\"Ask whether he has any new questions or requests to route to the appropriate team.\"],\"clarification_questions\":[\"Has the rep checked with medical information since 2026-05-07 on whether the response to Dr. Bell's request was sent, and to which address or channel?\",\"Is a next visit with Dr. Bell currently booked? No record since the 2026-02-10 scheduling call shows a booking.\",\"Has Dr. Bell or his office mentioned the medical information response in any contact not captured in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N01",
+    "H016-N02",
+    "H016-N03",
+    "H016-N04",
+    "H016-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4015,
+    "output_tokens": 1258,
+    "reported_cost_usd": 0.0446984,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.58,
+    "peak_rss_mb": 36.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.575
+}

@@ -211,7 +211,8 @@ def test_saved_brief_from_the_future_is_not_used():
     assert b is not None and b.run.decision_at <= dt("2026-05-15T08:00") and b.ok
     # newest saved batch wins, not an older single run (prompt v0). Since Dec 2 that is the v12
     # dev batch; pre-call v12 renders byte-identical to v11 (tests/test_brand_pack.py).
-    newest = max(r.batch for r in runs if r.batch and r.hcp_id == "H001" and r.mode == "pre_call")
+    newest = max(r.batch for r in runs if r.batch and r.hcp_id == "H001" and r.mode == "pre_call"
+                 and r.decision_at <= dt("2026-05-15T08:00"))  # Jun 29 demo preps are later
     assert b.run.batch == newest and b.run.prompt_version not in (None, "v0")
 
 
