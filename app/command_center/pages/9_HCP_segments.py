@@ -132,9 +132,28 @@ with ui.card("seg-act"):
             st.markdown("Next: " + "; ".join(steps) + ".")
     else:
         st.markdown("No doctor is in the Grow segment on this date.")
+    # What prescription data alone would miss: patients waiting on access in segments that get less
+    # call time. Access support follows the documented issue, not the segment (Kira's review, Dec 11).
+    light = rows.get(sg.LIGHT)
+    if light and light["open_access_issues"]:
+        st.markdown(
+            "**Segments alone would miss this:** Light touch doctors write only "
+            + (f"{light['volume_share']:.0%} of CDK4/6 prescriptions, " if light["volume_share"] is not None else "a small share of CDK4/6 prescriptions, ")
+            + f"yet reps documented {light['open_access_issues']} open access issue(s) there, about "
+            f"${light['starts_at_risk_usd']:,.0f} in starts at risk. Send the access team to every open "
+            "issue, whatever the segment."
+        )  # fmt: skip
 
 # ---- the segment table ----
-st.subheader("Segments")
+st.subheader(
+    "Segments",
+    help="Potential: doctors writing the top half of CDK4/6 prescriptions are high, the next 30% medium, "
+    "the rest low. Kisqali use: its share of the doctor's new CDK4/6 patients this year (60%+ = "
+    f"Kisqali-first; fewer than {sg.MIN_CLASS_STARTS} new patients is too few to judge). A segment with "
+    f"fewer than {sg.MIN_SEGMENT_DOCTORS} doctors shows a dash instead of its shares, so no doctor's own "
+    "numbers appear. Starts at risk: open access issues × the chance a patient never starts × "
+    "lifetime value at list price; an estimate, not revenue.",
+)
 table = pd.DataFrame(
     [
         {
@@ -162,14 +181,10 @@ st.dataframe(
         "Starts at risk": st.column_config.NumberColumn(format="dollar"),
     },
 )
-st.caption(
-    f"Starts at risk: open access issues × ${s['per_issue_usd']:,.0f} each (the chance a patient "
-    "never starts when access fails × lifetime value at list price): an estimate, not revenue."
-)
 
 # ---- the grid: how the segments are built ----
 with st.container():
-    st.markdown("**How doctors fall into segments**")
+    st.markdown("**How doctors fall into segments**", help="Number of target doctors in each cell.")
     grid = pd.DataFrame(
         [
             {"Potential": tier, "Kisqali use": adoption, "Doctors": n,
@@ -192,13 +207,12 @@ with st.container():
     )
     counts = base.mark_text(fontSize=13, fontWeight=600, color="#1E2124").encode(text="Doctors:Q")
     st.altair_chart((cells + counts).properties(height=alt.Step(48)), width="stretch")
-    st.caption(
-        "Potential: doctors writing the top half of CDK4/6 prescriptions are high, the next 30% "
-        "medium, the rest low. Kisqali use: its share of the doctor's new CDK4/6 patients this "
-        f"year (60%+ Kisqali-first; fewer than {sg.MIN_CLASS_STARTS} new patients is too few to judge)."
-    )
 with st.container():
-    st.markdown("**Segments by territory**")
+    st.markdown(
+        "**Segments by territory**",
+        help="Use it to balance call time and access support across territories. Territories in "
+        "fixed order, not ranked.",
+    )
     terr = pd.DataFrame(
         [
             {"Territory": t, "Segment": seg, "Doctors": n}
@@ -223,21 +237,31 @@ with st.container():
         .properties(height=alt.Step(34)),
         width="stretch",
     )
-    st.caption(
-        "Use it to balance call time and access support across territories. Territories in fixed "
-        "order, not ranked."
-    )
 
-st.caption(
-    "Built from prescription data published by the date above, refreshed as new months arrive "
-    "(real companies rebuild segments once or twice a year). Counts only: no doctor is listed or "
-    "ranked, reps don't see segments, and segments never change the order of a rep's follow-ups. "
-    "What reps hear comes from field notes, counted with the privacy minimum; safety reports go "
-    "to drug safety, not here."
-    + (
-        f" Not shown: {s['no_data']} target doctors with no prescription data yet (unknown, not zero)."
-        if s["no_data"]
-        else ""
+with st.expander("How this works"):
+    st.markdown(
+        "**How companies segment today.** Brand and commercial analytics sort doctors into volume "
+        "deciles from bought prescription data, add an adoption measure (share of new patients), and "
+        "turn the result into target lists and call frequencies, rebuilt once or twice a year. That "
+        "says *who*. Field notes add *why*: a Grow doctor stuck on prior authorization needs the access "
+        "team, one unconvinced by the data needs Medical Information.\n\n"
+        "**What this page adds.** The barriers reps documented, per segment, counted with the privacy "
+        "minimum so no rep or doctor is singled out; open access issues and starts at risk in every "
+        "segment, so access support follows the issue, not the segment.\n\n"
+        "**Limits.** Potential is CDK4/6 class volume, most of which is metastatic use; an adjuvant team "
+        "would add claims-based estimates of eligible early-breast-cancer patients. The pilot's "
+        "prescription data starts January 2026, so segments are built from this year's data published "
+        "by the chosen date and can shift month to month, where a real rebuild holds them for 6–12 "
+        "months. The cut points (50/80% of volume, 60/30% Kisqali share, 5 new patients) are a team "
+        "convention, not company policy.\n\n"
+        "**Guardrails.** Counts only: no doctor is listed or ranked, reps don't see segments, and "
+        "segments never change the order of a rep's follow-ups. Safety reports go to drug safety, not "
+        "here."
+        + (
+            f" Not shown: {s['no_data']} target doctors with no prescription data yet (unknown, not zero)."
+            if s["no_data"]
+            else ""
+        )
     )
-)
+    st.caption("Basis: A37, A38, A14; sources S032, S090, S091, S095, S096.")
 footer()

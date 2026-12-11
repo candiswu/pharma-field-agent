@@ -1,0 +1,34 @@
+# Review of HCP segments (Candis, `candis/segmentation` 6c12e56) — Kira, 2026-12-11
+
+Improvements are on `kira/segments-review`, branched from Candis's commit (her branch is unchanged). SPEC v1.23, A38.
+
+## How segmentation is done in industry (for the talk)
+1. **Owner:** brand team and commercial analytics, not reps.
+2. **Data:** syndicated prescriber-level prescription data (about 2 weeks lag).
+3. **Potential:** doctors sorted by drug-class volume and cut into deciles (each holds a tenth of the volume).
+4. **Adoption:** the brand's share of the doctor's new patients (NBRx), preferred over total Rx (S095, S097).
+5. **Segments:** potential × adoption → named segments → call frequency and support type.
+6. **Cycle:** rebuilt once or twice a year and held in between so call plans stay stable (S090, S095, S098).
+
+Gap: it says *who*, never *why*. PFNA adds the barriers reps documented, per segment, under the privacy minimum.
+Unsourced (find a source before it goes on a slide): deciles built on a trailing 12 months of data.
+
+## How Candis's version works
+- Potential: top 50% of CDK4/6 class prescriptions (year to date) = High, next 30% = Medium, last 20% = Low.
+- Adoption: A37 groups (60% / 30% Kisqali share of new patients; at least 5 new patients).
+- High + under 60% = Grow; High + Kisqali-first = Defend; Medium = Develop / Maintain; Low = Light touch.
+
+June 30: 63 doctors with data (7 unknown). Grow 15 (44% of volume), Maintain 9, Develop 7, Defend 2, Too early 1,
+Light touch 29 (19% of volume). Open access issues 12 in total ($838,080, matches the headline).
+
+## Findings
+| # | Finding | Status |
+|---|---|---|
+| 1 | Segments use year-to-date data: none on Jan 31; on Feb 28, 32 of 63 are "Too early"; 8–16 doctors change segment each month (Mar–Jun). Real segments are held for 6–12 months. Prescription data starts Jan 2026. | **Open**: extend Rx data into 2025 or hold segments from a fixed build date. Stated on the page for now. |
+| 2 | Light touch holds the most open access issues (4, $279,360) but was told "fewer in-person calls". | **Fixed**: the segment sets call time only; the card adds "Segments alone would miss this". |
+| 3 | Privacy minimum: 2 of 52 segment × topic cells and 5 of 16 segment × theme cells pass with 3 reps. "Grow: access barriers, 5 notes, 3 reps, 4 doctors" passes. | Needs more reps (`kira/scale-reps`). |
+| 4 | Defend (2 doctors) and Too early (1) showed shares, i.e. one or two doctors' own numbers. | **Fixed**: shares hidden under 3 doctors, with A18 complementary hiding. |
+| 5 | Potential = CDK4/6 class volume, mostly metastatic use; an adjuvant team would add claims-based eligible-patient estimates. | Stated as a limit on the page. |
+| 6 | Gray captions and inline sources on the main page (against the Dec 10 readability rule). | **Fixed**: tooltips and a "How this works" expander. |
+
+Tests: 10 in `tests/test_segments.py` (2 new); full suite 429 passed.

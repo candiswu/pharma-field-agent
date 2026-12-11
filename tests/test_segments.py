@@ -69,13 +69,48 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
     run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
     s = cc_data.segment_summary(END, run, Threshold())
     assert sum(r["doctors"] for r in s["segments"]) == s["doctors"] == sum(s["grid"].values())
-    assert abs(sum(r["volume_share"] for r in s["segments"]) - 1) < 1e-9
+    shown = [r["volume_share"] for r in s["segments"] if r["volume_share"] is not None]
+    if len(shown) == len(s["segments"]):
+        assert abs(sum(shown) - 1) < 1e-9
+    else:
+        assert sum(shown) < 1
     for b in s["barriers"]:
         assert b["theme_type"] in cc_data.BARRIER_TYPES  # never safety themes
         if not b["suppressed"]:
             assert b["notes"] >= 5 and b["reps"] >= 3 and b["hcps"] >= 3
         else:
             assert b["notes"] is None  # a hidden group never shows how small it was
+
+
+def test_small_segments_never_show_one_doctors_numbers():
+    """Kira's review (Dec 11): a segment of 1-2 doctors would show their own shares. Its rates are
+    hidden, and a hidden volume share can't be recovered by subtracting the others from 100%."""
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    for month_end in (datetime(2026, 4, 30, 23, 59), datetime(2026, 5, 31, 23, 59), END):
+        rows = cc_data.segment_summary(month_end, run, Threshold())["segments"]
+        for r in rows:
+            if r["doctors"] < sg.MIN_SEGMENT_DOCTORS:
+                assert r["small"] and r["volume_share"] is None and r["kisqali_new_share"] is None
+        assert sum(r["volume_share"] is None for r in rows) != 1
+
+
+def test_access_issues_outside_grow_are_called_out():
+    """A segment sets call time; open access issues get the access team in every segment."""
+    from test_apps_command_center import _page, _text
+
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    light = next(
+        r
+        for r in cc_data.segment_summary(END, run, Threshold())["segments"]
+        if r["segment"] == sg.LIGHT
+    )
+    text = _text(_page("9_HCP_segments.py", role="field_leadership"))
+    assert ("Segments alone would miss this" in text) == bool(light["open_access_issues"])
+    assert "access team" in sg.TYPICAL_SUPPORT[sg.LIGHT]
 
 
 def test_page_shows_counts_and_never_a_doctor():

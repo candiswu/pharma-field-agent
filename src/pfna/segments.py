@@ -9,9 +9,15 @@ How real companies do it (A38, A37; S032, S090, S091, S095, S096): volume decile
 prescription data, combined with an adoption measure, rebuilt once or twice a year. Ours are
 simple, labeled rules on synthetic data. Counts only: a doctor's segment is never shown on its own
 and never orders a rep's work (SPEC v1 scope: no HCP ranking). Missing data stays unknown.
+
+Known limits (Kira's review, 2026-12-11): potential is CDK4/6 class volume, which is mostly
+metastatic use; an adjuvant team would add claims-based estimates of eligible early-breast-cancer
+patients. A segment sets call time only: an open access issue gets the access team in every segment.
 """
 
 from __future__ import annotations
+
+from .insights import A14_MIN_HCPS
 
 # ---------- adoption: Kisqali's share of the doctor's new CDK4/6 patients (A37, Kira) ----------
 
@@ -82,6 +88,9 @@ GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY = (
     "Too early to tell",
 )
 SEGMENTS = (GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY)
+# Below this many doctors a segment's rates (share of volume, Kisqali share) would be one or two
+# doctors' own numbers, so they are hidden; same floor as the A14 doctor minimum.
+MIN_SEGMENT_DOCTORS = A14_MIN_HCPS
 
 # What each segment is and the support it usually gets. Generic industry practice for targeting
 # (S090, S091, S096), not company policy (A38): the brand team sets the real playbook.
@@ -98,7 +107,8 @@ TYPICAL_SUPPORT = {
     DEFEND: "Keep access smooth and answers fast; watch for competitor mentions.",
     DEVELOP: "Targeted education with approved materials; close open questions.",
     MAINTAIN: "Regular service calls.",
-    LIGHT: "Approved materials and remote contact; fewer in-person calls.",
+    LIGHT: "Fewer in-person calls; approved materials and remote contact. Open access issues still "
+    "get the access team.",
     EARLY: "Revisit when more new-patient data is published.",
 }
 

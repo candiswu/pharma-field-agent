@@ -558,7 +558,19 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
             "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
             "open_access_issues": open_issues.get(s, 0),
             "starts_at_risk_usd": open_issues.get(s, 0) * per_issue,
+            "small": len(members) < hcp_seg.MIN_SEGMENT_DOCTORS,
         })  # fmt: skip
+    # A segment of one or two doctors would show those doctors' own prescription numbers, so its rates
+    # are hidden (counts and actions stay). Volume shares add up to 100%, so if exactly one share is
+    # hidden, the next smallest is hidden too and the hidden one can't be worked out (A18's rule).
+    for r in rows:
+        if r["small"]:
+            r["volume_share"] = r["kisqali_new_share"] = None
+    hidden = [r for r in rows if r["volume_share"] is None]
+    if len(hidden) == 1 and len(rows) > 1:
+        min((r for r in rows if r["volume_share"] is not None), key=lambda r: r["doctors"])[
+            "volume_share"
+        ] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]
