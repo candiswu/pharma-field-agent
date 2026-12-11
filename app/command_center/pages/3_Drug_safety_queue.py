@@ -264,5 +264,5 @@ st.caption(
     "(patient, reporter, product, event) the note does not document; intake collects them. Quotes are "
     "word for word from the note. No commercial actions or prescription data appear here."
 )
-glossary(["Pharmacovigilance / AE", "MSL / Medical Information"])
+glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()

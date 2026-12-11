@@ -39,6 +39,8 @@ answers one decision that person makes every week."
 - **Scorecard**: three numbers a sales leader owns: NBRx vs goal (IC goals), revenue at risk, safety on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
 - **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory.
+- **Field execution: reach and calls vs plan** (leading indicators, from the CRM): reach = % of target doctors called
+  at least once this cycle. We say "calls vs plan", not "adherence": in pharma, adherence means the patient taking the drug.
 - **Goal gap by territory**: listed by territory, **not ranked**. We never rank reps (out of scope, compliance).
 - **Open access issues**: oldest first, with no prescription volumes in the list. Every open issue gets access
   support whatever the doctor prescribes: steering reimbursement help by volume is the inducement pattern OIG warns
@@ -72,8 +74,10 @@ answers one decision that person makes every week."
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
   2 · 2 · 2 (A17), which shows what a full district would look like (15 of 24 topics instead of 5). Demo numbers are
   for illustration, not decisions. Segments keep their 3-doctor rule in both.
-- **Industry terms on this page** (expander on every page): NBRx, TRx, syndicated data, HCP segmentation, deciles,
-  reach & frequency, hub/PA, WAC/LTV, MLR, MSL, pharmacovigilance, OIG. Each defined in one line.
+- **Industry terms on this page** (expander on every page): worded after our course glossary (Week 1 handout, S106):
+  NBRx vs NRx vs TRx, share, Rx panel / syndicated data, decile, writer, targeting / segmentation, reach and frequency,
+  hub, utilization management (PA, step edit), WAC / gross-to-net, MLR, medical affairs / MSL, PV, human in the loop,
+  agentic AI. Use the terms out loud: "our dollars are at WAC, before gross-to-net, so net would be lower."
 
 ## Safety queue (drug safety / PV)
 "Every possible safety mention goes here separately from any sales action. A person decides; the AI never
