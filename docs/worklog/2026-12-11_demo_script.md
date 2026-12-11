@@ -137,7 +137,7 @@ after a reset.
 
 - A map of the rep's own 18 doctors (orange = something open), by city, then the rep's goal vs
   actual. *"Group visits by city; see where you stand on the goal your pay is set against. Only your
-  own territory."* The places are fictional practices at real Ohio cities.
+  own territory."* The places are fictional practices at real New York places (towns and boroughs).
 
 ## 5. Rep: Log a call by voice (2 min)
 
@@ -186,10 +186,12 @@ after a reset.
 - **Overview**: *Safety reports forwarded on time 10 of 15* (9 of 14 before today's report), "5 never
   forwarded by the rep, 5 of them caught by the assistant". Counts only: *"Leaders see whether reports are on time, never the cases.
   That's the firewall."* Revenue at risk and value protected are estimates (see `docs/NUMBERS.md`).
-- **What to act on** → **Field leadership**: goal gap by territory, then the **map of open access
-  issues by city** (bigger dot = more open issues; hover for the dollar estimate). *"Zanesville has
-  3 open access issues, Akron, Canton and Columbus 2 each: that's where the access & reimbursement
-  contact goes first."* Territories are listed, never ranked.
+- **What to act on** → **Field leadership**: goal attainment by territory, then under **Open access
+  issues** the **map** (bigger dot = more open issues at practices in that place; hover for the
+  count). Today's call shows as a **blue dot** and a **New · live call** row in the list. *"White
+  Plains has 4 open access issues, New Rochelle and Manhattan 3 each: that's where access &
+  reimbursement support goes first."* Territories are listed, never ranked (numbers as of Jun 30,
+  before the live call).
 - **Brand insights** (Kira's one-page story, read top to bottom): the bold headline first (new-patient
   share vs the CDK4/6 market, and what reps hear from Grow doctors), then the prescription tiles, then
   **What the field is hearing** (topics as a share of notes; small topics held back for privacy, safety
@@ -202,7 +204,9 @@ after a reset.
 - Field data review, Cost and scale, Quality, Data lineage and About are gone from the Hub: they
   were for us, not for a commercial team. Cost per note, the held-out score and the sources go on
   the slides.
-- Maps are back (Dec 11) with fictional practices at real Ohio cities (A42).
+- Maps are back (Dec 11) on a New York district: fictional practices at real New York towns and
+  boroughs, one per Kira's nine territories (A42). The leadership map sits on Field leadership under
+  *Open access issues*.
 
 ## Your questions from Dec 11, answered
 
@@ -255,8 +259,8 @@ after a reset.
 
 - *Is the 102/105 real?* Quote **100/105** from the first held-out run, scored with keys frozen
   beforehand. The later 102 used keys changed after we saw the outputs.
-- *Why only 3 reps?* Enough for the evaluation (the unit is a case). Not enough for territory
-  trends: the next step is scaling the Hub data.
+- *How many reps?* Nine in one district (Kira's scale-up, A39): enough for the privacy minimum to
+  work at district level. The evaluation unit is still a case (held-out score above).
 - *Would a report sit open for weeks?* No. Drug safety takes each flag in by the next business
   morning (the pilot's earlier decisions are synthetic). What can be late is the rep's own forward:
   5 of 14 were never forwarded by the rep, and all 5 still reached drug safety through the
@@ -267,4 +271,6 @@ after a reset.
   manager coaches.
 - *Why can't leaders open safety cases?* Commercial teams don't handle individual adverse-event
   cases; they see timeliness counts for coaching.
-- *Are these real places?* Real Ohio cities, fictional practices and doctors, city-level points only.
+- *Are these real places?* Real New York towns and boroughs, fictional practices and doctors,
+  place-level points only, never a real practice or address. Why New York: it's our audience's
+  region, and a nine-rep oncology district covering one metro area is realistic.
