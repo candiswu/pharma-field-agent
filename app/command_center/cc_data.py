@@ -435,45 +435,21 @@ def territory_month_rx(
     return [acc[k] for k in sorted(acc)]
 
 
-# Adoption segments (PROPOSED A37, not yet in the spec): Kisqali's share of the doctor's new CDK4/6 patients,
-# year to date in published data. Descriptive groups for planning, never a ranking of doctors (SPEC v1 scope).
-SEGMENTS = (
-    "Kisqali-first",
-    "Uses both",
-    "Mainly abemaciclib",
-    "Not yet prescribing Kisqali",
-    "Too few starts to judge",
-    "No CDK4/6 starts yet",
-)
-SEGMENT_CUTS = (
-    0.6,
-    0.3,
-)  # share >= 0.6 Kisqali-first; >= 0.3 uses both; below that mainly abemaciclib (A37)
+# Adoption groups (PROPOSED A37): Kisqali's share of the doctor's new CDK4/6 patients, year to date in
+# published data. The rules live in pfna.segments with the potential x adoption segments (A38); the
+# names below are kept for the pages and tests that already use them.
+from pfna import segments as hcp_seg  # noqa: E402
+
+SEGMENTS = hcp_seg.ADOPTION
+SEGMENT_CUTS = hcp_seg.SHARE_CUTS
+MIN_CLASS_STARTS = hcp_seg.MIN_CLASS_STARTS
 NOT_CALLED_DAYS = 60
-# A share on one or two patients swings on a single patient, so a doctor needs this many CDK4/6 starts year to date
-# before getting a share-based segment (A37, Proposed: our design choice; no public source gives a number).
-MIN_CLASS_STARTS = 5
+segment_of = hcp_seg.adoption_of
 
 
-def segment_of(nbrx: float, class_nbrx: float) -> str:
-    if class_nbrx <= 0:
-        return "No CDK4/6 starts yet"
-    if class_nbrx < MIN_CLASS_STARTS:
-        return "Too few starts to judge"
-    if nbrx <= 0:
-        return "Not yet prescribing Kisqali"
-    share = nbrx / class_nbrx
-    if share >= SEGMENT_CUTS[0]:
-        return "Kisqali-first"
-    return "Uses both" if share >= SEGMENT_CUTS[1] else "Mainly abemaciclib"
-
-
-def adoption_segments(
-    as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
-) -> tuple[list[dict], dict[str, int]]:
-    """Target doctors per territory by adoption segment, with how many were not called in the last
-    ``NOT_CALLED_DAYS`` days. Only data published by ``as_of`` (lag, A13). Counts only, no doctor listed.
-    Returns (rows of territory x segment, doctors without prescription data per territory)."""
+def _targets(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND):
+    """Target doctors aligned to a territory on ``as_of``, their year-to-date prescription sums from
+    data published by then (lag, A13), and their last call. Shared by the segment views."""
     from pfna.context import as_of as visible
     from pfna.context import load_context
 
@@ -491,6 +467,16 @@ def adoption_segments(
     for c in visible(ctx.calls, as_of):
         if c.occurred_at <= as_of and c.occurred_at > last_call.get(c.hcp_id, datetime.min):
             last_call[c.hcp_id] = c.occurred_at
+    return names, hcp_terr, rx, last_call
+
+
+def adoption_segments(
+    as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
+) -> tuple[list[dict], dict[str, int]]:
+    """Target doctors per territory by adoption segment, with how many were not called in the last
+    ``NOT_CALLED_DAYS`` days. Only data published by ``as_of`` (lag, A13). Counts only, no doctor listed.
+    Returns (rows of territory x segment, doctors without prescription data per territory)."""
+    names, hcp_terr, rx, last_call = _targets(as_of, set_dir, brand)
     cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
     acc: dict[tuple[str, str], dict] = {}
     no_data: dict[str, int] = {}
@@ -508,6 +494,94 @@ def adoption_segments(
         row["not_called"] += last_call.get(h, datetime.min) < cutoff
     order = {s: i for i, s in enumerate(SEGMENTS)}
     return sorted(acc.values(), key=lambda r: (r["territory_id"], order[r["segment"]])), no_data
+
+
+def hcp_segments(
+    as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
+) -> tuple[dict[str, dict], int]:
+    """Each target doctor's potential tier, adoption group and segment (A38), from prescription data
+    published by ``as_of``. INTERNAL: pages show counts per segment, never a doctor's own segment.
+    Potential = CDK4/6 class prescriptions year to date. Returns (per doctor, doctors without
+    prescription data: unknown, never counted as zero)."""
+    names, hcp_terr, rx, last_call = _targets(as_of, set_dir, brand)
+    known = {h: d for h, d in rx.items() if "class_nbrx" in d and "class_trx" in d}
+    tiers = hcp_seg.potential_tiers({h: d["class_trx"] for h, d in known.items()})
+    out = {}
+    for h, d in known.items():
+        adoption = hcp_seg.adoption_of(d.get("nbrx", 0.0), d["class_nbrx"])
+        out[h] = {
+            "territory": names[hcp_terr[h]],
+            "tier": tiers[h],
+            "adoption": adoption,
+            "segment": hcp_seg.segment_of(tiers[h], adoption),
+            "class_trx": d["class_trx"],
+            "class_nbrx": d["class_nbrx"],
+            "nbrx": d.get("nbrx", 0.0),
+            "last_call": last_call.get(h),
+        }
+    return out, len(hcp_terr) - len(out)
+
+
+# Theme types that describe a barrier to treatment or a need the field can act on. Safety themes go
+# to drug safety, never into commercial views; "other" is not actionable.
+BARRIER_TYPES = ("access_barrier", "education_need", "objection", "competitor_mention")
+
+
+def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
+    """Leadership view of the segments: one row per segment with doctors, share of class volume,
+    Kisqali share of new patients, doctors not called in 60+ days, open access issues and starts at
+    risk, and the barriers reps documented (counted with the privacy minimum, like Brand insights).
+    Also the potential x adoption grid and segment counts by territory. Counts only."""
+    from pfna.insights import aggregate
+
+    docs, no_data = hcp_segments(as_of)
+    d = dollar_defaults()
+    per_issue = float(d["abandon_rate"]) * float(d["value_per_patient_usd"])
+    cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
+    total_volume = sum(x["class_trx"] for x in docs.values()) or 1.0
+    open_issues: dict[str, int] = {}
+    for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
+        if i.status in OPEN_STATUSES and i.hcp_id in docs:
+            s = docs[i.hcp_id]["segment"]
+            open_issues[s] = open_issues.get(s, 0) + 1
+    rows = []
+    for s in hcp_seg.SEGMENTS:
+        members = [x for x in docs.values() if x["segment"] == s]
+        if not members:
+            continue
+        class_n = sum(x["class_nbrx"] for x in members)
+        rows.append({
+            "segment": s,
+            "doctors": len(members),
+            "volume_share": sum(x["class_trx"] for x in members) / total_volume,
+            "kisqali_new_share": (sum(x["nbrx"] for x in members) / class_n) if class_n else None,
+            "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
+            "open_access_issues": open_issues.get(s, 0),
+            "starts_at_risk_usd": open_issues.get(s, 0) * per_issue,
+        })  # fmt: skip
+    themes = [
+        {**t, "segment": docs[t["hcp_id"]]["segment"]}
+        for t in insights["themes"]
+        if t["theme_type"] in BARRIER_TYPES
+        and t.get("hcp_id") in docs
+        and _dt(t["available_at"]) <= as_of
+    ]
+    grid: dict[tuple[str, str], int] = {}
+    by_territory: dict[tuple[str, str], int] = {}
+    for x in docs.values():
+        grid[(x["tier"], x["adoption"])] = grid.get((x["tier"], x["adoption"]), 0) + 1
+        k = (x["territory"], x["segment"])
+        by_territory[k] = by_territory.get(k, 0) + 1
+    return {
+        "segments": rows,
+        "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
+        "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
+        "grid": grid,
+        "by_territory": by_territory,
+        "doctors": len(docs),
+        "no_data": no_data,
+        "per_issue_usd": per_issue,
+    }
 
 
 def safety_kpis(items: list[dict]) -> dict:

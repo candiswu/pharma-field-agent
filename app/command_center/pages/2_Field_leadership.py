@@ -6,14 +6,10 @@ import streamlit as st
 from cc_common import footer, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
-    MIN_CLASS_STARTS,
     OPEN_STATUSES,
-    SEGMENT_CUTS,
-    SEGMENTS,
     STATUS_LABELS,
     access_issues,
     adoption,
-    adoption_segments,
     dollar_defaults,
     field_execution,
     followthrough,
@@ -219,64 +215,18 @@ else:
             "month. Territories in fixed order, not ranked."
         )
 
-# ---- 2b. Adoption segments (thresholds still to confirm with the team): target doctors by Kisqali use ----
-st.subheader("Adoption segments")
-seg_rows, no_rx = adoption_segments(as_of)
-if not seg_rows:
-    st.info("No published CDK4/6 class data on this date yet. Pick a later date.")
-else:
-    seg = pd.DataFrame(seg_rows)
-    seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#D8CBB0", "#BDBDBD"]
-    st.altair_chart(
-        alt.Chart(seg)
-        .mark_bar()
-        .encode(
-            y=alt.Y("territory:N", title=None, sort=None),
-            x=alt.X("doctors:Q", title="Target doctors"),
-            color=alt.Color(
-                "segment:N",
-                title=None,
-                sort=list(SEGMENTS),
-                scale=alt.Scale(domain=list(SEGMENTS), range=seg_colors),
-                legend=alt.Legend(orient="bottom", columns=3),
-            ),  # fmt: skip
-            order=alt.Order("seg_order:Q"),
-            tooltip=[
-                "territory",
-                "segment",
-                "doctors",
-                alt.Tooltip("not_called:Q", title="Not called 60+ days"),
-            ],
-        )
-        .transform_calculate(seg_order=f"indexof({list(SEGMENTS)}, datum.segment)")
-        .properties(height=150),
-        width="stretch",
+# ---- 2b. Segments moved to their own page (potential x adoption, Dec 11) ----
+st.subheader("HCP segments")
+st.caption(
+    "Which groups of target doctors hold the opportunity (prescription volume × Kisqali use), what "
+    "reps hear from them, and the support each group needs."
+)
+try:
+    st.page_link(
+        "pages/9_HCP_segments.py", label="Open HCP segments", icon=":material/arrow_forward:"
     )
-    piv = seg.pivot_table(
-        index="territory", columns="segment", values="doctors", aggfunc="sum", fill_value=0
-    )
-    piv = piv[[s for s in SEGMENTS if s in piv.columns]]
-    nc = seg.groupby("territory")["not_called"].sum()
-    piv["Not called in 60+ days"] = nc
-    st.dataframe(
-        piv.reset_index().rename(columns={"territory": "Territory"}),
-        hide_index=True,
-        width="stretch",
-    )
-    st.caption(
-        "Segment = Kisqali's share of the doctor's new CDK4/6 patients, year to date in published data: "
-        f"{SEGMENT_CUTS[0]:.0%} or more Kisqali-first, {SEGMENT_CUTS[1]:.0%} to {SEGMENT_CUTS[0]:.0%} uses both, "
-        "under that mainly abemaciclib; fewer than "
-        f"{MIN_CLASS_STARTS} CDK4/6 starts = too few to judge (a share on one or two patients swings on a single "
-        "patient). Use it to plan where reps spend call time and which access or medical questions to "
-        "prepare for. Counts only: a grouping for planning, not a ranking of doctors."
-        + (
-            f" Not shown: {sum(no_rx.values())} target doctors with no prescription data yet "
-            f"({', '.join(f'{t} {n}' for t, n in sorted(no_rx.items()))}); unknown, not zero."
-            if no_rx
-            else ""
-        )
-    )
+except st.errors.StreamlitAPIException:  # page opened on its own (tests): no menu to link into
+    st.caption("Open **HCP segments** in the menu.")
 
 # ---- 3. Field execution: leading indicators from the CRM call log ----
 st.subheader("Field execution (leading indicators)")

@@ -121,9 +121,17 @@ st.caption(
     "(a few extra are held back so a hidden count can't be worked out by subtraction)."
 )
 table = nice(agg)
-table["notes"] = table["notes"].astype("object").where(~table.suppressed, "too few yet")
-table["reps"] = table["reps"].astype("object").where(~table.suppressed, "–")
-table["hcps"] = table["hcps"].astype("object").where(~table.suppressed, "–")
+table["notes"] = (
+    table["notes"]
+    .map(lambda v: "" if v is None else f"{v:.0f}")
+    .where(~table.suppressed, "too few yet")
+)  # text: one type per column
+table["reps"] = (
+    table["reps"].map(lambda v: "" if v is None else f"{v:.0f}").where(~table.suppressed, "–")
+)  # text: one type per column
+table["hcps"] = (
+    table["hcps"].map(lambda v: "" if v is None else f"{v:.0f}").where(~table.suppressed, "–")
+)  # text: one type per column
 st.dataframe(
     table.drop(columns=["suppressed", "secondary"]).rename(
         columns={"theme_type": "Theme type", "topic": "Topic", "notes": "Notes", "reps": "Reps",

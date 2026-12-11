@@ -36,6 +36,7 @@ PAGES = [
     ("", None, HERE / "overview.py", "Overview", ":material/space_dashboard:"),
     ("Commercial", "brand_insights", P / "1_Brand_insights.py", "Brand insights", ":material/insights:"),
     ("Commercial", "field_leadership", P / "2_Field_leadership.py", "Field leadership", ":material/groups:"),
+    ("Commercial", "segments", P / "9_HCP_segments.py", "HCP segments", ":material/donut_small:"),
     ("Drug safety", "drug_safety", P / "3_Drug_safety_queue.py", "Safety queue", ":material/health_and_safety:"),
     ("Platform team", "data_review", P / "8_Field_data_review.py", "Field data review", ":material/fact_check:"),
     ("Platform team", "ai_ops", P / "4_AI_operations.py", "Cost and scale", ":material/payments:"),
