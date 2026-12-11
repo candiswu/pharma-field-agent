@@ -1,0 +1,71 @@
+{
+  "run_id": "H070-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H070",
+  "decision_at": "2026-01-30T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep conducted a virtual visit and presented the approved visual aid on the adjuvant indication; no questions, requests or follow-up items are recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H070-N01",
+            "excerpt": "Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a completed on-label presentation with no request, question or logistics issue raised. Nothing further is needed from this note.",
+        "evidence": [
+          {
+            "record_id": "H070-N01",
+            "excerpt": "Virtual visit with Dr. Fairbanks."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep conducted a virtual visit and presented the approved visual aid on the adjuvant indication; no questions, requests or follow-up items are recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-N01\",\"excerpt\":\"Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records a completed on-label presentation with no request, question or logistics issue raised. Nothing further is needed from this note.\",\"evidence\":[{\"record_id\":\"H070-N01\",\"excerpt\":\"Virtual visit with Dr. Fairbanks.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5082,
+    "output_tokens": 332,
+    "reported_cost_usd": 0.013362800000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.107,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.104
+}

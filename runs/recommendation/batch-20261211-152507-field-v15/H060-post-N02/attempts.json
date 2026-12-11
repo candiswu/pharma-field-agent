@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Delacroix asked about longer-term results from NATALEE and agreed to have her question sent to medical information.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"she was fine with that\"}]},{\"summary\":\"The rep offered to send the question to medical information; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Offered to send her question to medical information\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited scientific question about longer-term NATALEE results and accepted a medical information response; the rep's offer is not yet a documented submission.\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"Offered to send her question to medical information and she was fine with that.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5238,
+      "output_tokens": 513,
+      "reported_cost_usd": 0.0301436,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.984243125014473
+  }
+]

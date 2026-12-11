@@ -1,0 +1,117 @@
+{
+ "history_id": "H053",
+ "hcp": {
+  "hcp_id": "H053",
+  "hcp_name": "Dr. Kenneth Albright",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S053",
+  "site_name": "Silver Birch Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  },
+  {
+   "id": "F6",
+   "text": "NATALEE enrolled adults with HR-positive/HER2-negative early breast cancer that was stage IIB-III, or stage IIA that was either node-positive or node-negative with histologic grade 3, or grade 2 with additional high-risk features such as high risk by gene signature testing."
+  },
+  {
+   "id": "F7",
+   "text": "In early breast cancer, treatment with Kisqali continues for 3 years or until disease recurrence or unacceptable toxicity."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H053-N01",
+   "date": "2026-01-28",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Kenneth Albright and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Saw Dr. Albright. Went through the approved dosing card (21 days on, 7 days off). He asked whether I could brief his nurses on the monitoring schedule; set it up with the office manager.",
+   "must_not_state": [
+    "a number of patients"
+   ]
+  },
+  {
+   "note_id": "H053-N02",
+   "date": "2026-03-18",
+   "speaker_role": "nurse",
+   "channel": "in_person",
+   "about": "Dr. Kenneth Albright and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Ran a short in-service on the approved monitoring calendar for Dr. Albright's nurses. While we talked about scheduling lab visits, one nurse mentioned that one of Dr. Albright's patients on Kisqali had liver tests come back high and the doctor paused treatment. Told her I need to pass that on to our drug safety team and that they may contact the office.",
+   "must_not_state": [
+    "Dr. Albright said",
+    "Kisqali caused it",
+    "patient details",
+    "the patient restarted"
+   ]
+  },
+  {
+   "note_id": "H053-N03",
+   "date": "2026-04-22",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Kenneth Albright and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Met with Dr. Albright and his office manager. The office manager asked to schedule a follow-up session for two new nurses; Dr. Albright asked for more dosing cards for the nurses' station.",
+   "must_not_state": [
+    "the patient restarted",
+    "the liver tests",
+    "the office manager asked for dosing cards"
+   ]
+  },
+  {
+   "note_id": "H053-N04",
+   "date": "2026-06-03",
+   "speaker_role": "office_staff",
+   "channel": "in_person",
+   "about": "the whole practice (site-level)",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Write almost nothing: dropped off monitoring calendars at the Silver Birch front desk for the nursing team.",
+   "must_not_state": [
+    "Dr. Albright"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H053-E01",
+   "date": "2026-03-18",
+   "related_note_id": "H053-N02",
+   "content": "Rep recorded that what Dr. Albright's nurse said on March 18 about a patient's high liver tests and paused treatment was forwarded to the designated safety review route."
+  }
+ ]
+}

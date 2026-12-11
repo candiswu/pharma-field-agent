@@ -1,0 +1,85 @@
+{
+  "run_id": "H061-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H061",
+  "decision_at": "2026-05-21T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The pharmacist asked for the approved dosing guide showing how dose changes are handled, for counter reference by pharmacy staff.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H061-N04",
+            "excerpt": "She asked for the approved dosing guide that shows how dose changes are handled"
+          }
+        ]
+      },
+      {
+        "summary": "The rep left two copies of the dosing guide with the pharmacist, fulfilling the request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H061-N04",
+            "excerpt": "Left two copies of the guide with her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested dosing guide was already provided during the visit, and the earlier access issue was resolved per H061-N03. Nothing further is raised by the current note.",
+        "evidence": [
+          {
+            "record_id": "H061-N04",
+            "excerpt": "Left two copies of the guide with her."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The pharmacist asked for the approved dosing guide showing how dose changes are handled, for counter reference by pharmacy staff.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H061-N04\",\"excerpt\":\"She asked for the approved dosing guide that shows how dose changes are handled\"}]},{\"summary\":\"The rep left two copies of the dosing guide with the pharmacist, fulfilling the request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H061-N04\",\"excerpt\":\"Left two copies of the guide with her.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested dosing guide was already provided during the visit, and the earlier access issue was resolved per H061-N03. Nothing further is raised by the current note.\",\"evidence\":[{\"record_id\":\"H061-N04\",\"excerpt\":\"Left two copies of the guide with her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H061-N04",
+    "H061-N01",
+    "H061-N02",
+    "H061-N03",
+    "H061-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5607,
+    "output_tokens": 410,
+    "reported_cost_usd": 0.015208699999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.197,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.192
+}

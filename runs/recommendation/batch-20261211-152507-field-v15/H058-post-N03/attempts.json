@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called the coordinator to check whether the access contact had reached her, following up on the introduction submitted 2026-02-25.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H058-N03\",\"excerpt\":\"Called Dr. Whitcombe's coordinator to see whether the access contact had reached her.\"},{\"record_id\":\"H058-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the prior authorization denial\"}]},{\"summary\":\"The coordinator confirmed that the access contact and the office have spoken, so the contact has been made.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H058-N03\",\"excerpt\":\"Coordinator said they had talked.\"}]},{\"summary\":\"The coordinator reported that Dr. Whitcombe did a peer-to-peer with the insurer, the denial stood, and the office has sent a written appeal with additional documentation; the appeal's outcome is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H058-N03\",\"excerpt\":\"Dr. Whitcombe did a peer-to-peer with the insurer and the denial stood, so the office has sent a written appeal with the additional documentation.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support is already underway: the access contact has reached the coordinator, and the office has submitted its own appeal. The note raises no new request, and this does not mean the appeal is resolved.\",\"evidence\":[{\"record_id\":\"H058-N03\",\"excerpt\":\"Coordinator said they had talked.\"},{\"record_id\":\"H058-N03\",\"excerpt\":\"the office has sent a written appeal with the additional documentation\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5524,
+      "output_tokens": 876,
+      "reported_cost_usd": 0.03971310000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.590069958998356
+  }
+]

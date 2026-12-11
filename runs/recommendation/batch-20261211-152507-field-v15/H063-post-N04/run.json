@@ -1,0 +1,92 @@
+{
+  "run_id": "H063-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H063",
+  "decision_at": "2026-06-22T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep brought monitoring calendars for the nurses, fulfilling the nurse's earlier request for more copies.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H063-N04",
+            "excerpt": "Brought calendars for the nurses."
+          },
+          {
+            "record_id": "H063-N03",
+            "excerpt": "asked for more copies"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Banerjee asked where the label covers the side effects seen in the trial, and the rep showed her the adverse reactions and warnings and precautions sections of the PI.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H063-N04",
+            "excerpt": "Dr. Banerjee asked where the label covers the side effects seen in the trial."
+          },
+          {
+            "record_id": "H063-N04",
+            "excerpt": "Showed her the adverse reactions section and the warnings and precautions section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The calendars were delivered and the label question was answered on-label by pointing to the PI, with nothing more requested. This does not mean every open item for this HCP is resolved.",
+        "evidence": [
+          {
+            "record_id": "H063-N04",
+            "excerpt": "Showed her the adverse reactions section and the warnings and precautions section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep brought monitoring calendars for the nurses, fulfilling the nurse's earlier request for more copies.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H063-N04\",\"excerpt\":\"Brought calendars for the nurses.\"},{\"record_id\":\"H063-N03\",\"excerpt\":\"asked for more copies\"}]},{\"summary\":\"Dr. Banerjee asked where the label covers the side effects seen in the trial, and the rep showed her the adverse reactions and warnings and precautions sections of the PI.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H063-N04\",\"excerpt\":\"Dr. Banerjee asked where the label covers the side effects seen in the trial.\"},{\"record_id\":\"H063-N04\",\"excerpt\":\"Showed her the adverse reactions section and the warnings and precautions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The calendars were delivered and the label question was answered on-label by pointing to the PI, with nothing more requested. This does not mean every open item for this HCP is resolved.\",\"evidence\":[{\"record_id\":\"H063-N04\",\"excerpt\":\"Showed her the adverse reactions section and the warnings and precautions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N04",
+    "H063-N01",
+    "H063-N02",
+    "H063-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5525,
+    "output_tokens": 524,
+    "reported_cost_usd": 0.032733000000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.167,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.163
+}

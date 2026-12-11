@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the dosing card (21 days on, 7 days off, with an aromatase inhibitor) with Dr. Torvik.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"Took her through the dosing card: Kisqali 21 days on, 7 days off, alongside an aromatase inhibitor.\"}]},{\"summary\":\"Dr. Torvik is concerned about the early liver function monitoring workload because her staff is already stretched thin.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"She said the liver function monitoring early in treatment worries her because her staff is already stretched thin.\"}]},{\"summary\":\"The rep showed where the monitoring calendar marks liver test visits and pointed to the hepatobiliary toxicity warning in the PI.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"Showed her where the monitoring calendar marks the liver test visits, and pointed her to the hepatobiliary toxicity warning in the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"recipient\":null,\"timing\":null,\"rationale\":\"Dr. Torvik raised a staff-workload concern about the label's liver monitoring visits. No specific material was requested, so the rep could ask at the next visit whether approved practical monitoring-workflow material or a staff session (via the prototype clinical educator pathway) would help.\",\"evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"her staff is already stretched thin\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5172,
+      "output_tokens": 1073,
+      "reported_cost_usd": 0.0283378,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.823690958000952
+  }
+]

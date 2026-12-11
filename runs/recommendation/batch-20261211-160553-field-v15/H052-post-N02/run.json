@@ -1,0 +1,101 @@
+{
+  "run_id": "H052-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H052",
+  "decision_at": "2026-04-07T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Solberg said the medical information letter came through, which indicates the February request (H052-E01) was addressed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H052-N02",
+            "excerpt": "She mentioned the medical information letter came through."
+          },
+          {
+            "record_id": "H052-E01",
+            "excerpt": "Submitted a medical information request for Dr. Solberg's question"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Solberg asked for patient brochures.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H052-N02",
+            "excerpt": "Asked for patient brochures"
+          }
+        ]
+      },
+      {
+        "summary": "The rep left a handful of patient brochures with Dr. Solberg, so the request is recorded as fulfilled.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H052-N02",
+            "excerpt": "left a handful with her"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The brochure request was fulfilled during the visit, and the medical information letter was reported as received. The current note raises no open request.",
+        "evidence": [
+          {
+            "record_id": "H052-N02",
+            "excerpt": "Asked for patient brochures, left a handful with her."
+          },
+          {
+            "record_id": "H052-N02",
+            "excerpt": "the medical information letter came through"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Solberg said the medical information letter came through, which indicates the February request (H052-E01) was addressed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"She mentioned the medical information letter came through.\"},{\"record_id\":\"H052-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Solberg's question\"}]},{\"summary\":\"Dr. Solberg asked for patient brochures.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"Asked for patient brochures\"}]},{\"summary\":\"The rep left a handful of patient brochures with Dr. Solberg, so the request is recorded as fulfilled.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"left a handful with her\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The brochure request was fulfilled during the visit, and the medical information letter was reported as received. The current note raises no open request.\",\"evidence\":[{\"record_id\":\"H052-N02\",\"excerpt\":\"Asked for patient brochures, left a handful with her.\"},{\"record_id\":\"H052-N02\",\"excerpt\":\"the medical information letter came through\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H052-N02",
+    "H052-N01",
+    "H052-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5330,
+    "output_tokens": 640,
+    "reported_cost_usd": 0.0197289,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.999,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.994
+}

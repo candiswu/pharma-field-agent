@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chu said prior authorizations for oral cancer drugs are delaying his patients' treatment starts.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"prior authorizations for oral cancer drugs are holding up his patients' starts\"}]},{\"summary\":\"Dr. Chu asked that the access contact call his authorization staff directly.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"}]},{\"summary\":\"The rep held a scheduled virtual visit, shared the approved NATALEE summary piece, and offered to connect the office with the access contact; no submission is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"Offered to connect his office with our access contact\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Chu's authorization staff\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Dr. Chu named prior authorization delays and asked that the access contact call his authorization staff directly. The rep's offer is only documented as an offer, so no request has been submitted yet.\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"prior authorizations for oral cancer drugs are holding up his patients' starts\"},{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5322,
+      "output_tokens": 613,
+      "reported_cost_usd": 0.019164699999999996,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.643517333024647
+  }
+]

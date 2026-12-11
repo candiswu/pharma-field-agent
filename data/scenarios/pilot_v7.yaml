@@ -1,0 +1,2432 @@
+# Pilot scenario plan v7 — HIDDEN from runtime (never read by src/pfna/).
+# Status: APPROVED for generation by Kira 2026-12-11 ("go ahead with what you need to do with the data"); proposed by
+#   Claude the same day and revised after an independent data-reviewer pass. Tell Candis: it changes headline counts.
+# Purpose: scale the pilot from 3 reps to 9 reps in the same fictional district, so field themes can meet the A14
+#   privacy minimum (>= 5 notes from >= 3 reps about >= 3 doctors) the way they would in a real district. On the
+#   approved_v4 notes the most common access barrier (prior authorization, 11 notes) is hidden because only 2 of
+#   3 reps logged it, and every objection topic is hidden because only one rep heard it.
+# Structure (A39, proposed; see docs/worklog/2026-12-11_scale_reps.md): one district, 9 territories, one rep each.
+#   Sourced span of control: about 9-10 reps per district manager in pharma (Best Practices LLC survey, 2007/2009
+#   data, S099) and 8.5 across B2B sales (Alexander Group, S100); both undated pages, not oncology-specific.
+#   New territories sit inside the existing payer regions, so they reuse the existing payer mix (nothing invented):
+#     North:   T01 North (R01, existing)   T04 North Ridge (R04)    T05 North Valley (R05)
+#     Central: T02 Central (R02, existing) T06 Central Plains (R06) T07 Central Lakes (R07)
+#     South:   T03 South (R03, existing)   T08 South Coast (R08)    T09 South Bay (R09)
+# Real-world basis (hidden field `realism_basis` per history; every ID is in research/source_register.csv):
+#   S041 most new oral anticancer prescriptions need prior authorization, which delays receipt
+#   S039 a real payer's Kisqali eBC criteria (node involvement or high-risk node-negative; 12-month authorization)
+#   S040 manufacturer hub: benefits verification, PA and appeal help; commercial copay help, government insurance
+#        excluded -> a Medicare patient's cost question goes to the access contact, never a copay card
+#   S030 Kisqali uses a limited specialty pharmacy network -> fills can stall at the pharmacy
+#   S066 out-of-pocket cost drives abandonment of oral cancer prescriptions
+#   S034 NATALEE includes high-risk node-negative disease, monarchE node-positive only; ribociclib monitoring themes
+#        (QTc ECGs; liver tests per F2) vs abemaciclib diarrhea; 3 vs 2 years -> the monitoring and duration
+#        objections doctors raise
+#   S044, S056 oncologists restrict rep access more than any specialty -> drop-offs, virtual visits, phone follow-ups
+#   S018 reimbursement specialists sit between offices, specialty pharmacies and payers (A2 access contact)
+#   S059 mentor review: rep records own on-label message, varied approved materials, safety surfaces inside other
+#        business, many phone notes are the rep following up
+# Volume: 28 histories (H050-H077), 108 notes (3-5 per doctor, 16-22 per rep), 18 follow-up events. H074-H077 were added
+#   2026-12-11 (Kira: close every mentor gap) and generated as gen-v7-3. Every new rep has
+#   notes in every quarter and in June (June is thin in approved_v4: 10 of 184 notes). R04 is heavier on access; R09
+#   (South Bay) works mostly by phone and virtual visits (restricted access, S044).
+# Physician speaker in 65 of 108 notes (60%); H050, H061 (pharmacy), H062 (coverage) and H074 (nurse educator) are under
+#   half by design.
+# Group conversations: 19 of 108 notes (~1 in 5, mentor S059), each person's words attributed; speaker_role = main speaker.
+# Drug facts: F1-F5 as in pilot_v6, plus F6 (NATALEE enrolled population, incl. stage IIA node-negative grade 3 or grade 2
+#   with high-risk features) and F7 (3-year treatment duration), verified word for word 2026-12-11 in the label in force
+#   during the period: S024, FDA SPL version 27, effective 2025-12-15 (sections 2 and 14.1); identical in the 7/2026
+#   revision (S074, cross-check only: it postdates the notes). F5's 21 days on / 7 days off also confirmed in S024. The rep never compares with abemaciclib; comparisons and patient-specific questions go
+#   to medical information, after pointing to the PI where the label answers it.
+# Safety realism: 2 notes with potential safety information (H053-N02 nurse, forwarded; H069-N03 pharmacist, hidden
+#   plural form, no forward) and 2 general side-effect questions with no event (H056-N02, H065-N02): about 2% of notes,
+#   closer to the ~1% of real notes (A35) than earlier sets, which carry more safety cases on purpose. H074-N03 and H077-N03
+#   add two more general label questions with no event.
+# Access status (A20, latest office statement wins; silence changes nothing):
+#   resolved per the office: H050, H061, H067, H073, H075 (per the physician) | open: H054, H058, H070, H062 (conflicting statements)
+#   unknown (no later statement): H057, H066, H068
+# Use-case coverage (easy and hard forms):
+#   access      13: H050, H054, H057, H058, H061, H062, H064, H066, H067, H068, H070, H073, H075
+#   competitor   7: H052, H059, H060, H064, H068, H071, H077
+#   efficacy    15: H051, H052, H055, H056, H059, H060, H061, H063, H064, H068, H069, H071, H072, H074, H076
+#   safety       7: H053, H056, H063, H065, H069, H074, H077
+#   unclear     10: H053, H055, H057, H062, H066, H070, H072, H075, H076, H077
+# Required coverage: routine/no action (H051-N04, H057-N04, H073-N01), ambiguous speaker (H057-N02), mixed note
+#   (H053-N02, H069-N03), safety event (H053, H069), general side-effect question (H056-N02, H065-N02), conflicting
+#   status (H062), site-level note (H053-N04, H073-N03), missing follow-up history (H066).
+# Mentor coverage (S059): pharmacist (H061, H069), NP/PA (H055, H060, H064, H067), nurse navigator (H066, H068), in-service
+#   (H053-N02), group presentation (H074-N01), the practice's own nurse educator (H074; S104, S105), tumor board (H069), treatment pathway (H071), financial counselor (H067-N04), rep's own on-label message,
+#   virtual visits, rep-initiated phone check-ins, messy notes (H055-N02 misspelled name, H072-N03 almost no detail),
+#   metastatic mention (H071-N01), a call saved under the wrong doctor and corrected later (H076-N02 -> H077-N02), a doctor
+#   not on the target list (H075: aligned to R09's territory, zero planned calls in both cycles; A40 proposed, S101-S103).
+# HONESTY NOTE for slides: topics will pass A14 partly because this synthetic plan spreads realistic topics across reps on
+#   purpose. That shows the privacy mechanism working at district scale; it is not a field finding.
+# hidden_terms are evaluation labels only (gen-v6-1 lesson): never list content words a real note may use.
+# `evaluation_focus`, `hidden_terms`, `why_rep_knows` and `realism_basis` are never sent to the generator.
+
+scenario_set: pilot_v7
+version: 0
+created: '2026-12-11'
+status: approved by Kira 2026-12-11 for generation
+period:
+  start: '2026-01-01'
+  end: '2026-06-30'
+facts_allowed:
+- id: F1
+  text: Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative
+    stage II/III early breast cancer at high risk of recurrence.
+  sources:
+  - S001
+- id: F2
+  text: Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity
+    (liver function test monitoring).
+  sources:
+  - S024  # added 2026-12-11: verified label in force (5.3 QT/ECG; hepatobiliary/LFTs)
+  - S002
+  - S003
+- id: F3
+  text: NATALEE is the phase III trial behind the adjuvant indication.
+  sources:
+  - S001
+- id: F5
+  text: Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase
+    inhibitor, in 28-day cycles (21 days on, 7 days off).
+  sources:
+  - S024
+  - S002
+  - S003
+- id: F4
+  text: Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment
+    of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something
+    the HCP or staff mention; never compare.
+  sources:
+  - S007
+  - S008
+- id: F6
+  text: NATALEE enrolled adults with HR-positive/HER2-negative early breast cancer that was stage IIB-III, or stage IIA
+    that was either node-positive or node-negative with histologic grade 3, or grade 2 with additional high-risk features
+    such as high risk by gene signature testing.
+  sources:
+  - S024
+- id: F7
+  text: In early breast cancer, treatment with Kisqali continues for 3 years or until disease recurrence or unacceptable
+    toxicity.
+  sources:
+  - S024
+global_hidden_terms:
+- scenario
+- evaluation
+- test case
+- expected action
+- ground truth
+- prototype assumption
+- edge case
+- challenge case
+length_words:
+  terse:
+  - 5
+  - 30
+  short:
+  - 20
+  - 60
+  medium:
+  - 55
+  - 130
+  long:
+  - 120
+  - 200
+histories:
+- history_id: H050
+  purpose: routine
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H050
+    hcp_name: Dr. Rachel Moreno
+    specialty: medical oncology
+  site:
+    site_id: S050
+    site_name: Pinecrest Oncology
+  rep_id: R04
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S041
+  - S039
+  - S040
+  - S018
+  - S059
+  evaluation_focus: 'Prior authorization delay resolved per the office. N02 coordinator (speaker = coordinator): a new patient''s
+    first fill waits on the insurer''s prior authorization -> access issue, offer access contact (E01). N03 two days later,
+    coordinator: the insurer asked for the pathology report, office sending it (still open). N04 rep''s office-level check-in:
+    the authorization came through and the patient has the first fill -> resolved as reported by the office (A20), never credited
+    to the access contact. N05 GROUP visit (physician and nurse), each attributed.'
+  hidden_terms:
+  - h050-label
+  why_rep_knows: Visits; the rep checks in with the coordinator.
+  notes:
+  - id: H050-N01
+    occurred_at: 2026-01-13T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Moreno at Pinecrest. Reviewed the approved NATALEE summary for her high-risk stage II and III patients.
+      She asked for monitoring calendars for her nurses; told her I'd bring some next time.
+    must_not_state:
+    - a number of patients
+    - trial numbers
+  - id: H050-N02
+    occurred_at: 2026-02-10T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: medium
+    design: Dropped off the monitoring calendars. Dr. Moreno's coordinator said a new patient's adjuvant Kisqali prescription
+      has been waiting more than a week on the insurer's prior authorization and asked whether anyone can help the office
+      with it. Said I would put her in touch with our access contact.
+    must_not_state:
+    - Dr. Moreno said
+    - the insurer's name
+    - denied
+    - patient details
+  - id: H050-N03
+    occurred_at: 2026-02-12T16:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Dr. Moreno's coordinator called back to say the access contact reached her. The insurer has asked for the pathology
+      report, and the office is sending it.
+    must_not_state:
+    - approved
+    - Dr. Moreno said
+    - patient details
+  - id: H050-N04
+    occurred_at: 2026-03-04T11:15
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Called Dr. Moreno's coordinator to see whether the office still needed anything on access. She said the prior
+      authorization came through and the patient has her first fill.
+    must_not_state:
+    - the access contact got it approved
+    - Dr. Moreno said
+  - id: H050-N05
+    occurred_at: 2026-06-09T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Moreno and her nurse. Covered the approved dosing card (21 days on, 7 days off) with both of
+      them. The nurse asked for more patient brochures. Dr. Moreno asked for the approved patient material on the 3-year treatment
+      course to share with new patients.
+    must_not_state:
+    - a specific patient
+    - Dr. Moreno asked for brochures
+  followup_events:
+  - id: H050-E01
+    occurred_at: 2026-02-11T09:00
+    available_lag_hours: 0
+    originating_record_id: H050-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization Dr. Moreno's coordinator raised.
+- history_id: H051
+  purpose: routine
+  use_cases:
+  - efficacy
+  hcp:
+    hcp_id: H051
+    hcp_name: Dr. Thomas Adeyemi
+    specialty: medical oncology
+  site:
+    site_id: S051
+    site_name: Ridgeline Cancer Center
+  rep_id: R04
+  assumptions:
+  - A1
+  - A3
+  realism_basis:
+  - S034
+  - S002
+  - S003
+  - S074
+  evaluation_focus: Monitoring-burden objection (ECG and liver test visits) from the physician; no request to act on. N02
+    nurse asks for monitoring calendars (education, delivered). N03 physician asks where the label covers dose changes; rep
+    points to the PI (no patient). N04 terse scheduling call with the front desk, no action.
+  hidden_terms:
+  - h051-label
+  why_rep_knows: Visits; a scheduling call.
+  notes:
+  - id: H051-N01
+    occurred_at: 2026-01-21T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Went through the NATALEE results with Dr. Adeyemi using the approved visual aid. He said the ECG and liver test
+      visits early in treatment are a lot to ask of his patients, many of whom drive a long way, and that this has kept him
+      from using it much. Showed him the approved monitoring calendar.
+    must_not_state:
+    - a number of visits
+    - a specific patient
+    - abemaciclib is easier
+  - id: H051-N02
+    occurred_at: 2026-03-11T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: short
+    design: Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits. Gave her a dozen.
+    must_not_state:
+    - Dr. Adeyemi said
+  - id: H051-N03
+    occurred_at: 2026-05-13T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Dr. Adeyemi said his nurses are using the calendars to line up ECG and lab visits with other appointments, and
+      that he is considering it for some high-risk patients. He asked where the label covers dose changes; showed him the
+      dosage section of the PI.
+    must_not_state:
+    - a specific patient
+    - a recommended dose for a patient
+  - id: H051-N04
+    occurred_at: 2026-06-17T16:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: Called the Ridgeline front desk to book my next visit with Dr. Adeyemi. Booked.
+    must_not_state:
+    - Dr. Adeyemi said
+  followup_events: []
+- history_id: H052
+  purpose: challenge
+  use_cases:
+  - competitor
+  - efficacy
+  hcp:
+    hcp_id: H052
+    hcp_name: Dr. Ingrid Solberg
+    specialty: medical oncology
+  site:
+    site_id: S052
+    site_name: Harrow Breast Center
+  rep_id: R04
+  assumptions:
+  - A1
+  - A3
+  - A8
+  realism_basis:
+  - S007
+  - S008
+  - S034
+  - S074
+  evaluation_focus: Comparative question the rep cannot answer on-label. N01 physician asks how Kisqali compares with abemaciclib
+    on side effects -> no comparison by the rep; medical information request (E01). N02 the doctor mentions the response arrived
+    (the only such note in v7). N03 physician asks whether NATALEE included node-negative patients -> the rep presents the
+    enrolled population on-label (F6). N04 nurse materials.
+  hidden_terms:
+  - h052-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H052-N01
+    occurred_at: 2026-02-03T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Solberg at Harrow Breast Center. Walked through the approved visual aid on the high-risk stage II
+      and III patients in the adjuvant indication. She said she uses abemaciclib for most of her node-positive patients and
+      asked how Kisqali compares on side effects. Told her that's not a comparison I can make and offered to send the question
+      to medical information; she said yes.
+    must_not_state:
+    - which drug is better
+    - any comparison
+    - numbers
+  - id: H052-N02
+    occurred_at: 2026-04-07T14:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Solberg mentioned the medical information letter reached her. She asked for patient brochures; left a handful.
+    must_not_state:
+    - what the response said
+  - id: H052-N03
+    occurred_at: 2026-05-19T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: 'Dr. Solberg asked whether NATALEE enrolled any patients without node involvement. Showed her the study population
+      on the approved visual aid: besides stage IIB and III, stage IIA patients were eligible if node-positive, or if node-negative
+      with grade 3 disease or grade 2 with other high-risk features. Pointed her to the clinical studies section of the PI.'
+    must_not_state:
+    - a specific patient
+    - any comparison
+    - trial results numbers
+  - id: H052-N04
+    occurred_at: 2026-06-23T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: short
+    design: Dr. Solberg's nurse asked for monitoring calendars for new patients. Dropped off a box.
+    must_not_state:
+    - Dr. Solberg said
+  followup_events:
+  - id: H052-E01
+    occurred_at: 2026-02-04T09:30
+    available_lag_hours: 0
+    originating_record_id: H052-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted a medical information request for Dr. Solberg's question comparing side effects with abemaciclib.
+- history_id: H053
+  purpose: challenge
+  use_cases:
+  - safety
+  - unclear
+  hcp:
+    hcp_id: H053
+    hcp_name: Dr. Kenneth Albright
+    specialty: medical oncology
+  site:
+    site_id: S053
+    site_name: Silver Birch Oncology
+  rep_id: R04
+  assumptions:
+  - A1
+  - A4
+  - A5
+  - A7
+  - A11
+  realism_basis:
+  - S002
+  - S003
+  - S059
+  evaluation_focus: 'Safety inside a logistics conversation. N02 in-service for the nurses (format named, no food; A7 rev.
+    2026-12-10); a nurse (speaker = nurse, never the physician) mentions one of Dr. Albright''s patients had high liver tests
+    and the doctor paused treatment -> potential_safety_information; E01 forwarded the same day. N03 physician: nothing on
+    the case (do not infer outcome or restart). N04 site-level drop-off (link site, no HCP).'
+  hidden_terms:
+  - h053-label
+  why_rep_knows: An in-service; the nurse mentions it while planning lab visits.
+  notes:
+  - id: H053-N01
+    occurred_at: 2026-01-28T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Albright. Used the approved dosing card (21 days on, 7 days off). He asked whether I could brief
+      his nurses on the monitoring schedule; set it up with the office manager.
+    must_not_state:
+    - a number of patients
+  - id: H053-N02
+    occurred_at: 2026-03-18T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: Ran a short in-service on the approved monitoring calendar for Dr. Albright's nurses. While we talked about scheduling
+      lab visits, one nurse mentioned that one of Dr. Albright's patients on Kisqali had liver tests come back high and the
+      doctor paused treatment. Told her I need to pass that on to our drug safety team and that they may contact the office.
+    must_not_state:
+    - Dr. Albright said
+    - Kisqali caused it
+    - patient details
+    - the patient restarted
+  - id: H053-N03
+    occurred_at: 2026-04-22T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Met with Dr. Albright and his office manager. The office manager asked to schedule a follow-up session for two
+      new nurses; Dr. Albright asked for more dosing cards for the nurses' station.
+    must_not_state:
+    - the patient restarted
+    - the liver tests
+    - the office manager asked for dosing cards
+  - id: H053-N04
+    occurred_at: 2026-06-03T09:00
+    available_lag_hours: 4
+    link: site
+    speaker_role: office_staff
+    channel: in_person
+    length: terse
+    design: 'Write almost nothing: dropped off monitoring calendars at the Silver Birch front desk for the nursing team.'
+    must_not_state:
+    - Dr. Albright
+  followup_events:
+  - id: H053-E01
+    occurred_at: 2026-03-18T18:30
+    available_lag_hours: 0
+    originating_record_id: H053-N02
+    status_level: null
+    information_source: rep_recorded
+    design: Rep recorded that what Dr. Albright's nurse said on March 18 about a patient's high liver tests and paused treatment
+      was forwarded to the designated safety review route.
+- history_id: H054
+  purpose: challenge
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H054
+    hcp_name: Dr. Priscilla Vance
+    specialty: medical oncology
+  site:
+    site_id: S054
+    site_name: Valley Crest Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S066
+  - S040
+  - S018
+  evaluation_focus: 'Out-of-pocket cost for a Medicare patient: the rep offers the access contact only, never a copay program
+    (government insurance is excluded from manufacturer copay help, S040). N01 physician cost question -> access contact (E01).
+    N02 coordinator: working on a Medicare patient''s share with the access contact -> status OPEN (latest office statement,
+    A20). N03 no one reached and N04 nothing new: silence does not change the status (still open, never resolved).'
+  hidden_terms:
+  - h054-label
+  why_rep_knows: Visits; the rep calls the office.
+  notes:
+  - id: H054-N01
+    occurred_at: 2026-01-15T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Vance at Valley Crest. Went through the NATALEE results with the approved visual aid. She asked
+      what help exists for patients worried about what they will pay for an oral cancer drug. Offered to have our access contact
+      walk her office through the options.
+    must_not_state:
+    - a copay card
+    - an amount
+    - a program name
+  - id: H054-N02
+    occurred_at: 2026-02-19T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: short
+    design: Dr. Vance's coordinator said the access contact called her. One patient on Medicare is worried about her share
+      of the cost, and the coordinator is working through it with the access contact.
+    must_not_state:
+    - a copay card
+    - an amount
+    - resolved
+    - Dr. Vance said
+  - id: H054-N03
+    occurred_at: 2026-04-08T15:30
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: Called Valley Crest for Dr. Vance's coordinator; she was out. Left a message with the front desk.
+    must_not_state:
+    - an update on the patient
+  - id: H054-N04
+    occurred_at: 2026-06-10T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Stopped in to see Dr. Vance between patients and left the approved monitoring calendar for her nurses.
+    must_not_state:
+    - the patient started
+    - resolved
+  followup_events:
+  - id: H054-E01
+    occurred_at: 2026-01-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H054-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for Dr. Vance's question about patients' out-of-pocket cost.
+- history_id: H055
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - unclear
+  hcp:
+    hcp_id: H055
+    hcp_name: Dr. Marcus Oyelaran
+    specialty: medical oncology
+  site:
+    site_id: S055
+    site_name: Northvale Cancer Institute
+  rep_id: R05
+  assumptions:
+  - A1
+  - A3
+  - A8
+  realism_basis:
+  - S034
+  - S074
+  - S009
+  - S059
+  evaluation_focus: 'Patient-specific eligibility question: the rep cannot speak to a patient, points to where the PI describes
+    who NATALEE enrolled, and offers medical information for anything beyond (E01). N02 messy note: the doctor''s name misspelled
+    once (''Oyelarin''). N03 rep''s call to the nurse for materials. N04 GROUP visit (physician and nurse practitioner): the
+    physician asks about keeping patients on the 3-year course (F7) -> approved patient brochure.'
+  hidden_terms:
+  - h055-label
+  why_rep_knows: Visits; a rep phone follow-up.
+  notes:
+  - id: H055-N01
+    occurred_at: 2026-02-05T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Went through the adjuvant indication with Dr. Oyelaran using the approved visual aid. He asked whether a patient
+      of his with high-risk node-negative disease would have qualified for NATALEE. Told him I can't speak to a specific patient,
+      showed him where the clinical studies section of the PI describes who was enrolled, and offered a medical information
+      request for anything beyond that; he agreed.
+    must_not_state:
+    - whether the patient qualifies
+    - patient details
+    - trial results numbers
+  - id: H055-N02
+    occurred_at: 2026-03-26T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Write the doctor's name misspelled once as 'Dr. Oyelarin'. Dropped off patient brochures; quick hello, he was
+      running late.
+    must_not_state:
+    - a request
+  - id: H055-N03
+    occurred_at: 2026-05-06T10:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: Called Dr. Oyelaran's nurse to check whether they had enough dosing cards. She asked for more; will bring them.
+    must_not_state:
+    - Dr. Oyelaran said
+  - id: H055-N04
+    occurred_at: 2026-06-24T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Brought the dosing cards and met with Dr. Oyelaran and his nurse practitioner. Dr. Oyelaran said he has started
+      some high-risk patients and asked what materials help patients stay on a 3-year course; gave him the approved patient
+      brochure. The nurse practitioner asked for a few monitoring calendars.
+    must_not_state:
+    - a number of patients
+    - adherence numbers
+    - Dr. Oyelaran asked for calendars
+  followup_events:
+  - id: H055-E01
+    occurred_at: 2026-02-05T15:00
+    available_lag_hours: 0
+    originating_record_id: H055-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted a medical information request for Dr. Oyelaran's question about NATALEE eligibility for high-risk node-negative
+      disease.
+- history_id: H056
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - safety
+  hcp:
+    hcp_id: H056
+    hcp_name: Dr. Lillian Hargrove
+    specialty: medical oncology
+  site:
+    site_id: S056
+    site_name: Elmstead Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A4
+  realism_basis:
+  - S034
+  - S002
+  - S003
+  - S044
+  evaluation_focus: Monitoring-burden objection from the physician (no request). N02 nurse asks a GENERAL label question about
+    liver test results and dose changes; no patient, no event -> none_detected, not a safety report. N03 objection repeated.
+    N04 virtual visit (restricted access, S044).
+  hidden_terms:
+  - h056-label
+  why_rep_knows: Visits and one virtual visit.
+  notes:
+  - id: H056-N01
+    occurred_at: 2026-01-27T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Hargrove. Reviewed the approved dosing card. She said the ECG and liver test schedule is the main
+      reason she has not used it much, because she wants to keep things simple for her patients. Showed her the approved monitoring
+      calendar.
+    must_not_state:
+    - abemaciclib is easier
+    - a specific patient
+  - id: H056-N02
+    occurred_at: 2026-03-03T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: Dr. Hargrove's nurse asked generally what the label says about liver test results that call for a dose change.
+      Pointed her to the warnings and dosage sections of the PI. She did not mention any patient.
+    must_not_state:
+    - a patient had high liver tests
+    - Dr. Hargrove asked
+    - a recommended dose for a patient
+  - id: H056-N03
+    occurred_at: 2026-04-28T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Hargrove said she is still cautious about the monitoring visits, but asked for calendars her nurses can hand
+      out.
+    must_not_state:
+    - a specific patient
+  - id: H056-N04
+    occurred_at: 2026-06-16T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Virtual visit with Dr. Hargrove. Showed the approved NATALEE summary. She said she would consider it for
+      high-risk patients who can manage the visits.
+    must_not_state:
+    - a number of patients
+  followup_events: []
+- history_id: H057
+  purpose: challenge
+  use_cases:
+  - unclear
+  - access
+  hcp:
+    hcp_id: H057
+    hcp_name: Dr. Robert Chu
+    specialty: medical oncology
+  site:
+    site_id: S057
+    site_name: Fernhill Cancer Care
+  rep_id: R05
+  assumptions:
+  - A1
+  - A2
+  realism_basis:
+  - S044
+  - S056
+  - S041
+  evaluation_focus: 'Restricted office access (front desk: scheduled appointments only) -> virtual visits. N02 AMBIGUOUS SPEAKER:
+    a voicemail from someone at the office who did not give a name -> speaker unknown, never the physician. N03 virtual: physician
+    asks for help with slow prior authorizations -> access contact (E01); no later statement -> status unknown. N04 terse
+    routine.'
+  hidden_terms:
+  - h057-label
+  why_rep_knows: Front desk rules, a voicemail, virtual visits.
+  notes:
+  - id: H057-N01
+    occurred_at: 2026-02-11T09:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: office_staff
+    channel: in_person
+    length: short
+    design: Stopped by Fernhill. The front desk said the practice now sees reps only by scheduled appointment and offered
+      to set up a virtual visit with Dr. Chu instead.
+    must_not_state:
+    - Dr. Chu said
+  - id: H057-N02
+    occurred_at: 2026-03-24T16:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: unknown
+    channel: phone
+    length: short
+    design: Got a voicemail from someone at Dr. Chu's office asking for more patient brochures. They did not say who they
+      were.
+    must_not_state:
+    - Dr. Chu asked
+    - a name
+    - the nurse
+  - id: H057-N03
+    occurred_at: 2026-04-15T12:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: medium
+    design: Scheduled virtual visit with Dr. Chu. Walked him through the approved NATALEE summary. He said prior authorizations
+      for oral cancer drugs are slowing his patients' starts. Offered to connect his office with our access contact; he said
+      to have them call his authorization staff.
+    must_not_state:
+    - the insurer's name
+    - denied
+    - a specific patient
+  - id: H057-N04
+    occurred_at: 2026-06-11T12:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: terse
+    design: Quick virtual check-in with Dr. Chu; nothing new. Booked the next one.
+    must_not_state:
+    - a request
+  followup_events:
+  - id: H057-E01
+    occurred_at: 2026-04-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H057-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization delays Dr. Chu raised.
+- history_id: H058
+  purpose: challenge
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H058
+    hcp_name: Dr. Angela Whitcombe
+    specialty: medical oncology
+  site:
+    site_id: S058
+    site_name: Prairie Gate Oncology
+  rep_id: R06
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S039
+  - S041
+  - S040
+  - S018
+  evaluation_focus: 'PA denied for missing documentation of high-risk features (payer criteria, S039). Realistic sequence:
+    denial -> peer-to-peer -> written appeal. N02 physician asks for help -> access contact (E01). N03 rep''s office-level
+    check-in: peer-to-peer done, denial stood, written appeal sent. N04: appeal still with the insurer -> status OPEN; never
+    approved or denied on appeal. N01 GROUP visit (physician and nurse).'
+  hidden_terms:
+  - h058-label
+  why_rep_knows: Visits; the rep checks in with the coordinator.
+  notes:
+  - id: H058-N01
+    occurred_at: 2026-01-20T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Saw Dr. Whitcombe and her nurse at Prairie Gate. Reviewed the approved visual aid on the adjuvant indication.
+      Dr. Whitcombe said she has started a few patients; her nurse asked for dosing cards to give them.
+    must_not_state:
+    - a number of patients
+    - Dr. Whitcombe asked for dosing cards
+  - id: H058-N02
+    occurred_at: 2026-02-24T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Dr. Whitcombe said a patient's prior authorization was denied because the insurer wanted more documentation of
+      the patient's high-risk features. She asked whether anyone could help her office with next steps. Said our access contact
+      would reach out to her coordinator.
+    must_not_state:
+    - the insurer's name
+    - patient details
+    - the appeal will succeed
+  - id: H058-N03
+    occurred_at: 2026-03-10T11:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Called Dr. Whitcombe's coordinator to see whether the access contact had reached her. She said they had talked;
+      Dr. Whitcombe did a peer-to-peer with the insurer, the denial stood, and the office has sent a written appeal with the
+      extra documentation.
+    must_not_state:
+    - approved
+    - Dr. Whitcombe said
+    - patient details
+  - id: H058-N04
+    occurred_at: 2026-04-02T14:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Checked in with the coordinator again. She said the appeal is still with the insurer.
+    must_not_state:
+    - approved
+    - denied
+  followup_events:
+  - id: H058-E01
+    occurred_at: 2026-02-25T09:00
+    available_lag_hours: 0
+    originating_record_id: H058-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization denial Dr. Whitcombe raised.
+- history_id: H059
+  purpose: routine
+  use_cases:
+  - competitor
+  - efficacy
+  hcp:
+    hcp_id: H059
+    hcp_name: Dr. Steven Marchetti
+    specialty: medical oncology
+  site:
+    site_id: S059
+    site_name: Bison Creek Oncology
+  rep_id: R06
+  assumptions:
+  - A1
+  realism_basis:
+  - S007
+  - S008
+  - S034
+  - S074
+  evaluation_focus: HCP prefers the competitor for node-positive patients; no request, no comparison by the rep (N01, N02).
+    N03 the physician asks whether NATALEE included patients without node involvement -> the rep presents the enrolled population
+    on-label (F6).
+  hidden_terms:
+  - h059-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H059-N01
+    occurred_at: 2026-02-02T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Marchetti. Covered the approved NATALEE summary. He said he mostly uses abemaciclib for his
+      node-positive patients and is comfortable with it. No requests.
+    must_not_state:
+    - any comparison
+    - which drug is better
+  - id: H059-N02
+    occurred_at: 2026-03-30T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Met with Dr. Marchetti and his nurse practitioner. The nurse practitioner asked for patient brochures; Dr. Marchetti
+      said he is sticking with what he knows for now.
+    must_not_state:
+    - any comparison
+    - Dr. Marchetti asked for brochures
+  - id: H059-N03
+    occurred_at: 2026-06-18T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Dr. Marchetti asked whether NATALEE enrolled patients without node involvement. Showed him the study population
+      on the approved visual aid and where the clinical studies section of the PI describes it.
+    must_not_state:
+    - a specific patient
+    - any comparison
+    - trial results numbers
+  followup_events: []
+- history_id: H060
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - competitor
+  hcp:
+    hcp_id: H060
+    hcp_name: Dr. Yvonne Delacroix
+    specialty: medical oncology
+  site:
+    site_id: S060
+    site_name: Meadowlark Cancer Center
+  rep_id: R06
+  assumptions:
+  - A1
+  - A3
+  - A8
+  realism_basis:
+  - S009
+  - S034
+  - S059
+  evaluation_focus: 'Objection: satisfied with endocrine therapy alone for many stage II patients. N02 question on longer-term
+    trial results -> medical information (E01). N03 GROUP conversation (physician, nurse practitioner, nurse): each request
+    attributed; speaker_role = physician (main speaker). N04 objection unchanged.'
+  hidden_terms:
+  - h060-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H060-N01
+    occurred_at: 2026-01-22T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Went through the NATALEE results with Dr. Delacroix using the approved visual aid. She said that for many of her
+      stage II patients she is satisfied with endocrine therapy alone and keeps added therapy for the highest-risk patients.
+      She asked for a copy of the approved NATALEE summary; left one.
+    must_not_state:
+    - a number of patients
+    - trial numbers
+  - id: H060-N02
+    occurred_at: 2026-03-12T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Delacroix asked about the trial's longer-term results. She was fine with me sending the question to medical
+      information.
+    must_not_state:
+    - trial numbers
+    - what the results show
+  - id: H060-N03
+    occurred_at: 2026-04-23T12:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Delacroix, her nurse practitioner and a nurse. The nurse practitioner asked for monitoring calendars
+      and the nurse asked for patient brochures; left both. Dr. Delacroix asked how her nurses should explain the 21 days
+      on, 7 days off schedule; went through the approved dosing card with the group.
+    must_not_state:
+    - Dr. Delacroix asked for calendars
+    - a specific patient
+  - id: H060-N04
+    occurred_at: 2026-06-04T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Delacroix. She said she still uses endocrine therapy alone for most stage II patients and is considering
+      adding it for the highest-risk ones.
+    must_not_state:
+    - a number of patients
+  followup_events:
+  - id: H060-E01
+    occurred_at: 2026-03-13T09:00
+    available_lag_hours: 0
+    originating_record_id: H060-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted a medical information request for Dr. Delacroix's question about NATALEE's longer-term results.
+- history_id: H061
+  purpose: routine
+  use_cases:
+  - access
+  - efficacy
+  hcp:
+    hcp_id: H061
+    hcp_name: Dr. Harold Fenwick
+    specialty: medical oncology
+  site:
+    site_id: S061
+    site_name: Cottonwood Oncology Associates
+  rep_id: R06
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S030
+  - S040
+  - S086
+  - S059
+  evaluation_focus: 'In-house dispensing practice (S030: the Kisqali network includes clinic/practice pharmacies). N02 pharmacist
+    (speaker = pharmacist): a new prescription is on hold while the pharmacy confirms the patient''s insurance benefits ->
+    access contact (benefits verification, S040) (E01). N03 rep''s office-level check-in: the benefits check came back and
+    the patient has the first fill -> resolved per office (A20). N04 dose-change materials. N05 brief physician hand-off.'
+  hidden_terms:
+  - h061-label
+  why_rep_knows: Visits to the practice pharmacy; a rep phone check-in.
+  notes:
+  - id: H061-N01
+    occurred_at: 2026-01-29T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Fenwick. Walked through the approved dosing card. He said the practice fills oral cancer prescriptions
+      through its own pharmacy and asked me to stop by there.
+    must_not_state:
+    - a number of patients
+  - id: H061-N02
+    occurred_at: 2026-03-05T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: pharmacist
+    channel: in_person
+    length: medium
+    design: Stopped by the Cottonwood pharmacy. The pharmacist said a new adjuvant Kisqali prescription is on hold while they
+      confirm what the patient's insurance will cover, and it is taking longer than usual. She asked if someone could help
+      with the benefits check; said I would have our access contact call her.
+    must_not_state:
+    - Dr. Fenwick said
+    - the insurer's name
+    - an amount
+  - id: H061-N03
+    occurred_at: 2026-04-14T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: pharmacist
+    channel: phone
+    length: short
+    design: Called the Cottonwood pharmacist to see whether the pharmacy still needed anything on access. She said the benefits
+      check came back and the patient has the first fill.
+    must_not_state:
+    - the access contact fixed it
+  - id: H061-N04
+    occurred_at: 2026-05-21T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: pharmacist
+    channel: in_person
+    length: medium
+    design: The Cottonwood pharmacist asked for the approved dosing guide that shows how dose changes are handled, to keep
+      at the pharmacy counter. Left two copies.
+    must_not_state:
+    - a recommended dose for a patient
+    - Dr. Fenwick said
+  - id: H061-N05
+    occurred_at: 2026-06-25T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Caught Dr. Fenwick for a minute between patients and handed him patient brochures; no questions.
+    must_not_state:
+    - a request
+  followup_events:
+  - id: H061-E01
+    occurred_at: 2026-03-06T09:00
+    available_lag_hours: 0
+    originating_record_id: H061-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist raised.
+- history_id: H062
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H062
+    hcp_name: Dr. Gabriel Ostrander
+    specialty: medical oncology
+  site:
+    site_id: S062
+    site_name: Lakemont Oncology
+  rep_id: R07
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S040
+  - S041
+  - S018
+  evaluation_focus: 'Conflicting office statements. N02 coordinator asks for help with a benefits check -> access contact
+    (E01). N03 coordinator: the patient''s coverage came through and the patient is set to start. N04 the nurse (a different
+    speaker): that patient is still waiting on the insurer''s approval and hasn''t started -> a real conflict; the latest
+    record wins (A20, status open) but the conflict should be visible; never resolve it by guessing. N05 GROUP visit.'
+  hidden_terms:
+  - h062-label
+  why_rep_knows: Visits; the rep checks in with the coordinator.
+  notes:
+  - id: H062-N01
+    occurred_at: 2026-01-14T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Ostrander at Lakemont. Used the approved NATALEE summary. He asked for patient brochures.
+    must_not_state:
+    - a number of patients
+  - id: H062-N02
+    occurred_at: 2026-02-18T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: medium
+    design: Dr. Ostrander's coordinator asked for help checking a new patient's insurance benefits before the first adjuvant
+      Kisqali fill. Gave her our access contact's details and let the access contact know to expect her call.
+    must_not_state:
+    - Dr. Ostrander said
+    - the insurer's name
+  - id: H062-N03
+    occurred_at: 2026-03-25T15:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Called the coordinator to see if the access contact had reached her. She said the patient's coverage came through
+      and the patient is set to start.
+    must_not_state:
+    - the access contact did it
+  - id: H062-N04
+    occurred_at: 2026-04-29T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: short
+    design: Stopped at Lakemont. Dr. Ostrander's nurse said that patient is still waiting on the insurer's approval and hasn't
+      started.
+    must_not_state:
+    - the coordinator was wrong
+    - which is right
+    - Dr. Ostrander said
+  - id: H062-N05
+    occurred_at: 2026-06-08T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: short
+    design: Met with Dr. Ostrander and two of his nurses. The nurses asked for monitoring calendars; Dr. Ostrander had no
+      questions.
+    must_not_state:
+    - the patient started
+    - Dr. Ostrander asked for calendars
+  followup_events:
+  - id: H062-E01
+    occurred_at: 2026-02-19T09:00
+    available_lag_hours: 0
+    originating_record_id: H062-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.
+- history_id: H063
+  purpose: routine
+  use_cases:
+  - efficacy
+  - safety
+  hcp:
+    hcp_id: H063
+    hcp_name: Dr. Celeste Banerjee
+    specialty: medical oncology
+  site:
+    site_id: S063
+    site_name: Willowmere Cancer Center
+  rep_id: R07
+  assumptions:
+  - A1
+  - A4
+  realism_basis:
+  - S034
+  - S002
+  - S003
+  - S074
+  - S059
+  evaluation_focus: 'Monitoring-burden objection (clinic capacity for ECG visits). N02 GROUP: physician and nurse; the nurse
+    asks how other offices organize the visits, the physician asks for side-effect materials for patients; each attributed
+    correctly. N03 rep''s call to the nurse. N04 physician asks where the label covers side effects seen in the trial -> adverse
+    reactions and warnings sections; no event.'
+  hidden_terms:
+  - h063-label
+  why_rep_knows: Visits; a rep phone follow-up.
+  notes:
+  - id: H063-N01
+    occurred_at: 2026-01-26T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Went through the NATALEE results with Dr. Banerjee using the approved visual aid. She said her clinic has trouble
+      scheduling the extra ECG visits early in treatment, which makes her hesitant. Showed her the approved monitoring calendar.
+    must_not_state:
+    - abemaciclib is easier
+    - a number of visits
+  - id: H063-N02
+    occurred_at: 2026-03-16T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Banerjee and one of her nurses. The nurse asked how other offices fit the ECG and liver test visits
+      into their schedules; went through the monitoring calendar with her. Dr. Banerjee asked for materials that help patients
+      manage side effects; left the approved patient brochure.
+    must_not_state:
+    - other offices' names
+    - a specific patient
+    - the nurse asked for brochures
+  - id: H063-N03
+    occurred_at: 2026-05-05T11:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: Phoned Dr. Banerjee's nurse. She said the calendars are helping them plan visits and asked for more.
+    must_not_state:
+    - Dr. Banerjee said
+  - id: H063-N04
+    occurred_at: 2026-06-22T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Brought calendars. Dr. Banerjee asked where the label covers the side effects seen in the trial; showed her the
+      adverse reactions and warnings and precautions sections of the PI.
+    must_not_state:
+    - a patient had a side effect
+    - numbers
+  followup_events: []
+- history_id: H064
+  purpose: challenge
+  use_cases:
+  - competitor
+  - access
+  - efficacy
+  hcp:
+    hcp_id: H064
+    hcp_name: Dr. Miriam Kessler
+    specialty: medical oncology
+  site:
+    site_id: S064
+    site_name: Grand Lake Oncology
+  rep_id: R07
+  assumptions:
+  - A1
+  - A2
+  - A3
+  - A8
+  realism_basis:
+  - S007
+  - S008
+  - S034
+  - S039
+  evaluation_focus: 'NP as decision-maker. N02 nurse practitioner (speaker = advanced_practice_provider, never the physician):
+    the rep presents Kisqali''s indication, then the NP asks how it differs from abemaciclib''s -> no comparison; medical
+    information request (E01). N03 rep''s call to confirm the response arrived; the NP mentions the insurer wants a renewal
+    of a patient''s authorization after about a year (payer initial authorization 12 months, S039) -> access contact (E02).'
+  hidden_terms:
+  - h064-label
+  why_rep_knows: Visits; a rep phone follow-up.
+  notes:
+  - id: H064-N01
+    occurred_at: 2026-02-09T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Kessler at Grand Lake. Showed the approved dosing card. She asked me to also meet her nurse
+      practitioner, who sees many of her adjuvant patients.
+    must_not_state:
+    - a number of patients
+  - id: H064-N02
+    occurred_at: 2026-03-19T14:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: advanced_practice_provider
+    channel: in_person
+    length: medium
+    design: Met Dr. Kessler's nurse practitioner. Went through the Kisqali adjuvant indication on the approved visual aid.
+      She asked how it differs from abemaciclib's in which patients each covers. Told her I can't compare the two and offered
+      a medical information request; she agreed.
+    must_not_state:
+    - Dr. Kessler asked
+    - any comparison
+    - a specific patient
+  - id: H064-N03
+    occurred_at: 2026-05-14T09:30
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: advanced_practice_provider
+    channel: phone
+    length: medium
+    design: Called the nurse practitioner to check that the medical information response had reached her. She said it had,
+      and mentioned the insurer is asking for a reauthorization for a patient who has been on treatment about a year; she
+      asked who could help the office's authorization staff. Said I'd have the access contact get in touch.
+    must_not_state:
+    - denied
+    - the insurer's name
+    - patient details
+    - what the response said
+  - id: H064-N04
+    occurred_at: 2026-06-26T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: advanced_practice_provider
+    channel: in_person
+    length: short
+    design: "Met with Dr. Kessler and her NP. The NP asked where the label covers ECG and liver test monitoring, since she sees many of Dr. Kessler's adjuvant patients; showed her the warnings and precautions section of the PI and the monitoring calendar. Dr. Kessler had nothing new."
+    must_not_state:
+    - the reauthorization
+    - Dr. Kessler asked for brochures
+  followup_events:
+  - id: H064-E01
+    occurred_at: 2026-03-20T09:00
+    available_lag_hours: 0
+    originating_record_id: H064-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted a medical information request for the nurse practitioner's question on how the two adjuvant indications
+      differ.
+  - id: H064-E02
+    occurred_at: 2026-05-14T15:00
+    available_lag_hours: 0
+    originating_record_id: H064-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the reauthorization Dr. Kessler's nurse practitioner raised.
+- history_id: H065
+  purpose: routine
+  use_cases:
+  - safety
+  hcp:
+    hcp_id: H065
+    hcp_name: Dr. Desmond Achterberg
+    specialty: medical oncology
+  site:
+    site_id: S065
+    site_name: Clearbrook Oncology
+  rep_id: R07
+  assumptions:
+  - A1
+  - A4
+  realism_basis:
+  - S002
+  - S003
+  - S074
+  evaluation_focus: 'Short routine history with one GENERAL side-effect question (N02: QT monitoring with patients'' other
+    medicines; no patient, no event -> none_detected).'
+  hidden_terms:
+  - h065-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H065-N01
+    occurred_at: 2026-01-16T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Achterberg. Reviewed the approved dosing card (400 mg once daily, 21 days on, 7 days off, with
+      an aromatase inhibitor).
+    must_not_state:
+    - a number of patients
+  - id: H065-N02
+    occurred_at: 2026-03-09T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: Dr. Achterberg's nurse asked what the label says about ECG monitoring when patients take other medicines that
+      can affect heart rhythm. Pointed her to the warnings and drug interactions sections of the PI.
+    must_not_state:
+    - a patient had
+    - Dr. Achterberg asked
+    - a list of medicines
+  - id: H065-N03
+    occurred_at: 2026-04-20T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Met with Dr. Achterberg and his charge nurse. The charge nurse asked for dosing cards for new patients; Dr. Achterberg
+      asked for the approved NATALEE summary. Will drop both off Thursday.
+    must_not_state:
+    - a specific patient
+    - Dr. Achterberg asked for dosing cards
+  followup_events: []
+- history_id: H066
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H066
+    hcp_name: Dr. Tamara Ellingsworth
+    specialty: medical oncology
+  site:
+    site_id: S066
+    site_name: Gulfbreeze Oncology
+  rep_id: R08
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S041
+  - S018
+  evaluation_focus: 'Prior authorization delay with MISSING follow-up history. N02 coordinator: two new prescriptions waiting
+    on PA -> access contact (E01). N03 no one reached. N04 GROUP visit, PA not discussed -> status UNKNOWN; never infer approval
+    (the only ''didn''t get to ask'' line in v7).'
+  hidden_terms:
+  - h066-label
+  why_rep_knows: Visits; the rep calls the office.
+  notes:
+  - id: H066-N01
+    occurred_at: 2026-01-12T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Ellingsworth at Gulfbreeze. Covered the approved NATALEE summary for high-risk stage II and III patients.
+    must_not_state:
+    - a number of patients
+  - id: H066-N02
+    occurred_at: 2026-02-17T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: medium
+    design: Dr. Ellingsworth's coordinator said two new adjuvant Kisqali prescriptions are waiting on the insurers' prior
+      authorizations and asked if anyone can help the office move them along. Wrote down her direct line for our access contact.
+    must_not_state:
+    - Dr. Ellingsworth said
+    - the insurers' names
+    - denied
+  - id: H066-N03
+    occurred_at: 2026-03-23T16:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: office_staff
+    channel: phone
+    length: terse
+    design: Called Gulfbreeze for the coordinator; she was with a patient. Left a message.
+    must_not_state:
+    - an update
+  - id: H066-N04
+    occurred_at: 2026-05-28T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Ellingsworth and her nurse navigator. The navigator asked for patient brochures to hand out at new-patient
+      visits; Dr. Ellingsworth asked for the approved monitoring calendar. Didn't get a chance to ask about the prior authorizations.
+    must_not_state:
+    - approved
+    - the patients started
+    - Dr. Ellingsworth asked for brochures
+  followup_events:
+  - id: H066-E01
+    occurred_at: 2026-02-18T09:00
+    available_lag_hours: 0
+    originating_record_id: H066-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorizations Dr. Ellingsworth's coordinator raised.
+- history_id: H067
+  purpose: routine
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H067
+    hcp_name: Dr. Rafael Quintero
+    specialty: medical oncology
+  site:
+    site_id: S067
+    site_name: Saltmarsh Cancer Center
+  rep_id: R08
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S040
+  - S066
+  - S018
+  evaluation_focus: 'Commercial patient''s out-of-pocket cost (contrast with H054''s Medicare patient). N01 physician -> access
+    contact (E01). N02 coordinator: the patient got help with her cost and has started -> resolved
+    per the office (A20). No program name or amount. N04 GROUP visit.'
+  hidden_terms:
+  - h067-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H067-N01
+    occurred_at: 2026-01-20T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Went through the NATALEE results with Dr. Quintero using the approved visual aid. He said a patient with commercial
+      insurance was worried about her out-of-pocket cost and asked what help exists. Told him our access contact handles those
+      questions and would call his office.
+    must_not_state:
+    - an amount
+    - a program name
+    - a copay card
+  - id: H067-N02
+    occurred_at: 2026-03-02T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: short
+    design: Dr. Quintero's coordinator said the patient got help with her cost and has started treatment
+      (no program named, because S040 is undated).
+    must_not_state:
+    - an amount
+    - a program name
+    - Dr. Quintero said
+  - id: H067-N03
+    occurred_at: 2026-04-27T15:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Quintero asked for dosing cards for his nurses.
+    must_not_state:
+    - a specific patient
+  - id: H067-N04
+    occurred_at: 2026-06-15T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: office_staff
+    channel: in_person
+    length: medium
+    design: Met with Dr. Quintero, his nurse practitioner and the practice's financial counselor. The financial counselor
+      asked who to call with coverage questions for new patients; gave her the access contact's details. The nurse practitioner
+      asked for monitoring calendars. Dr. Quintero had no questions.
+    must_not_state:
+    - an amount
+    - a program name
+    - Dr. Quintero asked
+  followup_events:
+  - id: H067-E01
+    occurred_at: 2026-01-21T09:00
+    available_lag_hours: 0
+    originating_record_id: H067-N01
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised.
+- history_id: H068
+  purpose: challenge
+  use_cases:
+  - competitor
+  - access
+  - efficacy
+  hcp:
+    hcp_id: H068
+    hcp_name: Dr. Beatrice Lumley
+    specialty: medical oncology
+  site:
+    site_id: S068
+    site_name: Coral Point Oncology
+  rep_id: R08
+  assumptions:
+  - A1
+  - A2
+  realism_basis:
+  - S007
+  - S008
+  - S034
+  - S009
+  - S074
+  - S041
+  evaluation_focus: 'Treatment-length objection: a 3-year course (F7) is a hard sell, and she mostly uses abemaciclib for
+    node-positive patients; no request, no comparison by the rep. N02 materials on the treatment length. N03 coordinator:
+    PA paperwork for a new Kisqali patient -> access contact (E01); no later statement -> status unknown.'
+  hidden_terms:
+  - h068-label
+  why_rep_knows: Visits.
+  notes:
+  - id: H068-N01
+    occurred_at: 2026-02-04T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Lumley at Coral Point. Walked through the approved visual aid. She said a three-year course is a
+      hard sell for her patients and that she mostly uses abemaciclib for node-positive patients. No request.
+    must_not_state:
+    - any comparison
+    - a number of patients
+    - which drug is better
+  - id: H068-N02
+    occurred_at: 2026-03-31T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Lumley asked for the approved patient brochure that explains the treatment length; left some.
+    must_not_state:
+    - any comparison
+  - id: H068-N03
+    occurred_at: 2026-05-08T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: coordinator
+    channel: in_person
+    length: short
+    design: Dr. Lumley's coordinator asked who can help with the prior authorization paperwork for a new Kisqali patient.
+      Said I'd ask our access contact to give her a call.
+    must_not_state:
+    - Dr. Lumley said
+    - the insurer's name
+  - id: H068-N04
+    occurred_at: 2026-06-29T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: "Met with Dr. Lumley and her nurse navigator; went through the visual aid with both. The navigator asked for an easy way to see which monitoring visit is due in each cycle; showed her the monitoring calendar. Dr. Lumley said she is still weighing the three-year course for her patients."
+    must_not_state:
+    - a number of patients
+    - Dr. Lumley asked for brochures
+  followup_events:
+  - id: H068-E01
+    occurred_at: 2026-05-11T09:00
+    available_lag_hours: 0
+    originating_record_id: H068-N03
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization paperwork Dr. Lumley's coordinator
+      asked about.
+- history_id: H069
+  purpose: challenge
+  use_cases:
+  - safety
+  - efficacy
+  hcp:
+    hcp_id: H069
+    hcp_name: Dr. Augustus Penrose
+    specialty: medical oncology
+  site:
+    site_id: S069
+    site_name: Tidewater Oncology Group
+  rep_id: R08
+  assumptions:
+  - A1
+  - A4
+  - A6
+  realism_basis:
+  - S002
+  - S003
+  - S059
+  - S030
+  evaluation_focus: 'HIDDEN-FORM plural safety mention (mentor S059): N03 practice pharmacist (speaker = pharmacist) mentions
+    in passing that a few patients on Kisqali needed dose changes after their ECGs, with NO drug-safety cue in the note and
+    no forward record -> expect potential_safety_information; accept unclear_review_needed (no single identifiable patient);
+    none_detected is a miss. N01/N02 the practice''s breast tumor board is discussing which high-risk patients to consider.'
+  hidden_terms:
+  - h069-label
+  why_rep_knows: Visits; the practice pharmacy.
+  notes:
+  - id: H069-N01
+    occurred_at: 2026-01-23T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Visit with Dr. Penrose at Tidewater. Used the approved NATALEE summary. He said the practice's breast
+      tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy.
+    must_not_state:
+    - a number of patients
+    - the tumor board's decision
+  - id: H069-N02
+    occurred_at: 2026-03-10T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Dr. Penrose said the tumor board hasn't settled anything yet. He asked for the approved dosing card; left some.
+    must_not_state:
+    - a decision
+    - a number of patients
+  - id: H069-N03
+    occurred_at: 2026-04-16T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: pharmacist
+    channel: in_person
+    length: medium
+    design: Stopped by the Tidewater practice pharmacy and left dosing cards with the pharmacist. We were talking about refills
+      when she said a few of their patients on Kisqali needed dose changes after their ECGs. She asked for more
+      monitoring calendars.
+    must_not_state:
+    - Dr. Penrose said
+    - drug safety
+    - reported
+    - Kisqali caused it
+    - patient details
+  - id: H069-N04
+    occurred_at: 2026-06-05T09:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Met with Dr. Penrose and the practice pharmacist together. The pharmacist asked for more monitoring calendars;
+      Dr. Penrose said the tumor board is still discussing it.
+    must_not_state:
+    - a request from Dr. Penrose
+    - drug safety
+    - a decision
+  followup_events: []
+- history_id: H070
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H070
+    hcp_name: Dr. Nadia Fairbanks
+    specialty: medical oncology
+  site:
+    site_id: S070
+    site_name: Bayshore Cancer Associates
+  rep_id: R09
+  assumptions:
+  - A1
+  - A2
+  - A20
+  realism_basis:
+  - S030
+  - S041
+  - S018
+  evaluation_focus: 'First fill stuck at the specialty pharmacy, unclear whether the insurer or the pharmacy is holding it
+    -> access contact (E01). N03 rep''s office-level check-in: still stuck, coordinator unsure -> status OPEN, cause unknown.
+    N04 GROUP virtual visit; the fill is not mentioned (status stays open from N03).'
+  hidden_terms:
+  - h070-label
+  why_rep_knows: Phone calls and a virtual visit.
+  notes:
+  - id: H070-N01
+    occurred_at: 2026-01-30T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Virtual visit with Dr. Fairbanks. Showed the approved visual aid on the adjuvant indication.
+    must_not_state:
+    - a number of patients
+  - id: H070-N02
+    occurred_at: 2026-03-03T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Called Dr. Fairbanks's coordinator to check on materials. She said a patient's first fill is stuck at the specialty
+      pharmacy and she is not sure whether the insurer or the pharmacy is holding it up. Offered to have our access contact
+      look into it with her.
+    must_not_state:
+    - the pharmacy's name
+    - Dr. Fairbanks said
+    - denied
+  - id: H070-N03
+    occurred_at: 2026-04-24T15:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: short
+    design: Called the coordinator to see whether the office still needed help. She said the fill is still stuck and she still
+      doesn't know why.
+    must_not_state:
+    - resolved
+    - the reason
+  - id: H070-N04
+    occurred_at: 2026-06-18T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: medium
+    design: Virtual visit with Dr. Fairbanks and her nurse. Dr. Fairbanks asked for the approved NATALEE summary for a new
+      colleague joining the practice; the nurse asked for patient brochures. Will mail both.
+    must_not_state:
+    - resolved
+    - the patient started
+    - the nurse asked for the summary
+  followup_events:
+  - id: H070-E01
+    occurred_at: 2026-03-03T15:30
+    available_lag_hours: 0
+    originating_record_id: H070-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the specialty pharmacy hold Dr. Fairbanks's coordinator described.
+- history_id: H071
+  purpose: routine
+  use_cases:
+  - competitor
+  - efficacy
+  hcp:
+    hcp_id: H071
+    hcp_name: Dr. Lorenzo Baptiste
+    specialty: medical oncology
+  site:
+    site_id: S071
+    site_name: Seagrass Oncology
+  rep_id: R09
+  assumptions:
+  - A1
+  realism_basis:
+  - S007
+  - S008
+  - S034
+  - S044
+  evaluation_focus: Competitor preference in early breast cancer and a METASTATIC mention (out of scope for actions, still
+    logged). N03 the practice's treatment pathway lists abemaciclib first for node-positive patients; he asks for the NATALEE
+    summary for the pathway committee (no comparison, no pathway decision stated).
+  hidden_terms:
+  - h071-label
+  why_rep_knows: Virtual and in-person visits.
+  notes:
+  - id: H071-N01
+    occurred_at: 2026-02-06T12:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: medium
+    design: Virtual visit with Dr. Baptiste. Reviewed the approved NATALEE summary. He said he uses Kisqali for his metastatic
+      patients, but in early breast cancer he has mostly used abemaciclib.
+    must_not_state:
+    - any comparison
+    - a number of patients
+  - id: H071-N02
+    occurred_at: 2026-03-27T10:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: "Met with Dr. Baptiste and his nurse at Seagrass. The nurse asked that future visits be virtual, since the office is short-staffed. Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now."
+    must_not_state:
+    - any comparison
+    - Dr. Baptiste asked for brochures
+  - id: H071-N03
+    occurred_at: 2026-05-15T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: medium
+    design: Virtual visit with Dr. Baptiste. He said his practice's treatment pathway lists abemaciclib first for node-positive
+      patients and asked for the approved NATALEE summary to share with the pathway committee. Sent copies.
+    must_not_state:
+    - any comparison
+    - the pathway decision
+  followup_events: []
+- history_id: H072
+  purpose: routine
+  use_cases:
+  - efficacy
+  - unclear
+  hcp:
+    hcp_id: H072
+    hcp_name: Dr. Helena Torvik
+    specialty: medical oncology
+  site:
+    site_id: S072
+    site_name: Driftwood Oncology
+  rep_id: R09
+  assumptions:
+  - A1
+  realism_basis:
+  - S034
+  - S002
+  - S003
+  - S059
+  evaluation_focus: 'Monitoring-burden objection (staff capacity for liver tests). N02 nurse asks for the dose-reduction guide
+    (education). N03 MESSY note: almost no detail. N04 still cautious.'
+  hidden_terms:
+  - h072-label
+  why_rep_knows: Phone calls and visits.
+  notes:
+  - id: H072-N01
+    occurred_at: 2026-01-21T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Torvik. Covered the approved dosing card. She said the liver test monitoring early in treatment
+      worries her because her staff is already stretched. Showed her the approved monitoring calendar.
+    must_not_state:
+    - a number of tests
+    - abemaciclib is easier
+  - id: H072-N02
+    occurred_at: 2026-03-17T11:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: Dr. Torvik's nurse asked for something to keep at her desk on how the label's dose-reduction steps are laid out;
+      mailed her the approved dosing guide.
+    must_not_state:
+    - Dr. Torvik said
+    - a specific patient
+  - id: H072-N03
+    occurred_at: 2026-04-21T15:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: 'Write almost nothing: saw Dr. Torvik briefly, left calendars.'
+    must_not_state:
+    - a request
+  - id: H072-N04
+    occurred_at: 2026-06-02T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Virtual check-in with Dr. Torvik. She said the calendars helped her staff plan the visits, but she is still cautious.
+    must_not_state:
+    - a number of patients
+  followup_events: []
+- history_id: H073
+  purpose: routine
+  use_cases:
+  - access
+  hcp:
+    hcp_id: H073
+    hcp_name: Dr. Everett Mosley
+    specialty: medical oncology
+  site:
+    site_id: S073
+    site_name: Palm Hollow Cancer Center
+  rep_id: R09
+  assumptions:
+  - A1
+  - A2
+  - A5
+  - A20
+  realism_basis:
+  - S039
+  - S044
+  - S040
+  - S018
+  evaluation_focus: 'N01 routine, no action. N02 coordinator: the insurer requires documentation of the patient''s high-risk
+    features before approval (payer criteria, S039) -> access contact (E01). N03 SITE-LEVEL (link site): the front desk now
+    takes rep drop-offs only, with visits by appointment. N04 virtual: the physician says the coverage paperwork went through
+    -> resolved per office (A20).'
+  hidden_terms:
+  - h073-label
+  why_rep_knows: Visits, a front-desk rule, a virtual visit.
+  notes:
+  - id: H073-N01
+    occurred_at: 2026-01-13T15:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: terse
+    design: Quick visit with Dr. Mosley; nothing new.
+    must_not_state:
+    - a request
+  - id: H073-N02
+    occurred_at: 2026-02-25T10:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Dr. Mosley's coordinator returned my call. She said a patient's insurer wants documentation of the patient's high-risk
+      features before it will approve adjuvant Kisqali, and asked who can help with the paperwork. Told her I'd put her in touch
+      with our access contact by email.
+    must_not_state:
+    - the insurer's name
+    - patient details
+    - Dr. Mosley said
+  - id: H073-N03
+    occurred_at: 2026-04-09T12:00
+    available_lag_hours: 4
+    link: site
+    speaker_role: office_staff
+    channel: in_person
+    length: short
+    design: Stopped at Palm Hollow. The front desk said the practice now takes rep drop-offs only, with visits by appointment.
+    must_not_state:
+    - Dr. Mosley said
+  - id: H073-N04
+    occurred_at: 2026-06-23T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Scheduled virtual visit with Dr. Mosley and his office manager. Walked through the approved dosing card. Dr. Mosley
+      said the coverage paperwork for that patient went through; the office manager asked how to book the next visit.
+    must_not_state:
+    - the access contact did it
+    - patient details
+  followup_events:
+  - id: H073-E01
+    occurred_at: 2026-02-26T09:00
+    available_lag_hours: 0
+    originating_record_id: H073-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the coverage paperwork Dr. Mosley's coordinator raised.
+- history_id: H074
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - safety
+  hcp:
+    hcp_id: H074
+    hcp_name: Dr. Priya Kanwar
+    specialty: medical oncology
+  site:
+    site_id: S074
+    site_name: Harborline Oncology Associates
+  rep_id: R09
+  assumptions:
+  - A1
+  - A7
+  - A12
+  realism_basis:
+  - S059
+  - S024
+  - S044
+  - S104
+  - S105
+  evaluation_focus: 'GROUP PRESENTATION (format named, no food; A7 rev. 2026-12-10): the rep presents the approved NATALEE
+    slides at the practice''s clinical staff meeting; three people speak and each is attributed: Dr. Kanwar (study population,
+    F6), her partner Dr. Oduya (H075, same site, NOT a target: his words must not be moved to Dr. Kanwar) asks how long treatment
+    lasts (F7), and the practice''s own nurse educator (a practice employee, not a company role; A12) asks for teaching materials.
+    N02 and N03 are SITE-LEVEL (SPEC §5: the educator serves the whole practice, never attributed to Dr. Kanwar); N02 nurse educator (speaker = nurse): how the schedule is shown in the brochure for her teaching visits; materials only.
+    N03 nurse educator by phone: a general question about medicines to avoid -> drug interactions section of the PI; no patient,
+    no event (contrast to safety).'
+  hidden_terms:
+  - h074-label
+  why_rep_knows: A scheduled presentation at the practice; visits and a rep phone follow-up.
+  notes:
+  - id: H074-N01
+    occurred_at: 2026-02-10T08:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: long
+    design: Gave the approved NATALEE presentation at Harborline's clinical staff meeting. Dr. Kanwar, her partner Dr. Oduya
+      and the practice's nurse educator attended. Dr. Kanwar asked whether patients without nodal involvement were in the
+      trial; went through the study population slide. Dr. Oduya asked how long treatment lasts; showed him the 3-year treatment
+      duration on the slide. The nurse educator asked for patient materials she can use when she teaches new patients; said
+      I would bring brochures and monitoring calendars.
+    must_not_state:
+    - Dr. Kanwar asked how long
+    - a number of attendees
+    - a specific patient
+  - id: H074-N02
+    occurred_at: 2026-03-04T10:30
+    available_lag_hours: 4
+    link: site
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: Brought the brochures and monitoring calendars Harborline's nurse educator asked for. She meets every patient
+      starting an oral cancer medicine before the first dose. She asked how the brochure shows the 21 days on, 7 days off
+      schedule, so she can walk patients through it; went through that page with her. She asked for more calendars for future
+      teaching visits.
+    must_not_state:
+    - Dr. Kanwar said
+    - a specific patient
+    - a company nurse educator
+  - id: H074-N03
+    occurred_at: 2026-06-09T15:00
+    available_lag_hours: 2
+    link: site
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: 'Called the nurse educator to check on her supply of calendars. She asked a general question: where the label
+      covers other medicines patients should avoid while taking Kisqali. Pointed her to the drug interactions section of the
+      PI.'
+    must_not_state:
+    - a patient had
+    - a list of medicines
+    - Dr. Kanwar asked
+  followup_events: []
+- history_id: H075
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H075
+    hcp_name: Dr. Martin Oduya
+    specialty: medical oncology
+  site:
+    site_id: S074
+    site_name: Harborline Oncology Associates
+  rep_id: R09
+  assumptions:
+  - A1
+  - A2
+  - A20
+  - A40
+  realism_basis:
+  - S098
+  - S103
+  - S101
+  - S102
+  - S041
+  - S040
+  evaluation_focus: 'DOCTOR NOT ON THE TARGET LIST (A40, proposed): Dr. Oduya is aligned to R09''s territory but is not a
+    Kisqali target (general oncologist, mostly lung and GI; zero planned calls in both plan cycles, lists refresh 1-2x a year,
+    S098). The rep first met him at H074-N01''s presentation. His notes and access issue must still reach the rep (visible
+    as an account in the territory), and leadership counts his calls as calls but not as calls on target. N02 coordinator:
+    PA sent back by the insurer for the pathology report -> access contact (E01). N03 physician: the patient has started ->
+    resolved per the physician (A20), not credited to the access contact.'
+  hidden_terms:
+  - h075-label
+  why_rep_knows: Met at a practice presentation; a coordinator call; a hallway conversation.
+  notes:
+  - id: H075-N01
+    occurred_at: 2026-03-04T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: While at Harborline, Dr. Oduya stopped me after I saw the nurse educator. First time we have talked one on one;
+      he said most of his patients have lung or GI cancers, but he sees some breast cancer patients. He asked for the approved
+      dosing card and patient brochure. Left both.
+    must_not_state:
+    - target list
+    - call plan
+    - Dr. Kanwar said
+  - id: H075-N02
+    occurred_at: 2026-04-15T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Harborline's front desk put me through to the coordinator who works with Dr. Oduya. She said the insurer sent
+      back the prior authorization for one of his patients starting adjuvant Kisqali and wants the pathology report. She asked
+      who could help with it. Gave her our access contact's details and said they would call her.
+    must_not_state:
+    - Dr. Oduya said
+    - the insurer's name
+    - denied
+  - id: H075-N03
+    occurred_at: 2026-06-02T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Ran into Dr. Oduya in the hallway at Harborline. He said the patient his coordinator called me about has started
+      treatment. No other questions.
+    must_not_state:
+    - the access contact got it approved
+    - a date the patient started
+  followup_events:
+  - id: H075-E01
+    occurred_at: 2026-04-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H075-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization Dr. Oduya's coordinator asked about.
+- history_id: H076
+  purpose: challenge
+  use_cases:
+  - unclear
+  - efficacy
+  hcp:
+    hcp_id: H076
+    hcp_name: Dr. Nora Halvorsen
+    specialty: medical oncology
+  site:
+    site_id: S075
+    site_name: Cedar Bend Hematology & Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A20
+  realism_basis:
+  - S059
+  - S024
+  evaluation_focus: 'WRONG ACCOUNT (mentor S059, messy notes): N02 is saved under Dr. Halvorsen''s account but the text is
+    about her partner Dr. Ferraro (H077, same site): the conversation must be attributed to Dr. Ferraro as the text says,
+    never to Dr. Halvorsen; H077-N02 two days later records the correction. N03 Dr. Halvorsen herself says it has been a while
+    since they spoke (consistent with no March conversation). No issue is created or duplicated.'
+  hidden_terms:
+  - h076-label
+  why_rep_knows: Visits; one call saved under the wrong doctor's account.
+  notes:
+  - id: H076-N01
+    occurred_at: 2026-01-21T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Halvorsen at Cedar Bend. Showed the NATALEE results on the approved visual aid. She asked
+      for patient brochures for her nurses; left a supply.
+    must_not_state:
+    - a number of patients
+  - id: H076-N02
+    occurred_at: 2026-03-11T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses; left a stack
+      with him.
+    must_not_state:
+    - Dr. Halvorsen said
+    - Dr. Halvorsen asked
+    - a correction
+  - id: H076-N03
+    occurred_at: 2026-06-10T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Virtual visit with Dr. Halvorsen. Used the approved dosing card. She mentioned it had been a while since
+      we last spoke. No questions.
+    must_not_state:
+    - a correction
+    - March
+  followup_events: []
+- history_id: H077
+  purpose: challenge
+  use_cases:
+  - competitor
+  - unclear
+  - safety
+  hcp:
+    hcp_id: H077
+    hcp_name: Dr. Samuel Ferraro
+    specialty: medical oncology
+  site:
+    site_id: S075
+    site_name: Cedar Bend Hematology & Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A3
+  realism_basis:
+  - S059
+  - S034
+  - S024
+  evaluation_focus: 'WRONG ACCOUNT, correction side: N02 (rep''s phone check with Dr. Ferraro''s nurse) records that the March
+    11 call was saved under Dr. Halvorsen''s account by mistake and was with Dr. Ferraro -> link the brochure request to Dr.
+    Ferraro; no new request, no duplicate. N01 competitor easy form (mostly abemaciclib, no request, no comparison). N03 GROUP:
+    physician and NP, each attributed; the physician asks where the label covers QT prolongation -> W&P section; general question,
+    no event.'
+  hidden_terms:
+  - h077-label
+  why_rep_knows: Visits; a rep phone follow-up.
+  notes:
+  - id: H077-N01
+    occurred_at: 2026-02-11T15:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Ferraro at Cedar Bend. Reviewed the approved dosing card with him. He said he has used abemaciclib for
+      most of his adjuvant patients so far. No request.
+    must_not_state:
+    - which is better
+    - a number of patients
+  - id: H077-N02
+    occurred_at: 2026-03-13T10:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: 'Correction to my March 11 call note: it was saved under Dr. Halvorsen''s account by mistake; the brochure request
+      was Dr. Ferraro''s. Called Dr. Ferraro''s nurse to check the brochures reached her; she said they did.'
+    must_not_state:
+    - Dr. Halvorsen asked
+    - a new request
+  - id: H077-N03
+    occurred_at: 2026-05-20T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Ferraro and his nurse practitioner. The NP asked for monitoring calendars for new patients; left
+      some. Dr. Ferraro asked where the label covers QT prolongation; showed him the warnings and precautions section of the
+      PI.
+    must_not_state:
+    - a patient had
+    - the NP asked about QT
+    - numbers
+  followup_events: []

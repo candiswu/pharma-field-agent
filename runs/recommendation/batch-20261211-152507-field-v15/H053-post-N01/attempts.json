@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the dosing card with Dr. Albright.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"Reviewed the dosing card with him: 21 days on and 7 days off.\"}]},{\"summary\":\"Dr. Albright asked the rep to brief his nurses on the monitoring schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"}]},{\"summary\":\"The rep set up the nurse briefing with the office manager; the note does not record that the briefing has taken place.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"Set that up with the office manager before leaving.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"Dr. Albright's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked the rep to brief his nurses on the monitoring schedule, and the rep has arranged it with the office manager. Plan to deliver the briefing as arranged, staying within the label's monitoring schedule.\",\"evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"He asked if I could brief his nurses on the monitoring schedule.\"},{\"record_id\":\"H053-N01\",\"excerpt\":\"Set that up with the office manager before leaving.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5102,
+      "output_tokens": 811,
+      "reported_cost_usd": 0.03490530000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.246909541019704
+  }
+]

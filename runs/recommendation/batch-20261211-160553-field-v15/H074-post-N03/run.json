@@ -1,0 +1,95 @@
+{
+  "run_id": "H074-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H074",
+  "decision_at": "2026-06-09T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called Harborline's nurse educator to check on her calendar supply, but the note does not record what she said about it.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse educator asked a general question about where the label covers other medicines patients should avoid while taking Kisqali.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "She asked where the label covers other medicines patients should avoid while taking Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the drug interactions section of the PI, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Pointed her to the drug interactions section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep answered the label-location question by pointing to the PI drug interactions section, and nothing more was asked for. The note does not record a new calendar request.",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Pointed her to the drug interactions section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "The note does not record what the nurse educator said about her calendar supply, so whether she needs more calendars is unknown."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called Harborline's nurse educator to check on her calendar supply, but the note does not record what she said about it.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"}]},{\"summary\":\"The nurse educator asked a general question about where the label covers other medicines patients should avoid while taking Kisqali.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"She asked where the label covers other medicines patients should avoid while taking Kisqali.\"}]},{\"summary\":\"The rep pointed her to the drug interactions section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep answered the label-location question by pointing to the PI drug interactions section, and nothing more was asked for. The note does not record a new calendar request.\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[\"The note does not record what the nurse educator said about her calendar supply, so whether she needs more calendars is unknown.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N03",
+    "H074-N01",
+    "H074-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5613,
+    "output_tokens": 1072,
+    "reported_cost_usd": 0.028456,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.298,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.293
+}

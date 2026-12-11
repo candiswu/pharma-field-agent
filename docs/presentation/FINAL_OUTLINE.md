@@ -133,7 +133,7 @@ Start from the Overview screen the demo ended on.
 
 | Likely question | Short answer |
 |---|---|
-| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (91 sources in the register, 46 with a publication date). |
+| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (105 sources in the register, 55 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
 | How did you get $388k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
 | Did the AI improve outcomes? | We don't claim that. We measure decisions it makes correctly; outcomes need the pilot. |
 | No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect. That's why the pilot gate is no misses on the audit, measured continuously. |

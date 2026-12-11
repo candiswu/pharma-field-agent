@@ -99,6 +99,18 @@ access_anchors:
   # pilot_v6 (gen-v6-1), classified by Claude 2026-12-10 for Kira's review (ctx_v2):
   - {note_id: H040-N03, quote: "first fill is on hold until the insurer finishes the prior authorization"}
   - {note_id: H043-N02, quote: "prior authorization for adjuvant Kisqali was denied"}
+  # pilot_v7 (gen-v7-1..3), classified by Claude 2026-12-11 for Kira's review (ctx_v3):
+  - {note_id: H050-N02, quote: "sitting on the insurer's prior authorization"}
+  - {note_id: H050-N03, quote: "Insurer has asked for the pathology report"}
+  - {note_id: H057-N03, quote: "prior authorizations for oral cancer drugs are holding up his patients' starts"}
+  - {note_id: H058-N02, quote: "prior authorization for Kisqali was denied"}
+  - {note_id: H061-N02, quote: "on hold while the pharmacy confirms what the patient's insurance will cover"}
+  - {note_id: H062-N02, quote: "asked for help checking the patient's insurance benefits"}
+  - {note_id: H064-N03, quote: "the insurer is asking for a reauthorization"}
+  - {note_id: H066-N02, quote: "still waiting on prior authorizations from the insurers"}
+  - {note_id: H068-N03, quote: "help with prior authorization paperwork"}
+  - {note_id: H073-N02, quote: "insurer is asking for documentation of the patient's high-risk features"}
+  - {note_id: H075-N02, quote: "the insurer sent back the prior authorization"}
 # Notes the keyword scan finds that are NOT a payer-PA problem (so they do not anchor PA data). Any NEW
 # note matching the scan must be added to one of the two lists, or the build fails: a human decides.
 #   out-of-pocket cost (copay/affordability, not PA), status updates, hearsay outcomes, staffing news.
@@ -128,4 +140,15 @@ not_access_anchors:
   H040-N04: outcome reported (prior authorization came through)
   H043-N03: status update (appeal still waiting on the insurer)
   H046-N03: out-of-pocket cost
+  H050-N04: outcome reported (prior authorization came through)
+  H058-N03: status update (peer-to-peer done, written appeal sent)
+  H058-N04: status update (appeal still with the insurer)
+  H062-N03: outcome reported (coverage came through)
+  H062-N04: status update that conflicts with N03; conservative, not anchored
+  H066-N04: no problem raised (the rep did not ask)
+  H067-N01: out-of-pocket cost
+  H067-N04: general question (who to call with coverage questions), no problem raised
+  H070-N02: specialty pharmacy hold, cause unknown (insurer or pharmacy); conservative, not anchored
+  H073-N04: outcome reported (coverage paperwork went through)
+  H075-N03: outcome reported (patient started), per the physician
 access_scan_regex: "(?i)prior auth|authoriz|coverage|insur|paperwork|denied|out-of-pocket|cost of"

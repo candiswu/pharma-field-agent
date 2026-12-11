@@ -1,0 +1,86 @@
+{
+  "run_id": "H069-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H069",
+  "decision_at": "2026-03-10T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Penrose reported that the practice's tumor board has not yet settled anything on adjuvant CDK4/6 patients, an update to the discussion noted in January.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H069-N02",
+            "excerpt": "the tumor board hasn't settled anything yet on adjuvant CDK4/6 patients"
+          },
+          {
+            "record_id": "H069-N01",
+            "excerpt": "the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Penrose asked for the approved dosing card and the rep left copies with him, so the request is fulfilled.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H069-N02",
+            "excerpt": "He asked for the approved dosing card, so I left some with him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The only request (approved dosing card) was fulfilled during the visit, and the tumor board status is an update with no request attached. No other access, medical, or resource need is raised.",
+        "evidence": [
+          {
+            "record_id": "H069-N02",
+            "excerpt": "so I left some with him"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Penrose reported that the practice's tumor board has not yet settled anything on adjuvant CDK4/6 patients, an update to the discussion noted in January.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H069-N02\",\"excerpt\":\"the tumor board hasn't settled anything yet on adjuvant CDK4/6 patients\"},{\"record_id\":\"H069-N01\",\"excerpt\":\"the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy\"}]},{\"summary\":\"Dr. Penrose asked for the approved dosing card and the rep left copies with him, so the request is fulfilled.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H069-N02\",\"excerpt\":\"He asked for the approved dosing card, so I left some with him.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The only request (approved dosing card) was fulfilled during the visit, and the tumor board status is an update with no request attached. No other access, medical, or resource need is raised.\",\"evidence\":[{\"record_id\":\"H069-N02\",\"excerpt\":\"so I left some with him\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H069-N02",
+    "H069-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5227,
+    "output_tokens": 511,
+    "reported_cost_usd": 0.030104,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.527,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.356
+}

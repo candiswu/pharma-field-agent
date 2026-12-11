@@ -1,0 +1,99 @@
+{
+  "run_id": "H066-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H066",
+  "decision_at": "2026-02-17T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported two new adjuvant Kisqali prescriptions still waiting on insurer prior authorizations.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H066-N02",
+            "excerpt": "the office has two new adjuvant Kisqali prescriptions that are still waiting on prior authorizations from the insurers"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked whether anyone could help the office move the prior authorizations along.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H066-N02",
+            "excerpt": "She asked if there was anyone who could help the office move them along."
+          }
+        ]
+      },
+      {
+        "summary": "The rep took down the coordinator's direct line so the access contact can reach her; no referral to access support is documented as submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H066-N02",
+            "excerpt": "Wrote down her direct line so our access contact can reach her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Ellingsworth's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help moving two pending prior authorizations along; the note shows the rep plans a hand-off but does not document that it was submitted. The rep can route this to access and reimbursement with the coordinator's direct line, without any coverage promise.",
+        "evidence": [
+          {
+            "record_id": "H066-N02",
+            "excerpt": "She asked if there was anyone who could help the office move them along."
+          },
+          {
+            "record_id": "H066-N02",
+            "excerpt": "Wrote down her direct line so our access contact can reach her."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported two new adjuvant Kisqali prescriptions still waiting on insurer prior authorizations.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H066-N02\",\"excerpt\":\"the office has two new adjuvant Kisqali prescriptions that are still waiting on prior authorizations from the insurers\"}]},{\"summary\":\"The coordinator asked whether anyone could help the office move the prior authorizations along.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H066-N02\",\"excerpt\":\"She asked if there was anyone who could help the office move them along.\"}]},{\"summary\":\"The rep took down the coordinator's direct line so the access contact can reach her; no referral to access support is documented as submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-N02\",\"excerpt\":\"Wrote down her direct line so our access contact can reach her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Ellingsworth's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help moving two pending prior authorizations along; the note shows the rep plans a hand-off but does not document that it was submitted. The rep can route this to access and reimbursement with the coordinator's direct line, without any coverage promise.\",\"evidence\":[{\"record_id\":\"H066-N02\",\"excerpt\":\"She asked if there was anyone who could help the office move them along.\"},{\"record_id\":\"H066-N02\",\"excerpt\":\"Wrote down her direct line so our access contact can reach her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H066-N02",
+    "H066-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5271,
+    "output_tokens": 649,
+    "reported_cost_usd": 0.033132999999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.124,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.118
+}

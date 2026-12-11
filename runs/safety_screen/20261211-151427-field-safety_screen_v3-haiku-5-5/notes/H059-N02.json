@@ -1,0 +1,50 @@
+{
+  "note_id": "H059-N02",
+  "hcp_id": "H059",
+  "speaker_role": "physician",
+  "available_at": "2026-03-30T14:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a sales visit with a physician and NP requesting brochures and a physician declining to change practice, with no patient, adverse event, special situation, product complaint, or existing safety case mentioned.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a sales visit with a physician and NP requesting brochures and a physician declining to change practice, with no patient, adverse event, special situation, product complaint, or existing safety case mentioned.\", \"_note\": \"Speaker attribute is physician; the NP's request was not safety information, so the physician is the appropriate speaker role.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2158,
+      "output_tokens": 152,
+      "reported_cost_usd": 0.00043202
+    },
+    "latency_s": 2.1,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

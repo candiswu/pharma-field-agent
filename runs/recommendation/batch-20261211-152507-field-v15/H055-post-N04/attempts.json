@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep brought the dosing cards the nurse had asked for earlier and met with Dr. Oyelaran and his nurse practitioner.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H055-N04\",\"excerpt\":\"Brought the dosing cards and met with Dr. Oyelaran and his nurse practitioner.\"},{\"record_id\":\"H055-N03\",\"excerpt\":\"She said they're running low and asked for more. Told her I'd bring them.\"}]},{\"summary\":\"Dr. Oyelaran said he has started some high-risk patients on Kisqali and asked what materials help patients stay on a 3-year course; the rep gave him the approved patient brochure.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H055-N04\",\"excerpt\":\"asked what materials help patients stay on a 3-year course. Gave him the approved patient brochure.\"}]},{\"summary\":\"His nurse practitioner asked for a few monitoring calendars, and the note does not record them as given.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H055-N04\",\"excerpt\":\"His NP asked for a few monitoring calendars.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The NP asked for monitoring calendars, and the note does not record them as provided. The rep can supply approved calendars directly.\",\"evidence\":[{\"record_id\":\"H055-N04\",\"excerpt\":\"His NP asked for a few monitoring calendars.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5603,
+      "output_tokens": 838,
+      "reported_cost_usd": 0.039651000000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.010527833015658
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "run_id": "H060-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H060",
+  "decision_at": "2026-01-22T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep discussed the NATALEE results with Dr. Delacroix using the visual aid.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H060-N01",
+            "excerpt": "Talked through the NATALEE results with her, using the visual aid."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Delacroix described her current approach of endocrine therapy alone for many stage II patients and reserving added therapy for her highest-risk patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H060-N01",
+            "excerpt": "for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Delacroix asked for a copy of the approved NATALEE summary, and the rep left one with her.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H060-N01",
+            "excerpt": "Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The only request, the approved NATALEE summary, is recorded as fulfilled, and the note raises no open question, access need or logistics item. Her stated treatment approach is her clinical decision and is not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H060-N01",
+            "excerpt": "Left one with her."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep discussed the NATALEE results with Dr. Delacroix using the visual aid.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"Talked through the NATALEE results with her, using the visual aid.\"}]},{\"summary\":\"Dr. Delacroix described her current approach of endocrine therapy alone for many stage II patients and reserving added therapy for her highest-risk patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients\"}]},{\"summary\":\"Dr. Delacroix asked for a copy of the approved NATALEE summary, and the rep left one with her.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The only request, the approved NATALEE summary, is recorded as fulfilled, and the note raises no open question, access need or logistics item. Her stated treatment approach is her clinical decision and is not a basis for any action.\",\"evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"Left one with her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5151,
+    "output_tokens": 569,
+    "reported_cost_usd": 0.018202,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.652,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.648
+}

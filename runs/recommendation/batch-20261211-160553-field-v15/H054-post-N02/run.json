@@ -1,0 +1,87 @@
+{
+  "run_id": "H054-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H054",
+  "decision_at": "2026-02-19T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact called her, so contact has been made on the introduction the rep submitted 2026-01-16.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H054-N02",
+            "excerpt": "She said the access contact had called her."
+          },
+          {
+            "record_id": "H054-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding Dr. Vance's question about patients' out-of-pocket cost for an oral cancer drug."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator says a Medicare patient is worried about her share of the cost and that she is working through it with the access contact; no outcome is documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H054-N02",
+            "excerpt": "One of their patients is on Medicare and worried about her share of the cost, and the coordinator is working through it with the access contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support for this cost concern is already underway, with the coordinator working directly with the access contact, and the note records no new request for the rep. This does not mean the patient's cost concern is resolved.",
+        "evidence": [
+          {
+            "record_id": "H054-N02",
+            "excerpt": "the coordinator is working through it with the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact called her, so contact has been made on the introduction the rep submitted 2026-01-16.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H054-N02\",\"excerpt\":\"She said the access contact had called her.\"},{\"record_id\":\"H054-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding Dr. Vance's question about patients' out-of-pocket cost for an oral cancer drug.\"}]},{\"summary\":\"The coordinator says a Medicare patient is worried about her share of the cost and that she is working through it with the access contact; no outcome is documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H054-N02\",\"excerpt\":\"One of their patients is on Medicare and worried about her share of the cost, and the coordinator is working through it with the access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"Access support for this cost concern is already underway, with the coordinator working directly with the access contact, and the note records no new request for the rep. This does not mean the patient's cost concern is resolved.\",\"evidence\":[{\"record_id\":\"H054-N02\",\"excerpt\":\"the coordinator is working through it with the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H054-N02",
+    "H054-N01",
+    "H054-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5340,
+    "output_tokens": 657,
+    "reported_cost_usd": 0.0200739,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.733,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.728
+}
