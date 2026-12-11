@@ -193,6 +193,25 @@ def _actions() -> list[tuple[str, str, str, str, str]]:
             out.append(("field_leadership", "This week", "amber",
                         f"{t}: {n} open access issues, ${n * per:,.0f} at risk. Send access support",
                         "pages/2_Field_leadership.py"))  # fmt: skip
+        # Grow segment (A38, on Brand insights): where the prescription opportunity is, with its open
+        # access issues. Same as-of date as the access lines above.
+        from cc_data import segment_summary
+
+        from pfna.insights import Threshold
+
+        g = next(
+            (
+                r
+                for r in segment_summary(END, ins, Threshold())["segments"]
+                if r["segment"] == "Grow"
+            ),
+            None,
+        )
+        if g and g["volume_share"] is not None and g["kisqali_new_share"] is not None:
+            out.append(("brand_insights", "Plan", "gray",
+                        f"Grow segment: {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 prescriptions; "
+                        f"Kisqali has {g['kisqali_new_share']:.0%} of their new patients",
+                        "pages/1_Brand_insights.py"))  # fmt: skip
     rs = crm.review_summary()
     if rs.get("pending"):
         out.append(("data_review", "Review", "amber",

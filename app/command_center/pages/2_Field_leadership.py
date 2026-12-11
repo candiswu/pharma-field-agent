@@ -6,14 +6,10 @@ import streamlit as st
 from cc_common import footer, how_it_works, kpi, legend_line, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
-    MIN_CLASS_STARTS,
     OPEN_STATUSES,
-    SEGMENT_CUTS,
-    SEGMENTS,
     STATUS_LABELS,
     access_issues,
     adoption,
-    adoption_segments,
     dollar_defaults,
     field_execution,
     followthrough,
@@ -244,44 +240,6 @@ else:
         )
         st.altair_chart((att_bars + att_rule).properties(height={"step": 36}), width="stretch")
 
-# ---- 2b. Adoption segments (thresholds still to confirm with the team): target doctors by Kisqali use ----
-st.subheader(
-    "Adoption segments",
-    help="Where each territory's target doctors stand on Kisqali; decides where reps spend call time. A grouping for planning, not a ranking of doctors.",
-)
-seg_rows, no_rx = adoption_segments(as_of)
-if not seg_rows:
-    st.info("No published CDK4/6 class data on this date yet. Pick a later date.")
-else:
-    seg = pd.DataFrame(seg_rows)
-    seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#D8CBB0", "#BDBDBD"]
-    seg["order"] = seg["segment"].map({x: n for n, x in enumerate(SEGMENTS)})
-    st.altair_chart(
-        alt.Chart(seg[seg.doctors > 0])
-        .mark_bar()
-        .encode(
-            y=alt.Y("territory:N", title=None),
-            x=alt.X("doctors:Q", title="Target doctors", stack="zero"),
-            color=alt.Color("segment:N", title=None, scale=alt.Scale(domain=list(SEGMENTS), range=seg_colors),
-                            legend=alt.Legend(orient="top", columns=3, labelLimit=260)),
-            order=alt.Order("order:Q"),
-            tooltip=["territory", "segment", "doctors", alt.Tooltip("not_called:Q", title="Not called 60+ days")],
-        )
-        .properties(height={"step": 36}),
-        width="stretch",
-    )  # fmt: skip
-    piv = seg.pivot_table(
-        index="territory", columns="segment", values="doctors", aggfunc="sum", fill_value=0
-    )
-    piv = piv[[s for s in SEGMENTS if s in piv.columns]]
-    nc = seg.groupby("territory")["not_called"].sum()
-    piv["Not called in 60+ days"] = nc
-    st.dataframe(
-        piv.reset_index().rename(columns={"territory": "Territory"}),
-        hide_index=True,
-        width="stretch",
-    )
-
 # ---- 3. Field execution: leading indicators from the CRM call log ----
 st.subheader(
     "Field execution (leading indicators)",
@@ -406,7 +364,8 @@ with st.expander("Goal vs actual by month"):
 # ---- where to send access support first (L2: names, practice, topic, days open) ----
 st.subheader(
     "Open access issues",
-    help="Highest-volume prescribers first, so access support goes where most patient starts are at stake.",
+    help="Oldest first. Every open issue gets access support, whatever the doctor prescribes, so this list "
+    "deliberately shows no prescription volumes (OIG inducement concern, A2).",
 )
 names = hcp_names()
 df["Doctor"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("hcp_name", h or "site-level"))
@@ -416,24 +375,16 @@ df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
 df["Status"] = df["status_label"]
 df["Status from"] = df["status_source"]
 df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
-df["NBRx (latest month)"] = df["nbrx_latest"]
-df["TRx (3 months)"] = df["trx_3m"]
-df["Kisqali share of CDK4/6 (3 months)"] = df["share_3m"]
 df["Territory"] = df["territory"]
 df["Raised"] = df["raised_at"].dt.date
-open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from",
-             "NBRx (latest month)", "TRx (3 months)"]  # fmt: skip
-if (
-    df["share_3m"].notna().any()
-):  # CDK4/6 class total present (brand_v4 on; mentor S059, shares A13)
-    open_cols.append("Kisqali share of CDK4/6 (3 months)")
+# Access support never follows prescribing volume (Kira, Dec 11, after the compliance review): offering
+# reimbursement help by how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075).
+# Oldest issue first; no Rx columns in this worklist.
+open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from"]
 st.dataframe(
-    df[df.open].sort_values("trx_3m", ascending=False)[open_cols],
+    df[df.open].sort_values(["raised_at", "note_id"])[open_cols],
     hide_index=True,
     width="stretch",
-    column_config={
-        "Kisqali share of CDK4/6 (3 months)": st.column_config.NumberColumn(format="percent")
-    },
 )
 with st.expander("All issues, including resolved"):
     st.caption(
@@ -538,16 +489,11 @@ how_it_works(
         "Territories are listed in fixed order, not ranked. Each territory has one rep in this pilot, so "
         "the territory table is a manager view only, never shown to reps.",
         "**Brand data** is fictional, shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: "
-        "new patients level off at a high share while total prescriptions keep rising, because patients stay on "
+        "Kisqali's share of new patients holds steady while total prescriptions keep rising, because patients stay on "
         "therapy for up to 3 years and abemaciclib has been approved for adjuvant use longer. Published monthly, "
         "about two weeks after month end. Arrows on the scorecard compare with the end of the previous quarter.",
         "**Goals** are fictional: the brand forecast split across territories by market potential. Actual = "
         "new-to-brand patients of the doctors aligned to the territory.",
-        f"**Adoption segments** (thresholds still to confirm): Kisqali's share of the doctor's new CDK4/6 "
-        f"patients, year to date: {SEGMENT_CUTS[0]:.0%} or more Kisqali-first, {SEGMENT_CUTS[1]:.0%}–"
-        f"{SEGMENT_CUTS[0]:.0%} uses both, under that mainly abemaciclib. Doctors with fewer than "
-        f"{MIN_CLASS_STARTS} CDK4/6 starts are shown as too few to judge; doctors with no prescription data "
-        "are left out (unknown, not zero).",
         f"**Dollar estimates:** with the conservative ${low:,.0f} per patient, "
         f"${revenue_at_risk(n_open, abandon, low):,.0f} is at risk. The share never picked up "
         f"ranges {float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%} with the patient's "
