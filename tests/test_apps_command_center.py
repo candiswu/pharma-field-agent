@@ -137,7 +137,7 @@ def test_three_personas_map_old_accounts_and_refuse_reps():
         assert cc_common.persona(blocked) is None
     pr = cc_common.PAGE_ROLES
     leadership = {k for k, v in pr.items() if "leadership" in v}
-    assert leadership == {"brand_insights", "field_leadership", "drug_safety"}
+    assert leadership == {"brand_insights", "field_leadership", "segments", "drug_safety"}
     assert {k for k, v in pr.items() if "drug_safety" in v} == {"drug_safety"}
     assert all("admin" in v for v in pr.values())
 

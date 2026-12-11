@@ -1,0 +1,113 @@
+"""HCP segments for leadership planning: potential (CDK4/6 class volume) x Kisqali adoption.
+
+Who uses it: brand and sales leadership. The decision it changes: which kind of support each group
+of target doctors gets (access team, medical information, rep calls, approved materials sent
+remotely). Metrics they already track: new-patient share by segment, call coverage of
+high-potential doctors, open access issues and starts at risk.
+
+How real companies do it (A38, A37; S032, S090, S091, S095, S096): volume deciles from syndicated
+prescription data, combined with an adoption measure, rebuilt once or twice a year. Ours are
+simple, labeled rules on synthetic data. Counts only: a doctor's segment is never shown on its own
+and never orders a rep's work (SPEC v1 scope: no HCP ranking). Missing data stays unknown.
+"""
+
+from __future__ import annotations
+
+# ---------- adoption: Kisqali's share of the doctor's new CDK4/6 patients (A37, Kira) ----------
+
+KISQALI_FIRST = "Kisqali-first"
+USES_BOTH = "Uses both"
+MAINLY_ABEMA = "Mainly abemaciclib"
+NOT_YET = "Not yet prescribing Kisqali"
+TOO_FEW = "Too few starts to judge"
+NO_STARTS = "No CDK4/6 starts yet"
+ADOPTION = (KISQALI_FIRST, USES_BOTH, MAINLY_ABEMA, NOT_YET, TOO_FEW, NO_STARTS)
+SHARE_CUTS = (0.6, 0.3)  # >= 60% Kisqali-first; >= 30% uses both; below that mainly abemaciclib
+# A share on one or two patients swings on a single patient, so a doctor needs this many CDK4/6
+# starts year to date before getting a share-based group (A37: our design choice, no source).
+MIN_CLASS_STARTS = 5
+
+
+def adoption_of(nbrx: float, class_nbrx: float) -> str:
+    if class_nbrx <= 0:
+        return NO_STARTS
+    if class_nbrx < MIN_CLASS_STARTS:
+        return TOO_FEW
+    if nbrx <= 0:
+        return NOT_YET
+    share = nbrx / class_nbrx
+    if share >= SHARE_CUTS[0]:
+        return KISQALI_FIRST
+    return USES_BOTH if share >= SHARE_CUTS[1] else MAINLY_ABEMA
+
+
+# ---------- potential: volume tiers, the way prescription deciles are built (A38) ----------
+
+HIGH, MEDIUM, LOW = "High", "Medium", "Low"
+POTENTIAL = (HIGH, MEDIUM, LOW)
+# Doctors are sorted by CDK4/6 class volume. Those writing the top 50% of all volume are high
+# potential, the next 30% medium, the last 20% low: the same idea as deciles 6-10 / 3-5 / 1-2
+# when each decile holds a tenth of the volume. Cut points are a team convention (A38).
+POTENTIAL_CUTS = (0.5, 0.8)
+
+
+def potential_tiers(volume: dict[str, float]) -> dict[str, str]:
+    """Potential tier per doctor from class volume (e.g. CDK4/6 prescriptions year to date).
+
+    A doctor's tier depends on how much of the total volume the doctors above them write, so a
+    few very large prescribers fill the high tier. Ties are broken by id, so it is repeatable."""
+    total = sum(v for v in volume.values() if v > 0)
+    tiers: dict[str, str] = {}
+    above = 0.0
+    for hcp, v in sorted(volume.items(), key=lambda kv: (-kv[1], kv[0])):
+        if total <= 0 or v <= 0:
+            tiers[hcp] = LOW
+            continue
+        before = above / total
+        tiers[hcp] = (
+            HIGH if before < POTENTIAL_CUTS[0] else MEDIUM if before < POTENTIAL_CUTS[1] else LOW
+        )
+        above += v
+    return tiers
+
+
+# ---------- segment: potential x adoption, named for what leadership does with it ----------
+
+GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY = (
+    "Grow",
+    "Defend",
+    "Develop",
+    "Maintain",
+    "Light touch",
+    "Too early to tell",
+)
+SEGMENTS = (GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY)
+
+# What each segment is and the support it usually gets. Generic industry practice for targeting
+# (S090, S091, S096), not company policy (A38): the brand team sets the real playbook.
+DESCRIPTION = {
+    GROW: "Many CDK4/6 patients; Kisqali is under 60% of new ones",
+    DEFEND: "Many CDK4/6 patients; Kisqali-first",
+    DEVELOP: "Some CDK4/6 patients; Kisqali is under 60% of new ones",
+    MAINTAIN: "Some CDK4/6 patients; Kisqali-first",
+    LIGHT: "Few CDK4/6 patients",
+    EARLY: "Enough patients, but too few new ones this year to read a share",
+}
+TYPICAL_SUPPORT = {
+    GROW: "Most of the opportunity. Clear the documented barriers first, then add call time.",
+    DEFEND: "Keep access smooth and answers fast; watch for competitor mentions.",
+    DEVELOP: "Targeted education with approved materials; close open questions.",
+    MAINTAIN: "Regular service calls.",
+    LIGHT: "Approved materials and remote contact; fewer in-person calls.",
+    EARLY: "Revisit when more new-patient data is published.",
+}
+
+
+def segment_of(tier: str, adoption: str) -> str:
+    if tier == LOW:
+        return LIGHT
+    if adoption in (TOO_FEW, NO_STARTS):
+        return EARLY
+    if tier == HIGH:
+        return DEFEND if adoption == KISQALI_FIRST else GROW
+    return MAINTAIN if adoption == KISQALI_FIRST else DEVELOP

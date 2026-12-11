@@ -57,6 +57,11 @@ The demo date defaults to **Monday Apr 13, 2026**. Don't change it.
 - **Brand insights**: top themes. Topics with too few notes, reps or doctors are held back for
   privacy.
 
+- **HCP segments**: the "Where to act" card. Grow is 15 doctors writing 44% of CDK4/6 prescriptions,
+  but Kisqali has only 45% of their new patients. Reps hear education needs and access barriers, so
+  send access support to the 2 open issues (~$140K of starts at risk) and plan education, not just
+  more calls. Counts only: no doctor is listed, and reps never see a segment.
+
 ## 5. Drug safety (safety_demo, optional): the queue (30 s)
 
 - **Safety queue** for Apr 13. Kowalski has moved to forwarded because the rep tapped the button.

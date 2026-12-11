@@ -121,6 +121,17 @@ def _actions() -> list[tuple[str, str, str]]:
                 f"${n * per:,.0f} at risk. Send the access & reimbursement contact there first.",
                 "pages/2_Field_leadership.py",
             ))  # fmt: skip
+    from pfna.insights import Threshold
+
+    g = _grow(Threshold())
+    if g and g["kisqali_new_share"] is not None:
+        out.append((
+            "segments",
+            f"**Grow segment:** {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 "
+            f"prescriptions, but Kisqali has {g['kisqali_new_share']:.0%} of their new patients. "
+            "See what reps hear from them and where support should go.",
+            "pages/9_HCP_segments.py",
+        ))  # fmt: skip
     rs = crm.review_summary()
     if rs.get("pending"):
         out.append((
@@ -153,6 +164,26 @@ def _brand() -> str:
     return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} topic mentions"
 
 
+def _segments() -> str:
+    from pfna.insights import Threshold
+
+    g = _grow(Threshold())
+    return (
+        f"Grow: {g['doctors']} doctors, {g['volume_share']:.0%} of CDK4/6 volume"
+        if g
+        else "No Grow doctors yet"
+    )
+
+
+def _grow(threshold) -> dict | None:
+    if not ins:
+        return None
+    from cc_data import segment_summary
+
+    rows = segment_summary(END, ins, threshold)["segments"]
+    return next((r for r in rows if r["segment"] == "Grow"), None)
+
+
 def _review() -> str:
     from pfna import crm
 
@@ -171,6 +202,8 @@ CARDS = [
      "Where should access support go first, next to each territory's goal gap?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
      "Which access barriers, questions and competitor mentions recur?", _brand),
+    ("segments", "pages/9_HCP_segments.py", "HCP segments",
+     "Which groups of doctors hold the opportunity, and what support does each need?", _segments),
     ("data_review", "pages/8_Field_data_review.py", "Field data review",
      "Is the AI's reading right on the notes it was not sure about?", _review),
     ("ai_ops", "pages/4_AI_operations.py", "Cost and scale",

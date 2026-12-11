@@ -49,6 +49,7 @@ BLOCKED_ROLES = {"rep", "field_rep", "sales_rep"}
 PAGE_ROLES = {
     "brand_insights": {"leadership", "admin"},
     "field_leadership": {"leadership", "admin"},
+    "segments": {"leadership", "admin"},  # counts only; reps never see segments
     "drug_safety": {"drug_safety", "leadership", "admin"},
     "ai_ops": {"admin"},
     "quality": {"admin"},
