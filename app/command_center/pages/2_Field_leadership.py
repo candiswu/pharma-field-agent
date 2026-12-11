@@ -400,6 +400,9 @@ if not open_df.empty:
             territory=("Territory", lambda t: ", ".join(sorted(set(t)))),
         )
         .reset_index()
+        # Biggest dots first and live-call places last: deck.gl draws in order, so a small new dot
+        # next to a busy place (Mount Vernon beside New Rochelle) stays visible on top.
+        .sort_values(["live", "n"], ascending=[True, False])
     )
     pts = [
         {

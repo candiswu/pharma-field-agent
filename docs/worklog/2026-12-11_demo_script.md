@@ -1,12 +1,15 @@
 # Live demo script (final presentation, Mon Dec 14)
 
-**One system, three seats, one note.** A rep logs a call by voice; the same minute drug safety sees
-the safety part with a one-business-day timer; leadership sees the counts and the dollars, never the
-case. Each login shows only what that job needs. About 7 minutes.
+**One conversation, four teams helped.** A rep's call note usually just sits in the CRM. Our agents
+read every note and get each part to the person who acts on it: the rep (what to do next), drug
+safety (a possible side effect, on a one-business-day clock), field leadership and the access team
+(a patient stuck on insurance, in dollars), and brand (what doctors are saying). People still make
+every decision. Each login shows only what that job needs. About 8 minutes, in three acts.
 
-Opening line: *"Reps write thousands of free-text notes a year. Nobody reads them all, so safety
-reports and access problems sit in them. We built one assistant with three seats: the rep, drug
-safety and leadership. Let's follow one note through all three."*
+Opening line: *"Reps write thousands of free-text notes a year. Nobody reads them all, so side
+effects, insurance problems and promises sit in them. Our agents read every note and route each
+piece to the team that acts on it, the same day. People still make every decision. Let's follow one
+rep through a Monday, then one live call through the company."*
 
 ## 0. Everything you need in one place
 
@@ -87,12 +90,29 @@ Change them before the apps go anywhere public.
 4. Sign in as `rep1` once at home to see the tour, then **reset again** so it shows fresh in class.
 5. Budget: each live note costs about $0.05 of the $50 live-demo budget. Never raise the limit
    without Candis.
+6. Pull the latest `candis/demo-day` and restart both apps: code changes load only on a fresh start.
+7. Rehearse once end to end and screen-record it, then reset again. The recording is the backup if
+   the mic, the wifi or the AI step fails on stage.
+8. Live notes use the API by default. If the key or budget is a problem, start the Rep Assistant
+   with `PFNA_LIVE_BACKEND=claude-code` in front of the command: same three checks through the
+   Claude subscription (the Dec 11 rehearsal ran this way, about 30 s).
 
-Both apps use the same "today": **Monday Apr 13, 2026**, at the real time of day. You can't pick a
-later date (that would make today's note look weeks late). Numbers below are what the screens show
-after a reset.
+**Two dates, forward only.** The demo moves through time once and never goes back:
 
-## 1. Rep (rep1): the first sign-in tour (30 s)
+- **Act 1, Monday Apr 13**: a busy Monday from the pilot, to show the rep's morning. Look only; log
+  nothing.
+- **Acts 2 and 3, Monday Jun 29** ("today", the last week of the quarter): the live call, and the
+  Hub the same minute.
+
+The Rep Assistant opens on Jun 29. After the tour, set **Demo date** in the sidebar to **Apr 13**;
+for Act 2 move it forward to **Jun 29**. **Never log a call on Apr 13**: the note would carry that
+date, and the Hub (always on Jun 29; Kira's quarter view runs to Jun 30) would show it 77 days late.
+Numbers below are what the screens show after a reset; the "after the call" numbers come from a
+full rehearsal of this exact note on Dec 11.
+
+## Act 1: a Monday morning (Rep Assistant, `rep1`, Apr 13), about 2.5 min
+
+### 1. The first sign-in tour (30 s)
 
 - Sign in. A 3-step tour opens. Click through it while you talk:
   1. *"You're already set up."* The territory and the 18 doctors come from the company's call
@@ -105,18 +125,25 @@ after a reset.
 - Say why a rep comes back: *"Reps spend about 17% of their time on admin (S116). This gives them
   a 30-second voice note instead of typing, visit prep in one tap, and a to-do list that remembers
   their promises. It's for them first."*
+- Close the tour. Sidebar → **Demo date** → **Apr 13, 2026**. *"Let's start on a busy Monday in
+  April."*
 
-## 2. Rep: Today (1 min)
+### 2. Today (1.5 min)
 
+- *"Nobody typed this list. The assistant read the notes and follow-up log for all 18 doctors and
+  left 5 things to do, each with the doctor's own words."*
 - **Safety** comes first, always. Dr. Martin Kowalski: **"Drug safety has it."** On Apr 8 the nurse
   said a patient's heart "feels like it's racing". The rep logged it but never sent a report. The
   assistant flagged it the moment the note was saved, and drug safety took it in the next morning.
   Say: *"The assistant is a safety net, not a replacement. The rep still sees a coaching line:
   send it within 1 business day next time."*
-- **To do**: 5 items, not 20. Order: a patient waiting on access first (Dr. Castellano: a first
-  fill on hold for a prior authorization), then office requests and the rep's own promises, then
-  answers the rep is waiting on from other teams. Oldest first in each group. Never by how much a
-  doctor prescribes.
+- **To do**: 5 items, not 20. A patient waiting on access comes first: **Dr. Naomi Castellano**,
+  where the pharmacist says a new patient's first fill is on hold until the insurer finishes the
+  prior authorization. Then office requests and the rep's own promises, oldest first (Dr. Rebecca
+  Stone's monitoring calendar, Dr. Anjali Desai: *"Told her I'd bring some"*, Dr. Walter Pierce's
+  navigator asking for patient materials). Last, **Dr. Daniel Osei**: waiting on Medical
+  Information. *"A medical question goes to Medical; the rep doesn't answer it. That's the
+  firewall."* Never ordered by how much a doctor prescribes.
 - The doctor's words sit right under each item, with who said it and when. Click **Full note**: the
   whole note opens with the words highlighted. *"No black box: every to-do points to the note."*
 - Mark one **Done**. The three buttons: **Done** (I did it), **Handed off** (another team owns it
@@ -125,79 +152,117 @@ after a reset.
 - **Older items to check** (folded): things over 30 days old that nobody logged as finished. They
   don't crowd today's list.
 
-## 3. Rep: Visit prep (45 s)
+### 3. My territory (20 s, optional)
 
-- Click **Dr. Owen Hartley** (prep saved Apr 1): 3 talking points, each with the rep's own words
-  under it, open items, and questions to ask.
-- Optional: **Dr. Henry Walsh** has no AI prep yet. The page still checks every note for safety
-  words (free keyword check) and shows the last visit. *"It never says 'nothing to worry about' when
-  it hasn't looked."*
+- A map of the rep's own 18 doctors (orange = something open), by place, then the rep's goal vs
+  actual. *"Group visits by place; see where you stand on the goal your pay is set against. Only
+  your own territory."* The places are fictional practices at real New York places (towns and
+  boroughs).
 
-## 4. Rep: My territory (20 s, optional)
+## The jump: fast-forward to today (10 s)
 
-- A map of the rep's own 18 doctors (orange = something open), by city, then the rep's goal vs
-  actual. *"Group visits by city; see where you stand on the goal your pay is set against. Only your
-  own territory."* The places are fictional practices at real New York places (towns and boroughs).
+- Sidebar → **Demo date** → **Jun 29, 2026**. *"Fast-forward to today: Monday Jun 29, the last week
+  of the quarter. I'm about to see Dr. Feld."*
+- Check the header says **Monday, Jun 29, 2026** before you go on.
 
-## 5. Rep: Log a call by voice (2 min)
+## Act 2: one live call (Rep Assistant, Jun 29), about 3 min
 
-- **Log a call** → Dr. Kowalski · *The doctor* · *In person*.
-- Tap the **green microphone** (it turns red while recording) and say (practise it, about 18 s):
+### 4. Visit prep: Dr. Marcus Feld (45 s)
 
-  > Saw Doctor Kowalski today. He said one of his patients on Kisqali had raised liver enzymes at
-  > the last blood test, so he paused the dose. His nurse told me a prior authorization for another
-  > patient was denied last week, and she asked for help with the appeal paperwork. I said I'd
-  > connect her with our access contact.
+- **Visit prep** → **Dr. Marcus Feld** (Bayview Oncology Partners, Mount Vernon). Every doctor has
+  an AI prep for this morning.
+- The recap: in January his coordinator needed prior authorization paperwork help, and the access
+  contact sorted it out. In February Dr. Feld asked how often ECGs are recommended early on; the
+  rep sent it to Medical Information, and **no answer is recorded**.
+- 2 talking points: *confirm the written answer from Medical arrived, and send any follow-up
+  question back to Medical*; keep it brief and ask for a better time to meet. *"It tells the rep
+  what's open, and what not to do: the rep doesn't answer the ECG question, Medical does."*
+- Safety: a January report (high liver tests) is already with drug safety, *"no re-forwarding
+  needed"*. The prep doesn't nag about something that's handled.
 
-- Tap again to stop. The words appear in about 10 seconds. Fix any word, then **Add record**. Show
-  the result: a safety flag (liver enzymes, dose paused), the access next step, and who said what
-  (the nurse's request stays the nurse's).
+### 5. Log the call by voice (2 min)
+
+- **Log a call** → Dr. Marcus Feld · *The doctor* · *In person*.
+- Tap the **green microphone** (it turns red while recording) and say (practise it, about 20 s):
+
+  > Saw Doctor Feld at Bayview today. He got the written answer from Medical about ECG timing. He
+  > said one of his patients on Kisqali had a low white blood cell count at her last blood test,
+  > so he's holding the dose. His coordinator said a prior authorization for a new patient was
+  > denied, and asked for help with the appeal. I said I'd connect her with our access contact.
+
+- Tap again to stop. The words appear in about 10 seconds. Fix any word, then **Add record**. The
+  AI step takes about 30 seconds: *"Three checks run now: an independent safety check, the rep's
+  next steps with every quote checked word for word, and topic tags for leadership."*
+- Show what it read (the Dec 11 rehearsal of this exact note):
+  - **Safety**: potential safety information, a low white blood cell count with the dose on hold,
+    said by Dr. Feld.
+  - **Loop closed**: the February question to Medical is answered, so the prep's open item is done.
+  - **Access**: the coordinator's prior authorization denial (her words stay hers, not the
+    doctor's), with the next step **access & reimbursement support**.
 - **Safety first: tap Send to drug safety.** The form is already filled in from the note: the
-  doctor's words, *Who told you* = Dr. Kowalski, *Drug* = Kisqali, and a marker on each part saying
+  doctor's words, *Who told you* = Dr. Feld, *Drug* = Kisqali, and a marker on each part saying
   whether the note has it. Leave *Patient* blank (*"drug safety follows up; never a name"*) and tap
   **Send to drug safety**. The page shows *Report SR-0001 sent*. Say: *"This is the report itself,
   not a checkbox saying 'I did it somewhere else'. The send time is the proof."*
 - **Confirm and submit** the call record. No reviewer sits in between: the rep's confirmation is the
   check.
+- Back on **Today**, the Safety box now says *Report SR-0001 sent about Dr. Marcus Feld at … Now:
+  waiting for drug safety's intake.* The new access to-do joins Today tomorrow morning (Today covers
+  notes up to 8:00); for now it's on the call record.
 - If the mic fails, type the same text. If the AI step fails, the page says so and the note is still
-  saved: show **Saved calls** instead.
+  saved: show **Saved calls** instead, or play the rehearsal recording.
 
-## 6. Drug safety (safety_demo): the note arrives, drug safety acts (1.5 min)
+## Act 3: the same minute, in the back office (Field Insights Hub), about 2.5 min
+
+### 6. Drug safety (`safety_demo`): the report arrives (1 min)
 
 - Switch tabs: *"Same system, different login. Drug safety sees only safety."* No dollars, no sales
   numbers.
-- **Safety queue**: *Open 1*. The note you just logged is the only card: the doctor's words, a green
-  **Report SR-0001 from the rep** with the send time and what the rep filled in, and what intake
-  still needs (e.g. no identifiable patient). *Reached drug safety on time* is already 15 of 15 and
-  *Rep forwarded on time* 10 of 15: the rep's report counted the moment it was sent.
+- **Safety queue**: *Open 1*. Dr. Feld's card is the only one, due in about a day: the doctor's
+  words, a green **Report SR-0001 from the rep** with the send time and what the rep filled in, and
+  what intake still needs (*Missing: identifiable patient*). *Reached drug safety on time* is
+  **18 of 18** and *Rep forwarded on time* **12 of 18** (17 of 17 and 11 of 17 before the call):
+  the rep's report counted the moment it was sent.
 - Click **Taken in**. The card moves to *Taken in by drug safety* and *Open* drops to 0. The other
   buttons: **Asked the rep for details** (the rep sees it on Today and answers with *Send more
   details*) and **Not a report** (needs a reason). Every click is saved with who and when.
-- Optional, back on the rep tab: **Today** shows the receipt *Report SR-0001 sent … Now: drug safety
-  took it in at …*. One system: the rep knows it landed.
-- Open **Taken in by drug safety**: *"Nothing is weeks old. Drug safety takes each flag in by the
-  next business morning. Five reports reached drug safety only because the assistant flagged them:
-  the rep never sent a report."* The table says why each was easy to miss (speaker not identified,
-  no patient named, the drug not named, another company's drug, a medical question sent instead).
-- *Rep forwarded on time 10 of 15* stays on purpose: the assistant catching it doesn't excuse the rep.
+- Optional, back on the rep tab: **Today** shows *… Now: drug safety took it in at …*. One system:
+  the rep knows it landed.
+- Open **Taken in by drug safety**: *"6 of these reached drug safety only through the assistant's
+  flag: the rep never sent a report. Of the 17 side-effect mentions in the pilot notes, reps never
+  forwarded 6, and the assistant caught all 6."* The table says why each was easy to miss (speaker
+  not identified, no patient named, the drug not named, another company's drug, a medical question
+  sent instead).
+- *Rep forwarded on time 12 of 18* stays on purpose: the assistant catching it doesn't excuse the
+  rep.
 
-## 7. Leadership (leader_demo): what to act on (1 min)
+### 7. Leadership (`leader_demo`): what to act on (1.5 min)
 
-- **Overview**: *Safety reports forwarded on time 10 of 15* (9 of 14 before today's report), "5 never
-  forwarded by the rep, 5 of them caught by the assistant". Counts only: *"Leaders see whether reports are on time, never the cases.
-  That's the firewall."* Revenue at risk and value protected are estimates (see `docs/NUMBERS.md`).
-- **What to act on** → **Field leadership**: goal attainment by territory, then under **Open access
-  issues** the **map** (bigger dot = more open issues at practices in that place; hover for the
-  count). Today's call shows as a **blue dot** and a **New · live call** row in the list. *"White
-  Plains has 4 open access issues, New Rochelle and Manhattan 3 each: that's where access &
-  reimbursement support goes first."* Territories are listed, never ranked (numbers as of Jun 30,
-  before the live call).
-- **Brand insights** (Kira's one-page story, read top to bottom): the bold headline first (new-patient
-  share vs the CDK4/6 market, and what reps hear from Grow doctors), then the prescription tiles, then
-  **What the field is hearing** (topics as a share of notes; small topics held back for privacy, safety
-  topics never shown here), then **Which doctors** (HCP segments: counts only, no doctor listed, reps
-  never see it) and **Where to act** (open access issues go to the access team in every segment).
-  Read the numbers off the screen on the day: they changed with the 9-rep data.
+- **Overview**: new patients vs goal (NBRx) 80%, up 3 points on Mar 31. Then **What to act on**:
+  *"This week North: 9 open access issues, $628,560 at risk. Send access support."* Before the call
+  it said 8 and $558,720: *"The call you just watched added one access issue and $69,840 at risk,
+  and leadership sees it the same day, not weeks later in prescription data."* Revenue at risk
+  $1,885,680 (was $1,815,840) and value protected $838,080 are estimates (see `docs/NUMBERS.md`).
+  *Safety reports on time* 67% (12 of 18) is counts only: *"Leaders see whether reports are on
+  time, never the cases. That's the firewall."*
+- **Field leadership**: goal attainment by territory, then **Open access issues**: the chip *1 open
+  issue from live calls in the Rep Assistant*, and the **map**. Mount Vernon now has a **blue dot**
+  (hover: *Mount Vernon, NY · North · 1 open access issue · 1 new from a live call*); before the
+  call it had none. White Plains has 4, New Rochelle and Manhattan 3 each. The list below has a
+  **New · live call** row. *"That's where access & reimbursement support goes this week."*
+  Territories are listed, never ranked; no doctor names on the map.
+- **Brand insights** (30 s, optional; Kira's one-page story, read top to bottom): the bold headline
+  first (new-patient share vs the CDK4/6 market, and what reps hear from Grow doctors), then the
+  prescription tiles, then **What the field is hearing** (topics as a share of notes; small topics
+  held back for privacy, safety topics never shown here), then **Which doctors** (HCP segments:
+  counts only, no doctor listed, reps never see it) and **Where to act** (open access issues go to
+  the access team in every segment). Read the numbers off the screen on the day.
+
+## Close (15 s)
+
+*"One conversation, four teams, the same day: the rep's next step, a safety report on the clock,
+an access problem on leadership's map, and topics for brand. The agents did the reading and the
+routing. People made every decision: the rep confirmed and sent, drug safety took it in."*
 
 ## What we cut, and where it went
 
@@ -221,7 +286,7 @@ after a reset.
 - **"A possible safety topic was spotted … H044-N03"?** A cross-check: the topic tagger saw a
   safety mention that no safety check flagged. For H044-N03 it was a stale screen: that note
   (Dr. Whitfield, "a few of their patients had liver problems") is flagged and was forwarded on time
-  on Apr 14, after demo day. With the current code it doesn't appear. If it ever does, it's now a card
+  on Apr 14. With the current code it doesn't appear. If it ever does, it's now a card
   drug safety decides (Taken in / Not a report), not a warning.
 - **"Your call plan 2026-Q2 (published Mar 16, 2026)"?** The list of doctors sales operations assigns
   each rep for the quarter, published two weeks before the quarter starts. The sidebar now says that in
@@ -237,11 +302,12 @@ after a reset.
   itself. Now **Done**, **Handed off**, **Not needed**, matching how CRMs let reps complete or
   dismiss a suggestion (S113).
 - **How many doctors does a rep have?** We didn't find a public number for oncology. Our pilot reps
-  have 11–18 on the call plan; oncology plans are account-based and small (S056).
-- **Why did Dr. Walsh's visit prep say "safety screen not available"?** Only 7 of 46 doctors have a
-  saved AI prep by Apr 13 (we generated prep only for the test dates). Now the page runs the free
-  keyword check on his notes and shows the last visit instead. Generating more preps costs money:
-  ask Candis first.
+  `rep1`–`rep3` have 11–18 on the call plan and Kira's six added reps 4–6; oncology plans are
+  account-based and small (S056).
+- **Why did Dr. Walsh's visit prep say "safety screen not available"?** On Apr 13 only the test
+  dates had a saved AI prep. Now all 74 doctors have one for the Jun 29 morning (generated Dec 11
+  through the Claude subscription), which is why visit prep is shown in Act 2. A doctor without a
+  prep still gets the free keyword check and the last visit.
 - **Is the Background section needed?** Trimmed to *Before you go*: payer access shows only when the
   doctor has an open access item; prescriptions are labeled "for your planning".
 - **What is My territory for?** The rep's own scorecard: the goal their incentive pay is set
@@ -263,9 +329,19 @@ after a reset.
   work at district level. The evaluation unit is still a case (held-out score above).
 - *Would a report sit open for weeks?* No. Drug safety takes each flag in by the next business
   morning (the pilot's earlier decisions are synthetic). What can be late is the rep's own forward:
-  5 of 14 were never forwarded by the rep, and all 5 still reached drug safety through the
+  6 of 17 were never forwarded by the rep, and all 6 still reached drug safety through the
   assistant. The FDA clock (15 calendar days for serious, unexpected events, S013) runs from when
   the company first knew, so day 1 matters.
+- *Why two dates?* Apr 13 is a busy Monday from the pilot, to show a rep's morning list. Jun 29 is
+  "today", the last week of the quarter, where the live call happens so it shows as new in every
+  seat. We only move forward in time, never back.
+- *Is this really agents?* Each note goes through three AI steps (an independent safety check, the
+  rep's next steps with every quote checked word for word against the note, and topic tags), and
+  the software routes each result to the team that owns it. The agents read and route; people
+  decide: the rep confirms and sends, drug safety takes it in. That's what makes it deployable in a
+  regulated company.
+- *Do you have a time-saved number?* Not one we measured. Admin takes about 17% of rep time (S116);
+  we don't claim how much of it this removes.
 - *Why two on-time numbers?* "Reached drug safety on time" is the company's view; "Rep forwarded on
   time" is the rep's habit. The first protects patients and the deadline; the second is what a
   manager coaches.

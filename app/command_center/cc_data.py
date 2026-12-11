@@ -792,6 +792,22 @@ def latest_case_runs(root: Path = REC_RUNS, data_dir: Path = DATA) -> dict[str, 
     return out
 
 
+def distinct_quotes(evidence: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Drop a quote that repeats an earlier one from the same record: the two safety checks often
+    quote the same sentence, one with a word or two more ("He said ..."). The first is kept."""
+
+    def norm(s: str) -> str:
+        return " ".join(re.sub(r"[^\w\s]", " ", s.lower()).split())
+
+    out: list[tuple[str, str]] = []
+    for rid, ex in evidence:
+        n = norm(ex)
+        if any(r == rid and (n in norm(e) or norm(e) in n) for r, e in out):
+            continue
+        out.append((rid, ex))
+    return out
+
+
 def safety_due(learned: datetime) -> datetime:
     """Drug-safety target (A4, confirmed by the mentor Dec 4): within 24 hours of the rep learning
     it, i.e. one business day. A deadline that lands on a weekend moves to Monday at the same time.
@@ -1614,6 +1630,7 @@ def live_safety_items(as_of: datetime) -> list[dict]:
         for layer in ("rules", "classifier"):
             for ex in (scr.get(layer) or {}).get("excerpts") or []:
                 evidence.append((f["note_id"], ex))
+        evidence = distinct_quotes(evidence)
         documented = set(res.get("minimum_elements_documented") or [])
         out.append(
             {
