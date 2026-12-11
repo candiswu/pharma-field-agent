@@ -155,7 +155,8 @@ Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, wh
   (S001) on therapy for up to 3 years (S009, S039): new patients level off at ~56% of new CDK4/6 starts (Novartis
   claims above 60% in the US, S084) while TRx keeps rising ~+32% Jan to Jun. Novartis's global sales (all settings,
   direction only) were still growing in early 2026 but more slowly (S083). On the demo screen (Jun 30, Jan-May
-  published) the TRx trend reads +21% and the share 55%: June data is not out yet. The build
+  published) TRx reads +21% (Apr–May vs Jan–Feb) and new-patient share 54%, flat while CDK4/6 new patients grew
+  38% (55% year to date): June data is not out yet. The build
   fails if the data leaves these bands. Researched by our researcher agent; US prescription counts are not public,
   so we match direction and size, not exact numbers (A13).
 - **Looks like syndicated data.** Values are projected estimates with decimals (e.g. 3.4 TRx), like IQVIA
