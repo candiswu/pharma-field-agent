@@ -17,6 +17,7 @@ from cc_common import (
     current_role,
     details,
     footer,
+    glossary,
     kpi,
     legend_line,
     page_setup,
@@ -317,4 +318,6 @@ elif plat:
     st.subheader("Your pages")
     _cards(plat, 4)
 
+glossary(["NBRx", "Goal attainment / IC", "Hub services / PA", "Abandonment", "WAC / LTV",
+          "Pharmacovigilance / AE"])  # fmt: skip
 footer()

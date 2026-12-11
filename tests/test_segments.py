@@ -185,3 +185,21 @@ def test_field_leadership_access_list_is_oldest_first_without_rx():
     t = tables[0]
     assert not any("TRx" in c or "NBRx" in c or "share" in c.lower() for c in t.columns)
     assert list(t["Days open"]) == sorted(t["Days open"], reverse=True)
+
+
+def test_pages_tell_one_story_without_duplicates():
+    """Kira, Dec 11: one question per page. Market share and TRx vs the competitor live only on Brand
+    insights; the revenue-at-risk figure is the same number, under the same name, on every page."""
+    from test_apps_command_center import _page
+
+    fl = _page("2_Field_leadership.py", "field_leadership")
+    bi = _page("1_Brand_insights.py", "leadership")
+    assert not fl.exception and not bi.exception
+    fl_labels = [m.label for m in fl.metric]
+    assert not any("share" in x.lower() or x.startswith("TRx") for x in fl_labels)
+    risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (estimate)"}
+    bi_text = " ".join(md.value for md in bi.markdown)
+    assert len(risk) == 1 and next(iter(risk)) in bi_text  # same $ on both pages
+    assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
+    subs = [s.value for s in bi.subheader]
+    assert subs[0].startswith("Brand performance") and subs[-1].startswith("Which doctors")

@@ -3,7 +3,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, how_it_works, kpi, legend_line, page_setup, require, ui
+from cc_common import footer, glossary, how_it_works, kpi, legend_line, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
@@ -101,7 +101,9 @@ sk_prev = safety_kpis([i for i in safety_queue(latest_case_runs())
                        if i.get("occurred_at") is None or i["occurred_at"] <= prev])  # fmt: skip
 st.subheader("Scorecard")
 with ui.card("fl-scorecard"):
-    s = st.columns(5)
+    # Three numbers a sales leader owns (Kira, Dec 11: one question per page). Market share and TRx vs the
+    # competitor live on Brand insights, so the board never sees the same measure twice with two windows.
+    s = st.columns(3)
     pub = gg_all[gg_all["actual"].notna()] if not gg_all.empty else gg_all
     if not pub.empty:
         att = pub["actual"].sum() / pub["goal"].sum()
@@ -109,36 +111,26 @@ with ui.card("fl-scorecard"):
         kpi(s[0], "NBRx vs goal", f"{att:.0%}", pts, f"{pts:+d} pts", better="up",
             since="vs goal", help="New-to-brand patients vs goal, year to date. 100% = on goal. Goals are the "
                                   "brand forecast split across territories, the basis of incentive pay.")  # fmt: skip
-    has_class = not trm.empty and "class_nbrx" in trm
-    if has_class:
-        s[1].metric("New-patient share", f"{trm.nbrx.sum() / trm.class_nbrx.sum():.0%}",
-                    help="Kisqali's share of new CDK4/6 patients, year to date. For reference, Novartis "
-                         "reports more than 60% in the US (company figure).")  # fmt: skip
-    if not trm.empty:
-        by_m = trm.groupby("month")[["trx"]].sum()
-        if len(by_m) >= 4:
-            g = by_m.trx.iloc[-2:].sum() / by_m.trx.iloc[:2].sum() - 1
-            first2 = "–".join(datetime.strptime(x, "%Y-%m").strftime("%b") for x in by_m.index[:2])
-            kpi(s[2], f"TRx, {datetime.strptime(by_m.index[-1], '%Y-%m'):%b}", f"{by_m.trx.iloc[-1]:,.0f}", g,
-                f"{g:+.0%}", better="up", since=f"vs {first2}",
-                help="Total prescriptions; last two published months vs the first two.")  # fmt: skip
     risk, risk_prev = (
         revenue_at_risk(n_open, abandon, value),
         revenue_at_risk(n_open_prev, abandon, value),
     )
-    kpi(s[3], "Revenue at risk", f"${risk:,.0f}", risk - risk_prev if has_prev else None,
+    kpi(s[1], "Revenue at risk (estimate)", f"${risk:,.0f}", risk - risk_prev if has_prev else None,
         f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev) / 1000:,.0f}k", better="down", since=since,
         help=f"{n_open} open access issues ({n_open_prev} on {prev:%b %-d}). Lower is better. Detail below.")  # fmt: skip
     if sk["flags"]:
         rate, rate_prev = sk["on_time"] / sk["flags"], (sk_prev["on_time_rate"] or 0)
         pts = round(100 * (rate - rate_prev))
-        kpi(s[4], "Safety on time", f"{rate:.0%}", pts if has_prev else None, f"{pts:+d} pts", better="up",
+        kpi(s[2], "Safety on time", f"{rate:.0%}", pts if has_prev else None, f"{pts:+d} pts", better="up",
             since=since,
             help=f"{sk['on_time']} of {sk['flags']} forwarded within one business day. Target: all.")  # fmt: skip
     legend_line()
 
-# ---- 2. Brand performance: does the territory follow the brand's real trend? ----
-st.subheader("Brand performance")
+# ---- 2. Goal attainment: new patients vs goal, district and territory ----
+st.subheader(
+    "Goal attainment (IC goals)",
+    help="Market share and Kisqali vs the competitor are on Brand insights; this page is about goal and execution.",
+)
 if trm.empty:
     st.write("No published prescription data on this date.")
 else:
@@ -149,47 +141,23 @@ else:
     month["Month"] = month["month"].map(lambda ym: datetime.strptime(ym, "%Y-%m").strftime("%b"))
     m_order = list(month["Month"])
     x_month = alt.X("Month:N", title=None, sort=m_order, axis=alt.Axis(labelAngle=0))
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**New patients vs goal** · bars = patients, dashed line = goal")
-        bars = (
-            alt.Chart(month)
-            .mark_bar(color="#1F6B5A", opacity=0.85, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
-            .encode(
-                x=x_month,
-                y=alt.Y("nbrx:Q", title="Patients (NBRx)"),
-                tooltip=["Month", alt.Tooltip("nbrx:Q", format=".0f", title="Patients"),
-                         alt.Tooltip("goal:Q", format=".0f", title="Goal")],
-            )
-        )  # fmt: skip
-        goal_line = (
-            alt.Chart(month.dropna(subset=["goal"]))
-            .mark_line(color="#4A4E54", strokeDash=[4, 3], point=True)
-            .encode(x=x_month, y="goal:Q")
+    st.markdown("**New patients vs goal** · bars = patients, dashed line = goal")
+    bars = (
+        alt.Chart(month)
+        .mark_bar(color="#1F6B5A", opacity=0.85, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
+        .encode(
+            x=x_month,
+            y=alt.Y("nbrx:Q", title="Patients (NBRx)"),
+            tooltip=["Month", alt.Tooltip("nbrx:Q", format=".0f", title="Patients"),
+                     alt.Tooltip("goal:Q", format=".0f", title="Goal")],
         )
-        st.altair_chart((bars + goal_line).properties(height=220), width="stretch")
-    with right:
-        cols = [c for c in ("trx", "abemaciclib_trx") if c in month]
-        long = month.melt(["month", "Month"], cols, "measure", "value")
-        long["measure"] = long["measure"].map(
-            {"trx": "Kisqali", "abemaciclib_trx": "Abemaciclib (competitor)"}
-        )
-        st.markdown("**Total prescriptions: Kisqali vs competitor**")
-        st.altair_chart(
-            alt.Chart(long)
-            .mark_line(point=True, strokeWidth=2.5)
-            .encode(
-                x=x_month,
-                y=alt.Y("value:Q", title="Prescriptions (TRx)"),
-                # Same colours as Brand insights: Kisqali green, competitor gray.
-                color=alt.Color("measure:N", title=None, legend=alt.Legend(orient="top"),
-                                scale=alt.Scale(domain=["Kisqali", "Abemaciclib (competitor)"],
-                                                range=["#1F6B5A", "#A89F91"])),
-                tooltip=["Month", "measure", alt.Tooltip("value:Q", format=",.0f")],
-            )
-            .properties(height=220),
-            width="stretch",
-        )  # fmt: skip
+    )  # fmt: skip
+    goal_line = (
+        alt.Chart(month.dropna(subset=["goal"]))
+        .mark_line(color="#4A4E54", strokeDash=[4, 3], point=True)
+        .encode(x=x_month, y="goal:Q")
+    )
+    st.altair_chart((bars + goal_line).properties(height=220), width="stretch")
     last3 = sorted(trm["month"].unique())[-3:]
     tt = (
         trm[trm.month.isin(last3)]
@@ -205,16 +173,18 @@ else:
     if "class_trx" in tt:
         tt["Share of CDK4/6 TRx (3 mo)"] = tt["trx"] / tt["class_trx"]
         tt["Share of new CDK4/6 patients (3 mo)"] = tt["nbrx"] / tt["class_nbrx"]
-    tt["Kisqali TRx (3 mo)"] = tt["trx"]
-    show = [c for c in ("territory", "NBRx YTD", "Attainment YTD", "Kisqali TRx (3 mo)",
-                        "Share of CDK4/6 TRx (3 mo)", "Share of new CDK4/6 patients (3 mo)") if c in tt]  # fmt: skip
+    show = [
+        c
+        for c in ("territory", "NBRx YTD", "Attainment YTD", "Share of new CDK4/6 patients (3 mo)")
+        if c in tt
+    ]
     for c in show:  # whole percentages read faster than 74.90%
         if "Attainment" in c or "Share" in c:
             tt[c] = tt[c] * 100
     pct = st.column_config.NumberColumn(format="%.0f%%")
     st.dataframe(tt[show].rename(columns={"territory": "Territory"}), hide_index=True, width="stretch",
                  column_config={c: pct for c in show if "Attainment" in c or "Share" in c} |
-                 {c: st.column_config.NumberColumn(format="%.0f") for c in ("NBRx YTD", "Kisqali TRx (3 mo)")})  # fmt: skip
+                 {c: st.column_config.NumberColumn(format="%.0f") for c in ("NBRx YTD",)})  # fmt: skip
     if "Attainment YTD" in tt and tt["Attainment YTD"].notna().any():
         st.markdown("**New patients vs goal by territory, year to date** · dashed line = 100%")
         att_df = tt[["territory", "Attainment YTD"]].dropna()
@@ -262,7 +232,10 @@ else:
                                                                               max_value=100)},
     )  # fmt: skip
 
-st.subheader("Access: starts at risk")
+st.subheader(
+    "Access: patient starts at risk",
+    help="Prior authorization (PA), benefits or cost barriers reps hear about; unresolved ones risk abandonment.",
+)
 with ui.card("fl-kpis"):
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Access issues raised", len(df))
@@ -510,4 +483,6 @@ how_it_works(
     ]
 )
 
+glossary(["NBRx", "Goal attainment / IC", "Leading vs lagging indicators", "Call plan / reach & frequency",
+          "Hub services / PA", "Abandonment", "WAC / LTV", "OIG / Anti-Kickback", "Pharmacovigilance / AE"])  # fmt: skip
 footer()
