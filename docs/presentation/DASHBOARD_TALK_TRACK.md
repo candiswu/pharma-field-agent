@@ -42,9 +42,17 @@ answers one decision that person makes every week."
 
 ## Brand insights (brand team / marketing)
 "What doctors and offices are telling the field, without exposing any note, rep or doctor."
-- **What the field is hearing**: note counts by theme (access, education, competitor, objections), Q2 vs Q1.
-  "Hidden" = fewer than 5 notes, so the privacy rule suppresses it (A14).
+- **What the field is hearing**: notes by theme (access, education, competitor, objections). The arrow compares
+  each theme's **share of notes** in Q2 with Q1 (Q2 has fewer notes: 72 vs 112), e.g. education requests 34% → 24%.
+  "Too few" = under the privacy minimum: 5 notes from 3 reps about 3 doctors (A14).
 - **Most common topics**: what to build materials for next (e.g. patient materials, monitoring schedule).
+  The chip says how many topics clear the privacy minimum (6 of 28 with 3 reps).
+- **Which doctors** (HCP segments): how brand teams already segment, potential (CDK4/6 volume) × Kisqali's share of
+  new patients, built twice a year and held. What PFNA adds is *why*: what reps hear from each segment.
+  Demo line: "Grow is 15 doctors writing 44% of CDK4/6 prescriptions, but Kisqali has 45% of their new patients vs 55%
+  overall. Reps hear education needs and access barriers: access team to 2 open issues, $139,680." Then: "Prescription
+  data alone would miss this: Light touch doctors write 19% of volume but hold 4 open access issues, $279,360, the
+  most of any segment. Access support follows the issue, not the segment."
 - **Brand performance**: Rx trend next to the field themes, with a bold line saying whether the gap to the
   competitor is closing. Syndicated data lags about two weeks.
 
@@ -53,6 +61,10 @@ answers one decision that person makes every week."
 closes a case." The day picker is a demo clock: it shows what is due today vs past target on that day.
 
 ## Likely questions
+- *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient
+  share, rebuilt once or twice a year); we add the field's documented barriers per segment and flag open access issues
+  the volume ranking would deprioritize. Limits we state: class volume is mostly metastatic use (an adjuvant team would
+  add claims-based eligible-patient estimates); cut points are our convention.
 - *Why so few words on screen?* Executives scan numbers; definitions are one hover away and the calculation
   panel cites every source.
 - *Are these real dollars?* No, they're labeled estimates from public sources plus a mentor-confirmed lifetime
