@@ -22,7 +22,7 @@ import json
 import re
 import statistics
 from dataclasses import dataclass, field
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -711,9 +711,26 @@ def safety_queue(runs: dict[str, dict], data_dir: Path = DATA) -> list[dict]:
 def hcp_names(data_dir: Path = DATA) -> dict[str, dict]:
     """hcp_id -> {hcp_name, site_name} for display (X1: names first, IDs secondary)."""
     return {
-        r["hcp_id"]: {"hcp_name": r["hcp_name"], "site_name": r["site_name"]}
+        r["hcp_id"]: {
+            "hcp_name": r["hcp_name"],
+            "site_name": r["site_name"],
+            "site_id": r["site_id"],
+        }
         for r in _csv(data_dir / "hcps.csv")
     }
+
+
+# Safety demo day (Candis, Dec 11): Monday Apr 13, when two reports learned Apr 8 are a few days
+# past target. A note a rep logs live moves the clock to its day, so it shows at once.
+SAFETY_DEMO_DAY = date(2026, 4, 13)
+
+
+def safety_demo_as_of() -> datetime:
+    """Default clock for the safety queue and the Overview: Apr 13 at 9:00, or the end of the
+    newest live note's day if later (newest live note's day wins)."""
+    live = [datetime.fromisoformat(n["occurred_at"]).date() for n in crm.live_notes()]
+    day = max([SAFETY_DEMO_DAY, *live])
+    return datetime.combine(day, time(23, 59) if day in live else time(9, 0))
 
 
 def safety_worklist(

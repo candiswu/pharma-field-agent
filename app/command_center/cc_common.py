@@ -3,6 +3,10 @@
 Login is a demo role check for internal users, read from the `[command_center.users]` section of
 `.streamlit/secrets.toml` (never committed; see `app/command_center/secrets.toml.example`). It is not production authentication: no hashing, no SSO.
 Reps have no role here at all (SPEC v1.12): a "rep" account is refused even if someone adds one.
+
+Personas (Candis, Dec 11): Leadership and Drug safety are the demo logins; Admin is the internal
+platform owner. Older account roles map onto them in code (`ROLE_ALIASES`), so the secrets file
+does not change: brand and field_leadership act as Leadership; ai_ops and data_review as Admin.
 """
 
 from __future__ import annotations
@@ -26,28 +30,41 @@ FOOTER = (
 )
 
 ROLES = {
-    "brand": "Brand team / insights & analytics",
-    "field_leadership": "Field leadership (district / regional manager)",
-    "drug_safety": "Drug safety intake (simulated)",
-    "ai_ops": "Commercial ops / AI operations",
-    "data_review": "Field data review (insights analyst / data steward)",
-    "admin": "Demo admin (all internal pages)",
+    "leadership": "Commercial leadership (sales and brand)",
+    "drug_safety": "Drug safety",
+    "admin": "Platform team (admin)",
+}
+# Older account roles keep working: each maps onto one of the three personas above.
+ROLE_ALIASES = {
+    "brand": "leadership",
+    "field_leadership": "leadership",
+    "ai_ops": "admin",
+    "data_review": "admin",
 }
 BLOCKED_ROLES = {"rep", "field_rep", "sales_rep"}
 
-# Least privilege: each internal page is open to its own audience plus the demo admin.
+# Least privilege: business pages for leadership, the queue for drug safety (leadership may look,
+# read only), and everything technical for the platform team. Mentor, Dec 4: "data quality and
+# lineage are not for business people".
 PAGE_ROLES = {
-    "brand_insights": {"brand", "admin"},
-    "field_leadership": {"field_leadership", "admin"},
-    "drug_safety": {"drug_safety", "admin"},
-    "ai_ops": {"ai_ops", "admin"},
-    "quality": {"ai_ops", "admin"},
-    # Checks the AI's tags on new notes before they reach any report (Proposed SPEC v1.15).
-    "data_review": {"data_review", "admin"},
-    # Lineage (rules and sources behind each number) is the platform owner's view: mentor, Dec 4,
-    # "data quality and lineage are not for business people". Business users get plain numbers.
-    "lineage": {"ai_ops", "admin"},
+    "brand_insights": {"leadership", "admin"},
+    "field_leadership": {"leadership", "admin"},
+    "drug_safety": {"drug_safety", "leadership", "admin"},
+    "ai_ops": {"admin"},
+    "quality": {"admin"},
+    # Only records the AI was really unsure about come here (crm.review_reasons).
+    "data_review": {"admin"},
+    "lineage": {"admin"},
+    "about": {"admin"},
 }
+
+
+def persona(role: str | None) -> str | None:
+    """The persona an account role acts as (None if unknown or blocked)."""
+    if not role or role in BLOCKED_ROLES:
+        return None
+    role = ROLE_ALIASES.get(role, role)
+    return role if role in ROLES else None
 
 
 def _users() -> dict:
@@ -64,28 +81,24 @@ def check_login(username: str, password: str) -> str | None:
         return None
     if not hmac.compare_digest(str(u.get("password", "")), password):
         return None
-    role = str(u.get("role", ""))
-    if role in BLOCKED_ROLES or role not in ROLES:
-        return None
-    return role
+    return persona(str(u.get("role", "")))
 
 
 def current_role() -> str | None:
-    return st.session_state.get("cc_role")
+    return persona(st.session_state.get("cc_role"))
 
 
 def login_form() -> None:
     ui.brand_mark("Field Insights Hub")
     ui.header(
         "Sign in",
-        "Back office for brand, field leadership, drug safety and AI operations. "
-        "Field reps use the separate Rep Assistant and cannot sign in here.",
+        "Back office for commercial leadership and drug safety. Field reps use the separate Rep "
+        "Assistant and cannot sign in here.",
     )
     if not _users():
         st.warning(
-            "No demo users configured. Add the sections from "
-            "`app/command_center/secrets.toml.example` to `.streamlit/secrets.toml` (not "
-            "committed) and restart."
+            "Sign-in is not set up on this computer yet. Ask the platform team to add the user "
+            "accounts (see app/command_center/secrets.toml.example), then reload this page."
         )
         return
     with st.form("login"):
@@ -98,7 +111,10 @@ def login_form() -> None:
                 st.session_state["cc_user"] = username.strip().lower()
                 st.rerun()
             else:
-                st.error("Sign-in failed. Internal roles only; field reps have no access.")
+                st.error(
+                    "That username and password don't match. Check them and try again. Field reps "
+                    "sign in to the Rep Assistant instead."
+                )
 
 
 def sidebar_user() -> None:
@@ -140,7 +156,11 @@ def require(page_key: str) -> str:
         footer()
         st.stop()
     if role not in PAGE_ROLES[page_key]:
-        st.error(f"Your role ({ROLES[role]}) does not have access to this page.")
+        st.info(
+            f"This page isn't part of your view ({ROLES[role]}). Use the menu on the left to open "
+            "your pages, or ask the platform team if you need access.",
+            icon=":material/lock:",
+        )
         footer()
         st.stop()
     return role

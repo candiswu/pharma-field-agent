@@ -1,4 +1,5 @@
-"""Field data review (Proposed SPEC v1.15): a person checks the AI's tags before a note counts.
+"""Field data review (Proposed SPEC v1.15; Admin-only and narrowed Dec 11): a person checks the AI's
+tags only when the AI was really unsure (crm.review_reasons); everything else is auto-accepted.
 
 Who: an insights analyst or data steward in commercial operations. Decision: is the AI's reading of
 this note (who said it, theme, topic, access status) right, so it may enter Brand insights and Field
@@ -10,7 +11,7 @@ flag already went to drug safety when the note was saved.
 """
 
 import streamlit as st
-from cc_common import current_role, footer, how_it_works, page_setup, require, ui
+from cc_common import current_role, footer, page_setup, require, ui
 from cc_data import territory_of
 
 from pfna import crm
@@ -19,8 +20,8 @@ from pfna.schemas import SpeakerRole
 
 page_setup(
     "Field data review",
-    "Check the AI's reading of each new note before it reaches any report.",
-    section="Data quality",
+    "Check the AI's reading of a new note when it was unsure, before the note reaches any report.",
+    section="Platform team",
 )
 require("data_review")
 
@@ -29,13 +30,13 @@ dec = summary["decisions"]
 m = st.columns(6)
 m[0].metric("Need a person", summary["pending"])
 m[1].metric("Auto-accepted", dec.get("auto_accept", 0),
-            help="The rep confirmed it and every certainty rule passed (A36).")  # fmt: skip
+            help="The rep confirmed it and nothing was uncertain, so no person needed to check it.")  # fmt: skip
 m[2].metric("Approved", dec.get("approve", 0))
 m[3].metric("Corrected", dec.get("correct", 0))
 m[4].metric("Rejected", dec.get("reject", 0))
 m[5].metric("Rep yet to confirm", summary.get("awaiting_rep", 0))
 ui.row(
-    ui.chip("A person checks only uncertain or safety notes + 1 in 10 at random", "gray"),
+    ui.chip("Only records the AI was unsure about come here", "gray"),
     ui.meta("Rep names hidden · safety handled by drug safety"),
 )
 st.write("")
@@ -51,7 +52,10 @@ def nice(x: str) -> str:
 
 queue = crm.review_queue(territories=territory_of())
 if not queue:
-    st.success("Nothing waiting. New notes appear here as soon as a rep saves one.")
+    st.success(
+        "Nothing waiting. A note comes here only when the AI was unsure about it, after the rep "
+        "confirms the call record."
+    )
 
 for item in queue:
     nid = item["note_id"]
@@ -65,7 +69,9 @@ for item in queue:
         )
         st.caption(f"{nid} · recorded speaker: {nice(item['speaker_role'])}")
         if item.get("reasons"):
-            st.markdown("**Why a person checks this:** " + "; ".join(item["reasons"]) + ".")
+            st.markdown(
+                "**Why a person checks this:** " + ui.clean("; ".join(item["reasons"])) + "."
+            )
         st.markdown(f"> {ui.e(item['text'])}")
         if item["safety_result"] in ("potential_safety_information", "unclear_review_needed"):
             ui.row(ui.chip("Safety flag: already with drug safety, not reviewed here", "red"))
@@ -75,8 +81,8 @@ for item in queue:
         tags = item["tags"]
         if not tags:
             st.warning(
-                "The AI could not produce valid tags for this note. Reject it (nothing goes "
-                "downstream; missing stays unknown) or ask AI operations to re-run it."
+                "The AI could not read this note. Reject it (nothing goes into reports; nothing is "
+                "guessed) or re-run the analysis from AI operations."
             )
             if st.button("Reject: not usable", key=f"rej-{nid}"):
                 crm.review(note_id=nid, reviewer=current_role(), decision="reject")
@@ -146,27 +152,18 @@ for item in queue:
             crm.review(note_id=nid, reviewer=current_role(), decision="reject")
             st.rerun()
 
-how_it_works(
-    [
-        "**Who does this in a company:** an insights analyst or data steward in commercial "
-        "operations. Nobody can read every note (mentor, Dec 4), so a person sees only a subset "
-        "(A36): after the rep confirms the call record, it comes here if the AI run or its tags "
-        "failed, any safety check flagged it, the two safety checks disagree, it changes an access "
-        "status, the speaker is unclear or differs from the rep's record, the rep said something "
-        "is wrong, or it falls in the 1-in-10 random audit. Everything else is accepted "
-        "automatically and counted as auto-accepted.",
-        "The random audit measures how often the auto-accepted records would have been "
-        "corrected; if that rate rises, the rules get stricter.",
-        "**Approve:** the AI's tags enter the validated layer; Brand insights (subject to A14) and "
-        "Field leadership count the note from then on.",
-        "**Correct:** your tags enter instead. The AI's original is kept, so AI operations can see "
-        "where it is wrong (totals only).",
-        "**Reject:** nothing goes downstream. The note stays in the rep's own record. Missing "
-        "stays unknown: nothing is guessed.",
-        "**Not shown here:** the rep's name (a privacy choice of this project, so notes never "
-        "become a way to monitor reps; many US companies do show it), the rep's private next "
-        "steps and ratings, and safety (drug safety already has any flag).",
-        "Quotes are verbatim from the note; a correction can change labels but not invent quotes.",
-    ]
-)
+with st.expander("When a record comes here", icon=":material/help:"):
+    st.markdown(
+        "After the rep confirms the call record, a person checks it only if:\n"
+        "- the AI analysis or its tags failed or could not finish;\n"
+        "- the two safety checks disagree;\n"
+        "- the speaker is unclear (the AI's speaker differs from the rep's record, or is unknown);\n"
+        "- the rep said something is wrong.\n\n"
+        "Everything else is accepted automatically. Safety flags go to drug safety at once, whatever "
+        "happens here.\n\n"
+        "**Approve** adds the AI's tags to the reports. **Save corrections** adds yours instead and "
+        "keeps the AI's original for quality tracking. **Reject** keeps the note out of every report; "
+        "it stays in the rep's own record. The rep's name, private next steps and ratings are never "
+        "shown here."
+    )
 footer()

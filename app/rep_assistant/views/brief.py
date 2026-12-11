@@ -38,18 +38,19 @@ followups = fu.followups_for_hcp(hcp_id, now, ds, runs)
 with ui.card("hcp"):
     ui.row(ui.name(hcp["hcp_name"]), ui.meta(f"{hcp['specialty']} · {hcp['site_name']}"))
     if brief is not None:
-        st.caption(f"Brief prepared {common.fmt_day(checked.run.decision_at)} · quotes re-checked")
+        st.caption(
+            f"Prepared {common.fmt_day(checked.run.decision_at)} from your notes and follow-up log"
+        )
     elif checked is None:
-        st.caption(f"No saved brief on or before {common.fmt_day(now)}.")
+        st.caption(f"No visit prep is ready for this doctor as of {common.fmt_day(now)}.")
 
 if brief is None:
     if checked is not None:
         st.warning(
-            "The saved brief is **incomplete** (it failed validation or re-checking), so it is not "
-            "shown. This does not mean there is nothing to do: the open items below come from "
-            "your notes."
+            "This visit prep **didn't pass its checks**, so it isn't shown. That doesn't mean "
+            "there's nothing to do: the open items below come straight from your notes."
         )
-    common.safety_unavailable("no valid saved brief")
+    common.safety_unavailable("no visit prep ready")
 else:
     assert isinstance(brief, PreCallBrief)
     # Safety first and separate: a commercial item never replaces it.
@@ -174,8 +175,8 @@ if access.policies:
             column_config={"Share of lives": st.column_config.NumberColumn(format="percent")},
         )
         st.caption(
-            "Plan-level policies only (fictional payers); never any patient's coverage. If the "
-            "office raises a PA problem, offer the access & reimbursement contact (A2)."
+            "Plan-level rules only, never a patient's coverage. If the office raises a prior "
+            "authorization problem, offer to connect them with the access & reimbursement contact."
         )
 
 trend = fu.rx_trend(hcp_id, now)
@@ -198,10 +199,11 @@ if trend.points:
         st.caption(
             f"Total prescriptions, {trend.source_label}, published "
             f"{common.fmt_day(trend.published_at)}. Context only: never used to order your work. "
-            "A trend only: don't quote the numbers to the doctor or read a patient event into a change (A9)."
+            "For your planning only: don't quote these numbers to the doctor, and a change doesn't "
+            "tell you anything about a patient."
             + (
-                " The adjuvant CDK4/6 class is Kisqali plus abemaciclib. Competitor volume is context for "
-                "your planning, never for comparative claims (approved messaging only). Synthetic data (A13)."
+                " The adjuvant CDK4/6 class is Kisqali plus abemaciclib. Use competitor numbers for "
+                "planning, never to make comparisons with the doctor."
                 if klass.points
                 else ""
             )
@@ -209,19 +211,12 @@ if trend.points:
 
 common.how_it_works(
     [
-        "The brief is read from a saved run; every quote is re-checked word for word against your "
-        "notes before it is shown. A brief that fails is marked incomplete, never 'nothing to do'.",
-        "Only records you could see by 8:00 on the demo day are used. Items that arrived after "
-        "the brief are checked with the same rules as Today and shown as *New since the brief*.",
-        "The safety result is separate from the objectives and is never replaced by them.",
-        "Prescription data here is synthetic and monthly, about two weeks behind (A13); real syndicated data "
-        "is refreshed weekly (A9). It is context only.",
-        "Payer access is plan-level (fictional payers; criteria modeled on one public commercial "
-        "policy whose Jan–Jun 2026 version is unconfirmed). Reps never see patient-level PA status.",
-        "The assistant never writes messages to doctors; use only MLR-approved materials. No "
-        "approved resource library is in the prototype data yet, so none is named.",
-        f"Prompt version of this brief: {checked.run.prompt_version or '?'}."
-        if checked
-        else "No saved brief for this date.",
+        "**Built from your own notes and follow-up log** as of this morning. Tap **Why** or "
+        "**open the evidence** to see the exact words each point comes from.",
+        "**Safety comes first and stands alone.** Talking points never replace it.",
+        "**Talking points use approved messaging only.** The assistant never writes messages to "
+        "doctors for you.",
+        "**Prescription numbers** are about two weeks behind and are for your planning only.",
+        "**Payer rules** are plan-level. You never see a patient's coverage.",
     ]
 )

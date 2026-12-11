@@ -3,7 +3,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, how_it_works, page_setup, require, ui
+from cc_common import footer, page_setup, require, ui
 from cc_data import (
     BRAND,
     INSIGHTS_RUNS,
@@ -34,7 +34,10 @@ require("brand_insights")
 
 run_dir = latest_run(INSIGHTS_RUNS)
 if run_dir is None:
-    st.warning("No insights run yet. Run `python scripts/run_insights.py --backend claude-code`.")
+    st.info(
+        "Field insights are not ready yet. They appear after the next analysis of field notes; "
+        "check back tomorrow or ask the platform team."
+    )
     footer()
     st.stop()
 run = load_insights(run_dir)
@@ -42,47 +45,42 @@ m, u = run["manifest"], run["usage"]
 # Never display note text, rep IDs or HCP IDs on this page: drop them right away.
 rows = [{k: v for k, v in t.items() if k not in ("evidence", "label")} for t in run["themes"]]
 
-# ---- privacy rule (B1): A14 is the default; the demo view is one labeled click away ----
+# ---- privacy minimum: the standard rule is the default; the pilot view is one labeled click away ----
+STANDARD, PILOT = "Standard", "Pilot view"
 bar = st.columns([2, 3], vertical_alignment="bottom")
 mode = bar[0].segmented_control(
-    "Privacy rule",
-    ["A14 rule", "Demo view", "Custom"],
-    default="A14 rule",
-    help=f"A14: a theme is shown only if it rests on at least {A14_MIN_NOTES} notes from "
-    f"{A14_MIN_REPS} reps about {A14_MIN_HCPS} different HCPs, so no single rep or doctor can "
-    "be singled out. The pilot has only 3 fictional reps, so A14 hides almost everything; the "
-    f"demo view (at least {DEMO_MIN_NOTES} notes from {DEMO_MIN_REPS} reps about {DEMO_MIN_HCPS} "
-    "HCPs) shows what the page looks like at scale and would not be allowed with real notes.",
+    "Privacy minimum",
+    [STANDARD, PILOT],
+    default=STANDARD,
+    help=f"A topic appears once at least {A14_MIN_NOTES} notes from {A14_MIN_REPS} reps about "
+    f"{A14_MIN_HCPS} doctors mention it, so one person's notes never become a trend and no rep or "
+    f"doctor can be singled out. The pilot view lowers this to {DEMO_MIN_NOTES} notes from "
+    f"{DEMO_MIN_REPS} reps about {DEMO_MIN_HCPS} doctors so the small pilot has something to show.",
 )
-if mode == "Demo view":
-    th = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS, DEMO_MIN_HCPS)
-elif mode == "Custom":
-    a, b, c = bar[1].columns(3)
-    th = Threshold(
-        a.number_input("min notes", 1, 50, A14_MIN_NOTES),
-        b.number_input("min reps", 1, 20, A14_MIN_REPS),
-        c.number_input("min HCPs", 1, 50, A14_MIN_HCPS),
-    )
-else:
-    th = Threshold()
+th = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS, DEMO_MIN_HCPS) if mode == PILOT else Threshold()
 if th.is_a14:
-    bar[1].markdown(ui.chip(f"A14 in force: {th.describe()}", "green"), unsafe_allow_html=True)
-else:
     bar[1].markdown(
         ui.chip(
-            f"Demo view, below A14: at least {th.min_notes} notes from {th.min_reps} rep(s). "
-            "Not allowed with real notes.",
-            "red",
+            f"Topics shown from {A14_MIN_NOTES}+ notes, {A14_MIN_REPS}+ reps, {A14_MIN_HCPS}+ doctors",
+            "green",
         ),
+        unsafe_allow_html=True,
+    )
+else:
+    bar[1].markdown(
+        ui.chip("Pilot view: smaller groups shown for the demo, not for real decisions", "amber"),
         unsafe_allow_html=True,
     )
 
 with ui.card("bi-kpis"):
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3 = st.columns(3)
     c1.metric("Notes analysed", u["notes"])
-    c2.metric("Themes found", len(rows))
-    c3.metric("Incomplete (kept, not dropped)", u["incomplete"])
-    c4.metric("Reps in data", len({r["rep_id"] for r in rows}))
+    c2.metric("Topic mentions", len(rows), help="One note can mention several topics.")
+    c3.metric("Reps contributing", len({r["rep_id"] for r in rows}))
+    if u.get("incomplete"):
+        st.caption(
+            f"{u['incomplete']} note(s) could not be read automatically; the platform team checks them."
+        )
 
 # ---- headline (B2): the three most frequent topics that pass the privacy rule ----
 st.subheader("Top themes")
@@ -90,8 +88,8 @@ topics = [t for t in aggregate(rows, ["theme_type", "topic"], th) if not t["supp
 topics.sort(key=lambda t: (-t["notes"], t["topic"]))
 if not topics:
     st.info(
-        "Every theme is suppressed under this privacy rule (the pilot has only 3 fictional reps). "
-        "Choose **Demo view** above to see what this page shows at scale."
+        "No topic has enough notes yet to show without singling out a rep. Topics fill in as more "
+        "reps log calls; choose **Pilot view** above to preview the page."
     )
 else:
     cols = st.columns(3)
@@ -99,7 +97,7 @@ else:
         with col, ui.card(f"top-{t['topic']}"):
             ui.eyebrow(THEME_TYPE_LABELS[ThemeType(t["theme_type"])])
             st.markdown(f"**{t['topic'].replace('_', ' ').capitalize()}**")
-            st.caption(f"{t['notes']} notes · {t['reps']} reps · {t['hcps']} HCPs")
+            st.caption(f"{t['notes']} notes · {t['reps']} reps · {t['hcps']} doctors")
 
 level = (
     st.segmented_control("Group by", ["Theme type", "Topic"], default="Theme type") or "Theme type"
@@ -115,21 +113,21 @@ def nice(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-st.subheader("All themes")
+st.subheader("All topics")
 agg = pd.DataFrame(aggregate(rows, key, th))
 shown, hidden = agg[~agg.suppressed], agg[agg.suppressed]
 st.caption(
-    f"{len(shown)} groups shown, {len(hidden)} suppressed (counts withheld; "
-    f"{int(agg.secondary.sum())} of them only so a hidden one can't be worked out by subtraction)."
+    f"{len(shown)} shown · {len(hidden)} held back until enough notes mention them "
+    "(a few extra are held back so a hidden count can't be worked out by subtraction)."
 )
 table = nice(agg)
-table["notes"] = table["notes"].astype("object").where(~table.suppressed, "suppressed")
-table["reps"] = table["reps"].astype("object").where(~table.suppressed, "suppressed")
-table["hcps"] = table["hcps"].astype("object").where(~table.suppressed, "suppressed")
+table["notes"] = table["notes"].astype("object").where(~table.suppressed, "too few yet")
+table["reps"] = table["reps"].astype("object").where(~table.suppressed, "–")
+table["hcps"] = table["hcps"].astype("object").where(~table.suppressed, "–")
 st.dataframe(
     table.drop(columns=["suppressed", "secondary"]).rename(
         columns={"theme_type": "Theme type", "topic": "Topic", "notes": "Notes", "reps": "Reps",
-                 "hcps": "HCPs"}
+                 "hcps": "Doctors"}
     ),
     hide_index=True,
     width="stretch",
@@ -145,12 +143,14 @@ def trend_chart(by: str, title: str):
     a = pd.DataFrame(aggregate(rows, ["theme_type", by], th))
     vis = nice(a[~a.suppressed])
     st.caption(
-        f"{int(a.suppressed.sum())} of {len(a)} cells suppressed"
-        f" ({int(a.secondary.sum())} only so a hidden cell can't be worked out by subtraction)"
-        ". Theme type level (topics are too sparse per cell). Distinct notes per cell."
+        f"Notes per theme type. {int(a.suppressed.sum())} of {len(a)} groups held back until enough "
+        "notes mention them."
     )
     if vis.empty:
-        st.write("Nothing to show at this threshold.")
+        st.info(
+            "Not enough notes per group yet to show this without singling out a rep. It fills in as "
+            "more reps log calls."
+        )
         return
     chart = (
         alt.Chart(vis)
@@ -223,38 +223,20 @@ else:
     )
     st.caption(
         (
-            "Fictional data shaped to Kisqali's real direction: new patients have levelled off at a high share since "
-            "the Sept 2024 adjuvant approval (S001), while total prescriptions keep rising because patients stay on "
-            "therapy for up to 3 years (S009, S039). Direction only: Novartis reports global sales (all settings) "
-            "still growing in early 2026 but more slowly (S083) and a US new-patient share above 60% (manufacturer "
-            "claim, S084). Numbers are synthetic (A13). "
+            "Fictional data shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: new "
+            "patients have levelled off at a high share, while total prescriptions keep rising because patients "
+            "stay on therapy for up to 3 years. "
             if has_class
-            else "Older synthetic set (brand_v3), not yet shaped to the market trend; brand_v4 adds the trend and the "
-            "CDK4/6 class view. "
+            else "This data set has no CDK4/6 class totals. "
         )
         + "Monthly, published about two weeks after month end. Read it beside the field themes above: access barriers "
         "and 'not yet convinced' notes explain where new patients lag."
     )
-trend_chart("territory", "By region")
+trend_chart("territory", "By territory")
 
-how_it_works(
-    [
-        "Counts are distinct notes, not mentions. Safety themes are counts only: each case goes "
-        "to drug safety separately and a count here is not a signal assessment.",
-        "Competitor themes come only from what HCPs volunteered.",
-        "Note text, rep IDs and HCP IDs never reach this page; they are dropped on load.",
-        f"Run `{m['run_id']}` · notes available by {m['as_of'][:10]} · model "
-        f"`{m['model_requested']}` · prompt `{m['prompt_version']}`. Region = "
-        + (
-            f"data-spine territory alignment ({m['territories_source'].split()[0]}, same as Field leadership; "
-            "itself a proposal)."
-            if m.get("territories_source", "").startswith("ctx_v")
-            else f"older proposed mapping `{m.get('territories_file')}`."
-        ),
-        "Limits: small fictional pilot; labels by a model and validated for verbatim evidence, "
-        "not for meaning. Complementary suppression (A18): a theme type never has exactly one "
-        "hidden cell, so a hidden count can't be worked out by subtraction; a simple one-step "
-        "rule, not an optimal suppression pattern.",
-    ]
+st.caption(
+    "Counts are distinct notes. Note text, rep names and doctor names never reach this page. Safety "
+    "topics are counts only: each case goes to drug safety separately. Competitor mentions come only "
+    "from what doctors volunteered."
 )
 footer()
