@@ -4,8 +4,17 @@ Decision D4 (Dec 2, 2026): deploy privately, then share the links with the profe
 was done. That run is done (Dec 10: v15, 102/105 held-out) and `main` holds everything, so **deploy from `main` now**.
 Rehearse the demo on the live links and keep the local apps (`app/README.md`) as the backup on Dec 15.
 
-**Who does it:** Candis. The repository is under her GitHub account, so only she can connect it to Streamlit Community
-Cloud. Everything below is for her; nobody else needs a Streamlit account.
+**Who does it:** anyone on the team with **admin** rights on the GitHub repository. Streamlit Community Cloud deploys
+only from a repo where your GitHub account is an admin; write access (being able to push) is not enough, and for a
+private repo you also grant Streamlit private-repo access when you connect GitHub ([Streamlit docs][sc-docs]). Two
+ways for Kira to do it:
+- **Admin on the team repo (recommended):** Candis (the owner) opens GitHub → `candiswu/pharma-field-agent` →
+  Settings → Collaborators and gives Kira the **Admin** role. The apps then redeploy automatically from the shared
+  `main`, and GitHub tells the repo admins when Streamlit adds its read-only deploy key.
+- **Your own fork:** fork the repo into your account and deploy from the fork. No permission needed, but the fork does
+  not update by itself: sync it from GitHub ("Sync fork") after each change to `main`.
+
+[sc-docs]: https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account
 
 **The two apps:** **Rep Assistant** (front office, for reps) and **Field Insights Hub** (back office: brand insights,
 field leadership, drug safety queue, AI operations, field data review; it was called "Command Center" before Dec 10;
@@ -29,13 +38,13 @@ logged in, and opened every page without errors (Dec 2). Re-run the 5-minute che
 
 You deploy **two apps** from the same repository. Do steps 1–5 once per app.
 
-1. Go to **share.streamlit.io** and sign in with the **GitHub account that owns `candiswu/pharma-field-agent`**.
+1. Go to **share.streamlit.io** and sign in with a **GitHub account that is an admin of the repo** (or owns the fork).
    Allow access to **private repositories** when GitHub asks (the repo is private).
 2. Click **Create app** → deploy from **GitHub**, and fill in:
 
    | Field | Rep Assistant | Field Insights Hub |
    |---|---|---|
-   | Repository | `candiswu/pharma-field-agent` | same |
+   | Repository | `candiswu/pharma-field-agent` (or your fork) | same |
    | Branch | `main` | `main` |
    | Main file path | `app/rep_assistant/Home.py` | `app/command_center/Home.py` |
    | App URL (pick a name) | e.g. `pfna-rep` | e.g. `pfna-insights-hub` |
