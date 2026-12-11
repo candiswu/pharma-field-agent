@@ -57,6 +57,17 @@ EVENT_COLS = [
 VALIDATED_STATES = ("historical", "approved", "corrected")
 MARK_STATES = ("Done", "Handed off", "Not needed", "Waiting")
 
+# The rep's safety reports, sent from the Rep Assistant (A42, Candis Dec 11). Read only by drug
+# safety: the follow-up log gets one line with the report number and no report content.
+SCHEMA_REPORTS = """
+CREATE TABLE IF NOT EXISTS safety_reports (  -- one row per note the report cites
+  report_id TEXT NOT NULL, note_id TEXT NOT NULL, hcp_id TEXT, rep_id TEXT, sent_at TEXT NOT NULL,
+  patient TEXT, reporter TEXT, product TEXT, event TEXT, other TEXT,
+  PRIMARY KEY (report_id, note_id)
+);
+"""
+REPORT_FIELDS = ("patient", "reporter", "product", "event", "other")
+
 SCHEMA = (
     """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
@@ -105,6 +116,7 @@ CREATE TABLE safety_triage (       -- drug safety's intake log, append only (lat
   decided_at TEXT NOT NULL, decided_by TEXT NOT NULL, reason TEXT, origin TEXT NOT NULL
 );
 """
+    + SCHEMA_REPORTS
 )
 
 
@@ -151,6 +163,8 @@ def _migrate(con) -> None:
         return  # a fresh file: reset() builds everything
     if "safety_triage" not in tables:
         con.executescript(SCHEMA[SCHEMA.index("CREATE TABLE safety_triage") :])
+    if "safety_reports" not in tables:
+        con.executescript(SCHEMA_REPORTS)
     if not con.execute("SELECT 1 FROM meta WHERE key = 'triage_seed'").fetchone():
         # Once per database, also one made before the seed file existed (never twice).
         if con.execute("SELECT 1 FROM safety_triage WHERE origin = 'seed' LIMIT 1").fetchone():
@@ -474,26 +488,52 @@ def set_mark(
     export(crm_dir)
 
 
-def record_safety_forward(*, note_id: str, at: datetime, crm_dir: Path | None = None) -> str:
-    """The rep's own record that they forwarded the note's safety information (A4)."""
-    note = get_note(note_id, crm_dir)
-    if note is None:
-        raise KeyError(note_id)
+def send_safety_report(
+    *,
+    note_ids: list[str],
+    rep_id: str,
+    at: datetime,
+    details: dict[str, str] | None = None,
+    crm_dir: Path | None = None,
+) -> str:
+    """The rep's report to drug safety, sent from the Rep Assistant (A4, A42). This is the report,
+    not a claim that one was made elsewhere: drug safety's queue shows it with the send time, and
+    that time is the rep's forwarding time for each note it cites. Details are what the rep knows
+    (blank = unknown; never a patient's name). Returns the report number (SR-0001)."""
+    notes = [n for n in (get_note(i, crm_dir) for i in dict.fromkeys(note_ids)) if n is not None]
+    if not notes:
+        raise KeyError(note_ids)
+    d = {k: ((details or {}).get(k) or "").strip() or None for k in REPORT_FIELDS}
+    when = at.isoformat(timespec="seconds")
     with connect(crm_dir) as con:
-        n = _max_live_number(con, "events", "event_id", "LIVE-E")
-        event_id = f"LIVE-E{n + 1:04d}-fwd"
-        when = at.isoformat(timespec="seconds")
-        con.execute(
-            "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,'live')",
-            (
-                event_id, note["hcp_id"], note["site_id"], note_id,
-                "Forwarded the potential safety information to drug safety (rep recorded).",
-                None, when, when, "rep_recorded",
-            ),
-        )  # fmt: skip
+        used = [int(r[0][3:]) for r in con.execute("SELECT report_id FROM safety_reports")]
+        report_id = f"SR-{max(used, default=0) + 1:04d}"
+        for note in notes:
+            con.execute(
+                "INSERT INTO safety_reports VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (report_id, note["note_id"], note["hcp_id"], rep_id, when,
+                 *(d[k] for k in REPORT_FIELDS)),
+            )  # fmt: skip
+            n = _max_live_number(con, "events", "event_id", "LIVE-E")
+            con.execute(
+                "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,'live')",
+                (
+                    f"LIVE-E{n + 1:04d}-fwd", note["hcp_id"], note["site_id"], note["note_id"],
+                    f"Forwarded the potential safety information to drug safety (report "
+                    f"{report_id}, sent from the Rep Assistant).",
+                    None, when, when, "rep_recorded",
+                ),
+            )  # fmt: skip
         _bump(con)
     export(crm_dir)
-    return event_id
+    return report_id
+
+
+def safety_reports(crm_dir: Path | None = None) -> list[dict]:
+    """Every report reps sent from the Rep Assistant, oldest first. For drug safety's queue and the
+    rep's own receipts; never for commercial pages."""
+    with connect(crm_dir) as con:
+        return [dict(r) for r in con.execute("SELECT * FROM safety_reports ORDER BY sent_at")]
 
 
 def safety_forwarded(note_id: str, crm_dir: Path | None = None) -> str | None:

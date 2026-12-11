@@ -829,8 +829,9 @@ def hcp_names(data_dir: Path = DATA) -> dict[str, dict]:
 # Demo day (Candis, Dec 11): Monday Apr 13 is "today" in both apps, when two reports learned Apr 8
 # are a few days past target. A note a rep logs live moves the clock to its day, so it shows at once.
 SAFETY_DEMO_DAY = date(2026, 4, 13)
-# Queue states. Open: drug safety still has to act. Closed by drug safety (intake decision, A39) or
-# by the rep's forward. "asked_rep" stays open: drug safety is waiting on the rep's details.
+# Queue states. Open: drug safety still has to act, also on a report the rep sent (A42, Dec 11: the
+# rep's report arrives for intake; it doesn't close itself). Closed only by drug safety's intake
+# decision (A39). "asked_rep" stays open: drug safety is waiting on the rep's details.
 OPEN_SAFETY_STATES = ("overdue", "due", "asked_rep", "review", "incomplete")
 TRIAGE_STATES = ("taken_in", "not_a_report", "asked_rep")
 
@@ -915,9 +916,7 @@ def safety_worklist(
             continue
         due = safety_due(learned)
         fwd = i["forwarded_at"] if i["forwarded_at"] and i["forwarded_at"] <= as_of else None
-        if fwd:
-            state = "forwarded_on_time" if fwd <= due else "forwarded_late"
-        elif i["key"] not in meta:
+        if not fwd and i["key"] not in meta:
             # Eval-only history with no follow-up log in this data set: forwarding is unknown,
             # not "missed" (missing history stays unknown).
             state = "no_log"
@@ -951,7 +950,12 @@ def safety_worklist(
         )
     out.extend(live_safety_items(as_of))
     log = crm.triage_log(as_of) if triage is None else triage
+    sent: dict[str, list[dict]] = {}
+    for rp in crm.safety_reports():  # oldest first
+        if _dt(rp["sent_at"]) <= as_of:
+            sent.setdefault(rp["note_id"], []).append(rp)
     for r in out:
+        r["reports"] = sent.get(r["key"], [])  # the rep's reports on this note (A42)
         if r.get("kind") == "flag":
             f, due = r.get("forwarded_at"), r.get("due")
             if r["state"] == "no_log":
@@ -972,7 +976,7 @@ def safety_worklist(
             else []
         )
     rank = {"overdue": 0, "due": 1, "asked_rep": 2, "review": 3, "incomplete": 4, "no_log": 5}
-    rank |= {"taken_in": 6, "not_a_report": 7, "forwarded_late": 8, "forwarded_on_time": 9}
+    rank |= {"taken_in": 6, "not_a_report": 7}
 
     def key(r: dict):
         due = r.get("due") or datetime.max
@@ -1545,11 +1549,7 @@ def live_safety_items(as_of: datetime) -> list[dict]:
         due = safety_due(learned)
         fwd = _dt(f["forwarded_at"]) if f.get("forwarded_at") else None
         fwd = fwd if fwd and fwd <= as_of else None
-        state = (
-            ("forwarded_on_time" if fwd <= due else "forwarded_late")
-            if fwd
-            else ("overdue" if as_of > due else "due")
-        )
+        state = "overdue" if as_of > due else "due"  # open until drug safety decides (A42)
         evidence = [(e["record_id"], e["excerpt"]) for e in res.get("evidence") or []]
         for layer in ("rules", "classifier"):
             for ex in (scr.get(layer) or {}).get("excerpts") or []:

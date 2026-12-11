@@ -3,7 +3,8 @@ safety queue, made by one stated rule (A39, Proposed Dec 11; synthetic, not obse
 
     Drug safety takes in every open queue item at 10:00 on the next business day after it appeared
     in the queue: when the assistant flagged the note, or when the note was saved (second-check
-    items).
+    items). That includes reports the rep forwarded: a rep's report arrives for intake and stays
+    open until drug safety decides (A42, Dec 11).
 
 The rep's own forwarding record is not touched: a report the rep never forwarded still counts as
 "never forwarded" for the rep, even after drug safety took it in from the flag.

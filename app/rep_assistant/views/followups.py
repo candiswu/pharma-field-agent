@@ -130,7 +130,11 @@ def todo_row(i: fu.OpenItem, where: str, n: int) -> None:
 
 # ---- 1. Safety ----
 st.subheader("Safety")
-if not safety and not handled:
+sent = common.my_reports(days=COACH_DAYS)
+just = st.session_state.pop("report_sent", None)
+if just:
+    st.toast(f"Report {just['id']} sent to drug safety", icon=":material/send:")
+if not safety and not handled and not sent:
     st.caption("No safety reports are waiting on you.")
 for n, item in enumerate(safety):
     with ui.card(f"safety-{n}"):
@@ -148,31 +152,34 @@ for n, item in enumerate(safety):
         common.show_evidence(item.evidence, key=f"safety-{n}-{common.todo_key(item)}", show=2)
         if item.uncertainty:
             st.caption(f"Unknown: {common.esc(item.uncertainty)}")
-        # Mentor feedback (Dec 4): the rep records the forward in one click; drug safety then
-        # owns it and the banner leaves this list (A4, A11). A request FROM drug safety needs a
-        # reply instead, so it gets no button. Keys include the position: items can repeat.
-        if (
-            fu.needs_forwarding(item)
-            and not item.reason.startswith("Drug safety asked")
-            and st.button(
-                "I forwarded it to drug safety",
-                key=f"fwd-{item.hcp_id}-{n}-{common.todo_key(item)}",
-                type="primary",
-                icon=":material/forward_to_inbox:",
-            )
-        ):
-            for ev in item.evidence:
-                if crm.get_note(ev.record_id) is not None:
-                    crm.record_safety_forward(note_id=ev.record_id, at=now)
-            st.rerun()
+        # Candis, Dec 11 (A42): the rep sends the report from here, filled in from the note; drug
+        # safety's queue gets it with the send time. A request FROM drug safety for details gets
+        # "Send more details". Keys include the position: items can repeat.
+        cited = [e.record_id for e in item.evidence if crm.get_note(e.record_id) is not None]
+        if fu.needs_forwarding(item) and cited:
+            asked = item.reason.startswith("Drug safety asked")
+            common.report_button(
+                cited, item.hcp_id, item.evidence, item.case,
+                key=f"{item.hcp_id}-{n}-{common.todo_key(item)}",
+                label="Send more details" if asked else "Send to drug safety",
+            )  # fmt: skip
+for r in sent:
+    name = names.get(r["hcp_id"], ("the doctor", ""))[0]
+    at = datetime.fromisoformat(r["sent_at"])
+    st.success(
+        f"**Report {r['report_id']} sent** about {name} at {at:%-I:%M %p}"
+        + ("" if at.date() == now.date() else f" on {common.fmt_day(at)}")
+        + f". Now: {common.report_status(r)}.",
+        icon=":material/mark_email_read:",
+    )
 for item, d in handled:
     took = datetime.fromisoformat(d["decided_at"])
     name = names.get(item.hcp_id, ("the doctor", ""))[0]
     st.info(
         f"**Drug safety has it.** The possible safety report in your "
         f"{common.fmt_day(item.opened_at)} note about {name} reached drug safety on "
-        f"{common.fmt_day(took)} through the assistant's flag. You hadn't forwarded it yet: next "
-        "time, forward within 1 business day. Nothing more to do unless drug safety asks.",
+        f"{common.fmt_day(took)} through the assistant's flag. You hadn't sent a report yet: next "
+        "time, send it within 1 business day. Nothing more to do unless drug safety asks.",
         icon=":material/verified_user:",
     )
 

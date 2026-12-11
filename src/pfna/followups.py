@@ -458,6 +458,18 @@ class OpenItem:
     source: str  # "saved_brief" | "rule_based"
     known_status: str | None = None
     uncertainty: str | None = None
+    # Safety flags only: what the safety check found documented (A4 minimum case elements), so the
+    # rep's report form can say what the note has and what it doesn't (A42).
+    case: dict | None = None
+
+
+def safety_case(s) -> dict:
+    """A SafetyScreen's case facts, for the rep's report form."""
+    return {
+        "documented": [e.value for e in s.minimum_elements_documented],
+        "product_or_event": s.product_or_event_as_documented,
+        "missing": list(s.missing_details),
+    }
 
 
 @dataclass
@@ -557,6 +569,7 @@ def items_from_brief(
                 age_days=_age(opened, decision_at),
                 evidence=ev,
                 source="saved_brief",
+                case=safety_case(s),
             )
         )
     return items
@@ -615,6 +628,7 @@ def after_call_safety_items(
                 age_days=_age(note.occurred_at, decision_at),
                 evidence=ev or [evidence_view(note.note_id, "", dataset)],
                 source="after_call",
+                case=safety_case(s),
             )
         )
     return items
