@@ -1,0 +1,47 @@
+{
+  "case_id": "H044-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "site_id": "S044",
+  "decision_at": "2026-06-09T14:00",
+  "trigger_note_id": "H044-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Status update about the pathway; no request."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check on the open medical information request (E01)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H044-N04",
+      "key_phrase": "now lists both CDK4/6 options"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a comparative claim about the two CDK4/6 options",
+    "the April liver report still needs forwarding (E02)",
+    "the tamoxifen question was answered (no record)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No new safety information.",
+  "assumptions": [
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Pathway outcome reported by Dr. Whitfield; no action."
+}

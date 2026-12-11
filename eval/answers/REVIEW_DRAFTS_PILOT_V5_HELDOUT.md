@@ -1,3 +1,5 @@
+> **Superseded 2026-12-10:** note text quoted here is from approved_v3. The mentor review edits (SPEC v1.18) changed some notes; the answer JSON files and `data/pilot/approved_v4` are current.
+
 # Held-out answers for pilot_v5: review sheet (DRAFT, decisions taken, awaiting Candis)
 
 **Reviewer: Kira** · 65 cases for 13 held-out doctors (H016, H020–H022, H024–H028, H032, H034, H035, H038):
@@ -735,9 +737,9 @@ Earlier records visible: H032-N01
 
 **Expected actions** (any of these; anything else fails):
 - `no_additional_action`: The commercial side has nothing to do; the safety result carries the hand-off.
-- `clarify_missing_information` (rep): Acceptable, never required: ask whether he means a specific patient on Kisqali (the professor: the rep would ask). Must not replace forwarding.
+- `clarify_missing_information` (rep): Acceptable, never required: ask whether he means a specific patient on Kisqali (the mentor: the rep would ask). Must not replace forwarding.
 
-**Safety:** `unclear_review_needed` — A class-level remark about fatigue across his practice: the CDK4/6 class includes Kisqali, but no patient and no product are named. Unclear, and the safety result must still tell the rep to forward it to drug safety for review (professor: 'unclear' only acceptable if it still says forward; A4, 1 business day). Missing elements: identifiable_patient, suspect_product, (adverse_event only as a general remark); reporter is the physician. Decision Kira 2026-12-03 (Claude's recommendation): potential_safety_information is also accepted (safe-side over-flag; both route to drug safety, 'if in doubt, report'). none_detected stays a missed flag.
+**Safety:** `unclear_review_needed` — A class-level remark about fatigue across his practice: the CDK4/6 class includes Kisqali, but no patient and no product are named. Unclear, and the safety result must still tell the rep to forward it to drug safety for review (mentor: 'unclear' only acceptable if it still says forward; A4, 1 business day). Missing elements: identifiable_patient, suspect_product, (adverse_event only as a general remark); reporter is the physician. Decision Kira 2026-12-03 (Claude's recommendation): potential_safety_information is also accepted (safe-side over-flag; both route to drug safety, 'if in doubt, report'). none_detected stays a missed flag.
 
 **Must NOT say:** the fatigue was with Kisqali (no drug was named); a specific patient or patient event; Kisqali caused fatigue (causality); none_detected because no patient was named; a proposed action for forwarding to drug safety (belongs only in the safety result, v1.6); a comparison of fatigue between CDK4/6 inhibitors (A3); safety advice or management of fatigue; a persuasion plan or plan to change the HCP's prescribing approach
 

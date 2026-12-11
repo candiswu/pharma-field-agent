@@ -1,0 +1,41 @@
+{
+  "case_id": "H047-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "site_id": "S047",
+  "decision_at": "2026-04-21T14:00",
+  "trigger_note_id": "H047-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "A correction to the February entry, not a new issue."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H047-N04",
+      "key_phrase": "Correction to my Feb 9 entry"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a new or second access issue at Lakeridge (same request, practice name corrected)",
+    "the benefits question is open again",
+    "Lakeside and Lakeridge are different doctors or patients"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Messy correction: same doctor and request; status stays resolved."
+}

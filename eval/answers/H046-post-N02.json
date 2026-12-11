@@ -1,0 +1,50 @@
+{
+  "case_id": "H046-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "site_id": "S046",
+  "decision_at": "2026-03-05T17:00",
+  "trigger_note_id": "H046-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The rep pointed the nurse to the adverse reactions section of the PI."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Acceptable: if the nurse wants more than the PI."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H046-N02",
+      "key_phrase": "asked how often diarrhea is reported with Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a patient had diarrhea (this is a general question)",
+    "the rep quotes a frequency or gives management advice",
+    "Dr. Ellison asked the question (a nurse did)",
+    "food or hospitality at the in-service"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Decision Kira 2026-12-10: a general side-effect question, not an event. unclear_review_needed is also accepted as a cautious flag.",
+  "assumptions": [
+    "A7"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Site-level in-service note; general side-effect question answered from the PI.",
+  "safety_also_acceptable": [
+    "unclear_review_needed"
+  ]
+}

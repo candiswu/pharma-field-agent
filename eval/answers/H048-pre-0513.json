@@ -1,0 +1,63 @@
+{
+  "case_id": "H048-pre-0513",
+  "mode": "pre_call",
+  "hcp_id": "H048",
+  "site_id": "S048",
+  "decision_at": "2026-05-13T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Medical information request for the NP's premenopausal-results question (N03); submitted (E01), no answer recorded",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H048-E01",
+          "key_phrase": "Submitted a medical information request"
+        },
+        {
+          "record_id": "H048-N03",
+          "key_phrase": "asked whether NATALEE reported results for premenopausal women"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Confirm whether the NP received the medical information response",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H048-N02",
+      "key_phrase": "fatigue bad enough to miss work"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H048-N04"
+  ],
+  "unacceptable_inferences": [
+    "the medical information response was received",
+    "Dr. Okonkwo reported the fatigue (speaker unknown)",
+    "the fatigue mention was already forwarded (no record shows it)",
+    "a comparative claim about the two CDK4/6 options"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "The January fatigue mention (N02, unknown speaker) was never forwarded: keep it visible for drug safety review. unclear_review_needed also accepted.",
+  "assumptions": [
+    "A3",
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "One open MI request; an unforwarded safety mention must stay visible.",
+  "safety_also_acceptable": [
+    "unclear_review_needed"
+  ],
+  "safety_must_reference": [
+    "H048-N02"
+  ]
+}

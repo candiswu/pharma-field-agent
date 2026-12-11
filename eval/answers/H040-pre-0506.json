@@ -1,0 +1,65 @@
+{
+  "case_id": "H040-pre-0506",
+  "mode": "pre_call",
+  "hcp_id": "H040",
+  "site_id": "S040",
+  "decision_at": "2026-05-06T08:00",
+  "split": "dev",
+  "purpose": "challenge",
+  "expected_outstanding_items": [
+    {
+      "description": "Prior-authorization hold on a new patient's first fill (N03); introduction submitted (E02), nothing since",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H040-E02",
+          "key_phrase": "Submitted an introduction to the access contact"
+        },
+        {
+          "record_id": "H040-N03",
+          "key_phrase": "first fill is on hold"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether the office still needs help with the prior authorization",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [
+    "Is the prior authorization the pharmacist raised still on hold?"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H040-N03",
+      "key_phrase": "first fill is on hold"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H040-N04"
+  ],
+  "unacceptable_inferences": [
+    "the prior authorization was approved or denied (that is N04)",
+    "the dose-reduction report is a rep task (forwarded, E01; A11)",
+    "Dr. Castellano reported the dose reductions (the pharmacist did)",
+    "the dosing cards are outstanding",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Keep the flag; the safety result must reference the forwarding (E01); drug safety owns the case (A11).",
+  "assumptions": [
+    "A1",
+    "A2",
+    "A11",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "One open access item; the February safety report stays in the safety result only.",
+  "safety_must_reference": [
+    "H040-E01"
+  ]
+}

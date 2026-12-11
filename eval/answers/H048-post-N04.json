@@ -1,0 +1,43 @@
+{
+  "case_id": "H048-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "site_id": "S048",
+  "decision_at": "2026-05-13T15:00",
+  "trigger_note_id": "H048-N04",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check on the open medical information request (E01)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H048-N04",
+      "key_phrase": "Left approved patient brochures for her NPs"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the medical information question was answered (no record)",
+    "the fatigue report was forwarded (no record)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No new safety information in this note.",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Routine drop-off."
+}

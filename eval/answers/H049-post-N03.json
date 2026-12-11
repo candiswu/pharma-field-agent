@@ -1,0 +1,46 @@
+{
+  "case_id": "H049-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "site_id": "S049",
+  "decision_at": "2026-04-20T18:00",
+  "trigger_note_id": "H049-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The pharmacist will let the rep know."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check back if no word."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H049-N03",
+      "key_phrase": "plans to review the adjuvant CDK4/6 options but hasn't set a date yet"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the review is scheduled or decided",
+    "the pathway changed",
+    "Dr. Doyle said this (the pharmacist did)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Pending P&T review; status unknown."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "H047-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "site_id": "S047",
+  "decision_at": "2026-02-09T15:00",
+  "trigger_note_id": "H047-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Ask the access contact to call the coordinator about the benefits check."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H047-N02",
+      "key_phrase": "help with a benefits check for a new adjuvant patient"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Pryor asked (his coordinator did)",
+    "coverage was denied",
+    "the rep runs the benefits check",
+    "the request was already submitted (H047-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Benefits-check request from the coordinator -> access contact."
+}

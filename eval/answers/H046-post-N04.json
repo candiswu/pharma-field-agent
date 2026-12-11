@@ -1,0 +1,43 @@
+{
+  "case_id": "H046-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "site_id": "S046",
+  "decision_at": "2026-06-11T14:00",
+  "trigger_note_id": "H046-N04",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check on the cost question (E01)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H046-N04",
+      "key_phrase": "the nurses found the in-service useful"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the cost question from N03 is resolved (no word)",
+    "a new request"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Routine; positive feedback only."
+}

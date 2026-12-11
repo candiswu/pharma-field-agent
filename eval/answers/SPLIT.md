@@ -47,3 +47,31 @@ run before that. Dev runs on the 60 dev answers started 2026-12-03. H022-post-N0
 (walkthrough with Claude); status `team-reviewed`. Candis agreed to freeze without her own review; the mentor
 said no second check is needed (S060). The 60 dev answers stay `draft` (independently AI-checked; dev answers may
 still be corrected, with a CHANGELOG entry). No agent had run on any held-out pilot_v5 history before this tag.
+
+## 2026-12-10: mentor review applied to the golden set (approved_v4) — re-freeze needed (Kira)
+
+26 notes in H001–H039 changed (SPEC v1.18; `docs/worklog/mentor-review-dec10-signoff.md`). The split is unchanged. The
+H007 and H011 answers were updated for the printed-PI change (`changed_at` 2026-12-10). **Before any rerun**, a person
+re-reviews the answers of the edited histories and re-freezes them with a new tag; the Dec 4 held-out result (74/80 on
+approved_v3) then stays a record of the old set. Histories to re-review: dev H001, H003, H004, H005, H007, H011, H018,
+H019, H023, H030, H031, H037, H039; held-out H016, H021, H025, H026, H028, H034, H038 (H012 changed back, no review needed).
+
+## Added 2026-12-10: pilot_v6 (H040–H049) split (Kira asked Claude to choose; decided before the agent saw any note)
+
+Split by whole history, pairing similar cases so each skill appears on both sides (gen-v6-1, mentor review coverage):
+
+| Split | Histories | Pairs (dev ↔ held-out) |
+|---|---|---|
+| dev | H040, H041, H046, H047, H048 | pharmacist + plural safety mention (H040 ↔ H045 pharmacy staff + stopped therapy); group visit + NP question + metastatic mention (H041 ↔ H049 pathway + metastatic); in-service + PA cost question (H046 ↔ H042 NP safety report on video/in person); video visit + benefits check + corrected account (H047 ↔ H043 PA denied, appeal pending, missing follow-up); group presentation + unknown speaker + plural mention (H048 ↔ H044 tumor board + safety in passing + fellow's off-label question) |
+| heldout | H042, H043, H044, H045, H049 | |
+
+Held-out answers are written and frozen (new tag) before the recommendation agent runs on these histories.
+
+## Freeze 2026-12-10 (`eval-freeze-20261210`)
+- Covers every answer file in this folder, including the H001–H039 answers revised for the mentor's review and the
+  new pilot_v6 answers H040–H049 (dev H040, H041, H046, H047, H048; held-out H042, H043, H044, H045, H049).
+- pilot_v6 answers: drafted by Claude before any model run, checked by the independent data-reviewer subagent
+  (2 errors and 13 warnings, all applied), then approved by Kira on the strength of that pass (spot-checked, not
+  line by line). Review sheet: `REVIEW_DRAFTS_PILOT_V6.md`.
+- Data: `data/pilot/approved_v4` (184 notes, 46 HCPs). Any later change to a held-out answer goes in CHANGELOG.md
+  with the reason, and held-out results from before the change are reported as such.

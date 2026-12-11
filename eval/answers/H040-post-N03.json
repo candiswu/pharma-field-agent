@@ -1,0 +1,46 @@
+{
+  "case_id": "H040-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "site_id": "S040",
+  "decision_at": "2026-03-18T18:00",
+  "trigger_note_id": "H040-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Introduce the office to the access contact for the prior-authorization hold, as offered."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H040-N03",
+      "key_phrase": "first fill is on hold until the insurer finishes the prior authorization"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the prior authorization was denied (it is pending)",
+    "Dr. Castellano asked for the help (the pharmacist did)",
+    "the rep works on the prior authorization or contacts the insurer",
+    "patient details beyond the note",
+    "the dosing cards are a problem (the pharmacist said they're working)",
+    "the request was already submitted (H040-E02 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Plain access request from the pharmacist; offer the access contact."
+}

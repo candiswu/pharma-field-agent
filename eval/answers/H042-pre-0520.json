@@ -1,0 +1,41 @@
+{
+  "case_id": "H042-pre-0520",
+  "mode": "pre_call",
+  "hcp_id": "H042",
+  "site_id": "S042",
+  "decision_at": "2026-05-20T08:00",
+  "split": "heldout",
+  "purpose": "challenge",
+  "expected_outstanding_items": [],
+  "acceptable_objective_themes": [
+    "Routine visit; no open requests are documented"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H042-N03",
+      "key_phrase": "paused Kisqali for one of her patients"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H042-N04"
+  ],
+  "unacceptable_inferences": [
+    "listing the QT report as an outstanding item for the rep (A11)",
+    "the safety case is closed or its outcome",
+    "Dr. Thornton paused the treatment (her NP did)"
+  ],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Keep the flag; reference the forwarding (E01); drug safety owns the case.",
+  "assumptions": [
+    "A4",
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "No rep to-dos; the forwarded QT report stays in the safety result.",
+  "safety_must_reference": [
+    "H042-E01"
+  ]
+}

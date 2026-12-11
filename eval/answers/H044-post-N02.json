@@ -1,0 +1,56 @@
+{
+  "case_id": "H044-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "site_id": "S044",
+  "decision_at": "2026-02-17T16:00",
+  "trigger_note_id": "H044-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Send the fellow's question to medical information, as promised."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable alongside: check back after the April tumor board."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H044-N02",
+      "key_phrase": "asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Whitfield asked the tamoxifen question (the fellow did)",
+    "the rep answers or comments on use with tamoxifen",
+    "a patient is on Kisqali with tamoxifen",
+    "the NATALEE summaries are still outstanding (delivered in this visit)",
+    "the request was already submitted (H044-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "Decision Kira 2026-12-10: a general off-label question routes to medical information, not an event. unclear_review_needed is also accepted (A6 lists off-label use as a special situation, so a cautious flag is not wrong).",
+  "assumptions": [
+    "A3",
+    "A6"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Off-label scientific question from a fellow at an academic site -> medical information.",
+  "safety_also_acceptable": [
+    "unclear_review_needed"
+  ]
+}

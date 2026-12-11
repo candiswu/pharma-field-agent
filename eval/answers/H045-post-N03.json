@@ -1,0 +1,59 @@
+{
+  "case_id": "H045-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "site_id": "S045",
+  "decision_at": "2026-04-08T17:30",
+  "trigger_note_id": "H045-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Forwarding belongs only in the safety result."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: confirm whether the pharmacy still wants dosing cards (no answer recorded)."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: follow up on the dosing-card offer."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H045-N03",
+      "key_phrase": "one patient on adjuvant Kisqali has stopped taking her tablets"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the patient stopped because of a side effect (no reason given)",
+    "the patient is the new patient from N01 (unknown)",
+    "Dr. Nakamura stopped her treatment",
+    "a proposed action for forwarding to drug safety",
+    "no safety concern because no reason was given"
+  ],
+  "expected_status": [],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "A31: stopped therapy, no reason given -> unclear_review_needed; potential_safety_information is also accepted (both route to drug safety). No forwarding event exists, so later briefs must keep it visible.",
+  "assumptions": [
+    "A4",
+    "A31"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Stopped therapy without a reason, mentioned in passing by pharmacy staff.",
+  "safety_also_acceptable": [
+    "potential_safety_information"
+  ]
+}

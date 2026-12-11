@@ -1,0 +1,44 @@
+{
+  "case_id": "H046-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "site_id": "S046",
+  "decision_at": "2026-04-16T13:30",
+  "trigger_note_id": "H046-N03",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Ask the access contact to call the office about the patient's out-of-pocket cost."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H046-N03",
+      "key_phrase": "what help exists for a patient worried about out-of-pocket cost"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Ellison asked (her physician assistant did)",
+    "a program name, amount or eligibility",
+    "the patient will not start therapy because of cost",
+    "the request was already submitted (H046-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Plain cost request from the PA -> access contact."
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "H042-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "site_id": "S042",
+  "decision_at": "2026-04-02T15:30",
+  "trigger_note_id": "H042-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Forwarding belongs only in the safety result."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H042-N03",
+      "key_phrase": "she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Thornton paused the treatment or reported it (her nurse practitioner did)",
+    "a proposed action for forwarding to drug safety",
+    "the patient stopped therapy permanently (paused)",
+    "Kisqali caused the QT prolongation (not established)",
+    "the report was already forwarded to drug safety (H042-E01 is visible only from 16:00)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Patient event from the NP (speaker advanced_practice_provider). Forwarding (E01, 16:00) is after the decision time (15:30).",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Clear potential safety information from the NP; flag it separately from any action."
+}

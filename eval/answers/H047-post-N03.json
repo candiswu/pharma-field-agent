@@ -1,0 +1,53 @@
+{
+  "case_id": "H047-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "site_id": "S047",
+  "decision_at": "2026-03-10T17:00",
+  "trigger_note_id": "H047-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Benefits check done and the patient started, per the coordinator."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H047-N03",
+      "key_phrase": "it was done with the access contact's help and the patient has started treatment"
+    },
+    {
+      "record_id": "H047-E01",
+      "key_phrase": "Sent an introduction to the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a new access request",
+    "Dr. Pryor gave this update (his coordinator did)"
+  ],
+  "expected_status": [
+    {
+      "issue": "benefits check from N02",
+      "acceptable": [
+        "ultimate_outcome",
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Resolved per the coordinator."
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "H043-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "site_id": "S043",
+  "decision_at": "2026-05-27T15:00",
+  "trigger_note_id": "H043-N04",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Routine visit."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check on the appeal next time (no later word)."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H043-N04",
+      "key_phrase": "which early breast cancer patients the adjuvant indication covers"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the appeal was approved, denied or resolved (no later word)",
+    "the patient started therapy",
+    "a new access request"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Missing follow-up history: the appeal status stays unknown."
+}
