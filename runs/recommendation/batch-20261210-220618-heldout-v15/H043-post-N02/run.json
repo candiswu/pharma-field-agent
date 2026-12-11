@@ -1,0 +1,113 @@
+{
+  "run_id": "H043-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "decision_at": "2026-02-23T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep delivered the monitoring calendars requested for Dr. Ashby's nurses, fulfilling the request from the prior visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "Dropped off the monitoring calendars for Dr. Ashby's nurses."
+          },
+          {
+            "record_id": "H043-N01",
+            "excerpt": "asked for monitoring calendars for his nurses"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ashby reported that a patient's prior authorization for adjuvant Kisqali was denied and that his office has filed an appeal.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "a patient's prior authorization for adjuvant Kisqali was denied and his office has filed an appeal"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ashby asked who could help his team prepare for a peer-to-peer call with the insurer.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "He asked who could help his team get ready for a peer-to-peer call with the insurer."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to call the coordinator; this is a stated intent, and no submission is documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "Told him I would ask the access contact to call his coordinator."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Ashby's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "Dr. Ashby asked for help getting his team ready for a peer-to-peer call after a PA denial and appeal. The rep's plan to have the access contact call the coordinator is not yet documented as submitted.",
+        "evidence": [
+          {
+            "record_id": "H043-N02",
+            "excerpt": "He asked who could help his team get ready for a peer-to-peer call with the insurer."
+          },
+          {
+            "record_id": "H043-N02",
+            "excerpt": "Told him I would ask the access contact to call his coordinator."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the monitoring calendars requested for Dr. Ashby's nurses, fulfilling the request from the prior visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H043-N02\",\"excerpt\":\"Dropped off the monitoring calendars for Dr. Ashby's nurses.\"},{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"}]},{\"summary\":\"Dr. Ashby reported that a patient's prior authorization for adjuvant Kisqali was denied and that his office has filed an appeal.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N02\",\"excerpt\":\"a patient's prior authorization for adjuvant Kisqali was denied and his office has filed an appeal\"}]},{\"summary\":\"Dr. Ashby asked who could help his team prepare for a peer-to-peer call with the insurer.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N02\",\"excerpt\":\"He asked who could help his team get ready for a peer-to-peer call with the insurer.\"}]},{\"summary\":\"The rep said they would ask the access contact to call the coordinator; this is a stated intent, and no submission is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H043-N02\",\"excerpt\":\"Told him I would ask the access contact to call his coordinator.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Ashby's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Dr. Ashby asked for help getting his team ready for a peer-to-peer call after a PA denial and appeal. The rep's plan to have the access contact call the coordinator is not yet documented as submitted.\",\"evidence\":[{\"record_id\":\"H043-N02\",\"excerpt\":\"He asked who could help his team get ready for a peer-to-peer call with the insurer.\"},{\"record_id\":\"H043-N02\",\"excerpt\":\"Told him I would ask the access contact to call his coordinator.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H043-N02",
+    "H043-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5271,
+    "output_tokens": 807,
+    "reported_cost_usd": 0.0362909,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.754,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.751
+}

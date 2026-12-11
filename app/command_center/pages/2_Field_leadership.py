@@ -75,7 +75,7 @@ df["share_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("share_3m"))
 n_open = int(df.open.sum())
 n_resolved = int((df["status"] == "resolved_per_office").sum())
 low = float(d["value_conservative_usd"])
-# ---- 1. Scorecard: the numbers a sales leader opens first (S025 NBRx attainment drives incentive pay) ----
+# ---- 1. Scorecard: the numbers a sales leader opens first (NBRx goals are used in incentive plans, S025) ----
 trm = pd.DataFrame(territory_month_rx(as_of))
 gg_all = pd.DataFrame(goal_gap(as_of))
 sk = safety_kpis([i for i in safety_queue(latest_case_runs())
@@ -88,11 +88,13 @@ with ui.card("fl-scorecard"):
         att = pub["actual"].sum() / pub["goal"].sum()
         s[0].metric("NBRx attainment, year to date", f"{att:.0%}",
                     help="New-to-brand patients vs goal, all published months (goal = fictional forecast split, "
-                         "T7/T8). Attainment drives incentive pay (S025).")  # fmt: skip
+                         "T7/T8). NBRx goals are used in incentive-compensation plans (S025); quotas are set "
+                         "top-down from the forecast (S045).")  # fmt: skip
     has_class = not trm.empty and "class_nbrx" in trm
     if has_class:
         s[1].metric("Kisqali share of new CDK4/6 patients", f"{trm.nbrx.sum() / trm.class_nbrx.sum():.0%}",
-                    help="Year to date. Real-world reference: above 60% of US eBC new patients (S084).")  # fmt: skip
+                    help="Year to date. Real-world reference: Novartis says Kisqali has above 60% of new "
+                         "adjuvant CDK4/6 patients in the US (manufacturer claim, S084).")  # fmt: skip
     if not trm.empty:
         by_m = trm.groupby("month")[["trx"]].sum()
         if len(by_m) >= 4:
@@ -102,12 +104,14 @@ with ui.card("fl-scorecard"):
             )
     s[3].metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}",
                 help="Open or unknown access issues x abandonment x lifetime value (A10). Detail below.")  # fmt: skip
-    if sk["forwarded"]:
-        s[4].metric("Safety reports forwarded on time", f"{sk['on_time']}/{sk['forwarded']}",
-                    help="Forwarded to drug safety within one business day (A4). Detail below.")  # fmt: skip
+    if sk["flags"]:
+        s[4].metric("Safety flags forwarded on time", f"{sk['on_time']} of {sk['flags']}",
+                    help="Flags forwarded to drug safety within one business day (A4), out of all flags; a flag "
+                         "never forwarded counts as late (same basis as the Overview). Detail below.")  # fmt: skip
     st.caption(
         "Who: district and regional sales leaders. Decision: where to coach, where to send access support. "
-        "Results (NBRx, share, TRx) are lagging; field execution below is the leading indicator (S085)."
+        "Results (NBRx, share, TRx) arrive with a lag; field execution below is what the team controls now "
+        "(calls are a proxy for engagement, not an outcome, S085)."
     )
 
 # ---- 2. Brand performance: does the territory follow the brand's real trend? ----
@@ -183,8 +187,11 @@ else:
     st.caption(
         (
             "Synthetic data shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: new patients "
-            "level off at a high share while TRx keeps rising, because patients stay on a 3-year course and "
-            "abemaciclib's use is older (S001, S034, S036, S037, S083, S084; projected values, S026; A13). "
+            "level off at a high share while TRx keeps rising, because patients stay on therapy for up to 3 years "
+            "(S009, S039) and abemaciclib has been approved for adjuvant use longer (S007, S010). Direction only: "
+            "Novartis reports global Kisqali sales (all settings) still growing in early 2026 but more slowly (S083) "
+            "and a US new-patient share above 60% (manufacturer claim, S084). Values are synthetic and projected "
+            "(S026, A13). "
             if has_class
             else "Older brand set without the market trend or the CDK4/6 class. "
         )
@@ -211,7 +218,7 @@ else:
         st.caption(
             "Orange line: 100% of goal. Who: the district manager. Decision: which territory needs coaching or "
             "access support this month. Goals are fictional forecast splits (T7/T8); attainment drives incentive "
-            "pay (S025). Territories in fixed order, not ranked (R2)."
+            "plans (S025). Territories in fixed order, not ranked (R2)."
         )
 
 # ---- 2b. Adoption segments (PROPOSED A37): where each territory's target doctors are on Kisqali ----
@@ -291,7 +298,8 @@ else:
     )  # fmt: skip
     st.caption(
         "Reach = target doctors with at least one call this cycle; adherence = calls on targets / planned calls to "
-        "date. These move before NBRx does: low coverage tends to show up as lower volume weeks later (S085). "
+        "date. Leaders use these to act before results arrive; calls are a proxy for engagement, not an outcome "
+        "(S085). "
         "Calls come from the CRM call log; call content is never shown here."
     )
 
@@ -307,8 +315,9 @@ with ui.card("fl-kpis"):
         help=f"{n_resolved} issue(s) the office reports resolved.",
     )
     st.caption(
-        f"Each open access issue is one patient start at stake: {abandon:.0%} of patients never "
-        f"start when access stalls (S066) × ${value:,.0f} lifetime value per patient (A10, list "
+        f"Each open access issue is one patient start at stake: {abandon:.0%} of approved oral cancer "
+        f"prescriptions were abandoned within 90 days (S066: all oral oncology drugs, 2014-15; applied per "
+        f"open issue, A19) × ${value:,.0f} lifetime value per patient (A10, list "
         f"price, lower bound) = ${abandon * value:,.0f} per issue. Resolved issues count the same "
         f"amount as value protected. With the conservative ${low:,.0f} per patient: "
         f"${revenue_at_risk(n_open, abandon, low):,.0f} at risk. Abandonment range "
@@ -500,16 +509,16 @@ if heldout:
                 help=f"Latest held-out batch {heldout[-1]['batch']}, prompt {heldout[-1]['prompt_version']}.")  # fmt: skip
 st.caption(
     "Who: sales leadership and AI operations. Decision: keep, coach or change the rollout. The industry frames "
-    "adoption as usage, satisfaction and time (vendor-reported example: 27% less call preparation time, S087; reps "
+    "adoption as usage, satisfaction and time (vendor-reported example: 27% less call preparation and follow-up time, S087; reps "
     "spend about two-thirds of their time away from customers, S088). This prototype measures usage directly; "
     f"time saved is not measured yet. {ad['reviews']} AI tag reviews so far, {ad['reviews_kept']} kept unchanged."
 )
 
 with st.expander("Not on this page on purpose"):
     st.markdown(
-        "- **Time to first fill, prior-authorization approval and abandonment rates.** Real teams track these "
-        "(S085, S086), but they come from hub and specialty-pharmacy data that is kept away from sales (HIPAA, "
-        "hub firewall, S033, S081). Leadership would see only aggregated, lagged versions; this prototype uses "
+        "- **Time to first fill, prior-authorization approval and abandonment rates.** Consultancies propose time to "
+        "fill as a field measure (S085) and specialty pharmacies track it (S086); these come from hub, "
+        "pharmacy and claims data that is kept away from sales (hub firewall, S081). Leadership would see only aggregated, lagged versions; this prototype uses "
         "field-reported access issues instead.\n"
         "- **Rep rankings or rep names.** Territories only (R2).\n"
         "- **Note text and safety case details.** They stay with the rep and with drug safety."

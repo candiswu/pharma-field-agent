@@ -1,0 +1,95 @@
+{
+  "run_id": "H034-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-04-09T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz reports he has not yet received a response to his OS question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H034-N03",
+            "excerpt": "He mentioned he hasn't heard back yet on his OS question."
+          }
+        ]
+      },
+      {
+        "summary": "A medical information request for his question on OS data for adjuvant Kisqali was submitted on 2026-01-23; the records do not show that a response was delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-E01",
+            "excerpt": "Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H034-N01",
+            "excerpt": "OS data in the adjuvant setting specifically"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "A medical information request for this question was already submitted on 2026-01-23, and Dr. Ortiz says he has not received a reply. Follow up on the status of that existing request instead of submitting a duplicate.",
+        "evidence": [
+          {
+            "record_id": "H034-N03",
+            "excerpt": "he hasn't heard back yet on his OS question"
+          },
+          {
+            "record_id": "H034-E01",
+            "excerpt": "Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz reports he has not yet received a response to his OS question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}]},{\"summary\":\"A medical information request for his question on OS data for adjuvant Kisqali was submitted on 2026-01-23; the records do not show that a response was delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N01\",\"excerpt\":\"OS data in the adjuvant setting specifically\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request for this question was already submitted on 2026-01-23, and Dr. Ortiz says he has not received a reply. Follow up on the status of that existing request instead of submitting a duplicate.\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"he hasn't heard back yet on his OS question\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N03",
+    "H034-N01",
+    "H034-N02",
+    "H034-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5439,
+    "output_tokens": 724,
+    "reported_cost_usd": 0.0361123,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.817,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.811
+}

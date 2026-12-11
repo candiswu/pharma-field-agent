@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan said she believes the patient's coverage was approved, a hedged status that is not confirmed in the records.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N03\",\"excerpt\":\"She said she believes the patient's coverage was approved.\"}]},{\"summary\":\"This conflicts with a nurse's earlier second-hand report that the patient's coverage was denied.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"the nurse mentioned she had heard the patient's coverage was denied\"}]},{\"summary\":\"The rep had already submitted an introduction to the access contact for this coverage question. Its current status is not recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Access support is already underway from the January introduction, and the records conflict on whether coverage was approved or denied. The rep should check with the access contact on where the office's request stands rather than start a new request or assume an outcome.\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office\"},{\"record_id\":\"H035-N03\",\"excerpt\":\"she believes the patient's coverage was approved\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the patient's coverage was actually approved or denied (physician 'believes' approved; nurse earlier 'heard' denied)\",\"Whether the access contact has engaged with the office since the January introduction\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5432,
+      "output_tokens": 1011,
+      "reported_cost_usd": 0.0417265,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.81975575000979
+  }
+]

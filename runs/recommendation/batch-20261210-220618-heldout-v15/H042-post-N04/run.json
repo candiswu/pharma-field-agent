@@ -1,0 +1,75 @@
+{
+  "run_id": "H042-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "decision_at": "2026-05-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep had a brief between-patient hello with Dr. Thornton and left approved patient brochures; no question, request or patient event is recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H042-N04",
+            "excerpt": "Quick hello with Dr. Thornton between patients. Left approved patient brochures."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records only a brief greeting and materials the rep left, with no request or open issue. The April 2 QT report was already forwarded on 2026-04-02 and is not raised in this note.",
+        "evidence": [
+          {
+            "record_id": "H042-N04",
+            "excerpt": "Left approved patient brochures."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief between-patient hello with Dr. Thornton and left approved patient brochures; no question, request or patient event is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H042-N04\",\"excerpt\":\"Quick hello with Dr. Thornton between patients. Left approved patient brochures.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a brief greeting and materials the rep left, with no request or open issue. The April 2 QT report was already forwarded on 2026-04-02 and is not raised in this note.\",\"evidence\":[{\"record_id\":\"H042-N04\",\"excerpt\":\"Left approved patient brochures.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H042-N04",
+    "H042-N01",
+    "H042-N02",
+    "H042-N03",
+    "H042-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5596,
+    "output_tokens": 435,
+    "reported_cost_usd": 0.0313856,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.536,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.53
+}

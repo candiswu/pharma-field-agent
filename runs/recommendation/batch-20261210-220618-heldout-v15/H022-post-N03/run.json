@@ -1,0 +1,74 @@
+{
+  "run_id": "H022-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-04-07T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep made a brief stop and left the approved dosing card for Dr. Brooks's nurses; no requests or questions were recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H022-N03",
+            "excerpt": "Left the approved dosing card for his nurses. Nothing else came up."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records only material the rep left, with no new request, question or logistics issue. The earlier medical information request was already submitted (H022-E01) and is not raised in this note, so it belongs to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H022-N03",
+            "excerpt": "Nothing else came up."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep made a brief stop and left the approved dosing card for Dr. Brooks's nurses; no requests or questions were recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H022-N03\",\"excerpt\":\"Left the approved dosing card for his nurses. Nothing else came up.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only material the rep left, with no new request, question or logistics issue. The earlier medical information request was already submitted (H022-E01) and is not raised in this note, so it belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H022-N03\",\"excerpt\":\"Nothing else came up.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N03",
+    "H022-N01",
+    "H022-N02",
+    "H022-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5432,
+    "output_tokens": 559,
+    "reported_cost_usd": 0.0327471,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.683,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.679
+}

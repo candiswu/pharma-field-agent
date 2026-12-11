@@ -1,0 +1,75 @@
+{
+  "run_id": "H008-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-02-24T10:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk reported the office is closed to vendor visits the week of March 23 for an electronic records changeover.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23 for the electronic records changeover."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The office will not accept vendor visits the week of March 23, so the rep can plan visits around that week. This relies on a site-level note.",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk reported the office is closed to vendor visits the week of March 23 for an electronic records changeover.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23 for the electronic records changeover.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The office will not accept vendor visits the week of March 23, so the rep can plan visits around that week. This relies on a site-level note.\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"minimum_elements_documented\":[],\"missing_details\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N02",
+    "H008-N01",
+    "H008-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5300,
+    "output_tokens": 600,
+    "reported_cost_usd": 0.032372,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.99,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.985
+}

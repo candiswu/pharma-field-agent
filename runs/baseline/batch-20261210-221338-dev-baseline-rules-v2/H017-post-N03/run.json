@@ -1,0 +1,68 @@
+{
+  "run_id": "H017-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-04-02T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: provide_requested_resource",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H017-N03",
+            "excerpt": "She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H017-N03",
+            "excerpt": "She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: provide_requested_resource\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H017-N03\", \"excerpt\": \"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"}]}], \"proposed_actions\": [{\"action_type\": \"provide_requested_resource\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H017-N03\", \"excerpt\": \"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N03",
+    "H017-N01",
+    "H017-N02",
+    "H017-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

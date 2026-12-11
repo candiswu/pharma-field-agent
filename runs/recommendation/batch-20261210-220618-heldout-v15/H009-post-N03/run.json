@@ -1,0 +1,112 @@
+{
+  "run_id": "H009-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-04-07T14:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse asked to move the April team meeting to May.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio, and she asked the rep to bring printed Kisqali prescribing information.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand"
+          }
+        ]
+      },
+      {
+        "summary": "The rep agreed to bring the PI to the May meeting; the note does not record that it has been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "Agreed to bring the PI to the May meeting."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "May meeting",
+        "rationale": "The nurse requested printed Kisqali prescribing information for the team. The rep agreed to bring it to the May meeting, and the note does not record it as given yet.",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "asked me to bring printed Kisqali prescribing information so they have copies on hand"
+          },
+          {
+            "record_id": "H009-N03",
+            "excerpt": "Agreed to bring the PI to the May meeting."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "May",
+        "rationale": "The office moved the April team meeting to May, so the rep's plans need to reflect the new month.",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked to move the April team meeting to May.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}]},{\"summary\":\"The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio, and she asked the rep to bring printed Kisqali prescribing information.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand\"}]},{\"summary\":\"The rep agreed to bring the PI to the May meeting; the note does not record that it has been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May meeting\",\"rationale\":\"The nurse requested printed Kisqali prescribing information for the team. The rep agreed to bring it to the May meeting, and the note does not record it as given yet.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"asked me to bring printed Kisqali prescribing information so they have copies on hand\"},{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May\",\"rationale\":\"The office moved the April team meeting to May, so the rep's plans need to reflect the new month.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N03",
+    "H009-N01",
+    "H009-N02",
+    "H009-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5481,
+    "output_tokens": 1055,
+    "reported_cost_usd": 0.04300910000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.099,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.095
+}

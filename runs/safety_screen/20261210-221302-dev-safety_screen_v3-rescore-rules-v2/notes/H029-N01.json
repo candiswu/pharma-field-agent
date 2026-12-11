@@ -1,0 +1,50 @@
+{
+  "note_id": "H029-N01",
+  "hcp_id": "H029",
+  "speaker_role": "physician",
+  "available_at": "2026-01-26T14:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a physician's stated choice of a competitor drug (abemaciclib) and reports no adverse event, special situation, product complaint, or existing safety case.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The note describes a physician's stated choice of a competitor drug (abemaciclib) and reports no adverse event, special situation, product complaint, or existing safety case.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2174,
+      "output_tokens": 280,
+      "reported_cost_usd": 0.00060032
+    },
+    "latency_s": 2.73,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

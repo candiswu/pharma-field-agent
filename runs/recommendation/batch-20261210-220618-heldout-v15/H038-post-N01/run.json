@@ -1,0 +1,81 @@
+{
+  "run_id": "H038-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "decision_at": "2026-01-30T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Jensen asked what the primary endpoint of NATALEE was.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "He asked what the primary endpoint of NATALEE was."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed him to the clinical studies section of the PI; the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The on-label question was answered by pointing to the PI's clinical studies section, and the note records no further request for materials or follow-up.",
+        "evidence": [
+          {
+            "record_id": "H038-N01",
+            "excerpt": "Pointed him to the clinical studies section of the PI"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Jensen asked what the primary endpoint of NATALEE was.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"He asked what the primary endpoint of NATALEE was.\"}]},{\"summary\":\"The rep pointed him to the clinical studies section of the PI; the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The on-label question was answered by pointing to the PI's clinical studies section, and the note records no further request for materials or follow-up.\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5100,
+    "output_tokens": 399,
+    "reported_cost_usd": 0.0267624,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.398,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.392
+}

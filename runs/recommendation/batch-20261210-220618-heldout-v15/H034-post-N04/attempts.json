@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the label's liver test monitoring with Dr. Ortiz using the approved monitoring calendar; no follow-up request is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"Reviewed the liver test monitoring in the label with him using the approved monitoring calendar.\"}]},{\"summary\":\"Dr. Ortiz did not raise his earlier OS question at this visit; a medical information request was submitted on 2026-01-23, and no response is documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"He didn't bring up his OS question.\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only an on-label monitoring review and raises no new request. The OS medical information request was already submitted (2026-01-23), and its status remains an older open item for the pre-call brief, not a new action from this note.\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"He didn't bring up his OS question.\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5541,
+      "output_tokens": 948,
+      "reported_cost_usd": 0.0413591,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.743746583990287
+  }
+]

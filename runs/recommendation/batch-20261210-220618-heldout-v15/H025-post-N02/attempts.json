@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator called to move next week's visit with Dr. Siddiqui to a different day.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"She called to move next week's visit with Dr. Siddiqui to a different day.\"}]},{\"summary\":\"The coordinator mentioned that one of Dr. Siddiqui's patients on Kisqali went to the emergency room last week with a racing heart.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator asked to move next week's visit with Dr. Siddiqui to a different day; the rep can confirm the new visit date with the office.\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"She called to move next week's visit with Dr. Siddiqui to a different day.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"}],\"product_or_event_as_documented\":\"Kisqali; patient went to the emergency room with a racing heart\",\"missing_details\":[\"patient identifiers (e.g., age, initials)\",\"coordinator's name and contact details\",\"exact date of ER visit\",\"diagnosis, treatment and outcome of the event\",\"Kisqali dose and start date\",\"concomitant medications and relevant medical history\",\"whether the event is being reported by the office\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5267,
+      "output_tokens": 687,
+      "reported_cost_usd": 0.0337629,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.4163440839911345
+  }
+]

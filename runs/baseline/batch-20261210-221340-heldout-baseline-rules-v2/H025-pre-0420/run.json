@@ -1,0 +1,73 @@
+{
+  "run_id": "H025-pre-0420",
+  "mode": "pre_call",
+  "hcp_id": "H025",
+  "decision_at": "2026-04-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H025-N03",
+        "excerpt": "Saw Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "provide requested resource raised in H025-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H025-N03",
+            "excerpt": "She asked for approved materials on ECG monitoring that she could give her nurses."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H025-N02",
+          "excerpt": "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H025-N03\", \"excerpt\": \"Saw Dr.\"}], \"outstanding_items\": [{\"description\": \"provide requested resource raised in H025-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H025-N03\", \"excerpt\": \"She asked for approved materials on ECG monitoring that she could give her nurses.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H025-N02\", \"excerpt\": \"While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N01",
+    "H025-N02",
+    "H025-N03",
+    "H025-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}

@@ -52,8 +52,8 @@ DEFAULT_DATA = "data/pilot/approved_v4"
 # The main agent's latest saved batch per split (its own `safety` result is compared, not re-run).
 # approved_v3 (Dec 4): dev batch-20261204-201019-dev-v11, held-out batch-20261204-195737-heldout-v11.
 MAIN_BATCH = {
-    "dev": "runs/recommendation/batch-20261210-204848-dev-v13",  # approved_v4
-    "heldout": "runs/recommendation/batch-20261210-211118-heldout-v13",  # approved_v4, run once (eval-freeze-20261210)
+    "dev": "runs/recommendation/batch-20261210-215908-dev-v15",  # approved_v4, prompt v15
+    "heldout": "runs/recommendation/batch-20261210-220618-heldout-v15",  # approved_v4, v15 run once (eval-freeze-20261210b)
 }
 OUT = ROOT / "runs/safety_screen"
 

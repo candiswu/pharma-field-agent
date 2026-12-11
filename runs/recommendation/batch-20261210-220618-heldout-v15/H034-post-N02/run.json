@@ -1,0 +1,91 @@
+{
+  "run_id": "H034-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-02-26T20:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Ortiz's nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients, a general dosing-education question.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called to confirm a visit time and answered by pointing the nurse to the PI dosing section; the note records no request for further material.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Called Dr. Ortiz's office to confirm a visit time."
+          },
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse's question was answered by pointing to the PI dosing section and nothing more was requested. At the upcoming visit, the rep could offer approved on-label dosing-schedule material if the office wants it.",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "asked how the 21-days-on, 7-days-off schedule is usually explained to patients"
+          },
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Ortiz's nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients, a general dosing-education question.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients.\"}]},{\"summary\":\"The rep called to confirm a visit time and answered by pointing the nurse to the PI dosing section; the note records no request for further material.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Called Dr. Ortiz's office to confirm a visit time.\"},{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse's question was answered by pointing to the PI dosing section and nothing more was requested. At the upcoming visit, the rep could offer approved on-label dosing-schedule material if the office wants it.\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"asked how the 21-days-on, 7-days-off schedule is usually explained to patients\"},{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N02",
+    "H034-N01",
+    "H034-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5347,
+    "output_tokens": 938,
+    "reported_cost_usd": 0.0395753,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.122,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.115
+}

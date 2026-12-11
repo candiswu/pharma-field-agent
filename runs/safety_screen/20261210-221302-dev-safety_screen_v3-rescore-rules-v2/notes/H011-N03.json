@@ -1,0 +1,65 @@
+{
+  "note_id": "H011-N03",
+  "hcp_id": "H011",
+  "speaker_role": "office_staff",
+  "available_at": "2026-03-24T16:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her."
+    ],
+    "speaker_role": "office_staff",
+    "categories": [
+      "existing_safety_case"
+    ],
+    "reason": "drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her."
+    ],
+    "speaker_role": "office_staff",
+    "categories": [
+      "existing_safety_case"
+    ],
+    "reason": "The note refers to a request from the drug safety team to contact the nurse from a March 12 call, which points to an existing safety case, and the underlying patient event is not described.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her.\"}], \"speaker_role\": \"office_staff\", \"category\": [\"existing_safety_case\"], \"reason\": \"The note refers to a request from the drug safety team to contact the nurse from a March 12 call, which points to an existing safety case, and the underlying patient event is not described.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2194,
+      "output_tokens": 461,
+      "reported_cost_usd": 0.00059872
+    },
+    "latency_s": 3.28,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

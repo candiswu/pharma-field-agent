@@ -1,0 +1,96 @@
+{
+  "run_id": "H020-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-01-22T16:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed person at the front desk said a doctor would like dosing guides for the office, but the note does not record who asked or which doctor.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Someone at the front mentioned the doctor would like some dosing guides for the office."
+          },
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Didn't get the person's name, and it wasn't clear which doctor they meant."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The note does not identify who made the request or which doctor wants the dosing guides. The rep needs this before the request can be fulfilled for the right HCP.",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Didn't get the person's name, and it wasn't clear which doctor they meant."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dosing guides were requested for the office, and the note does not record them as given. Once the requester and doctor are confirmed, the rep can supply the approved dosing guides.",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "the doctor would like some dosing guides for the office"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Who made the request",
+      "Which doctor at Maple Grove wants the dosing guides"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unnamed person at the front desk said a doctor would like dosing guides for the office, but the note does not record who asked or which doctor.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office.\"},{\"record_id\":\"H020-N01\",\"excerpt\":\"Didn't get the person's name, and it wasn't clear which doctor they meant.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The note does not identify who made the request or which doctor wants the dosing guides. The rep needs this before the request can be fulfilled for the right HCP.\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Didn't get the person's name, and it wasn't clear which doctor they meant.\"}],\"assumptions\":[\"A5\"]},{\"action_type\":\"provide_requested_resource\",\"handled_by\":\"rep\",\"rationale\":\"Dosing guides were requested for the office, and the note does not record them as given. Once the requester and doctor are confirmed, the rep can supply the approved dosing guides.\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"the doctor would like some dosing guides for the office\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[\"Who made the request\",\"Which doctor at Maple Grove wants the dosing guides\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5087,
+    "output_tokens": 727,
+    "reported_cost_usd": 0.033170899999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.451,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.445
+}

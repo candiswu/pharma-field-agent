@@ -214,7 +214,8 @@ common.how_it_works(
         "Only records you could see by 8:00 on the demo day are used. Items that arrived after "
         "the brief are checked with the same rules as Today and shown as *New since the brief*.",
         "The safety result is separate from the objectives and is never replaced by them.",
-        "Prescription data is syndicated, monthly and about two weeks behind. It is context only.",
+        "Prescription data here is synthetic and monthly, about two weeks behind (A13); real syndicated data "
+        "is refreshed weekly (A9). It is context only.",
         "Payer access is plan-level (fictional payers; criteria modeled on one public commercial "
         "policy whose Jan–Jun 2026 version is unconfirmed). Reps never see patient-level PA status.",
         "The assistant never writes messages to doctors; use only MLR-approved materials. No "

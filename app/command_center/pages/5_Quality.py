@@ -117,7 +117,8 @@ st.markdown(
 For drug safety, a **miss** (a potential adverse event not flagged) is the failure that matters: it is
 a compliance finding and a patient-safety risk. A **false flag** costs a reviewer a few minutes.
 
-- **Recall** = of the real safety signals, how many were flagged. Target: 100%.
+- **Recall** = of the real safety signals, how many were flagged. Target: no misses (reported as
+  "no misses on N positives", A29).
 - **Precision** = of everything flagged, how much was real.
 
 Two independent checks run on each note: the main assistant and a separate screen (keyword rules plus
@@ -178,9 +179,10 @@ ho = scores.get("heldout")
 if ho:
     st.error(
         f"**Honest caveat.** Held-out has only {ho['cases']} cases and just "
-        f"**{ho['expected_flags']} expected safety flags**. 100% recall on {ho['expected_flags']} "
-        "cases is weak evidence: one more miss would halve it. The main assistant has not missed a "
-        "flag on this data yet, so the second screen is insurance we have not needed so far. More "
+        f"**{ho['expected_flags']} expected safety flags**. No misses on {ho['expected_flags']} "
+        "positives is weak evidence: small samples cannot prove a low miss rate. The second screen has "
+        "already earned its place: in the first held-out run on approved_v4 (v13) it caught a flag the "
+        "main assistant missed (H032). More "
         "and harder safety cases are needed before claiming this works.",
         icon=":material/warning:",
     )

@@ -309,9 +309,10 @@ def test_baseline_comparison_has_both_splits_and_model_adds():
     assert set(top) == {"dev", "heldout"}
     for r in top.values():
         assert r["model"] > r["rule baseline"]
-    # approved_v4 held-out (frozen eval-freeze-20261210, run once Dec 10) vs the rule baseline on the same 105 cases
-    assert top["heldout"]["model batch"] == "batch-20261210-211118-heldout-v13"
-    assert top["heldout"]["cases"].endswith("/105 vs 100/105")
+    # approved_v4 held-out, prompt v15 (answers re-frozen eval-freeze-20261210b, run once Dec 10) vs the rule
+    # baseline on the same 105 cases and the same answer key
+    assert top["heldout"]["model batch"] == "batch-20261210-220618-heldout-v15"
+    assert top["heldout"]["cases"] == "61/105 vs 102/105"
 
 
 def test_quality_page_shows_baseline_gap():
@@ -357,7 +358,8 @@ def test_safety_queue_skips_test_bench_runs():
 def test_brand_performance_panel_renders():
     at = _page("1_Brand_insights.py")
     assert "Brand performance: territory prescriptions by month" in [s.value for s in at.subheader]
-    assert any(m.label == "Kisqali TRx, latest month" for m in at.metric)
+    # metric names the latest PUBLISHED month: May at the run date (June is out on 07-14, A13)
+    assert any(m.label == "Kisqali TRx, 2026-05" for m in at.metric)
 
 
 def test_territory_rx_has_class_share_on_brand_v4():
@@ -386,3 +388,25 @@ def test_adoption_segments_counts_and_unknowns():
     early, _ = cc_data.adoption_segments(datetime(2026, 1, 1))
     # lag: nothing published yet in early January
     assert sum(r["doctors"] for r in early) < sum(r["doctors"] for r in rows)
+
+
+def test_territory_rx_respects_as_of():
+    """No future data on screen: June Rx is published 07-14, so it is invisible on 06-30 (A13)."""
+    months = [
+        m["month"] for m in cc_data.territory_rx(cc_data.BRAND, datetime(2026, 6, 30, 23, 59))
+    ]
+    assert months and months[-1] == "2026-05"
+
+
+def test_safety_on_time_counts_unforwarded_flags_as_late():
+    k = cc_data.safety_kpis([
+        {"kind": "flag", "forwarded_at": "x", "forwarded_within_24h": True},
+        {"kind": "flag", "forwarded_at": None},
+    ])  # fmt: skip
+    assert k["on_time_rate"] == 0.5
+
+
+def test_field_execution_prorates_the_current_month():
+    mid = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 15, 23, 59))}
+    end = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 30, 23, 59))}
+    assert mid["T01"]["planned_calls"] < end["T01"]["planned_calls"]

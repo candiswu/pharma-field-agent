@@ -1,0 +1,79 @@
+{
+  "run_id": "H018-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "decision_at": "2026-01-27T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: provide_requested_resource",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "Left a copy of the PI with him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "Left a copy of the PI with him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H018-N01",
+          "excerpt": "He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early."
+        },
+        {
+          "record_id": "H018-N01",
+          "excerpt": "Walked him through where the warnings and precautions and adverse reactions sections are in the PI, including the QT and liver monitoring warnings."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: provide_requested_resource\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H018-N01\", \"excerpt\": \"Left a copy of the PI with him.\"}]}], \"proposed_actions\": [{\"action_type\": \"provide_requested_resource\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H018-N01\", \"excerpt\": \"Left a copy of the PI with him.\"}]}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H018-N01\", \"excerpt\": \"He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early.\"}, {\"record_id\": \"H018-N01\", \"excerpt\": \"Walked him through where the warnings and precautions and adverse reactions sections are in the PI, including the QT and liver monitoring warnings.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0004
+}

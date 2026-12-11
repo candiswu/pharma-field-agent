@@ -1,0 +1,73 @@
+{
+  "run_id": "H027-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-01-12T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff reported that a new staff member has taken over prior authorizations for the practice.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H027-N01",
+            "excerpt": "Front desk staff mentioned that a new staff member has taken over prior authorizations for the practice."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The practice's prior-authorization contact has changed, so the rep may want to identify and introduce themselves to the new staff member on a future visit. No access request was made, so no hand-off to access support is proposed.",
+        "evidence": [
+          {
+            "record_id": "H027-N01",
+            "excerpt": "a new staff member has taken over prior authorizations"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff reported that a new staff member has taken over prior authorizations for the practice.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"Front desk staff mentioned that a new staff member has taken over prior authorizations for the practice.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The practice's prior-authorization contact has changed, so the rep may want to identify and introduce themselves to the new staff member on a future visit. No access request was made, so no hand-off to access support is proposed.\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5083,
+    "output_tokens": 580,
+    "reported_cost_usd": 0.030314599999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.861,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.858
+}

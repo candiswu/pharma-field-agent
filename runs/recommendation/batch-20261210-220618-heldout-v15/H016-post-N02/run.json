@@ -1,0 +1,72 @@
+{
+  "run_id": "H016-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-02-10T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called Dr. Bell's coordinator to book a next visit with him for late March; the note does not say whether the visit was confirmed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-N02",
+            "excerpt": "Called Dr. Bell's coordinator to book my next visit with him for late March."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records only routine visit scheduling by the rep, with no request, question or access need. Confirming the booking is part of the rep's normal work.",
+        "evidence": [
+          {
+            "record_id": "H016-N02",
+            "excerpt": "to book my next visit with him for late March"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called Dr. Bell's coordinator to book a next visit with him for late March; the note does not say whether the visit was confirmed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N02\",\"excerpt\":\"Called Dr. Bell's coordinator to book my next visit with him for late March.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only routine visit scheduling by the rep, with no request, question or access need. Confirming the booking is part of the rep's normal work.\",\"evidence\":[{\"record_id\":\"H016-N02\",\"excerpt\":\"to book my next visit with him for late March\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N02",
+    "H016-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5282,
+    "output_tokens": 524,
+    "reported_cost_usd": 0.0306261,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.738,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.734
+}

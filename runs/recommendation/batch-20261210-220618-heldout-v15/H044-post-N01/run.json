@@ -1,0 +1,95 @@
+{
+  "run_id": "H044-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "decision_at": "2026-01-20T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitfield reported that the program's breast tumor board is reviewing its adjuvant CDK4/6 pathway this spring.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N01",
+            "excerpt": "the program's breast tumor board is reviewing its adjuvant CDK4/6 pathway this spring"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Whitfield asked for the approved NATALEE summary to share with committee members ahead of their discussion.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N01",
+            "excerpt": "She asked for the approved NATALEE summary so she can share it with the committee members ahead of their discussion."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring copies; the note does not record that the summary has been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H044-N01",
+            "excerpt": "Told her I would bring copies."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Whitfield",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Whitfield asked for the approved NATALEE summary, and the note records only the rep's promise to bring copies, not delivery. The rep can bring the approved material directly.",
+        "evidence": [
+          {
+            "record_id": "H044-N01",
+            "excerpt": "She asked for the approved NATALEE summary"
+          },
+          {
+            "record_id": "H044-N01",
+            "excerpt": "Told her I would bring copies."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitfield reported that the program's breast tumor board is reviewing its adjuvant CDK4/6 pathway this spring.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N01\",\"excerpt\":\"the program's breast tumor board is reviewing its adjuvant CDK4/6 pathway this spring\"}]},{\"summary\":\"Dr. Whitfield asked for the approved NATALEE summary to share with committee members ahead of their discussion.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N01\",\"excerpt\":\"She asked for the approved NATALEE summary so she can share it with the committee members ahead of their discussion.\"}]},{\"summary\":\"The rep said they would bring copies; the note does not record that the summary has been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N01\",\"excerpt\":\"Told her I would bring copies.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Whitfield\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Whitfield asked for the approved NATALEE summary, and the note records only the rep's promise to bring copies, not delivery. The rep can bring the approved material directly.\",\"evidence\":[{\"record_id\":\"H044-N01\",\"excerpt\":\"She asked for the approved NATALEE summary\"},{\"record_id\":\"H044-N01\",\"excerpt\":\"Told her I would bring copies.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5138,
+    "output_tokens": 605,
+    "reported_cost_usd": 0.031174399999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.352,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.349
+}

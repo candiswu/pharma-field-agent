@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed Dr. Harlow's clinic schedule, including his patient days and the best times to catch him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N03\",\"excerpt\":\"Went over his schedule, including which days he is seeing patients and when it is easiest to catch him.\"}]},{\"summary\":\"The rep recorded that Dr. Harlow raised no new questions at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N03\",\"excerpt\":\"No new questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a schedule review and no new requests or questions. The earlier medical information request from H026-N01 is not raised in this note, so the pre-call brief covers it.\",\"evidence\":[{\"record_id\":\"H026-N03\",\"excerpt\":\"No new questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5328,
+      "output_tokens": 627,
+      "reported_cost_usd": 0.033056499999999996,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.093895041994983
+  }
+]

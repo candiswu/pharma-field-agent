@@ -1,0 +1,108 @@
+{
+  "run_id": "H016-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-05-07T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Bell said he had not yet seen a written response to his medical information question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          }
+        ]
+      },
+      {
+        "summary": "The medical information request for Dr. Bell's ribociclib versus abemaciclib question was submitted on 2026-03-27; no record shows whether a response was sent or received.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          },
+          {
+            "record_id": "H016-N03",
+            "excerpt": "I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Bell raised nothing else at this visit.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "Nothing else he wanted to raise today."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "A medical information request was already submitted on 2026-03-27, and Dr. Bell says he has not seen a written response. The rep should check the status of that existing request with medical information rather than submit a new one.",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          },
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether medical information sent a response to the 2026-03-27 request, and if so, when and how it was sent."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell said he had not yet seen a written response to his medical information question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}]},{\"summary\":\"The medical information request for Dr. Bell's ribociclib versus abemaciclib question was submitted on 2026-03-27; no record shows whether a response was sent or received.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"},{\"record_id\":\"H016-N03\",\"excerpt\":\"I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"Dr. Bell raised nothing else at this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"Nothing else he wanted to raise today.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request was already submitted on 2026-03-27, and Dr. Bell says he has not seen a written response. The rep should check the status of that existing request with medical information rather than submit a new one.\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether medical information sent a response to the 2026-03-27 request, and if so, when and how it was sent.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N04",
+    "H016-N01",
+    "H016-N02",
+    "H016-N03",
+    "H016-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5653,
+    "output_tokens": 871,
+    "reported_cost_usd": 0.04072270000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.825,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.819
+}

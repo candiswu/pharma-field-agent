@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Dr. Bell's coordinator to book a next visit with him for late March; the note does not say whether the visit was confirmed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N02\",\"excerpt\":\"Called Dr. Bell's coordinator to book my next visit with him for late March.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only routine visit scheduling by the rep, with no request, question or access need. Confirming the booking is part of the rep's normal work.\",\"evidence\":[{\"record_id\":\"H016-N02\",\"excerpt\":\"to book my next visit with him for late March\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5282,
+      "output_tokens": 524,
+      "reported_cost_usd": 0.0306261,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.73398466699291
+  }
+]

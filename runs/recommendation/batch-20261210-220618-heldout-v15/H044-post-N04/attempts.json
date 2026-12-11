@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitfield reported that the program's adjuvant pathway, under tumor board review in earlier notes, now lists both CDK4/6 options.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"She said the program's adjuvant pathway now lists both CDK4/6 options.\"},{\"record_id\":\"H044-N01\",\"excerpt\":\"the program's breast tumor board is reviewing its adjuvant CDK4/6 pathway this spring\"}]},{\"summary\":\"The rep reviewed the monitoring schedule with Dr. Whitfield using the approved monitoring calendar.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"Went through the monitoring schedule with the approved monitoring calendar.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records a pathway update and an on-label monitoring discussion that already used approved material, with no new request or open logistics. The earlier medical information request and safety forward are already documented and are not raised here.\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"Went through the monitoring schedule with the approved monitoring calendar.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5694,
+      "output_tokens": 676,
+      "reported_cost_usd": 0.037004999999999996,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.352892957977019
+  }
+]

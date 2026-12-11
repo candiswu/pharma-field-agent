@@ -16,6 +16,7 @@ Never the eval answers or the hidden scenario plans.
 
 from __future__ import annotations
 
+import calendar
 import csv
 import json
 import re
@@ -342,11 +343,14 @@ def rx_as_of(as_of: datetime, path: Path = BRAND) -> tuple[dict[str, dict], str 
     return out, latest
 
 
-def territory_rx(path: Path = BRAND) -> list[dict]:
+def territory_rx(path: Path = BRAND, as_of: datetime | None = None) -> list[dict]:
     """Brand performance by month, whole territory (sums over prescribers; no HCP shown). Kisqali NBRx/TRx and,
-    when the set has it (brand_v4 on), the CDK4/6 class total and Kisqali's share of it (mentor S059; A13)."""
+    when the set has it (brand_v4 on), the CDK4/6 class total and Kisqali's share of it (mentor S059; A13).
+    With ``as_of``, only months published by then (syndicated lag, A13; no future data on screen)."""
     by: dict[str, dict] = {}
     for r in _csv(path):
+        if as_of is not None and _dt(r["available_at"]) > as_of:
+            continue
         if r["family"] == "B" and r["hcp_id"]:
             d = by.setdefault(r["month"], {"month": r["month"], "available_at": r["available_at"]})
             d[r["measure"]] = d.get(r["measure"], 0) + float(r["value"])
@@ -385,9 +389,14 @@ def field_execution(as_of: datetime, set_dir: Path = CONTEXT_SET) -> list[dict]:
         if not rows:
             continue
         start = min(p.month_start for p in rows)
-        elapsed = _months_between(start, m) + 1
+        # full months before this one + the share of this month that has passed (mid-month adherence is not
+        # understated by counting the whole month's plan)
+        days = calendar.monthrange(as_of.year, as_of.month)[1]
+        elapsed = _months_between(start, m) + as_of.day / days
         targets = {p.hcp_id for p in rows if p.planned_calls_per_month > 0}
-        planned = sum(p.planned_calls_per_month for p in rows if p.hcp_id in targets) * elapsed
+        planned = round(
+            sum(p.planned_calls_per_month for p in rows if p.hcp_id in targets) * elapsed, 1
+        )
         cyc = [
             c
             for c in calls
@@ -502,10 +511,12 @@ def safety_kpis(items: list[dict]) -> dict:
     fwd = [i for i in flags if i.get("forwarded_at")]
     on_time = [i for i in fwd if i.get("forwarded_within_24h")]
     hours = [i["hours_to_flag"] for i in flags if i.get("hours_to_flag") is not None]
+    # On-time rate is over ALL flags: a flag never forwarded is late, not left out (same basis as the
+    # Overview and the numbers sheet; counting only forwarded flags would overstate compliance).
     return {"flags": len(flags), "forwarded": len(fwd), "on_time": len(on_time),
             "not_forwarded": len(flags) - len(fwd),
             "incomplete": sum(1 for i in items if i.get("kind") == "incomplete"),
-            "on_time_rate": len(on_time) / len(fwd) if fwd else None,
+            "on_time_rate": len(on_time) / len(flags) if flags else None,
             "median_hours_to_flag": statistics.median(hours) if hours else None}  # fmt: skip
 
 

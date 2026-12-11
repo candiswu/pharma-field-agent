@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The pharmacy tech reported that the new patient received a first fill, which appears to update the specialty pharmacy delay Dr. Nakamura raised earlier, though the note does not confirm it is the same patient.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"},{\"record_id\":\"H045-N01\",\"excerpt\":\"a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week\"},{\"record_id\":\"H045-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised.\"}]},{\"summary\":\"The rep stopped by the office and the physician was not available.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Stopped by, Nakamora out.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a status update from the pharmacy tech and no new request or question. The access introduction was already submitted on 2026-02-04, so no further access action is needed.\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"},{\"record_id\":\"H045-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5274,
+      "output_tokens": 790,
+      "reported_cost_usd": 0.0359623,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.5558993330050725
+  }
+]
