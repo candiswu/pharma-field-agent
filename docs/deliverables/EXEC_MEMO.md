@@ -17,10 +17,12 @@ A pharmaceutical sales rep's call note holds three kinds of value that are routi
 - **Promises to follow up.** An office asks for a brochure, a coverage contact or an answer to a dosing
   question. If the rep forgets, the next visit starts from zero. Oncology is among the most access-restricted specialties (S043, S056), so a
   wasted visit is costly.
-- **Access problems.** A prior authorization is stuck, or a specialty pharmacy is on hold. About 18% of new
-  oral cancer prescriptions are never filled (S066). In adjuvant Kisqali, one patient who starts therapy is
-  worth about **$386,000** at list price over the course of treatment (lower bound; $15,200 per 28-day cycle ×
-  25.4 expected cycles; S012, S064, S065). Each open access issue therefore puts about **$69,480** at risk.
+- **Access problems.** A prior authorization is stuck, or a specialty pharmacy is on hold. About 18% of approved
+  oral cancer prescriptions were abandoned within 90 days in a large claims study (S066, all oral oncology drugs,
+  2014–15). In adjuvant Kisqali, one patient who starts therapy is worth about **$388,000** at list price over the
+  course of treatment (lower bound; Novartis's published list price of $15,280 per 4-week cycle, S094, × 25.4
+  expected cycles; S064, S065). Applying the 18% to each open access issue (our assumption, A19), each one puts
+  about **$69,840** at risk.
 - **Possible side effects.** Companies must collect and report adverse events their employees hear about (21 CFR
   314.80, S013). A side effect mentioned in passing and never forwarded is a regulatory risk.
 
@@ -29,7 +31,8 @@ them short (R8); any tool must get its value from sparse notes, not ask reps to 
 goals and compete for incentive pay, so the rep's tool and the management view must stay strictly separate
 (professor's feedback, R1–R2).
 
-Large vendors already sell pieces of this (Veeva Vault CRM AI agents, IQVIA, Aktana; S047–S051). The market
+Large vendors already sell pieces of this (Veeva Vault CRM AI agents, IQVIA's field force agent; S047–S050,
+S087; next-best-action vendors such as Aktana, S051). The market
 has validated the need. What the vendor materials we found do not show is **how a company would know the output
 is right**. That is the gap PFNA addresses.
 
@@ -41,9 +44,9 @@ cancer, US). It has two apps on one engine:
 | App | User | Decision it changes | Metric the company already tracks |
 |---|---|---|---|
 | Rep Assistant | One rep, own call plan only | What to bring and resolve on the next visit; who should handle a request | Open follow-ups |
-| Command Center: field leadership | District and regional managers | Where to send access support first | Revenue vs goal, time to therapy |
-| Command Center: drug-safety queue | Drug safety intake | Is a field report complete and on time | Reports forwarded within 24 h |
-| Command Center: brand insights, AI operations | Brand team; commercial ops / IT | Which themes need action; whether to scale | Field themes by region; cost per brief |
+| Field Insights Hub: field leadership | District and regional managers | Where to coach and send access support first | NBRx attainment vs goal, share of new CDK4/6 patients, access issues at risk |
+| Field Insights Hub: drug-safety queue | Drug safety intake | Is a field report complete and on time | Reports forwarded within 24 h |
+| Field Insights Hub: brand insights, AI operations | Brand team; commercial ops / IT | Which themes need action; whether to scale | Field themes by region; cost per brief |
 
 **How a note becomes a decision.** After a call the rep types or dictates a note. A language model reads that
 doctor's history *as of that moment* and returns findings, routed actions (for example, "access request → access
@@ -62,36 +65,45 @@ Managers see territory totals, never a rep's note text and never a rep ranking.
    and to drug safety.
 6. **No new marketing claims.** PFNA only points to approved (MLR) materials by name.
 
-**Data.** Real call notes are confidential, so a separate synthetic-data agent wrote 144 fictional notes about 36
-doctors over January–June 2026, from scenario plans grounded in 84 dated sources. The notes were reviewed by
-people before approval. An automated data check (3,441 checks, 0 errors) runs with every test.
+**Data.** Real call notes are confidential, so a separate synthetic-data agent wrote 184 fictional notes about 46
+doctors over January–June 2026, from scenario plans grounded in a register of 91 sources, and revised them after
+the mentor's review. The notes were reviewed by people before approval. Business data sits beside them: territories,
+call plans, goals and call logs, and syndicated-style prescription data for every target doctor, shaped to Kisqali's
+real direction since its 2024 adjuvant approval (new-patient share levelling off, total prescriptions still rising)
+and shown next to abemaciclib, the other adjuvant CDK4/6 inhibitor. An automated data check (4,387 checks,
+0 errors) runs with every test.
 
-**Evaluation.** Reviewed answer keys were written **before** any run. The dev set (101 cases) was used for tuning.
-The held-out set (80 cases, 13 doctors the model was never tuned on) was frozen with a git tag and run **once**.
-A simple keyword-rule system answered the same cases as a baseline, scored by the same scorer.
+**Evaluation.** Reviewed answer keys were written **before** any run. The dev set (126 cases, 25 doctors) was used
+for tuning. The held-out set (105 cases, 21 doctors the model was never tuned on) was frozen with a git tag, and
+each prompt version was run on it **once**. A simple keyword-rule system answered the same cases as a baseline,
+scored by the same scorer. An evaluation gate blocks any prompt, model or data change that lowers a score.
 
 ## 3. Results
 
 | Measure | Result | Comparison / range |
 |---|---|---|
-| Held-out cases passing every check | **74 of 80 (92.5%)** | Keyword rules: 46 of 80 (57.5%). 95% intervals do not overlap (85–97% vs 47–68%) |
-| Open items given the right status before a visit | **16 of 16** | Keyword rules: 8 of 16 |
-| Speaker kept, evidence real (held-out) | **80 of 80** | No fabricated citation |
-| Safety cases caught, held-out (main assistant + second check) | **10 of 10** | Main assistant alone: 9 of 10. Precision 90.9% |
-| Cost and speed per brief | **$0.037**, median 6.3 s | API-equivalent prices |
-| Open or unknown access issues at end of pilot | **11** | Each counted once, however many notes mention it |
-| Revenue at risk behind those issues (estimate) | **$764,280** | $198,000 at the conservative $100k per patient |
-| Value at stake in issues the office reports resolved (estimate) | **$208,440** | Not proof that PFNA caused the resolution |
-| Safety items forwarded within 24 hours (simulated) | **7 of 10** | The queue shows the 3 late ones |
+| Held-out cases passing every check (prompt v15) | **102 of 105 (97.1%)** | Keyword rules: 61 of 105 (58.1%). 95% intervals do not overlap (92–99% vs 49–67%) |
+| Open items given the right status before a visit | **21 of 21** | Keyword rules: 11 of 21 |
+| Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** | Every quote checked word for word; no fabricated citation |
+| Safety cases caught, held-out | **No misses on 16 positives** | Main assistant alone, no unnecessary flags; the second check adds a safety net (system precision 64%) |
+| Dev cases passing every check | **126 of 126** | Used for tuning |
+| Cost and speed per brief | **$0.037**, median 6.4 s | API-equivalent prices |
+| Open or unknown access issues at end of pilot | **12** | Each counted once, however many notes mention it |
+| Revenue at risk behind those issues (estimate) | **$838,080** | $216,000 at the conservative $100k per patient |
+| Value at stake in issues the office reports resolved (estimate) | **$488,880** (7 issues) | Not proof that PFNA caused the resolution |
+| Safety flags forwarded within 24 hours (simulated) | **10 of 15** | The queue shows the 5 not yet forwarded |
 
-**What the six held-out failures were.** Two were cautious over-calls on safety (both still reach drug safety),
-one sent a nurse's question to the wrong handler, one skipped a clarification step, one added an unnecessary
-action, and one missed a vague remark, "a lot of fatigue with CDK4/6 inhibitors", in a visit brief. The second
-safety check caught that one. That is the case for two independent checks: a commercial assistant alone can miss
-a vague remark, and the separate screen does not depend on it.
+**How we got there, and what still fails.** The first held-out run (prompt v13) passed 100 of 105. Reviewing the
+five failures showed four were errors in our own answer key (for example, a nurse's statement the model attributed
+correctly); we logged each correction with its reason and re-froze the key before any further held-out run. The
+fifth was real: in a visit brief the assistant missed a vague remark, "a lot of fatigue with CDK4/6 inhibitors".
+The independent second safety check caught it, which is the case for two checks. We then fixed the assistant's
+real error patterns on the dev set only (v15), the evaluation gate passed the change, and v15 was run on held-out
+once. Its three remaining failures are action choices (promised materials logged as a general follow-up, one
+unneeded follow-up, one skipped clarification of a conflicting coverage status); none is a safety miss.
 
 **What the numbers mean for the business.** At about 4 cents per brief, the tool's cost is negligible next to a
-single stalled patient (about $69,000 at risk). The value case does not depend on large effects: if better
+single stalled patient (about $70,000 at risk). The value case does not depend on large effects: if better
 follow-through gets even one additional patient per territory onto therapy, the lifetime value dwarfs the run
 cost. That is a hypothesis for a pilot to test, not something this project shows.
 
@@ -110,9 +122,9 @@ an agreed company plan):
    - share of field safety reports forwarded within the company's window;
    - rep minutes spent on pre-call planning and call reporting;
    - open requests closed per rep per month.
-3. **Go/no-go gates set before the pilot starts:** safety recall must stay at 100% on the 1-in-10 audit; held-out
-   pass rate must stay at or above the 92.5% shown here; an evaluation gate blocks any prompt, model or data change
-   that lowers a score (built: `scripts/eval_gate.py`).
+3. **Go/no-go gates set before the pilot starts:** no safety misses on the 1-in-10 audit; the held-out pass rate
+   may not drop beyond the gate's limit (A29); the evaluation gate blocks any prompt, model or data change that
+   lowers a score (built: `scripts/eval_gate.py`; it passed the v13 → v15 change).
 4. **Involve compliance, drug safety and medical from day one.** Safety routing, the 24-hour target and the
    manager-view rules are company policy decisions. They should be approved by those teams, not set by the tool.
 
@@ -126,12 +138,15 @@ CRM and any brand.
 - **Fictional data.** Notes were written by a model and reviewed by people. Real notes will be messier, shorter
   and more varied.
 - **Safety is over-represented on purpose.** About 1% of real field notes carry a safety signal (mentor, A35);
-  our test notes carry 7.6% so the catch can be measured. And 10 of 10 is a small sample: it shows recall is very
-  likely above about 72%, not that it is perfect.
-- **Small evaluation.** 80 held-out cases from 13 doctors. The automatic checks cannot judge every bad inference;
+  our test notes carry 8.7% (16 of 184) so the catch can be measured. And no misses on 16 positives is a small
+  sample: it shows recall is likely above about 80%, not that it is perfect.
+- **Small evaluation.** 105 held-out cases from 21 doctors. The automatic checks cannot judge every bad inference;
   a person reviewed those by hand.
-- **Dollars are estimates.** They use list price (net price is not public), an abandonment rate measured across
-  all oral cancer drugs in 2014–15 (S066), and they count value at stake, not value created.
+- **Dollars are estimates.** They use Novartis's published list price (S094; net price after
+  rebates is not public), an abandonment rate measured across all oral cancer drugs in 2014–15 (S066), and they
+  count value at stake, not value created.
+- **Prescription data is synthetic.** It follows Kisqali's real direction (sourced), not real counts; it leaves out
+  metastatic use, which real pharmacy data cannot separate.
 - **One brand, one indication, one rep workflow,** and a SQLite demo instead of a company CRM. The 24-hour
   safety forwarding target is a company convention (A4), not a regulation.
 - **Out of scope by design:** sending emails or referrals, patient treatment advice, ranking doctors or reps, and

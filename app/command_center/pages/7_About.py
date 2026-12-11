@@ -26,7 +26,7 @@ app (professor's feedback, SPEC v1.12).
   to judge a report (A4). It shows no commercial actions or Rx data.
 
 **Numbers are honest about what they are.** Dollar figures are labeled estimates (A10) with
-fixed assumptions (sourced where we could; the list price, S012, is not yet verified), their stated range and the formula on screen. Costs are cost-equivalents from real runs.
+fixed assumptions (sourced where we could; the list price is Novartis's published WAC, S094), their stated range and the formula on screen. Costs are cost-equivalents from real runs.
 Missing records stay unknown; failed model outputs are kept as *incomplete*, never as
 "no action" or "no safety concern".
 

@@ -172,7 +172,7 @@ def dollar_defaults(path: Path = DOLLAR_CONFIG) -> dict:
         "abandon_rate_high": cfg.get("abandon_rate_high", 0.494),
         "abandon_source": cfg.get("abandon_source", ""),
         "value_source": (
-            "A10: lifetime value per patient at list price, lower bound (S012, S064, S065)"
+            "A10: lifetime value per patient at list price, lower bound (S094, S064, S065)"
             if ltv["value"]
             else cfg.get("value_source", "A10")
         ),

@@ -30,11 +30,10 @@ Time plan: 19 minutes of content plus 1 minute of buffer for the live demo. If t
 
 - A rep's call note holds three kinds of value that get lost: **promises to follow up**, **access problems** (a prior
   authorization stuck, a pharmacy hold), and **possible side effects** that the company must collect and report.
-- One adjuvant Kisqali patient is worth about **$386,000** at list price over the course of treatment, a lower
-  bound: $15,200 per cycle × 25.4 expected cycles (S064, S065). **The $15,200 list price (S012) is still an
-  unverified secondary figure: replace it with a dated official list price before the talk, or say so on the slide.**
+- One adjuvant Kisqali patient is worth about **$388,000** at list price over the course of treatment, a lower
+  bound: $15,280 per 4-week cycle (Novartis's published list price, S094) × 25.4 expected cycles (S064, S065).
 - About **18%** of approved oral cancer prescriptions were abandoned within 90 days (S066: all oral oncology drugs,
-  2014-15). Applied to each open access issue (our assumption, A19), that is about **$69,480 at risk** per issue.
+  2014-15). Applied to each open access issue (our assumption, A19), that is about **$69,840 at risk** per issue.
 - One-line pitch: *PFNA turns a rep's note into a private, evidence-cited plan, routes possible side effects to drug
   safety the same day, and shows leaders where access issues put patients at risk, without anyone reading a rep's
   notes.*
@@ -74,14 +73,14 @@ Start from the Overview screen the demo ended on.
 | Number | Value | Who acts on it |
 |---|---|---|
 | Open or unknown access issues (Jun 30) | 12 | Field leadership |
-| Revenue at risk | **$833,760** | Send access support to the top territories first |
-| Value protected (7 issues the office reports resolved) | **$486,360** (estimate, not proof of causation) | Leadership, brand |
+| Revenue at risk | **$838,080** | Send access support to the top territories first |
+| Value protected (7 issues the office reports resolved) | **$488,880** (estimate, not proof of causation) | Leadership, brand |
 | Same two at the conservative $100k per patient | $216,000 at risk · $126,000 protected | Sensitivity |
 | Safety flags forwarded within 24 h | 10 of 15 (the queue shows the 5 not yet forwarded) | Drug safety |
 | Cost per brief (API-equivalent) | **$0.037**, median 6.4 s | AI operations |
 
 - How we counted: each access problem counts **once**. A follow-up about the same problem doesn't add dollars.
-- The line that lands: about **4 cents** per brief against about **$69,000** at risk per stalled patient.
+- The line that lands: about **4 cents** per brief against about **$70,000** at risk per stalled patient.
 - Never claim PFNA raised prescriptions. Synthetic data can't show that (BUSINESS_CASE §7). That is what the pilot
   in section 8 is for.
 
@@ -135,7 +134,7 @@ Start from the Overview screen the demo ended on.
 | Likely question | Short answer |
 |---|---|
 | Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (91 sources in the register, 46 with a publication date). |
-| How did you get $386k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
+| How did you get $388k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
 | Did the AI improve outcomes? | We don't claim that. We measure decisions it makes correctly; outcomes need the pilot. |
 | No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect. That's why the pilot gate is no misses on the audit, measured continuously. |
 | Why not have a person review every note? | The mentor said no company can. We use risk-based review plus a 1-in-10 audit that measures what auto-accept misses. |

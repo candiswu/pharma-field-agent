@@ -15,8 +15,8 @@ how winning or losing one patient through an action here turns into dollars. Thi
 | Patients who stop for side effects | 19.7% × ~4.5 cycles (median ~4.2 months) | 0.9 cycles | S064 |
 | Patients who stop for other reasons | counted as 0 | 0 | lower bound (no source for their duration) |
 | Expected cycles per patient who starts | sum | **≈ 25.4 cycles** | |
-| **Lifetime value (list price)** | 25.4 × $15,200 | **≈ $386,000** | S012 (unverified list price) |
-| Revenue at risk per open access issue | 18% abandonment × $386k | **≈ $69,500** | S066 (Doshi 2018) |
+| **Lifetime value (list price)** | 25.4 × $15,280 | **≈ $388,000** | S094 (Novartis list price) |
+| Revenue at risk per open access issue | 18% abandonment × $388k | **≈ $69,800** | S066 (Doshi 2018); per-issue use A19 |
 | Value protected per resolved access issue | same | ≈ $69,500 | estimate, not causation |
 
 - **Revenue at risk** = open or unknown access issues × 18% × LTV. **Value protected** = issues the office reports
@@ -26,7 +26,7 @@ how winning or losing one patient through an action here turns into dollars. Thi
   $100k scenario (≈ 26% of list LTV) shows the low end.
 - Convenience actions and MSL/medical referrals still carry **no dollars**.
 
-> Ready to say: "One patient who starts adjuvant Kisqali is worth about $386,000 at list price on average, counting
+> Ready to say: "One patient who starts adjuvant Kisqali is worth about $388,000 at list price on average, counting
 > only patients who finish the 3 years or stop early for side effects. About 18% of new oral cancer prescriptions are
 > never filled, and we apply that rate to each open access issue, so each one puts about $69,000 at risk."
 
@@ -39,7 +39,7 @@ same patient (H005). Before this rule, follow-up notes such as "she thinks it go
 sometimes tagged as new requests: H019 counted 3 times, H035 and H039 twice. That overstated revenue
 at risk by about $208k, and the total moved between AI runs ($1.04M, then $973k). With the rule, both
 runs give the same result: **11 open issues = $764,280 at risk; 3 resolved = $208,440 protected**
-(lifetime value $386k × 18%). Current figures always come from `docs/NUMBERS.md`
+(lifetime value $388k × 18%). Current figures always come from `docs/NUMBERS.md`
 (`python scripts/numbers_sheet.py`).
 
 ## Why a model, and not "found" numbers
@@ -58,7 +58,7 @@ uses a **labeled calculator**:
 
 | # | Input | Value | Source | Status |
 |---|---|---|---|---|
-| 1 | List price per 28-day cycle, 400 mg adjuvant dose | **$15,200** | S012: secondary consumer price site, Feb 2025 (search snippet; page not opened) | **Unverified.** Replace with a dated official price (WAC) |
+| 1 | List price per 28-day cycle, 400 mg adjuvant dose | **$15,280** | S094: Novartis's published list price (WAC), "$15,280 per month" (a month = 4 weeks) for the 400 mg dose strength, as of 2026-08-26 (same figure reported as of 2025-02-24) | **Confirmed** 2026-12-10 (replaces the secondary $15,200, S012) |
 | 2 | Adjuvant treatment length | **3 years** | S009 (NATALEE trial); S011 (label) | Confirmed |
 | 3 | Cycle length | **28 days** (21 on, 7 off) | S011 (label) | Confirmed |
 | 4 | Default value per patient who starts therapy | **$100,000** | Mentor's figure, Nov 16 meeting | Assumption (A10) |
@@ -67,7 +67,7 @@ uses a **labeled calculator**:
 
 | Choice | Why |
 |---|---|
-| **$15,200 per cycle** | It is the most recent price figure we could find (Feb 2025), close to the simulated period (Jan–Jun 2026). The official 2017 launch price (≈ $8,760/cycle, snippet only) is too old because drug prices usually rise every year. We use $15,200 only as a reference point, not as the default value. |
+| **$15,280 per cycle** | Novartis's own published list price (S094); the same figure was reported for Feb 2025, so it was in force through the simulated period (Jan–Jun 2026). Earlier we used a secondary $15,200 (S012). The official 2017 launch price (≈ $8,760/cycle, snippet only) is too old because drug prices usually rise every year. We use $15,200 only as a reference point, not as the default value. |
 | **Price per 28-day cycle** (not per month or per pack) | Kisqali is dosed in 28-day cycles (21 days on, 7 off), so billing and supply follow cycles. Counting cycles avoids overcounting the 7 days off. |
 | **3 years** | This is the treatment length in the NATALEE trial and on the label, so it is the maximum a patient would normally receive in the adjuvant setting. |
 | **Rounding** (13 cycles/year, 39 cycles, ≈ $200k, ≈ $600k) | The price itself is uncertain, so exact figures would suggest precision we don't have. Round numbers are easier to explain and remember. |
@@ -87,10 +87,10 @@ The 3-year duration matches NATALEE (S009, 2024).
 |---|---|---|
 | Cycles per year | 365 ÷ 28 = 13.04 | **≈ 13 cycles** |
 | Cycles in the full course | (3 × 365) ÷ 28 = 1,095 ÷ 28 = 39.1 | **≈ 39 cycles** |
-| Cost per year (list) | 13 × $15,200 = $197,600 | **≈ $200,000** |
+| Cost per year (list) | 13 × $15,280 = $198,640 | **≈ $200,000** |
 | Cost per month (list) | $197,600 ÷ 12 = $16,467 | **≈ $16,500** |
-| Full 3-year course (list) | 39 × $15,200 = $592,800 | **≈ $600,000** |
-| What $100,000 represents | $100,000 ÷ $15,200 = 6.6 cycles | **≈ 6–7 cycles (~6 months)** |
+| Full 3-year course (list) | 39 × $15,280 = $595,920 | **≈ $600,000** |
+| What $100,000 represents | $100,000 ÷ $15,280 = 6.5 cycles | **≈ 6–7 cycles (~6 months)** |
 
 ## Why we use $100,000 rather than $600,000
 
@@ -117,7 +117,7 @@ The example uses 12 access issues resolved × an assumed 50% that lead to a pati
 
 ## Ready-to-say version
 
-> "At a list price of about $15,200 per 28-day cycle, a full 3-year adjuvant course is about $600,000 per
+> "At a list price of about $15,280 per 28-day cycle, a full 3-year adjuvant course is about $600,000 per
 > patient. We use $100,000, roughly six months of therapy, as a conservative value, because net prices
 > and early discontinuation lower real revenue. All inputs are adjustable assumptions, not company figures."
 
