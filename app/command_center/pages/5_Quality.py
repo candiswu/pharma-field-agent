@@ -5,7 +5,7 @@ Reads only derived score files in runs/ (no answer files, no model calls).
 
 import pandas as pd
 import streamlit as st
-from cc_common import footer, page_setup, require
+from cc_common import footer, glossary, page_setup, require
 from cc_data import (
     baseline_comparison,
     dual_check,
@@ -342,4 +342,13 @@ else:
         f"{c['versions'].get('heldout_main_agent', {}).get('prompt')}: there is no held-out run "
         "of the newest prompt yet, so the two splits are not the same version."
     )
+glossary(
+    [
+        "Agentic AI",
+        "Human in the loop",
+        "NLP topic extraction",
+        "MLR review",
+        "Pharmacovigilance (PV)",
+    ]
+)
 footer()

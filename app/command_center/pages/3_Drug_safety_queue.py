@@ -11,7 +11,7 @@ from datetime import datetime, time, timedelta
 
 import pandas as pd
 import streamlit as st
-from cc_common import footer, page_setup, require, ui
+from cc_common import footer, glossary, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     hcp_names,
@@ -264,4 +264,5 @@ st.caption(
     "(patient, reporter, product, event) the note does not document; intake collects them. Quotes are "
     "word for word from the note. No commercial actions or prescription data appear here."
 )
+glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()
