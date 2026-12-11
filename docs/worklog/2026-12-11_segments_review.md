@@ -33,6 +33,19 @@ Light touch 29 (19% of volume). Open access issues 12 in total ($838,080, matche
 | 7 | Separate page with its own colours (blue/orange/pink), duplicating Field leadership's adoption chart. | **Fixed**: moved into Brand insights ("Which doctors"); app colours (validated); duplicate chart removed. |
 | 8 | Brand insights tiles compared Q2 vs Q1 raw counts (Q2 has 72 notes vs 112), so themes looked like they fell. | **Fixed**: share of notes analysed; e.g. education requests 34% → 24% (−10 pts), not −21 notes. |
 
+## Second round (Dec 11 afternoon): two independent reviews
+- **Analytics review** (recomputed every on-page number from raw files: no arithmetic mismatch). Applied: Rx tiles on
+  one baseline with an NBRx-share tile (NBRx +38% = class +38%, share flat ~54%); dollars labelled estimates; "open or
+  unknown" issues; small segments hide issues and dollars too; corrected caveat (synthetic Rx is adjuvant-only, A13;
+  real prescriber Rx has no diagnosis); A10 price synced to S094.
+- **Pharma business and compliance review**. Applied: no safety themes on the commercial page (A4); access support never
+  assigned by segment (OIG inducement concern, A2/S075), one access line across all segments; "lifetime value at list
+  price, not a forecast"; fictional-data chip; data-built top line (directional); "Hidden" wording; competitor mentions
+  colour-neutral; Medical Information only for unsolicited questions beyond approved materials (A3); draft-rules chip.
+- **Not changed, for Kira to decide:** Field leadership sorts open access issues by prescribing volume (same OIG
+  concern); dollars stay exact (e.g. $838,080) to match the Overview and the numbers sheet rather than rounded;
+  the "lower bound" wording for lifetime value (mentor-agreed, A10); volumes not calibrated per doctor (data rebuild).
+
 Cross-checks run: segment totals = district Rx tiles (63 prescribers, Jan–May, Kisqali 55% of new patients);
 open access issues across segments = 12 = the $838,080 headline; numbers sheet unchanged except new segment rows;
 `validate_data.py` 0 errors.

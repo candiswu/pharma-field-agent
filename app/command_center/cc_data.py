@@ -603,14 +603,14 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     for r in rows:
         if r["small"]:
             r["volume_share"] = r["kisqali_new_share"] = None
-            r["open_access_issues"] = r["starts_at_risk_usd"] = None
+            r["open_access_issues"] = r["starts_at_risk_usd"] = r["not_called"] = None
     while 0 < sum(
         r["doctors"] for r in rows if r["small"]
     ) < hcp_seg.MIN_SEGMENT_DOCTORS and not all(r["small"] for r in rows):
         nxt = min((r for r in rows if not r["small"]), key=lambda r: r["doctors"])
         nxt["small"] = True
         nxt["volume_share"] = nxt["kisqali_new_share"] = None
-        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = None
+        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = nxt["not_called"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]

@@ -44,21 +44,25 @@ answers one decision that person makes every week."
 
 ## Brand insights (brand team / marketing)
 "What doctors and offices are telling the field, without exposing any note, rep or doctor."
-- **What the field is hearing**: notes by theme (access, education, competitor, objections). The arrow compares
-  each theme's **share of notes** in Q2 with Q1 (Q2 has fewer notes: 72 vs 112), e.g. education requests 34% → 24%.
-  "Too few" = under the privacy minimum: 5 notes from 3 reps about 3 doctors (A14).
-- **Most common topics**: what to build materials for next (e.g. patient materials, monitoring schedule).
-  The chip says how many topics clear the privacy minimum (6 of 28 with 3 reps).
-- **Which doctors** (HCP segments): how brand teams already segment, potential (CDK4/6 volume) × Kisqali's share of
-  new patients, built twice a year and held. What PFNA adds is *why*: what reps hear from each segment.
-  Demo line: "Grow is 15 doctors writing 44% of CDK4/6 prescriptions, but Kisqali has 45% of their new patients vs 55%
-  overall. Reps hear education needs and access barriers: access team to 2 open or unknown access issues, an estimated
-  $139,680 at list price." Then: "Prescription
-  data alone would miss this: Light touch doctors write 19% of volume but hold 4 open or unknown access issues, an
-  estimated $279,360, the most of any segment. Access support follows the issue, not the segment."
-- **Brand performance**: Rx tiles on one baseline (Apr–May vs Jan–Feb). Say it straight: NBRx is up 38% because
-  the whole CDK4/6 market grew; Kisqali's NBRx share is flat at about 54%. The TRx gap to the competitor narrows
-  partly by itself, because Kisqali's course is 3 years vs 2. Syndicated data lags about two weeks.
+- **Top line** (bold, built from the data): Kisqali's new-patient share is flat at ~54% while CDK4/6 new patients grew
+  38%; Grow doctors give Kisqali 45% of new patients and reps there mostly hear education needs and access barriers.
+  Say "directional, not a cause": notes show where to look, not why share moved.
+- **What the field is hearing**: notes by theme (access, education, competitor, objections). The change compares each
+  theme's **share of notes** in Q2 with Q1 (Q2 has 72 notes vs 112), e.g. education needs 34% → 24%. "Hidden" = under
+  the privacy minimum (5 notes from 3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no
+  good/bad colour.
+- **Most common topics**: what to build approved materials for next (patient materials, monitoring schedule, trial
+  data). Safety mentions are deliberately not on this page: pharmacovigilance owns them, each goes to the Safety queue.
+- **Which doctors** (HCP segments, draft rules): how commercial teams already segment, potential (CDK4/6 volume) ×
+  Kisqali's share of new patients, built twice a year and held. PFNA adds *why*: what reps hear from each segment.
+  - **Access, every segment**: 12 issues with no resolution logged go to the access & reimbursement team whatever the
+    segment, est. $838,080 lifetime value at list price, not a forecast. Access help is never steered by how much a
+    doctor prescribes (OIG inducement concern, A2). 4 of the 12 sit with Light touch doctors, whom a volume-based
+    call plan sees least, and prescription data doesn't show access problems.
+  - **Grow**: 15 doctors, 44% of volume, Kisqali 45% of new patients vs 55% overall: more call time with approved
+    materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+ days: check the plan.
+- **Brand performance**: tiles on one baseline (Apr–May vs Jan–Feb). Say it straight: NBRx is up 38% because the whole
+  CDK4/6 market grew; NBRx share is flat. The TRx gap narrows partly by itself (3-year vs 2-year course).
 
 ## Safety queue (drug safety / PV)
 "Every possible safety mention goes here separately from any sales action. A person decides; the AI never
