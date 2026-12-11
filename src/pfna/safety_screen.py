@@ -29,8 +29,8 @@ from .brand import Brand, load_brand, render
 from .model_client import ModelClient
 from .schemas import Note, RunStatus, SafetyResult, SpeakerRole
 
-RULES_VERSION = "rules-v1"
-PROMPT_VERSION = "safety_screen_v2"  # v2 = v1 with {{brand.*}} placeholders (D5)
+RULES_VERSION = "rules-v2"  # A24 revised 2026-12-07 (was rules-v1)
+PROMPT_VERSION = "safety_screen_v3"  # v3 = v2 + pharmacist and NP/PA roles (SPEC v1.18)
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
 
 FLAGS = (SafetyResult.potential_safety_information, SafetyResult.unclear_review_needed)
@@ -50,11 +50,9 @@ class Category(StrEnum):
 # ---------------------------------------------------------------- rule layer
 #
 # Bases (research/source_register.csv; every term below is checkable against one of these):
-#   LABEL  Kisqali US prescribing information, Warnings and Precautions + patient counselling
-#          (S002/S003/S024; terms taken from section 5 headings: interstitial lung disease /
-#          pneumonitis, severe cutaneous adverse reactions, QT interval prolongation,
-#          hepatobiliary toxicity, neutropenia, embryo-fetal toxicity; and common adverse
-#          reactions). Term list to be re-checked against the PI in force Jan-Jun 2026.
+#   LABEL  Kisqali US prescribing information (S002/S003/S024; checked 2026-12-07 against the
+#          DailyMed label revised 7/2026, S074): section 5 headings and section 6.1 eBC adverse
+#          reactions. The label terms live in the brand pack (brands/kisqali/brand.yaml).
 #   CFR    21 CFR 314.80 (S013): adverse drug experience includes overdose and failure of
 #          expected pharmacologic action; causality not required.
 #   A4/A6  docs/ASSUMPTIONS.md: special situations and product complaints go to review.
@@ -120,6 +118,24 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
             "A6 / CFR failure of expected pharmacologic action",
         ),
         Rule(
+            # rules-v2 (A24): in the adjuvant setting, lack of effect is the cancer coming back
+            # while on therapy. Phrased about a patient only, so trial talk ("reduced the risk of
+            # recurrence") does not fire.
+            "recurrence_on_therapy",
+            Category.special_situation,
+            r"\b(?:(?:cancer|disease|tumou?r)\s+(?:has\s+|had\s+)?(?:came|come|coming)\s+back|"
+            r"(?:she|he|patient|they)\s+(?:has\s+|had\s+)?(?:recurred|relapsed|progressed)|"
+            r"(?:recurred|relapsed|progressed|recurrence|relapse|progression)\s+(?:\w+\s+){0,2}"
+            r"(?:on|while\s+on|during)\s+(?:\w+\s+){0,2}(?:" + names + r"|treatment|therapy))",
+            "A6 / CFR failure of expected pharmacologic action (recurrence on adjuvant therapy)",
+        ),
+        Rule(
+            "off_label",
+            Category.special_situation,
+            r"\b(?:off[\s-]label|outside\s+(?:of\s+)?(?:the\s+)?label|unapproved\s+use)",
+            "A6 off-label use (special situation)",
+        ),
+        Rule(
             "product_complaint",
             Category.product_complaint,
             r"\b(?:damaged|defective|broken\s+(?:tablets?|blister|pack\w*)|crushed|discolou?red|"
@@ -130,8 +146,14 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
         Rule(
             "drug_safety_reference",
             Category.existing_safety_case,
-            r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team)",
-            "A11 record refers to a safety report / drug-safety request",
+            r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team|"
+            r"already\s+(?:been\s+)?reported|reported\s+(?:it\s+)?(?:to\s+)?(?:the\s+)?(?:company|FDA|"
+            + names
+            + r")|MedWatch|called\s+(?:the\s+)?(?:company|manufacturer|"
+            + names
+            + r"))",
+            "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up "
+            "information or duplicate; PV intake decides)",
         ),
     )
 
@@ -348,7 +370,9 @@ def combine(
 
     - Both layers complete and agree → that result.
     - Both complete, disagree (one flags, the other doesn't; or different flag levels)
-      → `unclear_review_needed` (a person decides).
+      → `unclear_review_needed` (a person decides). A25, confirmed 2026-12-07: "higher level
+      wins" was tested on the saved runs and rejected, because the keyword layer would then
+      override the classifier's reading (an education question became `potential`).
     - Any layer missing or failed → `incomplete`. The result keeps a flag if the other layer
       raised one; otherwise it is None (unknown) — NEVER `none_detected`.
     """

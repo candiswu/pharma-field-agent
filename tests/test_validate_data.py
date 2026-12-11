@@ -11,12 +11,12 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from validate_data import validate  # noqa: E402
 
-DATA = ROOT / "data/pilot/approved_v3"
-CTX = ROOT / "data/pilot/context/ctx_v1"
-BRAND = ROOT / "data/pilot/brand/brand_v3"
+DATA = ROOT / "data/pilot/approved_v4"  # golden set after the mentor review (SPEC v1.18)
+CTX = ROOT / "data/pilot/context/ctx_v2"
+BRAND = ROOT / "data/pilot/brand/brand_v4"
 
 
-def test_approved_v3_has_no_errors():
+def test_approved_v4_has_no_errors():
     r = validate(DATA, CTX, BRAND, ROOT / "eval/answers")
     assert r.errors == []
     assert sum(r.checks.values()) > 3000  # every record and every answer quote was checked

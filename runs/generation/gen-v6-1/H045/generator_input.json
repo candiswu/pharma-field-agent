@@ -1,0 +1,104 @@
+{
+ "history_id": "H045",
+ "hcp": {
+  "hcp_id": "H045",
+  "hcp_name": "Dr. Victor Nakamura",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S045",
+  "site_name": "Sandpiper Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H045-N01",
+   "date": "2026-02-03",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Nakamura and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Visit with Dr. Nakamura at Sandpiper. He said a new adjuvant patient's prescription has been stuck at the specialty pharmacy for over a week and asked who could look into it. Told him I would ask the access contact to call his office.",
+   "must_not_state": [
+    "the pharmacy's name",
+    "a coverage outcome"
+   ]
+  },
+  {
+   "note_id": "H045-N02",
+   "date": "2026-02-26",
+   "speaker_role": "pharmacist",
+   "channel": "in_person",
+   "about": "Dr. Victor Nakamura and team",
+   "target_words": [
+    5,
+    30
+   ],
+   "content": "Write it hurried, with the doctor's name misspelled as Nakamora and no title: stopped by, Nakamora out. Pharmacy tech said the new pt got the first fill.",
+   "must_not_state": [
+    "Dr. Nakamura said"
+   ]
+  },
+  {
+   "note_id": "H045-N03",
+   "date": "2026-04-08",
+   "speaker_role": "pharmacist",
+   "channel": "phone",
+   "about": "Dr. Victor Nakamura and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Called the Sandpiper pharmacy to check on refills of the dosing cards. The pharmacy technician mentioned that one patient on adjuvant Kisqali stopped taking her tablets; she didn't know why.",
+   "must_not_state": [
+    "a reason for stopping",
+    "Dr. Nakamura said"
+   ]
+  },
+  {
+   "note_id": "H045-N04",
+   "date": "2026-06-04",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Victor Nakamura and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Saw Dr. Nakamura. Went through the NATALEE results with the approved visual aid. He had no questions.",
+   "must_not_state": []
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H045-E01",
+   "date": "2026-02-04",
+   "related_note_id": "H045-N01",
+   "content": "Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised."
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 # or the assumption it rests on (docs/ASSUMPTIONS.md). Research summary: research/brand_data/BRAND_DATA_RESEARCH.md.
 # Change a rule here (with a source or an A#), never inside the code.
 
-version: 2   # brand_v3 (2026-12-02): professor's review (S059), A13 revised
+version: 2   # brand_v3 (2026-12-02): mentor's review (S059), A13 revised
 seed: 20261123
 months: ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]
 
@@ -44,7 +44,7 @@ measures:
 
 # Each prescription in this model is one 28-day cycle (one carton). A13.
 # Adjuvant doses only (400 mg and the reduced 200 mg). Real counts also include metastatic use (600 mg pack),
-# which pharmacy data cannot separate (professor, S059); this synthetic data LEAVES METASTATIC USE OUT on purpose
+# which pharmacy data cannot separate (mentor, S059); this synthetic data LEAVES METASTATIC USE OUT on purpose
 # (team decision 2026-12-02, Kira), and the MANIFEST says so.
 ndc_by_dose:
   400mg: {ndc: "0078-0867-42", tablets: 42}     # S024: eBC dose, 2 x 200 mg
@@ -54,25 +54,119 @@ ndc_by_dose:
 #   claims/access measures (C) in the rep view: hub and claims data are de-identified and kept away from
 #   sales (S033, low confidence; compliance to confirm); patient-level starts or PA status; an adjuvant vs
 #   metastatic split (pharmacy data has no diagnosis); dollars; market share, deciles or competitor volume;
-#   daily data; zero-filled missing months. Publications (D) are a separate future dataset.
-#   A CDK4/6 class total per prescriber (professor, S059: reps usually see Kisqali beside the competing
-#   products) is future work (team decision 2026-12-02).
+#   daily data; zero-filled missing months; a stored share column (the apps compute share from the class
+#   total below). Publications (D) are a separate future dataset.
+#   CDK4/6 class total per prescriber: ADDED in brand_v4 (2026-12-10), see `class_view` below.
+
+# --- Projected values (brand_v4 on, 2026-12-10). Syndicated prescriber data is a projection from a sample of
+# pharmacies (S026: "prescriber-level projected retail+mail estimates"), so real values have decimals (e.g. 3.4 TRx)
+# and do not add up exactly to true fills. One factor per prescriber-month, the same for every prescriber measure,
+# so nbrx <= nrx <= trx <= class totals still hold; zero stays zero. Account cartons (family A) are actual shipments
+# and stay whole numbers. Factor range is an assumption (A13). Alignment checks run on the true counts first.
+projection:
+  applies_to_sets: [brand_v4]
+  factor_range: [0.85, 1.20]
+  decimals: 1
+
+# --- Market trend (brand_v4 on, 2026-12-10; Kira: the data must follow Kisqali's real direction). Each prescriber's
+# patients are simulated from the US adjuvant approval (S001, 2024-09-17), so January 2026 opens with the stock of
+# patients started since launch, and patients finish after the 3-year course (S034; abemaciclib 2 years). Real
+# direction to match (S036: Q3 2025 sales +68% cc, US +91% from the eBC launch; S037: Q1 2026 +55% cc, "continued
+# eBC momentum"; S083: Q4 2025 +44% cc, growth slowing; S084: US eBC new-patient share above 60% in early 2026,
+# fast early ramp): new-to-brand patients have PLATEAUED at a high level by 2026 (roughly flat Jan-Jun), while
+# TRx keeps rising because patients stay on a 3-year course and the stock is still building; abemaciclib's adjuvant
+# use is older and near steady state (Lilly snippets: US Verzenio flat, unverified), so Kisqali's share of class
+# TRx edges up. Sales are global, in dollars and include metastatic use, so they set the DIRECTION and rough size
+# only, never exact numbers (A13; researcher report 2026-12-10).
+trend_model:
+  applies_to_sets: [brand_v4]
+  adjuvant_approval_month: "2024-09"   # S001
+  launch_ramp_months: 3                # fast ramp: ~52% eBC NBRx share within ~3 months (snippet, see S084)
+  course_months: {kisqali: 36, other: 24}   # S034
+  # Jan-level new starts a month by pattern, used for the months before 2026 (A13)
+  pre_2026_new_per_month: {occasional: 0.33, steady: 1.3, new_writer: 0, rising: 0.5, declining: 2.5, noisy: 1.2}
+  # Plateau mix (S084): mostly steady/occasional/noisy prescribers; risers and decliners roughly balance (A13)
+  pattern_weights: {steady: 3, occasional: 3, noisy: 2, rising: 1, new_writer: 1, declining: 1, not_reported: 1}
+  # Build checks, June vs January, territory level (A13). TRx: stock still building on a 3-year course (S034) with
+  # flat new starts gives tens of percent in 5 months; adjuvant-only growth is above the brand's global +44-55% a
+  # year (S083, S037) because metastatic sales are a large, older base. NBRx: plateau (S084).
+  # Changes compare the first two months with the last two (single months are noisy at territory size).
+  trx_growth_jan_to_jun: [0.15, 0.60]
+  # NBRx: national new-patient SHARE has plateaued (S084), but this territory includes doctors the notes describe as
+  # new to adjuvant Kisqali (new_writer / rising forced by the notes), so local volume may rise moderately.
+  nbrx_change_jan_to_jun: [-0.25, 0.50]
+  # The sourced quantity: Kisqali's share of the territory's new CDK4/6 patients over Jan-Jun (S084: above 60% in
+  # the US eBC market; a territory with several doctors who mostly use abemaciclib may sit a little lower).
+  nbrx_share_of_class: [0.50, 0.70]
+
+# --- CDK4/6 class total per prescriber (mentor, S059: reps usually see Kisqali beside the competing
+# products). Added 2026-12-10 for brand_v4; brand_v3 was built without it and stays reproducible.
+# Class = CDK4/6 inhibitors approved for adjuvant HR+/HER2- eBC in the US: Kisqali and abemaciclib (S007,
+# S008). Palbociclib has no US adjuvant indication and is not counted. Abemaciclib is ALSO shown by itself
+# (abemaciclib_nbrx, abemaciclib_trx; decided by Kira 2026-12-10): A9 says a rep's data is shown beside the
+# competing CDK4/6 products, which is how a rep knows a doctor "mostly uses abemaciclib". Generic name only;
+# context for the rep, never for comparative claims (SPEC section 3). New-patient shares are calibrated to S084
+# (A13); S036-S038 are global sales incl. metastatic. Real syndicated class data has the same
+# metastatic problem as Kisqali (abemaciclib's dose is the same in both settings), so this view is
+# adjuvant-only on purpose, like the rest of the data.
+class_view:
+  applies_to_sets: [brand_v4]
+  products: [Kisqali, abemaciclib]   # S007, S008
+  measures:
+    class_nbrx:
+      family: B
+      entity: prescriber
+      unit: patients
+      definition: "New patients started on any adjuvant CDK4/6 inhibitor (Kisqali new-to-brand + the other product's new patients)"
+      sources: [S025, S007]
+    class_trx:
+      family: B
+      entity: prescriber
+      unit: prescriptions
+      definition: "Total adjuvant CDK4/6 prescriptions (Kisqali TRx + the other product's TRx)"
+      sources: [S027, S007]
+    abemaciclib_nbrx:
+      family: B
+      entity: prescriber
+      unit: patients
+      definition: "New patients started on abemaciclib (the competing adjuvant CDK4/6 inhibitor)"
+      sources: [S025, S007]
+    abemaciclib_trx:
+      family: B
+      entity: prescriber
+      unit: prescriptions
+      definition: "Total abemaciclib prescriptions (one 28-day fill a month per patient)"
+      sources: [S027, S007]
+  # Share of the prescriber's CDK4/6 patients on the OTHER product, picked once per prescriber (A13):
+  other_share:   # share of the prescriber's NEW CDK4/6 patients on the other product
+    default: [0.2, 0.55]   # Kisqali leads new starts, ~60% (S084)
+    mainly_uses_other_therapy: [0.75, 0.9]   # a stated note: "mostly uses abemaciclib"
+    uses_both_options: [0.35, 0.65]          # a stated note: uses both
+  min_kisqali_patients_per_month: 0.3  # floor so a prescriber with no Kisqali still has some class volume
+  # Caps keep one prescriber's volume plausible (A13 placeholder: a breast oncologist starts a few adjuvant
+  # CDK4/6 patients a month, not dozens), even when the share of the other product is high.
+  max_other_new_per_month: 2.0      # expected new patients a month on the other product
+  max_other_starting_patients: 12   # expected patients already on the other product in January
 
 # --- Simple behaviour assumptions (A13). Kept deliberately small and visible.
 behaviour:
-  # Stopping is front-loaded and falls with time on therapy (professor, S059: a flat 8%/month would stop ~60%
+  # Stopping is front-loaded and falls with time on therapy (mentor, S059: a flat 8%/month would stop ~60%
   # in year 1 of a 3-year course; side-effect stops cluster in the first months; about 1 in 5 NATALEE
-  # patients stopped for side effects, CHECK against the label). Monthly chance that a patient stops, by
-  # completed months on therapy. Gives ~11% stopped by month 3, ~18% by month 6, ~23% by month 12. A13.
+  # patients stopped for side effects: checked 2026-12-07, the US label gives 20% permanent discontinuation for
+  # adverse reactions in eBC over the whole trial (S074; 19.7% in S064). Monthly chance that a patient stops (any
+  # reason), by completed months on therapy. Gives ~11% stopped by month 3, ~18% by month 6, ~23% by month 12,
+  # consistent with ~20% side-effect stops concentrated early plus a few stops for other reasons. A13.
   stop_rate_by_months_on_therapy:
     - {from: 0, rate: 0.04}
     - {from: 3, rate: 0.025}
     - {from: 6, rate: 0.01}
   starting_patients_months_on_therapy: [1, 12]  # patients already on therapy in January: months so far
   renewal_every_months: 4          # an existing patient gets a new script (renewal) about every 4 months
-  dose_reduced_share: 0.15         # share of fills at the reduced 200 mg dose (professor: fine)
+  dose_reduced_share: 0.15         # share of fills at the reduced 200 mg dose (mentor: fine)
   in_office_dispensing_share: 0.35 # share of practices with their own pharmacy (S029, S030; A13); exactly
                                    # round(share x practices) practices are picked, so the data matches
+  in_office_dispensing_stated: [S040, S045, S049]  # notes say the practice has its own pharmacy (gen-v6-1:
+                                   # H040-N01, H045-N02/N03, H049-N03); always dispensing (2026-12-10)
   in_house_fill_share: [0.7, 0.95] # of a dispensing practice's own prescriptions, share filled in-house
   other_prescriber_fills: [1, 6]   # monthly fills at the practice from colleagues we don't follow, so the
                                    # practice's cartons usually exceed one doctor's prescriptions (S059)
@@ -97,8 +191,12 @@ alignment:
     patient_stopped_or_paused: >-
       a stated patient_on_therapy_event whose quote matches `stop_words` (treatment stopped or paused): that
       patient has no fill the next month, i.e. TRx next month minus new patients <= TRx that month minus 1
-      (professor, S059: H017's TRx kept rising after a pause)
+      (mentor, S059: H017's TRx kept rising after a pause)
   stop_words: "(?i)\\b(stopped|stopping|paused|pausing|discontinued|held)\\b"
+  class_hard:   # only when the class total is built (brand_v4 on)
+    class_total: "class_nbrx >= nbrx and class_trx >= trx every month"
+    mainly_uses_other_therapy: "Kisqali is under half of the prescriber's class TRx over the period"
+    uses_both_options: "some TRx on the other product in the period"
   soft:   # preferred when possible; aggregate data never confirms what happened to one patient
     patient_about_to_start: "a new-to-brand patient in that month or the next two"
     coverage_obtained: "a new-to-brand patient in that month or the next"

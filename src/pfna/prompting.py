@@ -78,6 +78,8 @@ def _strip_titles(obj):
 
 
 LEGACY_HANDLED_BY = ("rep", "medical_information", "msl", "access_reimbursement", "patient_support")
+# Speaker roles added in v13 (SPEC v1.18, mentor review 2026-12-02); earlier prompts keep the old list.
+NEW_SPEAKER_ROLES_V13 = ("pharmacist", "advanced_practice_provider")
 
 
 def _schema_text(mode: str, prompt_version: str) -> str:
@@ -92,6 +94,11 @@ def _schema_text(mode: str, prompt_version: str) -> str:
         # Prompts v0-v10 were sent with the handler list before SPEC v1.8 (patient_support, no
         # clinical_educator); keep it so their saved runs stay reproducible.
         schema["$defs"]["HandledBy"]["enum"] = list(LEGACY_HANDLED_BY)
+    if _version_num(prompt_version) <= 12 and "SpeakerRole" in schema.get("$defs", {}):
+        roles = schema["$defs"]["SpeakerRole"]["enum"]
+        schema["$defs"]["SpeakerRole"]["enum"] = [
+            r for r in roles if r not in NEW_SPEAKER_ROLES_V13
+        ]
     if _version_num(prompt_version) >= 8:
         return json.dumps(_strip_titles(schema), separators=(",", ":"))
     return json.dumps(schema, indent=1)

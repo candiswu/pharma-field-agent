@@ -34,6 +34,8 @@ SPEAKERS = {
     "coordinator": "A coordinator",
     "navigator": "A navigator",
     "office_staff": "Office staff",
+    "pharmacist": "Pharmacist",
+    "advanced_practice_provider": "NP or PA",
     "unknown": "Not sure / several people",
 }
 CHANNELS = {"in_person": "In person", "phone": "Phone", "virtual": "Video call"}

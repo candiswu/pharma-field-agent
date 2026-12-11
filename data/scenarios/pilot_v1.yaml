@@ -142,11 +142,7 @@ histories:
         speaker_role: nurse
         channel: phone
         length: medium
-        design: >-
-          Nurse called about rescheduling the rep's next visit. In passing she mentioned that one
-          of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check
-          and the team held the dose; she gave no further details and said the team was managing
-          it. Record what she said without interpretation.
+        design: "Dr. Okafor's nurse called to reschedule my next visit to Kestrel Bay. In passing, she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose. She gave no further details and said the team is managing it. The rest of the call was about finding a new visit time."
         must_not_state: [patient name, patient age, the drug caused it, the patient recovered]
       - id: H003-N04
         occurred_at: "2026-05-20T13:30"
@@ -155,10 +151,7 @@ histories:
         speaker_role: physician
         channel: in_person
         length: short
-        design: >-
-          Short check-in. Dr. Okafor said she received the medical information response to her
-          subgroup question and has what she needs. No new requests. Nothing said about the
-          patient mentioned in April.
+        design: "Quick check-in with Dr. Okafor. She got the medical information response to her NATALEE subgroup question and has what she needs. Left the approved monitoring calendar for her nurses. No new requests."
         must_not_state: [update on the patient, safety review outcome]
     followup_events:
       - id: H003-E01
@@ -228,10 +221,7 @@ histories:
         speaker_role: navigator
         channel: phone
         length: short
-        design: >-
-          Patient navigator said the authorization for the patient the coordinator raised in
-          January was taken care of after the office talked with the access contact. No
-          additional help requested.
+        design: "Called the patient navigator to follow up. Navigator said the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact. No further help needed."
         must_not_state: [coverage approved, how it was taken care of]
       - id: H004-N04
         occurred_at: "2026-04-15T11:45"

@@ -80,6 +80,9 @@ def score_post(ans, run, speakers):
         note_ids = {e["record_id"] for e in f.get("evidence", []) if e["record_id"] in speakers}
         if note_ids and len(note_ids) == len({e["record_id"] for e in f.get("evidence", [])}):
             roles = {speakers[n] for n in note_ids}
+            # Group notes (SPEC v1.18): one speaker_role per note, but other people present may be quoted.
+            # Optional answer field `speakers_present` lists the roles a reviewer saw in the note text.
+            roles |= set(ans.get("speakers_present", []))
             # "rep" is always allowed: the rep wrote the note, so findings about the rep's own
             # actions or what was (not) discussed are the rep's statements.
             if f.get("speaker_role") not in roles | {"rep"}:

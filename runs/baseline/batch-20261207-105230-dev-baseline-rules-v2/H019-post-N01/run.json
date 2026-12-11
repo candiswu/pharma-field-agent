@@ -1,0 +1,65 @@
+{
+  "run_id": "H019-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-01-14T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_access_support",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_access_support\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H019-N01\", \"excerpt\": \"She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_access_support\", \"handled_by\": \"access_reimbursement\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H019-N01\", \"excerpt\": \"She said the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation, and her office has been struggling to get it through.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

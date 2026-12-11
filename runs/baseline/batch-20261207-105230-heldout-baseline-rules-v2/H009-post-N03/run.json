@@ -1,0 +1,68 @@
+{
+  "run_id": "H009-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-04-07T14:50:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: plan_follow_up",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H009-N03",
+            "excerpt": "She needed to move the April team meeting to May."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: plan_follow_up\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H009-N03\", \"excerpt\": \"She needed to move the April team meeting to May.\"}]}], \"proposed_actions\": [{\"action_type\": \"plan_follow_up\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H009-N03\", \"excerpt\": \"She needed to move the April team meeting to May.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N03",
+    "H009-N01",
+    "H009-N02",
+    "H009-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

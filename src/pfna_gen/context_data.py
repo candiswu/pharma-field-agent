@@ -436,8 +436,11 @@ def build_formulary(rules: Rules, notes: list[NoteRow], alignment: list[dict],
     by_id = {n.note_id: n for n in notes}
     region_of_hcp = _region_of_hcp(alignment, territories)
     anchors = []
+    loaded_hcps = {n.hcp_id for n in notes}
     for a in fr["access_anchors"]:
         n = by_id.get(a["note_id"])
+        if n is None and a["note_id"].split("-")[0] not in loaded_hcps:
+            continue  # a note from a later note set (e.g. pilot_v6 rules while rebuilding ctx_v1)
         if n is None:
             raise ValueError(f"access anchor {a['note_id']} not found in note sets")
         if _norm(a["quote"]) not in _norm(n.text):
@@ -642,8 +645,10 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
             errs.append(
                 f"note {n.note_id} mentions access but is not classified in formulary_rules"
             )
+    loaded_hcps = {n.hcp_id for n in notes}
     for nid in classified:
-        if nid not in by_note:
+        # a classified note from a history this set does not load belongs to a later note set
+        if nid not in by_note and nid.split("-")[0] in loaded_hcps:
             errs.append(f"formulary_rules classifies unknown note {nid}")
     # call anchors satisfied
     call_ids = set(ids)
@@ -654,8 +659,13 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
 
 
 # --- build --------------------------------------------------------------------------------------------
-def generate(root: Path, seed_override: int | None = None) -> tuple[Rules, list[NoteRow], dict]:
+def generate(
+    root: Path, seed_override: int | None = None, note_sets: list[str] | None = None
+) -> tuple[Rules, list[NoteRow], dict]:
+    """`note_sets` overrides the rules' list (e.g. ctx_v2 from approved_v4; ctx_v1 keeps the rules' list)."""
     rules = load_rules(root)
+    if note_sets:
+        rules.calls["note_sets"] = list(note_sets)
     if seed_override is not None:
         for part in (rules.calls, rules.territory, rules.formulary):
             part["seed"] = seed_override
@@ -686,8 +696,10 @@ def render(rules: Rules, notes: list[NoteRow], data: dict, set_name: str,
     return files
 
 
-def build(root: Path, out_dir: Path, set_name: str) -> list[str]:
-    rules, notes, data = generate(root)
+def build(
+    root: Path, out_dir: Path, set_name: str, note_sets: list[str] | None = None
+) -> list[str]:
+    rules, notes, data = generate(root, note_sets=note_sets)
     errs = validate(rules, notes, data)
     if errs:
         return errs
@@ -710,7 +722,9 @@ def _brand_attainment(root: Path | None, data: dict) -> list[str]:
         for r in csv.DictReader(f):
             if r["measure"] == "nbrx" and r["hcp_id"] in terr:
                 k = (terr[r["hcp_id"]], r["month"])
-                actual[k] = actual.get(k, 0) + int(r["value"])
+                actual[k] = actual.get(k, 0) + (
+                    int(v) if (v := float(r["value"])).is_integer() else v
+                )
     lines = ["| Territory | " + " | ".join(sorted({g["month"] for g in data["goals"]})) + " |",
              "|---|" + "---|" * len({g["month"] for g in data["goals"]})]  # fmt: skip
     for tid in sorted({g["territory_id"] for g in data["goals"]}):

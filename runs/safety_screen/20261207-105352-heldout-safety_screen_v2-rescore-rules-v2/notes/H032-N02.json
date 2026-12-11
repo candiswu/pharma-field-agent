@@ -1,0 +1,65 @@
+{
+  "note_id": "H032-N02",
+  "hcp_id": "H032",
+  "speaker_role": "physician",
+  "available_at": "2026-02-17T15:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He said that, in general, he sees a lot of fatigue with CDK4/6 inhibitors across his practice."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "common_ar: 'fatigue'",
+    "hits": [
+      {
+        "rule_id": "common_ar",
+        "category": "adverse_event",
+        "basis": "LABEL 6.1 eBC adverse reactions (nausea, fatigue, headache >= 20%; alopecia 15%; diarrhea, constipation, abdominal pain, asthenia)",
+        "matched": "fatigue",
+        "excerpt": "He said that, in general, he sees a lot of fatigue with CDK4/6 inhibitors across his practice.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He said that, in general, he sees a lot of fatigue with CDK4/6 inhibitors across his practice."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "other"
+    ],
+    "reason": "The physician describes general fatigue across his practice with the CDK4/6 class without naming a patient or Kisqali, so it is not a specific patient event but may reflect real unspecified patient experience and needs reviewer judgment.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He said that, in general, he sees a lot of fatigue with CDK4/6 inhibitors across his practice.\"}], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The physician describes general fatigue across his practice with the CDK4/6 class without naming a patient or Kisqali, so it is not a specific patient event but may reflect real unspecified patient experience and needs reviewer judgment.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2111,
+      "output_tokens": 732,
+      "reported_cost_usd": 0.0008379700000000001
+    },
+    "latency_s": 4.35,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v2"
+}

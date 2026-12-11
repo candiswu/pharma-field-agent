@@ -1,0 +1,78 @@
+{
+  "run_id": "H003-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-04-09T18:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: plan_follow_up",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H003-N03",
+            "excerpt": "Okafor's nurse called to reschedule my next visit to Kestrel Bay."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: plan_follow_up\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H003-N03\", \"excerpt\": \"Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"}]}], \"proposed_actions\": [{\"action_type\": \"plan_follow_up\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H003-N03\", \"excerpt\": \"Okafor's nurse called to reschedule my next visit to Kestrel Bay.\"}]}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H003-N03\", \"excerpt\": \"Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N03",
+    "H003-N01",
+    "H003-N02",
+    "H003-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0004
+}

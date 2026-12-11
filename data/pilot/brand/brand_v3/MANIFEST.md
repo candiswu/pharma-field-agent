@@ -1,7 +1,7 @@
 # Synthetic brand data `brand_v3`
 
 Fictional. Built by `scripts/generate_brand.py` on top of the notes listed below (notes unchanged).
-Rules: `config/brand_rules.yaml`; research: `research/brand_data/BRAND_DATA_RESEARCH.md`; assumptions A9, A13 (revised after the professor's review, S059).
+Rules: `config/brand_rules.yaml`; research: `research/brand_data/BRAND_DATA_RESEARCH.md`; assumptions A9, A13 (revised after the mentor's review, S059).
 
 - Rules sha 05574506a1d5235e, seed 20261123; months 2026-01 to 2026-06; available 14 days after month end
 - Note sets: data/pilot/approved_v2, data/pilot/generated/smoke-1, data/pilot/generated/gen-v5-1

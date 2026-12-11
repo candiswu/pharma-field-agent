@@ -58,6 +58,7 @@ df["open"] = df["status"].isin(OPEN_STATUSES)
 df["status_label"] = df["status"].map(STATUS_LABELS)
 df["nbrx_latest"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("nbrx_latest"))
 df["trx_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("trx_3m"))
+df["share_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("share_3m"))
 
 n_open = int(df.open.sum())
 n_resolved = int((df["status"] == "resolved_per_office").sum())
@@ -165,14 +166,22 @@ df["Status from"] = df["status_source"]
 df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
 df["NBRx (latest month)"] = df["nbrx_latest"]
 df["TRx (3 months)"] = df["trx_3m"]
+df["Kisqali share of CDK4/6 (3 months)"] = df["share_3m"]
 df["Territory"] = df["territory"]
 df["Raised"] = df["raised_at"].dt.date
 open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from",
              "NBRx (latest month)", "TRx (3 months)"]  # fmt: skip
+if (
+    df["share_3m"].notna().any()
+):  # CDK4/6 class total present (brand_v4 on; mentor S059, shares A13)
+    open_cols.append("Kisqali share of CDK4/6 (3 months)")
 st.dataframe(
     df[df.open].sort_values("trx_3m", ascending=False)[open_cols],
     hide_index=True,
     width="stretch",
+    column_config={
+        "Kisqali share of CDK4/6 (3 months)": st.column_config.NumberColumn(format="percent")
+    },
 )
 with st.expander("All issues, including resolved"):
     st.caption(

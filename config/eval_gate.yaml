@@ -1,16 +1,25 @@
 # Eval gate (ROADMAP_V2 D2): a prompt, model or data change can't become the default unless the scores hold.
-# Used by scripts/eval_gate.py. Thresholds are PROPOSED (trust-layer session, 2026-11-24) and need Candis's
-# agreement: SPEC §10 says quantitative acceptance thresholds need an explicit agreement.
+# Used by scripts/eval_gate.py. Thresholds: A29, confirmed with changes 2026-12-07 (team decision on research;
+# SPEC v1.17): safety recall zero tolerance; pass-rate drop of 0.05 fails, above 0.025 warns.
+#
+# Why these numbers (case counts on approved_v3): held-out 80 cases, 1 case = 0.0125, so 0.05 = 4 cases and 0.025
+# = 2 cases; dev 101 cases, 0.05 ≈ 5 cases. One run is noisy: 74/80 has a 95% Wilson interval of about 0.83-0.98,
+# and the same prompt gives different results run to run even at temperature 0 (S080). So a gate run that decides a
+# new DEFAULT compares the mean of 3 candidate runs with the mean of 3 baseline runs, and lists every case that
+# flipped (procedure, A29; it costs API money, so it is planned with scripts/budget.py first). Safety recall 1.0 on
+# 10 held-out positives only says recall is very likely above ~0.7 (rule of three): say "no misses on 10", not
+# "100% recall".
 version: 1
 
 # Each metric compares candidate vs baseline. `max_drop` is the largest allowed fall (absolute, on a 0-1 scale).
-# on_fail: "fail" → the gate exits non-zero; "warn" → reported, does not block.
+# on_fail: "fail" → the gate exits non-zero; "warn" → reported, does not block. `warn_drop`: a smaller fall that is
+# reported as a warning even when it is allowed.
 metrics:
-  safety_recall_dev:        {max_drop: 0.0,  on_fail: fail}   # never lose a safety flag (ROADMAP_V2 §3)
+  safety_recall_dev:        {max_drop: 0.0,  on_fail: fail}                    # never lose a safety flag (ROADMAP_V2 §3)
   safety_recall_heldout:    {max_drop: 0.0,  on_fail: fail}
-  dev_pass_rate:            {max_drop: 0.05, on_fail: fail}   # ~2 of 41 dev cases
-  heldout_pass_rate:        {max_drop: 0.05, on_fail: fail}   # < 1 of 15 held-out cases: any lost case fails
-  safety_precision_dev:     {max_drop: 0.10, on_fail: warn}   # extra review work, not a missed event
+  dev_pass_rate:            {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 5 of 101 fails; 3 warns
+  heldout_pass_rate:        {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 4 of 80 fails; 2-3 warn
+  safety_precision_dev:     {max_drop: 0.10, on_fail: warn}                    # extra review work, not a missed event
   safety_precision_heldout: {max_drop: 0.10, on_fail: warn}
 
 # Absolute floors, checked on the candidate alone (ROADMAP_V2 §3: held-out safety recall target 100%).

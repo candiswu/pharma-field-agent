@@ -1,0 +1,50 @@
+{
+  "note_id": "H027-N02",
+  "hcp_id": "H027",
+  "speaker_role": "physician",
+  "available_at": "2026-02-16T19:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a stalled prior authorization for a patient's adjuvant Kisqali, an access issue, with no adverse event, abnormal result, dose hold, special situation, or product complaint reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The note describes a stalled prior authorization for a patient's adjuvant Kisqali, an access issue, with no adverse event, abnormal result, dose hold, special situation, or product complaint reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2159,
+      "output_tokens": 378,
+      "reported_cost_usd": 0.00064167
+    },
+    "latency_s": 3.42,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v2"
+}

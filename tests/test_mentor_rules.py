@@ -78,7 +78,7 @@ def test_role_named_in_the_design_is_allowed():
 
 def test_pipeline_uses_the_new_prompt_versions_with_the_rules():
     assert (
-        GEN_PROMPT.name == "generate_history_v6.md" and REVIEW_PROMPT.name == "review_history_v4.md"
+        GEN_PROMPT.name == "generate_history_v8.md" and REVIEW_PROMPT.name == "review_history_v5.md"
     )
     gen = GEN_PROMPT.read_text(encoding="utf-8")
     rev = REVIEW_PROMPT.read_text(encoding="utf-8")
@@ -86,3 +86,6 @@ def test_pipeline_uses_the_new_prompt_versions_with_the_rules():
     assert "Never name a company team" in gen and "Do not\n  add amounts" in gen
     for issue in ("oral_route", "invented_role", "treatment_advice", "financial_detail"):
         assert f"`{issue}`" in rev
+    # mentor review 2026-12-02 (SPEC v1.17): the rep's own message, varied materials, group calls
+    assert "The rep records their own message" in gen and "attribute every statement" in gen
+    assert "never the food" in gen and "fellows at a practice" in rev

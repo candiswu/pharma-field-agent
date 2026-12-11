@@ -30,10 +30,19 @@ ASSUMPTION_ID = re.compile(r"\bA[1-9]\b")
 AGE = re.compile(r"\b\d{1,3}[- ]?(?:year|yr)s?[- ]?old\b|\bage[ds]? \d{1,3}\b", re.I)
 HONORIFIC_PATIENT = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.?\s+[A-Z][a-z]+")
 DIGITS = re.compile(r"\d+")
-# Reps log meals in CRM expense fields, not in call-note text (team feedback 2026-11-16, A7).
+# Reps log meals in CRM expense fields, not in call-note text (team feedback 2026-11-16, A7). An
+# in-service or group presentation itself may be named (A7 revised 2026-12-10 after the mentor's
+# 2026-12-02 review); "lunch-and-learn" still names a meal, so it stays an error.
 MEAL = re.compile(
     r"\b(?:lunch(?:es|eon)?|breakfast|dinner|meals?|catere?d?|catering|food|coffee|"
-    r"in-?services?|lunch-and-learns?)\b",
+    r"lunch-and-learns?)\b",
+    re.I,
+)
+# Mentor review 2026-12-02: fellows belong to academic centers, and printed-PI requests are rare (the
+# label is online and in the EHR). Allowed when the plan's design asks for them; otherwise a warning.
+FELLOW = re.compile(r"\bfellows?\b", re.I)
+PRINTED_PI = re.compile(
+    r"\bprinted (?:copies|PIs?|prescribing)|\bcop(?:y|ies) of the (?:PI|prescribing information)\b",
     re.I,
 )
 
@@ -189,9 +198,17 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         if AGE.search(text) or HONORIFIC_PATIENT.search(text):
             issues.append(Issue(rid, "privacy", "error", "possible patient identifier"))
         if m := MEAL.search(text):
-            issues.append(
-                Issue(rid, "realism", "error", f"mentions a meal/in-service ('{m.group(0)}')")
-            )
+            issues.append(Issue(rid, "realism", "error", f"mentions a meal ('{m.group(0)}')"))
+        for pattern, why in (
+            (FELLOW, "fellows belong to academic sites"),
+            (PRINTED_PI, "printed-PI requests are rare"),
+        ):
+            if (m := pattern.search(text)) and not pattern.search(designs[rid]):
+                issues.append(
+                    Issue(
+                        rid, "realism", "warning", f"'{m.group(0)}' not in the plan ({why}; mentor)"
+                    )
+                )
         if m := INFUSION.search(text):
             issues.append(
                 Issue(rid, "realism", "error", f"infusion/administration wording ('{m.group(0)}'); "

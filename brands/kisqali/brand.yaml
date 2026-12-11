@@ -3,10 +3,13 @@
 # The engine itself (src/pfna/) holds no brand facts: prompts use {{brand.*}} placeholders and the
 # safety keyword rules take their label terms from `label_safety_rules`.
 #
-# label_safety_rules: terms from the Kisqali US prescribing information, Warnings and Precautions
-# headings and patient counselling (S002/S003/S024): ILD/pneumonitis, severe cutaneous adverse
-# reactions, QT interval prolongation, hepatobiliary toxicity, neutropenia, common adverse reactions.
-# Re-check against the PI in force Jan-Jun 2026 (assumption A24). Patterns are case-insensitive
+# label_safety_rules (rules-v2, 2026-12-07, A24): terms from the Kisqali US prescribing information
+# (S002/S003/S024; checked against the DailyMed label revised 7/2026, S074). Section 5 headings:
+# 5.1 ILD/pneumonitis, 5.2 severe cutaneous adverse reactions, 5.3 QT interval prolongation,
+# 5.4 increased QT prolongation with tamoxifen, 5.5 hepatotoxicity, 5.6 neutropenia, 5.7 embryo-fetal
+# toxicity (engine rule `pregnancy`); plus eBC adverse reactions from section 6.1 (>= 20% and
+# alopecia 15%). rules-v2 adds lay-language variants of the same terms (team judgement: no study of
+# rep-note vocabulary exists; the classifier layer is the safety net). Patterns are case-insensitive
 # Python regular expressions; a match alone gives `unclear_review_needed` (see pfna.safety_screen).
 # Brand-neutral rules (dose changes, hospitalization, special situations, complaints, drug-safety
 # references) stay in the engine.
@@ -21,32 +24,41 @@ sources:
 - S009
 - S011
 - S024
+- S074
 label_safety_rules:
 - rule_id: qt_prolonged
   category: adverse_event
   pattern: \b(?:prolonged\s+QT|QTc?\s+(?:interval\s+)?prolong\w*|long\s+QT|QTc?\s+(?:was\s+|came\s+back\s+)?(?:high|elevated|abnormal))
-  basis: LABEL QT interval prolongation
+  basis: LABEL 5.3 QT interval prolongation
 - rule_id: heart_rhythm_symptom
   category: adverse_event
-  pattern: \b(?:palpitations?|(?:fast|irregular|abnormal)\s+heart\s*beat|arrhythmia|fainted|fainting|syncope|passed\s+out)
-  basis: LABEL QT prolongation patient counselling
+  pattern: \b(?:palpitations?|(?:fast|irregular|abnormal|rapid|pounding)\s+heart\s*(?:beat|rate)?|heart\b[^.;]{0,30}?\b(?:racing|pounding|fluttering)|racing\s+heart|skipped\s+beats?|arrhythmia|fainted|fainting|syncope|passed\s+out)
+  basis: LABEL 5.3 QT prolongation patient counselling (lay variants added in rules-v2)
+- rule_id: tamoxifen_combination
+  category: special_situation
+  pattern: \b(?:(?:Kisqali|ribociclib)\s+(?:\w+\s+){0,4}(?:with|plus|and|alongside)\s+tamoxifen|tamoxifen\s+(?:\w+\s+){0,4}(?:with|plus|and|alongside)\s+(?:Kisqali|ribociclib))
+  basis: LABEL 5.4 increased QT prolongation with concomitant tamoxifen (not indicated together)
 - rule_id: liver_abnormal
   category: adverse_event
-  pattern: \b(?:(?:elevated|high|abnormal|raised|increased)\s+(?:\w+\s+){0,2}(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)|(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)\s+(?:\w+\s+){0,5}(?:elevated|high|abnormal|raised|increased)\b|jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes))
-  basis: LABEL hepatobiliary toxicity
+  pattern: \b(?:(?:elevated|high|abnormal|raised|increased)\s+(?:\w+\s+){0,2}(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)|(?:liver|(?-i:LFTs?|ALT|AST)|transaminases?|bilirubin|hepatic)\s+(?:\w+\s+){0,5}(?:elevated|high|abnormal|raised|increased)\b|jaundice|yellow(?:ing)?\s+(?:of\s+the\s+)?(?:skin|eyes)|dark\s+urine)
+  basis: LABEL 5.5 hepatotoxicity
 - rule_id: lung
   category: adverse_event
-  pattern: \b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|shortness\s+of\s+breath|trouble\s+breathing)
-  basis: LABEL interstitial lung disease/pneumonitis
+  pattern: \b(?:pneumonitis|interstitial\s+lung|(?-i:ILD)\b|short(?:ness)?\s+of\s+breath|out\s+of\s+breath|breathless\w*|trouble\s+breathing|cough\w*|wheez\w*)
+  basis: LABEL 5.1 interstitial lung disease/pneumonitis; 6.1 cough
 - rule_id: skin
   category: adverse_event
-  pattern: \b(?:rash|blister\w*|skin\s+peeling|Stevens|(?-i:SJS|TEN|DRESS)\b)
-  basis: LABEL severe cutaneous adverse reactions
+  pattern: \b(?:rash|blister\w*|skin\s+peeling|peeling\s+skin|itch\w*|pruritus|hives|Stevens|(?-i:SJS|TEN|DRESS)\b)
+  basis: LABEL 5.2 severe cutaneous adverse reactions
 - rule_id: blood_counts
   category: adverse_event
-  pattern: \b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|febrile|fever|infection)
-  basis: LABEL neutropenia
+  pattern: \b(?:neutropeni\w*|low\s+(?:white\s+(?:blood\s+)?(?:cell\s+)?|neutrophil\s+|blood\s+)counts?|low\s+(?:hemoglobin|platelets?)|anemi\w*|febrile|fever|infection)
+  basis: LABEL 5.6 neutropenia; 6.1 hemoglobin and platelets decreased, infections
+- rule_id: kidney_lab
+  category: adverse_event
+  pattern: \b(?:(?:elevated|high|raised|increased|rising)\s+creatinine|creatinine\s+(?:\w+\s+){0,3}(?:elevated|high|raised|increased|up)\b)
+  basis: LABEL 6.1 creatinine increased (33% in eBC)
 - rule_id: common_ar
   category: adverse_event
-  pattern: \b(?:nausea|vomiting|diarrh\w+|fatigue|headache|hair\s+loss|alopecia|dizz\w+)
-  basis: LABEL common adverse reactions
+  pattern: \b(?:nausea|nauseous|queasy|vomit\w*|threw\s+up|throwing\s+up|diarrh\w+|loose\s+stools|constipat\w+|fatigue|(?:feeling|felt|very|so|extremely)\s+tired|exhausted|asthenia|headaches?|hair\s+loss|alopecia|(?:hair\s+(?:is\s+|was\s+)?thinning|thinning\s+hair|losing\s+(?:her\s+|his\s+|their\s+)?hair)|dizz\w+|light[\s-]?headed|mouth\s+sores|stomatitis|(?:stomach|abdominal|belly)\s+pain)
+  basis: LABEL 6.1 eBC adverse reactions (nausea, fatigue, headache >= 20%; alopecia 15%; diarrhea, constipation, abdominal pain, asthenia)

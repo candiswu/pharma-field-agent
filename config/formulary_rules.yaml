@@ -96,6 +96,9 @@ access_anchors:
   - {note_id: H030-N01, quote: "help checking what a patient's insurance will cover"}
   - {note_id: H035-N01, quote: "who could help her office with a patient's insurance coverage"}
   - {note_id: H039-N01, quote: "until the patient's coverage is sorted out"}
+  # pilot_v6 (gen-v6-1), classified by Claude 2026-12-10 for Kira's review (ctx_v2):
+  - {note_id: H040-N03, quote: "first fill is on hold until the insurer finishes the prior authorization"}
+  - {note_id: H043-N02, quote: "prior authorization for adjuvant Kisqali was denied"}
 # Notes the keyword scan finds that are NOT a payer-PA problem (so they do not anchor PA data). Any NEW
 # note matching the scan must be added to one of the two lists, or the build fails: a human decides.
 #   out-of-pocket cost (copay/affordability, not PA), status updates, hearsay outcomes, staffing news.
@@ -122,4 +125,7 @@ not_access_anchors:
   H037-N02: cost
   H039-N02: status update
   H039-N03: cost issue, uncertain
+  H040-N04: outcome reported (prior authorization came through)
+  H043-N03: status update (appeal still waiting on the insurer)
+  H046-N03: out-of-pocket cost
 access_scan_regex: "(?i)prior auth|authoriz|coverage|insur|paperwork|denied|out-of-pocket|cost of"

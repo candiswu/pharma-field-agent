@@ -107,12 +107,34 @@ def test_patient_age_is_a_privacy_error():
     assert any(i.check == "privacy" and i.severity == "error" for i in issues)
 
 
-def test_meal_or_in_service_mention_is_an_error():
+def test_meal_mention_is_an_error():
     # Reps log meals in CRM expense fields, not call notes (A7).
-    for text in ("Lunch in-service held with the care team.", "Brought coffee for the nurses."):
+    for text in (
+        "Lunch in-service held with the care team.",
+        "Brought coffee for the nurses.",
+        "Lunch-and-learn with the nurses on dosing.",
+    ):
         bad = json.loads(with_text("H002", "H002-N03", text))
         issues = check_history(PLAN, HIST["H002"], bad)
         assert any(i.check == "realism" and i.severity == "error" for i in issues), text
+
+
+def test_in_service_without_food_is_allowed():
+    # A7 revised 2026-12-10 (mentor review 2026-12-02): the call format may be named, the meal may not.
+    text = "Ran an in-service for the nurses on the dosing schedule with the approved dosing guide."
+    ok = json.loads(with_text("H002", "H002-N03", text))
+    issues = check_history(PLAN, HIST["H002"], ok)
+    assert not any(i.check == "realism" and i.severity == "error" for i in issues)
+
+
+def test_fellows_and_printed_pi_not_in_plan_are_warnings():
+    for text in (
+        "Two of her fellows asked about the dosing schedule.",
+        "She asked for printed copies of the PI for the clinic.",
+    ):
+        bad = json.loads(with_text("H002", "H002-N03", text))
+        issues = check_history(PLAN, HIST["H002"], bad)
+        assert any(i.check == "realism" and i.severity == "warning" for i in issues), text
 
 
 def test_staff_words_attributed_to_physician_is_flagged(tmp_path):

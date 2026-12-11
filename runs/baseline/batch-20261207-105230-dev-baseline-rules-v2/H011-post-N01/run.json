@@ -1,0 +1,65 @@
+{
+  "run_id": "H011-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-02-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: plan_follow_up",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Told her I would bring copies on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H011-N01",
+            "excerpt": "Told her I would bring copies on my next visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: plan_follow_up\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H011-N01\", \"excerpt\": \"Told her I would bring copies on my next visit.\"}]}], \"proposed_actions\": [{\"action_type\": \"plan_follow_up\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H011-N01\", \"excerpt\": \"Told her I would bring copies on my next visit.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

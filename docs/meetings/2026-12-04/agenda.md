@@ -5,11 +5,11 @@ Candis · additions Dec 4, marked **(Candis)**; Kira's sections are unchanged ·
 
 ## 1. Where we are (2 min)
 
-Since the professor's review on Dec 2:
+Since the mentor's review on Dec 2:
 
-- **Data:** every professor flag addressed (36 notes, 3 events edited); Candis's 6 review fixes applied; gen-v5-1
+- **Data:** every mentor flag addressed (36 notes, 3 events edited); Candis's 6 review fixes applied; gen-v5-1
   approved; **approved_v3** = 36 doctors, 144 notes, 30 follow-ups (South included). **brand_v3** fixes the Rx
-  mismatches the professor found.
+  mismatches the mentor found.
 - **Apps:** Candis's redesign merged with brand_v3. Click-through of both apps: 95 screens, 0 errors today; 158
   screens, 0 errors on approved_v3 for all three reps.
 - **Answers:** 125 reference answers drafted before any agent run (60 dev, 65 held-out), checked and independently
@@ -68,7 +68,7 @@ Sun Dec 6 deadline.
 - **Q25:** "In general I see a lot of fatigue with CDK4/6 inhibitors." Is that forwarded to drug safety? (H032)
 - Still open from earlier: Q9–11, 13–14, 16–21 (safety routing details, $ per patient, access role title, calls per
   week, revenue-at-risk formula, who works "incomplete" safety results, A31–A34).
-- Professor's [CHECK] items: NATALEE side-effect stop rate; account-level carton visibility; Novartis educator title.
+- Mentor's [CHECK] items: NATALEE side-effect stop rate; account-level carton visibility; Novartis educator title.
 
 **Added (Candis), from the live demo:**
 

@@ -1,0 +1,96 @@
+{
+ "history_id": "H044",
+ "status": "needs_human_review",
+ "attempts": 4,
+ "issues": [
+  {
+   "record_id": "H044-N02",
+   "check": "length",
+   "severity": "warning",
+   "message": "54 words, target 55-130"
+  },
+  {
+   "record_id": "H044-N03",
+   "check": "length",
+   "severity": "warning",
+   "message": "54 words, target 55-130"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H044-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "the program's breast cancer committee is reviewing how it approaches adjuvant CDK4/6 treatment",
+    "suggested_fix": "Keep the plan's wording: the breast tumor board is reviewing its adjuvant CDK4/6 pathway. Later notes refer to a 'pathway', so this keeps the history consistent."
+   },
+   {
+    "record_id": "H044-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "so she can share it with the committee members ahead of their discussion",
+    "suggested_fix": "Drop 'ahead of their discussion'. It adds a purpose and an upcoming meeting that the plan does not record."
+   },
+   {
+    "record_id": "H044-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Note is about 54 words; target is 55-130",
+    "suggested_fix": "Add a little planned context so the note reaches the target length, without adding new facts."
+   },
+   {
+    "record_id": "H044-N02",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Note is about 54 words; target is 55-130",
+    "suggested_fix": "Expand slightly within the plan's content to meet the minimum length."
+   },
+   {
+    "record_id": "H044-N03",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Note is about 54 words; target is 55-130",
+    "suggested_fix": "Expand slightly within the plan's content to meet the minimum length."
+   },
+   {
+    "record_id": "H044-N03",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Asked Dr. Whitfield where the committee's review stands.",
+    "suggested_fix": "The plan says they talked about where the pathway review stands. Refer to the 'pathway review' so it matches the plan and N01."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H044-N01",
+    "text": "Met with Dr. Whitfield at the University Breast Cancer Program. She mentioned that the program's breast cancer committee is reviewing how it approaches adjuvant CDK4/6 treatment this spring. She asked for the approved NATALEE summary so she can share it with the committee members ahead of their discussion. Told her I would bring copies."
+   },
+   {
+    "note_id": "H044-N02",
+    "text": "Dropped off the approved NATALEE summaries with Dr. Whitfield. One of her fellows sat in with us. The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting. Told him I would send his question to medical information. Dr. Whitfield said the committee meets in April."
+   },
+   {
+    "note_id": "H044-N03",
+    "text": "Asked Dr. Whitfield where the committee's review stands. She said the committee wants more real-world experience before making a decision. In passing she mentioned that a few of their patients had liver problems while on Kisqali, nothing unusual in her view. Told her I have to pass that on to our drug safety team."
+   },
+   {
+    "note_id": "H044-N04",
+    "text": "Saw Dr. Whitfield. She said the program's adjuvant treatment protocol now lists both CDK4/6 options. Went through the monitoring schedule with the approved monitoring calendar."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H044-E01",
+    "description": "Submitted a medical information request for the fellow's question about using Kisqali with tamoxifen."
+   },
+   {
+    "event_id": "H044-E02",
+    "description": "Forwarded Dr. Whitfield's April 14 comment about liver problems in a few patients through the designated safety review route."
+   }
+  ]
+ }
+}

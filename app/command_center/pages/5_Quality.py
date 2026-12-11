@@ -310,9 +310,11 @@ st.caption(
 st.subheader("Eval gate: can a new version become the default?")
 st.markdown(
     "The gate compares a *candidate* (new prompt, model or check) with the current *baseline* on "
-    "the saved scores. Any drop in safety recall fails it; pass rates may drop at most 5 points; a "
-    "precision drop only warns (extra review work, not a missed event). It runs in CI on every "
-    "change. Thresholds are a proposal awaiting agreement."
+    "the saved scores. Any drop in safety recall fails it; pass rates may drop at most 5 points "
+    "(4 of 80 held-out cases) and a drop above 2.5 points is flagged; a precision drop only warns "
+    "(extra review work, not a missed event). It runs in CI on every change. Because one run is "
+    "noisy, a change of the default compares the mean of 3 runs each way (A29, team decision "
+    "Dec 7)."
 )
 gate = eval_gate_status()
 if not gate.get("available"):

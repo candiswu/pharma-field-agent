@@ -348,3 +348,19 @@ def test_safety_queue_skips_test_bench_runs():
         n.startswith("H1") and n[1:4].isdigit() and int(n[1:4]) >= 101
         for n in cc_data.screen_notes()
     )
+
+
+# ---------- brand performance panel (brand insights): territory Rx trend and CDK4/6 class share ----------
+def test_brand_performance_panel_renders():
+    at = _page("1_Brand_insights.py")
+    assert "Brand performance: territory prescriptions by month" in [s.value for s in at.subheader]
+    assert any(m.label == "Kisqali TRx, latest month" for m in at.metric)
+
+
+def test_territory_rx_has_class_share_on_brand_v4():
+    path = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
+    if not path.exists():
+        pytest.skip("brand_v4 not built")
+    months = cc_data.territory_rx(path)
+    assert len(months) == 6 and all(0 < m["trx_share"] < 1 for m in months)
+    assert months[-1]["trx"] > months[0]["trx"]  # stock on a 3-year course still building (S034)

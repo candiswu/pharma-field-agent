@@ -3,7 +3,7 @@
 Checks the records themselves, how they hang together, and that the answer key quotes them exactly.
 No model calls. Errors make the exit code 1; warnings are listed for a person to judge.
 
-  python scripts/validate_data.py                       # approved_v3 + ctx_v1 + brand_v3 + eval/answers
+  python scripts/validate_data.py                       # approved_v4 + ctx_v2 + brand_v4 + eval/answers
   python scripts/validate_data.py --data-dir data/pilot/approved_v2 --no-answers
 
 Evaluation-side script: it reads eval/answers; runtime code (src/pfna/) never does.
@@ -183,6 +183,23 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
             "event no placeholder", not PLACEHOLDER.search(e["description"]), f"{i}: placeholder"
         )
 
+    # ---- A28 guard (2026-12-07): follow-up entries are not screened, so any follow-up whose text
+    # matches a safety rule must point to a note the rule layer itself flags (the case was
+    # already screened and forwarded there). Otherwise safety words would hide in an unscreened
+    # record.
+    from pfna.retrieval import load_notes
+    from pfna.safety_screen import FLAGS, RULES, rule_screen
+
+    screened = {n.note_id: n for n in load_notes(data / "notes.csv")}
+    for e in events:
+        hits = [x.rule_id for x in RULES if re.search(x.pattern, e["description"], re.I)]
+        if not hits:
+            continue
+        o = screened.get(e["originating_record_id"])
+        r.check("safety words in a follow-up trace to a flagged note (A28)",
+                o is not None and rule_screen(o).result in FLAGS,
+                f"{e['event_id']}: {hits} but {e['originating_record_id']} is not flagged")  # fmt: skip
+
     # ---- brand data
     if brand and (brand / "brand_metrics.csv").exists():
         bh = {b["hcp_id"] for b in _rows(brand / "brand_metrics.csv") if b["hcp_id"]}
@@ -235,9 +252,9 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--data-dir", default="data/pilot/approved_v3")
-    ap.add_argument("--context-dir", default="data/pilot/context/ctx_v1")
-    ap.add_argument("--brand-dir", default="data/pilot/brand/brand_v3")
+    ap.add_argument("--data-dir", default="data/pilot/approved_v4")
+    ap.add_argument("--context-dir", default="data/pilot/context/ctx_v2")
+    ap.add_argument("--brand-dir", default="data/pilot/brand/brand_v4")
     ap.add_argument("--no-answers", action="store_true")
     a = ap.parse_args()
     rep = validate(ROOT / a.data_dir, ROOT / a.context_dir, ROOT / a.brand_dir,
