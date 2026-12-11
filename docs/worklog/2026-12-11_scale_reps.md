@@ -1,0 +1,112 @@
+# Scaling the pilot from 3 to 9 reps (Dec 11, 2026)
+
+**Status: plan approved by Kira 2026-12-11; generation next.** Branch `kira/scale-reps` (worktree
+`../pharma-field-agent-scale-reps`). Candis should know before it merges, because the headline counts change (notes,
+doctors, dollars at risk).
+
+## Why
+Brand insights hides most field themes under the privacy minimum (A14: at least 5 notes from 3 reps about
+3 doctors). On the approved_v4 notes (latest insights run, 184 notes, 3 reps):
+
+| What the brand team should see | Notes | Reps who logged it | Shown? |
+|---|---|---|---|
+| Prior authorization (top access barrier) | 11 | 2 (R01, R02) | hidden |
+| Coverage process | 9 | 2 | hidden |
+| Every objection topic (monitoring burden, prefers competitor, ...) | 1-4 each | 1 each | hidden |
+| Topics overall | | | 6 of 28 shown |
+| By territory | | 1 rep per territory | 0 of 17, at any setting |
+
+The rule is right: with 3 reps, a topic must be heard by all of them, and a territory view is one rep's work.
+The data is too small, not the rule too strict. A real district has more reps.
+
+## Structure (proposed A39)
+One district, 9 territories, one rep per territory. New territories sit inside the existing payer regions, so
+they reuse the existing payer mix in `config/formulary_rules.yaml` (nothing invented):
+
+| Region | Territories (rep) |
+|---|---|
+| North | T01 North (R01), T04 North Ridge (R04), T05 North Valley (R05) |
+| Central | T02 Central (R02), T06 Central Plains (R06), T07 Central Lakes (R07) |
+| South | T03 South (R03), T08 South Coast (R08), T09 South Bay (R09) |
+
+Why one district of 9 rather than three districts: the sources found give about 9-10 reps per district manager
+in pharma and 8.5 across B2B sales, so 9 territories in one district is in range, and the single-district goal
+model (`territory_rules.yaml`, Field leadership) keeps working without a code change. A region view (3 reps each)
+can then pass the privacy minimum; a territory view never can, by design.
+
+Sources (researcher, 2026-12-11; registered as S099 and S100):
+- Best Practices, LLC, "PSM 247: Trends and future directions for the high-performing district sales manager",
+  slides on SlideShare: "the average number of sales reps per District Manager was 9.3" (2007 survey) and "The
+  span of control for DMs has increased slightly, from 9.3 to 10, since 2007". Release date not stated; pharma and
+  biotech, not oncology-specific. Medium confidence for the number, low for how current it is.
+- Alexander Group, "What is the right span of control for first-line sales managers": "The average FLSM has 8 ½
+  direct reports", range 2 to 38. Undated, cross-industry, not pharma.
+- Not usable yet: a specialty figure of 6-8 reps (Axtria / Journal of PMSA PDF, snippet only, unread) and "6 to 10
+  reps per district" attributed to Blue Matter (not on the page). No opened source states one rep per territory
+  or districts per region: those stay assumptions.
+- Supporting context: oncology is the most access-restricted specialty with the fewest calls a day (ZS, already
+  S044/S056); field reimbursement roles are most often sized one per sales district (ZS via BioPharma Dive, 2019),
+  consistent with one access contact for the district (A2).
+
+Mentor question (the mentor): is one district of about 9 territories realistic for a US oncology launch team, and
+does a territory normally have one rep?
+
+## The new notes (`data/scenarios/pilot_v7.yaml`)
+24 histories (H050-H073), 96 notes (3-5 per doctor, 15-17 per rep), 17 follow-up events, Jan-Jun 2026 with every
+rep active in June. About 1 in 5 notes is a group conversation (mentor, S059), each person's words attributed. New doctors only, so no existing history, eval case or frozen answer changes.
+
+Drug accuracy: the generator may use only facts F1-F7. F1-F5 are the same as pilot_v6: the US adjuvant indication (S001),
+ECG and liver test monitoring warnings (S002, S003), NATALEE (S001), 400 mg once daily, 21 days on / 7 off with an
+aromatase inhibitor (S024), and abemaciclib's node-positive adjuvant approval as something only a doctor or staff
+mentions (S007, S008). New: F6, who NATALEE enrolled (stage IIB-III, or stage IIA node-positive, or node-negative
+with grade 3 or grade 2 plus high-risk features), and F7, treatment for 3 years or until recurrence or unacceptable
+toxicity. F5, F6 and F7 were checked word for word on 2026-12-11 against the Novartis US PI "Revised: 7/2026"
+(sections 2 and 14.1), the same revision as S074. The rep never compares the two drugs; comparison and patient-specific questions go to
+medical information.
+
+Real-world basis (each history lists its sources in the hidden field `realism_basis`):
+
+| Pattern in the notes | Source |
+|---|---|
+| New oral cancer prescriptions often need prior authorization, which delays the first fill | S041 |
+| A payer's Kisqali criteria: node involvement or high-risk node-negative features; 12-month initial authorization, then reauthorization | S039 |
+| Manufacturer hub help: benefits check, PA and appeal; copay help for commercial insurance only, not Medicare | S040 |
+| Kisqali's limited specialty pharmacy network; fills can stall at the pharmacy | S030 |
+| Cost drives abandonment of oral cancer prescriptions | S066 |
+| Doctors weigh ribociclib's ECG and liver test monitoring and NATALEE's node-negative population against abemaciclib | S034 |
+| Oncologists restrict rep access: drop-offs, appointment-only, virtual visits | S044, S056 |
+| Reimbursement specialists sit between offices, pharmacies and payers (the access contact) | S018 |
+| Rep records own on-label message; varied approved materials; safety surfaces inside other business | S059 |
+
+Safety realism: 2 notes with potential safety information (one forwarded, one hidden plural mention) plus 2 general
+side-effect questions (about 2% of the new notes), closer to the ~1% of real notes (A35) than the earlier sets, which carry more on purpose.
+
+## Review so far
+- Plan validator, invariant and generation tests (45), dry-run of all 24 histories: pass; no hidden field reaches the
+  note writer; no visit on a weekend or federal holiday.
+- Independent `data-reviewer` agent (2026-12-11): no drug-fact or compliance errors. Fixed after its review: a hidden
+  label that also appeared in two designs (would have failed the leakage check; all hidden terms are now pure labels);
+  an implausible 3-month pending appeal (now denial -> peer-to-peer -> written appeal); two access statuses that broke
+  A20 (H054 is open, H062 is now a real conflict between two staff members); follow-up calls now ask at office level,
+  not about one patient's authorization; a payer-mandated pharmacy story with no source (now a benefits check, S040);
+  the node-negative question now gets the on-label answer (F6) instead of a deflection; duplicated objections swapped
+  for a treatment-length objection (F7), a tumor board and a treatment pathway; stock phrases varied; group visits
+  raised from 2% to about 1 in 5.
+- Done 2026-12-11: span-of-control sources registered (S099, S100); A39 (proposed) in ASSUMPTIONS.md; SPEC v1.24.
+
+**Honesty note for the presentation:** topics will pass the privacy minimum partly because this synthetic plan spreads
+realistic topics across reps on purpose. That shows the privacy mechanism working at district scale; it is not a field
+finding.
+
+## What changes after generation (steps 3-5, not started)
+1. Generate with `--backend claude-code` (Claude subscription, no API credits); brand data builds automatically.
+2. Review: `data-reviewer` agent, then Kira signs off every record in `review_log.csv`.
+3. Context set `ctx_v3`: T04-T09 in `territory_rules.yaml` for ctx_v3 only (ctx_v1/ctx_v2 must rebuild
+   unchanged), plan-only target doctors for the new territories, market-potential indices and a district forecast
+   rescaled by the same single-factor method as ctx_v2 (A#T7). `scripts/validate_data.py` lists R01-R03 by hand
+   and needs R04-R09.
+4. Input set `approved_v5` (approved_v4 stays as the record behind the frozen Dec 10 scores); point the apps at
+   approved_v5 / ctx_v3 / the new brand set.
+5. Re-run insights, the safety screen and recommendations for the new notes, then `scripts/numbers_sheet.py`.
+   Headline numbers in NUMBERS.md, the memo, slides, notebook and demo script change.
+6. Record A39 and the SPEC change with `update-spec` once approved.
