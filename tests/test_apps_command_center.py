@@ -546,7 +546,7 @@ def test_field_leadership_month_selector_changes_the_numbers():
     """The as-of control must move the data (Kira, Dec 10): Jun and Mar differ, and Q1 shows no arrow
     because its comparison point (Dec 31) is before the pilot."""
     at = _page("2_Field_leadership.py", "field_leadership")
-    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk")  # noqa: E731
+    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk (estimate)")  # noqa: E731
     jun = risk(at)
     at.segmented_control[0].set_value("Mar").run()
     assert not at.exception

@@ -1,7 +1,7 @@
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, page_setup, require
+from cc_common import footer, glossary, page_setup, require
 from cc_data import (
     INSIGHTS_RUNS,
     REC_RUNS,
@@ -136,5 +136,14 @@ st.caption(
     "default model (Opus 5.5) without prompt caching (ROADMAP A6 would lower it). Model cost "
     "only: no hosting, CRM integration or people. Return on investment needs a sourced figure for "
     "rep admin time, which we don't have yet (BUSINESS_CASE §8a), so it is not shown."
+)
+glossary(
+    [
+        "Agentic AI",
+        "Human in the loop",
+        "NLP topic extraction",
+        "MLR review",
+        "Pharmacovigilance (PV)",
+    ]
 )
 footer()
