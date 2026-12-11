@@ -172,6 +172,14 @@ for r in sent:
         + f". Now: {common.report_status(r)}.",
         icon=":material/mark_email_read:",
     )
+    # A live note logged after 8:00 isn't on today's list, so the request for details is answered
+    # from its receipt (Candis, Dec 11: the demo's drug safety ↔ rep round trip).
+    on_list = {e.record_id for i in safety for e in i.evidence}
+    asked = [n for n in r["notes"] if n not in on_list and common.awaiting_details(n)]
+    if asked:
+        ev, case = common.report_evidence(asked[0])
+        common.report_button(asked, r["hcp_id"], ev, case, key=f"more-{r['report_id']}",
+                             label="Send more details")  # fmt: skip
 for item, d in handled:
     took = datetime.fromisoformat(d["decided_at"])
     name = names.get(item.hcp_id, ("the doctor", ""))[0]

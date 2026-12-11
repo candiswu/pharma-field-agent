@@ -839,3 +839,30 @@ def test_visit_prep_without_a_saved_brief_checks_the_notes_itself():
     assert "not available" not in shown
     assert "keyword check" in shown
     assert any(h.value == "Your last visit" for h in at.subheader)
+
+
+def test_rep_answers_drug_safetys_request_about_a_call_logged_today(tmp_crm):
+    """Candis, Dec 11 (the demo's round trip): drug safety asks for details about a note the rep
+    logged live today. That note is newer than Today's 8:00 list, so its receipt offers the reply."""
+    from datetime import datetime
+
+    at0 = datetime(2026, 6, 29, 0, 1)  # just after midnight: always before the real time of day
+    nid = tmp_crm.add_note(rep_id="R01", hcp_id="H012", speaker_role="physician", channel="in_person",
+                           text="He said a patient had a low white blood cell count, so he is holding "
+                           "the dose.", occurred_at=at0)  # fmt: skip
+    tmp_crm.save_ai_result(
+        nid, {"status": "complete", "safety_result": "potential_safety_information"}
+    )
+    tmp_crm.confirm_note(nid, at=at0)
+    tmp_crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 2))
+    tmp_crm.record_triage(item_key=nid, decision="asked_rep", at=datetime(2026, 6, 29, 0, 3),
+                          by="safety_demo")  # fmt: skip
+    at = _signed_in_rep1()
+    assert any("asked you for more details" in s.value for s in at.success)
+    assert any(b.label == "Send more details" for b in at.button)
+    # Once the rep sends more, the request is answered and the button goes away.
+    tmp_crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 4),
+                               details={"patient": "woman in her 50s"})  # fmt: skip
+    at.run()
+    assert not at.exception
+    assert not any(b.label == "Send more details" for b in at.button)

@@ -1,6 +1,6 @@
 """Visit prep (B2): the pre-call brief, ordered for a two-minute read (R4).
 
-Safety first and separate, then 3 talking points (with their evidence), then open items (including
+Safety first and separate, then up to 3 talking points (with their evidence), then open items (including
 anything that arrived after the saved brief, shown inline: R6). Recap, questions and prescriptions
 sit below, folded; payer rules only when this doctor has an open access item. Empty sections are
 hidden (R5).
@@ -134,7 +134,10 @@ else:
     common.show_safety(brief.safety, ds, where="records up to the brief date")
 
     # Mentor, Dec 4: three talking points, and the rep can open the evidence behind them.
-    st.subheader("3 talking points")
+    n_points = len(brief.discussion_objectives[:3])
+    st.subheader(
+        f"{n_points} talking point{'s' if n_points != 1 else ''}" if n_points else "Talking points"
+    )
     if brief.discussion_objectives:
         st.markdown(
             "\n".join(

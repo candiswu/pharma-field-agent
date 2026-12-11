@@ -248,6 +248,33 @@ def report_button(item_notes: list[str], hcp_id: str, ev: list[fu.EvidenceView],
         report_form(item_notes, hcp_id, ev, case, key)
 
 
+def awaiting_details(note_id: str) -> bool:
+    """Drug safety asked the rep for details about this note and the rep hasn't sent a report since."""
+    d = safety_decisions().get(note_id)
+    if not d or d["decision"] != "asked_rep":
+        return False
+    last = max((r["sent_at"] for r in my_reports() if note_id in r["notes"]), default="")
+    return last <= d["decided_at"]
+
+
+def report_evidence(note_id: str) -> tuple[list[fu.EvidenceView], dict | None]:
+    """The words and case facts a report on one CRM note starts from: the safety check's quotes and
+    what it found documented, else the note itself (a live note logged after 8:00 isn't on Today)."""
+    from pfna.schemas import RunRecord
+
+    note = crm.get_note(note_id) or {}
+    r = crm.ai_result(note_id) or {}
+    rec = (
+        RunRecord.model_validate(r["recommendation_json"]) if r.get("recommendation_json") else None
+    )
+    safety = rec.result.safety if rec and rec.result else None
+    ev = evidence_views(safety.evidence, data()[0]) if safety and safety.evidence else []
+    if not ev and note:
+        ev = [fu.EvidenceView(note_id, note["text"][:300], "note", note["speaker_role"],
+                              datetime.fromisoformat(note["occurred_at"]))]  # fmt: skip
+    return ev, (fu.safety_case(safety) if safety else None)
+
+
 @st.dialog("Send to drug safety", width="large")
 def report_form(item_notes: list[str], hcp_id: str, ev: list[fu.EvidenceView], case: dict | None,
                 key: str) -> None:  # fmt: skip
