@@ -107,9 +107,44 @@ finding.
   H069-N03 and H073-N02 were fixed.
 - F6/F7 re-cited to S024 (FDA label, 2025-12-15, verified word for word) instead of S074 (7/2026, after the notes).
 - SPEC §8/§12 synced with A7 as revised in v1.18 (the call format may be named).
+- **Mentor gaps closed (Kira: "close all gaps ... then proceed"):** H074-H077 (gen-v7-3, 12 notes, 1 event). Group
+  presentation and practice nurse educator (H074; its two educator notes are site-level, SPEC §5); a doctor not on the
+  target list (H075, **A40 proposed**); a call saved under the wrong doctor, corrected two days later (H076/H077). Sources
+  S101-S105 registered (the researcher found no public page saying outright that reps log non-target calls: mentor
+  question in A40). data-reviewer: 8 accept, 4 edit, 0 reject; edits applied.
+- **Prepared for ctx_v3 / brand_v5 (no sign-off needed, nothing switched):**
+  - `context_data.py` takes per-set territories, market-potential index and plan-only counts
+    (`territories_by_set`, `market_potential_index_by_set`, `per_territory_by_set`), plus doctors with 0 planned calls
+    (`non_target_hcps_by_set`, A40).
+  - ctx_v1/ctx_v2 rebuild byte-identical; only the rules fingerprint line in their MANIFEST changes.
+  - Market-potential index = target-doctor count (the rule ctx_v2's 40/36/24 already follows).
+  - Plan-only targets: 3-4 per new territory, so trial cycle reach is 57-90% (median about 80%).
+  - District forecast = ctx_v2's x 1.7702 (brand_v5 / brand_v4 NBRx, the same single-factor method as ctx_v2).
+  - Access-note classification and call anchors for the new notes are in `formulary_rules.yaml` and
+    `calls_rules.yaml`, for Kira's review.
+  - brand_v5 anchors were extracted (Claude subscription) into `data/pilot/brand/brand_v5/anchors/`.
+  - A trial build of ctx_v3 + brand_v5 from the reviewed runs passes every check, including the sourced trend bands.
+  - `validate_data.py` knows R01-R09; `build_input_set.py` defines set v5.
 - **Waiting on Kira:** sign-off in `docs/worklog/gen-v7-signoff.md`.
 
-## What changes after sign-off (steps 3-5, not started)
+## Finish steps after Kira's sign-off (in order)
+1. Fill `human_decision` / `reviewed_by` / `reviewed_at` in the three gen-v7 `review_log.csv` files; add the runs to
+   `data/pilot/generated/APPROVED.md`.
+2. `python scripts/build_input_set.py --set v5`
+3. `python scripts/generate_context_data.py --set ctx_v3 --notes data/pilot/approved_v5 data/pilot/generated/smoke-1`
+4. `python scripts/generate_brand.py --set brand_v5 --stage build --notes data/pilot/approved_v5 --notes data/pilot/generated/smoke-1`
+5. Re-run step 3 (its MANIFEST reports goal vs brand_v5 NBRx).
+6. Point the apps and scripts at approved_v5 / ctx_v3 / brand_v5 (`src/pfna/followups.py`, `src/pfna/context.py`,
+   `app/command_center/cc_data.py`, `scripts/validate_data.py`, `run_insights.py`, `run_safety_screen.py`,
+   `numbers_sheet.py`, About page). Eval stays on approved_v4: `src/pfna/crm.py` SOURCE_DIR and the frozen held-out
+   score do not move.
+7. `python scripts/validate_data.py` (0 errors), `pytest -q`.
+8. Model runs on the Claude subscription (no API credits): `run_insights.py --backend claude-code`, then the safety
+   screen on the new notes; then `python scripts/numbers_sheet.py`.
+9. Tell Candis: the headline numbers change (doctors, notes, themes shown, territories).
+
+## Earlier plan (kept for the record)
+ (steps 3-5, not started)
 1. Generate with `--backend claude-code` (Claude subscription, no API credits); brand data builds automatically.
 2. Review: `data-reviewer` agent, then Kira signs off every record in `review_log.csv`.
 3. Context set `ctx_v3`: T04-T09 in `territory_rules.yaml` for ctx_v3 only (ctx_v1/ctx_v2 must rebuild

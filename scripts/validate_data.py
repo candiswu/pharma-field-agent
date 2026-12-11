@@ -28,7 +28,7 @@ from pfna_gen.checks import MEAL  # noqa: E402
 
 PERIOD = (datetime(2026, 1, 1), datetime(2026, 7, 1))
 CHANNELS = {"in_person", "phone", "virtual", "email"}
-REPS = {"R01", "R02", "R03"}
+REPS = {f"R0{i}" for i in range(1, 10)}  # R04-R09 from pilot_v7 (A39, proposed)
 PLACEHOLDER = re.compile(
     r"\{[A-Za-z_]*\}|\bTODO\b|\bTBD\b|lorem ipsum|\[(?:R|NAME|HCP)\]|XXX", re.I
 )

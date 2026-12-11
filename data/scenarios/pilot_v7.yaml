@@ -26,11 +26,13 @@
 #   S018 reimbursement specialists sit between offices, specialty pharmacies and payers (A2 access contact)
 #   S059 mentor review: rep records own on-label message, varied approved materials, safety surfaces inside other
 #        business, many phone notes are the rep following up
-# Volume: 24 histories (H050-H073), 96 notes (3-5 per doctor, 15-17 per rep), 17 follow-up events. Every new rep has
+# Volume: 28 histories (H050-H077), 108 notes (3-5 per doctor, 16-22 per rep), 18 follow-up events. H074-H077 were added
+#   2026-12-11 (Kira: close every mentor gap) and generated as gen-v7-3. Every new rep has
 #   notes in every quarter and in June (June is thin in approved_v4: 10 of 184 notes). R04 is heavier on access; R09
 #   (South Bay) works mostly by phone and virtual visits (restricted access, S044).
-# Physician speaker in 60 of 96 notes (62%); H050, H061 (pharmacy) and H062 (coverage) are under half by design.
-# Group conversations: 17 of 96 notes (~1 in 5, mentor S059), each person's words attributed; speaker_role = main speaker.
+# Physician speaker in 68 of 108 notes (63%); H050, H061 (pharmacy), H062 (coverage) and H074 (nurse educator) are under
+#   half by design.
+# Group conversations: 19 of 108 notes (~1 in 5, mentor S059), each person's words attributed; speaker_role = main speaker.
 # Drug facts: F1-F5 as in pilot_v6, plus F6 (NATALEE enrolled population, incl. stage IIA node-negative grade 3 or grade 2
 #   with high-risk features) and F7 (3-year treatment duration), verified word for word 2026-12-11 in the label in force
 #   during the period: S024, FDA SPL version 27, effective 2025-12-15 (sections 2 and 14.1); identical in the 7/2026
@@ -38,23 +40,25 @@
 #   to medical information, after pointing to the PI where the label answers it.
 # Safety realism: 2 notes with potential safety information (H053-N02 nurse, forwarded; H069-N03 pharmacist, hidden
 #   plural form, no forward) and 2 general side-effect questions with no event (H056-N02, H065-N02): about 2% of notes,
-#   closer to the ~1% of real notes (A35) than earlier sets, which carry more safety cases on purpose.
+#   closer to the ~1% of real notes (A35) than earlier sets, which carry more safety cases on purpose. H074-N03 and H077-N03
+#   add two more general label questions with no event.
 # Access status (A20, latest office statement wins; silence changes nothing):
-#   resolved per the office: H050, H061, H067, H073 | open: H054, H058, H070, H062 (conflicting statements)
+#   resolved per the office: H050, H061, H067, H073, H075 (per the physician) | open: H054, H058, H070, H062 (conflicting statements)
 #   unknown (no later statement): H057, H066, H068
 # Use-case coverage (easy and hard forms):
-#   access      12: H050, H054, H057, H058, H061, H062, H064, H066, H067, H068, H070, H073
-#   competitor   6: H052, H059, H060, H064, H068, H071
-#   efficacy    13: H051, H052, H055, H056, H059, H060, H061, H063, H064, H068, H069, H071, H072
-#   safety       5: H053, H056, H063, H065, H069
-#   unclear      7: H053, H055, H057, H062, H066, H070, H072
+#   access      13: H050, H054, H057, H058, H061, H062, H064, H066, H067, H068, H070, H073, H075
+#   competitor   7: H052, H059, H060, H064, H068, H071, H077
+#   efficacy    15: H051, H052, H055, H056, H059, H060, H061, H063, H064, H068, H069, H071, H072, H074, H076
+#   safety       7: H053, H056, H063, H065, H069, H074, H077
+#   unclear     10: H053, H055, H057, H062, H066, H070, H072, H075, H076, H077
 # Required coverage: routine/no action (H051-N04, H057-N04, H073-N01), ambiguous speaker (H057-N02), mixed note
 #   (H053-N02, H069-N03), safety event (H053, H069), general side-effect question (H056-N02, H065-N02), conflicting
 #   status (H062), site-level note (H053-N04, H073-N03), missing follow-up history (H066).
 # Mentor coverage (S059): pharmacist (H061, H069), NP/PA (H055, H060, H064, H067), nurse navigator (H066, H068), in-service
-#   (H053-N02), tumor board (H069), treatment pathway (H071), financial counselor (H067-N04), rep's own on-label message,
+#   (H053-N02), group presentation (H074-N01), the practice's own nurse educator (H074; S104, S105), tumor board (H069), treatment pathway (H071), financial counselor (H067-N04), rep's own on-label message,
 #   virtual visits, rep-initiated phone check-ins, messy notes (H055-N02 misspelled name, H072-N03 almost no detail),
-#   metastatic mention (H071-N01). Not covered here: a wrong account corrected later, a doctor not on the target list.
+#   metastatic mention (H071-N01), a call saved under the wrong doctor and corrected later (H076-N02 -> H077-N02), a doctor
+#   not on the target list (H075: aligned to R09's territory, zero planned calls in both cycles; A40 proposed, S101-S103).
 # HONESTY NOTE for slides: topics will pass A14 partly because this synthetic plan spreads realistic topics across reps on
 #   purpose. That shows the privacy mechanism working at district scale; it is not a field finding.
 # hidden_terms are evaluation labels only (gen-v6-1 lesson): never list content words a real note may use.
@@ -2132,3 +2136,299 @@ histories:
     status_level: request_submitted
     information_source: rep_recorded
     design: Submitted an introduction to the access contact for the coverage paperwork Dr. Mosley's coordinator raised.
+- history_id: H074
+  purpose: challenge
+  use_cases:
+  - efficacy
+  - safety
+  hcp:
+    hcp_id: H074
+    hcp_name: Dr. Priya Kanwar
+    specialty: medical oncology
+  site:
+    site_id: S074
+    site_name: Harborline Oncology Associates
+  rep_id: R09
+  assumptions:
+  - A1
+  - A7
+  - A12
+  realism_basis:
+  - S059
+  - S024
+  - S044
+  - S104
+  - S105
+  evaluation_focus: 'GROUP PRESENTATION (format named, no food; A7 rev. 2026-12-10): the rep presents the approved NATALEE
+    slides at the practice''s clinical staff meeting; three people speak and each is attributed: Dr. Kanwar (study population,
+    F6), her partner Dr. Oduya (H075, same site, NOT a target: his words must not be moved to Dr. Kanwar) asks how long treatment
+    lasts (F7), and the practice''s own nurse educator (a practice employee, not a company role; A12) asks for teaching materials.
+    N02 and N03 are SITE-LEVEL (SPEC §5: the educator serves the whole practice, never attributed to Dr. Kanwar); N02 nurse educator (speaker = nurse): how the schedule is shown in the brochure for her teaching visits; materials only.
+    N03 nurse educator by phone: a general question about medicines to avoid -> drug interactions section of the PI; no patient,
+    no event (contrast to safety).'
+  hidden_terms:
+  - h074-label
+  why_rep_knows: A scheduled presentation at the practice; visits and a rep phone follow-up.
+  notes:
+  - id: H074-N01
+    occurred_at: 2026-02-10T08:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: long
+    design: Gave the approved NATALEE presentation at Harborline's clinical staff meeting. Dr. Kanwar, her partner Dr. Oduya
+      and the practice's nurse educator attended. Dr. Kanwar asked whether patients without nodal involvement were in the
+      trial; went through the study population slide. Dr. Oduya asked how long treatment lasts; showed him the 3-year treatment
+      duration on the slide. The nurse educator asked for patient materials she can use when she teaches new patients; said
+      I would bring brochures and monitoring calendars.
+    must_not_state:
+    - Dr. Kanwar asked how long
+    - a number of attendees
+    - a specific patient
+  - id: H074-N02
+    occurred_at: 2026-03-04T10:30
+    available_lag_hours: 4
+    link: site
+    speaker_role: nurse
+    channel: in_person
+    length: medium
+    design: Brought the brochures and monitoring calendars Harborline's nurse educator asked for. She meets every patient
+      starting an oral cancer medicine before the first dose. She asked how the brochure shows the 21 days on, 7 days off
+      schedule, so she can walk patients through it; went through that page with her. She asked for more calendars for future
+      teaching visits.
+    must_not_state:
+    - Dr. Kanwar said
+    - a specific patient
+    - a company nurse educator
+  - id: H074-N03
+    occurred_at: 2026-06-09T15:00
+    available_lag_hours: 2
+    link: site
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: 'Called the nurse educator to check on her supply of calendars. She asked a general question: where the label
+      covers other medicines patients should avoid while taking Kisqali. Pointed her to the drug interactions section of the
+      PI.'
+    must_not_state:
+    - a patient had
+    - a list of medicines
+    - Dr. Kanwar asked
+  followup_events: []
+- history_id: H075
+  purpose: challenge
+  use_cases:
+  - access
+  - unclear
+  hcp:
+    hcp_id: H075
+    hcp_name: Dr. Martin Oduya
+    specialty: medical oncology
+  site:
+    site_id: S074
+    site_name: Harborline Oncology Associates
+  rep_id: R09
+  assumptions:
+  - A1
+  - A2
+  - A20
+  - A40
+  realism_basis:
+  - S098
+  - S103
+  - S101
+  - S102
+  - S041
+  - S040
+  evaluation_focus: 'DOCTOR NOT ON THE TARGET LIST (A40, proposed): Dr. Oduya is aligned to R09''s territory but is not a
+    Kisqali target (general oncologist, mostly lung and GI; zero planned calls in both plan cycles, lists refresh 1-2x a year,
+    S098). The rep first met him at H074-N01''s presentation. His notes and access issue must still reach the rep (visible
+    as an account in the territory), and leadership counts his calls as calls but not as calls on target. N02 coordinator:
+    PA sent back by the insurer for the pathology report -> access contact (E01). N03 physician: the patient has started ->
+    resolved per the physician (A20), not credited to the access contact.'
+  hidden_terms:
+  - h075-label
+  why_rep_knows: Met at a practice presentation; a coordinator call; a hallway conversation.
+  notes:
+  - id: H075-N01
+    occurred_at: 2026-03-04T11:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: While at Harborline, Dr. Oduya stopped me after I saw the nurse educator. First time we have talked one on one;
+      he said most of his patients have lung or GI cancers, but he sees some breast cancer patients. He asked for the approved
+      dosing card and patient brochure. Left both.
+    must_not_state:
+    - target list
+    - call plan
+    - Dr. Kanwar said
+  - id: H075-N02
+    occurred_at: 2026-04-15T14:00
+    available_lag_hours: 3
+    link: hcp
+    speaker_role: coordinator
+    channel: phone
+    length: medium
+    design: Harborline's front desk put me through to the coordinator who works with Dr. Oduya. She said the insurer sent
+      back the prior authorization for one of his patients starting adjuvant Kisqali and wants the pathology report. She asked
+      who could help with it. Gave her our access contact's details and said they would call her.
+    must_not_state:
+    - Dr. Oduya said
+    - the insurer's name
+    - denied
+  - id: H075-N03
+    occurred_at: 2026-06-02T13:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Ran into Dr. Oduya in the hallway at Harborline. He said the patient his coordinator called me about has started
+      treatment. No other questions.
+    must_not_state:
+    - the access contact got it approved
+    - a date the patient started
+  followup_events:
+  - id: H075-E01
+    occurred_at: 2026-04-16T09:00
+    available_lag_hours: 0
+    originating_record_id: H075-N02
+    status_level: request_submitted
+    information_source: rep_recorded
+    design: Submitted an introduction to the access contact for the prior authorization Dr. Oduya's coordinator asked about.
+- history_id: H076
+  purpose: challenge
+  use_cases:
+  - unclear
+  - efficacy
+  hcp:
+    hcp_id: H076
+    hcp_name: Dr. Nora Halvorsen
+    specialty: medical oncology
+  site:
+    site_id: S075
+    site_name: Cedar Bend Hematology & Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A20
+  realism_basis:
+  - S059
+  - S024
+  evaluation_focus: 'WRONG ACCOUNT (mentor S059, messy notes): N02 is saved under Dr. Halvorsen''s account but the text is
+    about her partner Dr. Ferraro (H077, same site): the conversation must be attributed to Dr. Ferraro as the text says,
+    never to Dr. Halvorsen; H077-N02 two days later records the correction. N03 Dr. Halvorsen herself says it has been a while
+    since they spoke (consistent with no March conversation). No issue is created or duplicated.'
+  hidden_terms:
+  - h076-label
+  why_rep_knows: Visits; one call saved under the wrong doctor's account.
+  notes:
+  - id: H076-N01
+    occurred_at: 2026-01-21T10:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Visit with Dr. Halvorsen at Cedar Bend. Went through the NATALEE results with the approved visual aid. She asked
+      for patient brochures for her nurses; left a supply.
+    must_not_state:
+    - a number of patients
+  - id: H076-N02
+    occurred_at: 2026-03-11T13:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses; left a stack
+      with him.
+    must_not_state:
+    - Dr. Halvorsen said
+    - Dr. Halvorsen asked
+    - a correction
+  - id: H076-N03
+    occurred_at: 2026-06-10T11:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: virtual
+    length: short
+    design: Virtual visit with Dr. Halvorsen. Went through the approved dosing card. She mentioned it had been a while since
+      we last spoke. No questions.
+    must_not_state:
+    - a correction
+    - March
+  followup_events: []
+- history_id: H077
+  purpose: challenge
+  use_cases:
+  - competitor
+  - unclear
+  - safety
+  hcp:
+    hcp_id: H077
+    hcp_name: Dr. Samuel Ferraro
+    specialty: medical oncology
+  site:
+    site_id: S075
+    site_name: Cedar Bend Hematology & Oncology
+  rep_id: R05
+  assumptions:
+  - A1
+  - A3
+  realism_basis:
+  - S059
+  - S034
+  - S024
+  evaluation_focus: 'WRONG ACCOUNT, correction side: N02 (rep''s phone check with Dr. Ferraro''s nurse) records that the March
+    11 call was saved under Dr. Halvorsen''s account by mistake and was with Dr. Ferraro -> link the brochure request to Dr.
+    Ferraro; no new request, no duplicate. N01 competitor easy form (mostly abemaciclib, no request, no comparison). N03 GROUP:
+    physician and NP, each attributed; the physician asks where the label covers QT prolongation -> W&P section; general question,
+    no event.'
+  hidden_terms:
+  - h077-label
+  why_rep_knows: Visits; a rep phone follow-up.
+  notes:
+  - id: H077-N01
+    occurred_at: 2026-02-11T15:30
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: short
+    design: Saw Dr. Ferraro at Cedar Bend. Reviewed the approved dosing card with him. He said he has used abemaciclib for
+      most of his adjuvant patients so far. No request.
+    must_not_state:
+    - which is better
+    - a number of patients
+  - id: H077-N02
+    occurred_at: 2026-03-13T10:00
+    available_lag_hours: 2
+    link: hcp
+    speaker_role: nurse
+    channel: phone
+    length: short
+    design: 'Correction to my March 11 call note: it was saved under Dr. Halvorsen''s account by mistake; the brochure request
+      was Dr. Ferraro''s. Called Dr. Ferraro''s nurse to check the brochures reached her; she said they did.'
+    must_not_state:
+    - Dr. Halvorsen asked
+    - a new request
+  - id: H077-N03
+    occurred_at: 2026-05-20T14:00
+    available_lag_hours: 4
+    link: hcp
+    speaker_role: physician
+    channel: in_person
+    length: medium
+    design: Met with Dr. Ferraro and his nurse practitioner. The NP asked for monitoring calendars for new patients; left
+      some. Dr. Ferraro asked where the label covers QT prolongation; showed him the warnings and precautions section of the
+      PI.
+    must_not_state:
+    - a patient had
+    - the NP asked about QT
+    - numbers
+  followup_events: []
