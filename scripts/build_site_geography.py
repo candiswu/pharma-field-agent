@@ -37,7 +37,7 @@ SOURCE = "US Census Bureau TIGERweb (internal point), retrieved 2026-12-11"
 # (place, lat, lon, weight): the weight is how many practices a place gets per round, so the dense
 # places hold most practices, as cancer care concentrates there. Internal points from TIGERweb,
 # Places_CouSub_ConCity_SubMCD current layers (4 Incorporated Places, 5 Census Designated Places,
-# 1 County Subdivisions), state 36, retrieved 2026-12-11.
+# 1 County Subdivisions), state 36, retrieved 2026-12-11. Source register S107, S124, S125.
 CITIES = {
     "T01": [  # North: Westchester
         ("White Plains", 41.0238004, -73.7510485, 3),
