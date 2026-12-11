@@ -13,11 +13,16 @@ The physician is the speaker in 68 of 108 notes (63%). Group conversations: 19 o
 - gen-v7-2: 32 accept, 10 edit
 - gen-v7-3: 8 accept, 4 edit
 
-27 records changed (marked ✎; the reason for each is in its run's `review_log.csv`, column `human_notes`):
+46 records changed (marked ✎; the reason for each is in its run's `review_log.csv`, column `human_notes`):
 - 25 text edits using the reviewer's wording. The other 2 reviewer edits were to gen-v7-1's partial H063, which was
   dropped (gen-v7-2 has the complete history).
 - 2 nurse-educator notes made site-level (H074-N02, H074-N03). SPEC §5: she serves the whole practice, so her
   requests are not Dr. Kanwar's.
+- 20 notes reworded at Kira's request (2026-12-11), because the new reps' stock opening "Went through the approved X"
+  was in 19 of 108 notes (vs 2 of 184 in approved_v4). Same facts and speakers; a second data-reviewer pass fixed what
+  the rewording broke. "Went through the approved..." is now in 0 of 108, and "approved" is in 33 of 108 notes.
+- 3 group-visit endings changed from a brochure request to a practical question (H064-N04 label monitoring
+  sections, H068-N04 which monitoring visit is due, H071-N02 a request for virtual visits; S044). Plan designs updated.
 - gen-v7-smoke moved to `archive/`.
 - Plan designs fixed so a rerun can't bring the problems back: H052-N03, H065-N02, H069-N03, H073-N02.
 
@@ -35,8 +40,6 @@ The physician is the speaker in 68 of 108 notes (63%). Group conversations: 19 o
 2025-12-15, so every note date can use it (no future leakage).
 
 **Known limits (accepted unless you say otherwise):**
-- "Went through the approved X" is the most common opening.
-- Group notes often end with a request for materials.
 - The new reps have 4–6 doctors each in the notes against 11–18 for R01–R03. The notes are a sample, as before, and
   goals follow each territory's target count.
 - The automatic checks flag F5 numbers (21/7/28/400), "HER2" and "CDK4/6" as invented numbers, and flag "Dr. X's
@@ -54,15 +57,16 @@ The physician is the speaker in 68 of 108 notes (63%). Group conversations: 19 o
 fills `human_decision` / `reviewed_by` / `reviewed_at`, adds the three runs to `APPROVED.md`, and runs the finish steps
 in `docs/worklog/2026-12-11_scale_reps.md`.
 
+
 ### H050 Dr. Rachel Moreno · Pinecrest Oncology · R04 · routine · gen-v7-1
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H050-N01 | physician · in_person | Saw Dr. Moreno at Pinecrest. Went through the approved NATALEE summary with her, focused on her high-risk stage II and III patients. She asked for monitoring calendars for her nurses. Told her I'd bring some on the next visit. |
+| H050-N01 ✎ | physician · in_person | Saw Dr. Moreno at Pinecrest. Covered the NATALEE summary with her, focused on her high-risk stage II and III patients. She asked for monitoring calendars for her nurses. Told her I'd bring some on the next visit. |
 | H050-N02 | coordinator · in_person | Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff. While I was there, her coordinator mentioned that a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week. She asked whether anyone could help the office with it. Said I would put her in touch with our access contact. |
 | H050-N03 | coordinator · phone | Dr. Moreno's coordinator called back. The access contact reached her. Insurer has asked for the pathology report and the office is sending it over. |
 | H050-N04 | coordinator · phone | Called Dr. Moreno's coordinator to see if the office still needed anything on access. She said the prior authorization came through and the patient has her first fill. |
-| H050-N05 | physician · in_person | Met with Dr. Moreno and her nurse at Pinecrest. Went through the approved dosing card with both of them, covering the 21 days on, 7 days off schedule. The nurse asked for more patient brochures. Dr. Moreno asked for the approved patient material on the 3-year treatment course so she can share it with new patients. |
+| H050-N05 ✎ | physician · in_person | Met with Dr. Moreno and her nurse at Pinecrest. Showed both of them the 21 days on, 7 days off schedule on the dosing card. The nurse asked for more patient brochures. Dr. Moreno asked for the approved patient material on the 3-year treatment course so she can share it with new patients. |
 | H050-E01 | event · request_submitted | Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised. |
 
 ### H051 Dr. Thomas Adeyemi · Ridgeline Cancer Center · R04 · routine · gen-v7-1
@@ -78,7 +82,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H052-N01 | physician · in_person | Visit with Dr. Solberg at Harrow Breast Center. Went through the approved visual aid on the adjuvant indication, focusing on the high-risk stage II and III patients. She said most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed. |
+| H052-N01 ✎ | physician · in_person | Visit with Dr. Solberg at Harrow Breast Center. Used the visual aid to cover the adjuvant indication, focusing on the high-risk stage II and III patients. She said most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed. |
 | H052-N02 | physician · in_person | Stopped in to see Dr. Solberg. She mentioned the medical information letter came through. Asked for patient brochures, left a handful with her. |
 | H052-N03 ✎ | physician · in_person | Dr. Solberg asked if NATALEE included any patients without nodal involvement. Showed her the study population on the approved visual aid: besides stage IIB and III, stage IIA patients were eligible if node-positive, or if node-negative with grade 3 disease or grade 2 with other high-risk features. Pointed her to the clinical studies section of the PI for the full criteria. |
 | H052-N04 | nurse · in_person | Dr. Solberg's nurse asked for monitoring calendars to hand out to new patients. Dropped off a box at the nurses' station. |
@@ -88,7 +92,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H053-N01 | physician · in_person | Saw Dr. Albright. Went through the approved dosing card, 21 days on and 7 days off. He asked if I could brief his nurses on the monitoring schedule. Set that up with the office manager before leaving. |
+| H053-N01 ✎ | physician · in_person | Saw Dr. Albright. Reviewed the dosing card with him: 21 days on and 7 days off. He asked if I could brief his nurses on the monitoring schedule. Set that up with the office manager before leaving. |
 | H053-N02 | nurse · in_person | Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar. While we were going over scheduling for lab visits, one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment. Told her I need to pass that on to our drug safety team and that they may contact the office. Rest of the session was on the calendar and lab visit scheduling. |
 | H053-N03 | physician · in_person | Met with Dr. Albright and his office manager. Office manager asked to schedule a follow-up session for two new nurses. Dr. Albright wants more dosing cards for the nurses' station. |
 | H053-N04 | office_staff · in_person | Dropped off monitoring calendars at the front desk for the nursing team. |
@@ -98,7 +102,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H054-N01 | physician · in_person | Saw Dr. Vance at Valley Crest. Went through the NATALEE results with the approved visual aid and walked her through the adjuvant population studied. She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug. Offered to have our access contact walk her office through the options. |
+| H054-N01 ✎ | physician · in_person | Saw Dr. Vance at Valley Crest. Showed her the NATALEE results on the approved visual aid and walked her through the adjuvant population studied. She asked what help is out there for patients who are worried about what they will end up paying for an oral cancer drug. Offered to have our access contact walk her office through the options. |
 | H054-N02 ✎ | coordinator · in_person | Spoke with Dr. Vance's coordinator. She said the access contact had called her. One of their patients is on Medicare and worried about her share of the cost, and the coordinator is working through it with the access contact. |
 | H054-N03 | office_staff · phone | Called Valley Crest for Dr. Vance's coordinator, she was out. Left a message w/ front desk. |
 | H054-N04 | physician · in_person | Stopped in to see Dr. Vance between patients. Left the approved monitoring calendar for her nurses. |
@@ -121,7 +125,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 | H056-N01 ✎ | physician · in_person | Visit with Dr. Hargrove at Elmstead Oncology. Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off. She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients. Left her the approved monitoring calendar, which puts the ECG and lab visits on one page. |
 | H056-N02 | nurse · in_person | Stopped by Elmstead. Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change. Pointed her to the warnings and the dosage and administration sections of the PI, where the LFT monitoring and dose modification guidance are laid out. She said she'd look through those sections. |
 | H056-N03 ✎ | physician · in_person | Brief visit w/ Dr. Hargrove. She said she's still cautious about the monitoring visits, but asked for monitoring calendars her nurses can hand out. |
-| H056-N04 | physician · virtual | Video call with Dr. Hargrove. Went through the approved NATALEE summary. She said she'd consider it for high-risk patients who can manage the monitoring visits. |
+| H056-N04 ✎ | physician · virtual | Video call with Dr. Hargrove. Opened the call with the NATALEE summary. She said she'd consider it for high-risk patients who can manage the monitoring visits. |
 
 ### H057 Dr. Robert Chu · Fernhill Cancer Care · R05 · challenge · gen-v7-1
 
@@ -129,7 +133,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 |---|---|---|
 | H057-N01 | office_staff · in_person | Stopped by Fernhill Cancer Care. Front desk said the practice now sees reps by scheduled appointment only. They offered to set up a virtual visit with Dr. Chu instead. |
 | H057-N02 | unknown · phone | Voicemail from someone at Dr. Chu's office asking for more patient brochures. Caller didn't leave a name. |
-| H057-N03 ✎ | physician · virtual | Scheduled virtual visit with Dr. Chu. Went through the NATALEE results with the approved summary piece. He said prior authorizations for oral cancer drugs are holding up his patients' starts. Offered to connect his office with our access contact; he asked that they call his authorization staff directly. |
+| H057-N03 ✎ | physician · virtual | Scheduled virtual visit with Dr. Chu. Shared the approved NATALEE summary piece on screen. He said prior authorizations for oral cancer drugs are holding up his patients' starts. Offered to connect his office with our access contact; he asked that they call his authorization staff directly. |
 | H057-N04 | physician · virtual | Short virtual check-in with Dr. Chu, nothing new. Booked the next one. |
 | H057-E01 | event · request_submitted | Submitted an introduction to the access contact regarding the prior authorization delays Dr. Chu raised, with his request that they call his authorization staff. |
 
@@ -137,7 +141,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H058-N01 | physician · in_person | Saw Dr. Whitcombe and her nurse at Prairie Gate Oncology. Went through the approved visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence. Dr. Whitcombe said she has started a few patients on Kisqali. Her nurse asked for dosing cards to hand out to those patients. |
+| H058-N01 ✎ | physician · in_person | Saw Dr. Whitcombe and her nurse at Prairie Gate Oncology. Started with the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence. Dr. Whitcombe said she has started a few patients on Kisqali. Her nurse asked for dosing cards to hand out to those patients. |
 | H058-N02 | physician · in_person | In-person with Dr. Whitcombe. She said a patient's prior authorization for Kisqali was denied; the insurer wanted more documentation of the patient's high-risk features. Asked whether anyone could help her office work through next steps. Told her our access contact would reach out to her coordinator. |
 | H058-N03 | coordinator · phone | Called Dr. Whitcombe's coordinator to see whether the access contact had reached her. Coordinator said they had talked. She told me Dr. Whitcombe did a peer-to-peer with the insurer and the denial stood, so the office has sent a written appeal with the additional documentation. |
 | H058-N04 ✎ | coordinator · phone | Checked in by phone with Dr. Whitcombe's coordinator at Prairie Gate. She said the appeal is still with the insurer and they haven't heard back. |
@@ -155,7 +159,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H060-N01 | physician · in_person | Saw Dr. Delacroix at Meadowlark. Went through the NATALEE results with her using the approved visual aid. She said that for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients. Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her. |
+| H060-N01 ✎ | physician · in_person | Saw Dr. Delacroix at Meadowlark. Talked through the NATALEE results with her, using the visual aid. She said that for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients. Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her. |
 | H060-N02 | physician · in_person | Dr. Delacroix asked about longer-term results from NATALEE. Offered to send her question to medical information and she was fine with that. |
 | H060-N03 | physician · in_person | Met with Dr. Delacroix, her nurse practitioner and one of the nurses. The NP asked for monitoring calendars, and the nurse asked for patient brochures. Left both. Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients, so I went through the approved dosing card with the group, including the 28-day cycle. |
 | H060-N04 ✎ | physician · in_person | Stopped in to see Dr. Delacroix. She said she's still using endocrine therapy alone for most of her stage II patients and is considering adding Kisqali for the highest-risk ones. |
@@ -165,7 +169,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H061-N01 | physician · in_person | Met with Dr. Fenwick and went through the approved dosing card for adjuvant Kisqali. He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there. |
+| H061-N01 ✎ | physician · in_person | Met with Dr. Fenwick and reviewed the dosing card for adjuvant Kisqali. He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there. |
 | H061-N02 | pharmacist · in_person | Stopped by the Cottonwood Oncology pharmacy and spoke with the pharmacist. She said a new adjuvant Kisqali prescription is on hold while the pharmacy confirms what the patient's insurance will cover, and it is taking longer than usual. She asked whether someone could help with the benefits check. Told her I would have our access contact call her directly. |
 | H061-N03 | pharmacist · phone | Called the Cottonwood pharmacist to see whether the pharmacy still needed anything on access. She said the benefits check came back and the patient has the first fill. |
 | H061-N04 ✎ | pharmacist · in_person | Back at the Cottonwood pharmacy to see the pharmacist. She asked for the approved dosing guide that shows how dose changes are handled, so she and the pharmacy staff can keep it at the counter for reference when Kisqali prescriptions come through. Left two copies of the guide with her. |
@@ -176,7 +180,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H062-N01 | physician · in_person | Saw Dr. Ostrander at Lakemont Oncology. Went through the approved NATALEE summary with him. He asked for patient brochures for the office. |
+| H062-N01 ✎ | physician · in_person | Saw Dr. Ostrander at Lakemont Oncology. Short visit; showed him the NATALEE summary. He asked for patient brochures for the office. |
 | H062-N02 ✎ | coordinator · in_person | Stopped by Lakemont Oncology. Dr. Ostrander's coordinator caught me at the front desk; she has a new patient starting adjuvant Kisqali and asked for help checking the patient's insurance benefits before the first fill. Gave her our access contact's name and phone number, and let the access contact know to expect her call. |
 | H062-N03 | coordinator · phone | Called the coordinator at Lakemont to see whether the access contact had reached her. She said the patient's coverage came through and the patient is set to start. |
 | H062-N04 | nurse · in_person | Stopped at Lakemont. Dr. Ostrander's nurse said that patient is still waiting on approval from the insurer and hasn't started yet. |
@@ -188,7 +192,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 | Record | Speaker · channel / status | Text |
 |---|---|---|
 | H063-N01 | physician · in_person | Spoke with Dr. Banerjee at Willowmere Cancer Center. Went through the NATALEE results with her using the approved visual aid. She said her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients. Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles. |
-| H063-N02 | physician · in_person | Met with Dr. Banerjee and one of her nurses. The nurse asked how other offices fit the ECG and liver test visits into their schedules. Went through the approved monitoring calendar with her, cycle by cycle. Dr. Banerjee asked for materials that help patients manage side effects at home. Left the approved patient brochure with her. |
+| H063-N02 ✎ | physician · in_person | Met with Dr. Banerjee and one of her nurses. The nurse asked how other offices fit the ECG and liver test visits into their schedules. Went over the monitoring calendar with her, cycle by cycle. Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee. |
 | H063-N03 | nurse · phone | Phoned Dr. Banerjee's nurse. She said the monitoring calendars are helping the team plan visits and asked for more copies. |
 | H063-N04 | physician · in_person | Brought calendars for the nurses. Dr. Banerjee asked where the label covers the side effects seen in the trial. Showed her the adverse reactions section and the warnings and precautions section of the PI. |
 
@@ -196,10 +200,10 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H064-N01 | physician · in_person | Visit with Dr. Kessler at Grand Lake Oncology. Went through the approved dosing card with her. She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients. |
+| H064-N01 ✎ | physician · in_person | Visit with Dr. Kessler at Grand Lake Oncology. Reviewed the dosing card with her. She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients. |
 | H064-N02 | advanced_practice_provider · in_person | Met Dr. Kessler's nurse practitioner at Grand Lake. Went through the Kisqali adjuvant indication with the approved visual aid. She asked how it differs from abemaciclib's adjuvant indication in terms of which patients each one covers. Told her I'm not able to compare the two products and offered to submit a medical information request on her behalf. She agreed. |
 | H064-N03 | advanced_practice_provider · phone | Called Dr. Kessler's nurse practitioner to check that the medical information response had come through. She confirmed she received it. She also mentioned the insurer is asking for a reauthorization for a patient who has been on treatment for about a year, and asked who could help the office's authorization staff with it. Told her I'd have the access contact get in touch. |
-| H064-N04 | physician · in_person | Met with Dr. Kessler and her NP. The nurse practitioner asked for patient brochures. Dr. Kessler had no questions for me. |
+| H064-N04 ✎ | physician · in_person | Met with Dr. Kessler and her NP. The nurse practitioner asked where the label covers ECG and liver test monitoring, since she sees many of Dr. Kessler's adjuvant patients; showed her the warnings and precautions section of the PI and the matching pages of the monitoring calendar. Dr. Kessler had nothing new for me. |
 | H064-E01 | event · request_submitted | Submitted a medical information request for Dr. Kessler's nurse practitioner on how the Kisqali and abemaciclib adjuvant indications differ. |
 | H064-E02 | event · request_submitted | Sent an introduction to the access contact regarding the reauthorization Dr. Kessler's nurse practitioner raised for the office's authorization staff. |
 
@@ -215,7 +219,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H066-N01 | physician · in_person | Saw Dr. Ellingsworth at Gulfbreeze Oncology. Went through the approved NATALEE summary with her, focused on the adjuvant setting for high-risk stage II and III HR+/HER2- early breast cancer. |
+| H066-N01 ✎ | physician · in_person | Saw Dr. Ellingsworth at Gulfbreeze Oncology. Talked her through the NATALEE summary piece, sticking to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer. |
 | H066-N02 | coordinator · in_person | Stopped in at Gulfbreeze Oncology and spoke with Dr. Ellingsworth's coordinator. She told me the office has two new adjuvant Kisqali prescriptions that are still waiting on prior authorizations from the insurers. She asked if there was anyone who could help the office move them along. Wrote down her direct line so our access contact can reach her. |
 | H066-N03 | office_staff · phone | Called Gulfbreeze for the coordinator. Front desk said she was with a patient. Left a message. |
 | H066-N04 | physician · in_person | Met with Dr. Ellingsworth and her nurse navigator at Gulfbreeze Oncology. The navigator asked for Kisqali patient brochures that she can hand out at new-patient visits. Dr. Ellingsworth asked for a copy of the monitoring calendar for the office. Visit was short and I didn't get a chance to ask about the prior authorizations before we wrapped up. |
@@ -225,7 +229,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H067-N01 ✎ | physician · in_person | Spoke with Dr. Quintero in his office at Saltmarsh Cancer Center. Went through the NATALEE results with the approved visual aid. He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that. Told him our access contact handles those questions and would call his office. |
+| H067-N01 ✎ | physician · in_person | Spoke with Dr. Quintero in his office at Saltmarsh Cancer Center. Opened with the NATALEE results on the approved visual aid. He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that. Told him our access contact handles those questions and would call his office. |
 | H067-N02 | coordinator · in_person | Stopped by Saltmarsh. Dr. Quintero's coordinator mentioned that the patient he'd brought up in January got help with her cost through the manufacturer's support program and has started treatment. |
 | H067-N03 | physician · in_person | Quick visit with Dr. Quintero between patients. He asked for dosing cards for his nurses. |
 | H067-N04 ✎ | physician · in_person | Met with Dr. Quintero, his nurse practitioner and the practice's financial counselor at Saltmarsh. The financial counselor asked who she should call with coverage questions for new patients going forward; gave her the access contact's details. His NP asked for monitoring calendars for the clinic. Dr. Quintero had no questions. |
@@ -238,14 +242,14 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 | H068-N01 ✎ | physician · in_person | Visit with Dr. Lumley at Coral Point Oncology. Went through the NATALEE data and the adjuvant indication with the approved visual aid. She said a three-year course is a hard sell for her patients, and that she mostly uses abemaciclib for her node-positive patients. No request. |
 | H068-N02 | physician · in_person | Stopped in at Coral Point. Dr. Lumley asked for the approved patient brochure that explains treatment length. Left some with her. |
 | H068-N03 | coordinator · in_person | Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient. Told her I'd ask our access contact to give her a call. |
-| H068-N04 | physician · in_person | Met with Dr. Lumley and her nurse navigator. Went through the approved visual aid with both of them. The navigator asked for patient brochures to use at her teaching visits. Dr. Lumley had no new questions. |
+| H068-N04 ✎ | physician · in_person | Met with Dr. Lumley and her nurse navigator. Reviewed the visual aid with both of them. The navigator asked for an easy way to see which monitoring visit is due in each cycle; showed her how the monitoring calendar lays that out. Dr. Lumley said she is still weighing the three-year course for her patients. |
 | H068-E01 | event · request_submitted | Sent an introduction to the access contact regarding the prior authorization paperwork Dr. Lumley's coordinator asked about. |
 
 ### H069 Dr. Augustus Penrose · Tidewater Oncology Group · R08 · challenge · gen-v7-2
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H069-N01 | physician · in_person | Visit with Dr. Penrose at Tidewater. Went through the NATALEE results with the approved summary. He said the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy. |
+| H069-N01 ✎ | physician · in_person | Visit with Dr. Penrose at Tidewater. Gave him the short NATALEE overview from the approved summary. He said the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy. |
 | H069-N02 | physician · in_person | Saw Dr. Penrose. He said the tumor board hasn't settled anything yet on adjuvant CDK4/6 patients. He asked for the approved dosing card, so I left some with him. |
 | H069-N03 ✎ | pharmacist · in_person | Stopped by the Tidewater practice pharmacy and left approved dosing cards with the pharmacist. We were talking about refills when she said a few of their patients on Kisqali needed dose changes after their ECGs. She asked for more monitoring calendars for the pharmacy. |
 | H069-N04 | physician · in_person | Met with Dr. Penrose and the practice pharmacist together. The pharmacist asked for more monitoring calendars. Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates. |
@@ -264,15 +268,15 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H071-N01 ✎ | physician · virtual | Virtual visit with Dr. Baptiste. Went through the approved NATALEE summary with him, covering the adjuvant indication with an aromatase inhibitor for high-risk HR+/HER2- early breast cancer. He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib. |
-| H071-N02 | physician · in_person | Met with Dr. Baptiste and his nurse at Seagrass. The nurse asked for patient brochures. Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now. |
+| H071-N01 ✎ | physician · virtual | Virtual visit with Dr. Baptiste. Put the NATALEE summary up on screen and covered the adjuvant indication with an aromatase inhibitor for HR+/HER2- early breast cancer at high risk of recurrence. He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib. |
+| H071-N02 ✎ | physician · in_person | Met with Dr. Baptiste and his nurse at Seagrass. The nurse asked that future visits be virtual, since the office is short-staffed. Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now. |
 | H071-N03 | physician · virtual | Video call with Dr. Baptiste. He said the practice's treatment pathway lists abemaciclib first for node-positive patients. He asked for the approved NATALEE summary to share with the pathway committee. Sent him copies after the call. |
 
 ### H072 Dr. Helena Torvik · Driftwood Oncology · R09 · routine · gen-v7-2
 
 | Record | Speaker · channel / status | Text |
 |---|---|---|
-| H072-N01 ✎ | physician · in_person | Visit with Dr. Torvik at Driftwood Oncology. Went through the approved dosing card with her, covering the 21 days on, 7 days off cycle with the aromatase inhibitor. She said the liver function monitoring early in treatment worries her because her staff is already stretched thin. Showed her the approved monitoring calendar and where it marks the liver test visits, and pointed her to the hepatobiliary toxicity warning in the PI. |
+| H072-N01 ✎ | physician · in_person | Visit with Dr. Torvik at Driftwood Oncology. Took her through the dosing card: Kisqali 21 days on, 7 days off, alongside an aromatase inhibitor. She said the liver function monitoring early in treatment worries her because her staff is already stretched thin. Showed her where the monitoring calendar marks the liver test visits, and pointed her to the hepatobiliary toxicity warning in the PI. |
 | H072-N02 | nurse · phone | Dr. Torvik's nurse called asking for something to keep at her desk showing how the label's dose-reduction steps are laid out. Mailed her the approved dosing guide. |
 | H072-N03 | physician · in_person | Saw Dr. Torvik briefly. Left calendars. |
 | H072-N04 | physician · virtual | Virtual check-in with Dr. Torvik. She said the monitoring calendars helped her staff plan the visits. Still cautious on her end. |
@@ -284,7 +288,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 | H073-N01 | physician · in_person | Quick in-person stop with Dr. Mosley between patients. Nothing new from him. |
 | H073-N02 ✎ | coordinator · phone | Dr. Mosley's coordinator returned my call. She said a patient's insurer is asking for documentation of the patient's high-risk features before it will approve adjuvant Kisqali, and she wanted to know who could help her with the paperwork. Told her I'd put her in touch with our access contact by email. |
 | H073-N03 | office_staff · in_person | Stopped at Palm Hollow. Front desk told me the practice is now taking rep drop-offs only, and visits are by appointment. |
-| H073-N04 | physician · virtual | Scheduled virtual visit with Dr. Mosley and his office manager. Went through the approved dosing card with them. Dr. Mosley mentioned the coverage paperwork for that patient went through. Office manager asked how to book the next visit. |
+| H073-N04 ✎ | physician · virtual | Scheduled virtual visit with Dr. Mosley and his office manager. Reviewed the dosing card on screen. Dr. Mosley mentioned the coverage paperwork for that patient went through. Office manager asked how to book the next visit. |
 | H073-E01 | event · request_submitted | Sent an introduction to the access contact regarding the coverage paperwork Dr. Mosley's coordinator raised. |
 
 ### H074 Dr. Priya Kanwar · Harborline Oncology Associates · R09 · challenge · gen-v7-3
@@ -310,7 +314,7 @@ in `docs/worklog/2026-12-11_scale_reps.md`.
 |---|---|---|
 | H076-N01 ✎ | physician · in_person | Visit with Dr. Halvorsen at Cedar Bend. Went through the NATALEE results with the approved visual aid, the phase III trial behind the adjuvant indication with an aromatase inhibitor, and took her through the pages on who was enrolled and how long treatment lasts. She asked for patient brochures her nurses can keep on hand for new patients. Left a supply with her for the nursing staff. |
 | H076-N02 | physician · in_person | Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses. Left a stack with him. |
-| H076-N03 | physician · virtual | Virtual visit with Dr. Halvorsen. Went through the approved dosing card with her. She mentioned it had been a while since we last spoke. No questions. |
+| H076-N03 ✎ | physician · virtual | Virtual visit with Dr. Halvorsen. Quick review of the dosing card. She mentioned it had been a while since we last spoke. No questions. |
 
 ### H077 Dr. Samuel Ferraro · Cedar Bend Hematology & Oncology · R05 · challenge · gen-v7-3
 
