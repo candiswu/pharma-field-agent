@@ -1,0 +1,44 @@
+{
+  "case_id": "H045-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "site_id": "S045",
+  "decision_at": "2026-02-03T14:00",
+  "trigger_note_id": "H045-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_access_support",
+      "acceptable_handled_by": [
+        "access_reimbursement"
+      ],
+      "notes": "Put the office in touch with the access contact about the specialty pharmacy delay."
+    }
+  ],
+  "must_include_action_types": [
+    "request_access_support"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H045-N01",
+      "key_phrase": "sitting at the specialty pharmacy for over a week"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the rep calls the specialty pharmacy about the patient",
+    "coverage was denied",
+    "the cause of the delay",
+    "the request was already submitted (H045-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Specialty pharmacy hold -> access contact."
+}

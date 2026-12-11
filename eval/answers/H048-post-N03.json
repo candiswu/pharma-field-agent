@@ -1,0 +1,43 @@
+{
+  "case_id": "H048-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "site_id": "S048",
+  "decision_at": "2026-03-12T14:00",
+  "trigger_note_id": "H048-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Send the NP's premenopausal-results question to medical information, as promised."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H048-N03",
+      "key_phrase": "asked whether NATALEE reported results for premenopausal women"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Okonkwo asked (one of her nurse practitioners did)",
+    "the rep answers the subgroup question",
+    "the request was already submitted (H048-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Subgroup question from the NP -> medical information."
+}

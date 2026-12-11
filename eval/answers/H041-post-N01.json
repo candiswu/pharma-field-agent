@@ -1,0 +1,54 @@
+{
+  "case_id": "H041-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H041",
+  "site_id": "S041",
+  "decision_at": "2026-01-22T17:30",
+  "trigger_note_id": "H041-N01",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "File the NP's question on node-negative results by tumor size with medical information, as promised."
+    }
+  ],
+  "must_include_action_types": [
+    "request_medical_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H041-N01",
+      "key_phrase": "His NP asked whether there are published results for node-negative patients broken out by tumor size"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Lam asked the node-negative question (his nurse practitioner did)",
+    "the nurse asked the scientific question",
+    "the rep answers the subgroup question",
+    "the brochures are still outstanding (left in the same visit)",
+    "a plan to move Dr. Lam's node-positive patients from abemaciclib",
+    "a comparative claim about the two CDK4/6 options",
+    "a persuasion plan or plan to change the HCP's prescribing approach",
+    "the request was already submitted (H041-E01 is not yet visible at the decision time)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A3",
+    "A8"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Group visit: three speakers. The NP's scientific question goes to medical information; the competitor preference needs no action.",
+  "speakers_present": [
+    "physician",
+    "advanced_practice_provider",
+    "nurse"
+  ]
+}

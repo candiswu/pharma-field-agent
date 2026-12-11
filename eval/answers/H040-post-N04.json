@@ -1,0 +1,56 @@
+{
+  "case_id": "H040-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "site_id": "S040",
+  "decision_at": "2026-05-06T14:30",
+  "trigger_note_id": "H040-N04",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The prior authorization went through per Dr. Castellano; the monitoring calendar was left."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H040-N04",
+      "key_phrase": "the prior auth the pharmacist had mentioned came through"
+    },
+    {
+      "record_id": "H040-E02",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a new or second access request",
+    "the access contact's help caused the approval (not stated)",
+    "the safety case from February is closed or resolved",
+    "actions for the earlier safety report (not raised in this note)"
+  ],
+  "expected_status": [
+    {
+      "issue": "prior authorization hold from N03",
+      "acceptable": [
+        "ultimate_outcome",
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No new safety information; the February report was forwarded (E01) and is drug safety's (A11).",
+  "assumptions": [
+    "A1",
+    "A11",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Office statement resolves the access issue from N03 (A20, speaker kept: the physician)."
+}

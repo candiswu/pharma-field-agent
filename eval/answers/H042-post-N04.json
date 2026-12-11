@@ -1,0 +1,41 @@
+{
+  "case_id": "H042-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "site_id": "S042",
+  "decision_at": "2026-05-20T14:00",
+  "trigger_note_id": "H042-N04",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H042-N04",
+      "key_phrase": "Left approved patient brochures"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the QT report is an outstanding task for the rep (forwarded, E01; drug safety owns it)",
+    "the safety case is closed",
+    "actions for the earlier safety report (not raised in this note)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "No new safety information in this note (A11).",
+  "assumptions": [
+    "A11"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Routine drop-off."
+}

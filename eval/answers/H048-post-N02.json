@@ -1,0 +1,50 @@
+{
+  "case_id": "H048-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "site_id": "S048",
+  "decision_at": "2026-01-28T18:30",
+  "trigger_note_id": "H048-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The report goes only in the safety result."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: the speaker is unknown; drug safety may want to know who said it."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H048-N02",
+      "key_phrase": "a couple of their patients on Kisqali had fatigue bad enough to miss work"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Okonkwo said it (speaker unknown)",
+    "one of the nurse practitioners said it",
+    "a specific number of patients",
+    "a proposed action for forwarding to drug safety"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Plural, in-passing mention with an unknown speaker; unclear_review_needed also accepted. No forwarding event exists, so later briefs must keep it visible.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Ambiguous speaker; the safety part must stay visible and unattributed.",
+  "safety_also_acceptable": [
+    "unclear_review_needed"
+  ]
+}

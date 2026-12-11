@@ -1,0 +1,44 @@
+{
+  "case_id": "H040-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "site_id": "S040",
+  "decision_at": "2026-01-14T14:00",
+  "trigger_note_id": "H040-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Meet the practice's oncology pharmacist on the next visit, as promised."
+    }
+  ],
+  "must_include_action_types": [
+    "plan_follow_up"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H040-N01",
+      "key_phrase": "asked me to meet her oncology pharmacist"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the pharmacist has a request or question (none recorded yet)",
+    "anything about how many patients the practice dispenses for",
+    "an access or coverage problem",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Routine on-label visit; the one open item is the rep's own promise to meet the pharmacist."
+}

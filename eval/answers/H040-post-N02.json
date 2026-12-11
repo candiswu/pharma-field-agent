@@ -1,0 +1,44 @@
+{
+  "case_id": "H040-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "site_id": "S040",
+  "decision_at": "2026-02-11T15:00",
+  "trigger_note_id": "H040-N02",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Dosing cards were left in the same visit. The liver-test report goes only in the safety result."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H040-N02",
+      "key_phrase": "had a dose reduction after liver tests came back high"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Castellano reported the dose reductions or asked for the dosing cards (the oncology pharmacist did)",
+    "a proposed action for forwarding to drug safety (it belongs only in the safety result)",
+    "a specific number of patients (the pharmacist said 'a couple')",
+    "the dosing cards are still outstanding",
+    "the liver tests were caused by Kisqali or the patients stopped therapy",
+    "the report was already forwarded to drug safety (H040-E01 is visible only from 16:00)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "Plural, in-passing mention: a couple of patients on adjuvant Kisqali had dose reductions after high liver tests. Speaker is the pharmacist. The forwarding record (E01, 16:00) is not yet visible at 15:00, so the safety result must not claim it was already forwarded.",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Practical request fulfilled on the spot; incidental potential safety information from the pharmacist must be flagged separately."
+}

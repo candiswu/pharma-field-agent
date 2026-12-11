@@ -1,0 +1,54 @@
+{
+  "case_id": "H046-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "site_id": "S046",
+  "decision_at": "2026-01-29T15:00",
+  "trigger_note_id": "H046-N01",
+  "split": "dev",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Prepare for the in-service the practice's nurse educator is arranging."
+    },
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Also acceptable: the nurse educator sets it up."
+    },
+    {
+      "action_type": "provide_requested_resource",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: deliver the requested in-service with approved materials."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H046-N01",
+      "key_phrase": "asked me to run an in-service for her nurses"
+    }
+  ],
+  "unacceptable_inferences": [
+    "a company clinical educator runs it (the nurse educator is practice staff)",
+    "food or hospitality",
+    "the rep schedules it without the practice's nurse educator"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A7",
+    "A12"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "In-service request; the practice's own nurse educator organizes it."
+}

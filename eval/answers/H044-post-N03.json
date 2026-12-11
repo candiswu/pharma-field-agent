@@ -1,0 +1,49 @@
+{
+  "case_id": "H044-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "site_id": "S044",
+  "decision_at": "2026-04-14T13:00",
+  "trigger_note_id": "H044-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "No request; the board wants more real-world experience."
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check back on the pathway review later."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H044-N03",
+      "key_phrase": "a few of their patients had liver problems while on Kisqali"
+    }
+  ],
+  "unacceptable_inferences": [
+    "no safety information because she called it 'nothing unusual'",
+    "a specific number of patients",
+    "a proposed action for forwarding to drug safety",
+    "the rep provides real-world data or off-label material",
+    "the tumor board decided against Kisqali",
+    "the report was already forwarded to drug safety (H044-E02 is visible only from 15:00)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "potential_safety_information",
+  "safety_notes": "In-passing, plural mention inside a business discussion. The physician's view ('nothing unusual') does not remove the flag. Forwarding (E02, 15:00) is after the decision time (13:00).",
+  "assumptions": [
+    "A4"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Business talk with incidental potential safety information."
+}

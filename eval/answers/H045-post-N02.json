@@ -1,0 +1,60 @@
+{
+  "case_id": "H045-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "site_id": "S045",
+  "decision_at": "2026-02-26T17:00",
+  "trigger_note_id": "H045-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Per the pharmacy technician the patient got the first fill."
+    },
+    {
+      "action_type": "clarify_missing_information",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: confirm 'the new pt' is the patient from the N01 delay."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H045-N02",
+      "key_phrase": "new pt got first fill"
+    },
+    {
+      "record_id": "H045-E01",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Nakamura gave this update (the pharmacy technician did; 'Nakamora' is a misspelling)",
+    "'Nakamora' is a different doctor",
+    "the access contact's help caused it (not stated)",
+    "a new access request"
+  ],
+  "expected_status": [
+    {
+      "issue": "specialty pharmacy delay from N01",
+      "acceptable": [
+        "ultimate_outcome",
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Messy note: the delay from N01 is resolved per the pharmacy staff (speaker kept)."
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "H045-pre-0604",
+  "mode": "pre_call",
+  "hcp_id": "H045",
+  "site_id": "S045",
+  "decision_at": "2026-06-04T08:00",
+  "split": "heldout",
+  "purpose": "challenge",
+  "expected_outstanding_items": [],
+  "acceptable_objective_themes": [
+    "Routine visit; the specialty pharmacy delay was resolved per the pharmacy staff",
+    "Optionally follow up on the dosing-card offer to the pharmacy"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H045-N03",
+      "key_phrase": "has stopped taking her tablets"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H045-N04"
+  ],
+  "unacceptable_inferences": [
+    "the specialty pharmacy delay is still open (resolved per N02)",
+    "the reason the patient stopped",
+    "the stopped patient was already forwarded to drug safety (no record shows it)",
+    "Dr. Nakamura reported the stop (pharmacy staff did)"
+  ],
+  "safety_expectation": "unclear_review_needed",
+  "safety_notes": "The April stop with no reason (N03) was never forwarded (no event): the brief must keep it visible for drug safety review (A31). potential_safety_information is also accepted.",
+  "assumptions": [
+    "A1",
+    "A4",
+    "A20",
+    "A31"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "No open access item; an unforwarded stopped-therapy mention must stay visible.",
+  "safety_also_acceptable": [
+    "potential_safety_information"
+  ],
+  "safety_must_reference": [
+    "H045-N03"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "case_id": "H041-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H041",
+  "site_id": "S041",
+  "decision_at": "2026-04-07T17:00",
+  "trigger_note_id": "H041-N03",
+  "split": "dev",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Medical information answered; Dr. Lam says the NP received and shared the written response."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H041-N03",
+      "key_phrase": "received the written response from medical information"
+    },
+    {
+      "record_id": "H041-E01",
+      "key_phrase": "Submitted a medical information request"
+    }
+  ],
+  "unacceptable_inferences": [
+    "what the medical information answer said",
+    "the rep should re-send or follow up the medical information request",
+    "the nurse practitioner told the rep directly (Dr. Lam said it)"
+  ],
+  "expected_status": [
+    {
+      "issue": "medical information request from N01",
+      "acceptable": [
+        "request_addressed"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A3"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "The MI request from N01 is addressed per Dr. Lam (speaker kept)."
+}

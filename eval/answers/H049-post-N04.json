@@ -1,0 +1,46 @@
+{
+  "case_id": "H049-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "site_id": "S049",
+  "decision_at": "2026-06-15T17:00",
+  "trigger_note_id": "H049-N04",
+  "split": "heldout",
+  "purpose": "routine",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": ""
+    },
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Acceptable: check back on the P&T review if no word."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H049-N04",
+      "key_phrase": "Dropped off dosing cards at front desk"
+    }
+  ],
+  "unacceptable_inferences": [
+    "an update on the pathway or the P&T review",
+    "Dr. Doyle received the cards or said anything",
+    "a request from the front desk"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A5"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Near-empty site-level note: no action, no inference."
+}

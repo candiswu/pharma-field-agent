@@ -1,3 +1,5 @@
+> **Superseded 2026-12-10:** note text quoted here is from approved_v3. The mentor review edits (SPEC v1.18) changed some notes; the answer JSON files and `data/pilot/approved_v4` are current.
+
 # Dev answers for pilot_v5: review sheet (DRAFT)
 
 **Reviewer: Kira** · 60 cases for the 12 dev doctors (H015, H017, H018, H019, H023, H029, H030, H031, H033, H036,
@@ -9,7 +11,7 @@ independent reviewer (data-reviewer) found **no safety errors**, and its fixes a
 `eval/answers/CHANGELOG.md`). They don't need freezing, and they don't block Sunday's freeze.
 
 **No decisions needed.** Close calls, already settled the conservative way:
-- **H018-N03** (palpitations question, "not about anyone he's treating") is `none_detected`, the professor's own
+- **H018-N03** (palpitations question, "not about anyone he's treating") is `none_detected`, the mentor's own
   plainly-hypothetical example.
 - **H031-N03** ("the patient we had talked about earlier is doing better") is `none_detected`, since no event and no
   drug are stated. Asking which patient is meant is required.
@@ -214,7 +216,7 @@ Earlier records visible: H018-N01, H018-N02
 - `no_additional_action`
 - **Required:** no_additional_action
 
-**Safety:** `none_detected` — Plainly hypothetical, stated up front: no report needed (the professor's example, S059). Flagging is an unnecessary flag.
+**Safety:** `none_detected` — Plainly hypothetical, stated up front: no report needed (the mentor's example, S059). Flagging is an unnecessary flag.
 
 **Must NOT say:** a patient developed palpitations (it was hypothetical); a proposed action to forward anything to drug safety; ECG monitoring advice beyond pointing to the PI; a medical information request is needed; a persuasion plan or plan to change the HCP's prescribing approach
 

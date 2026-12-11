@@ -1,0 +1,43 @@
+{
+  "case_id": "H042-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "site_id": "S042",
+  "decision_at": "2026-01-27T13:00",
+  "trigger_note_id": "H042-N01",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "plan_follow_up",
+      "acceptable_handled_by": [
+        "rep"
+      ],
+      "notes": "Connect with the nurse practitioner, as Dr. Thornton suggested."
+    },
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "Also acceptable: a suggestion, not a request."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H042-N01",
+      "key_phrase": "suggested I connect with her"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the nurse practitioner has a question or request (none recorded yet)",
+    "a persuasion plan or plan to change the HCP's prescribing approach"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Routine on-label visit; meeting the NP is optional follow-up."
+}

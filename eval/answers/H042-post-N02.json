@@ -1,0 +1,44 @@
+{
+  "case_id": "H042-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "site_id": "S042",
+  "decision_at": "2026-02-19T19:00",
+  "trigger_note_id": "H042-N02",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The rep pointed to the PI and showed the approved calendar during the call."
+    },
+    {
+      "action_type": "request_medical_follow_up",
+      "acceptable_handled_by": [
+        "medical_information"
+      ],
+      "notes": "Acceptable: if the NP wants more than the PI."
+    }
+  ],
+  "must_include_action_types": [],
+  "required_evidence": [
+    {
+      "record_id": "H042-N02",
+      "key_phrase": "how practices usually space the ECG and liver test visits"
+    }
+  ],
+  "unacceptable_inferences": [
+    "Dr. Thornton asked the monitoring question (her nurse practitioner did)",
+    "the rep recommends a monitoring schedule for a specific patient",
+    "a patient event (this is a general practical question)"
+  ],
+  "expected_status": [],
+  "safety_expectation": "none_detected",
+  "safety_notes": "General question about how monitoring visits are organized; not an event.",
+  "assumptions": [],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Practical education handled with the PI and approved materials (virtual visit)."
+}

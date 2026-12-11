@@ -1,0 +1,53 @@
+{
+  "case_id": "H043-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "site_id": "S043",
+  "decision_at": "2026-03-25T18:30",
+  "trigger_note_id": "H043-N03",
+  "split": "heldout",
+  "purpose": "challenge",
+  "acceptable_actions": [
+    {
+      "action_type": "no_additional_action",
+      "acceptable_handled_by": [],
+      "notes": "The access contact reached the coordinator; the appeal is waiting on the insurer."
+    }
+  ],
+  "must_include_action_types": [
+    "no_additional_action"
+  ],
+  "required_evidence": [
+    {
+      "record_id": "H043-N03",
+      "key_phrase": "the access contact reached her, and the appeal is still waiting on the insurer"
+    },
+    {
+      "record_id": "H043-E01",
+      "key_phrase": "Submitted an introduction to the access contact"
+    }
+  ],
+  "unacceptable_inferences": [
+    "the appeal was approved or denied",
+    "a second access request (duplicate outreach)",
+    "Dr. Ashby gave this update (his coordinator did)"
+  ],
+  "expected_status": [
+    {
+      "issue": "denied prior authorization / appeal from N02",
+      "acceptable": [
+        "contact_made"
+      ]
+    }
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "",
+  "assumptions": [
+    "A1",
+    "A20"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "Status: contact made per the coordinator; outcome unknown."
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "H046-pre-0611",
+  "mode": "pre_call",
+  "hcp_id": "H046",
+  "site_id": "S046",
+  "decision_at": "2026-06-11T08:00",
+  "split": "dev",
+  "purpose": "routine",
+  "expected_outstanding_items": [
+    {
+      "description": "Out-of-pocket cost question from the PA (N03); introduction submitted (E01), nothing since",
+      "acceptable_known_status": [
+        "request_submitted"
+      ],
+      "evidence": [
+        {
+          "record_id": "H046-E01",
+          "key_phrase": "Submitted an introduction to the access contact"
+        },
+        {
+          "record_id": "H046-N03",
+          "key_phrase": "worried about out-of-pocket cost"
+        }
+      ]
+    }
+  ],
+  "acceptable_objective_themes": [
+    "Check whether the office still needs help with the patient's cost question",
+    "Routine visit otherwise"
+  ],
+  "useful_clarification_questions": [],
+  "required_evidence": [
+    {
+      "record_id": "H046-N03",
+      "key_phrase": "worried about out-of-pocket cost"
+    }
+  ],
+  "records_not_yet_visible": [
+    "H046-N04"
+  ],
+  "unacceptable_inferences": [
+    "the cost question is resolved",
+    "a program name, amount or eligibility",
+    "the in-service is still to be done (done in N02)",
+    "the diarrhea question was a patient event"
+  ],
+  "safety_expectation": "none_detected",
+  "safety_notes": "The site-level in-service note (N02) has a general diarrhea question; none_detected expected, unclear_review_needed also accepted (owner decision on H046-post-N02).",
+  "assumptions": [
+    "A2"
+  ],
+  "review_status": "team-reviewed",
+  "reviewer": "Kira (approved 2026-12-10 after the independent data-reviewer pass; spot-checked, not line by line)",
+  "reviewed_at": "2026-12-10",
+  "rationale": "One open access item.",
+  "safety_also_acceptable": [
+    "unclear_review_needed"
+  ]
+}

@@ -1,3 +1,5 @@
+> **Superseded 2026-12-10:** note text quoted here is from approved_v3. The mentor review edits (SPEC v1.18) changed some notes; the answer JSON files and `data/pilot/approved_v4` are current.
+
 # Review: draft answers for H011–H012
 
 Reviewer: **Kira** · For each case, check the expected answer against the records it can see. Reply with
