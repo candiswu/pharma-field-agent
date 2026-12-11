@@ -123,6 +123,11 @@ def state_chip(i: dict) -> str:
         return ui.chip(f"Due in {hours} h", "amber")
     if s == "asked_rep":
         t = datetime.fromisoformat(i["triage"]["decided_at"])
+        # Candis, Dec 11: once the rep answers (a report sent after the request), say so; drug safety decides next.
+        back = [datetime.fromisoformat(r["sent_at"]) for r in i.get("reports") or []]
+        back = [b for b in back if b > t]
+        if back:
+            return ui.chip(f"Rep sent more details · {max(back):%-I:%M %p}", "amber")
         return ui.chip(f"Waiting on the rep · asked {t:%b} {t.day}", "amber")
     if s == "review":
         if i.get("main_flagged"):
