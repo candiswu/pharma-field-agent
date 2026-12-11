@@ -886,9 +886,9 @@ def hcp_names(data_dir: Path = DATA) -> dict[str, dict]:
     }
 
 
-# Demo day (Candis, Dec 11): Monday Apr 13 is "today" in both apps, when two reports learned Apr 8
-# are a few days past target. A note a rep logs live moves the clock to its day, so it shows at once.
-SAFETY_DEMO_DAY = date(2026, 4, 13)
+# Demo day (Candis, Dec 11): Monday Jun 29 is "today" in both apps (moved from Apr 13 to match the
+# Hub's Jun 30 view). A note a rep logs live moves the clock to its day, so it shows at once.
+SAFETY_DEMO_DAY = date(2026, 6, 29)  # moved from Apr 13 (Candis, Dec 11): one clock with the Hub
 # Queue states. Open: drug safety still has to act, also on a report the rep sent (A44, Dec 11: the
 # rep's report arrives for intake; it doesn't close itself). Closed only by drug safety's intake
 # decision (A41). "asked_rep" stays open: drug safety is waiting on the rep's details.
@@ -897,7 +897,7 @@ TRIAGE_STATES = ("taken_in", "not_a_report", "asked_rep")
 
 
 def safety_demo_as_of() -> datetime:
-    """The demo's "now" for every Hub page, the same day as the Rep Assistant: Monday Apr 13 (or the
+    """The demo's "now" for every Hub page, the same day as the Rep Assistant: Monday Jun 29 (or the
     newest live note's day) at the real time of day, so a note logged or an intake decision made a
     moment ago is included, and "due in N hours" counts from now."""
     live = [datetime.fromisoformat(n["occurred_at"]) for n in crm.live_notes()]

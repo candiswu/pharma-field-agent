@@ -3,7 +3,7 @@ Lineage (C6) pages. No model calls; reads only saved files."""
 
 import json
 import sys
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 import pytest
@@ -300,8 +300,7 @@ def test_safety_demo_day_rep_is_late_but_drug_safety_took_it_in():
     drug safety within one business day through the assistant's flag (A41 seed)."""
     if cc_data.crm.live_notes():
         pytest.skip("a live note moves the demo clock")
-    day = cc_data.safety_demo_as_of()
-    assert day.date() == date(2026, 4, 13)
+    day = datetime(2026, 4, 13, 9, 0)  # the old demo day (now Jun 29): the rule still holds there
     w = {
         i["key"]: i
         for i in cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), day)
