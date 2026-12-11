@@ -16,7 +16,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import details, footer, kpi, legend_line, page_setup, require, ui
+from cc_common import details, footer, glossary, kpi, legend_line, page_setup, require, ui
 from cc_data import (
     BRAND,
     CONTEXT_SET,
@@ -45,7 +45,8 @@ from pfna.insights import (
 
 page_setup(
     "Brand insights",
-    "What doctors and their offices are telling the field, Jan–Jun 2026, and how the brand is doing.",
+    "For the brand team: how Kisqali is doing in the market, what doctors and their offices tell the field "
+    "(Jan–Jun 2026), and which doctors to act on.",
     section="Commercial",
 )
 require("brand_insights")
@@ -72,7 +73,8 @@ for r in rows:
     r["quarter"] = f"Q{(int(r['month'][5:7]) - 1) // 3 + 1}"
 
 # The privacy control sits at the bottom of the page (an expert setting); its value is read here.
-STANDARD, PILOT = "Standard", "Pilot view"
+STANDARD = f"Real-world rule ({A14_MIN_NOTES} · {A14_MIN_REPS} · {A14_MIN_HCPS})"
+PILOT = f"Demo rule ({DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS})"
 mode = st.session_state.get("bi_privacy") or STANDARD
 th = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS, DEMO_MIN_HCPS) if mode == PILOT else Threshold()
 PALETTE = ["#1F6B5A", "#C8833A", "#5B6B7A", "#9A5B4F", "#7C8F5A", "#A89F91"]  # fixed per theme type
@@ -151,274 +153,7 @@ if not perf.empty and "class_nbrx" in perf:
     )
 
 
-# ---- 1. What the field is hearing: one tile per theme type, Q2 vs Q1 ----
-st.subheader("What the field is hearing")
-by_type = {a["theme_type"]: a for a in aggregate(rows, ["theme_type"], th)}
-by_q = {(a["theme_type"], a["quarter"]): a for a in aggregate(rows, ["theme_type", "quarter"], th)}
-topics = [t for t in aggregate(rows, ["theme_type", "topic"], th) if not t["suppressed"]]
-top_topic = {}
-for t in sorted(topics, key=lambda t: -t["notes"]):
-    top_topic.setdefault(t["theme_type"], t)
-# (theme, what a rise means): access barriers, objections and competitor use rising are bad news for
-# the brand; education needs rising is demand for approved material, so no good/bad judgement.
-TILES = [
-    (ThemeType.access_barrier, "down", "Access barriers"),
-    (ThemeType.education_need, None, "Education needs"),
-    (ThemeType.competitor_mention, None, "Competitor mentions"),
-    (ThemeType.objection, "down", "Objections"),
-]
-per_q = analysed_notes_by_quarter(run)  # every note read, with or without a theme
-with ui.card("bi-tiles"):
-    cols = st.columns(len(TILES))
-    for col, (tt, better, label) in zip(cols, TILES, strict=True):
-        a = by_type.get(tt.value)
-        if not a or a["suppressed"]:
-            col.metric(
-                label,
-                "Hidden",
-                help="Under the privacy minimum (5 notes from 3 reps about 3 doctors), so not shown. "
-                "It does not mean there are few.",
-            )
-            continue
-        q1, q2 = by_q.get((tt.value, "Q1")), by_q.get((tt.value, "Q2"))
-        top = top_topic.get(tt.value)
-        hint = f"{a['hcps']} doctors" + (
-            f"; top topic: {top['topic'].replace('_', ' ')}" if top else ""
-        )
-        # Compare the SHARE of notes analysed: Q2 has fewer notes than Q1 (June is partly published), so a
-        # raw count would show almost every theme falling. Shown only when both quarters pass the privacy
-        # minimum (which also keeps tiny counts from producing an arrow).
-        if (
-            q1
-            and q2
-            and not q1["suppressed"]
-            and not q2["suppressed"]
-            and per_q.get("Q1")
-            and per_q.get("Q2")
-        ):
-            r1, r2 = q1["notes"] / per_q["Q1"], q2["notes"] / per_q["Q2"]
-            pts = round((r2 - r1) * 100)
-            kpi(col, label, f"{a['notes']} notes", pts, f"{pts:+d} pts", better=better,
-                since="of notes, Q2 vs Q1",
-                help=f"Distinct notes, Jan–Jun ({hint}). Q1: {q1['notes']} of {per_q['Q1']} notes "
-                f"({r1:.0%}); Q2: {q2['notes']} of {per_q['Q2']} ({r2:.0%}). Directional: pilot counts are small.")  # fmt: skip
-        else:
-            col.metric(label, f"{a['notes']} notes",
-                       help=f"Distinct notes, Jan–Jun ({hint}). Quarter change hidden: too few notes in a quarter.")  # fmt: skip
-    legend_line()
-
-# ---- 2. The most common topics, ranked ----
-n_hidden = sum(1 for t in aggregate(rows, ["theme_type", "topic"], th) if t["suppressed"])
-st.subheader(
-    "Most common topics",
-    help=f"Number of notes per topic, Jan–Jun. {n_hidden} smaller topics are hidden: a topic shows only "
-    "when enough reps and doctors are behind it, so one rep's notes never become a trend and no rep or "
-    "doctor can be singled out. More reps in the field means more topics.",
-)
-if topics:
-    tdf = pd.DataFrame(sorted(topics, key=lambda t: -t["notes"])[:10])
-    tdf["Topic"] = tdf["topic"].str.replace("_", " ").str.capitalize()
-    tdf["Theme"] = tdf["theme_type"].map(lambda x: THEME_TYPE_LABELS[ThemeType(x)])
-    # Fixed colour per theme type (a type keeps its colour whatever else is shown); legend lists only
-    # the types present.
-    colour = dict(zip([THEME_TYPE_LABELS[t] for t in ThemeType], PALETTE, strict=True))
-    present = [t for t in colour if t in set(tdf["Theme"])]
-    base = alt.Chart(tdf).encode(
-        y=alt.Y(
-            "Topic:N",
-            sort=list(tdf["Topic"]),
-            title=None,
-            axis=alt.Axis(labelLimit=320, labelOverlap=False),
-        )
-    )
-    bars = base.mark_bar(cornerRadiusEnd=4).encode(
-        x=alt.X("notes:Q", title="Notes", axis=alt.Axis(tickMinStep=1)),
-        color=alt.Color("Theme:N", scale=alt.Scale(domain=present, range=[colour[t] for t in present]),
-                        legend=alt.Legend(orient="top", title=None)),
-        tooltip=["Topic", "Theme", alt.Tooltip("notes:Q", title="Notes"), alt.Tooltip("hcps:Q", title="Doctors")],
-    )  # fmt: skip
-    labels = base.mark_text(align="left", dx=4, color="#4A4E54").encode(x="notes:Q", text="notes:Q")
-    st.altair_chart((bars + labels).properties(height={"step": 30}), width="stretch")
-else:
-    st.info("Every topic is too small to show under the privacy rule.")
-st.markdown(
-    ui.chip(
-        f"{len(topics)} of {len(topics) + n_hidden} topics shown (privacy minimum: {th.min_notes} notes, "
-        f"{th.min_reps} reps, {th.min_hcps} doctors)"
-        + ("" if th.is_a14 else ": pilot view, not for decisions"),
-        "green" if th.is_a14 else "amber",
-    )
-    + " "
-    + ui.chip("Safety mentions are not shown here: each goes to drug safety", "gray"),
-    unsafe_allow_html=True,
-)
-
-# ---- 3. Which doctors: HCP segments from prescription data, with what reps hear from each ----
-# Moved here from the separate HCP segments page (Candis, Dec 11; Kira's review): segmentation is the
-# brand and commercial analytics team's tool, so it sits with the brand's view of the field.
-SEG_COLOURS = {  # meaning: green = Kisqali-first, amber = opportunity, gray = low or unknown (validated
-    sg.GROW: "#B8691F",  # for colour-blind separation in this order; bars also carry their names)
-    sg.DEFEND: "#1F6B5A",
-    sg.DEVELOP: "#E3A857",
-    sg.MAINTAIN: "#5DB394",
-    sg.LIGHT: "#6B6F76",
-    sg.EARLY: "#C9C5BC",
-}
-
-
-st.subheader(
-    "Which doctors",
-    help="Segments the way commercial teams build them: potential = the doctor's share of all CDK4/6 "
-    "prescriptions (top half of volume = high, next 30% = medium, rest = low); adoption = Kisqali's "
-    f"share of the doctor's new CDK4/6 patients (60%+ = Kisqali-first; under {sg.MIN_CLASS_STARTS} new "
-    "patients = too early to tell). Rebuilt twice a year and held in between. Counts only: no doctor "
-    "is listed, and reps never see segments.",
-)
-if not seg_rows:
-    st.info(
-        "No segment build with prescription data yet"
-        + (f"; the next rebuild is {s['next']:%b %-d, %Y}." if s["next"] else ".")
-    )
-else:
-    st.markdown(
-        ui.chip(f"Draft segment rules (cut points to confirm) · built {s['build']:%b %-d, %Y} from {_months(s['months'])} "
-                "prescription data · counts only, never used to order a rep's list", "amber"),
-        unsafe_allow_html=True,
-    )  # fmt: skip
-
-    # Access support is never assigned by segment (reviewer, Dec 11): offering reimbursement help according to
-    # how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075). So access gets its own
-    # line, across every segment; the segment lines are about call time and approved materials only.
-    per_issue = s["per_issue_usd"]
-    with ui.card("bi-seg-act"):
-        ui.eyebrow("Where to act")
-        n_all = s["open_issues_total"]
-        if n_all:
-            lt = seg_rows.get(sg.LIGHT)
-            light = (
-                f" {lt['open_access_issues']} sit with Light touch doctors, whom a volume-based call plan sees least."
-                if lt and lt["open_access_issues"]
-                else ""
-            )
-            st.markdown(
-                f"**Access, every segment:** {n_all} issues with no resolution logged → access & reimbursement team, "
-                f"whatever the segment (est. ${n_all * per_issue:,.0f} lifetime value at list price, not a forecast)."
-                f"{light}"
-            )  # fmt: skip
-        g = seg_rows.get(sg.GROW)
-        if g and g["volume_share"] is not None:
-            district = (
-                sum(d["nbrx"] for d in s["doctor_totals"])
-                / sum(d["class_nbrx"] for d in s["doctor_totals"])
-                if s.get("doctor_totals") and sum(d["class_nbrx"] for d in s["doctor_totals"])
-                else None
-            )
-            steps = ["more call time with approved materials"]
-            if "education needs" in dict(_barriers(sg.GROW)):
-                steps.append("unsolicited questions beyond them to Medical Information")
-            if g["not_called"]:
-                steps.append(
-                    f"{g['not_called']} with no call in {NOT_CALLED_DAYS}+ days: check the call plan"
-                )
-            st.markdown(
-                f"**Grow** ({g['doctors']} doctors, {g['volume_share']:.0%} of volume, Kisqali {g['kisqali_new_share']:.0%} "
-                "of new patients"
-                + (f" vs {district:.0%} overall" if district is not None else "")
-                + "). Next: " + "; ".join(steps) + "."
-            )  # fmt: skip
-
-    sdf = pd.DataFrame(s["segments"])
-    sdf["label"] = [
-        f"{r.doctors} doctor{'' if r.doctors == 1 else 's'} · "
-        + ("numbers hidden (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
-           else f"{r.volume_share:.0%} of volume · Kisqali {r.kisqali_new_share:.0%} of new patients")
-        for r in sdf.itertuples()
-    ]  # fmt: skip
-    sdf["bar"] = sdf["volume_share"].fillna(0) * 100
-    sdf["Value at stake (est., list price)"] = [
-        "hidden" if v is None or pd.isna(v) else f"${v:,.0f}" for v in sdf["starts_at_risk_usd"]
-    ]
-    sdf["Open or unknown access issues"] = [
-        "hidden" if v is None or pd.isna(v) else f"{v:.0f}" for v in sdf["open_access_issues"]
-    ]
-    base = alt.Chart(sdf).encode(
-        y=alt.Y("segment:N", sort=list(sg.SEGMENTS), title=None, axis=alt.Axis(labelLimit=200)),
-    )
-    bars = base.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
-        x=alt.X("bar:Q", title="Share of CDK4/6 prescriptions (%)", scale=alt.Scale(domain=[0, 100])),
-        color=alt.Color("segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
-                        legend=None),
-        tooltip=[alt.Tooltip("segment:N", title="Segment"), alt.Tooltip("doctors:Q", title="Doctors"),
-                 alt.Tooltip("label:N", title="Detail"),
-                 alt.Tooltip("Open or unknown access issues:N"),
-                 alt.Tooltip("Value at stake (est., list price):N")],
-    )  # fmt: skip
-    text = base.mark_text(align="left", dx=6, color="#4A4E54").encode(x="bar:Q", text="label:N")
-    st.altair_chart((bars + text).properties(height={"step": 34}), width="stretch")
-
-    with st.expander("Segment table and how segments are built", icon=":material/table:"):
-        st.dataframe(
-            pd.DataFrame([{
-                "Segment": r["segment"], "Who": sg.DESCRIPTION[r["segment"]], "Doctors": r["doctors"],
-                "Share of CDK4/6 prescriptions": r["volume_share"],
-                "Kisqali share of new patients": r["kisqali_new_share"],
-                f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
-                "Open or unknown access issues": r["open_access_issues"], "Value at stake (est., list price)": r["starts_at_risk_usd"],
-                "What reps hear": _heard(r["segment"]) or "too few notes to show",
-                "Typical support": sg.TYPICAL_SUPPORT[r["segment"]],
-            } for r in s["segments"]]),
-            hide_index=True, width="stretch",
-            column_config={
-                "Share of CDK4/6 prescriptions": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
-                "Kisqali share of new patients": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
-                "Value at stake (est., list price)": st.column_config.NumberColumn(format="dollar"),
-            },
-        )  # fmt: skip
-        grid = pd.DataFrame([
-            {"Potential": tier, "Kisqali use": ad, "Doctors": n, "Segment": sg.segment_of(tier, ad)}
-            for (tier, ad), n in s["grid"].items()
-        ])  # fmt: skip
-        gb = alt.Chart(grid).encode(
-            x=alt.X("Kisqali use:N", sort=list(sg.ADOPTION), title=None,
-                    axis=alt.Axis(labelAngle=0, labelLimit=150, orient="top")),
-            y=alt.Y("Potential:N", sort=list(sg.POTENTIAL), title="Potential"),
-            tooltip=["Potential", "Kisqali use", "Segment", "Doctors"],
-        )  # fmt: skip
-        st.markdown("**How doctors fall into segments** (doctors per cell)")
-        st.altair_chart(
-            (gb.mark_rect(cornerRadius=4, stroke="#FFFFFF", strokeWidth=2).encode(
-                color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
-                                legend=alt.Legend(orient="bottom", title=None)))
-             + gb.mark_text(fontSize=13, fontWeight=600, color="#FFFFFF").encode(text="Doctors:Q")
-            ).properties(height={"step": 44}),
-            width="stretch",
-        )  # fmt: skip
-        terr = pd.DataFrame(
-            [
-                {"Territory": tt, "Segment": sgm, "Doctors": n}
-                for (tt, sgm), n in s["by_territory"].items()
-            ]
-        )
-        st.markdown(
-            "**Segments by territory** (target doctors; territories in fixed order, not ranked)"
-        )
-        st.altair_chart(
-            alt.Chart(terr).mark_bar(stroke="#FFFFFF", strokeWidth=2).encode(
-                y=alt.Y("Territory:N", title=None),
-                x=alt.X("Doctors:Q", title="Target doctors", stack="zero"),
-                color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
-                                legend=alt.Legend(orient="bottom", title=None)),
-                order=alt.Order("o:Q"),
-                tooltip=["Territory", "Segment", "Doctors"],
-            ).transform_calculate(o=f"indexof({list(SEG_COLOURS)}, datum.Segment)").properties(height={"step": 34}),
-            width="stretch",
-        )  # fmt: skip
-        if s["no_data"]:
-            st.caption(
-                f"{s['no_data']} target doctors have no prescription data in this build: unknown, not zero."
-            )
-
-# ---- 4. Brand performance (Rx data) next to what the field heard ----
+# ---- 1. The result: brand performance from prescription data (Kira, Dec 11: result -> why -> where to act) ----
 # Only Rx months published by the insights run's date: the notes and the Rx data share one as-of date.
 st.subheader(
     "Brand performance: district prescriptions"
@@ -504,6 +239,266 @@ else:
             "Kisqali is winning new patients. Syndicated Rx data arrives about two weeks after month end.",
         )
 
+# ---- 2. Why: what the field is hearing, one tile per theme type, Q2 vs Q1 ----
+st.subheader("What the field is hearing")
+by_type = {a["theme_type"]: a for a in aggregate(rows, ["theme_type"], th)}
+by_q = {(a["theme_type"], a["quarter"]): a for a in aggregate(rows, ["theme_type", "quarter"], th)}
+topics = [t for t in aggregate(rows, ["theme_type", "topic"], th) if not t["suppressed"]]
+top_topic = {}
+for t in sorted(topics, key=lambda t: -t["notes"]):
+    top_topic.setdefault(t["theme_type"], t)
+# (theme, what a rise means): access barriers, objections and competitor use rising are bad news for
+# the brand; education needs rising is demand for approved material, so no good/bad judgement.
+TILES = [
+    (ThemeType.access_barrier, "down", "Access barriers"),
+    (ThemeType.education_need, None, "Education needs"),
+    (ThemeType.competitor_mention, None, "Competitor mentions"),
+    (ThemeType.objection, "down", "Objections"),
+]
+per_q = analysed_notes_by_quarter(run)  # every note read, with or without a theme
+with ui.card("bi-tiles"):
+    cols = st.columns(len(TILES))
+    for col, (tt, better, label) in zip(cols, TILES, strict=True):
+        a = by_type.get(tt.value)
+        if not a or a["suppressed"]:
+            col.metric(
+                label,
+                "Hidden",
+                help="Under the privacy minimum (5 notes from 3 reps about 3 doctors), so not shown. "
+                "It does not mean there are few.",
+            )
+            continue
+        q1, q2 = by_q.get((tt.value, "Q1")), by_q.get((tt.value, "Q2"))
+        top = top_topic.get(tt.value)
+        hint = f"{a['hcps']} doctors" + (
+            f"; top topic: {top['topic'].replace('_', ' ')}" if top else ""
+        )
+        # Compare the SHARE of notes analysed: Q2 has fewer notes than Q1 (June is partly published), so a
+        # raw count would show almost every theme falling. Shown only when both quarters pass the privacy
+        # minimum (which also keeps tiny counts from producing an arrow).
+        if (
+            q1
+            and q2
+            and not q1["suppressed"]
+            and not q2["suppressed"]
+            and per_q.get("Q1")
+            and per_q.get("Q2")
+        ):
+            r1, r2 = q1["notes"] / per_q["Q1"], q2["notes"] / per_q["Q2"]
+            pts = round((r2 - r1) * 100)
+            kpi(col, label, f"{a['notes']} notes", pts, f"{pts:+d} pts", better=better,
+                since="of notes, Q2 vs Q1",
+                help=f"Distinct notes, Jan–Jun ({hint}). Q1: {q1['notes']} of {per_q['Q1']} notes "
+                f"({r1:.0%}); Q2: {q2['notes']} of {per_q['Q2']} ({r2:.0%}). Directional: pilot counts are small.")  # fmt: skip
+        else:
+            col.metric(label, f"{a['notes']} notes",
+                       help=f"Distinct notes, Jan–Jun ({hint}). Quarter change hidden: too few notes in a quarter.")  # fmt: skip
+    legend_line()
+
+# ---- 3. The most common topics, ranked ----
+n_hidden = sum(1 for t in aggregate(rows, ["theme_type", "topic"], th) if t["suppressed"])
+st.subheader(
+    "Most common topics",
+    help=f"Number of notes per topic, Jan–Jun. {n_hidden} smaller topics are hidden: a topic shows only "
+    "when enough reps and doctors are behind it, so one rep's notes never become a trend and no rep or "
+    "doctor can be singled out. More reps in the field means more topics.",
+)
+if topics:
+    tdf = pd.DataFrame(sorted(topics, key=lambda t: -t["notes"])[:10])
+    tdf["Topic"] = tdf["topic"].str.replace("_", " ").str.capitalize()
+    tdf["Theme"] = tdf["theme_type"].map(lambda x: THEME_TYPE_LABELS[ThemeType(x)])
+    # One neutral colour (Kira, Dec 11): colouring by theme made education vs competitor read as good vs bad, and
+    # the 0-16 axis added noise. The theme is in the label instead, and the bar end carries the count.
+    tdf["Label"] = [f"{n} notes · {th_}" for n, th_ in zip(tdf["notes"], tdf["Theme"], strict=True)]
+    base = alt.Chart(tdf).encode(
+        y=alt.Y("Topic:N", sort=list(tdf["Topic"]), title=None,
+                axis=alt.Axis(labelLimit=320, labelOverlap=False, ticks=False, domain=False)),
+    )  # fmt: skip
+    bars = base.mark_bar(cornerRadiusEnd=4, color="#1F6B5A", opacity=0.85, height={"band": 0.7}).encode(
+        x=alt.X("notes:Q", axis=None, scale=alt.Scale(domain=[0, float(tdf["notes"].max()) * 1.6])),
+        tooltip=["Topic", "Theme", alt.Tooltip("notes:Q", title="Notes"), alt.Tooltip("hcps:Q", title="Doctors")],
+    )  # fmt: skip
+    labels = base.mark_text(align="left", dx=6, color="#4A4E54").encode(x="notes:Q", text="Label:N")
+    st.altair_chart((bars + labels).properties(height={"step": 30}), width="stretch")
+else:
+    st.info("Every topic is too small to show under the privacy rule.")
+st.markdown(
+    ui.chip(
+        f"{len(topics)} of {len(topics) + n_hidden} topics shown (privacy minimum: {th.min_notes} notes, "
+        f"{th.min_reps} reps, {th.min_hcps} doctors)"
+        + ("" if th.is_a14 else ": demo rule, not for decisions"),
+        "green" if th.is_a14 else "amber",
+    )
+    + " "
+    + ui.chip("Safety mentions are not shown here: each goes to drug safety", "gray"),
+    unsafe_allow_html=True,
+)
+
+# ---- 4. Where to act: HCP segments from prescription data, with what reps hear from each ----
+# Moved here from the separate HCP segments page (Candis, Dec 11; Kira's review): segmentation is the
+# brand and commercial analytics team's tool, so it sits with the brand's view of the field.
+SEG_COLOURS = {  # meaning: green = Kisqali-first, amber = opportunity, gray = low or unknown (validated
+    sg.GROW: "#B8691F",  # for colour-blind separation in this order; bars also carry their names)
+    sg.DEFEND: "#1F6B5A",
+    sg.DEVELOP: "#E3A857",
+    sg.MAINTAIN: "#5DB394",
+    sg.LIGHT: "#6B6F76",
+    sg.EARLY: "#C9C5BC",
+}
+
+
+st.subheader(
+    "Which doctors: HCP segmentation",
+    help="Segments the way commercial teams build them: potential = the doctor's share of all CDK4/6 "
+    "prescriptions (top half of volume = high, next 30% = medium, rest = low); adoption = Kisqali's "
+    f"share of the doctor's new CDK4/6 patients (60%+ = Kisqali-first; under {sg.MIN_CLASS_STARTS} new "
+    "patients = too early to tell). Rebuilt twice a year and held in between. Counts only: no doctor "
+    "is listed, and reps never see segments.",
+)
+if not seg_rows:
+    st.info(
+        "No segment build with prescription data yet"
+        + (f"; the next rebuild is {s['next']:%b %-d, %Y}." if s["next"] else ".")
+    )
+else:
+    st.markdown(
+        ui.chip(f"Draft segment rules (cut points to confirm) · built {s['build']:%b %-d, %Y} from {_months(s['months'])} "
+                "prescription data · counts only, never used to order a rep's list", "amber"),
+        unsafe_allow_html=True,
+    )  # fmt: skip
+
+    # Access support is never assigned by segment (reviewer, Dec 11): offering reimbursement help according to
+    # how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075). So access gets its own
+    # line, across every segment; the segment lines are about call time and approved materials only.
+    per_issue = s["per_issue_usd"]
+    with ui.card("bi-seg-act"):
+        ui.eyebrow("Where to act")
+        n_all = s["open_issues_total"]
+        if n_all:
+            lt = seg_rows.get(sg.LIGHT)
+            light = (
+                f" {lt['open_access_issues']} sit with Light touch doctors, whom a volume-based call plan sees least."
+                if lt and lt["open_access_issues"]
+                else ""
+            )
+            st.markdown(
+                f"**Access, every segment:** {n_all} issues with no resolution logged → access & reimbursement team, "
+                f"whatever the segment (revenue at risk ${n_all * per_issue:,.0f}, estimate at WAC, before gross-to-net, not a forecast)."
+                f"{light}"
+            )  # fmt: skip
+        g = seg_rows.get(sg.GROW)
+        if g and g["volume_share"] is not None:
+            district = (
+                sum(d["nbrx"] for d in s["doctor_totals"])
+                / sum(d["class_nbrx"] for d in s["doctor_totals"])
+                if s.get("doctor_totals") and sum(d["class_nbrx"] for d in s["doctor_totals"])
+                else None
+            )
+            steps = ["more call time with approved materials"]
+            if "education needs" in dict(_barriers(sg.GROW)):
+                steps.append("unsolicited questions beyond them to Medical Information")
+            if g["not_called"]:
+                steps.append(
+                    f"{g['not_called']} with no call in {NOT_CALLED_DAYS}+ days: check the call plan"
+                )
+            st.markdown(
+                f"**Grow** ({g['doctors']} doctors, {g['volume_share']:.0%} of volume, Kisqali {g['kisqali_new_share']:.0%} "
+                "of new patients"
+                + (f" vs {district:.0%} across all doctors" if district is not None else "")
+                + "). Next: " + "; ".join(steps) + "."
+            )  # fmt: skip
+
+    sdf = pd.DataFrame(s["segments"])
+    sdf["label"] = [
+        f"{r.doctors} doctor{'' if r.doctors == 1 else 's'} · "
+        + ("numbers hidden (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
+           else f"{r.volume_share:.0%} of volume · Kisqali {r.kisqali_new_share:.0%} of new patients")
+        for r in sdf.itertuples()
+    ]  # fmt: skip
+    sdf["bar"] = sdf["volume_share"].fillna(0) * 100
+    sdf["Revenue at risk (estimate)"] = [
+        "hidden" if v is None or pd.isna(v) else f"${v:,.0f}" for v in sdf["starts_at_risk_usd"]
+    ]
+    sdf["Open or unknown access issues"] = [
+        "hidden" if v is None or pd.isna(v) else f"{v:.0f}" for v in sdf["open_access_issues"]
+    ]
+    base = alt.Chart(sdf).encode(
+        y=alt.Y("segment:N", sort=list(sg.SEGMENTS), title=None, axis=alt.Axis(labelLimit=200)),
+    )
+    bars = base.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
+        x=alt.X("bar:Q", title="Share of CDK4/6 prescriptions (%)", scale=alt.Scale(domain=[0, 100])),
+        color=alt.Color("segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
+                        legend=None),
+        tooltip=[alt.Tooltip("segment:N", title="Segment"), alt.Tooltip("doctors:Q", title="Doctors"),
+                 alt.Tooltip("label:N", title="Detail"),
+                 alt.Tooltip("Open or unknown access issues:N"),
+                 alt.Tooltip("Revenue at risk (estimate):N")],
+    )  # fmt: skip
+    text = base.mark_text(align="left", dx=6, color="#4A4E54").encode(x="bar:Q", text="label:N")
+    st.altair_chart((bars + text).properties(height={"step": 34}), width="stretch")
+
+    with st.expander("Segment table and how segments are built", icon=":material/table:"):
+        st.dataframe(
+            pd.DataFrame([{
+                "Segment": r["segment"], "Who": sg.DESCRIPTION[r["segment"]], "Doctors": r["doctors"],
+                "Share of CDK4/6 prescriptions": r["volume_share"],
+                "Kisqali share of new patients": r["kisqali_new_share"],
+                f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
+                "Open or unknown access issues": r["open_access_issues"], "Revenue at risk (estimate)": r["starts_at_risk_usd"],
+                "What reps hear": _heard(r["segment"]) or "too few notes to show",
+                "Typical support": sg.TYPICAL_SUPPORT[r["segment"]],
+            } for r in s["segments"]]),
+            hide_index=True, width="stretch",
+            column_config={
+                "Share of CDK4/6 prescriptions": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+                "Kisqali share of new patients": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+                "Revenue at risk (estimate)": st.column_config.NumberColumn(format="dollar"),
+            },
+        )  # fmt: skip
+        grid = pd.DataFrame([
+            {"Potential": tier, "Kisqali use": ad, "Doctors": n, "Segment": sg.segment_of(tier, ad)}
+            for (tier, ad), n in s["grid"].items()
+        ])  # fmt: skip
+        gb = alt.Chart(grid).encode(
+            x=alt.X("Kisqali use:N", sort=list(sg.ADOPTION), title=None,
+                    axis=alt.Axis(labelAngle=0, labelLimit=150, orient="top")),
+            y=alt.Y("Potential:N", sort=list(sg.POTENTIAL), title="Potential"),
+            tooltip=["Potential", "Kisqali use", "Segment", "Doctors"],
+        )  # fmt: skip
+        st.markdown("**How doctors fall into segments** (doctors per cell)")
+        st.altair_chart(
+            (gb.mark_rect(cornerRadius=4, stroke="#FFFFFF", strokeWidth=2).encode(
+                color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
+                                legend=alt.Legend(orient="bottom", title=None)))
+             + gb.mark_text(fontSize=13, fontWeight=600, color="#FFFFFF").encode(text="Doctors:Q")
+            ).properties(height={"step": 44}),
+            width="stretch",
+        )  # fmt: skip
+        terr = pd.DataFrame(
+            [
+                {"Territory": tt, "Segment": sgm, "Doctors": n}
+                for (tt, sgm), n in s["by_territory"].items()
+            ]
+        )
+        st.markdown(
+            "**Segments by territory** (target doctors; territories in fixed order, not ranked)"
+        )
+        st.altair_chart(
+            alt.Chart(terr).mark_bar(stroke="#FFFFFF", strokeWidth=2).encode(
+                y=alt.Y("Territory:N", title=None),
+                x=alt.X("Doctors:Q", title="Target doctors", stack="zero"),
+                color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
+                                legend=alt.Legend(orient="bottom", title=None)),
+                order=alt.Order("o:Q"),
+                tooltip=["Territory", "Segment", "Doctors"],
+            ).transform_calculate(o=f"indexof({list(SEG_COLOURS)}, datum.Segment)").properties(height={"step": 34}),
+            width="stretch",
+        )  # fmt: skip
+        if s["no_data"]:
+            st.caption(
+                f"{s['no_data']} target doctors have no prescription data in this build: unknown, not zero."
+            )
+
 # ---- 5. By territory (shown only if the privacy minimum lets anything through) ----
 reg = pd.DataFrame(aggregate(rows, ["theme_type", "territory"], th))
 vis = reg[~reg.suppressed]
@@ -544,17 +539,18 @@ with st.expander("Tables: every theme and month", icon=":material/table:"):
             hide_index=True, width="stretch",
         )  # fmt: skip
 
-with st.expander("Privacy minimum", icon=":material/lock:"):
-    st.segmented_control(
-        "Privacy minimum",
-        [STANDARD, PILOT],
-        default=STANDARD,
-        key="bi_privacy",
-        help=f"A topic appears once at least {A14_MIN_NOTES} notes from {A14_MIN_REPS} reps about "
-        f"{A14_MIN_HCPS} doctors mention it, so one person's notes never become a trend and no rep or "
-        f"doctor can be singled out. The pilot view lowers this to {DEMO_MIN_NOTES} notes from "
-        f"{DEMO_MIN_REPS} reps about {DEMO_MIN_HCPS} doctors so the small pilot has something to show.",
+with st.expander("Privacy minimum: why some numbers say Hidden", icon=":material/lock:"):
+    st.markdown(
+        f"A topic or theme is shown only when at least **{A14_MIN_NOTES} notes** from **{A14_MIN_REPS} reps** about "
+        f"**{A14_MIN_HCPS} doctors** are behind it, so one rep's notes never become a trend and no rep or doctor "
+        "can be picked out. That is the **real-world rule** (A14). The pilot has only 3 reps, so many topics stay "
+        f"hidden; the **demo rule** lowers the bar to {DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS} (A17) to "
+        "show what a full district would look like. Demo numbers are for illustration, not decisions.\n\n"
+        f"Segments follow their own rule in both views: a segment with fewer than {sg.MIN_SEGMENT_DOCTORS} doctors "
+        "shows its size but hides its shares and dollars, because those would be one or two doctors' own "
+        "prescribing. More doctors in the data make these appear."
     )
+    st.segmented_control("Rule", [STANDARD, PILOT], default=STANDARD, key="bi_privacy")
 
 details(
     "How this works",
@@ -592,4 +588,8 @@ details(
         "doctor's own numbers appear.",
     ],
 )
+glossary(["Brand team", "NBRx", "TRx", "Share", "Rx panel / syndicated data", "NLP topic extraction",
+          "MLR review", "Targeting / segmentation", "Decile", "Writer", "Reach and frequency", "Market access",
+          "Hub / patient services", "Utilization management (PA, step edit)", "WAC / gross-to-net",
+          "Medical affairs / MSL", "Pharmacovigilance (PV)", "Compliance / anti-kickback"])  # fmt: skip
 footer()

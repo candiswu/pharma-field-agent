@@ -23,7 +23,7 @@ answers one decision that person makes every week."
   pay (S025). Still under goal, but climbing.
 - **Revenue at risk $838,080 (red, up $139,680).** 12 open access issues × 18% of new oral oncology scripts
   never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $216,000.
-- **Value protected $488,880.** 7 issues the office reports resolved × the same amount. "Value at stake, not
+- **Value protected $488,880.** 7 issues the office reports resolved × the same amount. "An estimate, not
   proof we caused it."
 - **Safety on time 67% (10 of 15), down 3 pts.** Forwarded to drug safety within 24 hours / one business day
   (A4). The target is 100%, so the "Urgent" line below points straight at the 5 late ones.
@@ -36,7 +36,11 @@ answers one decision that person makes every week."
 - **Month selector (Jan–Jun)**: rewinds the whole page to what was known at that month end (no future data).
   Demo move: click **Mar**, then **Jun**: open issues 10 → 12, at risk $698,400 → $838,080, NBRx 67% → 77%.
   In Q1 there are no arrows because there's no earlier quarter in the pilot to compare with.
-- **Brand performance**: new patients vs goal (bars vs dashed goal line) and Kisqali vs competitor TRx.
+- **Scorecard**: three numbers a sales leader owns: NBRx vs goal (IC goals), revenue at risk, safety on time.
+  Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
+- **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory.
+- **Field execution: reach and calls vs plan** (leading indicators, from the CRM): reach = % of target doctors called
+  at least once this cycle. We say "calls vs plan", not "adherence": in pharma, adherence means the patient taking the drug.
 - **Goal gap by territory**: listed by territory, **not ranked**. We never rank reps (out of scope, compliance).
 - **Open access issues**: oldest first, with no prescription volumes in the list. Every open issue gets access
   support whatever the doctor prescribes: steering reimbursement help by volume is the inducement pattern OIG warns
@@ -44,26 +48,36 @@ answers one decision that person makes every week."
 - **Safety compliance**: training signal for the manager, not a performance score.
 
 ## Brand insights (brand team / marketing)
-"What doctors and offices are telling the field, without exposing any note, rep or doctor."
-- **Top line** (bold, built from the data): Kisqali's new-patient share is flat at ~54% while CDK4/6 new patients grew
-  38%; Grow doctors give Kisqali 45% of new patients and reps there mostly hear education needs and access barriers.
+"Are we winning the market, and why?" Read top to bottom: **result → why → where to act**.
+- **Top line** (bold, built from the data): Kisqali's NBRx share is flat at ~54% while CDK4/6 new patients grew 38%;
+  Grow doctors give Kisqali 45% of new patients and reps there mostly hear education needs and access barriers.
   Say "directional, not a cause": notes show where to look, not why share moved.
-- **What the field is hearing**: notes by theme (access, education, competitor, objections). The change compares each
-  theme's **share of notes** in Q2 with Q1 (Q2 has 72 notes vs 112), e.g. education needs 34% → 24%. "Hidden" = under
-  the privacy minimum (5 notes from 3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no
-  good/bad colour.
-- **Most common topics**: what to build approved materials for next (patient materials, monitoring schedule, trial
-  data). Safety mentions are deliberately not on this page: pharmacovigilance owns them, each goes to the Safety queue.
-- **Which doctors** (HCP segments, draft rules): how commercial teams already segment, potential (CDK4/6 volume) ×
-  Kisqali's share of new patients, built twice a year and held. PFNA adds *why*: what reps hear from each segment.
-  - **Access, every segment**: 12 issues with no resolution logged go to the access & reimbursement team whatever the
-    segment, est. $838,080 lifetime value at list price, not a forecast. Access help is never steered by how much a
-    doctor prescribes (OIG inducement concern, A2). 4 of the 12 sit with Light touch doctors, whom a volume-based
-    call plan sees least, and prescription data doesn't show access problems.
-  - **Grow**: 15 doctors, 44% of volume, Kisqali 45% of new patients vs 55% overall: more call time with approved
-    materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+ days: check the plan.
-- **Brand performance**: tiles on one baseline (Apr–May vs Jan–Feb). Say it straight: NBRx is up 38% because the whole
-  CDK4/6 market grew; NBRx share is flat. The TRx gap narrows partly by itself (3-year vs 2-year course).
+- **1. Result: brand performance** (syndicated Rx, ~2-week lag): tiles on one baseline (Apr–May vs Jan–Feb). Say it
+  straight: NBRx is up 38% because the whole CDK4/6 market grew; NBRx share is flat. TRx share is up 5 pts and the
+  TRx gap narrows partly by itself (3-year vs 2-year course): TRx is a lagging indicator.
+- **2. Why: what the field is hearing**: notes by theme. The change compares each theme's **share of notes** in Q2
+  with Q1 (Q2 has 72 notes vs 112), e.g. education needs 34% → 24%. "Hidden" = under the privacy minimum (5 notes from
+  3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no good/bad colour.
+- **3. Most common topics**: one colour, bars labelled "notes · theme". What to build MLR-approved materials for next.
+  Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
+- **4. Where to act: HCP segmentation** (draft rules): how commercial teams already segment, potential (CDK4/6
+  volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. PFNA adds *why*: what reps hear.
+  - **Access, every segment**: 12 issues with no resolution logged go to the access & reimbursement (hub) team
+    whatever the segment: revenue at risk $838,080, an estimate at WAC list price, not a forecast. Access help is
+    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 4 of the 12 sit with Light touch
+    doctors, whom a volume-based call plan sees least.
+  - **Grow**: 15 doctors, 44% of volume, Kisqali 45% of new patients vs 55% across all doctors (Jan–May): more call
+    time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
+    days: check the call plan.
+  - **Why is Defend "numbers hidden"?** Only 2 doctors fall in it. Under 3, its shares would be those two doctors'
+    own prescribing, so we show the size only. More doctors in the data (a full district) make it appear.
+- **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
+  2 · 2 · 2 (A17), which shows what a full district would look like (15 of 24 topics instead of 5). Demo numbers are
+  for illustration, not decisions. Segments keep their 3-doctor rule in both.
+- **Industry terms on this page** (expander on every page): worded after our course glossary (Week 1 handout, S106):
+  NBRx vs NRx vs TRx, share, Rx panel / syndicated data, decile, writer, targeting / segmentation, reach and frequency,
+  hub, utilization management (PA, step edit), WAC / gross-to-net, MLR, medical affairs / MSL, PV, human in the loop,
+  agentic AI. Use the terms out loud: "our dollars are at WAC, before gross-to-net, so net would be lower."
 
 ## Safety queue (drug safety / PV)
 "Every possible safety mention goes here separately from any sales action. A person decides; the AI never
