@@ -536,7 +536,7 @@ how_it_works(
         "multiplied in: one access issue is about one patient start, so multiplying by volume "
         "would double count.",
         "**Lifetime value per patient (mentor, Dec 4):** list price per 28-day cycle × expected "
-        "cycles = $15,200 × (62.8% who finish 39 cycles + 19.7% who stop for side effects after "
+        "cycles = $15,280 (Novartis list price, S094) × (62.8% who finish 39 cycles + 19.7% who stop for side effects after "
         "about 4.5) ≈ 25 cycles ≈ "
         f"${value:,.0f}. Patients who stop for other reasons count as 0, so it is a lower bound; "
         "net revenue after rebates is lower and not public. **Value protected** = issues the "

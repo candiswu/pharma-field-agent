@@ -2,8 +2,8 @@
   "_comment": "Inputs for the dashboard's dollar estimate. Counts come from data; these rates do not. Explained in docs/dashboard/CALCULATIONS.md.",
   "lifetime_value": {
     "_comment": "A10 revised (mentor, Dec 4): value per patient = lifetime value, the average list-price revenue from one patient who starts adjuvant Kisqali. Lower bound: patients who stop for reasons other than side effects count as 0 cycles.",
-    "price_per_cycle_usd": 15200,
-    "price_source": "S012 (GoodRx, Feb 2025, list price per 28-day pack of the 400 mg dose; unverified, no official WAC found); CMS list baseline about $15,120 (secondary)",
+    "price_per_cycle_usd": 15280,
+    "price_source": "S094 (Novartis Kisqali cost page: list price (WAC) $15,280 per 4-week month for the 400 mg dose strength, as of 2026-08-26; same figure reported as of 2025-02-24, so taken as the price in force in 2026). Replaces the secondary S012 ($15,200)",
     "cycles_full_course": 39,
     "cycles_source": "3 years x 13 cycles of 28 days (S009, S011)",
     "share_complete_course": 0.628,
