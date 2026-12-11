@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Brief check-in with Dr. Harlow with nothing new raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Quick hello with Dr. Harlow. Nothing new.\"}]},{\"summary\":\"Dr. Harlow's nurses reported they already use the dosing card.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"His nurses said they already use the dosing card.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no new request or question; the nurses already use the dosing card. The earlier medical information request from H026-N01 is not mentioned in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Nothing new. His nurses said they already use the dosing card.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5407,
+      "output_tokens": 399,
+      "reported_cost_usd": 0.029230199999999998,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.164449292002246
+  }
+]

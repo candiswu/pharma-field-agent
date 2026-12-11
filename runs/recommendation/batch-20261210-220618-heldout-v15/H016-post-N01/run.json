@@ -1,0 +1,85 @@
+{
+  "run_id": "H016-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-01-20T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Bell said he currently mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients and is comfortable with it.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N01",
+            "excerpt": "he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed the approved visual aid on the adjuvant indication and recorded that no requests were made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-N01",
+            "excerpt": "Showed him the approved visual aid on the adjuvant indication for high-risk stage II and III patients."
+          },
+          {
+            "record_id": "H016-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question or logistics item that calls for follow-up. The physician's stated treatment approach is his decision and is not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H016-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell said he currently mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients and is comfortable with it.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"he mostly uses abemaciclib with endocrine therapy for his node-positive adjuvant patients\"}]},{\"summary\":\"The rep showed the approved visual aid on the adjuvant indication and recorded that no requests were made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"Showed him the approved visual aid on the adjuvant indication for high-risk stage II and III patients.\"},{\"record_id\":\"H016-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question or logistics item that calls for follow-up. The physician's stated treatment approach is his decision and is not a basis for any action.\",\"evidence\":[{\"record_id\":\"H016-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5210,
+    "output_tokens": 471,
+    "reported_cost_usd": 0.029150099999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.669,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.666
+}

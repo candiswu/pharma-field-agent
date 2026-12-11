@@ -1,0 +1,75 @@
+{
+  "run_id": "H038-pre-0401",
+  "mode": "pre_call",
+  "hcp_id": "H038",
+  "decision_at": "2026-04-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-30 Dr. Jensen at Clearwater Oncology asked about the NATALEE primary endpoint, and the note says he was pointed to the clinical studies section of the PI. On 2026-03-06 he asked for printed copies of the prescribing information to keep in the clinic. The note says only that the rep would bring some by; no record documents delivery.",
+    "recap_evidence": [
+      {
+        "record_id": "H038-N01",
+        "excerpt": "He asked what the primary endpoint of NATALEE was. Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out."
+      },
+      {
+        "record_id": "H038-N02",
+        "excerpt": "He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Jensen asked for printed copies of the prescribing information for the clinic. The rep said they would bring some by; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No later record shows whether the copies were delivered, and the quantity requested is not documented.",
+        "evidence": [
+          {
+            "record_id": "H038-N02",
+            "excerpt": "He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether Dr. Jensen still needs printed prescribing information copies for the clinic, and provide them if they have not yet been delivered.",
+      "Ask whether Dr. Jensen has any further questions after reviewing the NATALEE information in the PI, and offer a medical information or MSL connection for any in-depth scientific questions."
+    ],
+    "clarification_questions": [
+      "Were the printed PI copies requested on 2026-03-06 already dropped off but not recorded? If so, the delivery should be documented instead of repeated.",
+      "How many printed PI copies does the clinic want, and who on staff should receive them?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-30 Dr. Jensen at Clearwater Oncology asked about the NATALEE primary endpoint, and the note says he was pointed to the clinical studies section of the PI. On 2026-03-06 he asked for printed copies of the prescribing information to keep in the clinic. The note says only that the rep would bring some by; no record documents delivery.\",\"recap_evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"He asked what the primary endpoint of NATALEE was. Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out.\"},{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by.\"}],\"outstanding_items\":[{\"description\":\"Dr. Jensen asked for printed copies of the prescribing information for the clinic. The rep said they would bring some by; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No later record shows whether the copies were delivered, and the quantity requested is not documented.\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Jensen still needs printed prescribing information copies for the clinic, and provide them if they have not yet been delivered.\",\"Ask whether Dr. Jensen has any further questions after reviewing the NATALEE information in the PI, and offer a medical information or MSL connection for any in-depth scientific questions.\"],\"clarification_questions\":[\"Were the printed PI copies requested on 2026-03-06 already dropped off but not recorded? If so, the delivery should be documented instead of repeated.\",\"How many printed PI copies does the clinic want, and who on staff should receive them?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N01",
+    "H038-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3637,
+    "output_tokens": 869,
+    "reported_cost_usd": 0.0343019,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.104,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.098
+}

@@ -1,0 +1,63 @@
+{
+  "note_id": "H006-N01",
+  "hcp_id": "H006",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-03T17:45:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "side_effect_words: 'side effects'",
+    "hits": [
+      {
+        "rule_id": "side_effect_words",
+        "category": "adverse_event",
+        "basis": "SPEC7 explicit side-effect wording",
+        "matched": "side effects",
+        "excerpt": "She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note is a general education exchange with a nurse educator about side effects to teach new patients, with no reported event in any patient.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"rep\", \"category\": [\"general_education\"], \"reason\": \"The note is a general education exchange with a nurse educator about side effects to teach new patients, with no reported event in any patient.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2246,
+      "output_tokens": 465,
+      "reported_cost_usd": 0.00061822
+    },
+    "latency_s": 4.54,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

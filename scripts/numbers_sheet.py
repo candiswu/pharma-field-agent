@@ -40,7 +40,7 @@ from validate_data import validate  # noqa: E402
 from pfna.insights import latest_run  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
-GATE = ROOT / "runs/eval_gate/baseline_v4.json"
+GATE = ROOT / "runs/eval_gate/baseline_v5.json"
 OUT = ROOT / "docs/NUMBERS.md"
 
 
@@ -92,11 +92,12 @@ def build() -> str:
         ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
         ("Safety", "Forwarded within 24 hours", f"{on_time} of {len(judged)}", "Overview (target: 24 h, A4)"),
-        ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S012"),
+        ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S012 (UNVERIFIED secondary source; replace with a dated list price)"),
         ("Dollars", "Expected cycles per starting patient", f"{ltv['expected_cycles']:.1f} = {lv['share_complete_course']:.1%} × {lv['cycles_full_course']} + {lv['share_stop_side_effects']:.1%} × {lv['cycles_before_side_effect_stop']}", "S064, S065"),
         ("Dollars", "Lifetime value per patient (lower bound)", f"${value:,.0f}", "A10 (mentor, Dec 4)"),
         ("Dollars", "Conservative scenario per patient", f"${float(d['value_conservative_usd']):,.0f}", "A10"),
-        ("Dollars", "Chance an access problem means the patient never starts", _pct(rate), "S066 (Doshi 2018)"),
+        ("Dollars", "Abandonment applied per open access issue", _pct(rate),
+         "S066 (all approved oral cancer Rx, 2014-15); per-issue use is A19"),
         ("Dollars", "At risk per open access issue", f"${rate * value:,.0f}", "18% × LTV"),
         ("Dollars", "Open or unknown access issues (Jun 30)", f"{n_open}", f"insights run {run_dir.name}"),
         ("Dollars", "Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}", "Overview"),

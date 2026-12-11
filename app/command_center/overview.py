@@ -70,7 +70,8 @@ def _kpis() -> None:
                     f"{n_resolved} resolved per office", delta_color="off")  # fmt: skip
         st.caption(
             f"Pilot period, as of Jun 30. Dollars are estimates (A10): each access issue = "
-            f"{rate:.0%} chance a patient never starts × ${value:,.0f} lifetime value per patient "
+            f"{rate:.0%} abandonment (S066: approved oral cancer prescriptions not filled within 90 days; applied "
+            f"per open issue, A19) × ${value:,.0f} lifetime value per patient "
             "(list price). Our test notes are enriched with safety cases on purpose; in real "
             "field notes about 1% carry a safety signal (mentor, A35)."
         )

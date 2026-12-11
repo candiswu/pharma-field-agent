@@ -1,0 +1,92 @@
+{
+  "run_id": "H042-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "decision_at": "2026-02-19T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Thornton's nurse practitioner, who handles most adjuvant follow-up visits, asked how practices usually space the ECG and liver test visits over the first months on treatment.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H042-N02",
+            "excerpt": "Her question was how practices usually space the ECG and liver test visits over the first months on treatment."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the NP to the PI monitoring section and showed the approved monitoring calendar on screen, which answers the question on-label.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H042-N02",
+            "excerpt": "Pointed her to the monitoring section of the PI and pulled up the approved monitoring calendar on screen"
+          }
+        ]
+      },
+      {
+        "summary": "This call follows up on Dr. Thornton's earlier suggestion that the rep connect with her nurse practitioner.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H042-N01",
+            "excerpt": "suggested I connect with her"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The NP's monitoring-schedule question was answered on-label with the PI and the approved monitoring calendar, and the note records no further request. This does not mean every future need is covered.",
+        "evidence": [
+          {
+            "record_id": "H042-N02",
+            "excerpt": "Pointed her to the monitoring section of the PI and pulled up the approved monitoring calendar on screen"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Thornton's nurse practitioner, who handles most adjuvant follow-up visits, asked how practices usually space the ECG and liver test visits over the first months on treatment.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H042-N02\",\"excerpt\":\"Her question was how practices usually space the ECG and liver test visits over the first months on treatment.\"}]},{\"summary\":\"The rep pointed the NP to the PI monitoring section and showed the approved monitoring calendar on screen, which answers the question on-label.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H042-N02\",\"excerpt\":\"Pointed her to the monitoring section of the PI and pulled up the approved monitoring calendar on screen\"}]},{\"summary\":\"This call follows up on Dr. Thornton's earlier suggestion that the rep connect with her nurse practitioner.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H042-N01\",\"excerpt\":\"suggested I connect with her\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The NP's monitoring-schedule question was answered on-label with the PI and the approved monitoring calendar, and the note records no further request. This does not mean every future need is covered.\",\"evidence\":[{\"record_id\":\"H042-N02\",\"excerpt\":\"Pointed her to the monitoring section of the PI and pulled up the approved monitoring calendar on screen\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H042-N02",
+    "H042-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5298,
+    "output_tokens": 919,
+    "reported_cost_usd": 0.0387745,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.43,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.425
+}

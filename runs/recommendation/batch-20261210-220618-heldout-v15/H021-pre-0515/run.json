@@ -1,0 +1,68 @@
+{
+  "run_id": "H021-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H021",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Three routine visits with Dr. Holloway at Eastbrook Oncology are on record. On 2026-01-29 NATALEE results were reviewed with the approved visual aid; she said she was comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. On 2026-03-05 approved patient brochures were left with her nurses. On 2026-04-16 she said the clinic was very busy and she has what she needs for now.",
+    "recap_evidence": [
+      {
+        "record_id": "H021-N01",
+        "excerpt": "She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions."
+      },
+      {
+        "record_id": "H021-N02",
+        "excerpt": "Left a few approved patient brochures with her nurses on the way out. Nothing new."
+      },
+      {
+        "record_id": "H021-N03",
+        "excerpt": "She mentioned the clinic has been very busy lately and said she has what she needs for now."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Briefly check in with Dr. Holloway, keeping the visit short given the busy clinic she described on 2026-04-16.",
+      "Ask whether she or her nursing staff have any new questions or resource requests since she said she had what she needs."
+    ],
+    "clarification_questions": [
+      "The notes are labeled with speaker 'physician' but read as rep-written visit notes. Should the statements be treated as Dr. Holloway's own words as relayed by the rep?",
+      "Have there been any contacts or requests from Eastbrook Oncology since 2026-04-16 that are not in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Three routine visits with Dr. Holloway at Eastbrook Oncology are on record. On 2026-01-29 NATALEE results were reviewed with the approved visual aid; she said she was comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. On 2026-03-05 approved patient brochures were left with her nurses. On 2026-04-16 she said the clinic was very busy and she has what she needs for now.\",\"recap_evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions.\"},{\"record_id\":\"H021-N02\",\"excerpt\":\"Left a few approved patient brochures with her nurses on the way out. Nothing new.\"},{\"record_id\":\"H021-N03\",\"excerpt\":\"She mentioned the clinic has been very busy lately and said she has what she needs for now.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Briefly check in with Dr. Holloway, keeping the visit short given the busy clinic she described on 2026-04-16.\",\"Ask whether she or her nursing staff have any new questions or resource requests since she said she had what she needs.\"],\"clarification_questions\":[\"The notes are labeled with speaker 'physician' but read as rep-written visit notes. Should the statements be treated as Dr. Holloway's own words as relayed by the rep?\",\"Have there been any contacts or requests from Eastbrook Oncology since 2026-04-16 that are not in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H021-N01",
+    "H021-N02",
+    "H021-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3765,
+    "output_tokens": 762,
+    "reported_cost_usd": 0.0331986,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.528,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.525
+}

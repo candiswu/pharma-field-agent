@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce's navigator asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali.\"}]},{\"summary\":\"The rep said they would bring materials; the note does not record that they were given.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N03\",\"excerpt\":\"Told her I would bring some.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The navigator asked for approved patient materials on starting adjuvant Kisqali, and the rep's promise to bring them is not yet recorded as fulfilled. The rep can bring approved patient materials directly.\",\"evidence\":[{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali.\"},{\"record_id\":\"H024-N03\",\"excerpt\":\"Told her I would bring some.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5430,
+      "output_tokens": 496,
+      "reported_cost_usd": 0.0313546,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.703941375017166
+  }
+]

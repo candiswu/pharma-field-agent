@@ -1,0 +1,65 @@
+{
+  "run_id": "H024-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "decision_at": "2026-01-23T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_medical_follow_up",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "Listened to his reasoning, then went through the NATALEE results with the approved visual aid and pointed out that high-risk stage II patients are included in the adjuvant indication."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "Listened to his reasoning, then went through the NATALEE results with the approved visual aid and pointed out that high-risk stage II patients are included in the adjuvant indication."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_medical_follow_up\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H024-N01\", \"excerpt\": \"Listened to his reasoning, then went through the NATALEE results with the approved visual aid and pointed out that high-risk stage II patients are included in the adjuvant indication.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_medical_follow_up\", \"handled_by\": \"medical_information\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H024-N01\", \"excerpt\": \"Listened to his reasoning, then went through the NATALEE results with the approved visual aid and pointed out that high-risk stage II patients are included in the adjuvant indication.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}

@@ -1,0 +1,74 @@
+{
+  "run_id": "H020-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-02-12T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff reported the office is pausing vendor visits the first week of March for a records changeover.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H020-N02",
+            "excerpt": "office is pausing vendor visits the first week of March for a records changeover"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "outside the first week of March (office vendor-visit pause)",
+        "rationale": "The office has paused vendor visits for the first week of March, so plan any visits around that window. This note is site-level, so confirm whether the pause applies to all providers at the site.",
+        "evidence": [
+          {
+            "record_id": "H020-N02",
+            "excerpt": "office is pausing vendor visits the first week of March"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff reported the office is pausing vendor visits the first week of March for a records changeover.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H020-N02\",\"excerpt\":\"office is pausing vendor visits the first week of March for a records changeover\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"outside the first week of March (office vendor-visit pause)\",\"rationale\":\"The office has paused vendor visits for the first week of March, so plan any visits around that window. This note is site-level, so confirm whether the pause applies to all providers at the site.\",\"evidence\":[{\"record_id\":\"H020-N02\",\"excerpt\":\"office is pausing vendor visits the first week of March\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N02",
+    "H020-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5166,
+    "output_tokens": 522,
+    "reported_cost_usd": 0.0297103,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.2,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.196
+}

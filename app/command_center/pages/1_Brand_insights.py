@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -175,20 +177,22 @@ trend_chart("month", "Trend by month (month of the interaction)")
 
 # ---- brand performance (Rx data) next to what the field heard: does the trend match the notes? ----
 st.subheader("Brand performance: territory prescriptions by month")
-perf = pd.DataFrame(territory_rx(BRAND))
+# Only Rx months published by the insights run's date: the notes and the Rx data share one as-of date (no future data).
+perf = pd.DataFrame(territory_rx(BRAND, datetime.fromisoformat(m["as_of"])))
 if perf.empty:
     st.write("No brand data.")
 else:
     first, last = perf.iloc[:2], perf.iloc[-2:]
     k = st.columns(4)
-    k[0].metric("Kisqali TRx, latest month", int(perf.trx.iloc[-1]),
+    k[0].metric(f"Kisqali TRx, {perf.month.iloc[-1]}", f"{perf.trx.iloc[-1]:,.1f}",
                 f"{last.trx.sum() / first.trx.sum() - 1:+.0%} vs first two months")  # fmt: skip
-    k[1].metric("New-to-brand patients, latest month", int(perf.nbrx.iloc[-1]),
+    k[1].metric(f"New-to-brand patients, {perf.month.iloc[-1]}", f"{perf.nbrx.iloc[-1]:,.1f}",
                 f"{last.nbrx.sum() / max(1, first.nbrx.sum()) - 1:+.0%} vs first two months")  # fmt: skip
     has_class = "class_trx" in perf
     if has_class:
         k[2].metric(
-            "Kisqali share of new CDK4/6 patients", f"{perf.nbrx.sum() / perf.class_nbrx.sum():.0%}"
+            "Kisqali share of new CDK4/6 patients, year to date",
+            f"{perf.nbrx.sum() / perf.class_nbrx.sum():.0%}",
         )
         k[3].metric("Kisqali share of CDK4/6 TRx", f"{perf.trx_share.iloc[-1]:.0%}",
                     f"{(perf.trx_share.iloc[-1] - perf.trx_share.iloc[0]) * 100:+.0f} pts since {perf.month.iloc[0]}")  # fmt: skip
@@ -220,8 +224,10 @@ else:
     st.caption(
         (
             "Fictional data shaped to Kisqali's real direction: new patients have levelled off at a high share since "
-            "the Sept 2024 adjuvant approval, while total prescriptions keep rising because patients stay on a 3-year "
-            "course (S001, S034, S083, S084; numbers are synthetic, A13). "
+            "the Sept 2024 adjuvant approval (S001), while total prescriptions keep rising because patients stay on "
+            "therapy for up to 3 years (S009, S039). Direction only: Novartis reports global sales (all settings) "
+            "still growing in early 2026 but more slowly (S083) and a US new-patient share above 60% (manufacturer "
+            "claim, S084). Numbers are synthetic (A13). "
             if has_class
             else "Older synthetic set (brand_v3), not yet shaped to the market trend; brand_v4 adds the trend and the "
             "CDK4/6 class view. "

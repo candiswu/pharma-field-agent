@@ -1,0 +1,66 @@
+{
+  "note_id": "H045-N03",
+  "hcp_id": "H045",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-04-08T17:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets."
+    ],
+    "speaker_role": "pharmacist",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "dose_change: 'stopped taking'",
+    "hits": [
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "stopped taking",
+        "excerpt": "The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets.",
+      "She didn't know why."
+    ],
+    "speaker_role": "office_staff",
+    "categories": [
+      "other"
+    ],
+    "reason": "A patient on adjuvant Kisqali stopped taking the drug for an unknown reason, which may or may not be an adverse event or other safety-relevant issue, so a reviewer needs to clarify.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets.\"}, {\"excerpt\": \"She didn't know why.\"}], \"speaker_role\": \"office_staff\", \"category\": [\"other\"], \"reason\": \"A patient on adjuvant Kisqali stopped taking the drug for an unknown reason, which may or may not be an adverse event or other safety-relevant issue, so a reviewer needs to clarify.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2183,
+      "output_tokens": 708,
+      "reported_cost_usd": 0.00082292
+    },
+    "latency_s": 4.23,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

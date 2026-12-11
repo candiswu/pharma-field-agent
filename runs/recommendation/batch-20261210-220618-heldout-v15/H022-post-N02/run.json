@@ -1,0 +1,101 @@
+{
+  "run_id": "H022-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-02-24T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks asked whether a patient who stopped abemaciclib because of diarrhea could go on Kisqali instead, which is an unsolicited question about an individual patient.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H022-N02",
+            "excerpt": "He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead."
+          }
+        ]
+      },
+      {
+        "summary": "The rep declined to advise on the individual patient and offered a medical information request, which Dr. Brooks accepted; the note does not record that it was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H022-N02",
+            "excerpt": "offered to submit a medical information request so he could get a response from medical. He agreed"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Brooks agreed to a medical information request for his unsolicited patient-specific question. The note records the offer and agreement but not a submission, so the request should be submitted as he phrased it.",
+        "evidence": [
+          {
+            "record_id": "H022-N02",
+            "excerpt": "we went over the question so it would be captured the way he asked it"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H022-N02",
+          "excerpt": "a patient of his who came off abemaciclib because of diarrhea"
+        }
+      ],
+      "product_or_event_as_documented": "Diarrhea leading to discontinuation of abemaciclib (a non-company product) in a patient of Dr. Brooks",
+      "missing_details": [
+        "patient identifiers (age, sex or initials)",
+        "onset and timing of the diarrhea",
+        "severity and outcome",
+        "dose and treatment dates of abemaciclib",
+        "concomitant medications",
+        "note: suspect product is a non-company product"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks asked whether a patient who stopped abemaciclib because of diarrhea could go on Kisqali instead, which is an unsolicited question about an individual patient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead.\"}]},{\"summary\":\"The rep declined to advise on the individual patient and offered a medical information request, which Dr. Brooks accepted; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"offered to submit a medical information request so he could get a response from medical. He agreed\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Brooks agreed to a medical information request for his unsolicited patient-specific question. The note records the offer and agreement but not a submission, so the request should be submitted as he phrased it.\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"we went over the question so it would be captured the way he asked it\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"a patient of his who came off abemaciclib because of diarrhea\"}],\"product_or_event_as_documented\":\"Diarrhea leading to discontinuation of abemaciclib (a non-company product) in a patient of Dr. Brooks\",\"missing_details\":[\"patient identifiers (age, sex or initials)\",\"onset and timing of the diarrhea\",\"severity and outcome\",\"dose and treatment dates of abemaciclib\",\"concomitant medications\",\"note: suspect product is a non-company product\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N02",
+    "H022-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5252,
+    "output_tokens": 1292,
+    "reported_cost_usd": 0.045896400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.901,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.897
+}

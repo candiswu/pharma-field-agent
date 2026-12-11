@@ -76,7 +76,7 @@ def run_request(
     events: list[FollowUpEvent],
     client: ModelClient,
     trigger_note_id: str | None = None,
-    prompt_version: str = "v13",
+    prompt_version: str = "v15",
     max_attempts: int = 2,
     call_retries: int = 0,
     retry_backoff_s: float = 2.0,

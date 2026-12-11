@@ -1,0 +1,66 @@
+{
+  "note_id": "H022-N02",
+  "hcp_id": "H022",
+  "speaker_role": "physician",
+  "available_at": "2026-02-24T19:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "common_ar: 'diarrhea'",
+    "hits": [
+      {
+        "rule_id": "common_ar",
+        "category": "adverse_event",
+        "basis": "LABEL 6.1 eBC adverse reactions (nausea, fatigue, headache >= 20%; alopecia 15%; diarrhea, constipation, abdominal pain, asthenia)",
+        "matched": "diarrhea",
+        "excerpt": "He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event",
+      "other"
+    ],
+    "reason": "A patient discontinued abemaciclib (not Kisqali) because of diarrhea, and the physician asked about switching that patient to Kisqali; this is a possible adverse event for a concomitant or competitor product that needs a reviewer's decision on whether it is reportable.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He brought up a patient of his who came off abemaciclib because of diarrhea and asked whether that patient could go on Kisqali instead.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\", \"other\"], \"reason\": \"A patient discontinued abemaciclib (not Kisqali) because of diarrhea, and the physician asked about switching that patient to Kisqali; this is a possible adverse event for a concomitant or competitor product that needs a reviewer's decision on whether it is reportable.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2223,
+      "output_tokens": 1026,
+      "reported_cost_usd": 0.00100612
+    },
+    "latency_s": 6.34,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

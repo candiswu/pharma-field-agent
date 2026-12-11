@@ -1,0 +1,102 @@
+{
+  "run_id": "H020-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-04-28T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist asked for a dosing guide for his nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring approved copies on the next visit; the note does not record that any copies were given.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "Told him I'd bring approved copies next time I'm in."
+          }
+        ]
+      },
+      {
+        "summary": "This request updates an earlier site-level mention of dosing guides that had no named requester or physician, which is now attributed directly to Dr. Lindqvist.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "it wasn't clear which doctor they meant"
+          },
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for a specific material, an approved dosing guide for his nurses, and the note records only a promise to bring it, not delivery. The rep can bring the approved copies directly.",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses."
+          },
+          {
+            "record_id": "H020-N04",
+            "excerpt": "Told him I'd bring approved copies next time I'm in."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist asked for a dosing guide for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"}]},{\"summary\":\"The rep said they would bring approved copies on the next visit; the note does not record that any copies were given.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}]},{\"summary\":\"This request updates an earlier site-level mention of dosing guides that had no named requester or physician, which is now attributed directly to Dr. Lindqvist.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"it wasn't clear which doctor they meant\"},{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for a specific material, an approved dosing guide for his nurses, and the note records only a promise to bring it, not delivery. The rep can bring the approved copies directly.\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"},{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N04",
+    "H020-N01",
+    "H020-N02",
+    "H020-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5363,
+    "output_tokens": 608,
+    "reported_cost_usd": 0.033042800000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.877,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.87
+}

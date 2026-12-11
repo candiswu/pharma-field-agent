@@ -1,0 +1,69 @@
+{
+  "run_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_access_support",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_access_support\", \"speaker_role\": \"coordinator\", \"evidence\": [{\"record_id\": \"H004-N04\", \"excerpt\": \"She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_access_support\", \"handled_by\": \"access_reimbursement\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H004-N04\", \"excerpt\": \"She said they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January.\"}]}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N04",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

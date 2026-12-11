@@ -1,0 +1,74 @@
+{
+  "run_id": "H049-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "decision_at": "2026-06-15T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off dosing cards at the Glenwood front desk; no request, question or other contact is recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H049-N04",
+            "excerpt": "Dropped off dosing cards at front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records only a completed materials drop-off with no request, question or issue raised. The open P&T review item from prior notes is not mentioned and belongs to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H049-N04",
+            "excerpt": "Dropped off dosing cards at front desk."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off dosing cards at the Glenwood front desk; no request, question or other contact is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H049-N04\",\"excerpt\":\"Dropped off dosing cards at front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a completed materials drop-off with no request, question or issue raised. The open P&T review item from prior notes is not mentioned and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H049-N04\",\"excerpt\":\"Dropped off dosing cards at front desk.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H049-N04",
+    "H049-N01",
+    "H049-N02",
+    "H049-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5449,
+    "output_tokens": 324,
+    "reported_cost_usd": 0.027979200000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.703,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.697
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kim asked for a few approved patient brochures about starting adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"He asked for a few approved patient brochures about starting adjuvant Kisqali.\"}]},{\"summary\":\"The rep said they would bring the brochures by; the note does not record that they were delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"Told him I would bring them by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Kim\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Kim requested approved patient brochures on starting adjuvant Kisqali, and the note records only the rep's intent to bring them. Delivering them is a direct rep task.\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"He asked for a few approved patient brochures about starting adjuvant Kisqali.\"},{\"record_id\":\"H032-N04\",\"excerpt\":\"Told him I would bring them by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5368,
+      "output_tokens": 480,
+      "reported_cost_usd": 0.0305521,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.8035952920035925
+  }
+]

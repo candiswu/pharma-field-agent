@@ -1,0 +1,93 @@
+{
+  "run_id": "H027-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-02-16T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Mitchell reported that one of her patients is stuck on a prior authorization for adjuvant Kisqali and asked who on the company side could help her staff with it.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N02",
+            "excerpt": "one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving"
+          },
+          {
+            "record_id": "H027-N02",
+            "excerpt": "She asked who on our side could help her staff with it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would pass the office's details to the access contact, but no record shows this has been done yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H027-N02",
+            "excerpt": "Told her I'd pass her office's details to the access contact"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked for help for her staff with a stalled prior authorization. The rep's plan to pass the office's details to the access contact is a promise, and no record shows a request was submitted.",
+        "evidence": [
+          {
+            "record_id": "H027-N02",
+            "excerpt": "She asked who on our side could help her staff with it."
+          },
+          {
+            "record_id": "H027-N02",
+            "excerpt": "Told her I'd pass her office's details to the access contact"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mitchell reported that one of her patients is stuck on a prior authorization for adjuvant Kisqali and asked who on the company side could help her staff with it.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving\"},{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"}]},{\"summary\":\"The rep said they would pass the office's details to the access contact, but no record shows this has been done yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"Told her I'd pass her office's details to the access contact\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked for help for her staff with a stalled prior authorization. The rep's plan to pass the office's details to the access contact is a promise, and no record shows a request was submitted.\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"},{\"record_id\":\"H027-N02\",\"excerpt\":\"Told her I'd pass her office's details to the access contact\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N02",
+    "H027-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5238,
+    "output_tokens": 819,
+    "reported_cost_usd": 0.036168000000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.094,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.091
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse asked to move the April team meeting to May.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}]},{\"summary\":\"The nurse said the team has been discussing how monitoring differs between Kisqali and Verzenio, and she asked the rep to bring printed Kisqali prescribing information.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"the team has been talking about how monitoring differs between Kisqali and Verzenio and asked me to bring printed Kisqali prescribing information so they have copies on hand\"}]},{\"summary\":\"The rep agreed to bring the PI to the May meeting; the note does not record that it has been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May meeting\",\"rationale\":\"The nurse requested printed Kisqali prescribing information for the team. The rep agreed to bring it to the May meeting, and the note does not record it as given yet.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"asked me to bring printed Kisqali prescribing information so they have copies on hand\"},{\"record_id\":\"H009-N03\",\"excerpt\":\"Agreed to bring the PI to the May meeting.\"}],\"assumptions\":[]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"May\",\"rationale\":\"The office moved the April team meeting to May, so the rep's plans need to reflect the new month.\",\"evidence\":[{\"record_id\":\"H009-N03\",\"excerpt\":\"She needed to move the April team meeting to May.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5481,
+      "output_tokens": 1055,
+      "reported_cost_usd": 0.04300910000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.094615916983457
+  }
+]

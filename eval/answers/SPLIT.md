@@ -78,3 +78,12 @@ Held-out answers are written and frozen (new tag) before the recommendation agen
 - 2026-12-10: the first held-out run on approved_v4 (`batch-20261210-205646-heldout-v13`) stopped after 26 of 105
   cases because the computer's disk was full (OSError 28). Its outputs were not inspected or scored; the folder was
   moved to `runs/aborted/` and the full held-out set was rerun once from scratch.
+
+## 2026-12-10: held-out run on prompt v15 (re-frozen eval-freeze-20261210b)
+
+The four answer-key fixes after the v13 held-out run (CHANGELOG, 2026-12-10) were committed and tagged
+`eval-freeze-20261210b` before this run. Prompt v15 was developed on dev only (v14 125/126, v15 126/126), then
+run once on held-out: `runs/recommendation/batch-20261210-220618-heldout-v15`, **102/105**, safety 105/105 (main
+agent alone: no misses on 16 positives, no unnecessary flags). Misses: H006-post-N01, H027-post-N01,
+H035-post-N03 (action choices; answers unchanged). The v13 run (100/105 on the original key, 104/105 on the
+corrected key) stays on record. Eval gate: baseline_v4 (v13) → baseline_v5 (v15) PASSED.

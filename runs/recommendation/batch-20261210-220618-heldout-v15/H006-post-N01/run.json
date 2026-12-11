@@ -1,0 +1,99 @@
+{
+  "run_id": "H006-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "decision_at": "2026-02-03T17:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse educator on Dr. Kowalski's team asked a general side-effect education question about what patients should watch for on adjuvant therapy, as she reworks her new-patient teaching.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "asked what side effects she should be preparing patients to watch for"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed her to the PI warnings section and said they would bring approved patient education materials; this is a stated intention, not yet done.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Pointed her to the warnings section of the PI, including the QT and liver monitoring"
+          },
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials"
+          }
+        ]
+      },
+      {
+        "summary": "The nurse educator deferred the rep's offer of a medical information follow-up, so no request was made.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "she said she might take that up later"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The rep committed to bring approved patient education materials to support the nurse educator's new-patient teaching, and the note does not record that they were given. No medical information request was made, so none is submitted now.",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials"
+          },
+          {
+            "record_id": "H006-N01",
+            "excerpt": "She's reworking her new-patient teaching for adjuvant therapy"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse educator on Dr. Kowalski's team asked a general side-effect education question about what patients should watch for on adjuvant therapy, as she reworks her new-patient teaching.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"asked what side effects she should be preparing patients to watch for\"}]},{\"summary\":\"The rep pointed her to the PI warnings section and said they would bring approved patient education materials; this is a stated intention, not yet done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Pointed her to the warnings section of the PI, including the QT and liver monitoring\"},{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials\"}]},{\"summary\":\"The nurse educator deferred the rep's offer of a medical information follow-up, so no request was made.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"she said she might take that up later\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep committed to bring approved patient education materials to support the nurse educator's new-patient teaching, and the note does not record that they were given. No medical information request was made, so none is submitted now.\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials\"},{\"record_id\":\"H006-N01\",\"excerpt\":\"She's reworking her new-patient teaching for adjuvant therapy\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5179,
+    "output_tokens": 845,
+    "reported_cost_usd": 0.036342400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.751,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.729
+}

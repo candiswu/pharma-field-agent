@@ -1,0 +1,75 @@
+{
+  "run_id": "H025-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-05-26T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep had a brief hallway hello with Dr. Siddiqui and recorded no new requests, questions or issues.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H025-N04",
+            "excerpt": "Quick hello with Dr. Siddiqui in the hallway. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item. The earlier open request for ECG monitoring materials isn't mentioned here, so it is left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H025-N04",
+            "excerpt": "Nothing new."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief hallway hello with Dr. Siddiqui and recorded no new requests, questions or issues.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H025-N04\",\"excerpt\":\"Quick hello with Dr. Siddiqui in the hallway. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item. The earlier open request for ECG monitoring materials isn't mentioned here, so it is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H025-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N04",
+    "H025-N01",
+    "H025-N02",
+    "H025-N03",
+    "H025-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5534,
+    "output_tokens": 464,
+    "reported_cost_usd": 0.0314633,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.859,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.856
+}

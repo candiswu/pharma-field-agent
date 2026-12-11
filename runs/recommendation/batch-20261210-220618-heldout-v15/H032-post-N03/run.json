@@ -1,0 +1,73 @@
+{
+  "run_id": "H032-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "decision_at": "2026-04-02T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Brief check-in with Dr. Kim; the rep recorded nothing new and no requests, questions or safety-relevant statements.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H032-N03",
+            "excerpt": "Quick hello with Dr. Kim. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no request, question or logistics item to act on. This does not mean any earlier topic is resolved.",
+        "evidence": [
+          {
+            "record_id": "H032-N03",
+            "excerpt": "Nothing new."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Brief check-in with Dr. Kim; the rep recorded nothing new and no requests, questions or safety-relevant statements.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H032-N03\",\"excerpt\":\"Quick hello with Dr. Kim. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item to act on. This does not mean any earlier topic is resolved.\",\"evidence\":[{\"record_id\":\"H032-N03\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H032-N03",
+    "H032-N01",
+    "H032-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5269,
+    "output_tokens": 304,
+    "reported_cost_usd": 0.0262655,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.644,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.641
+}

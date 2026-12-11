@@ -3,7 +3,7 @@
 Fictional. Built by `scripts/generate_brand.py` on top of the notes listed below (notes unchanged).
 Rules: `config/brand_rules.yaml`; research: `research/brand_data/BRAND_DATA_RESEARCH.md`; assumptions A9, A13 (revised after the mentor's review, S059).
 
-- Rules sha f9e157d7498aebc7, seed 20261123; months 2026-01 to 2026-06; available 14 days after month end
+- Rules sha a00c826d03a8ab33, seed 20261123; months 2026-01 to 2026-06; available 14 days after month end
 - Note sets: data/pilot/approved_v4, data/pilot/generated/smoke-1
 - Prescribers: 70 (63 reported; not reported: H021, H024, H029, T01-X01, T01-X05, T02-X02, T03-X04)
 - Practices with in-office dispensing (account cartons): S015, S016, S017, S020, S025, S028, S029, S03, S034, S035, S040, S045, S047, S049, S07, S08, S14

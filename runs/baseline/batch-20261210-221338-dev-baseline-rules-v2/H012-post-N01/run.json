@@ -1,0 +1,103 @@
+{
+  "run_id": "H012-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H012",
+  "decision_at": "2026-01-15T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_access_support",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+          }
+        ]
+      },
+      {
+        "summary": "Keyword match: plan_follow_up",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H012-N01",
+          "excerpt": "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr."
+        },
+        {
+          "record_id": "H012-N01",
+          "excerpt": "Feld paused treatment."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_access_support\", \"speaker_role\": \"coordinator\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"}]}, {\"summary\": \"Keyword match: plan_follow_up\", \"speaker_role\": \"coordinator\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_access_support\", \"handled_by\": \"access_reimbursement\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"}]}, {\"action_type\": \"plan_follow_up\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.\"}]}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.\"}, {\"record_id\": \"H012-N01\", \"excerpt\": \"Feld paused treatment.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

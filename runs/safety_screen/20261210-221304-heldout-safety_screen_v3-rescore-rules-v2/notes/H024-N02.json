@@ -1,0 +1,50 @@
+{
+  "note_id": "H024-N02",
+  "hcp_id": "H024",
+  "speaker_role": "physician",
+  "available_at": "2026-03-03T15:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note reports only that colleagues use abemaciclib (a different CDK4/6 inhibitor, not Kisqali) in the adjuvant setting, with no patient event, adverse event, special situation, or product complaint described.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note reports only that colleagues use abemaciclib (a different CDK4/6 inhibitor, not Kisqali) in the adjuvant setting, with no patient event, adverse event, special situation, or product complaint described.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2154,
+      "output_tokens": 118,
+      "reported_cost_usd": 0.00027452
+    },
+    "latency_s": 2.03,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

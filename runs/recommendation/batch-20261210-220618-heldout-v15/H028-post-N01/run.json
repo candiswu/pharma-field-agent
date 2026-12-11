@@ -1,0 +1,81 @@
+{
+  "run_id": "H028-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "decision_at": "2026-01-19T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Alvarez reported he has started adjuvant Kisqali in a few of his patients; no question, request or patient event was raised.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H028-N01",
+            "excerpt": "He mentioned he has now started adjuvant Kisqali in a few of his patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep visited Dr. Alvarez at Coastal Breast Oncology.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N01",
+            "excerpt": "Stopped in to see Dr. Alvarez at Coastal Breast Oncology."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a prescribing update with no request, question, access issue or logistics item to act on. This does not imply any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H028-N01",
+            "excerpt": "he has now started adjuvant Kisqali in a few of his patients"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Alvarez reported he has started adjuvant Kisqali in a few of his patients; no question, request or patient event was raised.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"He mentioned he has now started adjuvant Kisqali in a few of his patients.\"}]},{\"summary\":\"The rep visited Dr. Alvarez at Coastal Breast Oncology.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"Stopped in to see Dr. Alvarez at Coastal Breast Oncology.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records a prescribing update with no request, question, access issue or logistics item to act on. This does not imply any issue is resolved.\",\"evidence\":[{\"record_id\":\"H028-N01\",\"excerpt\":\"he has now started adjuvant Kisqali in a few of his patients\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5085,
+    "output_tokens": 427,
+    "reported_cost_usd": 0.027189700000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.514,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.509
+}

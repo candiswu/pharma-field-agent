@@ -1,0 +1,102 @@
+{
+  "run_id": "H020-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H020",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Most recently (2026-04-28), Dr. Lindqvist asked for a dosing guide for his nurses, and the rep said they would bring approved copies at the next visit. At the 2026-03-17 visit there was general conversation about his adjuvant patients, and the dosing guides were not raised. Earlier, on 2026-01-22, an unnamed person at the Maple Grove front desk said 'the doctor' would like dosing guides; which doctor was not clear. Front desk also noted a vendor-visit pause in the first week of March 2026 for a records changeover.",
+    "recap_evidence": [
+      {
+        "record_id": "H020-N04",
+        "excerpt": "He asked for a dosing guide for his nurses. Told him I'd bring approved copies next time I'm in."
+      },
+      {
+        "record_id": "H020-N03",
+        "excerpt": "General conversation about his adjuvant patients. He didn't bring up the dosing guides and I didn't ask."
+      },
+      {
+        "record_id": "H020-N01",
+        "excerpt": "Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant."
+      },
+      {
+        "record_id": "H020-N02",
+        "excerpt": "office is pausing vendor visits the first week of March for a records changeover."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Lindqvist asked for a dosing guide for his nurses. The rep said they would bring approved copies at the next visit; delivery is not documented.",
+        "known_status": null,
+        "uncertainty": "No record after 2026-04-28 shows that approved copies were delivered. The number of copies needed is not documented.",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses. Told him I'd bring approved copies next time I'm in."
+          }
+        ]
+      },
+      {
+        "description": "An unnamed front-desk person asked for dosing guides for 'the doctor' at Maple Grove. No record shows a follow-up or delivery.",
+        "known_status": null,
+        "uncertainty": "The requester and the doctor are unidentified. This may be the same need as Dr. Lindqvist's 2026-04-28 request, or a different doctor's request; it was not raised at the 2026-03-17 visit.",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant."
+          },
+          {
+            "record_id": "H020-N03",
+            "excerpt": "He didn't bring up the dosing guides and I didn't ask."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Deliver the approved dosing guide copies that Dr. Lindqvist requested for his nurses on 2026-04-28.",
+      "Confirm with Dr. Lindqvist or the front desk whether the January 2026 site-level dosing guide request came from him or from another doctor at Maple Grove, and whether it is still needed.",
+      "Confirm with the office how many copies the nurses need and whether any vendor-visit restrictions currently apply."
+    ],
+    "clarification_questions": [
+      "Does the rep have the currently approved dosing guide available to bring, and has it already been delivered outside the documented records?",
+      "Was the January 2026 front-desk request for Dr. Lindqvist or for another prescriber at Maple Grove?",
+      "How many nurses or staff should receive copies?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Most recently (2026-04-28), Dr. Lindqvist asked for a dosing guide for his nurses, and the rep said they would bring approved copies at the next visit. At the 2026-03-17 visit there was general conversation about his adjuvant patients, and the dosing guides were not raised. Earlier, on 2026-01-22, an unnamed person at the Maple Grove front desk said 'the doctor' would like dosing guides; which doctor was not clear. Front desk also noted a vendor-visit pause in the first week of March 2026 for a records changeover.\",\"recap_evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses. Told him I'd bring approved copies next time I'm in.\"},{\"record_id\":\"H020-N03\",\"excerpt\":\"General conversation about his adjuvant patients. He didn't bring up the dosing guides and I didn't ask.\"},{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant.\"},{\"record_id\":\"H020-N02\",\"excerpt\":\"office is pausing vendor visits the first week of March for a records changeover.\"}],\"outstanding_items\":[{\"description\":\"Dr. Lindqvist asked for a dosing guide for his nurses. The rep said they would bring approved copies at the next visit; delivery is not documented.\",\"known_status\":null,\"uncertainty\":\"No record after 2026-04-28 shows that approved copies were delivered. The number of copies needed is not documented.\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses. Told him I'd bring approved copies next time I'm in.\"}]},{\"description\":\"An unnamed front-desk person asked for dosing guides for 'the doctor' at Maple Grove. No record shows a follow-up or delivery.\",\"known_status\":null,\"uncertainty\":\"The requester and the doctor are unidentified. This may be the same need as Dr. Lindqvist's 2026-04-28 request, or a different doctor's request; it was not raised at the 2026-03-17 visit.\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant.\"},{\"record_id\":\"H020-N03\",\"excerpt\":\"He didn't bring up the dosing guides and I didn't ask.\"}]}],\"discussion_objectives\":[\"Deliver the approved dosing guide copies that Dr. Lindqvist requested for his nurses on 2026-04-28.\",\"Confirm with Dr. Lindqvist or the front desk whether the January 2026 site-level dosing guide request came from him or from another doctor at Maple Grove, and whether it is still needed.\",\"Confirm with the office how many copies the nurses need and whether any vendor-visit restrictions currently apply.\"],\"clarification_questions\":[\"Does the rep have the currently approved dosing guide available to bring, and has it already been delivered outside the documented records?\",\"Was the January 2026 front-desk request for Dr. Lindqvist or for another prescriber at Maple Grove?\",\"How many nurses or staff should receive copies?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N01",
+    "H020-N02",
+    "H020-N03",
+    "H020-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3806,
+    "output_tokens": 1640,
+    "reported_cost_usd": 0.0510255,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.009,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.005
+}

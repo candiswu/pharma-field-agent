@@ -1,0 +1,74 @@
+{
+  "run_id": "H027-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-03-30T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the NATALEE enrolled population with Dr. Mitchell using the clinical studies section of the PI, and she asked no questions.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records an on-label PI discussion with no questions or requests, so nothing new is actionable. The earlier prior authorization item is not raised here and belongs to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H027-N03",
+            "excerpt": "No questions."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the NATALEE enrolled population with Dr. Mitchell using the clinical studies section of the PI, and she asked no questions.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H027-N03\",\"excerpt\":\"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records an on-label PI discussion with no questions or requests, so nothing new is actionable. The earlier prior authorization item is not raised here and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H027-N03\",\"excerpt\":\"No questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N03",
+    "H027-N01",
+    "H027-N02",
+    "H027-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5415,
+    "output_tokens": 349,
+    "reported_cost_usd": 0.0283467,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.874,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.868
+}

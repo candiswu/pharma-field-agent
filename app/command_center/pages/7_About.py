@@ -18,15 +18,15 @@ app (professor's feedback, SPEC v1.12).
 
 **Nobody here reads a rep's notes.**
 - Brand insights show only aggregated theme counts, and only when a group rests on at least
-  5 notes from at least 3 reps (A14). Smaller groups are suppressed. A labeled demo threshold
-  exists only because the fictional pilot has two reps.
+  5 notes from at least 3 reps about at least 3 doctors or sites (A14). Smaller groups are
+  suppressed. A labeled demo threshold exists only because the fictional pilot is small (3 reps).
 - Field leadership sees access issues, status, Rx volume and goal gap by territory and
   prescriber, never note text, and never rep rankings.
 - Drug safety is the only page that shows verbatim evidence, because a safety reviewer needs it
   to judge a report (A4). It shows no commercial actions or Rx data.
 
 **Numbers are honest about what they are.** Dollar figures are labeled estimates (A10) with
-fixed, sourced assumptions, their stated range and the formula on screen. Costs are cost-equivalents from real runs.
+fixed assumptions (sourced where we could; the list price, S012, is not yet verified), their stated range and the formula on screen. Costs are cost-equivalents from real runs.
 Missing records stay unknown; failed model outputs are kept as *incomplete*, never as
 "no action" or "no safety concern".
 

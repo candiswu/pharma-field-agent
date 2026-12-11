@@ -1,0 +1,99 @@
+{
+  "run_id": "H043-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "decision_at": "2026-01-12T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ashby said he has started a few adjuvant patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "He said he has started a few adjuvant patients"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ashby asked for monitoring calendars for his nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "asked for monitoring calendars for his nurses"
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed the approved NATALEE summary and said they would bring calendars, but the note does not record them as delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "Showed him the approved NATALEE summary."
+          },
+          {
+            "record_id": "H043-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Ashby's nurses",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for monitoring calendars for his nurses. The rep promised to bring them, but no record shows they were delivered.",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "asked for monitoring calendars for his nurses"
+          },
+          {
+            "record_id": "H043-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ashby said he has started a few adjuvant patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"He said he has started a few adjuvant patients\"}]},{\"summary\":\"Dr. Ashby asked for monitoring calendars for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"}]},{\"summary\":\"The rep showed the approved NATALEE summary and said they would bring calendars, but the note does not record them as delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"Showed him the approved NATALEE summary.\"},{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Ashby's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for monitoring calendars for his nurses. The rep promised to bring them, but no record shows they were delivered.\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"},{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H043-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5106,
+    "output_tokens": 791,
+    "reported_cost_usd": 0.0346972,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.962,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.958
+}

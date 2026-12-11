@@ -1,0 +1,100 @@
+{
+  "run_id": "H042-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "decision_at": "2026-04-02T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Thornton's NP reported that she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H042-N03",
+            "excerpt": "She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the NP the information would be passed to drug safety, but no record documents that it has been forwarded yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H042-N03",
+            "excerpt": "Told her I need to pass this on to our drug safety team and that they may contact her for details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no commercial request, question or logistics item. The reported event is handled only through the safety result.",
+        "evidence": [
+          {
+            "record_id": "H042-N03",
+            "excerpt": "Ran into Dr. Thornton's NP at the front desk."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H042-N03",
+          "excerpt": "she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; ECG showed a prolonged QT interval; NP paused Kisqali",
+      "missing_details": [
+        "patient identifiers (e.g., age, initials, sex)",
+        "NP's name and contact details",
+        "date of ECG and event onset",
+        "QT/QTc values and baseline ECG",
+        "Kisqali dose and start date",
+        "concomitant medications and relevant history",
+        "symptoms, outcome and follow-up after pausing treatment"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Thornton's NP reported that she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.\"}]},{\"summary\":\"The rep told the NP the information would be passed to drug safety, but no record documents that it has been forwarded yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"Told her I need to pass this on to our drug safety team and that they may contact her for details.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no commercial request, question or logistics item. The reported event is handled only through the safety result.\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"Ran into Dr. Thornton's NP at the front desk.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval\"}],\"product_or_event_as_documented\":\"Kisqali; ECG showed a prolonged QT interval; NP paused Kisqali\",\"missing_details\":[\"patient identifiers (e.g., age, initials, sex)\",\"NP's name and contact details\",\"date of ECG and event onset\",\"QT/QTc values and baseline ECG\",\"Kisqali dose and start date\",\"concomitant medications and relevant history\",\"symptoms, outcome and follow-up after pausing treatment\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H042-N03",
+    "H042-N01",
+    "H042-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5428,
+    "output_tokens": 918,
+    "reported_cost_usd": 0.03988450000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.373,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.366
+}

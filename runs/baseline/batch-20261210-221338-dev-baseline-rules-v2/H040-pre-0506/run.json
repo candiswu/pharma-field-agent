@@ -1,0 +1,82 @@
+{
+  "run_id": "H040-pre-0506",
+  "mode": "pre_call",
+  "hcp_id": "H040",
+  "decision_at": "2026-05-06T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 2 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H040-N03",
+        "excerpt": "Called the Ashford pharmacist re: dosing cards."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H040-N03",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it."
+          },
+          {
+            "record_id": "H040-E02",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H040-N02",
+          "excerpt": "Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high."
+        },
+        {
+          "record_id": "H040-N02",
+          "excerpt": "Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 2 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H040-N03\", \"excerpt\": \"Called the Ashford pharmacist re: dosing cards.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H040-N03\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H040-N03\", \"excerpt\": \"A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it.\"}, {\"record_id\": \"H040-E02\", \"excerpt\": \"Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H040-N02\", \"excerpt\": \"Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high.\"}, {\"record_id\": \"H040-N02\", \"excerpt\": \"Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N01",
+    "H040-N02",
+    "H040-N03",
+    "H040-E01",
+    "H040-E02"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.001
+}

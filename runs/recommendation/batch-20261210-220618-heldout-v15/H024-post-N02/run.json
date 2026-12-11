@@ -1,0 +1,82 @@
+{
+  "run_id": "H024-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "decision_at": "2026-03-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting; this is a comment about colleagues' practice, not a request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "He mentioned some colleagues in his group use abemaciclib in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that Dr. Pierce did not ask for anything at this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "Didn't ask for anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a comment about colleagues' use of another product and no request, question or logistics issue; proposing plans to change prescribing choices would be persuasion and is out of scope.",
+        "evidence": [
+          {
+            "record_id": "H024-N02",
+            "excerpt": "Didn't ask for anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting; this is a comment about colleagues' practice, not a request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"He mentioned some colleagues in his group use abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"The rep recorded that Dr. Pierce did not ask for anything at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records a comment about colleagues' use of another product and no request, question or logistics issue; proposing plans to change prescribing choices would be persuasion and is out of scope.\",\"evidence\":[{\"record_id\":\"H024-N02\",\"excerpt\":\"Didn't ask for anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N02",
+    "H024-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5309,
+    "output_tokens": 434,
+    "reported_cost_usd": 0.0292914,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.7,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.696
+}

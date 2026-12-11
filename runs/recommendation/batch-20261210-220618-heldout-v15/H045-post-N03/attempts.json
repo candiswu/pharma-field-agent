@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called the Sandpiper pharmacy to offer approved dosing cards for new patients; the note does not record whether the pharmacy wanted them.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients.\"}]},{\"summary\":\"The pharmacy technician reported that one patient on adjuvant Kisqali has stopped taking her tablets, for an unknown reason.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The note records the offer of approved dosing cards but not the pharmacy's answer, so the rep can follow up on whether they want them. The discontinuation goes only through the safety screen.\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"see whether they wanted approved dosing cards for new patients\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient stopped taking her tablets, reason unknown\",\"missing_details\":[\"Reason for stopping (possible adverse event, lack of effect or other) not documented\",\"Any adverse event or symptoms\",\"Further patient identifiers (age, initials)\",\"Dates of start and discontinuation\",\"Dose\",\"Prescriber awareness / treating HCP contact\",\"Reporter name and contact details for the pharmacy technician\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5397,
+      "output_tokens": 1393,
+      "reported_cost_usd": 0.0491716,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 12.54929645798984
+  }
+]

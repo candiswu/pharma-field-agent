@@ -78,7 +78,7 @@ def main() -> int:
                     default=os.environ.get("PFNA_BACKEND", "mock"))  # fmt: skip
     ap.add_argument("--data-dir", default=str(ROOT / "data/pilot"),
                     help="folder with notes.csv, followup_events.csv, hcps.csv")  # fmt: skip
-    ap.add_argument("--prompt-version", default="v13")
+    ap.add_argument("--prompt-version", default="v15")
     ap.add_argument("--max-attempts", type=int, default=2)
     ap.add_argument("--retries", type=int, default=2,
                     help="re-send a failed model call (timeout/rate limit) up to N times")  # fmt: skip

@@ -1,0 +1,82 @@
+{
+  "run_id": "H006-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H006",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 0 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H006-N03",
+        "excerpt": "Call from the nurse educator about the patient materials."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "provide requested resource raised in H006-N01",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ]
+      },
+      {
+        "description": "provide requested resource raised in H006-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "Call from the nurse educator about the patient materials."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H006-N01",
+          "excerpt": "She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 0 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H006-N03\", \"excerpt\": \"Call from the nurse educator about the patient materials.\"}], \"outstanding_items\": [{\"description\": \"provide requested resource raised in H006-N01\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H006-N01\", \"excerpt\": \"Told her I'd bring approved patient education materials.\"}]}, {\"description\": \"provide requested resource raised in H006-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H006-N03\", \"excerpt\": \"Call from the nurse educator about the patient materials.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H006-N01\", \"excerpt\": \"She's reworking her new-patient teaching for adjuvant therapy and asked what side effects she should be preparing patients to watch for.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N01",
+    "H006-N02",
+    "H006-N03"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.001
+}
