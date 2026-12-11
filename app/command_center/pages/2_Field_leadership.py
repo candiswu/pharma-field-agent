@@ -26,6 +26,7 @@ from cc_data import (
     value_protected,
 )
 
+from pfna import geo
 from pfna.insights import latest_run
 
 page_setup(
@@ -375,6 +376,50 @@ if n_live:
             "green",
         ),
         unsafe_allow_html=True,
+    )
+
+# Where the open issues are (Candis, Dec 11; A42): a district manager sends access and reimbursement
+# support by area. One dot per place, sized by open issues; counts only, no doctor names on the map.
+locs = geo.site_locations()
+open_df = df[df.open & df["site_id"].isin(locs)]
+if not open_df.empty:
+    LIVE_C, OPEN_C = "#3B5BA9", "#f47230"
+    open_df = open_df.assign(
+        city=open_df["site_id"].map(lambda s: locs[s]["city"]),
+        lat=open_df["site_id"].map(lambda s: locs[s]["lat"]),
+        lon=open_df["site_id"].map(lambda s: locs[s]["lon"]),
+        live=open_df["New"] != "",
+    )
+    by_place = (
+        open_df.groupby("city")
+        .agg(
+            lat=("lat", "mean"),
+            lon=("lon", "mean"),
+            n=("note_id", "count"),
+            live=("live", "sum"),
+            territory=("Territory", lambda t: ", ".join(sorted(set(t)))),
+        )
+        .reset_index()
+    )
+    pts = [
+        {
+            "lat": r.lat, "lon": r.lon, "radius": min(6 + 3 * r.n, 18),
+            "color": LIVE_C if r.live else OPEN_C, "city": r.city, "territory": r.territory,
+            "count": f"{r.n} open access issue{'s' if r.n != 1 else ''}",
+            "new": f"{int(r.live)} new from a live call" if r.live else "",
+        }
+        for r in by_place.itertuples()
+    ]  # fmt: skip
+    ui.legend({"Open access issues": OPEN_C, "Includes a new one from a live call": LIVE_C})
+    ui.map_points(
+        pts,
+        tooltip="<b>{city}, NY</b><br/>{territory}<br/>{count}<br/>{new}",
+        key="fl-access-map",
+        height=340,
+    )
+    st.caption(
+        "Bigger dot = more open issues at practices in that place. Use it to send access and "
+        "reimbursement support by area. " + geo.CAPTION
     )
 open_cols = [
     "New",

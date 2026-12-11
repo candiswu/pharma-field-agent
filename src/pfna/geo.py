@@ -8,9 +8,9 @@ from pathlib import Path
 
 DEFAULT_GEO = Path(__file__).resolve().parents[2] / "data/pilot/geo/site_locations.csv"
 CAPTION = (
-    "Fictional practices placed at real Ohio cities (US Census city points, a small offset so "
+    "Fictional practices placed at real New York places (US Census place points, a small offset so "
     "practices don't overlap). No real practice or address. Real territories are built from ZIP "
-    "codes; this demo uses whole cities."
+    "codes; this demo uses whole towns and boroughs."
 )
 
 

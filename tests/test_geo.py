@@ -20,16 +20,17 @@ def _script():
 
 def test_every_practice_has_a_city_point_in_its_own_territory():
     locs = geo.site_locations()
-    hcps = list(csv.DictReader((ROOT / "data/pilot/approved_v4/hcps.csv").open(encoding="utf-8")))
+    hcps = list(csv.DictReader((ROOT / "data/pilot/approved_v5/hcps.csv").open(encoding="utf-8")))
     align = {
         r["site_id"]: r["territory_id"]
-        for r in csv.DictReader((ROOT / "data/pilot/context/ctx_v2/alignment.csv").open())
+        for r in csv.DictReader((ROOT / "data/pilot/context/ctx_v3/alignment.csv").open())
     }
     assert {h["site_id"] for h in hcps} == set(locs)
     for site_id, loc in locs.items():
         assert loc["territory_id"] == align[site_id]
-        assert 38.4 < loc["lat"] < 42.0 and -84.9 < loc["lon"] < -80.5  # inside Ohio
-        assert loc["state"] == "OH" and "Census" in loc["coord_source"]
+        # New York metro and Hudson Valley (Staten Island to Poughkeepsie, Suffern to Patchogue)
+        assert 40.4 < loc["lat"] < 41.9 and -74.4 < loc["lon"] < -72.8
+        assert loc["state"] == "NY" and "Census" in loc["coord_source"]
 
 
 def test_geography_file_is_rebuilt_exactly_by_its_script():
