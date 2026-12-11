@@ -1,0 +1,120 @@
+{
+  "run_id": "H075-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H075",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "At Harborline on 2026-03-04, the rep met Dr. Oduya one-on-one for the first time and left the approved dosing card and patient brochure he asked for; the nurse educator, who received brochures and monitoring calendars, asked for more calendars. On 2026-04-15 Dr. Oduya's coordinator said the insurer was asking for the pathology report for a prior authorization; the rep shared access contact details and sent an introduction to the access contact on 2026-04-16. On 2026-06-02 Dr. Oduya said that patient has started treatment. On 2026-06-09 the nurse educator asked where the label covers medicines to avoid, and the rep pointed her to the drug interactions section of the PI.",
+    "recap_evidence": [
+      {
+        "record_id": "H075-N01",
+        "excerpt": "Asked for the approved dosing card and the patient brochure; left both with him."
+      },
+      {
+        "record_id": "H074-N02",
+        "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+      },
+      {
+        "record_id": "H075-N02",
+        "excerpt": "the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report"
+      },
+      {
+        "record_id": "H075-E01",
+        "excerpt": "Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about."
+      },
+      {
+        "record_id": "H075-N03",
+        "excerpt": "He mentioned that the patient his coordinator spoke to me about has started treatment."
+      },
+      {
+        "record_id": "H074-N03",
+        "excerpt": "Pointed her to the drug interactions section of the PI."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse educator asked for more monitoring calendars for future teaching visits. The rep called on 2026-06-09 to check on her calendar supply, but no record documents that more calendars were delivered.",
+        "known_status": null,
+        "uncertainty": "Whether additional calendars were provided and her current supply are not documented.",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          },
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+          }
+        ]
+      },
+      {
+        "description": "The coordinator asked who could help with the insurer's request for the pathology report on a prior authorization. The rep sent an introduction to the access contact on 2026-04-16.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record documents whether the access contact called the coordinator or what the prior authorization outcome was. Dr. Oduya said the patient started treatment, but the coverage outcome is not documented.",
+        "evidence": [
+          {
+            "record_id": "H075-N02",
+            "excerpt": "Gave her our access contact's details and let her know they would call her."
+          },
+          {
+            "record_id": "H075-E01",
+            "excerpt": "Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about."
+          },
+          {
+            "record_id": "H075-N03",
+            "excerpt": "the patient his coordinator spoke to me about has started treatment"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the nurse educator whether she still needs additional monitoring calendars for her teaching visits, and arrange delivery if so.",
+      "Check with Dr. Oduya's coordinator whether the access contact reached her about the prior authorization request, and re-route her to access & reimbursement if anything is still open, without making any coverage commitments.",
+      "Ask whether the nurse educator has any further questions about the drug interactions section of the PI, and route any in-depth or patient-specific question to medical information."
+    ],
+    "clarification_questions": [
+      "Did the nurse educator receive the additional monitoring calendars she asked for on 2026-03-04, and how many does she still need?",
+      "Has the access contact confirmed that they spoke with Dr. Oduya's coordinator about the pathology report request? Is anything on that prior authorization still unresolved?",
+      "Will this visit include the nurse educator and the coordinator as well as Dr. Oduya, so the rep knows which follow-ups to prepare?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"At Harborline on 2026-03-04, the rep met Dr. Oduya one-on-one for the first time and left the approved dosing card and patient brochure he asked for; the nurse educator, who received brochures and monitoring calendars, asked for more calendars. On 2026-04-15 Dr. Oduya's coordinator said the insurer was asking for the pathology report for a prior authorization; the rep shared access contact details and sent an introduction to the access contact on 2026-04-16. On 2026-06-02 Dr. Oduya said that patient has started treatment. On 2026-06-09 the nurse educator asked where the label covers medicines to avoid, and the rep pointed her to the drug interactions section of the PI.\",\"recap_evidence\":[{\"record_id\":\"H075-N01\",\"excerpt\":\"Asked for the approved dosing card and the patient brochure; left both with him.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report\"},{\"record_id\":\"H075-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about.\"},{\"record_id\":\"H075-N03\",\"excerpt\":\"He mentioned that the patient his coordinator spoke to me about has started treatment.\"},{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}],\"outstanding_items\":[{\"description\":\"The nurse educator asked for more monitoring calendars for future teaching visits. The rep called on 2026-06-09 to check on her calendar supply, but no record documents that more calendars were delivered.\",\"known_status\":null,\"uncertainty\":\"Whether additional calendars were provided and her current supply are not documented.\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"},{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"}]},{\"description\":\"The coordinator asked who could help with the insurer's request for the pathology report on a prior authorization. The rep sent an introduction to the access contact on 2026-04-16.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record documents whether the access contact called the coordinator or what the prior authorization outcome was. Dr. Oduya said the patient started treatment, but the coverage outcome is not documented.\",\"evidence\":[{\"record_id\":\"H075-N02\",\"excerpt\":\"Gave her our access contact's details and let her know they would call her.\"},{\"record_id\":\"H075-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about.\"},{\"record_id\":\"H075-N03\",\"excerpt\":\"the patient his coordinator spoke to me about has started treatment\"}]}],\"discussion_objectives\":[\"Ask the nurse educator whether she still needs additional monitoring calendars for her teaching visits, and arrange delivery if so.\",\"Check with Dr. Oduya's coordinator whether the access contact reached her about the prior authorization request, and re-route her to access & reimbursement if anything is still open, without making any coverage commitments.\",\"Ask whether the nurse educator has any further questions about the drug interactions section of the PI, and route any in-depth or patient-specific question to medical information.\"],\"clarification_questions\":[\"Did the nurse educator receive the additional monitoring calendars she asked for on 2026-03-04, and how many does she still need?\",\"Has the access contact confirmed that they spoke with Dr. Oduya's coordinator about the pathology report request? Is anything on that prior authorization still unresolved?\",\"Will this visit include the nurse educator and the coordinator as well as Dr. Oduya, so the rep knows which follow-ups to prepare?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N02",
+    "H075-N01",
+    "H075-N02",
+    "H075-N03",
+    "H074-N03",
+    "H075-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4127,
+    "output_tokens": 2069,
+    "reported_cost_usd": 0.061814400000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 20.183,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 20.18
+}

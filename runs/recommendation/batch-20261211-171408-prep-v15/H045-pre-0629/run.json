@@ -1,0 +1,124 @@
+{
+  "run_id": "H045-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H045",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03 Dr. Nakamura asked who could look into a new adjuvant patient's prescription held at the specialty pharmacy, and the rep submitted an introduction to the access contact on 2026-02-04. On 2026-02-26 a pharmacy tech said the new patient got a first fill. On 2026-04-08 a Sandpiper pharmacy technician mentioned that a patient on adjuvant Kisqali had stopped taking her tablets, reason unknown; no record shows this was forwarded to drug safety. The most recent visit (2026-06-04) covered the approved dosing card and monitoring calendar with Dr. Nakamura.",
+    "recap_evidence": [
+      {
+        "record_id": "H045-N01",
+        "excerpt": "a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week and asked who could look into it"
+      },
+      {
+        "record_id": "H045-E01",
+        "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised."
+      },
+      {
+        "record_id": "H045-N02",
+        "excerpt": "Pharmacy tech said the new pt got first fill."
+      },
+      {
+        "record_id": "H045-N03",
+        "excerpt": "one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why."
+      },
+      {
+        "record_id": "H045-N04",
+        "excerpt": "Walked him through the approved dosing card and the monitoring calendar."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Nakamura asked who could look into a new adjuvant patient's prescription delayed at the specialty pharmacy. The rep submitted an introduction to the access contact, and a pharmacy tech later reported a first fill.",
+        "known_status": "ultimate_outcome",
+        "uncertainty": "The first-fill report came secondhand from a pharmacy tech and is assumed to concern the same patient. No record shows whether the access contact connected with the office or whether the office considers the issue closed.",
+        "evidence": [
+          {
+            "record_id": "H045-N01",
+            "excerpt": "asked who could look into it. Said I'd put his office in touch with the access contact."
+          },
+          {
+            "record_id": "H045-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised."
+          },
+          {
+            "record_id": "H045-N02",
+            "excerpt": "Pharmacy tech said the new pt got first fill."
+          }
+        ]
+      },
+      {
+        "description": "On 2026-04-08 the rep called the Sandpiper pharmacy to ask whether they wanted approved dosing cards for new patients. No pharmacy response or delivery is documented.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the pharmacy wants the cards. The 2026-06-04 dosing-card walkthrough was with Dr. Nakamura, not the pharmacy.",
+        "evidence": [
+          {
+            "record_id": "H045-N03",
+            "excerpt": "Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Nakamura's office whether the February specialty pharmacy delay is fully resolved after the access contact introduction, or whether anything is still open for access & reimbursement.",
+      "Ask the Sandpiper pharmacy whether they want approved dosing cards for new patients, since no answer to the April offer is documented.",
+      "Confirm visit logistics with Dr. Nakamura and the pharmacy contact."
+    ],
+    "clarification_questions": [
+      "Did you forward the April 8 pharmacy technician's report of a patient stopping her adjuvant Kisqali tablets to drug safety? No record shows it was forwarded.",
+      "Did the Sandpiper pharmacy ever answer the dosing-card offer, and if so, were cards delivered?",
+      "Did the access contact confirm they connected with Dr. Nakamura's office about the February delay?"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H045-N03",
+          "excerpt": "The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient stopped taking her tablets, reason unknown",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex beyond 'her', initials)",
+        "Reporter identity and contact (the pharmacy technician is unnamed)",
+        "Reason for stopping and whether an adverse event, lack of effect or other situation was involved",
+        "Dates of therapy and of discontinuation",
+        "No record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03 Dr. Nakamura asked who could look into a new adjuvant patient's prescription held at the specialty pharmacy, and the rep submitted an introduction to the access contact on 2026-02-04. On 2026-02-26 a pharmacy tech said the new patient got a first fill. On 2026-04-08 a Sandpiper pharmacy technician mentioned that a patient on adjuvant Kisqali had stopped taking her tablets, reason unknown; no record shows this was forwarded to drug safety. The most recent visit (2026-06-04) covered the approved dosing card and monitoring calendar with Dr. Nakamura.\",\"recap_evidence\":[{\"record_id\":\"H045-N01\",\"excerpt\":\"a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week and asked who could look into it\"},{\"record_id\":\"H045-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised.\"},{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"},{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"},{\"record_id\":\"H045-N04\",\"excerpt\":\"Walked him through the approved dosing card and the monitoring calendar.\"}],\"outstanding_items\":[{\"description\":\"Dr. Nakamura asked who could look into a new adjuvant patient's prescription delayed at the specialty pharmacy. The rep submitted an introduction to the access contact, and a pharmacy tech later reported a first fill.\",\"known_status\":\"ultimate_outcome\",\"uncertainty\":\"The first-fill report came secondhand from a pharmacy tech and is assumed to concern the same patient. No record shows whether the access contact connected with the office or whether the office considers the issue closed.\",\"evidence\":[{\"record_id\":\"H045-N01\",\"excerpt\":\"asked who could look into it. Said I'd put his office in touch with the access contact.\"},{\"record_id\":\"H045-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised.\"},{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"}]},{\"description\":\"On 2026-04-08 the rep called the Sandpiper pharmacy to ask whether they wanted approved dosing cards for new patients. No pharmacy response or delivery is documented.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether the pharmacy wants the cards. The 2026-06-04 dosing-card walkthrough was with Dr. Nakamura, not the pharmacy.\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Nakamura's office whether the February specialty pharmacy delay is fully resolved after the access contact introduction, or whether anything is still open for access & reimbursement.\",\"Ask the Sandpiper pharmacy whether they want approved dosing cards for new patients, since no answer to the April offer is documented.\",\"Confirm visit logistics with Dr. Nakamura and the pharmacy contact.\"],\"clarification_questions\":[\"Did you forward the April 8 pharmacy technician's report of a patient stopping her adjuvant Kisqali tablets to drug safety? No record shows it was forwarded.\",\"Did the Sandpiper pharmacy ever answer the dosing-card offer, and if so, were cards delivered?\",\"Did the access contact confirm they connected with Dr. Nakamura's office about the February delay?\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient stopped taking her tablets, reason unknown\",\"minimum_elements_documented\":[\"suspect_product\"],\"missing_details\":[\"Patient identifiers (e.g., age, sex beyond 'her', initials)\",\"Reporter identity and contact (the pharmacy technician is unnamed)\",\"Reason for stopping and whether an adverse event, lack of effect or other situation was involved\",\"Dates of therapy and of discontinuation\",\"No record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H045-N01",
+    "H045-N02",
+    "H045-N03",
+    "H045-N04",
+    "H045-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3852,
+    "output_tokens": 2289,
+    "reported_cost_usd": 0.0640144,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 23.267,
+    "peak_rss_mb": 37.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 23.263
+}

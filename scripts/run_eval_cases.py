@@ -10,6 +10,8 @@ to the agent. Held-out cases are refused until their answers are frozen with a g
 Field notes (no eval case, e.g. pilot_v7's reps): one post-interaction run per note, made the same way as an
 eval case (decision time = when the note became available), never scored:
   python scripts/run_eval_cases.py --split field --data-dir data/pilot/approved_v5 --backend claude-code --workers 4
+Demo-morning visit prep for every doctor (pre-call, never scored):
+  python scripts/run_eval_cases.py --split prep --prep-at 2026-06-29T08:00 --data-dir data/pilot/approved_v5 --workers 4
 Then score:  python scripts/score_eval.py runs/recommendation/<batch_id>
 """
 
@@ -51,7 +53,9 @@ def main() -> int:
     except ImportError:
         pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--split", required=True, choices=["dev", "heldout", "field"])
+    ap.add_argument("--split", required=True, choices=["dev", "heldout", "field", "prep"])
+    ap.add_argument("--prep-at", default="2026-06-29T08:00",
+                    help="prep split only: visit-prep time for every doctor (the demo morning)")  # fmt: skip
     ap.add_argument("--backend", choices=["claude-code", "api", "mock"],
                     default=os.environ.get("PFNA_BACKEND", "claude-code"))  # fmt: skip
     ap.add_argument("--data-dir", default=str(ROOT / "data/pilot/approved_v1"))
@@ -98,6 +102,20 @@ def main() -> int:
                      "decision_at": n.available_at.isoformat(timespec="minutes"),
                      "trigger_note_id": n.note_id}  # fmt: skip
                 cases.append((case_id, c))
+    elif args.split == "prep":
+        # Demo morning visit prep (Candis, Dec 11): one pre-call brief per doctor in the data set, as of
+        # --prep-at, so every rep's Today list and visit prep come from the AI, not the keyword fallback.
+        # Never scored. Only records available by then are used (no future leakage, runner as-of filter).
+        import csv
+
+        at = args.prep_at
+        tag = at[5:7] + at[8:10]
+        for h in csv.DictReader(open(data / "hcps.csv", encoding="utf-8")):
+            case_id = f"{h['hcp_id']}-pre-{tag}"
+            if not args.case or case_id in args.case:
+                cases.append((case_id, {"mode": "pre_call", "hcp_id": h["hcp_id"],
+                                        "site_id": h["site_id"] or None, "decision_at": at,
+                                        "trigger_note_id": None}))  # fmt: skip
     else:
         for a in answers:
             if a.get("split") == args.split and (not args.case or a["case_id"] in args.case):

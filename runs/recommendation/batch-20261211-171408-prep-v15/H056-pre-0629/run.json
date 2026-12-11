@@ -1,0 +1,98 @@
+{
+  "run_id": "H056-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H056",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Across four documented interactions (Jan–Jun 2026), Dr. Hargrove at Elmstead Oncology has consistently cited the ECG and liver test monitoring schedule as her main concern and wants to keep things simple for her patients. Her nurse asked in March what the label says about liver test results that call for a dose change, and the rep pointed her to the relevant PI sections. In April Dr. Hargrove asked for monitoring calendars her nurses can hand out. On the 2026-06-16 video call she said she'd consider it for high-risk patients who can manage the monitoring visits.",
+    "recap_evidence": [
+      {
+        "record_id": "H056-N01",
+        "excerpt": "She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients."
+      },
+      {
+        "record_id": "H056-N02",
+        "excerpt": "Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change."
+      },
+      {
+        "record_id": "H056-N03",
+        "excerpt": "asked for monitoring calendars her nurses can hand out."
+      },
+      {
+        "record_id": "H056-N04",
+        "excerpt": "She said she'd consider it for high-risk patients who can manage the monitoring visits."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Hargrove asked for monitoring calendars her nurses can hand out; no later record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery is not documented in any record, including the 2026-06-16 call; the quantity and format wanted are not stated.",
+        "evidence": [
+          {
+            "record_id": "H056-N03",
+            "excerpt": "asked for monitoring calendars her nurses can hand out."
+          }
+        ]
+      },
+      {
+        "description": "The nurse asked what the label says about liver test results that call for a dose change. The rep pointed her to the PI warnings and dosage and administration sections, and she said she'd review them.",
+        "known_status": "request_addressed",
+        "uncertainty": "It is not documented whether she reviewed the sections or has any remaining questions.",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "Pointed her to the warnings and the dosage and administration sections of the PI, where the LFT monitoring and dose modification guidance are laid out. She said she'd look through those sections."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the monitoring calendars requested for the nurses on 2026-04-28 were received, and arrange delivery of the approved calendars if not.",
+      "Ask the nurse whether she has remaining questions after reviewing the PI sections on LFT monitoring and dose modification, and offer a medical information or MSL connection for anything in depth.",
+      "Confirm visit logistics, including who will attend (Dr. Hargrove and/or her nurse) and whether the visit is in person or by video."
+    ],
+    "clarification_questions": [
+      "Were approved monitoring calendars delivered to Elmstead after the 2026-04-28 request? If so, when and how many?",
+      "How many calendars do the nurses need, and do they want printed or electronic copies?",
+      "Has Dr. Hargrove's nurse raised any follow-up questions about the PI liver test sections that were not recorded?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Across four documented interactions (Jan–Jun 2026), Dr. Hargrove at Elmstead Oncology has consistently cited the ECG and liver test monitoring schedule as her main concern and wants to keep things simple for her patients. Her nurse asked in March what the label says about liver test results that call for a dose change, and the rep pointed her to the relevant PI sections. In April Dr. Hargrove asked for monitoring calendars her nurses can hand out. On the 2026-06-16 video call she said she'd consider it for high-risk patients who can manage the monitoring visits.\",\"recap_evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients.\"},{\"record_id\":\"H056-N02\",\"excerpt\":\"Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change.\"},{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out.\"},{\"record_id\":\"H056-N04\",\"excerpt\":\"She said she'd consider it for high-risk patients who can manage the monitoring visits.\"}],\"outstanding_items\":[{\"description\":\"Dr. Hargrove asked for monitoring calendars her nurses can hand out; no later record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery is not documented in any record, including the 2026-06-16 call; the quantity and format wanted are not stated.\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out.\"}]},{\"description\":\"The nurse asked what the label says about liver test results that call for a dose change. The rep pointed her to the PI warnings and dosage and administration sections, and she said she'd review them.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"It is not documented whether she reviewed the sections or has any remaining questions.\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"Pointed her to the warnings and the dosage and administration sections of the PI, where the LFT monitoring and dose modification guidance are laid out. She said she'd look through those sections.\"}]}],\"discussion_objectives\":[\"Confirm whether the monitoring calendars requested for the nurses on 2026-04-28 were received, and arrange delivery of the approved calendars if not.\",\"Ask the nurse whether she has remaining questions after reviewing the PI sections on LFT monitoring and dose modification, and offer a medical information or MSL connection for anything in depth.\",\"Confirm visit logistics, including who will attend (Dr. Hargrove and/or her nurse) and whether the visit is in person or by video.\"],\"clarification_questions\":[\"Were approved monitoring calendars delivered to Elmstead after the 2026-04-28 request? If so, when and how many?\",\"How many calendars do the nurses need, and do they want printed or electronic copies?\",\"Has Dr. Hargrove's nurse raised any follow-up questions about the PI liver test sections that were not recorded?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N01",
+    "H056-N02",
+    "H056-N03",
+    "H056-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3892,
+    "output_tokens": 1487,
+    "reported_cost_usd": 0.0482944,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 17.023,
+    "peak_rss_mb": 37.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 17.019
+}

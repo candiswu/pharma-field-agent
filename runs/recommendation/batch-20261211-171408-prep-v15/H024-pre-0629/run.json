@@ -1,0 +1,86 @@
+{
+  "run_id": "H024-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H024",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Pierce has said he is weighing adjuvant CDK4/6 use for some stage II patients and, on 2026-05-13, that his view hasn't changed and he is deciding patient by patient (H024-N01, H024-N04). On 2026-03-03 he mentioned colleagues in his group use abemaciclib in the adjuvant setting (H024-N02). On 2026-04-01 his navigator asked for approved patient materials on starting adjuvant Kisqali, and the rep said they would bring some (H024-N03). Dr. Pierce made no requests at any visit.",
+    "recap_evidence": [
+      {
+        "record_id": "H024-N01",
+        "excerpt": "He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits for that group."
+      },
+      {
+        "record_id": "H024-N02",
+        "excerpt": "He mentioned some colleagues in his group use abemaciclib in the adjuvant setting. Didn't ask for anything."
+      },
+      {
+        "record_id": "H024-N03",
+        "excerpt": "She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some."
+      },
+      {
+        "record_id": "H024-N04",
+        "excerpt": "Dr. Pierce said his view hasn't changed. Still weighing it patient by patient. No requests."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The navigator asked for approved patient materials on what to expect when starting adjuvant Kisqali. The rep said they would bring some; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No later record (including the 2026-05-13 visit) documents that the materials were delivered.",
+        "evidence": [
+          {
+            "record_id": "H024-N03",
+            "excerpt": "She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the navigator whether she still needs approved patient materials on starting adjuvant Kisqali, and provide them if they were not already delivered.",
+      "Plan visit logistics so the rep can reach both Dr. Pierce and the navigator, and respond only to any questions they raise."
+    ],
+    "clarification_questions": [
+      "Were the approved patient materials requested on 2026-04-01 delivered to the navigator at any point, even though no record documents it?",
+      "Which approved patient materials (and in what format) are currently available for patients starting adjuvant Kisqali?",
+      "Will the navigator be available during the planned visit, or should delivery be arranged separately?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Pierce has said he is weighing adjuvant CDK4/6 use for some stage II patients and, on 2026-05-13, that his view hasn't changed and he is deciding patient by patient (H024-N01, H024-N04). On 2026-03-03 he mentioned colleagues in his group use abemaciclib in the adjuvant setting (H024-N02). On 2026-04-01 his navigator asked for approved patient materials on starting adjuvant Kisqali, and the rep said they would bring some (H024-N03). Dr. Pierce made no requests at any visit.\",\"recap_evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"He said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits for that group.\"},{\"record_id\":\"H024-N02\",\"excerpt\":\"He mentioned some colleagues in his group use abemaciclib in the adjuvant setting. Didn't ask for anything.\"},{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some.\"},{\"record_id\":\"H024-N04\",\"excerpt\":\"Dr. Pierce said his view hasn't changed. Still weighing it patient by patient. No requests.\"}],\"outstanding_items\":[{\"description\":\"The navigator asked for approved patient materials on what to expect when starting adjuvant Kisqali. The rep said they would bring some; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No later record (including the 2026-05-13 visit) documents that the materials were delivered.\",\"evidence\":[{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some.\"}]}],\"discussion_objectives\":[\"Confirm with the navigator whether she still needs approved patient materials on starting adjuvant Kisqali, and provide them if they were not already delivered.\",\"Plan visit logistics so the rep can reach both Dr. Pierce and the navigator, and respond only to any questions they raise.\"],\"clarification_questions\":[\"Were the approved patient materials requested on 2026-04-01 delivered to the navigator at any point, even though no record documents it?\",\"Which approved patient materials (and in what format) are currently available for patients starting adjuvant Kisqali?\",\"Will the navigator be available during the planned visit, or should delivery be arranged separately?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N01",
+    "H024-N02",
+    "H024-N03",
+    "H024-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3874,
+    "output_tokens": 1108,
+    "reported_cost_usd": 0.0405704,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.615,
+    "peak_rss_mb": 37.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.612
+}
