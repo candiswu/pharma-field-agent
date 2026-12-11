@@ -179,12 +179,22 @@ def test_safety_flag_alone_is_auto_accepted_but_stays_with_drug_safety(db):
     assert [f["note_id"] for f in crm.live_safety_flags()] == [nid]
 
 
-def test_safety_checks_that_disagree_send_the_record_to_a_person(db):
+def test_rep_confirmation_counts_even_when_the_checks_disagree(db):
+    """Candis, Dec 11: no review page. The rep's confirmation validates the record; the reason is
+    kept for quality numbers, and drug safety has the flag either way."""
     nid = _live_note(safety="none_detected", screen="potential_safety_information")
     reasons = crm.confirm_note(nid)
     assert reasons == ["the two safety checks disagree"]
-    assert [i["note_id"] for i in crm.review_queue()] == [nid]
-    assert crm.review_queue()[0]["reasons"] == reasons
+    assert crm.get_note(nid)["review_status"] == "approved"
+    assert crm.review_queue() == []
+    assert nid in (crm.validated_dir() / "notes.csv").read_text()
+
+
+def test_rep_problem_holds_the_record_out_of_reports(db):
+    nid = _live_note(safety="none_detected")
+    crm.confirm_note(nid, rep_problem="Wrong person quoted")
+    assert crm.get_note(nid)["review_status"] == "pending"
+    assert nid not in (crm.validated_dir() / "notes.csv").read_text()
 
 
 def test_access_status_change_alone_needs_no_person(db):
@@ -287,3 +297,32 @@ def test_tests_never_use_the_real_demo_crm():
     real = crm.ROOT / "demo_crm"
     assert crm.CRM_DIR != real
     assert real not in cc_data.DATA.parents
+
+
+def test_confirm_uses_the_apps_clock_not_the_computer_date(db):
+    """Candis, Dec 11: the submitted time shows the demo day, like everything else in the demo."""
+    nid = crm.add_note(rep_id="R01", hcp_id="H002", speaker_role="physician", channel="in_person",
+                       text="Routine visit, nothing to follow up.",
+                       occurred_at=datetime(2026, 4, 13, 10, 0))  # fmt: skip
+    crm.confirm_note(nid, at=datetime(2026, 4, 13, 10, 5))
+    assert crm.get_note(nid)["rep_confirmed_at"] == "2026-04-13T10:05:00"
+
+
+def test_drug_safety_intake_log_latest_decision_wins_and_respects_the_date(db):
+    """Candis, Dec 11: drug safety's three actions, saved with who and when, never back in time."""
+    crm.record_triage(item_key="H006-N03", decision="asked_rep", at=datetime(2026, 4, 13, 10, 0),
+                      by="safety_demo")  # fmt: skip
+    crm.record_triage(item_key="H006-N03", decision="taken_in", at=datetime(2026, 4, 13, 11, 0),
+                      by="safety_demo")  # fmt: skip
+    assert crm.triage_log(datetime(2026, 4, 13, 12, 0))["H006-N03"]["decision"] == "taken_in"
+    assert crm.triage_log(datetime(2026, 4, 13, 10, 30))["H006-N03"]["decision"] == "asked_rep"
+    with pytest.raises(ValueError):
+        crm.record_triage(item_key="x", decision="ignore", at=datetime(2026, 4, 13), by="x")
+
+
+def test_reset_loads_the_synthetic_intake_seed(db):
+    if not crm.TRIAGE_SEED.exists():
+        pytest.skip("no intake seed built")
+    log = crm.triage_log()
+    seeded = [r for r in log.values() if r["origin"] == "seed"]
+    assert seeded and all(r["decision"] == "taken_in" for r in seeded)

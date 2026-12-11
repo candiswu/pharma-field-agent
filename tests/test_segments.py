@@ -81,7 +81,7 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
 def test_page_shows_counts_and_never_a_doctor():
     from test_apps_command_center import _page, _text
 
-    at = _page("9_HCP_segments.py", role="field_leadership")
+    at = _page("1_Brand_insights.py", role="field_leadership")  # segments are a tab here
     text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
     assert "Grow" in text and "Where to act" in text
     names = {v["hcp_name"] for v in cc_data.hcp_names().values() if v.get("hcp_name")}
@@ -93,8 +93,8 @@ def test_drug_safety_and_reps_cannot_open_segments():
     import cc_common
     from test_apps_command_center import _page
 
-    assert "drug_safety" not in cc_common.PAGE_ROLES["segments"]
-    at = _page("9_HCP_segments.py", role="drug_safety")
+    assert "drug_safety" not in cc_common.PAGE_ROLES["brand_insights"]
+    at = _page("1_Brand_insights.py", role="drug_safety")
     assert any("isn't part of your view" in i.value for i in at.info)
     for f in (ROOT / "app/rep_assistant").rglob("*.py"):
         assert "segment" not in f.read_text().replace("segmented_control", "")

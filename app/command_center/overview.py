@@ -4,7 +4,7 @@ Top: four plain numbers (call records, safety items and the 24-hour target, reve
 protected). Then "What to act on": at most a few concrete items. Then one card per page the role
 may open. Data quality and lineage are the platform owner's job (AI operations), not shown here."""
 
-from datetime import datetime
+from datetime import datetime, time
 
 import streamlit as st
 from cc_common import PAGE_ROLES, ROLES, current_role, footer, page_setup, ui
@@ -12,15 +12,12 @@ from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
     access_issues,
-    batch_stats,
     dollar_defaults,
-    latest_case_runs,
     load_insights,  # noqa: E402
     notes_meta,
     revenue_at_risk,
     safety_demo_as_of,
-    safety_worklist,
-    screen_notes,
+    safety_summary,
     territory_of,
     value_protected,
 )
@@ -34,23 +31,40 @@ page_setup(
     section="PFNA Field Insights Hub",
 )
 
-END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
-SAFETY_DAY = (
-    safety_demo_as_of()
-)  # the safety queue's default clock: Apr 13, or a newer live note's day
+# One "today" for every page, the same day as the Rep Assistant (Candis, Dec 11): Mon Apr 13, or the
+# day of the newest live note. Safety numbers use the queue's clock; other data is as of that evening.
+SAFETY_DAY = safety_demo_as_of()
+END = datetime.combine(SAFETY_DAY.date(), time(23, 59))
+SAFE = safety_summary(SAFETY_DAY)  # the same numbers the Safety queue and Field leadership show
+DAY_LABEL = f"{SAFETY_DAY:%a %b} {SAFETY_DAY.day}"
 run_dir = latest_run(INSIGHTS_RUNS)
 ins = load_insights(run_dir) if run_dir else None
 
 
 def _kpis() -> None:
-    """Mentor, Dec 4: what a business stakeholder wants first: records, safety, dollars."""
+    """Mentor, Dec 4: what a business stakeholder wants first: records, safety, dollars.
+    Drug safety sees safety numbers only: commercial figures are not their business."""
     from pfna import crm
 
-    n_hist = len(notes_meta())
+    sf = SAFE
+    on_time = f"{sf['on_time']} of {sf['judged']}" if sf["judged"] else "–"
+    if role == "drug_safety":
+        with ui.card("ov-kpis"):
+            k = st.columns(4)
+            k[0].metric("Open items", sf["open"], help="Waiting for a drug safety decision.")
+            k[1].metric("Due soon", sf["in_window"], help="Inside the one-business-day window.")
+            k[2].metric("Reached drug safety on time",
+                        f"{sf['reached_on_time']} of {sf['reach_judged']}" if sf["reach_judged"] else "–",
+                        help="Within one business day of the rep hearing it, by the rep's forward or by "
+                             "drug safety taking it in from the assistant's flag.")  # fmt: skip
+            k[3].metric("Caught only by the assistant", sf["caught"],
+                        help="Reports the rep never forwarded that reached drug safety through the "
+                             "assistant's flag.")  # fmt: skip
+            st.caption(f"As of {DAY_LABEL}. Open the Safety queue to work the items.")
+        return
+    n_hist = sum(1 for n in notes_meta().values() if (n.get("available_at") or n.get(
+        "occurred_at") or "") <= END.isoformat())  # fmt: skip
     n_live = len(crm.live_notes())
-    items = safety_worklist(latest_case_runs(), screen_notes(), END)
-    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
-    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
     d = dollar_defaults()
     value, rate = float(d["value_per_patient_usd"]), float(d["abandon_rate"])
     n_open = n_resolved = 0
@@ -60,50 +74,51 @@ def _kpis() -> None:
         n_resolved = sum(1 for i in issues if i.status == "resolved_per_office")
     with ui.card("ov-kpis"):
         k = st.columns(4)
-        k[0].metric("Call records", f"{n_hist + n_live}", help="Pilot notes plus live notes.")
+        k[0].metric(
+            "Call records",
+            f"{n_hist + n_live}",
+            help="Pilot notes known by today, plus live notes.",
+        )
         k[1].metric(
-            "Safety items",
-            len(items),
-            f"{on_time} of {len(judged)} forwarded within one business day" if judged else None,
+            "Safety reports forwarded on time",
+            on_time,
+            f"{sf['never']} never forwarded by the rep, {sf['caught']} of them caught by the "
+            f"assistant · {sf['in_window']} due today",
             delta_color="off",
+            help="Reps forward potential safety information within one business day. Counted once a "
+            "deadline has passed. A report the rep never forwarded still reaches drug safety through "
+            "the assistant's flag. Counts only: case details stay with drug safety.",
         )
         k[2].metric("Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}",
                     f"{n_open} open access issues", delta_color="off")  # fmt: skip
         k[3].metric("Value protected", f"${value_protected(n_resolved, rate, value):,.0f}",
                     f"{n_resolved} resolved per office", delta_color="off")  # fmt: skip
         st.caption(
-            f"Pilot period, as of Jun 30. Dollar figures are estimates: open access issues × "
-            f"{rate:.0%} chance a patient never starts × ${value / 1000:,.0f}k lifetime value per "
-            "patient (list price). The pilot notes include more safety cases than real field notes "
-            "(about 1 in 100) so the safety workflow can be shown."
+            f"As of {DAY_LABEL}, the same day as the Rep Assistant. Dollar figures are estimates: open "
+            f"access issues × {rate:.0%} chance a patient never starts × ${value / 1000:,.0f}k lifetime "
+            "value per patient (list price). The pilot notes include more safety cases than real field "
+            "notes (about 1 in 100) so the safety workflow can be shown."
         )
 
 
 def _actions() -> list[tuple[str, str, str]]:
     """'What to act on': (page key, text, page path). Only items the role may open."""
-    from pfna import crm
 
     out = []
-    # Same day as the safety queue opens on, so the numbers match after "Open".
-    items = safety_worklist(latest_case_runs(), screen_notes(), SAFETY_DAY)
-    late = [i for i in items if i["state"] == "overdue"]
-    recent = [i for i in late if (SAFETY_DAY - i["due"]).days <= 7]
-    review = [i for i in items if i["state"] in ("review", "incomplete")]
-    if late or review:
-        lead = (
-            f"{len(recent)} report(s) from the past week are past the one-business-day target"
-            + (
-                f" ({len(late) - len(recent)} older ones also open)"
-                if len(late) > len(recent)
-                else ""
-            )
-            if recent
-            else f"{len(late)} report(s) past the one-business-day target"
-        )
+    # Same numbers as the Safety queue on the same day.
+    parts = []
+    if SAFE["in_window"]:
+        parts.append(f"{SAFE['in_window']} report(s) due within one business day")
+    if SAFE["past_target"]:
+        parts.append(f"{SAFE['past_target']} past target")
+    if SAFE["waiting_on_rep"]:
+        parts.append(f"{SAFE['waiting_on_rep']} waiting on the rep's details")
+    if SAFE["decide"]:
+        parts.append(f"{SAFE['decide']} for a person to decide")
+    if parts:
         out.append((
             "drug_safety",
-            f"**Drug safety, {SAFETY_DAY:%a %b} {SAFETY_DAY.day}:** {lead}, with no forward on "
-            f"record; {len(review)} waiting for a person to decide.",
+            f"**Drug safety, {DAY_LABEL}:** " + "; ".join(parts) + ".",
             "pages/3_Drug_safety_queue.py",
         ))  # fmt: skip
     if ins:
@@ -126,28 +141,18 @@ def _actions() -> list[tuple[str, str, str]]:
     g = _grow(Threshold())
     if g and g["kisqali_new_share"] is not None:
         out.append((
-            "segments",
+            "brand_insights",
             f"**Grow segment:** {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 "
-            f"prescriptions, but Kisqali has {g['kisqali_new_share']:.0%} of their new patients. "
-            "See what reps hear from them and where support should go.",
-            "pages/9_HCP_segments.py",
-        ))  # fmt: skip
-    rs = crm.review_summary()
-    if rs.get("pending"):
-        out.append((
-            "data_review",
-            f"**Field data review:** {rs['pending']} new note(s) need a person's check "
-            "(the AI was unsure about them).",
-            "pages/8_Field_data_review.py",
+            f"prescriptions; Kisqali has {g['kisqali_new_share']:.0%} of their new patients. "
+            "See what reps hear from them and where support should go (Brand insights → HCP "
+            "segments).",
+            "pages/1_Brand_insights.py",
         ))  # fmt: skip
     return [a for a in out if role in PAGE_ROLES[a[0]]]
 
 
 def _safety() -> str:
-    w = safety_worklist(latest_case_runs(), screen_notes(), SAFETY_DAY)
-    late = sum(1 for i in w if i["state"] == "overdue")
-    due = sum(1 for i in w if i["state"] == "due")
-    return f"{late} past target · {due} due today ({SAFETY_DAY:%b} {SAFETY_DAY.day})"
+    return f"{SAFE['open']} open · {SAFE['in_window']} due today ({DAY_LABEL})"
 
 
 def _access() -> str:
@@ -155,24 +160,14 @@ def _access() -> str:
         return "Field insights not ready yet"
     issues = access_issues(ins, as_of=END, territories=territory_of(END))
     n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
-    return f"{n_open} open or unknown access issues (Jun 30)"
+    return f"{n_open} open or unknown access issues ({DAY_LABEL})"
 
 
 def _brand() -> str:
     if not ins:
         return "Field insights not ready yet"
-    return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} topic mentions"
-
-
-def _segments() -> str:
-    from pfna.insights import Threshold
-
-    g = _grow(Threshold())
-    return (
-        f"Grow: {g['doctors']} doctors, {g['volume_share']:.0%} of CDK4/6 volume"
-        if g
-        else "No Grow doctors yet"
-    )
+    known = [t for t in ins["themes"] if (t.get("available_at") or "") <= END.isoformat()]
+    return f"{len(known)} topic mentions in notes known by {DAY_LABEL}"
 
 
 def _grow(threshold) -> dict | None:
@@ -184,34 +179,14 @@ def _grow(threshold) -> dict | None:
     return next((r for r in rows if r["segment"] == "Grow"), None)
 
 
-def _review() -> str:
-    from pfna import crm
-
-    return f"{crm.review_summary()['pending']} notes need a person"
-
-
-def _ops() -> str:
-    stats = [b for b in batch_stats() if b.get("mean_cost_usd") is not None]
-    return f"${stats[-1]['mean_cost_usd']:.3f} per case, latest batch" if stats else "No runs yet"
-
-
 CARDS = [
     ("drug_safety", "pages/3_Drug_safety_queue.py", "Safety queue",
      "Is each field-sourced report complete and forwarded on time?", _safety),
     ("field_leadership", "pages/2_Field_leadership.py", "Field leadership",
      "Where should access support go first, next to each territory's goal gap?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
-     "Which access barriers, questions and competitor mentions recur?", _brand),
-    ("segments", "pages/9_HCP_segments.py", "HCP segments",
-     "Which groups of doctors hold the opportunity, and what support does each need?", _segments),
-    ("data_review", "pages/8_Field_data_review.py", "Field data review",
-     "Is the AI's reading right on the notes it was not sure about?", _review),
-    ("ai_ops", "pages/4_AI_operations.py", "Cost and scale",
-     "What would PFNA cost for N reps, and how fast is it?", _ops),
-    ("quality", "pages/5_Quality.py", "Quality",
-     "May a new prompt or model version become the default?", None),
-    ("lineage", "pages/6_Lineage.py", "Data lineage",
-     "Which rule and dated source sit behind a number?", None),
+     "What do doctors keep raising, and which groups of doctors hold the opportunity (HCP "
+     "segments)?", _brand),
 ]  # fmt: skip
 
 try:

@@ -1,7 +1,9 @@
-"""My territory: the signed-in rep's own territory, call plan size and goal progress.
+"""My territory: where the rep's doctors are, and how the rep tracks against their own goal.
 
 Own territory only (BUSINESS_CASE R1/R2): no other rep's numbers, no comparison, no ranking. Goal
-progress is context for the rep; it never orders the follow-up list.
+progress is context for the rep (incentive pay is set against this goal); it never orders the
+follow-up list. Dec 11 (Candis): a map of the rep's own doctors, for planning visits by area (A40:
+fictional practices at real Ohio city points).
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import pfna_ui as ui
 import streamlit as st
 
 from pfna import followups as fu
+from pfna import geo
 
 ds, plan, runs = common.data()
 user = common.current_user()
@@ -25,9 +28,41 @@ if view.territory_id is None:
 
 ui.header(
     f"{view.territory_name} territory",
-    f"{view.district_name} · {view.plan_size} doctors on your call plan",
+    "Where your doctors are, and how you're tracking against your goal.",
     eyebrow="My territory",
 )
+
+# ---- Where your doctors are: plan visits by area ----
+locs = geo.site_locations()
+counts = common.open_counts()
+mine = [h for h in common.my_hcps() if h in ds.hcps and ds.hcps[h]["site_id"] in locs]
+if mine:
+    st.subheader("Your doctors")
+    pts = []
+    for h in mine:
+        row, loc = ds.hcps[h], locs[ds.hcps[h]["site_id"]]
+        n = counts.get(h, 0)
+        pts.append({
+            "lat": loc["lat"], "lon": loc["lon"], "radius": 8 if n else 6,
+            "color": "#f47230" if n else "#9AA0A6",
+            "name": row["hcp_name"], "site": row["site_name"], "city": loc["city"],
+            "open": f"{n} open item{'s' if n != 1 else ''}" if n else "nothing open",
+        })  # fmt: skip
+    ui.legend({"Has open items": "#f47230", "Nothing open": "#9AA0A6"})
+    ui.map_points(pts, tooltip="<b>{name}</b><br/>{site}<br/>{city}, Ohio · {open}",
+                  key="my-map", height=340)  # fmt: skip
+    by_city = (
+        pd.DataFrame(pts)
+        .assign(with_open=lambda d: d["open"] != "nothing open")
+        .groupby("city")
+        .agg(Doctors=("name", "count"), **{"With open items": ("with_open", "sum")})
+        .reset_index()
+        .rename(columns={"city": "City"})
+        .sort_values("City")
+    )
+    st.dataframe(by_city, hide_index=True, width="stretch")
+    st.caption("Group visits by city to save driving time. " + geo.CAPTION)
+    st.subheader("Your goal")
 
 metric = (view.metric or "").upper().replace("RX", "Rx")  # nbrx -> NBRx
 published = [m for m in view.months if m.actual is not None]
@@ -60,20 +95,9 @@ else:
             width="stretch",
         )
     latest = published[-1].month if published else "none yet"
-    common.how_it_works(
-        [
-            f"**Your goal:** {metric} ({unit}) for your territory, set from the brand forecast.",
-            "**Actual** comes from prescription data for the doctors in your territory, about two "
-            f"weeks behind (latest month: {latest}). A blank month isn't published yet.",
-            "**Only your territory is shown.** These numbers never change the order of your "
-            "follow-ups.",
-        ]
-        + (
-            [
-                f"{n} doctors on your plan have no call notes yet, so there's nothing to show "
-                "for them."
-            ]
-            if (n := len(plan.without_records.get(user["rep_id"], set())))
-            else []
-        )
+    st.caption(
+        f"Your goal is {metric} ({unit}) for your territory, set from the brand forecast; incentive "
+        f"pay is set against it. Actual comes from prescription data about two weeks behind (latest "
+        f"month: {latest}). Only your territory is shown, and these numbers never change the order "
+        "of your follow-ups."
     )

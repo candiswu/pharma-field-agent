@@ -4,9 +4,9 @@ It stands in for a company CRM (Veeva CRM, Salesforce Health Cloud, IQVIA OCE) p
 warehouse, in two layers:
 
 - **CRM layer** (as it happens): every call note a rep writes, the AI's private result for the rep,
-  the rep's thumbs up/down, the rep's own follow-up records (Done / Handed off / Waiting).
-- **Validated layer** (what the Command Center reads): notes whose AI tags a Field data reviewer
-  approved or corrected, plus the historical pilot notes (loaded as "historical, already reviewed").
+  the rep's thumbs up/down, the rep's own follow-up records (Done / Handed off / Not needed).
+- **Validated layer** (what the Command Center reads): notes the rep confirmed (Dec 11: no review
+  page; a rep-reported problem or unusable tags hold a note out), plus the historical pilot notes.
 
 Rules it keeps:
 - The golden data set (``data/pilot/approved_*``) is only ever **read**. ``reset()`` copies it into a
@@ -34,6 +34,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = ROOT / "data/pilot/approved_v4"  # golden set (frozen eval-freeze-20261210, run Dec 10)
 CRM_DIR = Path(os.environ.get("PFNA_CRM_DIR", ROOT / "demo_crm"))
+# Drug safety's intake decisions on the pilot's flags, made by a stated rule (synthetic, A39,
+# scripts/build_safety_intake_seed.py). Loaded on reset so the demo starts from a worked queue.
+TRIAGE_SEED = ROOT / "data/pilot/demo/safety_intake_seed.csv"
+# Drug safety's three intake actions on a queue item (Candis, Dec 11).
+TRIAGE_DECISIONS = {
+    "taken_in": "Taken in",
+    "not_a_report": "Not a report",
+    "asked_rep": "Asked the rep for details",
+}
 
 NOTE_COLS = [
     "note_id", "hcp_id", "site_id", "rep_id", "speaker_role",
@@ -46,9 +55,10 @@ EVENT_COLS = [
 
 # Review states. "historical" = loaded from the approved pilot data (reviewed before the pilot).
 VALIDATED_STATES = ("historical", "approved", "corrected")
-MARK_STATES = ("Done", "Handed off", "Waiting")
+MARK_STATES = ("Done", "Handed off", "Not needed", "Waiting")
 
-SCHEMA = """
+SCHEMA = (
+    """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE hcps (hcp_id TEXT PRIMARY KEY, hcp_name TEXT, specialty TEXT, site_id TEXT, site_name TEXT);
 CREATE TABLE notes (
@@ -89,6 +99,13 @@ CREATE TABLE marks (
   PRIMARY KEY (rep_id, item_key)
 );
 """
+    + """
+CREATE TABLE safety_triage (       -- drug safety's intake log, append only (latest decision wins)
+  id INTEGER PRIMARY KEY AUTOINCREMENT, item_key TEXT NOT NULL, decision TEXT NOT NULL,
+  decided_at TEXT NOT NULL, decided_by TEXT NOT NULL, reason TEXT, origin TEXT NOT NULL
+);
+"""
+)
 
 
 def _now() -> str:
@@ -122,12 +139,37 @@ def connect(crm_dir: Path | None = None):
 
 
 def _migrate(con) -> None:
-    """Add the Dec 4 columns to a demo database made before them (gitignored, so no reset)."""
+    """Add the Dec 4 columns and the Dec 11 intake log to a demo database made before them
+    (gitignored, so no reset)."""
     cols = {r[1] for r in con.execute("PRAGMA table_info(notes)")}
     if cols and "rep_confirmed_at" not in cols:
         con.execute("ALTER TABLE notes ADD COLUMN rep_confirmed_at TEXT")
         con.execute("ALTER TABLE notes ADD COLUMN review_reasons TEXT")
         con.commit()
+    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    if "notes" not in tables:
+        return  # a fresh file: reset() builds everything
+    if "safety_triage" not in tables:
+        con.executescript(SCHEMA[SCHEMA.index("CREATE TABLE safety_triage") :])
+    if not con.execute("SELECT 1 FROM meta WHERE key = 'triage_seed'").fetchone():
+        # Once per database, also one made before the seed file existed (never twice).
+        if con.execute("SELECT 1 FROM safety_triage WHERE origin = 'seed' LIMIT 1").fetchone():
+            con.execute("INSERT OR REPLACE INTO meta VALUES ('triage_seed', ?)", (_now(),))
+        else:
+            _load_triage_seed(con)
+    con.commit()
+
+
+def _load_triage_seed(con) -> None:
+    """Load drug safety's synthetic earlier intake decisions (A39) once; remembered in meta."""
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('triage_seed', ?)", (_now(),))
+    if TRIAGE_SEED.exists():
+        con.executemany(
+            "INSERT INTO safety_triage (item_key, decision, decided_at, decided_by, reason, origin)"
+            " VALUES (?,?,?,?,?,'seed')",
+            [(r["item_key"], r["decision"], r["decided_at"], r["decided_by"], r["reason"])
+             for r in _read_csv(TRIAGE_SEED)],
+        )  # fmt: skip
 
 
 def _read_csv(path: Path) -> list[dict]:
@@ -171,6 +213,7 @@ def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
             "INSERT INTO meta VALUES (?,?)",
             [("source_dir", src), ("reset_at", _now()), ("version", str(time.time_ns()))],
         )
+        _load_triage_seed(con)
     export(d)
 
 
@@ -193,6 +236,16 @@ def ensure(crm_dir: Path | None = None) -> None:
 def meta(crm_dir: Path | None = None) -> dict[str, str]:
     with connect(crm_dir) as con:
         return {r["key"]: r["value"] for r in con.execute("SELECT key, value FROM meta")}
+
+
+def onboarded(rep_id: str, crm_dir: Path | None = None) -> bool:
+    """True once the rep finished the first-sign-in tour (cleared by reset, like any demo data)."""
+    return meta(crm_dir).get(f"onboarded_{rep_id}") is not None
+
+
+def mark_onboarded(rep_id: str, crm_dir: Path | None = None) -> None:
+    with connect(crm_dir) as con:
+        con.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", (f"onboarded_{rep_id}", _now()))
 
 
 def version(crm_dir: Path | None = None) -> int:
@@ -385,7 +438,8 @@ def set_mark(
     """Save the rep's mark as a follow-up record, like logging a follow-up in a real CRM.
 
     Done → status ``request_addressed`` (as recorded by the rep); Handed off → ``request_submitted``;
-    Waiting → a mark only (no status change). Clearing the mark removes the record it created.
+    Not needed (and the older Waiting) → a mark only, no status change: the rep closed it, the outcome
+    stays unknown. Clearing the mark removes the record it created.
     """
     site_id = site_of(hcp_id, crm_dir)
     with connect(crm_dir) as con:
@@ -452,6 +506,39 @@ def safety_forwarded(note_id: str, crm_dir: Path | None = None) -> str | None:
     return r["at"] if r else None
 
 
+def record_triage(
+    *,
+    item_key: str,
+    decision: str,
+    at: datetime,
+    by: str,
+    reason: str = "",
+    crm_dir: Path | None = None,
+) -> None:
+    """Drug safety's intake decision on a queue item, with who and when (append only: a later
+    decision replaces an earlier one on screen, the log keeps both)."""
+    if decision not in TRIAGE_DECISIONS:
+        raise ValueError(f"unknown decision {decision!r}")
+    with connect(crm_dir) as con:
+        con.execute(
+            "INSERT INTO safety_triage (item_key, decision, decided_at, decided_by, reason, origin)"
+            " VALUES (?,?,?,?,?,'live')",
+            (item_key, decision, at.isoformat(timespec="seconds"), by, reason.strip() or None),
+        )
+        _bump(con)
+
+
+def triage_log(as_of: datetime | None = None, crm_dir: Path | None = None) -> dict[str, dict]:
+    """item_key -> drug safety's latest intake decision made by ``as_of`` (no future decisions)."""
+    with connect(crm_dir) as con:
+        rows = con.execute(
+            "SELECT item_key, decision, decided_at, decided_by, reason, origin FROM safety_triage"
+            " ORDER BY decided_at, id"
+        ).fetchall()
+    cut = as_of.isoformat(timespec="seconds") if as_of else None
+    return {r["item_key"]: dict(r) for r in rows if cut is None or r["decided_at"] <= cut}
+
+
 # ---------------------------------------------------------------- reviewer
 
 
@@ -485,6 +572,9 @@ def review_queue(
 FLAGS = ("potential_safety_information", "unclear_review_needed")
 
 
+HELD_REASON = "the AI could not produce valid tags"
+
+
 def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> list[str]:
     """A36, narrowed Dec 11 (Candis: review "only for really uncertain scenarios"): why a person
     must check this record. Mentor, Dec 4: nobody can read everything.
@@ -504,7 +594,7 @@ def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> li
     if isinstance(tags, str):
         tags = json.loads(tags) if tags else None
     if not tags or (result or {}).get("tags_status") != "complete":
-        out.append("the AI could not produce valid tags")
+        out.append(HELD_REASON)
     if result is not None and result.get("safety_result") is None:
         # A safety check that could not finish is never "no concern" (drug safety has it too).
         out.append("a safety check could not finish")
@@ -524,31 +614,46 @@ def review_reasons(note: dict, result: dict | None, rep_problem: str = "") -> li
     return out
 
 
-def confirm_note(note_id: str, *, rep_problem: str = "", crm_dir: Path | None = None) -> list[str]:
-    """The rep validates the call record (mentor, Dec 4). Then it is routed: to a person only if
-    `review_reasons` finds real uncertainty, otherwise accepted automatically (safety flags still
-    reach drug safety either way). Returns the reasons."""
+def confirm_note(
+    note_id: str,
+    *,
+    rep_problem: str = "",
+    at: datetime | None = None,
+    crm_dir: Path | None = None,
+) -> list[str]:
+    """The rep validates the call record (mentor, Dec 4: "rep confirms, no review page"; Candis,
+    Dec 11: the Field data review page is gone). The rep's confirmation makes the record count in
+    reports. It is held out of reports (``pending``) only when the rep says something is wrong or
+    the AI produced no usable tags: there is nothing trustworthy to count. The other
+    `review_reasons` are kept on the record for the platform team's quality numbers. Safety flags
+    reach drug safety either way. Returns the reasons.
+
+    `at` is the app's clock (the demo day with the real time of day); default: now."""
     note = get_note(note_id, crm_dir)
     if note is None or note["origin"] != "live":
         raise KeyError(note_id)
     if note["review_status"] != "awaiting_rep":
         return json.loads(note["review_reasons"] or "[]")
-    reasons = review_reasons(note, ai_result(note_id, crm_dir), rep_problem.strip())
+    result = ai_result(note_id, crm_dir)
+    reasons = review_reasons(note, result, rep_problem.strip())
+    confirmed = at.isoformat(timespec="seconds") if at else _now()
+    held = bool(rep_problem.strip()) or HELD_REASON in reasons
     with connect(crm_dir) as con:
         con.execute(
             "UPDATE notes SET rep_confirmed_at = ?, review_reasons = ?, review_status = ?"
             " WHERE note_id = ?",
-            (_now(), json.dumps(reasons), "pending" if reasons else "approved", note_id),
+            (confirmed, json.dumps(reasons), "pending" if held else "approved", note_id),
         )
-        if not reasons:
+        if not held:
             row = con.execute(
                 "SELECT tags_json FROM ai_results WHERE note_id = ?", (note_id,)
             ).fetchone()
+            who, decision = (("auto (fully certain)", "auto_accept") if not reasons
+                             else ("rep confirmed", "rep_confirmed"))  # fmt: skip
             con.execute(
                 "INSERT INTO reviews (note_id, reviewer, decision, before_json, after_json,"
                 " changed_fields, created_at) VALUES (?,?,?,?,?,?,?)",
-                (note_id, "auto (fully certain)", "auto_accept", row["tags_json"],
-                 row["tags_json"], "[]", _now()),
+                (note_id, who, decision, row["tags_json"], row["tags_json"], "[]", confirmed),
             )  # fmt: skip
         _bump(con)
     export(crm_dir)

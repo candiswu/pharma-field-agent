@@ -5,7 +5,7 @@ A controlled workflow: code decides every step, the model only reads text. For o
 1. **Second safety check** (keyword rules + a small model) on the note alone.
 2. **Rep's next steps + safety result** (the recommendation agent, post-interaction mode), using only
    records available by the note's time (no future leakage). One repair attempt if validation fails.
-3. **Proposed tags** for the Field data reviewer (speaker, theme, topic, access status), every quote
+3. **Proposed tags** the rep confirms (speaker, theme, topic, access status), every quote
    checked word for word. One repair attempt.
 4. **Route:** the rep sees step 2 at once; any safety flag from step 1 or 2 goes to drug safety at
    once (no review wait); step 3 waits for the reviewer. A failed step is ``incomplete``, never

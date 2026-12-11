@@ -43,20 +43,14 @@ ROLE_ALIASES = {
 }
 BLOCKED_ROLES = {"rep", "field_rep", "sales_rep"}
 
-# Least privilege: business pages for leadership, the queue for drug safety (leadership may look,
-# read only), and everything technical for the platform team. Mentor, Dec 4: "data quality and
-# lineage are not for business people".
+# Least privilege: business pages for leadership, the queue for drug safety. Leadership sees safety
+# counts only, never case details (commercial/drug-safety firewall, Candis, Dec 11). The technical
+# pages (data review, cost, quality, lineage, about) were removed on Dec 11: that work happens in
+# the backend and the presentation, not in the business app. Admin is the team's own login.
 PAGE_ROLES = {
-    "brand_insights": {"leadership", "admin"},
+    "brand_insights": {"leadership", "admin"},  # includes HCP segments (counts only)
     "field_leadership": {"leadership", "admin"},
-    "segments": {"leadership", "admin"},  # counts only; reps never see segments
-    "drug_safety": {"drug_safety", "leadership", "admin"},
-    "ai_ops": {"admin"},
-    "quality": {"admin"},
-    # Only records the AI was really unsure about come here (crm.review_reasons).
-    "data_review": {"admin"},
-    "lineage": {"admin"},
-    "about": {"admin"},
+    "drug_safety": {"drug_safety", "admin"},
 }
 
 
