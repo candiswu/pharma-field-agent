@@ -36,8 +36,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pfna.budget import Pricing, usage_cost  # noqa: E402
 from pfna.insights import (  # noqa: E402
+    DEMO_MIN_HCPS,
     DEMO_MIN_NOTES,
     DEMO_MIN_REPS,
+    PROMPT_VERSION,
     ExtractionRecord,
     Threshold,
     aggregate,
@@ -155,7 +157,7 @@ def main() -> int:
     ap.add_argument("--territories", default=str(DEFAULT_TERRITORIES))
     ap.add_argument("--as-of", default="2026-06-30T23:59", help="only notes available by then")
     ap.add_argument("--model", default=DEFAULT_MODEL)
-    ap.add_argument("--prompt-version", default="v1")
+    ap.add_argument("--prompt-version", default=PROMPT_VERSION)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-attempts", type=int, default=2)
     ap.add_argument("--limit", type=int, help="first N notes only (smoke test)")
@@ -223,7 +225,7 @@ def main() -> int:
     (out / "themes.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
 
     a14 = Threshold()
-    demo = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS)
+    demo = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS, DEMO_MIN_HCPS)
     groupings = {
         "type_topic": ["theme_type", "topic"],
         "type_topic_month": ["theme_type", "topic", "month"],

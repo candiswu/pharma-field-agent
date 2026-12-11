@@ -1,0 +1,63 @@
+{
+  "note_id": "H031-N02",
+  "hcp_id": "H031",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-23T20:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Pointed her to the adverse reactions section of the PI."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "side_effect_words: 'adverse reactions'",
+    "hits": [
+      {
+        "rule_id": "side_effect_words",
+        "category": "adverse_event",
+        "basis": "SPEC7 explicit side-effect wording",
+        "matched": "adverse reactions",
+        "excerpt": "Pointed her to the adverse reactions section of the PI.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The nurse asked how often tiredness is reported with Kisqali, a general labeling question with no specific patient event described.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"nurse\", \"category\": [\"general_education\"], \"reason\": \"The nurse asked how often tiredness is reported with Kisqali, a general labeling question with no specific patient event described.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2105,
+      "output_tokens": 230,
+      "reported_cost_usd": 0.00047327
+    },
+    "latency_s": 2.42,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v2"
+}

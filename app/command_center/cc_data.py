@@ -325,13 +325,37 @@ def rx_as_of(as_of: datetime, path: Path = BRAND) -> tuple[dict[str, dict], str 
     months = sorted({r["month"] for r in rows})[-3:]
     out: dict[str, dict] = {}
     for r in rows:
-        d = out.setdefault(r["hcp_id"], {"nbrx_latest": 0, "trx_latest": 0, "trx_3m": 0})
+        d = out.setdefault(
+            r["hcp_id"], {"nbrx_latest": 0, "trx_latest": 0, "trx_3m": 0, "class_trx_3m": 0}
+        )
         v = float(r["value"])
         if r["month"] == latest and r["measure"] in ("nbrx", "trx"):
             d[f"{r['measure']}_latest"] += v
-        if r["month"] in months and r["measure"] == "trx":
-            d["trx_3m"] += v
+        if r["month"] in months and r["measure"] in ("trx", "class_trx"):
+            d[f"{r['measure']}_3m"] += v
+    for d in (
+        out.values()
+    ):  # Kisqali share of the doctor's CDK4/6 class (brand_v4 on; None without class data)
+        d["share_3m"] = d["trx_3m"] / d["class_trx_3m"] if d["class_trx_3m"] else None
     return out, latest
+
+
+def territory_rx(path: Path = BRAND) -> list[dict]:
+    """Brand performance by month, whole territory (sums over prescribers; no HCP shown). Kisqali NBRx/TRx and,
+    when the set has it (brand_v4 on), the CDK4/6 class total and Kisqali's share of it (mentor S059; A13)."""
+    by: dict[str, dict] = {}
+    for r in _csv(path):
+        if r["family"] == "B" and r["hcp_id"]:
+            d = by.setdefault(r["month"], {"month": r["month"], "available_at": r["available_at"]})
+            d[r["measure"]] = d.get(r["measure"], 0) + float(r["value"])
+    out = []
+    for m in sorted(by):
+        d = by[m]
+        if d.get("class_trx"):
+            d["trx_share"] = d["trx"] / d["class_trx"]
+            d["nbrx_share"] = d["nbrx"] / d["class_nbrx"] if d.get("class_nbrx") else None
+        out.append(d)
+    return out
 
 
 def revenue_at_risk(open_issues: int, abandon_rate: float, value_per_patient: float) -> float:

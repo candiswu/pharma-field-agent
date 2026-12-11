@@ -179,14 +179,32 @@ if access.policies:
         )
 
 trend = fu.rx_trend(hcp_id, now)
+# CDK4/6 class total and the competing product by itself (brand_v4 on; A9, mentor S059)
+klass = fu.rx_trend(hcp_id, now, measure="class_trx")
+abema = fu.rx_trend(hcp_id, now, measure="abemaciclib_trx")
 if trend.points:
     with st.expander(f"Prescriptions · data as of {trend.as_of_month}"):
-        df = pd.DataFrame(trend.points, columns=["month", "TRx"]).set_index("month")
-        st.bar_chart(df, height=160, color="#5B6B7A")
+        df = pd.DataFrame(trend.points, columns=["month", "Kisqali TRx"]).set_index("month")
+        if klass.points:
+            c3 = pd.Series(dict(klass.points)).iloc[-3:].sum()
+            k3 = df["Kisqali TRx"].iloc[-3:].sum()
+            st.metric("Kisqali share of this doctor's CDK4/6 prescriptions, last 3 months",
+                      f"{k3 / c3:.0%}" if c3 else "–")  # fmt: skip
+            if abema.points:
+                df["Abemaciclib TRx"] = pd.Series(dict(abema.points))
+            st.line_chart(df, height=180, color=["#5B6B7A", "#9A5B4F"][: len(df.columns)])
+        else:
+            st.bar_chart(df, height=160, color="#5B6B7A")
         st.caption(
             f"Total prescriptions, {trend.source_label}, published "
             f"{common.fmt_day(trend.published_at)}. Context only: never used to order your work. "
             "A trend only: don't quote the numbers to the doctor or read a patient event into a change (A9)."
+            + (
+                " The adjuvant CDK4/6 class is Kisqali plus abemaciclib. Competitor volume is context for "
+                "your planning, never for comparative claims (approved messaging only). Synthetic data (A13)."
+                if klass.points
+                else ""
+            )
         )
 
 common.how_it_works(

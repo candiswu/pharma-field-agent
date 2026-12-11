@@ -33,7 +33,9 @@ st.markdown(
 
 sources = source_register()
 assum = assumptions()
-open_a = {k for k, v in assum.items() if not v["status"].lower().startswith("confirmed")}
+SETTLED = ("confirmed", "revised", "closed", "decided")  # a status that starts otherwise is open
+open_a = {k for k, v in assum.items()
+          if not v["status"].lower().lstrip("* ").startswith(SETTLED)}  # fmt: skip
 rn = research_notes()
 keymap = citation_key_map()
 

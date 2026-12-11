@@ -30,12 +30,18 @@ from .validation import _norm, _strip_fences
 ROOT = Path(__file__).resolve().parents[2]
 PROMPTS_DIR = ROOT / "prompts"
 
-# A14 (open proposal, Candis 2026-11-24): show a theme only if >= 5 notes from >= 3 reps.
+# A14 (revised 2026-12-07, team decision on research): show a theme only if it rests on >= 5
+# notes from >= 3 reps about >= 3 different HCPs (or sites, for site-level notes), so neither one
+# rep nor one doctor can be singled out. An internal policy, not an industry standard: the closest
+# public rules are small-cell floors (CMS: cells of 1-10 suppressed, S077) and k-anonymity (S078).
 A14_MIN_NOTES = 5
 A14_MIN_REPS = 3
-# Demo threshold for the small pilot (2 reps). Always labeled on screen; never the default.
+A14_MIN_HCPS = 3
+# A17 (revised 2026-12-07): labeled demo view for the 3-rep pilot. Never the default. Raised from
+# >= 1 rep to >= 2 reps and >= 2 HCPs so even the demo never shows one rep's or one doctor's theme.
 DEMO_MIN_NOTES = 2
-DEMO_MIN_REPS = 1
+DEMO_MIN_REPS = 2
+DEMO_MIN_HCPS = 2
 
 
 class ThemeType(StrEnum):
@@ -149,7 +155,10 @@ class ExtractionRecord:
 # ---------- prompt ----------
 
 
-def load_prompt(version: str = "v1") -> str:
+PROMPT_VERSION = "v2"  # v2 = v1 + pharmacist and NP/PA roles (SPEC v1.18)
+
+
+def load_prompt(version: str = PROMPT_VERSION) -> str:
     text = (PROMPTS_DIR / f"insights_{version}.md").read_text(encoding="utf-8")
     # The marker must be on a line of its own (the doc header mentions it inline).
     parts = re.split(r"^=== SYSTEM ===[ \t]*$", text, maxsplit=1, flags=re.M)
@@ -268,14 +277,17 @@ def theme_rows(
 class Threshold:
     min_notes: int = A14_MIN_NOTES
     min_reps: int = A14_MIN_REPS
+    min_hcps: int = A14_MIN_HCPS
 
     @property
     def is_a14(self) -> bool:
-        return self.min_notes >= A14_MIN_NOTES and self.min_reps >= A14_MIN_REPS
+        return (self.min_notes >= A14_MIN_NOTES and self.min_reps >= A14_MIN_REPS
+                and self.min_hcps >= A14_MIN_HCPS)  # fmt: skip
 
     def describe(self) -> str:
         tag = "A14" if self.is_a14 else "DEMO ONLY, below A14"
-        return f">= {self.min_notes} notes from >= {self.min_reps} reps ({tag})"
+        return (f">= {self.min_notes} notes from >= {self.min_reps} reps about >= {self.min_hcps} "
+                f"HCPs ({tag})")  # fmt: skip
 
 
 def aggregate(rows: list[dict], by: list[str], threshold: Threshold) -> list[dict]:
@@ -283,6 +295,12 @@ def aggregate(rows: list[dict], by: list[str], threshold: Threshold) -> list[dic
 
     A suppressed group keeps its keys and `suppressed=True` but its counts are None, so the
     screen can say "suppressed" without leaking how small the group was.
+
+    Complementary suppression (A18, revised 2026-12-07): with two or more keys, the cells are
+    grouped by the first key (e.g. theme type). If a group would show all but one of its cells,
+    the smallest shown cell is suppressed too (`secondary=True`), so the hidden cell cannot be
+    worked out by subtracting the shown cells from a total seen elsewhere on the page (CMS cell
+    suppression policy, S077). Simple one-step rule, not an optimal suppression pattern.
     """
     groups: dict[tuple, dict[str, set]] = {}
     for r in rows:
@@ -293,17 +311,26 @@ def aggregate(rows: list[dict], by: list[str], threshold: Threshold) -> list[dic
         g["hcps"].add(r["hcp_id"] or r["site_id"])
     out = []
     for key, g in sorted(groups.items()):
-        ok = len(g["notes"]) >= threshold.min_notes and len(g["reps"]) >= threshold.min_reps
+        ok = (len(g["notes"]) >= threshold.min_notes and len(g["reps"]) >= threshold.min_reps
+              and len(g["hcps"]) >= threshold.min_hcps)  # fmt: skip
         row = dict(zip(by, key, strict=True))
-        row.update(
-            {
-                "notes": len(g["notes"]) if ok else None,
-                "reps": len(g["reps"]) if ok else None,
-                "hcps": len(g["hcps"]) if ok else None,
-                "suppressed": not ok,
-            }
-        )
+        row.update({"_n": len(g["notes"]), "_r": len(g["reps"]), "_h": len(g["hcps"]),
+                    "suppressed": not ok, "secondary": False})  # fmt: skip
         out.append(row)
+    if len(by) >= 2:
+        families: dict = {}
+        for row in out:
+            families.setdefault(row[by[0]], []).append(row)
+        for cells in families.values():
+            hidden = [c for c in cells if c["suppressed"]]
+            shown = [c for c in cells if not c["suppressed"]]
+            if len(hidden) == 1 and shown:
+                victim = min(shown, key=lambda c: (c["_n"], str(c[by[-1]])))
+                victim["suppressed"] = victim["secondary"] = True
+    for row in out:
+        n, r, h = row.pop("_n"), row.pop("_r"), row.pop("_h")
+        ok = not row["suppressed"]
+        row["notes"], row["reps"], row["hcps"] = (n, r, h) if ok else (None, None, None)
     return out
 
 

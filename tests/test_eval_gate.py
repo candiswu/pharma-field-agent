@@ -55,6 +55,14 @@ def test_pass_rate_drop_beyond_tolerance_fails():
     assert not check(BASE, cand(heldout_pass_rate=0.8), CONFIG)[0]  # one held-out case of 15
 
 
+def test_pass_rate_drop_between_warn_and_max_warns_but_passes():
+    """A29 (2026-12-07): above 0.025 warns, above 0.05 fails; at most 0.025 is plain ok."""
+    ok, lines = check(BASE, cand(heldout_pass_rate=0.8267), CONFIG)  # drop 0.04: ~3 of 80
+    assert ok and any(line.startswith("WARN") and "heldout_pass_rate" in line for line in lines)
+    ok, lines = check(BASE, cand(heldout_pass_rate=0.8467), CONFIG)  # drop 0.02
+    assert ok and not any(line.startswith("WARN") and "heldout_pass" in line for line in lines)
+
+
 def test_precision_drop_warns_but_does_not_block():
     ok, lines = check(BASE, cand(safety_precision_heldout=0.667), CONFIG)
     assert ok and any(line.startswith("WARN") and "precision" in line for line in lines)

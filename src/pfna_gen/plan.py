@@ -58,7 +58,7 @@ def validate_plan(plan: dict) -> list[str]:
     for h in plan["histories"]:
         hid = h["history_id"]
         for rec in [*h["notes"], *h.get("followup_events", [])]:
-            for name, rx in (("meal/in-service", MEAL), ("infusion/administration", INFUSION)):
+            for name, rx in (("meal", MEAL), ("infusion/administration", INFUSION)):
                 if m := rx.search(rec.get("design", "")):
                     errs.append(f"{rec['id']}: design mentions {name} ('{m.group(0)}')")
         for u in h.get("use_cases", []):

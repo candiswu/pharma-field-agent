@@ -39,6 +39,13 @@ SETS = {
 }
 # v3 = v2 + pilot_v5 (H015-H039), batch gen-v5-1 approved by Kira 2026-12-03.
 SETS["v3"] = {**SETS["v2"], **{f"H0{n}": "gen-v5-1" for n in range(15, 40)}}
+# v4 = the same histories after the mentor's 2026-12-02 review was applied to all of them (Kira 2026-12-10,
+# SPEC v1.18; edits logged in each run's review_log.csv). pilot_v6 histories are added here once approved.
+# approved_v3 stays on disk unchanged as the record behind the Dec 4 scores.
+SETS["v4"] = {
+    **SETS["v3"],
+    **{f"H0{n}": "gen-v6-1" for n in range(40, 50)},
+}  # + pilot_v6, approved by Kira 2026-12-10
 FILES = {"notes.csv": "note_id", "followup_events.csv": "event_id"}
 
 

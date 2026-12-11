@@ -96,7 +96,7 @@ class _Metered:
 
 
 def _tags(note: Note, client, attempts: int = 2) -> tuple[dict | None, str, list[str]]:
-    system = load_prompt("v1")
+    system = load_prompt()
     system, user = build_insights_prompt(note, system)
     errors: list[str] = []
     prompt = user

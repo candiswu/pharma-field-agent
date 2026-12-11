@@ -4,7 +4,7 @@ This explains how PFNA produces its fictional Kisqali rep notes: what each part 
 instructions live, how to run it, and how to change it safely. Read this before touching anything
 under `prompts/generation/`, `data/scenarios/` or `src/pfna_gen/`.
 
-Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v6**, reviewer **v4** (mentor feedback, Nov 20). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
+Status: as of Nov 22, 2026, branch `candis/budget-controls`. Current prompts: generator **v8**, reviewer **v5** (mentor feedback Nov 20 and Dec 2; SPEC v1.18). Paid API runs are budget-controlled: see `docs/BUDGET.md`.
 Brand data: built on top of the notes (research → anchors → build, §13); not yet used by the recommendation agent.
 
 ---

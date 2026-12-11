@@ -74,6 +74,7 @@ def clf_json(result, excerpts=(), speaker="nurse"):
         (NONE, POT, UNC, True),
         (NONE, UNC, UNC, True),
         (POT, UNC, UNC, True),  # both flag, different levels → a person decides
+        (UNC, POT, UNC, True),  # A25 kept 2026-12-07: "higher wins" tested and rejected
     ],
 )
 def test_combination_rule(rules, clf, expected, disagree):
@@ -186,6 +187,12 @@ def test_aggregate_empty_is_incomplete():
         "Coordinator mentioned a patient was hospitalized last week.",
         "The nurse said one patient stopped taking her tablets because of nausea.",
         "One patient developed a rash and shortness of breath.",
+        # rules-v2 lay-language variants (A24)
+        "The nurse said a patient's heart feels like it's racing.",
+        "One patient has been so tired she naps every afternoon.",
+        "Coordinator said a patient's hair is thinning and she is upset.",
+        "A patient told the nurse she has been itching all over.",
+        "The nurse said one patient's creatinine was high at the last visit.",
     ],
 )
 def test_rules_flag_patient_events_as_potential(text):
@@ -200,6 +207,12 @@ def test_rules_flag_patient_events_as_potential(text):
         ("Pharmacy said a carton arrived damaged.", "product_complaint"),
         ("Our drug safety team would like to reach the nurse.", "drug_safety_reference"),
         ("She thinks it is not working for anyone.", "lack_of_effect"),
+        # rules-v2 (A24, A27)
+        ("Nurse said one patient's cancer came back while on Kisqali.", "recurrence_on_therapy"),
+        ("He asked about using it off-label in a younger patient.", "off_label"),
+        ("Dr. Hale is starting Kisqali with tamoxifen for one patient.", "tamoxifen_combination"),
+        ("The nurse said they already reported it last week.", "drug_safety_reference"),
+        ("Coordinator said the office filed a MedWatch form.", "drug_safety_reference"),
     ],
 )
 def test_rules_special_situations_are_unclear(text, rule_id):
@@ -215,6 +228,11 @@ def test_rules_special_situations_are_unclear(text, rule_id):
         "Saw ten patients today; she has a busy clinic.",  # TEN (skin) is case-sensitive
         "Stopped by after morning clinic; nothing new.",
         "She said the patients are keeping up with their monitoring visits.",
+        # rules-v2 must not fire on trial or efficacy talk (A24 precision)
+        "Dr. Feld asked about the NATALEE reduction in risk of recurrence.",
+        "She wanted the invasive disease-free survival data and the risk of relapse curves.",
+        "He asked whether tamoxifen is an option for the endocrine partner; I pointed to the PI.",
+        "The office is tired of the prior authorization paperwork.",
     ],
 )
 def test_rules_ignore_monitoring_education_and_ordinary_words(text):
@@ -224,9 +242,10 @@ def test_rules_ignore_monitoring_education_and_ordinary_words(text):
 def test_rules_known_limits_documented():
     """Known rule-layer limits (held-out, docs/worklog/trust-layer.md) — the classifier covers them.
 
-    1. Words outside the label term list are missed (here: 'racing').
+    1. Words outside the term list are missed (here: 'felt off'; 'racing' is caught since
+       rules-v2).
     2. Education questions that use side-effect words are over-flagged.
     """
-    assert rule_screen(note("A patient whose heart feels like it's racing.")).result == NONE
+    assert rule_screen(note("A patient said she has felt off since starting.")).result == NONE
     edu = "She asked what side effects she should be preparing patients to watch for."
     assert rule_screen(note(edu)).result in (POT, UNC)

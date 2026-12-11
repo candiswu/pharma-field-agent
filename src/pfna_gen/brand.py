@@ -7,6 +7,10 @@ patients on therapy, and writes separate measures (never mixed):
 
   family B, prescriber:  nbrx (new-to-brand patients), nrx (new prescriptions incl. renewals),
                          trx (new prescriptions + refills)
+  family B, class view:  class_nbrx, class_trx: the same prescriber's totals across all adjuvant CDK4/6
+                         inhibitors (Kisqali + the other product), only for sets listed in
+                         `class_view.applies_to_sets` (brand_v4 on); abemaciclib_nbrx / abemaciclib_trx show
+                         the competing product by itself (A9; Kira 2026-12-10)
   family A, account:     account_cartons (cartons shipped to a practice's own pharmacy, by NDC; only
                          practices with in-office dispensing; never split between prescribers)
 
@@ -34,6 +38,7 @@ from .brand_anchors import load_anchors, load_history_records, validate
 COLUMNS = ["record_id", "family", "measure", "unit", "hcp_id", "site_id", "ndc", "month", "value",
            "available_at", "source_label"]  # fmt: skip
 PRESCRIBER_MEASURES = ("nbrx", "nrx", "trx")
+CLASS_MEASURES = ("class_nbrx", "class_trx", "abemaciclib_nbrx", "abemaciclib_trx")
 PATTERNS = ("occasional", "steady", "new_writer", "rising", "declining", "noisy", "not_reported")
 ON_THERAPY = ("has_patients_on_therapy", "patient_on_therapy_event")
 
@@ -94,6 +99,7 @@ def simulate(
     beh: dict,
     rng: random.Random,
     stops: dict[int, int] | None = None,
+    trend: dict | None = None,
 ) -> dict[str, list[int]]:
     """Monthly nbrx / nrx / trx / reduced-dose fills for one prescriber.
 
@@ -102,7 +108,11 @@ def simulate(
     pause stated in a note)."""
     nb = _nbrx(pattern, len(months), rng)
     lo, hi = beh["starting_patients_months_on_therapy"]
-    tenure = [rng.randint(lo, hi) for _ in range(_starting(pattern, rng))]
+    if trend:  # brand_v4 on: patients on therapy in January = those started since launch (S001)
+        tenure = launch_stock(pattern, months[0], trend, beh, rng)
+    else:
+        tenure = [rng.randint(lo, hi) for _ in range(_starting(pattern, rng))]
+    course = (trend or {}).get("course_months", {}).get("kisqali", 10**6)
     out = {"nbrx": [], "nrx": [], "trx": [], "reduced": []}
     for i, new in enumerate(nb):
         renewals = sum(rng.random() < 1 / beh["renewal_every_months"] for _ in tenure)
@@ -121,8 +131,96 @@ def simulate(
                 break
             if keep[j]:
                 keep[j], forced = False, forced - 1
-        tenure = [t + 1 for t, k in zip(tenure, keep, strict=True) if k]
+        tenure = [t + 1 for t, k in zip(tenure, keep, strict=True) if k and t + 1 < course]
     return out
+
+
+def _months_between(a: str, b: str) -> int:
+    (ya, ma), (yb, mb) = map(int, a.split("-")), map(int, b.split("-"))
+    return (yb - ya) * 12 + (mb - ma)
+
+
+def launch_stock(
+    pattern: str, first_month: str, trend: dict, beh: dict, rng: random.Random
+) -> list[int]:
+    """Months on therapy of the patients still on Kisqali when the data starts: new starts every month since the
+    adjuvant approval (ramping up over `launch_ramp_months`), each kept with the same stop rates (A13)."""
+    n = _months_between(trend["adjuvant_approval_month"], first_month)
+    level = trend["pre_2026_new_per_month"][pattern]
+    tenure: list[int] = []
+    for k in range(n):
+        tenure += [0] * _poisson(level * min(1.0, (k + 1) / trend["launch_ramp_months"]), rng)
+        tenure = [t + 1 for t in tenure if rng.random() >= stop_rate(t, beh)]
+    return tenure
+
+
+def _poisson(lam: float, rng: random.Random) -> int:
+    n, p, limit = 0, rng.random(), 2.718281828459045**-lam
+    while p > limit:
+        n, p = n + 1, p * rng.random()
+    return n
+
+
+def other_share_range(anchors: list[dict], cv: dict) -> tuple[str, list[float]]:
+    facts = {a["fact"] for a in anchors if a["certainty"] == "stated"}
+    for key in ("mainly_uses_other_therapy", "uses_both_options"):
+        if key in facts:
+            return key, cv["other_share"][key]
+    return "default", cv["other_share"]["default"]
+
+
+def simulate_other(sim: dict, share: float, months: list[str], beh: dict, cv: dict,
+                   rng: random.Random, trend: dict | None = None) -> dict[str, list[int]]:  # fmt: skip
+    """Monthly new patients and TRx on the OTHER adjuvant CDK4/6 product for one prescriber, sized so it is
+    about `share` of the prescriber's class (A13). Same stop and fill model as Kisqali (one fill a month)."""
+    ratio = share / (1 - share)
+    k_new = max(cv["min_kisqali_patients_per_month"], sum(sim["nbrx"]) / len(months))
+    k_start = max(sim["trx"][0] - sim["nbrx"][0], round(k_new * 4))
+    lo, hi = beh["starting_patients_months_on_therapy"]
+    lam = min(k_new * ratio, cv["max_other_new_per_month"])
+    course = 10**6
+    if trend:  # older product (adjuvant since 2021, S007): near steady state, patients finish after 2 years (S034)
+        course = trend["course_months"]["other"]
+        tenure, surv = [], 1.0
+        for t in range(course):
+            tenure += [t] * _poisson(lam * surv, rng)
+            surv *= 1 - stop_rate(t, beh)
+    else:
+        start = min(k_start * ratio, cv["max_other_starting_patients"])
+        tenure = [rng.randint(lo, hi) for _ in range(_poisson(start, rng))]
+    out = {"nbrx": [], "trx": []}
+    for _ in months:
+        new = _poisson(lam, rng)
+        tenure += [0] * new
+        out["nbrx"].append(new)
+        out["trx"].append(len(tenure))
+        tenure = [t + 1 for t in tenure if rng.random() >= stop_rate(t, beh) and t + 1 < course]
+    return out
+
+
+def class_violations(sim: dict, other: dict, anchors: list[dict]) -> list[str]:
+    facts = {a["fact"] for a in anchors if a["certainty"] == "stated"}
+    if "mainly_uses_other_therapy" in facts and 2 * sum(sim["trx"]) >= sum(sim["trx"]) + sum(
+        other["trx"]
+    ):
+        return ["mainly uses the other therapy but Kisqali is at least half of the class"]
+    if "uses_both_options" in facts and sum(other["trx"]) < 1:
+        return ["uses both options but no activity on the other product"]
+    return []
+
+
+def choose_other(
+    hcp_id: str, sim: dict, anchors: list[dict], rules: dict, trend: dict | None = None
+) -> tuple[dict, dict]:
+    cv, beh, seed, months = rules["class_view"], rules["behaviour"], rules["seed"], rules["months"]
+    basis, (lo, hi) = other_share_range(anchors, cv)
+    for salt in range(40):
+        r = _rng(seed, hcp_id, "class", str(salt))
+        share = r.uniform(lo, hi)
+        other = simulate_other(sim, share, months, beh, cv, r, trend)
+        if not class_violations(sim, other, anchors):
+            return other, {"other_share_target": round(share, 2), "basis": basis, "salt": salt}
+    raise ValueError(f"{hcp_id}: no class simulation satisfies its stated anchors")
 
 
 # --- alignment ------------------------------------------------------------------------------------
@@ -188,18 +286,25 @@ def soft_misses(sim: dict | None, months: list[str], anchors: list[dict]) -> lis
     return out
 
 
-def choose(hcp_id: str, anchors: list[dict], rules: dict) -> tuple[str, dict | None, dict]:
+def choose(
+    hcp_id: str, anchors: list[dict], rules: dict, trend: dict | None = None
+) -> tuple[str, dict | None, dict]:
     """Pick a pattern + simulation that breaks no stated anchor and meets as many soft ones as possible."""
     months, beh, seed = rules["months"], rules["behaviour"], rules["seed"]
     allowed = sorted(allowed_patterns(anchors))
     stops = stops_by_month(anchors, months, rules)
     order_rng = _rng(seed, hcp_id, "pattern")
-    # not_reported is rare (weight 1 vs 6): most prescribers appear in the data
-    order = sorted(allowed, key=lambda p: order_rng.random() * (6 if p == "not_reported" else 1))
+    if trend:  # weighted random order (brand_v4 on): a higher weight tends to come first
+        w = trend["pattern_weights"]
+        order = sorted(allowed, key=lambda p: -(order_rng.random() ** (1 / w[p])))
+    else:  # not_reported is rare (weight 1 vs 6): most prescribers appear in the data
+        order = sorted(
+            allowed, key=lambda p: order_rng.random() * (6 if p == "not_reported" else 1)
+        )
     best = None
     for pattern in order:
         for salt in range(40):
-            sim = None if pattern == "not_reported" else simulate(pattern, months, beh, _rng(seed, hcp_id, pattern, str(salt)), stops)  # fmt: skip
+            sim = None if pattern == "not_reported" else simulate(pattern, months, beh, _rng(seed, hcp_id, pattern, str(salt)), stops, trend)  # fmt: skip
             if hard_violations(sim, months, anchors, rules):
                 continue
             misses = soft_misses(sim, months, anchors)
@@ -218,7 +323,11 @@ def choose(hcp_id: str, anchors: list[dict], rules: dict) -> tuple[str, dict | N
 
 # --- build ----------------------------------------------------------------------------------------
 def generate(
-    rules: dict, sites: dict[str, str], anchors: dict[str, list[dict]]
+    rules: dict,
+    sites: dict[str, str],
+    anchors: dict[str, list[dict]],
+    class_view: bool = False,
+    trend: bool = False,
 ) -> tuple[list[dict], dict]:
     months, beh, seed, lag = rules["months"], rules["behaviour"], rules["seed"], rules["lag_days"]
     label, meas = rules["source_label"], rules["measures"]
@@ -229,20 +338,28 @@ def generate(
     for hcp_id in sorted(sites):
         if hcp_id not in anchors:
             raise ValueError(f"{hcp_id}: no anchor file (run the anchors step first)")
-        pattern, sim, info = choose(hcp_id, anchors[hcp_id], rules)
+        tm = rules["trend_model"] if trend else None
+        pattern, sim, info = choose(hcp_id, anchors[hcp_id], rules, tm)
         decisions[hcp_id] = {"pattern": pattern, **info,
                              "stated_anchors": [a for a in anchors[hcp_id] if a["certainty"] == "stated"]}  # fmt: skip
         if sim is None:
             continue
+        if class_view:
+            other, cinfo = choose_other(hcp_id, sim, anchors[hcp_id], rules, tm)
+            decisions[hcp_id]["class"] = cinfo
+            sim = {**sim, "class_nbrx": [a + b for a, b in zip(sim["nbrx"], other["nbrx"], strict=True)],
+                   "class_trx": [a + b for a, b in zip(sim["trx"], other["trx"], strict=True)],
+                   "abemaciclib_nbrx": other["nbrx"], "abemaciclib_trx": other["trx"]}  # fmt: skip
         site = sites[hcp_id]
         site_trx.setdefault(site, [0] * len(months))
         site_reduced.setdefault(site, [0] * len(months))
         for i, month in enumerate(months):
             site_trx[site][i] += sim["trx"][i]
             site_reduced[site][i] += sim["reduced"][i]
-            for m in PRESCRIBER_MEASURES:
+            for m in PRESCRIBER_MEASURES + (CLASS_MEASURES if class_view else ()):
+                unit = (meas.get(m) or rules["class_view"]["measures"][m])["unit"]
                 rows.append({"record_id": f"B-{hcp_id}-{month}-{m}", "family": "B", "measure": m,
-                             "unit": meas[m]["unit"], "hcp_id": hcp_id, "site_id": site, "ndc": "",
+                             "unit": unit, "hcp_id": hcp_id, "site_id": site, "ndc": "",
                              "month": month, "value": sim[m][i], "available_at": _available_at(month, lag),
                              "source_label": label})  # fmt: skip
     # Family A: practices with their own pharmacy (decided per site, independent of the notes).
@@ -271,9 +388,16 @@ def generate(
 
 
 def _dispensing_sites(all_sites: list[str], beh: dict, seed: int) -> list[str]:
-    """Exactly round(share x practices) practices dispense in-house, so the data matches the rule."""
+    """Exactly round(share x practices) practices dispense in-house, so the data matches the rule.
+    Practices whose notes say they have their own pharmacy always dispense (brand data never contradicts the
+    notes); the rest are picked at random to reach the share."""
     k = round(beh["in_office_dispensing_share"] * len(all_sites))
-    return sorted(sorted(all_sites, key=lambda s: _rng(seed, s, "dispensing").random())[:k])
+    stated = [s for s in beh.get("in_office_dispensing_stated", []) if s in all_sites]
+    rest = sorted(
+        (s for s in all_sites if s not in stated),
+        key=lambda s: _rng(seed, s, "dispensing").random(),
+    )
+    return sorted(stated + rest[: max(0, k - len(stated))])
 
 
 def check_alignment(
@@ -283,8 +407,10 @@ def check_alignment(
     sims: dict[str, dict] = {}
     for r in rows:
         if r["family"] == "B":
-            sims.setdefault(r["hcp_id"], {m: [0] * len(months) for m in PRESCRIBER_MEASURES})
-            sims[r["hcp_id"]][r["measure"]][months.index(r["month"])] = int(r["value"])
+            sims.setdefault(
+                r["hcp_id"], {m: [0] * len(months) for m in PRESCRIBER_MEASURES + CLASS_MEASURES}
+            )
+            sims[r["hcp_id"]][r["measure"]][months.index(r["month"])] = float(r["value"])
     out = []
     for hcp_id, anc in anchors.items():
         out += [f"{hcp_id} {v}" for v in hard_violations(sims.get(hcp_id), months, anc, rules)]
@@ -292,6 +418,15 @@ def check_alignment(
         for i in range(len(months)):
             if not s["nbrx"][i] <= s["nrx"][i] <= s["trx"][i]:
                 out.append("measure order broken (nbrx <= nrx <= trx)")
+    class_on = any(r["measure"] in CLASS_MEASURES for r in rows)
+    for hcp_id, s in sims.items() if class_on else ():
+        if any(
+            s["class_nbrx"][i] < s["nbrx"][i] or s["class_trx"][i] < s["trx"][i]
+            for i in range(len(months))
+        ):
+            out.append(f"{hcp_id}: class total below Kisqali")
+        other = {"trx": [c - k for c, k in zip(s["class_trx"], s["trx"], strict=True)]}
+        out += [f"{hcp_id} {v}" for v in class_violations(s, other, anchors.get(hcp_id, []))]
     return out
 
 
@@ -317,11 +452,79 @@ def stale_anchors(root: Path, note_sets: list[str], anchors: dict[str, list[dict
     return out
 
 
+def project(rows: list[dict], rules: dict) -> list[dict]:
+    """Prescriber measures as projected estimates (S026): true count x one factor per prescriber-month."""
+    pr, seed = rules["projection"], rules["seed"]
+    lo, hi = pr["factor_range"]
+    out = []
+    for r in rows:
+        if r["family"] == "B" and r["value"]:
+            f = _rng(seed, r["hcp_id"], r["month"], "projection").uniform(lo, hi)
+            r = {**r, "value": round(r["value"] * f, pr["decimals"])}
+        out.append(r)
+    return out
+
+
+def territory_totals(rows: list[dict], measure: str, months: list[str]) -> list[int]:
+    return [
+        sum(float(r["value"]) for r in rows if r["measure"] == measure and r["month"] == m)
+        for m in months
+    ]
+
+
+def trend_problems(rows: list[dict], rules: dict) -> list[str]:
+    """Territory-level checks against the sourced direction (trend_model; A13). Changes compare the first two
+    months with the last two."""
+    tm, m, out = rules["trend_model"], rules["months"], []
+    for measure, key in (("trx", "trx_growth_jan_to_jun"), ("nbrx", "nbrx_change_jan_to_jun")):
+        v = territory_totals(rows, measure, m)
+        lo, hi = tm[key]
+        g = sum(v[-2:]) / max(1, sum(v[:2])) - 1
+        if not lo <= g <= hi:
+            out.append(
+                f"territory {measure} change {g:+.0%} outside the band {lo:+.0%} to {hi:+.0%} ({key})"
+            )
+    cls = sum(territory_totals(rows, "class_nbrx", m))
+    if cls:
+        s, (lo, hi) = sum(territory_totals(rows, "nbrx", m)) / cls, tm["nbrx_share_of_class"]
+        if not lo <= s <= hi:
+            out.append(
+                f"Kisqali share of new CDK4/6 patients {s:.0%} outside {lo:.0%}-{hi:.0%} (S084)"
+            )
+    return out
+
+
+def trend_summary(rows: list[dict], rules: dict) -> str:
+    m = rules["months"]
+    trx, nbrx = territory_totals(rows, "trx", m), territory_totals(rows, "nbrx", m)
+    cls, cnb = territory_totals(rows, "class_trx", m), territory_totals(rows, "class_nbrx", m)
+    share = (f"; Kisqali share of new CDK4/6 patients {sum(nbrx) / sum(cnb):.0%} (S084: >60% US); share of class "
+             f"TRx {trx[0] / cls[0]:.0%} -> {trx[-1] / cls[-1]:.0%}" if cls[0] else "")  # fmt: skip
+    return (f"- Market trend (S001 launch stock, S034 course length, direction from S036/S037/S083/S084; A13): "
+            f"territory TRx by month {trx} ({sum(trx[-2:]) / max(1, sum(trx[:2])) - 1:+.0%} last two vs first two "
+            f"months), NBRx {nbrx}{share}\n")  # fmt: skip
+
+
+def class_summary(rows: list[dict], decisions: dict) -> str:
+    tot = {
+        m: sum(float(r["value"]) for r in rows if r["measure"] == m) for m in ("trx", "class_trx")
+    }
+    by_basis: dict[str, int] = {}
+    for h, d in decisions.items():
+        if not h.startswith("_") and "class" in d:
+            by_basis[d["class"]["basis"]] = by_basis.get(d["class"]["basis"], 0) + 1
+    return (f"- CDK4/6 class total per prescriber (class_nbrx, class_trx; Kisqali + abemaciclib, adjuvant only; "
+            f"mentor S059; new-patient shares calibrated to S084, A13): Kisqali {tot['trx']} of {tot['class_trx']} class TRx = "
+            f"{tot['trx'] / max(1, tot['class_trx']):.0%}; share basis per prescriber: "
+            f"{', '.join(f'{k} {v}' for k, v in sorted(by_basis.items()))}. Abemaciclib also shown by "
+            "itself (abemaciclib_nbrx, abemaciclib_trx; A9)\n")  # fmt: skip
+
+
 def dose_and_dispensing(rows: list[dict], rules: dict, n_sites: int, n_disp: int) -> str:
     ndc200 = rules["ndc_by_dose"]["200mg"]["ndc"]
     cart = [r for r in rows if r["family"] == "A"]
-    total = sum(int(r["value"]) for r in cart)
-    low = sum(int(r["value"]) for r in cart if r["ndc"] == ndc200)
+    total = sum(float(r["value"]) for r in cart)
+    low = sum(float(r["value"]) for r in cart if r["ndc"] == ndc200)
     beh = rules["behaviour"]
     return (f"- Reduced-dose (200 mg) cartons: {low} of {total} = {low / max(1, total):.1%} "
             f"(rule {beh['dose_reduced_share']:.0%}); practices dispensing in-house: {n_disp} of {n_sites} = "
@@ -334,8 +537,14 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
     sites = hcp_sites(root, note_sets)
     anchors = load_anchors(set_dir / "anchors")
     problems = stale_anchors(root, note_sets, anchors)
-    rows, decisions = generate(rules, sites, anchors)
+    class_view = set_dir.name in rules.get("class_view", {}).get("applies_to_sets", [])
+    trend = set_dir.name in rules.get("trend_model", {}).get("applies_to_sets", [])
+    rows, decisions = generate(rules, sites, anchors, class_view, trend)
+    if trend:
+        problems += trend_problems(rows, rules)
     problems += check_alignment(rows, {h: anchors[h] for h in sites}, rules["months"], rules)
+    if set_dir.name in rules.get("projection", {}).get("applies_to_sets", []):
+        rows = project(rows, rules)  # after the checks on true counts
     out = set_dir / "brand_metrics.csv"
     if check:
         saved = list(csv.DictReader(out.open(encoding="utf-8")))
@@ -369,7 +578,7 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
         f"# Synthetic brand data `{set_dir.name}`\n\n"
         "Fictional. Built by `scripts/generate_brand.py` on top of the notes listed below (notes unchanged).\n"
         "Rules: `config/brand_rules.yaml`; research: `research/brand_data/BRAND_DATA_RESEARCH.md`; "
-        "assumptions A9, A13 (revised after the professor's review, S059).\n\n"
+        "assumptions A9, A13 (revised after the mentor's review, S059).\n\n"
         f"- Rules sha {sha}, seed {rules['seed']}; months {rules['months'][0]} to {rules['months'][-1]}; "
         f"available {rules['lag_days']} days after month end\n"
         f"- Note sets: {', '.join(note_sets)}\n"
@@ -377,6 +586,12 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
         f"{', '.join(h for h, p in sorted(pats.items()) if p == 'not_reported') or 'none'})\n"
         f"- Practices with in-office dispensing (account cartons): {', '.join(disp) or 'none'}\n"
         f"- Rows: {len(rows)}; measures nbrx, nrx, trx (prescriber) and account_cartons (practice, by NDC)\n"
+        + (
+            class_summary(rows, decisions)
+            if class_view
+            else "- CDK4/6 class total: not in this set\n"
+        )
+        + (trend_summary(rows, rules) if trend else "- Market trend model: not in this set\n")
         + dose_and_dispensing(rows, rules, len(set(sites.values())), len(disp))
         + "- Adjuvant doses only (400 mg, 200 mg): metastatic use (600 mg) is left out on purpose; real "
         "pharmacy counts mix both and cannot separate them\n"
@@ -384,7 +599,21 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
         f"({sum(len(stop_anchors(anchors[h], rules)) for h in sites)} anchors)\n"
         f"- Alignment: 0 stated anchors contradicted; soft preferences not met: {len(soft)} "
         f"({'; '.join(f'{h}: {m[0]}' for h, m in soft.items()) or 'none'})\n"
-        "- Patterns per prescriber are hidden in `runs/brand/<set>/patterns.json` (never runtime input).\n",
+        "- Patterns per prescriber are hidden in `runs/brand/<set>/patterns.json` (never runtime input).\n"
+        + (
+            "- Prescriber values are projected estimates (S026): true count x one factor per prescriber-month "
+            "(0.85-1.20, A13), one decimal; account cartons are actual shipments (whole numbers)\n"
+            "\n## Known limits (say these when presenting)\n"
+            "- Metastatic use is left out; real Kisqali counts mix adjuvant and metastatic (600 mg) and cannot "
+            "separate them (mentor, S059).\n"
+            "- Volume per prescriber is an assumption: no public US prescription counts were found "
+            "(researcher, 2026-12-10).\n"
+            "- Kisqali is dispensed mainly through specialty pharmacies, which retail-based syndicated data "
+            "under-counts; companies also use specialty-pharmacy feeds (not modeled).\n"
+            "- Monthly only (real data is also weekly); no working-day or holiday effects.\n"
+            if set_dir.name in rules.get("projection", {}).get("applies_to_sets", [])
+            else ""
+        ),
         encoding="utf-8",
     )
     print(f"{out}: {len(rows)} rows; {n_rep}/{len(pats)} prescribers reported; alignment OK")

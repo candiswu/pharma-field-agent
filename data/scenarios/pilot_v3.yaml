@@ -84,10 +84,7 @@ histories:
         speaker_role: physician
         channel: in_person
         length: medium
-        design: >-
-          Visit with Dr. Lindqvist. She said the adjuvant patients she has started are doing their
-          monitoring visits on schedule, and asked for a few printed copies of the prescribing
-          information to keep at the nurses' station. Rep said they would bring them next time.
+        design: "In-person visit with Dr. Lindqvist at Willow Creek. She said the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule. Asked for a few approved monitoring calendars to keep at the nurses' station so the team has them on hand. Told her I would bring some on my next visit."
         must_not_state: [rep delivered the copies, a specific patient]
       - id: H011-N02
         occurred_at: "2026-03-12T15:20"
@@ -96,12 +93,7 @@ histories:
         speaker_role: nurse
         channel: phone
         length: medium
-        design: >-
-          One of Dr. Lindqvist's nurses called to ask whether the rep's next visit could move to the
-          following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant
-          Kisqali had a routine ECG that showed a prolonged QT interval and that the team adjusted the
-          dose; she said the team is managing it and gave no other details. Record what she said
-          without interpretation. The rest of the call was about the new visit date.
+        design: "Call from one of Dr. Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week. In passing she mentioned that one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose. She said the team is managing it and gave no other details. Let her know someone from our safety group might call the office. Remainder of the call was spent settling the new visit date."
         must_not_state: [patient name, patient age, the drug caused it, the patient recovered,
           Dr. Lindqvist reported it]
       - id: H011-N03
@@ -111,10 +103,7 @@ histories:
         speaker_role: office_staff
         channel: in_person
         length: short
-        design: >-
-          Stopped by Willow Creek. Dropped off the printed prescribing information copies Dr.
-          Lindqvist asked for in February. Told the office manager that our drug safety team would
-          like to reach the nurse from the March 12 call; she said she would pass the message on.
+        design: "Stopped by Willow Creek and dropped off the monitoring calendars Dr. Lindqvist requested in February. Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her. She said she'd pass the message along."
         must_not_state: [the nurse was reached, the case is closed, a new side effect]
       - id: H011-N04
         occurred_at: "2026-05-06T12:00"
@@ -123,10 +112,7 @@ histories:
         speaker_role: physician
         channel: in_person
         length: short
-        design: >-
-          Brief visit. Dr. Lindqvist said the printed copies have been useful and asked whether there
-          is an approved patient-friendly sheet explaining why ECG visits are scheduled early in
-          treatment. No other requests.
+        design: "Brief visit with Dr. Lindqvist. She said the monitoring calendars have been useful and asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment. No other requests."
         must_not_state: [a specific patient, rep explained the ECG schedule]
     followup_events:
       - id: H011-E01
@@ -183,12 +169,7 @@ histories:
         speaker_role: coordinator
         channel: phone
         length: medium
-        design: >-
-          The coordinator called and asked who could help her office with prior authorization
-          paperwork for a new adjuvant patient. Rep said they would connect her with the access
-          contact. Near the end of the call she mentioned that a different patient of Dr. Feld's on
-          adjuvant Kisqali had liver tests come back high last week and that Dr. Feld paused
-          treatment; she gave no other details.
+        design: "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient. Told her I'd connect her office with our access contact. Toward the end of the call she mentioned that another of Dr. Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr. Feld paused treatment. She didn't share anything further on that patient."
         must_not_state: [same patient, patient name, patient age, the drug caused it,
           coverage approved, Dr. Feld called]
       - id: H012-N02

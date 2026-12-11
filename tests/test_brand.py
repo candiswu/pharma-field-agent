@@ -143,7 +143,7 @@ def test_notes_are_not_written_by_the_brand_step():
         assert next(csv.reader(f)) == COLUMNS
 
 
-# --- brand_v3 (2026-12-02): professor's review, S059 --------------------------------------------------
+# --- brand_v3 (2026-12-02): mentor's review, S059 --------------------------------------------------
 def test_stop_rate_is_front_loaded():
     from pfna_gen.brand import stop_rate
 
@@ -165,7 +165,7 @@ def test_stated_stop_or_pause_removes_a_patient():
     s = {m: [0] * 6 for m in ("nbrx", "trx")}
     for r in rows:
         if r["family"] == "B" and r["measure"] in s:
-            s[r["measure"]][MONTHS.index(r["month"])] = int(r["value"])
+            s[r["measure"]][MONTHS.index(r["month"])] = float(r["value"])
     assert s["trx"][2] - s["nbrx"][2] <= s["trx"][1] - 1
     assert not check_alignment(rows, {"H900": anc}, MONTHS, RULES)
 
@@ -192,8 +192,8 @@ def test_saved_brand_v3_shares_are_close_to_the_rules():
         pytest.skip("brand_v3 not built")
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
     cart = [r for r in rows if r["family"] == "A"]
-    low = sum(int(r["value"]) for r in cart if r["ndc"] == RULES["ndc_by_dose"]["200mg"]["ndc"])
-    share = low / sum(int(r["value"]) for r in cart)
+    low = sum(float(r["value"]) for r in cart if r["ndc"] == RULES["ndc_by_dose"]["200mg"]["ndc"])
+    share = low / sum(float(r["value"]) for r in cart)
     assert abs(share - RULES["behaviour"]["dose_reduced_share"]) < 0.04
     assert {r["ndc"] for r in cart} <= {d["ndc"] for d in RULES["ndc_by_dose"].values()}
 
@@ -204,3 +204,86 @@ def test_stale_anchor_quotes_fail_the_build():
     anchors = {"H017": [{**anchor("H017-N02", "patient_on_therapy_event", "2026-02"),
                          "quote": "Call from one of Dr. Okafor's nurses at Silverline."}]}  # fmt: skip
     assert stale_anchors(ROOT, ["data/pilot/generated/gen-v5-1"], anchors)
+
+
+# --- CDK4/6 class total (mentor, S059; brand_v4 on, 2026-12-10) ----------------------------------------
+def _class_totals(rows, hcp):
+    k = sum(float(r["value"]) for r in rows if r["hcp_id"] == hcp and r["measure"] == "trx")
+    c = sum(float(r["value"]) for r in rows if r["hcp_id"] == hcp and r["measure"] == "class_trx")
+    return k, c
+
+
+def test_class_total_is_off_unless_asked():
+    rows, _ = generate(RULES, {"H900": "S900"}, {"H900": []})
+    assert not [r for r in rows if r["measure"].startswith("class_")]
+    assert "brand_v3" not in RULES["class_view"]["applies_to_sets"]
+
+
+def test_class_total_covers_kisqali_and_follows_the_notes():
+    sites = {f"H9{i:02d}": f"S9{i:02d}" for i in range(12)}
+    anchors = {h: [anchor(f"{h}-N01", "mainly_uses_other_therapy", "2026-01")] for h in sites}
+    rows, decisions = generate(RULES, sites, anchors, class_view=True)
+    assert not check_alignment(rows, anchors, MONTHS, RULES)
+    for h, d in decisions.items():
+        if h.startswith("_") or d["pattern"] == "not_reported":
+            continue
+        k, c = _class_totals(rows, h)
+        assert c > 0 and 2 * k < c, (
+            h
+        )  # "mostly uses abemaciclib" -> Kisqali under half of the class
+    # abemaciclib is shown by itself (A9; Kira 2026-12-10) and adds up to the class total
+    assert {"abemaciclib_nbrx", "abemaciclib_trx"} <= {r["measure"] for r in rows}
+    for h in {r["hcp_id"] for r in rows if r["measure"] == "class_trx"}:
+        for m in MONTHS:
+            v = {r["measure"]: r["value"] for r in rows if r["hcp_id"] == h and r["month"] == m}
+            assert v["trx"] + v["abemaciclib_trx"] == v["class_trx"]
+            assert v["nbrx"] + v["abemaciclib_nbrx"] == v["class_nbrx"]
+
+
+def test_class_check_catches_a_class_total_below_kisqali():
+    rows, _ = generate(RULES, {"H900": "S900"}, {"H900": [anchor("H900-N01", "has_patients_on_therapy", "2026-01")]},
+                       class_view=True)  # fmt: skip
+    broken = [dict(r, value=0) if r["measure"] == "class_trx" else r for r in rows]
+    assert any(
+        "class total below Kisqali" in p for p in check_alignment(broken, {"H900": []}, MONTHS)
+    )
+
+
+def test_saved_brand_v4_has_the_class_total():
+    path = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
+    if not path.exists():
+        pytest.skip("brand_v4 not built")
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    hcps = {r["hcp_id"] for r in rows if r["measure"] == "trx"}
+    assert hcps and hcps == {r["hcp_id"] for r in rows if r["measure"] == "class_trx"}
+    for h in hcps:
+        k, c = _class_totals(rows, h)
+        assert 0 < c and k <= c, h
+
+
+# --- market trend model (brand_v4 on, 2026-12-10; S001, S034, S083, S084) ------------------------------
+def test_trend_model_is_off_for_brand_v3_and_on_for_brand_v4():
+    assert RULES["trend_model"]["applies_to_sets"] == ["brand_v4"]
+
+
+def test_launch_stock_starts_january_with_patients_from_since_approval():
+    from random import Random
+
+    from pfna_gen.brand import launch_stock
+
+    tm, beh = RULES["trend_model"], RULES["behaviour"]
+    steady = launch_stock("steady", "2026-01", tm, beh, Random(1))
+    assert (
+        len(steady) >= 5 and max(steady) <= 16
+    )  # approved Sept 2024 -> at most 16 months on therapy
+    assert launch_stock("new_writer", "2026-01", tm, beh, Random(1)) == []
+
+
+def test_saved_brand_v4_follows_the_sourced_direction():
+    path = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
+    if not path.exists():
+        pytest.skip("brand_v4 not built")
+    from pfna_gen.brand import trend_problems
+
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    assert trend_problems(rows, RULES) == []

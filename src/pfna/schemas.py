@@ -20,6 +20,10 @@ class SpeakerRole(StrEnum):
     coordinator = "coordinator"
     navigator = "navigator"
     office_staff = "office_staff"
+    pharmacist = (
+        "pharmacist"  # pharmacist or in-house pharmacy staff, e.g. a technician (SPEC v1.18)
+    )
+    advanced_practice_provider = "advanced_practice_provider"  # NP or PA (same source)
     rep = "rep"  # e.g. a rep-recorded follow-up
     unknown = "unknown"
 

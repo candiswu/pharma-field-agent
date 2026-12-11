@@ -27,8 +27,8 @@ how winning or losing one patient through an action here turns into dollars. Thi
 - Convenience actions and MSL/medical referrals still carry **no dollars**.
 
 > Ready to say: "One patient who starts adjuvant Kisqali is worth about $386,000 at list price on average, counting
-> only patients who finish the 3 years or stop early for side effects. About 18% of patients never start when access
-> stalls, so every open access issue puts about $69,000 at risk."
+> only patients who finish the 3 years or stop early for side effects. About 18% of new oral cancer prescriptions are
+> never filled, and we apply that rate to each open access issue, so each one puts about $69,000 at risk."
 
 ### How access issues are counted (Dec 4, Kira; Candis to confirm)
 

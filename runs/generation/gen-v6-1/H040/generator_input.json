@@ -1,0 +1,115 @@
+{
+ "history_id": "H040",
+ "hcp": {
+  "hcp_id": "H040",
+  "hcp_name": "Dr. Naomi Fischer",
+  "specialty": "medical oncology"
+ },
+ "site": {
+  "site_id": "S040",
+  "site_name": "Ashford Oncology"
+ },
+ "facts_allowed": [
+  {
+   "id": "F1",
+   "text": "Kisqali (ribociclib) is FDA-approved, with an aromatase inhibitor, for adjuvant treatment of HR-positive/HER2-negative stage II/III early breast cancer at high risk of recurrence."
+  },
+  {
+   "id": "F2",
+   "text": "Kisqali labeling includes warnings for QT interval prolongation (ECG monitoring) and hepatobiliary toxicity (liver function test monitoring)."
+  },
+  {
+   "id": "F3",
+   "text": "NATALEE is the phase III trial behind the adjuvant indication."
+  },
+  {
+   "id": "F5",
+   "text": "Kisqali is an oral tablet taken at home. In early breast cancer the dose is 400 mg once daily with an aromatase inhibitor, in 28-day cycles (21 days on, 7 days off)."
+  },
+  {
+   "id": "F4",
+   "text": "Abemaciclib (Verzenio), with endocrine therapy, has been FDA-approved since March 2023 for adjuvant treatment of HR-positive/HER2-negative, node-positive early breast cancer at high risk of recurrence. Use only as something the HCP or staff mention; never compare."
+  }
+ ],
+ "notes": [
+  {
+   "note_id": "H040-N01",
+   "date": "2026-01-14",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Naomi Fischer and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Visit with Dr. Fischer at Ashford Oncology. Went through the NATALEE results with the approved visual aid, focused on the high-risk stage II and III patients the adjuvant indication covers. She said her practice fills oral cancer prescriptions in its own pharmacy and asked me to meet her oncology pharmacist, who handles refills and dose changes. Said I would stop by the pharmacy on my next visit.",
+   "must_not_state": [
+    "a specific patient",
+    "trial numbers"
+   ]
+  },
+  {
+   "note_id": "H040-N02",
+   "date": "2026-02-11",
+   "speaker_role": "pharmacist",
+   "channel": "in_person",
+   "about": "Dr. Naomi Fischer and team",
+   "target_words": [
+    55,
+    130
+   ],
+   "content": "Met the practice's oncology pharmacist at Ashford, as Dr. Fischer asked. She wanted the approved dosing card that lays out the 21 days on, 7 days off schedule for patients; left a stack with her. While we talked about refills she mentioned that a couple of their patients on adjuvant Kisqali had their dose reduced after liver tests came back high. Told her I have to pass that on to our drug safety team, who may contact the pharmacy for details.",
+   "must_not_state": [
+    "Dr. Fischer said",
+    "the number of patients beyond 'a couple'",
+    "Kisqali caused it",
+    "patient details"
+   ]
+  },
+  {
+   "note_id": "H040-N03",
+   "date": "2026-03-18",
+   "speaker_role": "pharmacist",
+   "channel": "phone",
+   "about": "Dr. Naomi Fischer and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Called the Ashford pharmacist to check the dosing cards were working. She said they were, and that a new patient's first fill is on hold until the insurer finishes the prior authorization. She asked if someone could help the office with it; told her I would ask the access contact to reach out.",
+   "must_not_state": [
+    "denied",
+    "Dr. Fischer said"
+   ]
+  },
+  {
+   "note_id": "H040-N04",
+   "date": "2026-05-06",
+   "speaker_role": "physician",
+   "channel": "in_person",
+   "about": "Dr. Naomi Fischer and team",
+   "target_words": [
+    20,
+    60
+   ],
+   "content": "Stopped in to see Dr. Fischer. She said the prior authorization the pharmacist mentioned came through and the patient has started. Left the approved monitoring calendar for her nurses.",
+   "must_not_state": [
+    "the access contact solved it"
+   ]
+  }
+ ],
+ "followup_events": [
+  {
+   "event_id": "H040-E01",
+   "date": "2026-02-11",
+   "related_note_id": "H040-N02",
+   "content": "Rep recorded that what the Ashford pharmacist said on February 11 about dose reductions after high liver tests was forwarded to the designated safety review route."
+  },
+  {
+   "event_id": "H040-E02",
+   "date": "2026-03-19",
+   "related_note_id": "H040-N03",
+   "content": "Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised."
+  }
+ ]
+}

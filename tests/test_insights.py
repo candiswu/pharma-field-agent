@@ -127,8 +127,9 @@ def rows(n_notes, n_reps, topic="prior_authorization"):
 def test_a14_shows_5_notes_from_3_reps():
     agg = aggregate(rows(5, 3), ["topic"], Threshold())
     assert agg == [
-        {"topic": "prior_authorization", "notes": 5, "reps": 3, "hcps": 5, "suppressed": False}
-    ]
+        {"topic": "prior_authorization", "notes": 5, "reps": 3, "hcps": 5, "suppressed": False,
+         "secondary": False}
+    ]  # fmt: skip
 
 
 @pytest.mark.parametrize("n_notes,n_reps", [(4, 3), (10, 2)])
@@ -146,6 +147,56 @@ def test_two_themes_in_one_note_count_once():
 def test_demo_threshold_is_labeled():
     assert Threshold().is_a14 and "A14" in Threshold().describe()
     assert "DEMO" in Threshold(2, 1).describe()
+
+
+def test_a14_needs_three_different_hcps():
+    """A14 revised 2026-12-07: five notes from three reps about only two doctors stay hidden."""
+    r = rows(5, 3)
+    for i, x in enumerate(r):
+        x["hcp_id"] = f"H{i % 2}"
+    (a,) = aggregate(r, ["topic"], Threshold())
+    assert a["suppressed"] and a["hcps"] is None
+
+
+def test_demo_view_never_shows_one_reps_theme():
+    """A17 revised 2026-12-07: the demo view needs at least two reps and two HCPs."""
+    from pfna.insights import DEMO_MIN_HCPS, DEMO_MIN_NOTES, DEMO_MIN_REPS
+
+    demo = Threshold(DEMO_MIN_NOTES, DEMO_MIN_REPS, DEMO_MIN_HCPS)
+    assert DEMO_MIN_REPS >= 2 and DEMO_MIN_HCPS >= 2 and not demo.is_a14
+    (a,) = aggregate(rows(4, 1), ["topic"], demo)
+    assert a["suppressed"]
+
+
+def _cells(month_counts):
+    """One theme type, one month per entry; every note from a different rep and HCP."""
+    out, i = [], 0
+    for month, n in month_counts.items():
+        for _ in range(n):
+            out.append({"note_id": f"N{i}", "rep_id": f"R{i}", "hcp_id": f"H{i}", "site_id": "S",
+                        "theme_type": "access_barrier", "month": month})  # fmt: skip
+            i += 1
+    return out
+
+
+def test_one_hidden_cell_gets_a_complementary_cell():
+    """A18 revised 2026-12-07: never exactly one hidden cell per theme type (no back-calculation)."""
+    agg = aggregate(_cells({"2026-01": 9, "2026-02": 6, "2026-03": 2}), ["theme_type", "month"],
+                    Threshold())  # fmt: skip
+    by = {a["month"]: a for a in agg}
+    assert by["2026-03"]["suppressed"] and not by["2026-03"]["secondary"]
+    assert (
+        by["2026-02"]["suppressed"]
+        and by["2026-02"]["secondary"]
+        and by["2026-02"]["notes"] is None
+    )
+    assert not by["2026-01"]["suppressed"] and by["2026-01"]["notes"] == 9
+
+
+def test_no_complementary_cell_needed_when_two_are_hidden_or_none():
+    for counts in ({"2026-01": 9, "2026-02": 6}, {"2026-01": 9, "2026-02": 2, "2026-03": 1}):
+        agg = aggregate(_cells(counts), ["theme_type", "month"], Threshold())
+        assert not any(a["secondary"] for a in agg)
 
 
 def test_theme_rows_skip_incomplete_and_map_site_level_territory():

@@ -37,7 +37,9 @@ from pfna.safety_screen import (  # noqa: E402
     RULES_VERSION,
     ScreenResult,
     aggregate,
+    combine,
     load_prompt,
+    rule_screen,
     screen_note,
 )
 from pfna.schemas import RunStatus, SafetyResult  # noqa: E402
@@ -373,6 +375,39 @@ def render(score: dict, rows: list[dict], screens: dict[str, ScreenResult]) -> s
     return "\n".join(md) + "\n"
 
 
+def cmd_rescore(args) -> int:
+    """Re-apply the CURRENT rules and combination rule to a saved run, reusing its classifier answers.
+
+    No model call and no cost. Used when the rule layer or the combination rule changes (A24, A25,
+    2026-12-07). The new run folder says where it came from; held-out rescoring is reported as
+    post hoc whenever the rule change was written after the held-out results were seen.
+    """
+    src = Path(args.run_dir).resolve()
+    meta = json.loads((src / "run.json").read_text())
+    data = ROOT / meta["data_dir"]
+    by_id = {n.note_id: n for n in load_notes(data / "notes.csv")}
+    run_id = f"{datetime.now():%Y%m%d-%H%M%S}-{meta['split']}-{meta['prompt_version']}-rescore-{RULES_VERSION}"
+    out = OUT / run_id
+    (out / "notes").mkdir(parents=True)
+    for p in sorted((src / "notes").glob("*.json")):
+        old = ScreenResult.model_validate_json(p.read_text())
+        note = by_id[old.note_id]
+        r = rule_screen(note)
+        status, result, disagree = combine(r, old.classifier)
+        new = old.model_copy(update={
+            "status": status, "result": result, "disagreement": disagree,
+            "needs_review": status != RunStatus.complete or result in FLAGS,
+            "rules": r, "rules_version": RULES_VERSION,
+        })  # fmt: skip
+        (out / "notes" / p.name).write_text(new.model_dump_json(indent=2), encoding="utf-8")
+    meta.update({"run_id": run_id, "rules_version": RULES_VERSION, "rescored_from": src.name,
+                 "rescore_note": args.reason, "created_at": datetime.now().isoformat(timespec="seconds")})  # fmt: skip
+    (out / "run.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"rescored {src.name} -> {out}")
+    args.run_dir = str(out)
+    return cmd_score(args)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -390,8 +425,14 @@ def main() -> int:
     s = sub.add_parser("score")
     s.add_argument("run_dir")
     s.add_argument("--main-batch", help="main-agent batch to compare (default: latest per split)")
+    rs = sub.add_parser(
+        "rescore", help="current rules + combination on a saved run (no model call)"
+    )
+    rs.add_argument("run_dir")
+    rs.add_argument("--reason", required=True, help="why, saved in run.json")
+    rs.add_argument("--main-batch", help="main-agent batch to compare (default: latest per split)")
     args = ap.parse_args()
-    return cmd_run(args) if args.cmd == "run" else cmd_score(args)
+    return {"run": cmd_run, "score": cmd_score, "rescore": cmd_rescore}[args.cmd](args)
 
 
 if __name__ == "__main__":

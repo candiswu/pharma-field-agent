@@ -161,6 +161,9 @@ def check(baseline: dict, candidate: dict, config: dict) -> tuple[bool, list[str
                 fail(msg)
             else:
                 lines.append(f"WARN  {msg}")
+        elif "warn_drop" in rule and drop > rule["warn_drop"] + 1e-9:
+            lines.append(f"WARN  {name}: {b} → {c} (drop {drop:.3f} > warning level "
+                         f"{rule['warn_drop']}; list the cases that flipped)")  # fmt: skip
         else:
             lines.append(f"ok    {name}: {b} → {c}")
     for name, floor in (config.get("floors") or {}).items():

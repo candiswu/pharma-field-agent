@@ -31,7 +31,7 @@ unless noted):
 - Record the **actual speaker role** (physician, nurse, coordinator, navigator, office staff). Never move a staff member's view onto the physician.
 - Vary length, specificity, and tone. Include routine, neutral and positive notes, and notes that need no action. Not every note is a textbook case.
 - No patient-identifying detail; keep it a field note, not a medical record.
-- Record the substance of the visit, not the hospitality. **Never mention lunches, meals, food, coffee, catering, or in-service/lunch-and-learn events**, not in note text and not in scenario `design` text (the generator copies designs). Reps log meals in CRM expense fields, not call notes (A7, team feedback 2026-11-16). For a team meeting, write "met with the care team" / "booked time with the nurses". `checks.py` (`MEAL`) rejects these words automatically.
+- Record the substance of the visit, not the hospitality. **Never mention lunches, meals, food, coffee, catering or lunch-and-learns**, not in note text and not in scenario `design` text (the generator copies designs). Reps log meals in CRM expense fields, not call notes (A7, team feedback 2026-11-16). Since 2026-12-10 (A7 revised, SPEC v1.18) a note **may** name the call format (in-service, group presentation, virtual visit) and record who attended and what was covered. `checks.py` (`MEAL`) rejects the food words automatically.
 - Facts must be US, adjuvant setting, and available by the note's `available_at` date (check the register's `usable_from`).
 - Don't invent market-share trends, competitor launches, coverage policies, or company SOPs.
 - Don't use the mentor's "5 in 100" as a frequency.
@@ -57,7 +57,8 @@ unless noted):
 - **Mixed needs keep safety visible.** Include notes where a financial or education need and incidental
   potential safety information appear together; the safety part must still read as the speaker said it.
 
-## Professor review (2026-12-02; SPEC v1.14, S059)
+## Mentor review (2026-12-02; SPEC v1.14 and v1.18, S059) — applies to ALL data in use
+Generator v8 and reviewer v5 carry these rules (SPEC v1.18). The golden set must follow them too, old histories included.
 - **The rep records their own message.** Real notes say what the rep covered, so routine visits include an
   on-label message with approved materials (e.g. went through the NATALEE results with the approved visual aid;
   reviewed the 21/7 schedule with the approved dosing card). Only facts in `facts_allowed`: no numbers,
@@ -70,8 +71,14 @@ unless noted):
   the office to follow up.
 - When a rep hears potential safety information, the note may say the rep told the HCP it goes to the drug
   safety team, who may contact them.
-- Still missing (needs plan or schema decisions first): pharmacists, group conversations, NP/PA prescribers,
-  pathways/tumor boards, call formats (Q23), messy notes, plural or in-passing safety mentions, metastatic patients.
+- **Coverage the mentor found missing must be planned** (pilot_v6 and later): pharmacists and in-house pharmacy staff
+  (practices that dispense in-house; speaker role `pharmacist` covers technicians too); group conversations (about 1 in 5 calls; text names each person and who said
+  what, `speaker_role` = the main speaker, no schema change); NPs and PAs as prescribers; the rep's own on-label
+  message; pathways/formulary, tumor boards, the practice's own nurse educator; concrete access steps (PA denied,
+  appeal or peer-to-peer, benefits check, patient assistance, specialty pharmacy delay); in-services, group
+  presentations and virtual visits (no food); rep-initiated phone follow-ups; messy notes (misspelled name, almost no
+  detail, a wrong account corrected later, a doctor not on the target list); plural or in-passing safety mentions
+  inside a business discussion (keep some with NO drug-safety cue and no "in passing" label: hidden form); metastatic patients mentioned by a prescriber (out of scope for actions, still logged).
 
 ## Keep hidden things hidden
 Scenario intent, issue links, and expected answers go in `data/scenarios/` or `eval/answers/`, **never** in note text or in `data/pilot/*.csv` columns the runtime reads.
@@ -101,3 +108,6 @@ comparative efficacy/safety claims; no market-share trends, launches, or pricing
 Brand data is built **after** the notes, from them, and never changes them (`docs/synthetic_data/SYNTHETIC_DATA_AGENT.md` §13).
 Don't write prescription numbers, sales or brand trends into notes or scenario designs. To change what the brand data
 contains, change `config/brand_rules.yaml` with a registered source or an A# (research: `research/brand_data/`).
+
+- **hidden_terms are evaluation labels only.** Never list content words a real note may use (pathway, tumor board,
+  in-service): the generator then avoids them (gen-v6-1 lesson, 2026-12-10).

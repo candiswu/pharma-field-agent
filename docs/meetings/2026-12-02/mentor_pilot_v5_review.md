@@ -1,6 +1,6 @@
-# Professor review of pilot_v5 (H015–H039) and brand_v2, 2026-12-02
+# Mentor review of pilot_v5 (H015–H039) and brand_v2, 2026-12-02
 
-Reviewer: Ender (professor). Collected through the "PFNA Pilot v5 Review" page (run `gen-v5-1`, brand data
+Reviewer: Ender (mentor). Collected through the "PFNA Pilot v5 Review" page (run `gen-v5-1`, brand data
 `brand_v2`). Ender wrote that the answers were put together "using real data and AI", so items marked
 [CHECK] by Ender are still to be checked. Source row: S059.
 

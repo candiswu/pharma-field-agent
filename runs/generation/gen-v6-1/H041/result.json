@@ -1,0 +1,64 @@
+{
+ "history_id": "H041",
+ "status": "needs_human_review",
+ "attempts": 2,
+ "issues": [
+  {
+   "record_id": "H041-N01",
+   "check": "invented_detail",
+   "severity": "warning",
+   "message": "numbers not in plan: ['2']"
+  },
+  {
+   "record_id": "H041-N01",
+   "check": "length",
+   "severity": "warning",
+   "message": "114 words, target 120-200"
+  }
+ ],
+ "review": {
+  "issues": [
+   {
+    "record_id": "H041-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Met with Dr. Lam at Harborview ... with her at the nurses' station.",
+    "suggested_fix": "The note is about 112 words, below the planned 120–200. Add planned content only, for example more detail on how the visual aid discussion went."
+   },
+   {
+    "record_id": "H041-N01",
+    "issue_type": "plan_mismatch",
+    "severity": "warning",
+    "evidence": "Left a supply of the brochures with her at the nurses' station.",
+    "suggested_fix": "The plan only says 'left some'. Drop the added location and recipient details."
+   }
+  ],
+  "overall": "pass"
+ },
+ "parsed": {
+  "notes": [
+   {
+    "note_id": "H041-N01",
+    "text": "Met with Dr. Lam at Harborview along with his nurse practitioner and one of his nurses. Went through the NATALEE results with the approved visual aid, covering the adjuvant indication with an aromatase inhibitor for high-risk stage II/III HR+/HER2- early breast cancer. Dr. Lam said that for now he uses abemaciclib for most of his node-positive adjuvant patients. His NP asked whether there are published results for node-negative patients broken out by tumor size. Told her I would send the question to medical information. The nurse asked for approved patient brochures on starting therapy for the patients she works with. Left a supply of the brochures with her at the nurses' station."
+   },
+   {
+    "note_id": "H041-N02",
+    "text": "Short visit with Dr. Lam. He said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group. Reviewed the high-risk stage II and III patients covered by the adjuvant indication."
+   },
+   {
+    "note_id": "H041-N03",
+    "text": "Caught Dr. Lam between patients. He mentioned his NP received the written response from medical information and shared it with the group."
+   },
+   {
+    "note_id": "H041-N04",
+    "text": "Quick hello with Dr. Lam. Left the approved dosing card for his nurses."
+   }
+  ],
+  "followup_events": [
+   {
+    "event_id": "H041-E01",
+    "description": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+   }
+  ]
+ }
+}

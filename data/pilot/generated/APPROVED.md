@@ -1,6 +1,6 @@
 # Approved synthetic-data runs
 
-These six run folders hold the **human-approved** pilot data (H002–H009, H011–H012, H015–H039). Everything in `archive/`
+These seven run folders hold the **human-approved** pilot data (H002–H009, H011–H012, H015–H039). Everything in `archive/`
 is an earlier or superseded iteration kept only as a record; do not use it as data.
 
 | Run | Histories | Scenario file at the time | Generator / reviewer prompt | Approved by |
@@ -30,8 +30,19 @@ Notes:
   `review_log.csv`); approved_v3 rebuilt, every other record byte-identical; ctx_v1 and brand_v3 rebuild unchanged.
   Found by `scripts/validate_data.py`.
 - gen-v5-1 (H015–H039, approved 2026-12-03): 100 notes, 18 follow-up events. 39 records were edited after the
-  professor's review (2026-12-02, `docs/meetings/2026-12-02/professor_pilot_v5_review.md`) and 6 more on Candis's
+  mentor's review (2026-12-02, `docs/meetings/2026-12-02/mentor_pilot_v5_review.md`) and 6 more on Candis's
   independent review (D3, `docs/worklog/gen-v5-1-review.md`); before/after for each in
   `docs/worklog/gen-v5-1-kira-signoff.md`. H023-E02 is rejected (the rep cannot see medical-team records, A1), so
   the approved set has 17 of its 18 events. H020-N01 is site-level (no HCP). Approved input set: `approved_v3`
   (`python scripts/build_input_set.py --set v3`).
+- **2026-12-10, mentor review applied to all histories (Kira, SPEC v1.18):** 26 notes edited across H001–H039 (dev and
+  held-out) so the golden set follows the mentor's 2026-12-02 review: the rep's own on-label message, varied approved
+  materials instead of printed PIs (H007, H011), rep-initiated phone follow-ups, varied wording. Each edit is logged in its
+  run's `review_log.csv` (H001: `data/pilot/notes.csv`, SPEC §9 updated). Built into **`approved_v4`**
+  (`python scripts/build_input_set.py --set v4`); approved_v3 is kept unchanged as the record behind the Dec 4 scores.
+  Before/after: `docs/worklog/mentor-review-dec10-signoff.md`. Scenario designs synced in pilot_v1–v5.
+- **gen-v6-1 (H040–H049, approved by Kira 2026-12-10):** 40 notes, 11 follow-up events from `data/scenarios/pilot_v6.yaml`
+  (generator v8 / reviewer v5, Opus via Claude subscription). Covers the mentor's 2026-12-02 "Missing" list (pharmacists,
+  group calls, NP/PA, pathways and tumor board, concrete access steps, in-service and virtual formats, rep follow-up calls,
+  messy notes, plural or hidden safety mentions, metastatic mentions). Data-reviewer edits and two renames logged in its
+  `review_log.csv`; sign-off: `docs/worklog/gen-v6-1-signoff.md`. Built into `approved_v4`.

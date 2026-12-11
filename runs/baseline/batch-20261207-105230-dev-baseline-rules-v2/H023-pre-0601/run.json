@@ -1,0 +1,64 @@
+{
+  "run_id": "H023-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H023",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "4 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H023-N04",
+        "excerpt": "Quick hello with Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "provide requested resource raised in H023-N04",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H023-N04",
+            "excerpt": "Showed her the approved patient brochure on starting adjuvant Kisqali."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"4 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H023-N04\", \"excerpt\": \"Quick hello with Dr.\"}], \"outstanding_items\": [{\"description\": \"provide requested resource raised in H023-N04\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H023-N04\", \"excerpt\": \"Showed her the approved patient brochure on starting adjuvant Kisqali.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N01",
+    "H023-N02",
+    "H023-N03",
+    "H023-N04",
+    "H023-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}
