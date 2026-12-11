@@ -42,8 +42,8 @@ Light touch 29 (19% of volume). Open access issues 12 in total ($838,080, matche
   assigned by segment (OIG inducement concern, A2/S075), one access line across all segments; "lifetime value at list
   price, not a forecast"; fictional-data chip; data-built top line (directional); "Hidden" wording; competitor mentions
   colour-neutral; Medical Information only for unsolicited questions beyond approved materials (A3); draft-rules chip.
-- **Not changed, for Kira to decide:** Field leadership sorts open access issues by prescribing volume (same OIG
-  concern); dollars stay exact (e.g. $838,080) to match the Overview and the numbers sheet rather than rounded;
+- **Kira, Dec 11:** Field leadership's open access issues now oldest first, no prescription columns (same OIG concern).
+- **Kept as is (Kira: "change what makes sense"):** dollars stay exact (e.g. $838,080) to match the Overview and the numbers sheet rather than rounded;
   the "lower bound" wording for lifetime value (mentor-agreed, A10); volumes not calibrated per doctor (data rebuild).
 
 Cross-checks run: segment totals = district Rx tiles (63 prescribers, Jan–May, Kisqali 55% of new patients);

@@ -364,7 +364,8 @@ with st.expander("Goal vs actual by month"):
 # ---- where to send access support first (L2: names, practice, topic, days open) ----
 st.subheader(
     "Open access issues",
-    help="Highest-volume prescribers first, so access support goes where most patient starts are at stake.",
+    help="Oldest first. Every open issue gets access support, whatever the doctor prescribes, so this list "
+    "deliberately shows no prescription volumes (OIG inducement concern, A2).",
 )
 names = hcp_names()
 df["Doctor"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("hcp_name", h or "site-level"))
@@ -374,24 +375,16 @@ df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
 df["Status"] = df["status_label"]
 df["Status from"] = df["status_source"]
 df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
-df["NBRx (latest month)"] = df["nbrx_latest"]
-df["TRx (3 months)"] = df["trx_3m"]
-df["Kisqali share of CDK4/6 (3 months)"] = df["share_3m"]
 df["Territory"] = df["territory"]
 df["Raised"] = df["raised_at"].dt.date
-open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from",
-             "NBRx (latest month)", "TRx (3 months)"]  # fmt: skip
-if (
-    df["share_3m"].notna().any()
-):  # CDK4/6 class total present (brand_v4 on; mentor S059, shares A13)
-    open_cols.append("Kisqali share of CDK4/6 (3 months)")
+# Access support never follows prescribing volume (Kira, Dec 11, after the compliance review): offering
+# reimbursement help by how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075).
+# Oldest issue first; no Rx columns in this worklist.
+open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from"]
 st.dataframe(
-    df[df.open].sort_values("trx_3m", ascending=False)[open_cols],
+    df[df.open].sort_values(["raised_at", "note_id"])[open_cols],
     hide_index=True,
     width="stretch",
-    column_config={
-        "Kisqali share of CDK4/6 (3 months)": st.column_config.NumberColumn(format="percent")
-    },
 )
 with st.expander("All issues, including resolved"):
     st.caption(

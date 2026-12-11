@@ -38,8 +38,9 @@ answers one decision that person makes every week."
   In Q1 there are no arrows because there's no earlier quarter in the pilot to compare with.
 - **Brand performance**: new patients vs goal (bars vs dashed goal line) and Kisqali vs competitor TRx.
 - **Goal gap by territory**: listed by territory, **not ranked**. We never rank reps (out of scope, compliance).
-- **Open access issues**: highest-volume prescribers first, so access support (FRM / hub) goes where most
-  patient starts are at stake.
+- **Open access issues**: oldest first, with no prescription volumes in the list. Every open issue gets access
+  support whatever the doctor prescribes: steering reimbursement help by volume is the inducement pattern OIG warns
+  about (A2).
 - **Safety compliance**: training signal for the manager, not a performance score.
 
 ## Brand insights (brand team / marketing)

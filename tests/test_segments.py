@@ -172,3 +172,16 @@ def test_theme_rate_denominator_counts_every_note_read():
     run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
     per_q = cc_data.analysed_notes_by_quarter(run)
     assert sum(per_q.values()) == sum(1 for r in run["records"] if r["status"] == "complete")
+
+
+def test_field_leadership_access_list_is_oldest_first_without_rx():
+    """Access support never follows prescribing volume (A2, OIG inducement concern): the open-issue worklist
+    on Field leadership is ordered oldest first and shows no prescription columns."""
+    from test_apps_command_center import _page
+
+    at = _page("2_Field_leadership.py", role="field_leadership")
+    tables = [df.value for df in at.dataframe if "Days open" in df.value.columns]
+    assert tables
+    t = tables[0]
+    assert not any("TRx" in c or "NBRx" in c or "share" in c.lower() for c in t.columns)
+    assert list(t["Days open"]) == sorted(t["Days open"], reverse=True)
