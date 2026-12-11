@@ -6,6 +6,7 @@ import streamlit as st
 from cc_common import footer, how_it_works, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
+    MIN_CLASS_STARTS,
     OPEN_STATUSES,
     SEGMENT_CUTS,
     SEGMENTS,
@@ -228,7 +229,7 @@ if not seg_rows:
     st.write("No published class data on this date (needs a brand set with the CDK4/6 class).")
 else:
     seg = pd.DataFrame(seg_rows)
-    seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#BDBDBD"]
+    seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#D8CBB0", "#BDBDBD"]
     st.altair_chart(
         alt.Chart(seg)
         .mark_bar()
@@ -268,7 +269,9 @@ else:
     st.caption(
         "Segment = Kisqali's share of the doctor's new CDK4/6 patients, year to date in published data: "
         f"{SEGMENT_CUTS[0]:.0%} or more Kisqali-first, {SEGMENT_CUTS[1]:.0%} to {SEGMENT_CUTS[0]:.0%} uses both, "
-        "under that mainly abemaciclib (proposed thresholds, A37). Who: district manager and brand team. "
+        "under that mainly abemaciclib (proposed thresholds, A37); fewer than "
+        f"{MIN_CLASS_STARTS} CDK4/6 starts = too few to judge (a share on one or two patients swings on a single "
+        "patient). Who: district manager and brand team. "
         "Decision: where reps spend call time and which access or medical questions to prepare for. "
         "Metric that moves: share of new CDK4/6 patients and reach on the target list. "
         "Counts only: a descriptive grouping for planning, not a ranking of doctors (v1 scope)."

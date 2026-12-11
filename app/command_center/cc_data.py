@@ -442,6 +442,7 @@ SEGMENTS = (
     "Uses both",
     "Mainly abemaciclib",
     "Not yet prescribing Kisqali",
+    "Too few starts to judge",
     "No CDK4/6 starts yet",
 )
 SEGMENT_CUTS = (
@@ -449,11 +450,16 @@ SEGMENT_CUTS = (
     0.3,
 )  # share >= 0.6 Kisqali-first; >= 0.3 uses both; below that mainly abemaciclib (A37)
 NOT_CALLED_DAYS = 60
+# A share on one or two patients swings on a single patient, so a doctor needs this many CDK4/6 starts year to date
+# before getting a share-based segment (A37, Proposed: our design choice; no public source gives a number).
+MIN_CLASS_STARTS = 5
 
 
 def segment_of(nbrx: float, class_nbrx: float) -> str:
     if class_nbrx <= 0:
         return "No CDK4/6 starts yet"
+    if class_nbrx < MIN_CLASS_STARTS:
+        return "Too few starts to judge"
     if nbrx <= 0:
         return "Not yet prescribing Kisqali"
     share = nbrx / class_nbrx

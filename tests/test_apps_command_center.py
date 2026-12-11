@@ -373,10 +373,14 @@ def test_territory_rx_has_class_share_on_brand_v4():
 
 def test_segment_rules():
     assert cc_data.segment_of(0, 0) == "No CDK4/6 starts yet"
-    assert cc_data.segment_of(0, 2) == "Not yet prescribing Kisqali"
-    assert cc_data.segment_of(1.2, 2) == "Kisqali-first"
-    assert cc_data.segment_of(1, 2) == "Uses both"
-    assert cc_data.segment_of(0.4, 2) == "Mainly abemaciclib"
+    assert cc_data.segment_of(0, 10) == "Not yet prescribing Kisqali"
+    assert cc_data.segment_of(6, 10) == "Kisqali-first"
+    assert cc_data.segment_of(5, 10) == "Uses both"
+    assert cc_data.segment_of(2, 10) == "Mainly abemaciclib"
+    # fewer than MIN_CLASS_STARTS class starts: no share-based label (A37)
+    assert cc_data.segment_of(1.2, 2) == "Too few starts to judge"
+    assert cc_data.segment_of(0, 4.9) == "Too few starts to judge"
+    assert cc_data.segment_of(3, 5) == "Kisqali-first"
 
 
 def test_adoption_segments_counts_and_unknowns():
