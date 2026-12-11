@@ -109,10 +109,10 @@ after a reset.
 ## 2. Rep: Today (1 min)
 
 - **Safety** comes first, always. Dr. Martin Kowalski: **"Drug safety has it."** On Apr 8 the nurse
-  said a patient's heart "feels like it's racing". The rep logged it but never forwarded it. The
+  said a patient's heart "feels like it's racing". The rep logged it but never sent a report. The
   assistant flagged it the moment the note was saved, and drug safety took it in the next morning.
   Say: *"The assistant is a safety net, not a replacement. The rep still sees a coaching line:
-  forward within 1 business day next time."*
+  send it within 1 business day next time."*
 - **To do**: 5 items, not 20. Order: a patient waiting on access first (Dr. Castellano: a first
   fill on hold for a prior authorization), then office requests and the rep's own promises, then
   answers the rep is waiting on from other teams. Oldest first in each group. Never by how much a
@@ -151,8 +151,14 @@ after a reset.
 
 - Tap again to stop. The words appear in about 10 seconds. Fix any word, then **Add record**. Show
   the result: a safety flag (liver enzymes, dose paused), the access next step, and who said what
-  (the nurse's request stays the nurse's). **Confirm and submit**. No reviewer sits in between: the
-  rep's confirmation is the check.
+  (the nurse's request stays the nurse's).
+- **Safety first: tap Send to drug safety.** The form is already filled in from the note: the
+  doctor's words, *Who told you* = Dr. Kowalski, *Drug* = Kisqali, and a marker on each part saying
+  whether the note has it. Leave *Patient* blank (*"drug safety follows up; never a name"*) and tap
+  **Send to drug safety**. The page shows *Report SR-0001 sent*. Say: *"This is the report itself,
+  not a checkbox saying 'I did it somewhere else'. The send time is the proof."*
+- **Confirm and submit** the call record. No reviewer sits in between: the rep's confirmation is the
+  check.
 - If the mic fails, type the same text. If the AI step fails, the page says so and the note is still
   saved: show **Saved calls** instead.
 
@@ -160,28 +166,30 @@ after a reset.
 
 - Switch tabs: *"Same system, different login. Drug safety sees only safety."* No dollars, no sales
   numbers.
-- **Safety queue**: *Open 1 · Due soon 1*. The note you just logged is the only card, *Due in about
-  24 h*, with the doctor's words on the card and what intake still needs (e.g. no identifiable
-  patient).
-- Click **Taken in**. The card moves to *Taken in by drug safety*; *Reached drug safety on time*
-  goes from 14 of 14 to 15 of 15. The other buttons: **Asked the rep for details** and **Not a
-  report** (needs a reason). Every click is saved with who and when.
+- **Safety queue**: *Open 1*. The note you just logged is the only card: the doctor's words, a green
+  **Report SR-0001 from the rep** with the send time and what the rep filled in, and what intake
+  still needs (e.g. no identifiable patient). *Reached drug safety on time* is already 15 of 15 and
+  *Rep forwarded on time* 10 of 15: the rep's report counted the moment it was sent.
+- Click **Taken in**. The card moves to *Taken in by drug safety* and *Open* drops to 0. The other
+  buttons: **Asked the rep for details** (the rep sees it on Today and answers with *Send more
+  details*) and **Not a report** (needs a reason). Every click is saved with who and when.
+- Optional, back on the rep tab: **Today** shows the receipt *Report SR-0001 sent … Now: drug safety
+  took it in at …*. One system: the rep knows it landed.
 - Open **Taken in by drug safety**: *"Nothing is weeks old. Drug safety takes each flag in by the
   next business morning. Five reports reached drug safety only because the assistant flagged them:
-  the rep never forwarded them."* The table says why each was easy to miss (speaker not identified,
+  the rep never sent a report."* The table says why each was easy to miss (speaker not identified,
   no patient named, the drug not named, another company's drug, a medical question sent instead).
-- *Rep forwarded on time 9 of 14* stays on purpose: the assistant catching it doesn't excuse the rep.
+- *Rep forwarded on time 10 of 15* stays on purpose: the assistant catching it doesn't excuse the rep.
 
 ## 7. Leadership (leader_demo): what to act on (1 min)
 
-- **Overview**: *Safety reports forwarded on time 9 of 14*, "5 never forwarded by the rep, 5 of them
-  caught by the assistant". Counts only: *"Leaders see whether reports are on time, never the cases.
+- **Overview**: *Safety reports forwarded on time 10 of 15* (9 of 14 before today's report), "5 never
+  forwarded by the rep, 5 of them caught by the assistant". Counts only: *"Leaders see whether reports are on time, never the cases.
   That's the firewall."* Revenue at risk and value protected are estimates (see `docs/NUMBERS.md`).
 - **What to act on** → **Field leadership**: goal gap by territory, then the **map of open access
-  issues by city** (bigger dot = more open issues; hover for the dollar estimate). *"Zanesville has 3 open
-  access issues, Akron, Canton and Columbus 2 each: that's where the access & reimbursement contact
-  goes first."* Territories are listed,
-  never ranked.
+  issues by city** (bigger dot = more open issues; hover for the dollar estimate). *"Zanesville has
+  3 open access issues, Akron, Canton and Columbus 2 each: that's where the access & reimbursement
+  contact goes first."* Territories are listed, never ranked.
 - **Brand insights → What the field hears**: top themes in notes known by Apr 13; small topics are
   held back for privacy. **HCP segments**: counts only, no doctor listed, reps never see it.
 
@@ -231,6 +239,10 @@ after a reset.
 - **What is My territory for?** The rep's own scorecard: the goal their incentive pay is set
   against, actual from prescription data (about two weeks behind), and now a map to plan visits by
   city. Never compared with other reps. In the demo it's optional: 20 seconds, or skip it.
+- **What did "I forwarded it to drug safety" do, and was it realistic?** It only recorded the rep's
+  own claim; nothing was sent, and companies don't accept a self-check as proof. It's now **Send to
+  drug safety**: the report itself, filled in from the note, sent to drug safety's queue with a report
+  number and time (A42). The assistant's automatic flag stays as the safety net.
 - **Is the evidence format better?** Yes: research (NN/g, Google PAIR, S110–S114) says show the key
   quote inline, say who and when, and put the full source one tap away. Drop-downs now hold only
   extra quotes.

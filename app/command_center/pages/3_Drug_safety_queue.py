@@ -3,9 +3,10 @@ Rep Assistant).
 
 Open items first, most urgent first: the reported words (verbatim), the one-business-day target
 (A4), the minimum case elements still missing, and drug safety's three intake actions (A39, Candis
-Dec 11): Taken in, Asked the rep for details, Not a report. Closed items below: taken in by drug
-safety (with the rep's own forwarding record and, where the rep never forwarded, why it may have
-been missed), not a report, and forwarded by the rep.
+Dec 11): Taken in, Asked the rep for details, Not a report. A report the rep sends from the Rep
+Assistant shows on its card (number, time, what the rep filled in) and stays open until drug safety
+decides (A42). Closed items below: taken in (with the rep's report record and, where the rep never
+sent one, why it may have been missed) and not a report.
 """
 
 import re
@@ -67,14 +68,14 @@ with top[1]:
         f"{summary['reached_on_time']} of {summary['reach_judged']}"
         if summary["reach_judged"]
         else "–",
-        help="Within one business day of the rep hearing it, by the rep's forward or by drug safety "
+        help="Within one business day of the rep hearing it, by the rep's report or by drug safety "
         "taking it in from the assistant's flag.",
     )
     m[3].metric(
         "Rep forwarded on time",
         f"{summary['on_time']} of {summary['judged']}" if summary["judged"] else "–",
-        help="The rep's own forward within one business day, out of reports whose deadline has passed "
-        "or that were forwarded. Leadership sees this count, never the cases.",
+        help="The rep sent their own report within one business day, out of reports whose deadline "
+        "has passed or that the rep sent. Leadership sees this count, never the cases.",
     )
 
 
@@ -157,7 +158,25 @@ NOT_A_REPORT = [
     "Duplicate of an earlier report",
     "Other",
 ]
-REP_FORWARD = {"on_time": "on time", "late": "late", "never": "never", "pending": "not yet"}
+REP_FORWARD = {"on_time": "sent on time", "late": "sent late", "never": "never sent",
+               "pending": "not yet"}  # fmt: skip
+REPORT_FIELDS = {"event": "What happened", "product": "Drug", "patient": "Patient",
+                 "reporter": "Who told the rep", "other": "Anything else"}  # fmt: skip
+
+
+def rep_reports(i: dict) -> None:
+    """The rep's own report(s) on this note, as sent from the Rep Assistant (A42)."""
+    for rp in i.get("reports") or []:
+        at = datetime.fromisoformat(rp["sent_at"])
+        ui.row(ui.chip(f"Report {rp['report_id']} from the rep", "green"),
+               ui.meta(f"sent {at:%b} {at.day}, {at:%-I:%M %p}"))  # fmt: skip
+        st.markdown(
+            "  \n".join(
+                f"**{label}:** {ui.e(rp[k]) if rp.get(k) else '_left blank_'}"
+                for k, label in REPORT_FIELDS.items()
+                if rp.get(k) or k != "other"
+            )
+        )
 
 
 def decide(i: dict, decision: str, reason: str = "") -> None:
@@ -194,9 +213,16 @@ for n, i in enumerate(todo):
                 f"reported by the {speaker(i)} · {learned:%b %d, %Y}"
                 + (f" · target {i['due']:%b %d}, {i['due']:%H:%M}" if i.get("due") else "")
             )
+            rep_reports(i)
+            if (
+                i.get("kind") == "flag"
+                and not i.get("reports")
+                and i.get("rep_forward") == "pending"
+            ):
+                st.caption("Flagged by the assistant. No report from the rep yet.")
             if i.get("rep_forward") == "never":
                 st.caption(
-                    "The rep hasn't forwarded it."
+                    "Flagged by the assistant. The rep never sent a report."
                     + (
                         " Why it may have been missed: " + "; ".join(i["miss_reasons"]) + "."
                         if i.get("miss_reasons")
@@ -244,7 +270,7 @@ if taken:
     if caught:
         st.caption(
             f"{len(caught)} of these reached drug safety only through the assistant's flag: the rep never "
-            "forwarded them. Each row says why it may have been missed. Reps forward anything that might "
+            "sent a report. Each row says why it may have been missed. Reps report anything that might "
             "be safety information; drug safety decides whether it is a case."
         )
     st.dataframe(
@@ -258,7 +284,10 @@ if taken:
                     "Within one business day": "yes"
                     if i.get("reached_at") and i.get("due") and i["reached_at"] <= i["due"]
                     else "no",
-                    "Rep's forward": REP_FORWARD.get(i.get("rep_forward"), "–"),
+                    "Rep's report": REP_FORWARD.get(i.get("rep_forward"), "–"),
+                    "Report no.": ", ".join(
+                        dict.fromkeys(r["report_id"] for r in i.get("reports") or [])
+                    ),
                     "Why the rep may have missed it": "; ".join(i.get("miss_reasons") or []),
                 }
                 for i in sorted(taken, key=lambda i: i["learned_at"], reverse=True)
@@ -287,25 +316,6 @@ if not_report:
             width="stretch",
         )
 
-forwarded = by_state.get("forwarded_on_time", []) + by_state.get("forwarded_late", [])
-if forwarded:
-    with st.expander(f"Forwarded by the rep ({len(forwarded)})"):
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    {
-                        "Doctor": who(i)[0],
-                        "Record": i["key"],
-                        "Reported": i["learned_at"],
-                        "Forwarded": i["forwarded_at"],
-                        "On time": "yes" if i["state"] == "forwarded_on_time" else "late",
-                    }
-                    for i in forwarded
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
 no_log = by_state.get("no_log", [])
 if no_log:
     with st.expander(f"Forwarding unknown: no follow-up record ({len(no_log)})"):

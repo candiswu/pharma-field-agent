@@ -265,14 +265,16 @@ def test_safety_worklist_puts_open_items_first_then_closed():
     # Without drug safety's intake decisions: the raw queue.
     w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), MAY5, triage={})
     rank = {"overdue": 0, "due": 1, "asked_rep": 2, "review": 3, "incomplete": 4, "no_log": 5}
-    rank |= {"taken_in": 6, "not_a_report": 7, "forwarded_late": 8, "forwarded_on_time": 9}
+    rank |= {"taken_in": 6, "not_a_report": 7}
     states = [rank[i["state"]] for i in w]
     assert states == sorted(states)
     overdue = [i for i in w if i["state"] == "overdue"]
     assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
     by_key = {i["key"]: i for i in w}
     assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
-    assert by_key["H003-N03"]["state"] == "forwarded_on_time"
+    # A42: the rep's report doesn't close itself; it waits for drug safety's intake decision.
+    assert by_key["H003-N03"]["rep_forward"] == "on_time"
+    assert by_key["H003-N03"]["state"] in cc_data.OPEN_SAFETY_STATES
     assert by_key["H006-N01"]["state"] == "review"  # only the second check flagged it
 
 
@@ -469,3 +471,25 @@ def test_queue_never_shows_a_date_after_today():
     """Candis, Dec 11: a later date made today's live note look 75 days late."""
     at = _page("3_Drug_safety_queue.py", role="drug_safety")
     assert at.date_input[0].max == cc_data.demo_day()
+
+
+def test_rep_report_shows_on_the_drug_safety_card_and_stays_open():
+    """A42 (Candis, Dec 11): the rep's report arrives in the queue with its number, time and what
+    the rep filled in, and stays open until drug safety takes it in."""
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H006", speaker_role="physician", channel="in_person",
+                       text="He said a patient had raised liver enzymes, so he paused the dose.",
+                       occurred_at=datetime(2026, 4, 13, 9, 0))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 4, 13, 9, 5),
+                           details={"event": "raised liver enzymes, dose paused"})  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Report SR-0001 from the rep" in text and "raised liver enzymes, dose paused" in text
+    assert any(b.key == f"take-{nid}" for b in at.button)  # still open: drug safety decides

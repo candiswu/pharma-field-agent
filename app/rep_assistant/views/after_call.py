@@ -189,12 +189,19 @@ def show_live(note_id: str) -> None:
     )
     flagged = r["safety_result"] in ("potential_safety_information", "unclear_review_needed")
     if flagged or r["safety_result"] is None:
+        rid = next((x["report_id"] for x in common.my_reports() if note_id in x["notes"]), None)
         st.error(
-            "**Drug safety can see this note in their queue now.** Still follow your company's "
-            "drug-safety process (report within 1 business day). This is not a sales to-do.",
+            "**Possible safety information.** The assistant has already flagged this note for drug "
+            "safety. "
+            + (
+                "Your report is in."
+                if rid
+                else "Send your report now: it adds what you know and counts as your report "
+                "(within 1 business day)."
+            )
+            + " This is not a sales to-do.",
             icon=":material/health_and_safety:",
         )
-        fwd = crm.safety_forwarded(note_id)
         d = common.safety_decisions().get(note_id)  # one system: drug safety's own decision
         if d:
             took = datetime.fromisoformat(d["decided_at"])
@@ -203,16 +210,30 @@ def show_live(note_id: str) -> None:
             day = "today" if took.date() == now.date() else common.fmt_day(took)
             st.info(f"**Drug safety {what}** at {took:%-I:%M %p} {day}.",
                     icon=":material/verified_user:")  # fmt: skip
-        if fwd:
-            st.caption(
-                f"You recorded forwarding it on {common.fmt_day(datetime.fromisoformat(fwd))}."
+        if rid:
+            x = next(x for x in common.my_reports() if x["report_id"] == rid)
+            at = datetime.fromisoformat(x["sent_at"])
+            st.success(
+                f"**Report {rid} sent** at {at:%-I:%M %p}.", icon=":material/mark_email_read:"
             )
-        elif st.button("I forwarded it to drug safety", key=f"fwd-{note_id}",
-                       icon=":material/forward_to_inbox:"):  # fmt: skip
-            at = datetime.combine(now.date(), datetime.now().time().replace(microsecond=0))
-            crm.record_safety_forward(note_id=note_id, at=max(at, datetime.fromisoformat(
-                note["occurred_at"])))  # fmt: skip
-            st.rerun()
+        else:
+            rec0 = (
+                RunRecord.model_validate(r["recommendation_json"])
+                if r["recommendation_json"]
+                else None
+            )
+            safety0 = rec0.result.safety if rec0 and rec0.result else None
+            ds, _, _ = common.data()
+            ev = (
+                common.evidence_views(safety0.evidence, ds)
+                if safety0 and safety0.evidence
+                else []
+            ) or [fu.EvidenceView(note_id, note["text"][:300], "note", note["speaker_role"],
+                                  datetime.fromisoformat(note["occurred_at"]))]  # fmt: skip
+            common.report_button(
+                [note_id], note["hcp_id"], ev,
+                fu.safety_case(safety0) if safety0 else None, key=f"live-{note_id}",
+            )  # fmt: skip
     if not confirm_block(note, r):
         return
     rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None

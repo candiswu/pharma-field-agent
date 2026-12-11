@@ -441,7 +441,7 @@ def test_report_drug_safety_already_has_leaves_the_reps_list(tmp_crm):
     assert not at.exception
     assert not any("Potential safety information" in e.value for e in at.error)
     note = next(i.value for i in at.info if "Drug safety has it" in i.value)
-    assert "Dr. Martin Kowalski" in note and "hadn't forwarded" in note
+    assert "Dr. Martin Kowalski" in note and "hadn't sent a report" in note
     assert not any(b.label == FORWARD for b in at.button)
 
 
@@ -611,7 +611,7 @@ def test_written_note_is_saved_and_a_failed_ai_run_is_incomplete_never_no_action
     notes = crm.live_notes("R01")
     assert len(notes) == 1 and notes[0]["review_status"] == "awaiting_rep"
     # Safety does not wait for the rep's confirmation (mentor, Dec 4).
-    assert any("Drug safety can see this note" in e.value for e in at.error)
+    assert any("already flagged this note for drug safety" in e.value for e in at.error)
     assert crm.live_safety_flags()[0]["note_id"] == notes[0]["note_id"]
     # The rep validates the record; only then the next steps (here: incomplete) appear.
     next(b for b in at.button if b.label == "Confirm and submit").click()
@@ -638,21 +638,77 @@ def tmp_crm(tmp_path, monkeypatch):
     return crm
 
 
-FORWARD = "I forwarded it to drug safety"
+FORWARD = "Send to drug safety"
 
 
-def test_rep_records_the_safety_forward_from_today_in_one_click(tmp_crm):
-    """Mentor feedback (Dec 4): one click records that the rep forwarded potential safety
-    information. Drug safety owns it from then on, so the banner leaves the rep's list."""
+def _open_report_form(tmp_crm):
     _no_intake(tmp_crm)  # drug safety hasn't taken it in yet
-    at = _signed_in_rep1()  # Apr 13: H006 has potential safety information, not forwarded
+    at = _signed_in_rep1()  # Apr 13: H006 has potential safety information, not yet reported
     assert any("Potential safety information" in e.value for e in at.error)
     assert tmp_crm.safety_forwarded("H006-N03") is None
-    next(b for b in at.button if b.label == FORWARD).click()
+    _rpt(at).click()
     at.run()
     assert not at.exception
+    return at
+
+
+def _rpt(at):
+    return next(b for b in at.button if (b.key or "").startswith("rpt-H006"))
+
+
+def _field(at, prefix: str, kind: str = "text_input"):
+    return next(t for t in getattr(at, kind) if (t.key or "").startswith(prefix))
+
+
+def test_rep_sends_the_safety_report_from_today(tmp_crm):
+    """Candis, Dec 11 (A42): the rep sends the report itself, filled in from the note, instead of
+    clicking "I forwarded it". Drug safety gets it with the send time; Today shows the receipt."""
+    at = _open_report_form(tmp_crm)
+    assert "nurse" in _field(at, "rp-who-").value.lower()  # the nurse said it (preserve speaker)
+    assert "racing" in _field(at, "rp-event-", "text_area").value  # the note's own words
+    # The test runner closes a pop-up on every rerun (the browser doesn't), so fill the form,
+    # then reopen it and send in one run.
+    _field(at, "rp-patient-").input("a man in his 60s")
+    next(b for b in at.button if (b.key or "").startswith("rp-send-")).click()
+    _rpt(at).click()
+    at.run()
+    assert not at.exception
+    reports = tmp_crm.safety_reports()
+    assert [(r["report_id"], r["note_id"], r["rep_id"]) for r in reports] == [
+        ("SR-0001", "H006-N03", "R01")
+    ]
+    assert reports[0]["patient"] == "a man in his 60s"
+    assert tmp_crm.safety_forwarded("H006-N03") is not None  # counts as the rep's forward
     assert not any("Potential safety information" in e.value for e in at.error)
-    assert tmp_crm.safety_forwarded("H006-N03") is not None
+    assert any("Report SR-0001 sent" in x.value for x in at.success)
+
+
+def test_report_form_refuses_a_patient_name(tmp_crm):
+    at = _open_report_form(tmp_crm)
+    _field(at, "rp-patient-").input("Mrs. Lopez, 64")
+    _rpt(at).click()
+    at.run()
+    assert any("Leave out the patient's name" in e.value for e in at.error)
+    assert next(b for b in at.button if (b.key or "").startswith("rp-send-")).disabled
+    assert tmp_crm.safety_reports() == []
+
+
+def test_report_content_stays_out_of_the_follow_up_log(tmp_crm):
+    """Firewall: the follow-up log (commercial) gets one line with the report number, never what
+    the patient had. The details live only where drug safety reads them."""
+    tmp_crm.send_safety_report(
+        note_ids=["H006-N03"], rep_id="R01", at=dt("2026-04-13T14:05"),
+        details={"event": "heart racing", "patient": "a man in his 60s"},
+    )  # fmt: skip
+    with tmp_crm.connect() as con:
+        ev = [
+            dict(r)
+            for r in con.execute(
+                "SELECT * FROM events WHERE origin = 'live' AND originating_record_id = 'H006-N03'"
+            )
+        ]
+    assert len(ev) == 1 and "SR-0001" in ev[0]["description"]
+    assert "racing" not in ev[0]["description"] and "60s" not in ev[0]["description"]
 
 
 def test_no_forward_button_when_drug_safety_asked_the_rep_something(tmp_crm):
@@ -683,7 +739,7 @@ def test_no_forward_button_when_drug_safety_asked_the_rep_something(tmp_crm):
         assert any("Drug safety asked" in e.value for e in at.error)
         # Dr. Lindqvist (H011): drug safety asked the rep something, so no forward button there.
         # (Another doctor's unforwarded flag on the same day still gets its own button.)
-        assert not any(b.key and b.key.startswith("fwd-H011-") for b in at.button)
+        assert not any(b.key and b.key.startswith("rpt-H011-") for b in at.button)
 
 
 def test_two_identical_items_on_one_card_do_not_stop_the_page(tmp_crm, monkeypatch):
@@ -749,8 +805,8 @@ def test_one_banner_per_note_when_the_brief_also_flags_it():
 
 
 def test_forwarded_flag_leaves_today(tmp_crm):
-    tmp_crm.record_safety_forward(note_id="H006-N03", at=dt("2026-04-13T09:00"))
-    _, before = _safety_on("R01", "2026-04-13T08:00", tmp_crm)  # recorded at 9:00, after this
+    tmp_crm.send_safety_report(note_ids=["H006-N03"], rep_id="R01", at=dt("2026-04-13T09:00"))
+    _, before = _safety_on("R01", "2026-04-13T08:00", tmp_crm)  # sent at 9:00, after this
     assert any(i.hcp_id == "H006" for i in before)
     _, after = _safety_on("R01", "2026-04-14T08:00", tmp_crm)
     assert not any(i.hcp_id == "H006" for i in after)

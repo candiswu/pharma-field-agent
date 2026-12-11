@@ -190,29 +190,141 @@ def is_access(i: fu.OpenItem) -> bool:
     return bool(ACCESS.search(" ".join([i.reason, *(e.excerpt for e in i.evidence)])))
 
 
+def my_reports(days: int | None = None) -> list[dict]:
+    """The signed-in rep's safety reports sent by now (one per report number), newest first."""
+    now, rep = app_now(), current_user()["rep_id"]
+    out: dict[str, dict] = {}
+    for r in crm.safety_reports():
+        at = datetime.fromisoformat(r["sent_at"])
+        if r["rep_id"] == rep and at <= now and (days is None or (now - at).days < days):
+            out.setdefault(r["report_id"], {**r, "notes": []})["notes"].append(r["note_id"])
+    return sorted(out.values(), key=lambda r: r["sent_at"], reverse=True)
+
+
 def split_safety(items: list[fu.OpenItem]) -> tuple[list[fu.OpenItem], list[tuple]]:
     """(safety items still on the rep, (item, decision) pairs drug safety already handled).
 
     Candis, Dec 11: once drug safety has a report, it is not the rep's open item any more, so a
-    75-day-old banner can't happen. A request from drug safety for details stays on the rep."""
+    75-day-old banner can't happen. A report the rep sent leaves the list too (Today shows the
+    receipt instead). A request from drug safety for details stays on the rep until they reply."""
     log = safety_decisions()
+    sent: dict[str, str] = {}  # note id -> latest send time by now
+    for r in my_reports():
+        for n in r["notes"]:
+            sent[n] = max(sent.get(n, ""), r["sent_at"])
     keep, handled = [], []
     for i in items:
         if not fu.needs_forwarding(i):
             keep.append(i)
             continue
         d = next((log[e.record_id] for e in i.evidence if e.record_id in log), None)
-        if d is None:
-            keep.append(i)
-        elif d["decision"] == "asked_rep":
+        last_sent = max((sent.get(e.record_id, "") for e in i.evidence), default="")
+        if d and d["decision"] == "asked_rep" and last_sent <= d["decided_at"]:
             i.reason = (
                 "Drug safety asked you for details about this report. Reply through your "
                 "company's drug-safety process."
             )
             keep.append(i)
+        elif last_sent:
+            continue  # the rep reported it: Today shows the receipt
+        elif d is None:
+            keep.append(i)
         else:
             handled.append((i, d))
     return keep, handled
+
+
+# ---- the rep's safety report (A42, Candis Dec 11): the report itself, not "I did it elsewhere" --
+
+_TITLE_NAME = re.compile(r"\b(?:Mr|Mrs|Ms|Miss|Mx)\.?\s+[A-Z]")
+_DOB = re.compile(r"\b(?:\d{1,2}/\d{1,2}/\d{2,4}|DOB|date of birth|born on)\b", re.I)
+ELEMENT_LABEL = {True: "in your note", False: "not in your note"}
+
+
+def report_button(item_notes: list[str], hcp_id: str, ev: list[fu.EvidenceView],
+                  case: dict | None, key: str, label: str = "Send to drug safety") -> None:  # fmt: skip
+    """One button that opens the report form. `item_notes`: the CRM notes the report cites."""
+    if st.button(label, key=f"rpt-{key}", type="primary", icon=":material/send:"):
+        report_form(item_notes, hcp_id, ev, case, key)
+
+
+@st.dialog("Send to drug safety", width="large")
+def report_form(item_notes: list[str], hcp_id: str, ev: list[fu.EvidenceView], case: dict | None,
+                key: str) -> None:  # fmt: skip
+    ds, _, _ = data()
+    h = ds.hcps.get(hcp_id, {})
+    doc, site = h.get("hcp_name", "the doctor"), h.get("site_name", "")
+    st.caption(
+        f"**{doc}** · {site}. Drug safety gets this report together with your note. Fill in what "
+        "you know and leave the rest blank: drug safety follows up. Never a patient's name or date "
+        "of birth."
+    )
+    show_evidence(ev, key=f"dlg-{key}", show=2)
+    has = set((case or {}).get("documented") or [])
+    first = next((e for e in ev if e.record_kind == "note"), None)
+    if first is None or first.speaker == "physician":
+        reporter = f"{doc}, {site}"
+    else:
+        reporter = f"{who_said(first)} at {doc}'s practice, {site}"
+    event = st.text_area(
+        f"What happened to the patient · {ELEMENT_LABEL['adverse_event' in has]}",
+        value=" / ".join(dict.fromkeys(e.excerpt for e in ev if e.excerpt)),
+        key=f"rp-event-{key}",
+    )
+    drug = st.text_input(
+        f"Drug · {ELEMENT_LABEL['suspect_product' in has]}",
+        value=product() if "suspect_product" in has else "",
+        placeholder=f"e.g. {product()}, only if the speaker named it",
+        key=f"rp-drug-{key}",
+    )
+    patient = st.text_input(
+        f"Patient, no name or date of birth · {ELEMENT_LABEL['identifiable_patient' in has]}",
+        placeholder="e.g. a woman in her 50s, started treatment in March",
+        key=f"rp-patient-{key}",
+    )
+    who = st.text_input(
+        f"Who told you · {ELEMENT_LABEL['identifiable_reporter' in has]}",
+        value=reporter,
+        key=f"rp-who-{key}",
+    )
+    other = st.text_area("Anything else drug safety should know (optional)", height=68,
+                         key=f"rp-other-{key}")  # fmt: skip
+    blocked = bool(_TITLE_NAME.search(patient or "") or _DOB.search(patient or ""))
+    if blocked:
+        st.error("Leave out the patient's name and date of birth: age range and sex are enough.")
+    if st.button("Send to drug safety", type="primary", icon=":material/send:", disabled=blocked,
+                 key=f"rp-send-{key}", width="stretch"):  # fmt: skip
+        heard = [
+            datetime.fromisoformat(n["occurred_at"]) for n in map(crm.get_note, item_notes) if n
+        ]
+        rid = crm.send_safety_report(
+            note_ids=item_notes,
+            rep_id=current_user()["rep_id"],
+            at=max([app_now(), *heard]),
+            details={
+                "event": event,
+                "product": drug,
+                "patient": patient,
+                "reporter": who,
+                "other": other,
+            },  # fmt: skip
+        )
+        st.session_state["report_sent"] = {"id": rid, "doctor": doc}
+        st.rerun()
+
+
+def report_status(r: dict) -> str:
+    """Where the rep's report stands, from drug safety's own intake log."""
+    d = next((safety_decisions()[n] for n in r["notes"] if n in safety_decisions()), None)
+    if d is None or d["decided_at"] < r["sent_at"] and d["decision"] == "asked_rep":
+        return "waiting for drug safety's intake"
+    at = datetime.fromisoformat(d["decided_at"])
+    when = f"{at:%-I:%M %p}" + ("" if at.date() == app_now().date() else f" {fmt_day(at)}")
+    return {
+        "taken_in": f"drug safety took it in at {when}",
+        "not_a_report": f"drug safety decided at {when} it is not a report",
+        "asked_rep": f"drug safety asked you for more details at {when}",
+    }[d["decision"]]
 
 
 def sidebar() -> None:

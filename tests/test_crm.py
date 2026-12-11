@@ -119,9 +119,11 @@ def test_safety_flag_reaches_drug_safety_before_any_review(db):
 
     items = cc_data.live_safety_items(datetime(2026, 6, 17, 9, 0))
     assert items[0]["key"] == nid and items[0]["state"] == "due"
-    crm.record_safety_forward(note_id=nid, at=datetime(2026, 6, 16, 16, 0))
+    rid = crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 16, 16, 0))
     items = cc_data.live_safety_items(datetime(2026, 6, 17, 9, 0))
-    assert items[0]["state"] == "forwarded_on_time"
+    # A42: the rep's report arrives for intake; it stays open until drug safety decides.
+    assert items[0]["state"] == "due" and items[0]["forwarded_at"] == datetime(2026, 6, 16, 16, 0)
+    assert rid == "SR-0001" and crm.safety_reports()[0]["note_id"] == nid
 
 
 def test_failed_safety_check_is_queued_as_incomplete(db):
@@ -253,7 +255,7 @@ def test_live_event_ids_stay_unique_after_a_mark_is_cleared(db):
     _mark("item-bbbbbb", "Done")
     _mark("item-aaaaaa", None)  # deletes the first event
     nid = _live_note()
-    crm.record_safety_forward(note_id=nid, at=datetime(2026, 6, 16, 16, 0))
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 16, 16, 0))
     _mark("item-cccccc", "Done")
     ids = _live_event_ids(db)
     assert len(ids) == 3 and len(set(ids)) == 3
