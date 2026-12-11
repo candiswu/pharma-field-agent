@@ -98,21 +98,31 @@ def test_small_segments_never_show_one_doctors_numbers():
         assert hidden == 0 or hidden >= sg.MIN_SEGMENT_DOCTORS
 
 
-def test_access_issues_outside_grow_are_called_out():
-    """A segment sets call time; open access issues get the access team in every segment."""
+def test_access_support_is_never_assigned_by_segment():
+    """Reimbursement help offered by prescribing level is the OIG inducement pattern (A2, S075): access gets its
+    own line across all segments, and no segment's typical support mentions access."""
     from test_apps_command_center import _page, _text
 
     from pfna.insights import Threshold, latest_run
 
     run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
-    light = next(
-        r
-        for r in cc_data.segment_summary(END, run, Threshold())["segments"]
-        if r["segment"] == sg.LIGHT
-    )
-    text = _text(_page("1_Brand_insights.py", role="field_leadership"))
-    assert ("Prescription data alone would miss" in text) == bool(light["open_access_issues"])
-    assert "access team" in sg.TYPICAL_SUPPORT[sg.LIGHT]
+    s = cc_data.segment_summary(END, run, Threshold())
+    at = _page("1_Brand_insights.py", role="field_leadership")
+    text = _text(at)
+    assert ("Access, every segment" in text) == bool(s["open_issues_total"])
+    assert "whatever the segment" in text and "not a forecast" in text
+    assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
+    grow = next(m.value for m in at.markdown if m.value.startswith("**Grow**"))
+    assert "access" not in grow.split("Next:")[1].lower()
+
+
+def test_no_safety_themes_on_the_commercial_page():
+    """Pharmacovigilance owns safety signals (A4): the commercial page never trends safety themes."""
+    from test_apps_command_center import _page, _text
+
+    at = _page("1_Brand_insights.py", role="field_leadership")
+    text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
+    assert "Safety theme" not in text and "Liver tests" not in text and "liver_tests" not in text
 
 
 def test_page_shows_counts_and_never_a_doctor():

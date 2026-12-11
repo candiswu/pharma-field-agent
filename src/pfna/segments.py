@@ -134,12 +134,11 @@ DESCRIPTION = {
     EARLY: "Enough patients, but too few new ones this year to read a share",
 }
 TYPICAL_SUPPORT = {
-    GROW: "Most of the opportunity. Clear the documented barriers first, then add call time.",
-    DEFEND: "Keep access smooth and answers fast; watch for competitor mentions.",
+    GROW: "Most of the class volume: more call time with approved materials.",
+    DEFEND: "Regular service calls; fast answers through approved channels; note competitor mentions.",
     DEVELOP: "Targeted education with approved materials; close open questions.",
     MAINTAIN: "Regular service calls.",
-    LIGHT: "Fewer in-person calls; approved materials and remote contact. Open access issues still "
-    "get the access team.",
+    LIGHT: "Fewer in-person calls; approved materials and remote contact.",
     EARLY: "Revisit when more new-patient data is published.",
 }
 
