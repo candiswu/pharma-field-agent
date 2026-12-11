@@ -10,9 +10,10 @@ prescription data, combined with an adoption measure, rebuilt once or twice a ye
 simple, labeled rules on synthetic data. Counts only: a doctor's segment is never shown on its own
 and never orders a rep's work (SPEC v1 scope: no HCP ranking). Missing data stays unknown.
 
-Known limits (Kira's review, 2026-12-11): potential is CDK4/6 class volume, which is mostly
-metastatic use; an adjuvant team would add claims-based estimates of eligible early-breast-cancer
-patients. A segment sets call time only: an open access issue gets the access team in every segment.
+Known limits (Kira's review, 2026-12-11): the synthetic Rx data is adjuvant-only by design (A13), but
+real prescriber Rx data has no diagnosis, so real class volume mixes adjuvant and metastatic use (and
+palbociclib); an adjuvant team would add claims-based estimates of eligible early-breast-cancer patients.
+With few new patients per doctor, one patient can move a doctor between adoption groups. A segment sets call time only: an open access issue gets the access team in every segment.
 """
 
 from __future__ import annotations

@@ -10,7 +10,9 @@ answers one decision that person makes every week."
 ## How to read any tile (say it once)
 - **Green arrow = good, red arrow = bad**, whatever the direction. Revenue at risk going *up* is red; NBRx going
   up is green. Gray = activity with no good/bad reading.
-- The arrow compares with the **end of the previous quarter** (Mar 31), the cadence sales reviews already use.
+- On Overview and Field leadership the arrow compares with the **end of the previous quarter** (Mar 31), the cadence
+  sales reviews already use. On Brand insights the Rx tiles compare the last two published months with the first two
+  (Apr–May vs Jan–Feb) and the theme tiles compare Q2 with Q1 as a share of notes.
 - The **ⓘ icon** on every tile and section holds the definition and source. We kept the screen to numbers and
   moved the explanations there, the way commercial BI dashboards do (Tableau/Power BI tooltips).
 - **"How these numbers are calculated"** is the audit trail: formula, sources, assumption IDs.
@@ -50,11 +52,13 @@ answers one decision that person makes every week."
 - **Which doctors** (HCP segments): how brand teams already segment, potential (CDK4/6 volume) × Kisqali's share of
   new patients, built twice a year and held. What PFNA adds is *why*: what reps hear from each segment.
   Demo line: "Grow is 15 doctors writing 44% of CDK4/6 prescriptions, but Kisqali has 45% of their new patients vs 55%
-  overall. Reps hear education needs and access barriers: access team to 2 open issues, $139,680." Then: "Prescription
-  data alone would miss this: Light touch doctors write 19% of volume but hold 4 open access issues, $279,360, the
-  most of any segment. Access support follows the issue, not the segment."
-- **Brand performance**: Rx trend next to the field themes, with a bold line saying whether the gap to the
-  competitor is closing. Syndicated data lags about two weeks.
+  overall. Reps hear education needs and access barriers: access team to 2 open or unknown access issues, an estimated
+  $139,680 at list price." Then: "Prescription
+  data alone would miss this: Light touch doctors write 19% of volume but hold 4 open or unknown access issues, an
+  estimated $279,360, the most of any segment. Access support follows the issue, not the segment."
+- **Brand performance**: Rx tiles on one baseline (Apr–May vs Jan–Feb). Say it straight: NBRx is up 38% because
+  the whole CDK4/6 market grew; Kisqali's NBRx share is flat at about 54%. The TRx gap to the competitor narrows
+  partly by itself, because Kisqali's course is 3 years vs 2. Syndicated data lags about two weeks.
 
 ## Safety queue (drug safety / PV)
 "Every possible safety mention goes here separately from any sales action. A person decides; the AI never
@@ -63,8 +67,9 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
 ## Likely questions
 - *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient
   share, rebuilt once or twice a year); we add the field's documented barriers per segment and flag open access issues
-  the volume ranking would deprioritize. Limits we state: class volume is mostly metastatic use (an adjuvant team would
-  add claims-based eligible-patient estimates); cut points are our convention.
+  the volume ranking would deprioritize. Limits we state: real prescriber Rx data has no diagnosis, so class volume mixes adjuvant and metastatic use (our
+  synthetic data is adjuvant-only by design); an adjuvant team would add claims-based eligible-patient estimates; cut
+  points are our convention; with few new patients per doctor, one patient can move a doctor between groups.
 - *Why so few words on screen?* Executives scan numbers; definitions are one hover away and the calculation
   panel cites every source.
 - *Are these real dollars?* No, they're labeled estimates from public sources plus a mentor-confirmed lifetime

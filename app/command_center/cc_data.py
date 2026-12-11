@@ -597,14 +597,20 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     # A segment of one or two doctors would show those doctors' own prescription numbers, so its rates
     # are hidden (counts and actions stay). Volume shares add up to 100%, so if exactly one share is
     # hidden, the next smallest is hidden too and the hidden one can't be worked out (A18's rule).
+    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden as
+    # well. Totals are known (the headline), so the hidden segments together must hold at least 3 doctors;
+    # if not, the next smallest segment is hidden too. Shares are hidden by the same rule.
     for r in rows:
         if r["small"]:
             r["volume_share"] = r["kisqali_new_share"] = None
-    hidden = [r for r in rows if r["volume_share"] is None]
-    if len(hidden) == 1 and len(rows) > 1:
-        min((r for r in rows if r["volume_share"] is not None), key=lambda r: r["doctors"])[
-            "volume_share"
-        ] = None
+            r["open_access_issues"] = r["starts_at_risk_usd"] = None
+    while 0 < sum(
+        r["doctors"] for r in rows if r["small"]
+    ) < hcp_seg.MIN_SEGMENT_DOCTORS and not all(r["small"] for r in rows):
+        nxt = min((r for r in rows if not r["small"]), key=lambda r: r["doctors"])
+        nxt["small"] = True
+        nxt["volume_share"] = nxt["kisqali_new_share"] = None
+        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]
@@ -620,6 +626,9 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         by_territory[k] = by_territory.get(k, 0) + 1
     return {
         "segments": rows,
+        "open_issues_total": sum(
+            open_issues.values()
+        ),  # all segments together (= the headline count)
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
         "grid": grid,

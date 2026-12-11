@@ -405,8 +405,8 @@ def test_safety_queue_skips_test_bench_runs():
 def test_brand_performance_panel_renders():
     at = _page("1_Brand_insights.py")
     assert "Brand performance: territory prescriptions by month" in [s.value for s in at.subheader]
-    # metric names the latest PUBLISHED month: May at the run date (June is out on 07-14, A13)
-    assert any(m.label == "Kisqali TRx · May 2026" for m in at.metric)
+    # tiles use the last two PUBLISHED months: Apr–May at the run date (June is out on 07-14, A13)
+    assert any(m.label == "TRx / month · Apr–May" for m in at.metric)
 
 
 def test_territory_rx_has_class_share_on_brand_v4():

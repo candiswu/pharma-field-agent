@@ -92,7 +92,10 @@ def test_small_segments_never_show_one_doctors_numbers():
         for r in rows:
             if r["doctors"] < sg.MIN_SEGMENT_DOCTORS:
                 assert r["small"] and r["volume_share"] is None and r["kisqali_new_share"] is None
-        assert sum(r["volume_share"] is None for r in rows) != 1
+                assert r["open_access_issues"] is None and r["starts_at_risk_usd"] is None
+        # hidden segments together hold at least 3 doctors, so the headline total can't single one out
+        hidden = sum(r["doctors"] for r in rows if r["small"])
+        assert hidden == 0 or hidden >= sg.MIN_SEGMENT_DOCTORS
 
 
 def test_access_issues_outside_grow_are_called_out():
