@@ -617,6 +617,9 @@ def test_live_access_issue_reaches_field_leadership_tagged():
     at = _page("2_Field_leadership.py", role="leadership")
     text = _text(at)
     assert "from live calls in the Rep Assistant" in text
+    # The live call's place is drawn last on the map, so a busier place next to it can't hide it.
+    rows = json.loads(at.get("deck_gl_json_chart")[0].proto.json)["layers"][0]["data"]
+    assert "new from a live call" in rows[-1]["new"]
 
 
 def test_field_leadership_maps_open_access_issues_by_place_in_new_york():
@@ -631,3 +634,13 @@ def test_field_leadership_maps_open_access_issues_by_place_in_new_york():
     rows = spec["layers"][0]["data"]
     assert rows and all("open access issue" in r["count"] for r in rows)
     assert not any("Dr." in str(v) for r in rows for v in r.values())  # counts, never doctor names
+
+
+def test_live_safety_card_shows_a_repeated_quote_once():
+    """Dec 11 rehearsal: the main safety check and the second check quoted the same sentence, so the
+    live card showed it twice. Same record + one quote inside the other = one quote."""
+    ev = [("LIVE-0001", "one of his patients had a low white blood cell count"),
+          ("LIVE-0001", "He said one of his patients had a low white blood cell count."),
+          ("LIVE-0001", "holding the dose"),
+          ("H012-N01", "one of his patients had a low white blood cell count")]  # fmt: skip
+    assert cc_data.distinct_quotes(ev) == [ev[0], ev[2], ev[3]]
