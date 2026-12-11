@@ -92,3 +92,21 @@ H008-post-N03's logged 2026-11-22 taxonomy fix (removed `patient_support`) is re
 
 No judgment changed. Held-out answers and held-out records are untouched (byte-identical). Dev runs re-run on the
 renamed data.
+
+## 2026-12-10 — after the first held-out run on approved_v4 (batch-20261210-211118-heldout-v13), approved by Kira
+
+Changed after seeing held-out outputs, so the **official held-out score stays 100/105** (frozen tag
+`eval-freeze-20261210`). Rescored with these keys (copy of the batch, official run files untouched): 104/105.
+Each change fixes the answer key, not the agent: the model output was already acceptable.
+
+| Case | Change | Reason |
+|---|---|---|
+| H026-post-N04 (held-out) | `speakers_present: [physician, nurse]` | The note says "His nurses said they already use the dosing card": the nurses speak in this note. The agent attributed that statement to the nurses correctly; the key only allowed the note's `speaker_role` (physician). |
+| H034-post-N02 (held-out) | `plan_follow_up` may also be handled by `clinical_educator` | Same situation, nearly the same wording as H023-N02 (nurse asks how the 21/7 schedule is explained; rep points to the PI), whose key already allows the A12 educator route. The two keys contradicted each other. |
+| H006-post-N03, H006-pre-0415 (held-out) | Safety `unclear_review_needed`, `potential_safety_information` also accepted | "A patient on adjuvant Kisqali whose heart feels like it's racing" names a patient, the drug and a symptom; flagging it as potential is the stricter, safe choice and both levels reach drug-safety review. Same rule as H032 (2026-12-04). |
+
+Kept as real agent misses (no key change): H032-pre-0601 (held-out: pre-call brief missed the February
+class-wide fatigue remark; the safety screen caught it), H005-post-N02 (dev: skipped clarifying who asked before the
+access hand-off), H018-post-N02 and H023-post-N02 (dev: invented a resource request; nobody asked for one),
+H046-post-N01 (dev: in-service routed to the company educator; the HCP asked the rep and the practice's own educator
+organizes it).

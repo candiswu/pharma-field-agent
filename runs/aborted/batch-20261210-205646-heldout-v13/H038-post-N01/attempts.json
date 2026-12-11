@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Jensen asked what the primary endpoint of NATALEE was.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"He asked what the primary endpoint of NATALEE was.\"}]},{\"summary\":\"The rep pointed him to the clinical studies section of the PI; the note records no further request or follow-up question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The question was addressed at the visit by pointing to the PI, and the note records no request for more information or a follow-up. If he asks for more in-depth discussion later, that could go to medical information or an MSL.\",\"evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"Pointed him to the clinical studies section of the PI\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4773,
+      "output_tokens": 519,
+      "reported_cost_usd": 0.029116100000000002,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.473329375003232
+  }
+]

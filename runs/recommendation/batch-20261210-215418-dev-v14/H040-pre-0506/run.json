@@ -1,0 +1,112 @@
+{
+  "run_id": "H040-pre-0506",
+  "mode": "pre_call",
+  "hcp_id": "H040",
+  "decision_at": "2026-05-06T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 Dr. Castellano at Ashford Oncology reviewed NATALEE data with the rep and asked the rep to meet her oncology pharmacist, since the practice fills oral cancer prescriptions in-house. The rep met the pharmacist on 2026-02-11 and left approved 21-days-on/7-days-off dosing cards; she reported dose reductions after high liver tests, which the rep forwarded to safety review that day. On 2026-03-18 the pharmacist said the cards are working and asked for help with a prior authorization holding a new patient's first fill. On 2026-03-19 the rep submitted an introduction to the access contact.",
+    "recap_evidence": [
+      {
+        "record_id": "H040-N01",
+        "excerpt": "asked me to meet her oncology pharmacist, who handles refills and dose changes"
+      },
+      {
+        "record_id": "H040-N02",
+        "excerpt": "She asked for the approved dosing card showing the 21 days on, 7 days off schedule to give to patients. Left a stack with her."
+      },
+      {
+        "record_id": "H040-E01",
+        "excerpt": "Forwarded the Ashford oncology pharmacist's Feb 11 report of dose reductions after high liver tests in patients on adjuvant Kisqali to the designated safety review route."
+      },
+      {
+        "record_id": "H040-N03",
+        "excerpt": "She said they're working. A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it."
+      },
+      {
+        "record_id": "H040-E02",
+        "excerpt": "Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The pharmacist asked for help with a prior authorization holding a new patient's first fill. The rep submitted an introduction to the access contact on 2026-03-19; whether the access contact reached the office and the PA outcome are not documented.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows contact by the access team or any insurer decision; the PA outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it."
+          },
+          {
+            "record_id": "H040-E02",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Check with the Ashford pharmacist whether the access contact has reached the office about the prior authorization raised on 2026-03-18, and route any remaining needs to access & reimbursement without commenting on coverage.",
+      "Ask the pharmacist whether the office needs more of the approved 21-days-on/7-days-off dosing cards.",
+      "Confirm visit logistics, including whether to meet Dr. Castellano, the in-house oncology pharmacist, or both."
+    ],
+    "clarification_questions": [
+      "Has the access contact confirmed reaching Ashford Oncology about the prior authorization since the 2026-03-19 introduction?",
+      "Has drug safety contacted you for any follow-up information on the 2026-02-11 report? None is documented.",
+      "Does the pharmacist want to restock dosing cards, and who at the practice should receive them?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H040-N02",
+          "excerpt": "she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high"
+        },
+        {
+          "record_id": "H040-E01",
+          "excerpt": "Forwarded the Ashford oncology pharmacist's Feb 11 report of dose reductions after high liver tests in patients on adjuvant Kisqali to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); dose reduction after liver tests came back high in a couple of patients",
+      "missing_details": [
+        "identifiable_patient: patients are described only as 'a couple of their patients'",
+        "Already forwarded to the designated safety review route on 2026-02-11 (H040-E01); no record shows drug safety requested follow-up from the rep"
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-02-11 (H040-E01); drug safety owns the case and no re-forwarding by the rep is needed.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 Dr. Castellano at Ashford Oncology reviewed NATALEE data with the rep and asked the rep to meet her oncology pharmacist, since the practice fills oral cancer prescriptions in-house. The rep met the pharmacist on 2026-02-11 and left approved 21-days-on/7-days-off dosing cards; she reported dose reductions after high liver tests, which the rep forwarded to safety review that day. On 2026-03-18 the pharmacist said the cards are working and asked for help with a prior authorization holding a new patient's first fill. On 2026-03-19 the rep submitted an introduction to the access contact.\",\"recap_evidence\":[{\"record_id\":\"H040-N01\",\"excerpt\":\"asked me to meet her oncology pharmacist, who handles refills and dose changes\"},{\"record_id\":\"H040-N02\",\"excerpt\":\"She asked for the approved dosing card showing the 21 days on, 7 days off schedule to give to patients. Left a stack with her.\"},{\"record_id\":\"H040-E01\",\"excerpt\":\"Forwarded the Ashford oncology pharmacist's Feb 11 report of dose reductions after high liver tests in patients on adjuvant Kisqali to the designated safety review route.\"},{\"record_id\":\"H040-N03\",\"excerpt\":\"She said they're working. A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it.\"},{\"record_id\":\"H040-E02\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call.\"}],\"outstanding_items\":[{\"description\":\"The pharmacist asked for help with a prior authorization holding a new patient's first fill. The rep submitted an introduction to the access contact on 2026-03-19; whether the access contact reached the office and the PA outcome are not documented.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows contact by the access team or any insurer decision; the PA outcome is unknown.\",\"evidence\":[{\"record_id\":\"H040-N03\",\"excerpt\":\"A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it.\"},{\"record_id\":\"H040-E02\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call.\"}]}],\"discussion_objectives\":[\"Check with the Ashford pharmacist whether the access contact has reached the office about the prior authorization raised on 2026-03-18, and route any remaining needs to access & reimbursement without commenting on coverage.\",\"Ask the pharmacist whether the office needs more of the approved 21-days-on/7-days-off dosing cards.\",\"Confirm visit logistics, including whether to meet Dr. Castellano, the in-house oncology pharmacist, or both.\"],\"clarification_questions\":[\"Has the access contact confirmed reaching Ashford Oncology about the prior authorization since the 2026-03-19 introduction?\",\"Has drug safety contacted you for any follow-up information on the 2026-02-11 report? None is documented.\",\"Does the pharmacist want to restock dosing cards, and who at the practice should receive them?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high\"},{\"record_id\":\"H040-E01\",\"excerpt\":\"Forwarded the Ashford oncology pharmacist's Feb 11 report of dose reductions after high liver tests in patients on adjuvant Kisqali to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); dose reduction after liver tests came back high in a couple of patients\",\"missing_details\":[\"identifiable_patient: patients are described only as 'a couple of their patients'\",\"Already forwarded to the designated safety review route on 2026-02-11 (H040-E01); no record shows drug safety requested follow-up from the rep\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-02-11 (H040-E01); drug safety owns the case and no re-forwarding by the rep is needed.\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N01",
+    "H040-N02",
+    "H040-N03",
+    "H040-E01",
+    "H040-E02"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4153,
+    "output_tokens": 1884,
+    "reported_cost_usd": 0.058779,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.624,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.618
+}

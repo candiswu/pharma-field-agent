@@ -1,0 +1,132 @@
+{
+  "run_id": "H004-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports the prior authorization for the adjuvant patient she raised in January is still pending and, as far as she knew, unresolved.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January"
+          },
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator asked that the access contact check in with her directly about the status.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ]
+      },
+      {
+        "summary": "This conflicts with the navigator's March statement that the same patient's authorization was taken care of.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H004-N03",
+            "excerpt": "the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact"
+          }
+        ]
+      },
+      {
+        "summary": "The rep submitted an introduction to the access contact in January for this prior authorization issue.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-E01",
+            "excerpt": "Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator made a new request for the access contact to check in with her directly on the PA status. Earlier assistance is not a duplicate because she reports the issue is still open.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "She asked whether the access contact could check in with her directly about where things stand."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator's report that the PA is unresolved conflicts with the navigator's March report that it was taken care of. Confirming which is current, or whether this is a different step, shapes what the access contact needs to address.",
+        "evidence": [
+          {
+            "record_id": "H004-N04",
+            "excerpt": "As far as she knew, nothing on it had been resolved yet."
+          },
+          {
+            "record_id": "H004-N03",
+            "excerpt": "No further help needed."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the PA is actually still pending or was resolved as the navigator reported in March, and which step, if any, is stuck."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports the prior authorization for the adjuvant patient she raised in January is still pending and, as far as she knew, unresolved.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"they are still waiting to hear back on the prior authorization for the same adjuvant patient she raised with me back in January\"},{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"}]},{\"summary\":\"The coordinator asked that the access contact check in with her directly about the status.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"}]},{\"summary\":\"This conflicts with the navigator's March statement that the same patient's authorization was taken care of.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H004-N03\",\"excerpt\":\"the authorization for the patient the coordinator raised in January was taken care of after the office spoke with the access contact\"}]},{\"summary\":\"The rep submitted an introduction to the access contact in January for this prior authorization issue.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the coordinator's prior authorization paperwork question\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator made a new request for the access contact to check in with her directly on the PA status. Earlier assistance is not a duplicate because she reports the issue is still open.\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"She asked whether the access contact could check in with her directly about where things stand.\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator's report that the PA is unresolved conflicts with the navigator's March report that it was taken care of. Confirming which is current, or whether this is a different step, shapes what the access contact needs to address.\",\"evidence\":[{\"record_id\":\"H004-N04\",\"excerpt\":\"As far as she knew, nothing on it had been resolved yet.\"},{\"record_id\":\"H004-N03\",\"excerpt\":\"No further help needed.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the PA is actually still pending or was resolved as the navigator reported in March, and which step, if any, is stuck.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N04",
+    "H004-N01",
+    "H004-N02",
+    "H004-N03",
+    "H004-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5574,
+    "output_tokens": 1136,
+    "reported_cost_usd": 0.045328099999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.729,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.721
+}

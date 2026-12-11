@@ -1,0 +1,88 @@
+{
+  "run_id": "H031-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "decision_at": "2026-01-28T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ferreira reported a patient is worried about out-of-pocket cost for adjuvant Kisqali and asked who could help with that.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H031-N01",
+            "excerpt": "a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the office with the access contact; no record documents that this connection has been made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H031-N01",
+            "excerpt": "Said I would put her office in touch with the access contact."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked who could help with a patient's out-of-pocket cost concern, and the rep's stated plan to connect the office with the access contact is not yet documented as done. Access and reimbursement handles affordability support; no coverage or cost outcome is implied.",
+        "evidence": [
+          {
+            "record_id": "H031-N01",
+            "excerpt": "asked who could help with that"
+          },
+          {
+            "record_id": "H031-N01",
+            "excerpt": "Said I would put her office in touch with the access contact."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferreira reported a patient is worried about out-of-pocket cost for adjuvant Kisqali and asked who could help with that.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; no record documents that this connection has been made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"Said I would put her office in touch with the access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked who could help with a patient's out-of-pocket cost concern, and the rep's stated plan to connect the office with the access contact is not yet documented as done. Access and reimbursement handles affordability support; no coverage or cost outcome is implied.\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"asked who could help with that\"},{\"record_id\":\"H031-N01\",\"excerpt\":\"Said I would put her office in touch with the access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H031-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4782,
+    "output_tokens": 522,
+    "reported_cost_usd": 0.0292485,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.794,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.757
+}

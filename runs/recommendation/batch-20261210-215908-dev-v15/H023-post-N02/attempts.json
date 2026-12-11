@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule\"}]},{\"summary\":\"The rep pointed the nurse to the dosing section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The nurse's question was practical: how to explain the dosing schedule. At the upcoming visit, the rep could offer approved practical dosing-schedule material consistent with the PI if the office wants it.\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"},{\"record_id\":\"H023-N02\",\"excerpt\":\"Called Dr. Chen's office to confirm my next visit\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5354,
+      "output_tokens": 833,
+      "reported_cost_usd": 0.037544900000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.350128707999829
+  }
+]

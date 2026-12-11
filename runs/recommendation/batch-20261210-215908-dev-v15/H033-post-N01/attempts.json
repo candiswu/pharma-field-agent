@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone said a new nurse practitioner joins the practice in March and asked the rep to return after he starts so she can introduce them.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"She has a new nurse practitioner joining the practice in March and asked me to come back once he's started so she can introduce us.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"once the new nurse practitioner has started (joining in March)\",\"rationale\":\"The physician asked the rep to come back after the new NP starts so she can introduce them. The rep can plan this return visit directly.\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5087,
+      "output_tokens": 372,
+      "reported_cost_usd": 0.0261435,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.9997246249986347
+  }
+]

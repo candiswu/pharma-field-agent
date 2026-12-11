@@ -1,0 +1,79 @@
+{
+  "run_id": "H023-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-04-30T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep showed Dr. Chen the approved patient brochure on starting adjuvant Kisqali, and she said she did not need anything.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N04",
+            "excerpt": "Showed her the approved patient brochure on starting adjuvant Kisqali."
+          },
+          {
+            "record_id": "H023-N04",
+            "excerpt": "She didn't need anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics issue. The earlier medical information request was already answered (H023-N03), so it needs no follow-up.",
+        "evidence": [
+          {
+            "record_id": "H023-N04",
+            "excerpt": "She didn't need anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep showed Dr. Chen the approved patient brochure on starting adjuvant Kisqali, and she said she did not need anything.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N04\",\"excerpt\":\"Showed her the approved patient brochure on starting adjuvant Kisqali.\"},{\"record_id\":\"H023-N04\",\"excerpt\":\"She didn't need anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records no request, question or logistics issue. The earlier medical information request was already answered (H023-N03), so it needs no follow-up.\",\"evidence\":[{\"record_id\":\"H023-N04\",\"excerpt\":\"She didn't need anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N04",
+    "H023-N01",
+    "H023-N02",
+    "H023-N03",
+    "H023-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5537,
+    "output_tokens": 352,
+    "reported_cost_usd": 0.029325499999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.691,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.687
+}

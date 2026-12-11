@@ -1,0 +1,94 @@
+{
+  "run_id": "H036-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "decision_at": "2026-05-28T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact has reached her about the patient cost question, so contact is made but the outcome is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H036-N04",
+            "excerpt": "She said the access contact has reached her about it."
+          },
+          {
+            "record_id": "H036-E02",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Walsh's patient cost question."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the coordinator to check on the status of the cost question.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H036-N04",
+            "excerpt": "Called Dr. Walsh's coordinator to check in on the patient cost question."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support for the cost question is already underway: the introduction was submitted and the access contact has reached the coordinator. The note raises no new request, so a duplicate referral is not warranted, though the issue's outcome remains unknown.",
+        "evidence": [
+          {
+            "record_id": "H036-N04",
+            "excerpt": "the access contact has reached her about it"
+          },
+          {
+            "record_id": "H036-E02",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact has reached her about the patient cost question, so contact is made but the outcome is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H036-N04\",\"excerpt\":\"She said the access contact has reached her about it.\"},{\"record_id\":\"H036-E02\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Walsh's patient cost question.\"}]},{\"summary\":\"The rep called the coordinator to check on the status of the cost question.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N04\",\"excerpt\":\"Called Dr. Walsh's coordinator to check in on the patient cost question.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support for the cost question is already underway: the introduction was submitted and the access contact has reached the coordinator. The note raises no new request, so a duplicate referral is not warranted, though the issue's outcome remains unknown.\",\"evidence\":[{\"record_id\":\"H036-N04\",\"excerpt\":\"the access contact has reached her about it\"},{\"record_id\":\"H036-E02\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N04",
+    "H036-N01",
+    "H036-N02",
+    "H036-N03",
+    "H036-E01",
+    "H036-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5619,
+    "output_tokens": 647,
+    "reported_cost_usd": 0.0359524,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.99,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.987
+}

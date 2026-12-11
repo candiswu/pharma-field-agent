@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitaker asked which side effects patients starting adjuvant Kisqali should be told to expect, so his team can cover that talk early.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He asked which side effects patients starting adjuvant Kisqali should be told to expect\"}]},{\"summary\":\"The rep pointed him to the PI's warnings and precautions and adverse reactions sections, including QT and liver monitoring, and left a copy of the PI.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"Walked him through where the warnings and precautions and adverse reactions sections are in the PI, including the QT and liver monitoring warnings.\"},{\"record_id\":\"H018-N01\",\"excerpt\":\"Left a copy of the PI with him.\"}]},{\"summary\":\"Dr. Whitaker flagged the pages and said he would review them with his staff himself.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He flagged the pages and said he'd go through them with his staff.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The general side-effect question was answered on-label by pointing to the PI, and a copy was left. No further material or follow-up was requested.\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"Left a copy of the PI with him.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5173,
+      "output_tokens": 584,
+      "reported_cost_usd": 0.0310723,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.360146667022491
+  }
+]

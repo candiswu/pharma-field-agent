@@ -1,0 +1,84 @@
+{
+  "run_id": "H030-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H030",
+  "decision_at": "2026-03-19T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep showed Dr. O'Neill the approved label monitoring calendar for ECG and liver tests during a brief hello between patients.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "Showed him the approved monitoring calendar for the ECG and liver tests in the label."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that Dr. O'Neill did not need anything during this interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "He didn't need anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a brief label-based discussion and no request, question or logistics issue. The earlier benefits check is not mentioned here and is covered by the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H030-N03",
+            "excerpt": "He didn't need anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep showed Dr. O'Neill the approved label monitoring calendar for ECG and liver tests during a brief hello between patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"Showed him the approved monitoring calendar for the ECG and liver tests in the label.\"}]},{\"summary\":\"The rep recorded that Dr. O'Neill did not need anything during this interaction.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"He didn't need anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a brief label-based discussion and no request, question or logistics issue. The earlier benefits check is not mentioned here and is covered by the pre-call brief.\",\"evidence\":[{\"record_id\":\"H030-N03\",\"excerpt\":\"He didn't need anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N03",
+    "H030-N01",
+    "H030-N02",
+    "H030-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5049,
+    "output_tokens": 406,
+    "reported_cost_usd": 0.0291319,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.54,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.421
+}

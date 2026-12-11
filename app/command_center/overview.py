@@ -30,7 +30,7 @@ role = current_role()
 page_setup(
     "Overview",
     f"Signed in as {ROLES[role]}. Start with the page for your decision.",
-    section="PFNA Command Center",
+    section="PFNA Field Insights Hub",
 )
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period

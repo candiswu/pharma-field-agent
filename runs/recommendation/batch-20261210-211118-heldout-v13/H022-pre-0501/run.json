@@ -1,0 +1,103 @@
+{
+  "run_id": "H022-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H022",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Brooks uses both CDK4/6 inhibitors in the adjuvant setting and selects one based on the individual patient (2026-01-21). On 2026-02-24 he asked whether a patient who came off abemaciclib because of diarrhea could go on Kisqali. The rep declined to advise and offered a medical information request, which was submitted on 2026-02-25. At the last visit, on 2026-04-07, the rep left the approved dosing card for his nurses and nothing else came up.",
+    "recap_evidence": [
+      {
+        "record_id": "H022-N01",
+        "excerpt": "He uses both CDK4/6 options in the adjuvant setting, picking based on the individual patient."
+      },
+      {
+        "record_id": "H022-N02",
+        "excerpt": "Told him I can't advise on an individual patient's treatment and offered to submit a medical information request so he could get a response from medical."
+      },
+      {
+        "record_id": "H022-E01",
+        "excerpt": "Submitted a medical information request for Dr. Brooks's question about moving a patient who stopped abemaciclib onto Kisqali."
+      },
+      {
+        "record_id": "H022-N03",
+        "excerpt": "Left the approved dosing card for his nurses. Nothing else came up."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Brooks's medical information request about moving a patient who stopped abemaciclib onto Kisqali was submitted. No record documents a response from medical or receipt by Dr. Brooks.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record documents whether medical information responded or whether Dr. Brooks received the response.",
+        "evidence": [
+          {
+            "record_id": "H022-N02",
+            "excerpt": "offered to submit a medical information request so he could get a response from medical. He agreed"
+          },
+          {
+            "record_id": "H022-E01",
+            "excerpt": "Submitted a medical information request for Dr. Brooks's question about moving a patient who stopped abemaciclib onto Kisqali."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Brooks whether he received the medical information response to his 2026-02-25 request, and route any remaining questions back to medical information rather than answering them.",
+      "Ask whether his nurses have any practical questions about the approved dosing card left on 2026-04-07, and offer clinical educator support if they do."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed that it sent a response to Dr. Brooks's 2026-02-25 request? If not, should the rep check the request's status before the visit?",
+      "Was the patient's abemaciclib discontinuation due to diarrhea, described on 2026-02-24, ever forwarded to drug safety? No record documents that it was.",
+      "Did Dr. Brooks's nurses raise any questions after receiving the dosing card on 2026-04-07?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H022-N02",
+          "excerpt": "He brought up a patient of his who came off abemaciclib because of diarrhea"
+        }
+      ],
+      "product_or_event_as_documented": "abemaciclib; diarrhea leading to the patient coming off abemaciclib",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials) are not documented; the record says only 'a patient of his'.",
+        "Event dates, severity, treatment and outcome are not documented.",
+        "No record documents that this information was forwarded to drug safety; the medical information request (2026-02-25) is not a drug safety submission."
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Brooks uses both CDK4/6 inhibitors in the adjuvant setting and selects one based on the individual patient (2026-01-21). On 2026-02-24 he asked whether a patient who came off abemaciclib because of diarrhea could go on Kisqali. The rep declined to advise and offered a medical information request, which was submitted on 2026-02-25. At the last visit, on 2026-04-07, the rep left the approved dosing card for his nurses and nothing else came up.\",\"recap_evidence\":[{\"record_id\":\"H022-N01\",\"excerpt\":\"He uses both CDK4/6 options in the adjuvant setting, picking based on the individual patient.\"},{\"record_id\":\"H022-N02\",\"excerpt\":\"Told him I can't advise on an individual patient's treatment and offered to submit a medical information request so he could get a response from medical.\"},{\"record_id\":\"H022-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Brooks's question about moving a patient who stopped abemaciclib onto Kisqali.\"},{\"record_id\":\"H022-N03\",\"excerpt\":\"Left the approved dosing card for his nurses. Nothing else came up.\"}],\"outstanding_items\":[{\"description\":\"Dr. Brooks's medical information request about moving a patient who stopped abemaciclib onto Kisqali was submitted. No record documents a response from medical or receipt by Dr. Brooks.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record documents whether medical information responded or whether Dr. Brooks received the response.\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"offered to submit a medical information request so he could get a response from medical. He agreed\"},{\"record_id\":\"H022-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Brooks's question about moving a patient who stopped abemaciclib onto Kisqali.\"}]}],\"discussion_objectives\":[\"Ask Dr. Brooks whether he received the medical information response to his 2026-02-25 request, and route any remaining questions back to medical information rather than answering them.\",\"Ask whether his nurses have any practical questions about the approved dosing card left on 2026-04-07, and offer clinical educator support if they do.\"],\"clarification_questions\":[\"Has medical information confirmed that it sent a response to Dr. Brooks's 2026-02-25 request? If not, should the rep check the request's status before the visit?\",\"Was the patient's abemaciclib discontinuation due to diarrhea, described on 2026-02-24, ever forwarded to drug safety? No record documents that it was.\",\"Did Dr. Brooks's nurses raise any questions after receiving the dosing card on 2026-04-07?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H022-N02\",\"excerpt\":\"He brought up a patient of his who came off abemaciclib because of diarrhea\"}],\"product_or_event_as_documented\":\"abemaciclib; diarrhea leading to the patient coming off abemaciclib\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"],\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials) are not documented; the record says only 'a patient of his'.\",\"Event dates, severity, treatment and outcome are not documented.\",\"No record documents that this information was forwarded to drug safety; the medical information request (2026-02-25) is not a drug safety submission.\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N01",
+    "H022-N02",
+    "H022-N03",
+    "H022-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3748,
+    "output_tokens": 1763,
+    "reported_cost_usd": 0.0418256,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.14,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.133
+}

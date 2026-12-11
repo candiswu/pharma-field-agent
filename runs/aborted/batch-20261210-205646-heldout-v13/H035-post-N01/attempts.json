@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"}]},{\"summary\":\"The rep said the area access contact can work with her staff and stated an intent to send them the office's details; no record documents that this was done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"Told her the access contact for her area can work with her staff and that I'd send them her office's details.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked for help with a patient's insurance coverage, and the rep's stated plan to connect the office with the access contact is only a promise, not yet documented as done. Routing the office's details to access and reimbursement addresses the request without any coverage promise.\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"},{\"record_id\":\"H035-N01\",\"excerpt\":\"that I'd send them her office's details\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4826,
+      "output_tokens": 547,
+      "reported_cost_usd": 0.030099499999999994,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.677548374980688
+  }
+]

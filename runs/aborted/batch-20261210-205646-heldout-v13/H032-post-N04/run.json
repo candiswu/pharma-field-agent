@@ -1,0 +1,88 @@
+{
+  "run_id": "H032-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "decision_at": "2026-05-12T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Kim asked for a few approved patient brochures about starting adjuvant Kisqali.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H032-N04",
+            "excerpt": "He asked for a few approved patient brochures about starting adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the brochures by; no record documents that they have been delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H032-N04",
+            "excerpt": "Told him I would bring them by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Kim",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Kim asked for approved patient brochures about starting adjuvant Kisqali, and the rep committed to bringing them by. No record shows the brochures were delivered.",
+        "evidence": [
+          {
+            "record_id": "H032-N04",
+            "excerpt": "He asked for a few approved patient brochures about starting adjuvant Kisqali."
+          },
+          {
+            "record_id": "H032-N04",
+            "excerpt": "Told him I would bring them by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kim asked for a few approved patient brochures about starting adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"He asked for a few approved patient brochures about starting adjuvant Kisqali.\"}]},{\"summary\":\"The rep said they would bring the brochures by; no record documents that they have been delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"Told him I would bring them by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Kim\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Kim asked for approved patient brochures about starting adjuvant Kisqali, and the rep committed to bringing them by. No record shows the brochures were delivered.\",\"evidence\":[{\"record_id\":\"H032-N04\",\"excerpt\":\"He asked for a few approved patient brochures about starting adjuvant Kisqali.\"},{\"record_id\":\"H032-N04\",\"excerpt\":\"Told him I would bring them by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H032-N04",
+    "H032-N01",
+    "H032-N02",
+    "H032-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5036,
+    "output_tokens": 478,
+    "reported_cost_usd": 0.0304028,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.869,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.864
+}

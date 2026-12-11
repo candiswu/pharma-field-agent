@@ -1,0 +1,93 @@
+{
+  "run_id": "H034-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-02-26T20:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "A nurse in Dr. Ortiz's office asked how the 21-days-on, 7-days-off schedule is usually explained to patients, a general dosing-education question with no patient event described.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep answered the nurse's question during the call by pointing her to the dosing section of the PI.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the office to confirm a visit time, a routine logistics contact.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Called Dr. Ortiz's office to confirm a visit time."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's dosing-schedule question was addressed in the call by referring her to the PI dosing section, and the visit-time call is routine logistics. The prior OS medical information request (submitted 2026-01-23) is not raised in this note and is left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"A nurse in Dr. Ortiz's office asked how the 21-days-on, 7-days-off schedule is usually explained to patients, a general dosing-education question with no patient event described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients.\"}]},{\"summary\":\"The rep answered the nurse's question during the call by pointing her to the dosing section of the PI.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]},{\"summary\":\"The rep called the office to confirm a visit time, a routine logistics contact.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Called Dr. Ortiz's office to confirm a visit time.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The nurse's dosing-schedule question was addressed in the call by referring her to the PI dosing section, and the visit-time call is routine logistics. The prior OS medical information request (submitted 2026-01-23) is not raised in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N02",
+    "H034-N01",
+    "H034-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5016,
+    "output_tokens": 1013,
+    "reported_cost_usd": 0.0409515,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.431,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.424
+}

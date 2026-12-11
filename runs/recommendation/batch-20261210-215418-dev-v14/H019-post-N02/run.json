@@ -1,0 +1,87 @@
+{
+  "run_id": "H019-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-02-11T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact reached her and that they have started on the prior authorization documentation together, so the assistance requested in H019-N01 is underway; the outcome is unknown.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          },
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ruiz's office"
+          }
+        ]
+      },
+      {
+        "summary": "The rep called Dr. Ruiz's coordinator to check on the prior authorization.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "Called Dr. Ruiz's coordinator to check in on the prior authorization."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway: the access contact made contact and is working on the documentation with the coordinator, and the note raises no new request. This does not mean the prior authorization is resolved.",
+        "evidence": [
+          {
+            "record_id": "H019-N02",
+            "excerpt": "the two of them have started on the prior authorization documentation together"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact reached her and that they have started on the prior authorization documentation together, so the assistance requested in H019-N01 is underway; the outcome is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"},{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"}]},{\"summary\":\"The rep called Dr. Ruiz's coordinator to check on the prior authorization.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"Called Dr. Ruiz's coordinator to check in on the prior authorization.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support is already underway: the access contact made contact and is working on the documentation with the coordinator, and the note raises no new request. This does not mean the prior authorization is resolved.\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"the two of them have started on the prior authorization documentation together\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N02",
+    "H019-N01",
+    "H019-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5261,
+    "output_tokens": 577,
+    "reported_cost_usd": 0.0322628,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.264,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.259
+}

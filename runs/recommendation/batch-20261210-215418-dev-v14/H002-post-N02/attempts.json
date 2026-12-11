@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep visited the front desk and met with the office manager, following Dr. Hartley's earlier request that care-team time be arranged through the office manager.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Stopped by the front desk and met with the office manager.\"},{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]},{\"summary\":\"Time with the care team is booked for March 12.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"}]},{\"summary\":\"The office manager expects about eight care-team members to attend.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"she expects roughly eight of them to attend\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"care team\",\"handled_by\":\"rep\",\"timing\":\"March 12\",\"rationale\":\"The care-team meeting is booked for March 12 with about eight expected attendees, so the rep should prepare for it. Neither record asks for specific materials or topics.\",\"evidence\":[{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12; she expects roughly eight of them to attend.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5114,
+      "output_tokens": 809,
+      "reported_cost_usd": 0.0356421,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.771387749991845
+  }
+]

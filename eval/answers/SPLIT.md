@@ -75,3 +75,6 @@ Held-out answers are written and frozen (new tag) before the recommendation agen
   line by line). Review sheet: `REVIEW_DRAFTS_PILOT_V6.md`.
 - Data: `data/pilot/approved_v4` (184 notes, 46 HCPs). Any later change to a held-out answer goes in CHANGELOG.md
   with the reason, and held-out results from before the change are reported as such.
+- 2026-12-10: the first held-out run on approved_v4 (`batch-20261210-205646-heldout-v13`) stopped after 26 of 105
+  cases because the computer's disk was full (OSError 28). Its outputs were not inspected or scored; the folder was
+  moved to `runs/aborted/` and the full held-out set was rerun once from scratch.

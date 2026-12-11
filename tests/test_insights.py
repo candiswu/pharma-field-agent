@@ -403,7 +403,7 @@ def test_default_insights_run_agrees_with_field_leadership_regions():
 
     run = load_run(latest_run(cc_data.INSIGHTS_RUNS))
     m = run["manifest"]
-    assert m["territories_source"].startswith("ctx_v1")
+    assert m["territories_source"].startswith(cc_data.CONTEXT_SET.name)
     terr = cc_data.territory_of(datetime.fromisoformat(m["as_of"]))
     for t in run["themes"]:
         assert t["territory"] == terr.get(t["hcp_id"] or "", terr.get(t["site_id"])), t["note_id"]

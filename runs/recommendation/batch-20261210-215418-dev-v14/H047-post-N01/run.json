@@ -1,0 +1,81 @@
+{
+  "run_id": "H047-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "decision_at": "2026-01-15T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep presented NATALEE results to Dr. Pryor by video using the approved visual aid.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N01",
+            "excerpt": "Went through the NATALEE results with the approved visual aid on screen."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Pryor said he would consider Kisqali for appropriate high-risk patients; no question, request or logistics need was recorded.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H047-N01",
+            "excerpt": "He said he would consider Kisqali for appropriate high-risk patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question, access issue or follow-up commitment that calls for an action.",
+        "evidence": [
+          {
+            "record_id": "H047-N01",
+            "excerpt": "He said he would consider Kisqali for appropriate high-risk patients."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep presented NATALEE results to Dr. Pryor by video using the approved visual aid.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N01\",\"excerpt\":\"Went through the NATALEE results with the approved visual aid on screen.\"}]},{\"summary\":\"Dr. Pryor said he would consider Kisqali for appropriate high-risk patients; no question, request or logistics need was recorded.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H047-N01\",\"excerpt\":\"He said he would consider Kisqali for appropriate high-risk patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request, question, access issue or follow-up commitment that calls for an action.\",\"evidence\":[{\"record_id\":\"H047-N01\",\"excerpt\":\"He said he would consider Kisqali for appropriate high-risk patients.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H047-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5005,
+    "output_tokens": 407,
+    "reported_cost_usd": 0.026805799999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.594,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.591
+}

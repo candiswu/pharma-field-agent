@@ -1,0 +1,76 @@
+{
+  "run_id": "H011-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-03-12T17:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: plan_follow_up",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v2)",
+        "evidence": [
+          {
+            "record_id": "H011-N02",
+            "excerpt": "Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N02",
+          "excerpt": "Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: plan_follow_up\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H011-N02\", \"excerpt\": \"Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week.\"}]}], \"proposed_actions\": [{\"action_type\": \"plan_follow_up\", \"handled_by\": \"rep\", \"rationale\": \"keyword rule (baseline-rules-v2)\", \"evidence\": [{\"record_id\": \"H011-N02\", \"excerpt\": \"Lindqvist's nurses (didn't catch her name) asking to push my next visit to the following week.\"}]}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H011-N02\", \"excerpt\": \"Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N02",
+    "H011-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0005
+}

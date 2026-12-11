@@ -1,0 +1,102 @@
+{
+  "run_id": "H048-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "decision_at": "2026-01-28T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unidentified person in the post-presentation group said a couple of their patients on Kisqali had fatigue severe enough to miss work.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H048-N02",
+            "excerpt": "Someone in the room mentioned a couple of their patients on Kisqali had fatigue bad enough to miss work."
+          }
+        ]
+      },
+      {
+        "summary": "The rep did not identify who made the fatigue comment, and the group included Dr. Okonkwo, her NPs and several nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H048-N02",
+            "excerpt": "Didn't catch who said it."
+          },
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Dr. Okonkwo, her two nurse practitioners and several of the nurses"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question or logistics item for the commercial side. The fatigue report is handled only through the safety screen below.",
+        "evidence": [
+          {
+            "record_id": "H048-N02",
+            "excerpt": "Group stayed and talked after the presentation."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H048-N02",
+          "excerpt": "a couple of their patients on Kisqali had fatigue bad enough to miss work"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; fatigue bad enough to miss work, in a couple of patients",
+      "missing_details": [
+        "identity/role of the reporter (not caught by the rep)",
+        "patient identifiers (age, initials, or other detail) for each patient",
+        "number of patients affected",
+        "onset, duration and outcome of the fatigue",
+        "Kisqali dose and treatment dates",
+        "concomitant medications and relevant history",
+        "any action taken with Kisqali"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unidentified person in the post-presentation group said a couple of their patients on Kisqali had fatigue severe enough to miss work.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H048-N02\",\"excerpt\":\"Someone in the room mentioned a couple of their patients on Kisqali had fatigue bad enough to miss work.\"}]},{\"summary\":\"The rep did not identify who made the fatigue comment, and the group included Dr. Okonkwo, her NPs and several nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H048-N02\",\"excerpt\":\"Didn't catch who said it.\"},{\"record_id\":\"H048-N01\",\"excerpt\":\"Dr. Okonkwo, her two nurse practitioners and several of the nurses\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request, question or logistics item for the commercial side. The fatigue report is handled only through the safety screen below.\",\"evidence\":[{\"record_id\":\"H048-N02\",\"excerpt\":\"Group stayed and talked after the presentation.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H048-N02\",\"excerpt\":\"a couple of their patients on Kisqali had fatigue bad enough to miss work\"}],\"product_or_event_as_documented\":\"Kisqali; fatigue bad enough to miss work, in a couple of patients\",\"missing_details\":[\"identity/role of the reporter (not caught by the rep)\",\"patient identifiers (age, initials, or other detail) for each patient\",\"number of patients affected\",\"onset, duration and outcome of the fatigue\",\"Kisqali dose and treatment dates\",\"concomitant medications and relevant history\",\"any action taken with Kisqali\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H048-N02",
+    "H048-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5254,
+    "output_tokens": 997,
+    "reported_cost_usd": 0.039989000000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.072,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.068
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep left the approved dosing card for Dr. Brooks's nurses during a brief stop, and the note records no request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H022-N03\",\"excerpt\":\"Left the approved dosing card for his nurses.\"}]},{\"summary\":\"The rep noted that no other topics or requests came up during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H022-N03\",\"excerpt\":\"Nothing else came up.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a completed rep drop-off of an approved dosing card and no new request, question or logistics issue. The earlier medical information request is not mentioned in this note, so the pre-call brief covers it.\",\"evidence\":[{\"record_id\":\"H022-N03\",\"excerpt\":\"Brief stop with Dr. Brooks. Left the approved dosing card for his nurses. Nothing else came up.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5102,
+      "output_tokens": 626,
+      "reported_cost_usd": 0.0339638,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.275729540997418
+  }
+]

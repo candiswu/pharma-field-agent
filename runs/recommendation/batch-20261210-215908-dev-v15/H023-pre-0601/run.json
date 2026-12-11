@@ -1,0 +1,74 @@
+{
+  "run_id": "H023-pre-0601",
+  "mode": "pre_call",
+  "hcp_id": "H023",
+  "decision_at": "2026-06-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Chen's January question on node-negative patients in NATALEE was submitted to medical information on 2026-01-19, and by 2026-03-12 she had received the written response with no follow-up questions. In February a nurse asked how practices explain the 21-days-on, 7-days-off schedule, and the rep pointed her to the PI dosing section. At the most recent visit (2026-04-30) the rep showed the approved adjuvant Kisqali patient brochure, and Dr. Chen said she didn't need anything. No open requests are documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H023-E01",
+        "excerpt": "Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE."
+      },
+      {
+        "record_id": "H023-N03",
+        "excerpt": "She has received the written response from the medical team on her NATALEE question and had no follow-up questions."
+      },
+      {
+        "record_id": "H023-N02",
+        "excerpt": "one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule. Pointed her to the dosing section of the PI."
+      },
+      {
+        "record_id": "H023-N04",
+        "excerpt": "Showed her the approved patient brochure on starting adjuvant Kisqali. She didn't need anything."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Chen whether she or her staff have any new questions or resource requests, noting that the NATALEE medical information request was closed with no follow-up questions.",
+      "Confirm visit logistics with the office, including who from the care team will be present."
+    ],
+    "clarification_questions": [
+      "Has Dr. Chen or her office contacted you since 2026-04-30 with any request or question that is not in these records?",
+      "Has the nurse who asked about the 21-days-on, 7-days-off schedule asked for anything beyond the PI dosing section? If she has, practical oral-therapy education could go to a clinical educator (A12)."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Chen's January question on node-negative patients in NATALEE was submitted to medical information on 2026-01-19, and by 2026-03-12 she had received the written response with no follow-up questions. In February a nurse asked how practices explain the 21-days-on, 7-days-off schedule, and the rep pointed her to the PI dosing section. At the most recent visit (2026-04-30) the rep showed the approved adjuvant Kisqali patient brochure, and Dr. Chen said she didn't need anything. No open requests are documented.\",\"recap_evidence\":[{\"record_id\":\"H023-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Chen's question about node-negative patients in NATALEE.\"},{\"record_id\":\"H023-N03\",\"excerpt\":\"She has received the written response from the medical team on her NATALEE question and had no follow-up questions.\"},{\"record_id\":\"H023-N02\",\"excerpt\":\"one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule. Pointed her to the dosing section of the PI.\"},{\"record_id\":\"H023-N04\",\"excerpt\":\"Showed her the approved patient brochure on starting adjuvant Kisqali. She didn't need anything.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Chen whether she or her staff have any new questions or resource requests, noting that the NATALEE medical information request was closed with no follow-up questions.\",\"Confirm visit logistics with the office, including who from the care team will be present.\"],\"clarification_questions\":[\"Has Dr. Chen or her office contacted you since 2026-04-30 with any request or question that is not in these records?\",\"Has the nurse who asked about the 21-days-on, 7-days-off schedule asked for anything beyond the PI dosing section? If she has, practical oral-therapy education could go to a clinical educator (A12).\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N01",
+    "H023-N02",
+    "H023-N03",
+    "H023-N04",
+    "H023-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3981,
+    "output_tokens": 973,
+    "reported_cost_usd": 0.026185,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.232,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.226
+}

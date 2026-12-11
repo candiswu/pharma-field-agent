@@ -1,0 +1,98 @@
+{
+  "run_id": "H012-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H012",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 3 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H012-N03",
+        "excerpt": "Navigator returned my call."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H012-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H012-N01",
+            "excerpt": "Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient."
+          },
+          {
+            "record_id": "H012-E02",
+            "excerpt": "Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route."
+          },
+          {
+            "record_id": "H012-E01",
+            "excerpt": "Submitted introduction to the access contact for the coordinator's prior authorization paperwork question."
+          }
+        ]
+      },
+      {
+        "description": "request access support raised in H012-N03",
+        "known_status": null,
+        "uncertainty": "no follow-up record states a status",
+        "evidence": [
+          {
+            "record_id": "H012-N03",
+            "excerpt": "She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H012-N01",
+          "excerpt": "Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr."
+        },
+        {
+          "record_id": "H012-N01",
+          "excerpt": "Feld paused treatment."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 3 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H012-N03\", \"excerpt\": \"Navigator returned my call.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H012-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Coordinator at Bayview called looking for help with prior authorization paperwork for a new adjuvant patient.\"}, {\"record_id\": \"H012-E02\", \"excerpt\": \"Forwarded the coordinator's comments from today's call about the other patient (high liver tests, treatment paused) to the designated safety review route.\"}, {\"record_id\": \"H012-E01\", \"excerpt\": \"Submitted introduction to the access contact for the coordinator's prior authorization paperwork question.\"}]}, {\"description\": \"request access support raised in H012-N03\", \"known_status\": null, \"uncertainty\": \"no follow-up record states a status\", \"evidence\": [{\"record_id\": \"H012-N03\", \"excerpt\": \"She said the paperwork question from January got sorted out once the office spoke with the access contact, and that nothing else is needed for now.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H012-N01\", \"excerpt\": \"Feld's patients on adjuvant Kisqali had liver tests come back high last week and Dr.\"}, {\"record_id\": \"H012-N01\", \"excerpt\": \"Feld paused treatment.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H012-N01",
+    "H012-N02",
+    "H012-N03",
+    "H012-E02",
+    "H012-E01",
+    "H012-E03"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0008
+}

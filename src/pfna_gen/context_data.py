@@ -55,6 +55,15 @@ COLUMNS = {
 TS = "%Y-%m-%dT%H:%M"
 
 
+PLAN_ONLY_ID = re.compile(
+    r"^T\d+-X\d+$"
+)  # plan-only target doctors (ctx_v2): on the plan, no notes
+
+
+def is_plan_only(hcp_id: str | None) -> bool:
+    return bool(hcp_id and PLAN_ONLY_ID.match(hcp_id))
+
+
 def _ts(d: datetime) -> str:
     return d.strftime(TS)
 
@@ -143,7 +152,9 @@ def _largest_remainder(total: int, weights: dict[str, float]) -> dict[str, int]:
     return out
 
 
-def build_territory(rules: Rules, notes: list[NoteRow], hcp_sites: dict[str, str]) -> dict:
+def build_territory(
+    rules: Rules, notes: list[NoteRow], hcp_sites: dict[str, str], set_name: str | None = None
+) -> dict:
     tr = rules.territory
     seed = tr["seed"]
     dist = tr["district"]
@@ -174,6 +185,13 @@ def build_territory(rules: Rules, notes: list[NoteRow], hcp_sites: dict[str, str
                           "territory_id": terr_by_rep[rep]["territory_id"],
                           "published_at": pub, "available_at": pub})  # fmt: skip
 
+    po = tr.get("plan_only_targets") or {}
+    if set_name in po.get("applies_to_sets", []):
+        for tid, n in sorted(po["per_territory"].items()):
+            for i in range(1, n + 1):
+                alignment.append({"hcp_id": f"{tid}-X{i:02d}", "site_id": f"{tid}-XS{i:02d}",
+                                  "territory_id": tid, "published_at": pub,
+                                  "available_at": pub})  # fmt: skip
     pf = tr["plan_frequency"]
     call_plan, forecast, goals = [], [], []
     prev: dict[str, int] = {}
@@ -182,7 +200,9 @@ def build_territory(rules: Rules, notes: list[NoteRow], hcp_sites: dict[str, str
         cpub = cyc["published_at"]
         for a in alignment:
             rng = _rng(seed, "plan", cyc["cycle"], a["hcp_id"])
-            if a["hcp_id"] in prev and rng.random() >= pf["q2_change_probability"]:
+            if is_plan_only(a["hcp_id"]):
+                freq = po["planned_calls_per_month"]
+            elif a["hcp_id"] in prev and rng.random() >= pf["q2_change_probability"]:
                 freq = prev[a["hcp_id"]]
             elif a["hcp_id"] in prev:
                 freq = [v for v in pf["values"] if v != prev[a["hcp_id"]]][0]
@@ -367,6 +387,22 @@ def build_calls(rules: Rules, notes: list[NoteRow], call_plan: list[dict]) -> tu
         hcp, site, rep = p["hcp_id"], p["site_id"], p["rep_id"]
         k = key(hcp, site)
         cal.setdefault(k, _HcpCalendar())
+        if hcp not in first_note:  # plan-only target (ctx_v2): an occasional call with no note
+            y0, m0 = map(int, p["month_start"].split("-"))
+            for mi in range(m0, int(p["month_end"].split("-")[1]) + 1):
+                month = f"{y0}-{mi:02d}"
+                rng = _rng(seed, "plan_only", hcp, month)
+                if rng.random() >= cr.get("plan_only_call_probability_per_month", 0):
+                    continue
+                ch = rng.choices(list(mix), weights=list(mix.values()))[0]
+                cands = [
+                    d
+                    for d in _month_days(month)
+                    if p_start <= d <= p_end and _business_day(d, holidays)
+                ]
+                if cands:
+                    add_noteless(rep, hcp, site, rng.choice(cands), ch, rng, "plan")
+            continue
         y0, m0 = map(int, p["month_start"].split("-"))
         y1, m1 = map(int, p["month_end"].split("-"))
         for mi in range(m0, m1 + 1):
@@ -565,7 +601,11 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
         d = _dt(c["occurred_at"]).date()
         if (c["hcp_id"], d) in noted_days:
             errs.append(f"{c['call_id']}: note-less call on a noted day")
-        if c["origin"] == "plan" and d <= first.get(c["hcp_id"], date.max):
+        if (
+            c["origin"] == "plan"
+            and not is_plan_only(c["hcp_id"])
+            and d <= first.get(c["hcp_id"], date.max)
+        ):
             errs.append(f"{c['call_id']}: note-less call before the HCP's first note")
 
     # territory
@@ -575,11 +615,14 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
     if len(al) != len(set(al)):
         errs.append("alignment: an HCP is in more than one territory")
     hcps = {n.hcp_id for n in notes if n.hcp_id}
-    if set(al) != hcps:
-        errs.append(f"alignment: HCPs differ from notes ({sorted(hcps ^ set(al))})")
+    plan_only = {
+        a["hcp_id"] for a in data["alignment"] if is_plan_only(a["hcp_id"])
+    }  # ctx_v2 targets, no notes
+    if set(al) - plan_only != hcps:
+        errs.append(f"alignment: HCPs differ from notes ({sorted(hcps ^ (set(al) - plan_only))})")
     for cyc in tr["plan_cycles"]:
         on = {p["hcp_id"] for p in data["call_plan"] if p["cycle"] == cyc["cycle"]}
-        if on != hcps:
+        if on - plan_only != hcps:
             errs.append(f"call_plan {cyc['cycle']}: not every noted HCP is on plan (A#T5)")
         first_month = datetime.combine(_d(cyc["months"][0] + "-01"), time())
         if _dt(cyc["published_at"]) > first_month:
@@ -660,7 +703,10 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
 
 # --- build --------------------------------------------------------------------------------------------
 def generate(
-    root: Path, seed_override: int | None = None, note_sets: list[str] | None = None
+    root: Path,
+    seed_override: int | None = None,
+    note_sets: list[str] | None = None,
+    set_name: str | None = None,
 ) -> tuple[Rules, list[NoteRow], dict]:
     """`note_sets` overrides the rules' list (e.g. ctx_v2 from approved_v4; ctx_v1 keeps the rules' list)."""
     rules = load_rules(root)
@@ -669,10 +715,14 @@ def generate(
     if seed_override is not None:
         for part in (rules.calls, rules.territory, rules.formulary):
             part["seed"] = seed_override
+    by_set = rules.territory.get("district_forecast_by_set", {})
+    # a set built on a larger brand panel gets its own forecast (ctx_v2; A#T7)
+    if set_name in by_set:
+        rules.territory["district_forecast"] = by_set[set_name]
     note_sets = rules.calls["note_sets"]
     notes = load_notes(root, note_sets)
     hcp_sites = load_hcp_sites(root, note_sets)
-    terr = build_territory(rules, notes, hcp_sites)
+    terr = build_territory(rules, notes, hcp_sites, set_name)
     calls, call_anchors = build_calls(rules, notes, terr["call_plan"])
     form = build_formulary(rules, notes, terr["alignment"], terr["territories"])
     anchors = call_anchors + form.pop("access_anchors")
@@ -682,7 +732,7 @@ def generate(
 
 def to_csv(rows: list[dict], cols: list[str]) -> str:
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
     w.writeheader()
     for r in rows:
         w.writerow(r)
@@ -699,7 +749,7 @@ def render(rules: Rules, notes: list[NoteRow], data: dict, set_name: str,
 def build(
     root: Path, out_dir: Path, set_name: str, note_sets: list[str] | None = None
 ) -> list[str]:
-    rules, notes, data = generate(root, note_sets=note_sets)
+    rules, notes, data = generate(root, note_sets=note_sets, set_name=set_name)
     errs = validate(rules, notes, data)
     if errs:
         return errs
@@ -709,13 +759,17 @@ def build(
     return []
 
 
-def _brand_attainment(root: Path | None, data: dict) -> list[str]:
-    """Goal vs synthetic brand_v3 NBRx by territory and month (information only)."""
+# the brand set each context set is used with (default brand_v3)
+BRAND_FOR_SET = {"ctx_v2": "brand_v4"}
+
+
+def _brand_attainment(root: Path | None, data: dict, brand: str = "brand_v3") -> list[str]:
+    """Goal vs the synthetic brand set's NBRx by territory and month (information only)."""
     if root is None:
         return []
-    p = root / "data/pilot/brand/brand_v3/brand_metrics.csv"
+    p = root / f"data/pilot/brand/{brand}/brand_metrics.csv"
     if not p.exists():
-        return ["- brand_v3 not found; attainment not computed."]
+        return [f"- {brand} not found; attainment not computed."]
     terr = {a["hcp_id"]: a["territory_id"] for a in data["alignment"]}
     actual: dict[tuple[str, str], int] = {}
     with p.open(newline="", encoding="utf-8") as f:
@@ -732,7 +786,10 @@ def _brand_attainment(root: Path | None, data: dict) -> list[str]:
         for g in sorted(
             (g for g in data["goals"] if g["territory_id"] == tid), key=lambda g: g["month"]
         ):
-            cells.append(f"{actual.get((tid, g['month']), 0)} / {g['goal']}")
+            a = actual.get((tid, g["month"]), 0)
+            # ints print as before (ctx_v1 unchanged)
+            a = round(a, 1) if isinstance(a, float) else a
+            cells.append(f"{a} / {g['goal']}")
         lines.append(f"| {tid} | " + " | ".join(cells) + " |")
     return lines
 
@@ -766,9 +823,9 @@ def manifest(rules: Rules, notes: list[NoteRow], data: dict, set_name: str,
         "- Checks: every note has exactly one call; no row available before its event; goals sum to"
         " the forecast; payer shares sum to 1; PA share in band; all access notes in PA-heavy regions.",
         "",
-        "## Goal vs synthetic brand_v3 NBRx (actual / goal), information only",
+        f"## Goal vs synthetic {BRAND_FOR_SET.get(set_name, 'brand_v3')} NBRx (actual / goal), information only",
         "",
-        *_brand_attainment(root, data),
+        *_brand_attainment(root, data, BRAND_FOR_SET.get(set_name, "brand_v3")),
         "",
     ]
     return "\n".join(lines)

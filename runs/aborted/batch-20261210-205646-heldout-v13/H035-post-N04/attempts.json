@@ -1,0 +1,34 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "Current note raises nothing; no action. Finding: rep observation, brief hello nothing new. Speaker rep since it's the rep's observation. Safety none.\n\n{\"findings\":[{\"summary\":\"The rep had a brief hello with Dr. Donovan and recorded nothing new; the earlier coverage question was not raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-N04\",\"excerpt\":\"Quick hello with Dr. Donovan at the clinic. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item. The earlier coverage item was not mentioned and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H035-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [
+      "invalid JSON: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "usage": {
+      "input_tokens": 5174,
+      "output_tokens": 368,
+      "reported_cost_usd": 0.029388,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.220406709006056
+  },
+  {
+    "attempt": 2,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief hello with Dr. Donovan and recorded nothing new; the earlier coverage question was not raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-N04\",\"excerpt\":\"Quick hello with Dr. Donovan at the clinic. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item. The earlier coverage item was not mentioned and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H035-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5639,
+      "output_tokens": 316,
+      "reported_cost_usd": 0.0321346,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.675495041999966
+  }
+]

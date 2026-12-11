@@ -1,0 +1,101 @@
+{
+  "run_id": "H033-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-03-16T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep met Dr. Stone and her new nurse practitioner and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid, following up on the earlier introduction request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Met with Dr. Stone and her new nurse practitioner at Hillcrest."
+          },
+          {
+            "record_id": "H033-N01",
+            "excerpt": "asked me to come back once he's started so she can introduce us"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Stone asked for an approved monitoring calendar for ECG and liver tests to use with patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring a few calendars by; this is a stated intent, not yet documented as delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Told her I would bring a few by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Stone",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Stone requested an approved ECG and liver-test monitoring calendar, and the rep committed to bringing some. No record shows they have been delivered.",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients"
+          },
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Told her I would bring a few by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep met Dr. Stone and her new nurse practitioner and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid, following up on the earlier introduction request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Met with Dr. Stone and her new nurse practitioner at Hillcrest.\"},{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]},{\"summary\":\"Dr. Stone asked for an approved monitoring calendar for ECG and liver tests to use with patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests\"}]},{\"summary\":\"The rep said they would bring a few calendars by; this is a stated intent, not yet documented as delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Stone\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Stone requested an approved ECG and liver-test monitoring calendar, and the rep committed to bringing some. No record shows they have been delivered.\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N03",
+    "H033-N01",
+    "H033-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4995,
+    "output_tokens": 885,
+    "reported_cost_usd": 0.038120100000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.528,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.472
+}

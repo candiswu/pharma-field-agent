@@ -1,0 +1,101 @@
+{
+  "run_id": "H040-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "decision_at": "2026-03-18T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Ashford oncology pharmacist reported that the dosing cards left in February are working.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "She said they're working."
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacist reported that a new patient's first fill is on hold pending the insurer's prior authorization and asked if someone could help the office with it.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to reach out, but no record documents a submitted request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "Told her I'd ask the access contact to reach out."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The pharmacist asked for help with a pending prior authorization that is holding a first fill. The rep's promise to ask the access contact is not yet documented as submitted.",
+        "evidence": [
+          {
+            "record_id": "H040-N03",
+            "excerpt": "she asked if someone could help the office with it"
+          },
+          {
+            "record_id": "H040-N03",
+            "excerpt": "Told her I'd ask the access contact to reach out."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Ashford oncology pharmacist reported that the dosing cards left in February are working.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H040-N03\",\"excerpt\":\"She said they're working.\"}]},{\"summary\":\"The pharmacist reported that a new patient's first fill is on hold pending the insurer's prior authorization and asked if someone could help the office with it.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H040-N03\",\"excerpt\":\"A new patient's first fill is on hold until the insurer finishes the prior authorization; she asked if someone could help the office with it.\"}]},{\"summary\":\"The rep said they would ask the access contact to reach out, but no record documents a submitted request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N03\",\"excerpt\":\"Told her I'd ask the access contact to reach out.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The pharmacist asked for help with a pending prior authorization that is holding a first fill. The rep's promise to ask the access contact is not yet documented as submitted.\",\"evidence\":[{\"record_id\":\"H040-N03\",\"excerpt\":\"she asked if someone could help the office with it\"},{\"record_id\":\"H040-N03\",\"excerpt\":\"Told her I'd ask the access contact to reach out.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N03",
+    "H040-N01",
+    "H040-N02",
+    "H040-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5630,
+    "output_tokens": 823,
+    "reported_cost_usd": 0.0395873,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.944,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.933
+}

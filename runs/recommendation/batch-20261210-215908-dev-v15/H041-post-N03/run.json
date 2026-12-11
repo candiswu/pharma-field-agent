@@ -1,0 +1,78 @@
+{
+  "run_id": "H041-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H041",
+  "decision_at": "2026-04-07T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lam reported that his NP received the written medical information response to her earlier question and shared it with the group, which updates the request submitted on 2026-01-22 to addressed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H041-N03",
+            "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+          },
+          {
+            "record_id": "H041-E01",
+            "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records that the medical information request was answered and the response was shared, and no new request or question was raised. This does not mean every topic is closed. It only means the note calls for no further step.",
+        "evidence": [
+          {
+            "record_id": "H041-N03",
+            "excerpt": "his NP received the written response from medical information"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lam reported that his NP received the written medical information response to her earlier question and shared it with the group, which updates the request submitted on 2026-01-22 to addressed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"},{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records that the medical information request was answered and the response was shared, and no new request or question was raised. This does not mean every topic is closed. It only means the note calls for no further step.\",\"evidence\":[{\"record_id\":\"H041-N03\",\"excerpt\":\"his NP received the written response from medical information\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N03",
+    "H041-N01",
+    "H041-N02",
+    "H041-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5489,
+    "output_tokens": 483,
+    "reported_cost_usd": 0.031618799999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.784,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.781
+}

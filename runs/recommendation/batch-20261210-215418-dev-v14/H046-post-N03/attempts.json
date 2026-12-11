@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ellison's physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told the PA that the access contact can call the office; the note does not record that a request was submitted or that contact was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The PA asked about help for a patient's out-of-pocket cost, which is an affordability need for the access and reimbursement team. The rep's statement that the access contact can call is not a documented submission, so no assistance is shown as underway.\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"asked what help exists for a patient worried about out-of-pocket cost\"},{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5319,
+      "output_tokens": 772,
+      "reported_cost_usd": 0.0366222,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.814578291989164
+  }
+]

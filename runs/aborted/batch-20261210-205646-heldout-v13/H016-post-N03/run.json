@@ -1,0 +1,94 @@
+{
+  "run_id": "H016-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-03-26T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Bell asked whether ribociclib works better than abemaciclib in the adjuvant setting, an unsolicited comparative question the rep correctly did not answer.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N03",
+            "excerpt": "he asked whether ribociclib works better than abemaciclib there"
+          },
+          {
+            "record_id": "H016-N03",
+            "excerpt": "Told him I can't compare the two."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request and confirmed its scope with Dr. Bell; the note documents agreement but not that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-N03",
+            "excerpt": "Offered to submit a medical information request so he could get a written response to his question."
+          },
+          {
+            "record_id": "H016-N03",
+            "excerpt": "I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": "Dr. Bell",
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Bell agreed to a written medical information response to his unsolicited ribociclib-versus-abemaciclib adjuvant question, and no record shows it was submitted. Route it to medical information verbatim as confirmed, without the rep adding any comparison.",
+        "evidence": [
+          {
+            "record_id": "H016-N03",
+            "excerpt": "He agreed, and I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell asked whether ribociclib works better than abemaciclib in the adjuvant setting, an unsolicited comparative question the rep correctly did not answer.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N03\",\"excerpt\":\"he asked whether ribociclib works better than abemaciclib there\"},{\"record_id\":\"H016-N03\",\"excerpt\":\"Told him I can't compare the two.\"}]},{\"summary\":\"The rep offered to submit a medical information request and confirmed its scope with Dr. Bell; the note documents agreement but not that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N03\",\"excerpt\":\"Offered to submit a medical information request so he could get a written response to his question.\"},{\"record_id\":\"H016-N03\",\"excerpt\":\"I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Bell\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Bell agreed to a written medical information response to his unsolicited ribociclib-versus-abemaciclib adjuvant question, and no record shows it was submitted. Route it to medical information verbatim as confirmed, without the rep adding any comparison.\",\"evidence\":[{\"record_id\":\"H016-N03\",\"excerpt\":\"He agreed, and I confirmed with him that the request would cover ribociclib versus abemaciclib in the adjuvant setting.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N03",
+    "H016-N01",
+    "H016-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5138,
+    "output_tokens": 637,
+    "reported_cost_usd": 0.03443209999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.648,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.64
+}

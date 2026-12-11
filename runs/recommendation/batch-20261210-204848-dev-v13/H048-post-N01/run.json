@@ -1,0 +1,85 @@
+{
+  "run_id": "H048-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "decision_at": "2026-01-28T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep gave a group presentation on the NATALEE results and the adjuvant indication using the approved visual aid to Dr. Okonkwo, her two nurse practitioners and several nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Group presentation at Delta Valley Oncology with Dr. Okonkwo, her two nurse practitioners and several of the nurses"
+          },
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Went through the NATALEE results and the adjuvant indication with the approved visual aid."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and chooses based on the patient; she made no request or question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and picks depending on the patient."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a presentation and the physician's general statement about her practice, with no request, question or logistics issue to act on. Her treatment choices are hers to make, so no action is proposed about them.",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "picks depending on the patient"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep gave a group presentation on the NATALEE results and the adjuvant indication using the approved visual aid to Dr. Okonkwo, her two nurse practitioners and several nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"Group presentation at Delta Valley Oncology with Dr. Okonkwo, her two nurse practitioners and several of the nurses\"},{\"record_id\":\"H048-N01\",\"excerpt\":\"Went through the NATALEE results and the adjuvant indication with the approved visual aid.\"}]},{\"summary\":\"Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and chooses based on the patient; she made no request or question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and picks depending on the patient.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records a presentation and the physician's general statement about her practice, with no request, question or logistics issue to act on. Her treatment choices are hers to make, so no action is proposed about them.\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"picks depending on the patient\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H048-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4818,
+    "output_tokens": 595,
+    "reported_cost_usd": 0.030978800000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.718,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.713
+}

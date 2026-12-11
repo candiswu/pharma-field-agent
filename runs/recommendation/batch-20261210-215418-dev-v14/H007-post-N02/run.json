@@ -1,0 +1,92 @@
+{
+  "run_id": "H007-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-02-11T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left approved patient brochures on starting adjuvant therapy with the nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Left the approved patient brochures on starting adjuvant therapy with her nurses."
+          }
+        ]
+      },
+      {
+        "summary": "The note records no requests from the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no requests, questions or logistics needing follow-up, and the approved brochures were already left. Changing the physician's treatment approach is not an appropriate action.",
+        "evidence": [
+          {
+            "record_id": "H007-N02",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez said she is comfortable with her current approach for most adjuvant patients for now and is open to revisiting later.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"}]},{\"summary\":\"The rep left approved patient brochures on starting adjuvant therapy with the nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"Left the approved patient brochures on starting adjuvant therapy with her nurses.\"}]},{\"summary\":\"The note records no requests from the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no requests, questions or logistics needing follow-up, and the approved brochures were already left. Changing the physician's treatment approach is not an appropriate action.\",\"evidence\":[{\"record_id\":\"H007-N02\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N02",
+    "H007-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5128,
+    "output_tokens": 563,
+    "reported_cost_usd": 0.030907200000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.287,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.284
+}

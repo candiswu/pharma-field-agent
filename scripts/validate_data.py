@@ -203,7 +203,8 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
     # ---- brand data
     if brand and (brand / "brand_metrics.csv").exists():
         bh = {b["hcp_id"] for b in _rows(brand / "brand_metrics.csv") if b["hcp_id"]}
-        extra = sorted(bh - set(by_id))
+        # plan-only target doctors (T01-X01 ...) have brand rows but no notes, by design
+        extra = sorted(h for h in bh - set(by_id) if not re.match(r"^T\d+-X\d+$", h))
         r.check("brand doctors exist", not extra,
                 f"brand data has prescribers not in the notes data: {extra} (fine if they are "
                 "class-only prescribers; check)", warn=True)  # fmt: skip

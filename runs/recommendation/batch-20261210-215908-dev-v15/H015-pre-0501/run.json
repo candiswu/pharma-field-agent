@@ -1,0 +1,100 @@
+{
+  "run_id": "H015-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H015",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "In the 2026-01-13 note, Dr. Desai asked which patients were enrolled in NATALEE and how long treatment lasted; the rep pointed her to the clinical studies section of the PI and offered to walk through it at the next visit. The 2026-02-18 visit was a brief hello with nothing new, and no walkthrough is documented. On 2026-03-24, Dr. Desai said her nurses want an approved patient guide on the dosing schedule, and the rep said they would bring some. No later record documents either item as completed.",
+    "recap_evidence": [
+      {
+        "record_id": "H015-N01",
+        "excerpt": "She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted."
+      },
+      {
+        "record_id": "H015-N01",
+        "excerpt": "Offered to walk through it with her on my next visit."
+      },
+      {
+        "record_id": "H015-N02",
+        "excerpt": "Quick hello with Dr. Desai between patients. Nothing new."
+      },
+      {
+        "record_id": "H015-N03",
+        "excerpt": "She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Desai relayed that her nurses want an approved patient guide on the dosing schedule; the rep said they would bring some, but delivery is not documented.",
+        "known_status": null,
+        "uncertainty": "No record shows the guides were dropped off or that the request was otherwise addressed.",
+        "evidence": [
+          {
+            "record_id": "H015-N03",
+            "excerpt": "her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some."
+          }
+        ]
+      },
+      {
+        "description": "The rep offered to walk Dr. Desai through the PI clinical studies section on NATALEE's enrolled population and treatment duration; the walkthrough is not documented as done.",
+        "known_status": null,
+        "uncertainty": "The 2026-02-18 note records nothing new, and it is unknown whether Dr. Desai still wants the walkthrough or needs deeper detail that should go to medical information or an MSL.",
+        "evidence": [
+          {
+            "record_id": "H015-N01",
+            "excerpt": "Offered to walk through it with her on my next visit."
+          },
+          {
+            "record_id": "H015-N02",
+            "excerpt": "Quick hello with Dr. Desai between patients. Nothing new."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Deliver the approved patient dosing-schedule guide that the nurses requested, and confirm the quantity and the staff contact to receive it.",
+      "Ask whether Dr. Desai still wants the offered walkthrough of the PI clinical studies section on NATALEE's enrolled population and treatment duration, and offer a medical information or MSL connection for any questions beyond the label."
+    ],
+    "clarification_questions": [
+      "Is an approved Kisqali patient dosing-schedule guide currently available to the rep, and in what quantity?",
+      "Which nurse or staff member should receive the patient guides, and do they want anything beyond the printed guide, such as clinical educator support?",
+      "Does Dr. Desai still want the PI walkthrough, or does she have more detailed NATALEE questions that should go to medical information or an MSL?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"In the 2026-01-13 note, Dr. Desai asked which patients were enrolled in NATALEE and how long treatment lasted; the rep pointed her to the clinical studies section of the PI and offered to walk through it at the next visit. The 2026-02-18 visit was a brief hello with nothing new, and no walkthrough is documented. On 2026-03-24, Dr. Desai said her nurses want an approved patient guide on the dosing schedule, and the rep said they would bring some. No later record documents either item as completed.\",\"recap_evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"She asked about NATALEE: which patients were enrolled in the trial and how long treatment lasted.\"},{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"},{\"record_id\":\"H015-N02\",\"excerpt\":\"Quick hello with Dr. Desai between patients. Nothing new.\"},{\"record_id\":\"H015-N03\",\"excerpt\":\"She said her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.\"}],\"outstanding_items\":[{\"description\":\"Dr. Desai relayed that her nurses want an approved patient guide on the dosing schedule; the rep said they would bring some, but delivery is not documented.\",\"known_status\":null,\"uncertainty\":\"No record shows the guides were dropped off or that the request was otherwise addressed.\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients. Told her I'd bring some.\"}]},{\"description\":\"The rep offered to walk Dr. Desai through the PI clinical studies section on NATALEE's enrolled population and treatment duration; the walkthrough is not documented as done.\",\"known_status\":null,\"uncertainty\":\"The 2026-02-18 note records nothing new, and it is unknown whether Dr. Desai still wants the walkthrough or needs deeper detail that should go to medical information or an MSL.\",\"evidence\":[{\"record_id\":\"H015-N01\",\"excerpt\":\"Offered to walk through it with her on my next visit.\"},{\"record_id\":\"H015-N02\",\"excerpt\":\"Quick hello with Dr. Desai between patients. Nothing new.\"}]}],\"discussion_objectives\":[\"Deliver the approved patient dosing-schedule guide that the nurses requested, and confirm the quantity and the staff contact to receive it.\",\"Ask whether Dr. Desai still wants the offered walkthrough of the PI clinical studies section on NATALEE's enrolled population and treatment duration, and offer a medical information or MSL connection for any questions beyond the label.\"],\"clarification_questions\":[\"Is an approved Kisqali patient dosing-schedule guide currently available to the rep, and in what quantity?\",\"Which nurse or staff member should receive the patient guides, and do they want anything beyond the printed guide, such as clinical educator support?\",\"Does Dr. Desai still want the PI walkthrough, or does she have more detailed NATALEE questions that should go to medical information or an MSL?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H015-N01",
+    "H015-N02",
+    "H015-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3766,
+    "output_tokens": 1364,
+    "reported_cost_usd": 0.0338398,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.196,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.192
+}

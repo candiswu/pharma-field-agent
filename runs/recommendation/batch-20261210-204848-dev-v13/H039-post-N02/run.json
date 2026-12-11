@@ -1,0 +1,91 @@
+{
+  "run_id": "H039-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "decision_at": "2026-02-18T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that the access contact reached her about the specialty pharmacy hold, so contact has been made; whether the hold is resolved is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "She said the access contact reached her about the pharmacy hold."
+          },
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold"
+          }
+        ]
+      },
+      {
+        "summary": "The rep followed up by phone with Dr. Benson's coordinator on the pharmacy hold.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "Followed up by phone with Dr. Benson's coordinator."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access assistance for this pharmacy hold was already submitted and the access contact has reached the coordinator, and the current note raises no new request. This does not mean the hold or coverage is resolved; that outcome is not documented.",
+        "evidence": [
+          {
+            "record_id": "H039-N02",
+            "excerpt": "the access contact reached her about the pharmacy hold"
+          },
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the access contact reached her about the specialty pharmacy hold, so contact has been made; whether the hold is resolved is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"}]},{\"summary\":\"The rep followed up by phone with Dr. Benson's coordinator on the pharmacy hold.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"Followed up by phone with Dr. Benson's coordinator.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"Access assistance for this pharmacy hold was already submitted and the access contact has reached the coordinator, and the current note raises no new request. This does not mean the hold or coverage is resolved; that outcome is not documented.\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"the access contact reached her about the pharmacy hold\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N02",
+    "H039-N01",
+    "H039-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4954,
+    "output_tokens": 661,
+    "reported_cost_usd": 0.0333996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.364,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.36
+}

@@ -1,0 +1,100 @@
+{
+  "run_id": "H011-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-05-06T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist said the monitoring calendars dropped off in March have been useful.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "She said the monitoring calendars have been useful"
+          },
+          {
+            "record_id": "H011-N03",
+            "excerpt": "dropped off the monitoring calendars Dr. Lindqvist requested in February"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Lindqvist asked whether an approved patient-friendly sheet exists explaining why ECG visits are scheduled early in treatment; the note does not record that one was given.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no other requests were raised during the brief visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Lindqvist asked for an approved patient-friendly sheet on why ECG visits are scheduled early, and the note does not record one as provided. The rep can check whether such approved material exists and, if it does, bring it; if none exists, tell her so.",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist said the monitoring calendars dropped off in March have been useful.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the monitoring calendars have been useful\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the monitoring calendars Dr. Lindqvist requested in February\"}]},{\"summary\":\"Dr. Lindqvist asked whether an approved patient-friendly sheet exists explaining why ECG visits are scheduled early in treatment; the note does not record that one was given.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]},{\"summary\":\"The rep recorded that no other requests were raised during the brief visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Lindqvist asked for an approved patient-friendly sheet on why ECG visits are scheduled early, and the note does not record one as provided. The rep can check whether such approved material exists and, if it does, bring it; if none exists, tell her so.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N04",
+    "H011-N01",
+    "H011-N02",
+    "H011-N03",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5788,
+    "output_tokens": 941,
+    "reported_cost_usd": 0.04315480000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.61,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.605
+}

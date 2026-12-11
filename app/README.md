@@ -6,7 +6,7 @@ logins, because reps compete on incentive pay and must not see each other's work
 | App | Folder | Who | Port in the commands below |
 |---|---|---|---|
 | **Rep Assistant** (front office) | `app/rep_assistant/` | One field rep, private to them | 8501 |
-| **Command Center** (back office) | `app/command_center/` | Internal teams only; reps cannot sign in | 8502 |
+| **Field Insights Hub** (back office) | `app/command_center/` | Internal teams only; reps cannot sign in | 8502 |
 
 Both apps only **read** saved results and fictional data. They make no model calls and send nothing, so running
 them costs nothing. Every screen carries the footer *"Student prototype. Fictional HCPs, practices and data. Not
@@ -46,18 +46,18 @@ Run each in its own terminal, from the repo root:
 | Rep Assistant | `rep1` | `demo-r01` | Rep R01, North territory, own call plan only |
 | Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory, own call plan only |
 | Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory |
-| Command Center | `brand_demo` | `change-me-brand` | Overview, Brand insights, About |
-| Command Center | `leader_demo` | `change-me-leader` | Overview, Field leadership, About |
-| Command Center | `safety_demo` | `change-me-safety` | Overview, Safety queue, About |
-| Command Center | `ops_demo` | `change-me-ops` | Overview, AI operations, Quality, Data lineage, About |
-| Command Center | `review_demo` | `change-me-review` | Overview, Field data review, About |
-| Command Center | `admin_demo` | `change-me-admin` | Every Command Center page (demo only) |
+| Field Insights Hub | `brand_demo` | `change-me-brand` | Overview, Brand insights, About |
+| Field Insights Hub | `leader_demo` | `change-me-leader` | Overview, Field leadership, About |
+| Field Insights Hub | `safety_demo` | `change-me-safety` | Overview, Safety queue, About |
+| Field Insights Hub | `ops_demo` | `change-me-ops` | Overview, AI operations, Quality, Data lineage, About |
+| Field Insights Hub | `review_demo` | `change-me-review` | Overview, Field data review, About |
+| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Field Insights Hub page (demo only) |
 
-A rep account cannot sign in to the Command Center, even if someone adds one with role `rep`.
+A rep account cannot sign in to the Field Insights Hub, even if someone adds one with role `rep`.
 
 ## 4. What each page is for
 
-Every Command Center page states, at the top, who uses it and what decision it changes. The metric column uses
+Every Field Insights Hub page states, at the top, who uses it and what decision it changes. The metric column uses
 the metrics the business case says a pharma org already tracks (`docs/BUSINESS_CASE.md` §5). In short:
 
 ### Rep Assistant
@@ -74,7 +74,7 @@ when they became available ("no future leakage").
 | **Log a call** | The rep, after a visit | **Add a call record** (saved in the demo CRM, read live on the Claude API in ~15–20 s); the rep checks the AI's reading and **confirms and submits** it (they validate the call), then sees a separate safety check and private next steps they rate 👍/👎; safety reaches drug safety at once, before the confirmation, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |
 
-### Command Center
+### Field Insights Hub
 
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
@@ -82,7 +82,7 @@ when they became available ("no future leakage").
 | **Brand insights** | Brand team, insights & analytics | Which access problems, education needs and objections to act on. Theme counts only, shown only when a group has ≥ 5 notes from ≥ 3 reps (A14); a labeled demo threshold exists because the pilot has 2 reps | Brand decisions informed by field voice (time from field theme to brand action) |
 | **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk and value protected (ESTIMATES, A10: lifetime value per patient)**. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
 | **Safety queue** | Drug safety intake (simulated) | What to work first: a worklist sorted by the **24-hour** target (A4: one business day, confirmed by the mentor), with a countdown and the missing case elements per report. Lists everything either independent check sends to review, and incomplete runs for manual review | Field AE report completeness and timeliness |
-| **Field data review** | Insights analyst / data steward | Only the records a person must see (A36): uncertain, safety-flagged, changing an access status, flagged by the rep, or the 1-in-10 audit; the rest is auto-accepted. Approve, correct or reject before anything reaches Brand insights or Field leadership. Sees territory, never the rep; safety is drug safety's | Accuracy of every Command Center number (correction rate) |
+| **Field data review** | Insights analyst / data steward | Only the records a person must see (A36): uncertain, safety-flagged, changing an access status, flagged by the rep, or the 1-in-10 audit; the rest is auto-accepted. Approve, correct or reject before anything reaches Brand insights or Field leadership. Sees territory, never the rep; safety is drug safety's | Accuracy of every Field Insights Hub number (correction rate) |
 | **Cost and scale** (AI operations) | Commercial ops, IT, data science | Whether to scale, to how many reps, at what cost | Cost to serve the field with AI |
 | **Quality** | AI operations, compliance | Whether a prompt or model version may become the default: dev and held-out pass rates per prompt version, rule-based baseline (not scored yet), safety-screen recall/precision, and the eval-gate result; the per-note comparison of the two safety checks | Field AE report completeness (safety recall on held-out, zero misses is the bar); open-item recall vs a rule-based baseline |
 | **Lineage** | Platform owner (AI operations), auditors; not business users (mentor, Dec 4) | Whether to trust a number: dataset → rule → cited source (title, date, limitations), with rules that rest on **PROPOSED** or still-open assumptions flagged | None of its own: it makes every other number auditable |
@@ -97,7 +97,7 @@ Short tour (4 minutes):
 1. Rep Assistant as `rep1` → **Today** (red safety banner for Dr. Kowalski; mark a to-do Done) → **Visit prep**
    (safety first, 3 objectives, open items) → **Log a call** (pick a note, Get next steps) → **My territory**.
 2. Sign out, sign in as `rep2`: a completely different list; rep 1's HCPs are not selectable anywhere.
-3. Command Center as `admin_demo` → **Overview** → **Safety queue** → **Field leadership** (goal gap and revenue at risk by
+3. Field Insights Hub as `admin_demo` → **Overview** → **Safety queue** → **Field leadership** (goal gap and revenue at risk by
    territory) → **Quality** (held-out caveat, eval gate) → **Lineage** (open a rule, see its dated source).
 
 ## 6. Checks

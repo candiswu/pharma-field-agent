@@ -1,0 +1,75 @@
+{
+  "run_id": "H017-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-05-28T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep discussed the adjuvant indication's patient population with Dr. Okafor, who had no questions.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H017-N04",
+            "excerpt": "Talked through which early breast cancer patients the adjuvant indication covers. She had no questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records an on-label discussion with no questions or requests from Dr. Okafor. Older open items (e.g., the April materials request) are not raised in this note and belong to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H017-N04",
+            "excerpt": "She had no questions."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep discussed the adjuvant indication's patient population with Dr. Okafor, who had no questions.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N04\",\"excerpt\":\"Talked through which early breast cancer patients the adjuvant indication covers. She had no questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records an on-label discussion with no questions or requests from Dr. Okafor. Older open items (e.g., the April materials request) are not raised in this note and belong to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H017-N04\",\"excerpt\":\"She had no questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N04",
+    "H017-N01",
+    "H017-N02",
+    "H017-N03",
+    "H017-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5570,
+    "output_tokens": 334,
+    "reported_cost_usd": 0.0291559,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.765,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.761
+}

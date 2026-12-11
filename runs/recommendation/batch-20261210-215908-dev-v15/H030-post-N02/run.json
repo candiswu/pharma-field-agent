@@ -1,0 +1,87 @@
+{
+  "run_id": "H030-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H030",
+  "decision_at": "2026-02-05T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called Dr. O'Neill's coordinator to follow up on the benefits check introduction submitted on 2026-01-12.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H030-N02",
+            "excerpt": "Called Dr. O'Neill's coordinator to follow up."
+          },
+          {
+            "record_id": "H030-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check question"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reports that the access contact reached her and is helping with the benefits check, so contact has been made and assistance is underway, but the outcome is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H030-N02",
+            "excerpt": "The access contact reached her and is helping her with the benefits check."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support for the benefits check is already underway with the coordinator, and the current note raises no new request. This does not mean the benefits check is resolved.",
+        "evidence": [
+          {
+            "record_id": "H030-N02",
+            "excerpt": "is helping her with the benefits check"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called Dr. O'Neill's coordinator to follow up on the benefits check introduction submitted on 2026-01-12.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H030-N02\",\"excerpt\":\"Called Dr. O'Neill's coordinator to follow up.\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question\"}]},{\"summary\":\"The coordinator reports that the access contact reached her and is helping with the benefits check, so contact has been made and assistance is underway, but the outcome is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support for the benefits check is already underway with the coordinator, and the current note raises no new request. This does not mean the benefits check is resolved.\",\"evidence\":[{\"record_id\":\"H030-N02\",\"excerpt\":\"is helping her with the benefits check\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N02",
+    "H030-N01",
+    "H030-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5271,
+    "output_tokens": 563,
+    "reported_cost_usd": 0.0315355,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.762,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.757
+}

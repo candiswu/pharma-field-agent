@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ruiz thinks the prior authorization for her patient was resolved but is not certain, so its current status is unconfirmed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"}]},{\"summary\":\"Access support for this prior authorization is already underway: the rep submitted an introduction to the access contact, who then began work on the documentation with the coordinator.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician is unsure whether the prior authorization was resolved, and access support is already engaged. The rep can check the status of that existing assistance with the access contact or the coordinator instead of opening a new request.\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"have started on the prior authorization documentation together\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the prior authorization was approved or is still pending with the health plan\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5363,
+      "output_tokens": 732,
+      "reported_cost_usd": 0.0361311,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.5040210419974755
+  }
+]

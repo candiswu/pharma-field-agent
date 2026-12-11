@@ -1,20 +1,31 @@
 from datetime import datetime, time
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 from cc_common import footer, how_it_works, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
+    SEGMENT_CUTS,
+    SEGMENTS,
     STATUS_LABELS,
     access_issues,
+    adoption,
+    adoption_segments,
     dollar_defaults,
+    field_execution,
     followthrough,
     goal_gap,
     hcp_names,
+    latest_case_runs,
     load_insights,  # noqa: E402
     revenue_at_risk,
     rx_as_of,
+    safety_kpis,
+    safety_queue,
+    scores_by_version,
+    territory_month_rx,
     territory_of,
     value_protected,
 )
@@ -23,7 +34,8 @@ from pfna.insights import latest_run
 
 page_setup(
     "Field leadership",
-    "District and regional managers: where open access issues sit, and where to send access support first.",
+    "District and regional sales leaders: are we on goal, is the field executing the plan, where are starts at risk, "
+    "are safety reports on time, and is the assistant being used.",
     section="Commercial",
 )
 require("field_leadership")
@@ -63,6 +75,227 @@ df["share_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("share_3m"))
 n_open = int(df.open.sum())
 n_resolved = int((df["status"] == "resolved_per_office").sum())
 low = float(d["value_conservative_usd"])
+# ---- 1. Scorecard: the numbers a sales leader opens first (S025 NBRx attainment drives incentive pay) ----
+trm = pd.DataFrame(territory_month_rx(as_of))
+gg_all = pd.DataFrame(goal_gap(as_of))
+sk = safety_kpis([i for i in safety_queue(latest_case_runs())
+                  if i.get("occurred_at") is None or i["occurred_at"] <= as_of])  # fmt: skip
+st.subheader("Scorecard")
+with ui.card("fl-scorecard"):
+    s = st.columns(5)
+    pub = gg_all[gg_all["actual"].notna()] if not gg_all.empty else gg_all
+    if not pub.empty:
+        att = pub["actual"].sum() / pub["goal"].sum()
+        s[0].metric("NBRx attainment, year to date", f"{att:.0%}",
+                    help="New-to-brand patients vs goal, all published months (goal = fictional forecast split, "
+                         "T7/T8). Attainment drives incentive pay (S025).")  # fmt: skip
+    has_class = not trm.empty and "class_nbrx" in trm
+    if has_class:
+        s[1].metric("Kisqali share of new CDK4/6 patients", f"{trm.nbrx.sum() / trm.class_nbrx.sum():.0%}",
+                    help="Year to date. Real-world reference: above 60% of US eBC new patients (S084).")  # fmt: skip
+    if not trm.empty:
+        by_m = trm.groupby("month")[["trx"]].sum()
+        if len(by_m) >= 4:
+            g = by_m.trx.iloc[-2:].sum() / by_m.trx.iloc[:2].sum() - 1
+            s[2].metric(
+                "TRx trend", f"{g:+.0%}", help="Last two published months vs the first two."
+            )
+    s[3].metric("Revenue at risk (estimate)", f"${revenue_at_risk(n_open, abandon, value):,.0f}",
+                help="Open or unknown access issues x abandonment x lifetime value (A10). Detail below.")  # fmt: skip
+    if sk["forwarded"]:
+        s[4].metric("Safety reports forwarded on time", f"{sk['on_time']}/{sk['forwarded']}",
+                    help="Forwarded to drug safety within one business day (A4). Detail below.")  # fmt: skip
+    st.caption(
+        "Who: district and regional sales leaders. Decision: where to coach, where to send access support. "
+        "Results (NBRx, share, TRx) are lagging; field execution below is the leading indicator (S085)."
+    )
+
+# ---- 2. Brand performance: does the territory follow the brand's real trend? ----
+st.subheader("Brand performance")
+if trm.empty:
+    st.write("No published prescription data on this date.")
+else:
+    month = trm.groupby("month").sum(numeric_only=True).reset_index()
+    goals_m = pub.groupby("month")["goal"].sum() if not pub.empty else pd.Series(dtype=float)
+    month["goal"] = month["month"].map(goals_m)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**New-to-brand patients vs goal** (district, monthly)")
+        bars = (
+            alt.Chart(month)
+            .mark_bar(color="#1F6B5A", opacity=0.85)
+            .encode(
+                x=alt.X("month:N", title=None),
+                y=alt.Y("nbrx:Q", title="Patients"),
+                tooltip=["month", alt.Tooltip("nbrx:Q", format=".1f"), "goal"],
+            )
+        )
+        goal_line = (
+            alt.Chart(month.dropna(subset=["goal"]))
+            .mark_line(color="#C8833A", point=True)
+            .encode(x="month:N", y="goal:Q")
+        )
+        st.altair_chart((bars + goal_line).properties(height=220), width="stretch")
+        st.caption("Bars: Kisqali NBRx. Orange line: goal.")
+    with right:
+        cols = [c for c in ("trx", "abemaciclib_trx") if c in month]
+        long = month.melt("month", cols, "measure", "value")
+        long["measure"] = long["measure"].map(
+            {"trx": "Kisqali TRx", "abemaciclib_trx": "Abemaciclib TRx"}
+        )
+        st.markdown("**Total prescriptions: Kisqali vs abemaciclib**")
+        st.altair_chart(
+            alt.Chart(long)
+            .mark_line(point=True)
+            .encode(
+                x=alt.X("month:N", title=None),
+                y=alt.Y("value:Q", title="Prescriptions"),
+                color=alt.Color(
+                    "measure:N", title=None, scale=alt.Scale(range=["#1F6B5A", "#9A5B4F"])
+                ),
+                tooltip=["month", "measure", alt.Tooltip("value:Q", format=".1f")],
+            )
+            .properties(height=220),
+            width="stretch",
+        )
+    last3 = sorted(trm["month"].unique())[-3:]
+    tt = (
+        trm[trm.month.isin(last3)]
+        .groupby(["territory_id", "territory"])
+        .sum(numeric_only=True)
+        .reset_index()
+    )
+    ytd = trm.groupby("territory_id").sum(numeric_only=True)
+    tt["NBRx YTD"] = tt["territory_id"].map(ytd["nbrx"])
+    if not pub.empty:
+        gy = pub.groupby("territory_id")[["goal", "actual"]].sum()
+        tt["Attainment YTD"] = tt["territory_id"].map(gy["actual"] / gy["goal"])
+    if "class_trx" in tt:
+        tt["Share of CDK4/6 TRx (3 mo)"] = tt["trx"] / tt["class_trx"]
+        tt["Share of new CDK4/6 patients (3 mo)"] = tt["nbrx"] / tt["class_nbrx"]
+    tt["Kisqali TRx (3 mo)"] = tt["trx"]
+    show = [c for c in ("territory", "NBRx YTD", "Attainment YTD", "Kisqali TRx (3 mo)",
+                        "Share of CDK4/6 TRx (3 mo)", "Share of new CDK4/6 patients (3 mo)") if c in tt]  # fmt: skip
+    pct = st.column_config.NumberColumn(format="percent")
+    st.dataframe(tt[show].rename(columns={"territory": "Territory"}), hide_index=True, width="stretch",
+                 column_config={c: pct for c in show if "Attainment" in c or "Share" in c} |
+                 {c: st.column_config.NumberColumn(format="%.1f") for c in ("NBRx YTD", "Kisqali TRx (3 mo)")})  # fmt: skip
+    st.caption(
+        (
+            "Synthetic data shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: new patients "
+            "level off at a high share while TRx keeps rising, because patients stay on a 3-year course and "
+            "abemaciclib's use is older (S001, S034, S036, S037, S083, S084; projected values, S026; A13). "
+            if has_class
+            else "Older brand set without the market trend or the CDK4/6 class. "
+        )
+        + "Published monthly, about two weeks after month end. Territories are listed, never ranked (R2)."
+    )
+    if "Attainment YTD" in tt and tt["Attainment YTD"].notna().any():
+        st.markdown("**NBRx attainment by territory, year to date**")
+        att_df = tt[["territory", "Attainment YTD"]].dropna()
+        att_bars = (
+            alt.Chart(att_df)
+            .mark_bar(color="#1F6B5A", opacity=0.85)
+            .encode(
+                y=alt.Y("territory:N", title=None, sort=None),
+                x=alt.X("Attainment YTD:Q", title="Actual vs goal", axis=alt.Axis(format="%")),
+                tooltip=["territory", alt.Tooltip("Attainment YTD:Q", format=".0%")],
+            )
+        )
+        att_rule = (
+            alt.Chart(pd.DataFrame({"x": [1.0]}))
+            .mark_rule(color="#C8833A", strokeDash=[4, 3], size=2)
+            .encode(x="x:Q")
+        )
+        st.altair_chart((att_bars + att_rule).properties(height=130), width="stretch")
+        st.caption(
+            "Orange line: 100% of goal. Who: the district manager. Decision: which territory needs coaching or "
+            "access support this month. Goals are fictional forecast splits (T7/T8); attainment drives incentive "
+            "pay (S025). Territories in fixed order, not ranked (R2)."
+        )
+
+# ---- 2b. Adoption segments (PROPOSED A37): where each territory's target doctors are on Kisqali ----
+st.subheader("Adoption segments (proposed)")
+seg_rows, no_rx = adoption_segments(as_of)
+if not seg_rows:
+    st.write("No published class data on this date (needs a brand set with the CDK4/6 class).")
+else:
+    seg = pd.DataFrame(seg_rows)
+    seg_colors = ["#1F6B5A", "#7FB3A3", "#9A5B4F", "#C8833A", "#BDBDBD"]
+    st.altair_chart(
+        alt.Chart(seg)
+        .mark_bar()
+        .encode(
+            y=alt.Y("territory:N", title=None, sort=None),
+            x=alt.X("doctors:Q", title="Target doctors"),
+            color=alt.Color(
+                "segment:N",
+                title=None,
+                sort=list(SEGMENTS),
+                scale=alt.Scale(domain=list(SEGMENTS), range=seg_colors),
+                legend=alt.Legend(orient="bottom", columns=3),
+            ),  # fmt: skip
+            order=alt.Order("seg_order:Q"),
+            tooltip=[
+                "territory",
+                "segment",
+                "doctors",
+                alt.Tooltip("not_called:Q", title="Not called 60+ days"),
+            ],
+        )
+        .transform_calculate(seg_order=f"indexof({list(SEGMENTS)}, datum.segment)")
+        .properties(height=150),
+        width="stretch",
+    )
+    piv = seg.pivot_table(
+        index="territory", columns="segment", values="doctors", aggfunc="sum", fill_value=0
+    )
+    piv = piv[[s for s in SEGMENTS if s in piv.columns]]
+    nc = seg.groupby("territory")["not_called"].sum()
+    piv["Not called in 60+ days"] = nc
+    st.dataframe(
+        piv.reset_index().rename(columns={"territory": "Territory"}),
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "Segment = Kisqali's share of the doctor's new CDK4/6 patients, year to date in published data: "
+        f"{SEGMENT_CUTS[0]:.0%} or more Kisqali-first, {SEGMENT_CUTS[1]:.0%} to {SEGMENT_CUTS[0]:.0%} uses both, "
+        "under that mainly abemaciclib (proposed thresholds, A37). Who: district manager and brand team. "
+        "Decision: where reps spend call time and which access or medical questions to prepare for. "
+        "Metric that moves: share of new CDK4/6 patients and reach on the target list. "
+        "Counts only: a descriptive grouping for planning, not a ranking of doctors (v1 scope)."
+        + (
+            f" Not shown: {sum(no_rx.values())} target doctors with no prescription data in the demo set "
+            f"({', '.join(f'{t} {n}' for t, n in sorted(no_rx.items()))}); unknown, not zero."
+            if no_rx
+            else ""
+        )
+    )
+
+# ---- 3. Field execution: leading indicators from the CRM call log ----
+st.subheader("Field execution (leading indicators)")
+fe = pd.DataFrame(field_execution(as_of))
+if fe.empty:
+    st.write("No call plan for this date.")
+else:
+    fe_show = fe.rename(columns={"territory": "Territory", "cycle": "Cycle", "targets": "Target doctors",
+                                 "reached": "Reached", "reach": "Reach", "planned_calls": "Planned calls to date",
+                                 "calls_on_targets": "Calls on targets", "adherence": "Call-plan adherence"})  # fmt: skip
+    st.dataframe(
+        fe_show[["Territory", "Cycle", "Target doctors", "Reached", "Reach", "Planned calls to date",
+                 "Calls on targets", "Call-plan adherence"]],
+        hide_index=True, width="stretch",
+        column_config={"Reach": st.column_config.NumberColumn(format="percent"),
+                       "Call-plan adherence": st.column_config.NumberColumn(format="percent")},
+    )  # fmt: skip
+    st.caption(
+        "Reach = target doctors with at least one call this cycle; adherence = calls on targets / planned calls to "
+        "date. These move before NBRx does: low coverage tends to show up as lower volume weeks later (S085). "
+        "Calls come from the CRM call log; call content is never shown here."
+    )
+
+st.subheader("Access: starts at risk")
 with ui.card("fl-kpis"):
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Access issues raised", len(df))
@@ -238,6 +471,50 @@ else:
         "Days from a note to the rep's first recorded follow-up. By territory, never by rep."
     )
 
+# ---- 5. Safety reporting compliance (A4): counts and timeliness only ----
+st.subheader("Safety reporting compliance")
+k = st.columns(4)
+k[0].metric("Potential safety reports from field notes", sk["flags"])
+k[1].metric("Forwarded to drug safety", sk["forwarded"])
+k[2].metric("Forwarded within one business day",
+            f"{sk['on_time_rate']:.0%}" if sk["on_time_rate"] is not None else "–")  # fmt: skip
+k[3].metric("Not yet forwarded", sk["not_forwarded"] + sk["incomplete"],
+            help="Includes AI checks that could not finish: a failed check is never 'no concern'.")  # fmt: skip
+st.caption(
+    "Who: sales leadership and compliance. Decision: training or follow-up where reports are late. Target: one "
+    "business day (A4, company convention confirmed by the mentor; the regulatory clock is separate). Case details "
+    "stay with drug safety (Drug safety queue page). No public benchmark exists for field timeliness."
+)
+
+# ---- 6. AI assistant adoption: real usage, never filled in ----
+st.subheader("Assistant adoption")
+ad = adoption()
+heldout = [b for b in scores_by_version() if b["split"] == "heldout"]
+a = st.columns(4)
+a[0].metric("Calls logged in the assistant", ad["live_notes"])
+a[1].metric("Suggestions rated helpful",
+            f"{ad['helpful']}/{ad['ratings']}" if ad["ratings"] else "no ratings yet")  # fmt: skip
+a[2].metric("Next steps done or handed off", ad["marked_done"] + ad["marked_handed_off"])
+if heldout:
+    a[3].metric("Accuracy on held-out test cases", f"{heldout[-1]['pass_rate']:.0%}",
+                help=f"Latest held-out batch {heldout[-1]['batch']}, prompt {heldout[-1]['prompt_version']}.")  # fmt: skip
+st.caption(
+    "Who: sales leadership and AI operations. Decision: keep, coach or change the rollout. The industry frames "
+    "adoption as usage, satisfaction and time (vendor-reported example: 27% less call preparation time, S087; reps "
+    "spend about two-thirds of their time away from customers, S088). This prototype measures usage directly; "
+    f"time saved is not measured yet. {ad['reviews']} AI tag reviews so far, {ad['reviews_kept']} kept unchanged."
+)
+
+with st.expander("Not on this page on purpose"):
+    st.markdown(
+        "- **Time to first fill, prior-authorization approval and abandonment rates.** Real teams track these "
+        "(S085, S086), but they come from hub and specialty-pharmacy data that is kept away from sales (HIPAA, "
+        "hub firewall, S033, S081). Leadership would see only aggregated, lagged versions; this prototype uses "
+        "field-reported access issues instead.\n"
+        "- **Rep rankings or rep names.** Territories only (R2).\n"
+        "- **Note text and safety case details.** They stay with the rep and with drug safety."
+    )
+
 how_it_works(
     [
         "No note text and no rep names on this page. Access issues come from the insights run; "
@@ -259,8 +536,8 @@ how_it_works(
         "Revenue at risk is shown next to the goal gap, not subtracted from it: an open access "
         "issue is a start at stake, not a start lost.",
         "Goals are fictional: the brand forecast split across territories by a market-potential "
-        "index (data spine, PROPOSED T7/T8). Actual = synthetic brand_v3 NBRx for doctors aligned "
-        "to the territory (ctx_v1 alignment).",
+        "index (data spine, PROPOSED T7/T8). Actual = synthetic NBRx for doctors aligned "
+        "to the territory (data-spine alignment).",
         "Each territory has one rep in this pilot, so the territory table is a manager view only, "
         "never shown to reps.",
         "Follow-through counts hand-offs to access or medical information and safety forwards. "

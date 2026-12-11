@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent asked which early breast cancer patients the Kisqali adjuvant indication covers.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"She asked which early breast cancer patients the Kisqali adjuvant indication covers.\"}]},{\"summary\":\"The rep pointed her to the indication section of the prescribing information, and she read it during the visit; nothing in the records shows a further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"Pointed her to the indication section of the prescribing information and showed her where it sits in the PI\"},{\"record_id\":\"H029-N02\",\"excerpt\":\"She looked it over for a few minutes between patients before going back to clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Her question about the indication was addressed at the visit by pointing her to the approved PI wording, and the note records no further request or open item. This does not rule out future questions.\",\"evidence\":[{\"record_id\":\"H029-N02\",\"excerpt\":\"showed her where it sits in the PI so she could read the wording directly\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4933,
+      "output_tokens": 602,
+      "reported_cost_usd": 0.0320333,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 17.15974837500835
+  }
+]

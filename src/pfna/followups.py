@@ -43,9 +43,9 @@ from .schemas import (
 from .validation import validate_output
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATA_DIR = ROOT / "data/pilot/approved_v3"
+DEFAULT_DATA_DIR = ROOT / "data/pilot/approved_v4"
 DEFAULT_RUNS_DIR = ROOT / "runs/recommendation"
-DEFAULT_BRAND_METRICS = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
+DEFAULT_BRAND_METRICS = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
 
 CLOSED_STATUSES = {StatusLevel.request_addressed, StatusLevel.ultimate_outcome}
 

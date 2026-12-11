@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mitchell reported that one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office has not been able to get it moving.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving\"}]},{\"summary\":\"Dr. Mitchell asked who on the company side could help her staff with the prior authorization.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"}]},{\"summary\":\"The rep said they would pass the office's details to the access contact; this is an intention, and no record documents that it was done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"Told her I'd pass her office's details to the access contact\"}]},{\"summary\":\"A site-level note recorded that a new staff member has taken over prior authorizations at the practice, which may be relevant to who works the authorization.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked who could help her staff with a stuck prior authorization, and the rep's plan to connect the office with the access contact is not yet documented as done. Access and reimbursement can work through the authorization process with the office staff, without any promise of coverage.\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"},{\"record_id\":\"H027-N02\",\"excerpt\":\"Told her I'd pass her office's details to the access contact\"},{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"}],\"assumptions\":[\"A2\",\"A8\",\"A5\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The note does not say which step of the prior authorization is stuck. Knowing this, and who now handles authorizations at the office, would shape what the access team works on.\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"the office hasn't been able to get it moving\"},{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[\"Which step of the prior authorization is stuck (e.g. not yet submitted, pending, denied, needs an appeal)\",\"Which staff member at the office handles prior authorizations now and should be the access contact\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4910,
+      "output_tokens": 1037,
+      "reported_cost_usd": 0.0405892,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.461674000020139
+  }
+]

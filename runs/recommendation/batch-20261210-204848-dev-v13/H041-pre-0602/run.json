@@ -1,0 +1,95 @@
+{
+  "run_id": "H041-pre-0602",
+  "mode": "pre_call",
+  "hcp_id": "H041",
+  "decision_at": "2026-06-02T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-22 the rep reviewed NATALEE with Dr. Lam, his NP and a nurse at Harborview; the NP asked about published node-negative results by tumor size, which the rep submitted to medical information the same day, and brochures were left with the nurse. On 2026-02-24 Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP received the written medical information response and shared it with the group. No interactions are recorded after 2026-04-07.",
+    "recap_evidence": [
+      {
+        "record_id": "H041-N01",
+        "excerpt": "His NP asked whether there are published results for node-negative patients broken out by tumor size."
+      },
+      {
+        "record_id": "H041-E01",
+        "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+      },
+      {
+        "record_id": "H041-N01",
+        "excerpt": "Left a supply of the brochures with her at the nurses' station."
+      },
+      {
+        "record_id": "H041-N02",
+        "excerpt": "He said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group."
+      },
+      {
+        "record_id": "H041-N03",
+        "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The NP's medical information question on published node-negative results by tumor size was submitted and, per Dr. Lam, answered in writing. Whether the NP has any follow-up questions is not documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "Receipt is reported secondhand by Dr. Lam, not by the NP or medical information. Whether any follow-up questions remain is unknown.",
+        "evidence": [
+          {
+            "record_id": "H041-E01",
+            "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+          },
+          {
+            "record_id": "H041-N03",
+            "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the NP whether the written medical information response fully answered her node-negative question, and route any follow-up questions to medical information or an MSL.",
+      "Check with the nurse whether the supply of approved patient brochures on starting therapy left on 2026-01-22 needs replenishing.",
+      "Confirm visit logistics, including who from Dr. Lam's team (Dr. Lam, the NP, nursing staff) will be available, since the last recorded contact was a brief between-patients conversation on 2026-04-07."
+    ],
+    "clarification_questions": [
+      "Has there been any contact with Dr. Lam's office since 2026-04-07 that is not in these records?",
+      "Did the NP confirm directly that the medical information response answered her question, or is there any follow-up?",
+      "Will the NP and nursing staff be present at this visit, or only Dr. Lam?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-22 the rep reviewed NATALEE with Dr. Lam, his NP and a nurse at Harborview; the NP asked about published node-negative results by tumor size, which the rep submitted to medical information the same day, and brochures were left with the nurse. On 2026-02-24 Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP received the written medical information response and shared it with the group. No interactions are recorded after 2026-04-07.\",\"recap_evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"His NP asked whether there are published results for node-negative patients broken out by tumor size.\"},{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Left a supply of the brochures with her at the nurses' station.\"},{\"record_id\":\"H041-N02\",\"excerpt\":\"He said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}],\"outstanding_items\":[{\"description\":\"The NP's medical information question on published node-negative results by tumor size was submitted and, per Dr. Lam, answered in writing. Whether the NP has any follow-up questions is not documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Receipt is reported secondhand by Dr. Lam, not by the NP or medical information. Whether any follow-up questions remain is unknown.\",\"evidence\":[{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}]}],\"discussion_objectives\":[\"Ask the NP whether the written medical information response fully answered her node-negative question, and route any follow-up questions to medical information or an MSL.\",\"Check with the nurse whether the supply of approved patient brochures on starting therapy left on 2026-01-22 needs replenishing.\",\"Confirm visit logistics, including who from Dr. Lam's team (Dr. Lam, the NP, nursing staff) will be available, since the last recorded contact was a brief between-patients conversation on 2026-04-07.\"],\"clarification_questions\":[\"Has there been any contact with Dr. Lam's office since 2026-04-07 that is not in these records?\",\"Did the NP confirm directly that the medical information response answered her question, or is there any follow-up?\",\"Will the NP and nursing staff be present at this visit, or only Dr. Lam?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N01",
+    "H041-N02",
+    "H041-N03",
+    "H041-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3813,
+    "output_tokens": 1363,
+    "reported_cost_usd": 0.046361299999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.249,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.244
+}

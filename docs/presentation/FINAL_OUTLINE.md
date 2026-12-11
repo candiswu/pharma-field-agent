@@ -141,3 +141,38 @@ Start from the Overview screen the demo ended on.
 | Cost at scale? | About $0.037 per brief at API prices; shown live on the AI operations page. |
 | How is this different from Veeva's agents? | Same need; we show the evaluation method, evidence checking, speaker integrity and open items tracked across months. Vendor-neutral. |
 | Can I re-run it? | Yes: clone, README quick start, run `notebooks/PFNA_walkthrough.ipynb`. Free, under a minute. |
+
+## Talking points: how we made the data and the leadership view realistic (added 2026-12-10)
+Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, what we changed, the source.
+
+- **App name.** The back office app is now **Field Insights Hub** (was "Command Center"; professor's feedback).
+- **Brand data follows Kisqali's real direction** (brand_v4). Before: TRx went up 2.6x in five months while new
+  patients fell, which no real brand does. Now each doctor's patients build up from the Sept 2024 adjuvant approval
+  (S001) on a 3-year course (S034): new patients level off at ~56% of new CDK4/6 starts (real: above 60%, S084)
+  while TRx keeps rising ~+30% Jan to Jun; growth is slowing as Novartis reports (S036, S037, S083). The build
+  fails if the data leaves these bands. Researched by our researcher agent; US prescription counts are not public,
+  so we match direction and size, not exact numbers (A13).
+- **Looks like syndicated data.** Values are projected estimates with decimals (e.g. 3.4 TRx), like IQVIA
+  prescriber data (S026); carton shipments stay whole numbers.
+- **Competitor shown the way reps really see it.** Kisqali next to abemaciclib and the CDK4/6 total per doctor
+  (mentor: reps see the class view, A9; the mentor's Dec 2 review). Generic name, context only, never for comparisons.
+- **Field leadership screen built on what leaders actually track** (research S085-S088): NBRx attainment vs goal
+  (drives incentive pay, S025), share, TRx trend, reach and call-plan adherence (leading indicators), access
+  starts at risk in dollars, safety reports forwarded on time, assistant adoption. Time to first fill and PA
+  approval are left off on purpose: that is hub data walled off from sales.
+- **Reach was 100%, now 78-85%.** Our first call plan only listed doctors who appear in the notes, and every one
+  got a call each quarter, so coverage could never drop. Real target lists include doctors a rep does not reach;
+  we added never-noted target doctors with occasional calls (ctx_v2, assumption A#T9/A#C6). Call-plan adherence
+  is now 70-80%.
+- **Known limits to say out loud** (brand_v4 MANIFEST): metastatic use left out (real counts mix both); volume per
+  doctor is an assumption; specialty-pharmacy under-capture not modeled; monthly only.
+- **Territory attainment chart and adoption segments (proposed, A37).** Managers compare territories against goal
+  because incentive pay runs on territory goals (S025). In industry, doctors are ranked into deciles by prescription
+  volume and share (S032, S091), segment lists are traditionally rebuilt once or twice a year (S090), and marketing
+  builds adopter segments while sales operations builds call plans (S091). We show a simple, explainable version
+  instead of clustering (our judgement: 48 prescribers is too few for stable clusters; HCP ranking is out of v1 scope).
+  Competitor: abemaciclib is the only other CDK4/6 inhibitor in adjuvant use; palbociclib has no early-breast-cancer
+  indication (S089). Verzenio dates and duration: check the label before quoting (not yet in the register). Demo line, as of June 30: "Central has 17 of 25 doctors on
+  both drugs or mainly abemaciclib; North is mostly Kisqali-first, so Central is where coaching and medical
+  questions go." Every target doctor now has syndicated-style data (incl. never-noted targets, as in real data);
+  7 prescribers are "not reported" and shown as unknown, not zero.

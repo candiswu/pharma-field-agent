@@ -1,0 +1,93 @@
+{
+  "run_id": "H046-pre-0611",
+  "mode": "pre_call",
+  "hcp_id": "H046",
+  "decision_at": "2026-06-11T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-29 Dr. Ellison asked the rep to run a nurse in-service on dosing and monitoring, and the rep held it on 2026-03-05 with the practice's nurse educator. During the in-service a nurse asked how often diarrhea is reported, and the rep pointed her to the PI adverse reactions section. On 2026-04-16 Dr. Ellison's physician assistant asked about help for a patient worried about out-of-pocket cost. The same day the rep submitted an introduction to the access contact; no outcome is recorded.",
+    "recap_evidence": [
+      {
+        "record_id": "H046-N01",
+        "excerpt": "She asked me to run an in-service for her nurses on the dosing schedule and monitoring."
+      },
+      {
+        "record_id": "H046-N02",
+        "excerpt": "Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator."
+      },
+      {
+        "record_id": "H046-N02",
+        "excerpt": "One of the nurses asked how often diarrhea is reported with Kisqali. Pointed her to the adverse reactions section of the PI."
+      },
+      {
+        "record_id": "H046-N03",
+        "excerpt": "Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali."
+      },
+      {
+        "record_id": "H046-E01",
+        "excerpt": "Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The physician assistant's patient out-of-pocket cost question was referred to access & reimbursement, and an introduction was submitted. No record shows whether the access contact reached the office or how it was resolved.",
+        "known_status": "request_submitted",
+        "uncertainty": "There is no documented contact or outcome after the 2026-04-16 submission, and coverage or affordability results are unknown.",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Let her know the access contact can call the office about it."
+          },
+          {
+            "record_id": "H046-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the physician assistant whether the access contact has reached the office about the patient cost question submitted on 2026-04-16, and re-route to access & reimbursement if not.",
+      "Ask whether the nurses have any remaining practical questions from the 2026-03-05 dosing and monitoring in-service, and route anything clinical in depth to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the access contact documented any call or contact with Bluff City since the 2026-04-16 introduction?",
+      "Should the rep follow up with the physician assistant directly or through Dr. Ellison on the cost question?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-29 Dr. Ellison asked the rep to run a nurse in-service on dosing and monitoring, and the rep held it on 2026-03-05 with the practice's nurse educator. During the in-service a nurse asked how often diarrhea is reported, and the rep pointed her to the PI adverse reactions section. On 2026-04-16 Dr. Ellison's physician assistant asked about help for a patient worried about out-of-pocket cost. The same day the rep submitted an introduction to the access contact; no outcome is recorded.\",\"recap_evidence\":[{\"record_id\":\"H046-N01\",\"excerpt\":\"She asked me to run an in-service for her nurses on the dosing schedule and monitoring.\"},{\"record_id\":\"H046-N02\",\"excerpt\":\"Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator.\"},{\"record_id\":\"H046-N02\",\"excerpt\":\"One of the nurses asked how often diarrhea is reported with Kisqali. Pointed her to the adverse reactions section of the PI.\"},{\"record_id\":\"H046-N03\",\"excerpt\":\"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"},{\"record_id\":\"H046-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology.\"}],\"outstanding_items\":[{\"description\":\"The physician assistant's patient out-of-pocket cost question was referred to access & reimbursement, and an introduction was submitted. No record shows whether the access contact reached the office or how it was resolved.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"There is no documented contact or outcome after the 2026-04-16 submission, and coverage or affordability results are unknown.\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"},{\"record_id\":\"H046-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology.\"}]}],\"discussion_objectives\":[\"Ask the physician assistant whether the access contact has reached the office about the patient cost question submitted on 2026-04-16, and re-route to access & reimbursement if not.\",\"Ask whether the nurses have any remaining practical questions from the 2026-03-05 dosing and monitoring in-service, and route anything clinical in depth to medical information or an MSL.\"],\"clarification_questions\":[\"Has the access contact documented any call or contact with Bluff City since the 2026-04-16 introduction?\",\"Should the rep follow up with the physician assistant directly or through Dr. Ellison on the cost question?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N01",
+    "H046-N02",
+    "H046-N03",
+    "H046-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3929,
+    "output_tokens": 1225,
+    "reported_cost_usd": 0.0311473,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.977,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.973
+}

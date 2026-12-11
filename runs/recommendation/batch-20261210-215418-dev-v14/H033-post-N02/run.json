@@ -1,0 +1,96 @@
+{
+  "run_id": "H033-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-02-27T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Stone's front desk confirmed a visit for mid-March.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called Dr. Stone's front desk to arrange the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Called Dr. Stone's front desk."
+          }
+        ]
+      },
+      {
+        "summary": "For context, Dr. Stone had asked the rep to return once the new nurse practitioner joining in March has started so she can introduce them.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H033-N01",
+            "excerpt": "asked me to come back once he's started so she can introduce us"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "mid-March",
+        "rationale": "The front desk confirmed a mid-March visit, which matches Dr. Stone's request to come back once the new NP has started. The rep can prepare for the confirmed visit and the planned NP introduction.",
+        "evidence": [
+          {
+            "record_id": "H033-N02",
+            "excerpt": "Visit confirmed for mid-March."
+          },
+          {
+            "record_id": "H033-N01",
+            "excerpt": "She has a new nurse practitioner joining the practice in March"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone's front desk confirmed a visit for mid-March.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"}]},{\"summary\":\"The rep called Dr. Stone's front desk to arrange the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Called Dr. Stone's front desk.\"}]},{\"summary\":\"For context, Dr. Stone had asked the rep to return once the new nurse practitioner joining in March has started so she can introduce them.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"mid-March\",\"rationale\":\"The front desk confirmed a mid-March visit, which matches Dr. Stone's request to come back once the new NP has started. The rep can prepare for the confirmed visit and the planned NP introduction.\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"},{\"record_id\":\"H033-N01\",\"excerpt\":\"She has a new nurse practitioner joining the practice in March\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N02",
+    "H033-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5085,
+    "output_tokens": 745,
+    "reported_cost_usd": 0.0341945,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.931,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.926
+}

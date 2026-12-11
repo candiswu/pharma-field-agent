@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz said he has not yet received a response to his OS question, which relates to the medical information request submitted on 2026-01-23.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request for this question was already submitted on 2026-01-23, but the physician reports no response yet. The rep should check the status of that request rather than submit a duplicate.\",\"evidence\":[{\"record_id\":\"H034-N03\",\"excerpt\":\"he hasn't heard back yet on his OS question\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether medical information has sent a response to the 2026-01-23 request, and if so, by what channel and to whom.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5109,
+      "output_tokens": 643,
+      "reported_cost_usd": 0.034337,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.9424152089923155
+  }
+]

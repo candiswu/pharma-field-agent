@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Castellano reported that the prior authorization the pharmacist had raised was approved and the patient has started, which updates the access request submitted on Mar 19.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"She said the prior auth the pharmacist had mentioned came through and the patient has started.\"},{\"record_id\":\"H040-E02\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call.\"}]},{\"summary\":\"The rep left the approved monitoring calendar for the physician's nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"Left the approved monitoring calendar for her nurses.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician reports that the prior authorization the access contact was introduced to has been approved, and the rep already left the monitoring calendar. The current note contains no new request or open question.\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"the prior auth the pharmacist had mentioned came through and the patient has started\"},{\"record_id\":\"H040-N04\",\"excerpt\":\"Left the approved monitoring calendar for her nurses.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5822,
+      "output_tokens": 742,
+      "reported_cost_usd": 0.0395571,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.626440834021196
+  }
+]

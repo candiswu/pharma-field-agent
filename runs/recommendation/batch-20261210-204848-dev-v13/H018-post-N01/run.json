@@ -1,0 +1,95 @@
+{
+  "run_id": "H018-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "decision_at": "2026-01-27T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitaker asked a general education question about which side effects patients starting adjuvant Kisqali should be told to expect, so his team can cover that talk early.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early."
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed him the warnings and precautions and adverse reactions sections of the PI, including the QT and liver monitoring warnings, and left a copy of the PI.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "Walked him through where the warnings and precautions and adverse reactions sections are in the PI, including the QT and liver monitoring warnings."
+          },
+          {
+            "record_id": "H018-N01",
+            "excerpt": "Left a copy of the PI with him."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Whitaker said he would review the flagged PI pages with his staff himself.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "He flagged the pages and said he'd go through them with his staff."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep addressed the physician's question during the visit by pointing to the PI and leaving a copy, and the physician plans to review it with his staff. The note records no further request.",
+        "evidence": [
+          {
+            "record_id": "H018-N01",
+            "excerpt": "Left a copy of the PI with him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitaker asked a general education question about which side effects patients starting adjuvant Kisqali should be told to expect, so his team can cover that talk early.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He asked which side effects patients starting adjuvant Kisqali should be told to expect, since he likes his team to have that talk covered early.\"}]},{\"summary\":\"The rep showed him the warnings and precautions and adverse reactions sections of the PI, including the QT and liver monitoring warnings, and left a copy of the PI.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"Walked him through where the warnings and precautions and adverse reactions sections are in the PI, including the QT and liver monitoring warnings.\"},{\"record_id\":\"H018-N01\",\"excerpt\":\"Left a copy of the PI with him.\"}]},{\"summary\":\"Dr. Whitaker said he would review the flagged PI pages with his staff himself.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He flagged the pages and said he'd go through them with his staff.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The rep addressed the physician's question during the visit by pointing to the PI and leaving a copy, and the physician plans to review it with his staff. The note records no further request.\",\"evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"Left a copy of the PI with him.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4851,
+    "output_tokens": 731,
+    "reported_cost_usd": 0.034023,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.548,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.543
+}

@@ -1,0 +1,112 @@
+{
+  "run_id": "H036-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H036",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-27 Dr. Walsh reported a patient on adjuvant Kisqali with elevated liver enzymes whose treatment he stopped; the rep forwarded this to the safety review route the same day. The 2026-03-04 contact was a brief hallway hello with nothing new. On 2026-04-15 Dr. Walsh said another patient is worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help his office. The rep submitted an introduction to the access contact on 2026-04-16; no later record shows whether the access contact reached the office.",
+    "recap_evidence": [
+      {
+        "record_id": "H036-N01",
+        "excerpt": "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+      },
+      {
+        "record_id": "H036-E01",
+        "excerpt": "Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route."
+      },
+      {
+        "record_id": "H036-N02",
+        "excerpt": "Quick hello with Dr. Walsh in the hallway at Greenfield. Nothing new."
+      },
+      {
+        "record_id": "H036-N03",
+        "excerpt": "another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that"
+      },
+      {
+        "record_id": "H036-E02",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Walsh's patient cost question."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Walsh asked who could help his office with a patient's out-of-pocket cost concern for adjuvant Kisqali. An introduction to the access contact was submitted on 2026-04-16.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether the access contact reached Dr. Walsh's office or addressed the question. The coverage or cost outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H036-N03",
+            "excerpt": "he asked who could help the office with that. Said I'd ask the access contact to follow up with his office on the cost question."
+          },
+          {
+            "record_id": "H036-E02",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Walsh's patient cost question."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Walsh's office whether the access contact has reached them about the patient's out-of-pocket cost question, and re-route any remaining affordability needs to access & reimbursement.",
+      "Ask whether Dr. Walsh or his staff have any other open requests for the rep, and set a convenient time for future visits around his clinic schedule."
+    ],
+    "clarification_questions": [
+      "Has the access contact told you whether they connected with Greenfield Oncology after the 2026-04-16 introduction?",
+      "Has drug safety asked you for any follow-up information on the case you forwarded on 2026-01-27? No record shows such a request."
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H036-N01",
+          "excerpt": "He brought up a patient of his who has been on adjuvant Kisqali. Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+        },
+        {
+          "record_id": "H036-E01",
+          "excerpt": "Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver enzymes; treatment stopped",
+      "missing_details": [
+        "Already forwarded to the designated safety review route on 2026-01-27 (H036-E01).",
+        "Patient details beyond 'a patient of his' and 'she' (e.g., age, initials) are not documented.",
+        "The timing of onset, the enzyme values and the outcome are not documented."
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-01-27 (H036-E01). Drug safety owns the case, so no re-forwarding is needed. Pass along any drug safety request for follow-up information if one comes in (A11).",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-27 Dr. Walsh reported a patient on adjuvant Kisqali with elevated liver enzymes whose treatment he stopped; the rep forwarded this to the safety review route the same day. The 2026-03-04 contact was a brief hallway hello with nothing new. On 2026-04-15 Dr. Walsh said another patient is worried about the out-of-pocket cost of adjuvant Kisqali and asked who could help his office. The rep submitted an introduction to the access contact on 2026-04-16; no later record shows whether the access contact reached the office.\",\"recap_evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"},{\"record_id\":\"H036-E01\",\"excerpt\":\"Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route.\"},{\"record_id\":\"H036-N02\",\"excerpt\":\"Quick hello with Dr. Walsh in the hallway at Greenfield. Nothing new.\"},{\"record_id\":\"H036-N03\",\"excerpt\":\"another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that\"},{\"record_id\":\"H036-E02\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Walsh's patient cost question.\"}],\"outstanding_items\":[{\"description\":\"Dr. Walsh asked who could help his office with a patient's out-of-pocket cost concern for adjuvant Kisqali. An introduction to the access contact was submitted on 2026-04-16.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether the access contact reached Dr. Walsh's office or addressed the question. The coverage or cost outcome is unknown.\",\"evidence\":[{\"record_id\":\"H036-N03\",\"excerpt\":\"he asked who could help the office with that. Said I'd ask the access contact to follow up with his office on the cost question.\"},{\"record_id\":\"H036-E02\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Walsh's patient cost question.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Walsh's office whether the access contact has reached them about the patient's out-of-pocket cost question, and re-route any remaining affordability needs to access & reimbursement.\",\"Ask whether Dr. Walsh or his staff have any other open requests for the rep, and set a convenient time for future visits around his clinic schedule.\"],\"clarification_questions\":[\"Has the access contact told you whether they connected with Greenfield Oncology after the 2026-04-16 introduction?\",\"Has drug safety asked you for any follow-up information on the case you forwarded on 2026-01-27? No record shows such a request.\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"He brought up a patient of his who has been on adjuvant Kisqali. Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"},{\"record_id\":\"H036-E01\",\"excerpt\":\"Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver enzymes; treatment stopped\",\"missing_details\":[\"Already forwarded to the designated safety review route on 2026-01-27 (H036-E01).\",\"Patient details beyond 'a patient of his' and 'she' (e.g., age, initials) are not documented.\",\"The timing of onset, the enzyme values and the outcome are not documented.\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-01-27 (H036-E01). Drug safety owns the case, so no re-forwarding is needed. Pass along any drug safety request for follow-up information if one comes in (A11).\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N01",
+    "H036-N02",
+    "H036-N03",
+    "H036-E01",
+    "H036-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3971,
+    "output_tokens": 1706,
+    "reported_cost_usd": 0.0406413,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.126,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.123
+}

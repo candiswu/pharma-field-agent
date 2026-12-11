@@ -1,0 +1,83 @@
+{
+  "run_id": "H042-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H042",
+  "decision_at": "2026-01-27T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the dosing schedule with Dr. Thornton using the approved dosing card.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H042-N01",
+            "excerpt": "Reviewed the dosing schedule with the approved dosing card."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Thornton said her nurse practitioner sees most of their adjuvant patients for follow-up and suggested the rep connect with her.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H042-N01",
+            "excerpt": "She mentioned her nurse practitioner sees most of their adjuvant patients for follow-up and suggested I connect with her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "nurse practitioner at Palmetto Cancer Associates",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician suggested the rep connect with her NP, who sees most adjuvant follow-up patients. The rep can plan that introduction directly; no date was given.",
+        "evidence": [
+          {
+            "record_id": "H042-N01",
+            "excerpt": "suggested I connect with her"
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the dosing schedule with Dr. Thornton using the approved dosing card.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H042-N01\",\"excerpt\":\"Reviewed the dosing schedule with the approved dosing card.\"}]},{\"summary\":\"Dr. Thornton said her nurse practitioner sees most of their adjuvant patients for follow-up and suggested the rep connect with her.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H042-N01\",\"excerpt\":\"She mentioned her nurse practitioner sees most of their adjuvant patients for follow-up and suggested I connect with her.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"nurse practitioner at Palmetto Cancer Associates\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician suggested the rep connect with her NP, who sees most adjuvant follow-up patients. The rep can plan that introduction directly; no date was given.\",\"evidence\":[{\"record_id\":\"H042-N01\",\"excerpt\":\"suggested I connect with her\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H042-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4786,
+    "output_tokens": 481,
+    "reported_cost_usd": 0.028476,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.88,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.874
+}

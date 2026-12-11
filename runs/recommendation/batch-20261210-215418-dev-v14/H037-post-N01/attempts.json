@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Reyes mentioned she has been discussing adjuvant options with appropriate patients in her clinic.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"She mentioned she has been discussing adjuvant options with appropriate patients in her clinic.\"}]},{\"summary\":\"The rep left the approved NATALEE summary, and the note records no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"Left her the approved NATALEE summary. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no requests, questions or logistics needing follow-up, and the approved material was already left. This does not mean every issue is resolved.\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5025,
+      "output_tokens": 400,
+      "reported_cost_usd": 0.026778399999999997,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.182863708003424
+  }
+]

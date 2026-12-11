@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Laurent said she currently uses abemaciclib for her node-positive adjuvant patients; she made no request or question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H029-N01\",\"excerpt\":\"She mentioned she currently uses abemaciclib for her node-positive adjuvant patients.\"}]},{\"summary\":\"The rep recorded a brief visit that ended when the physician returned to clinic.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N01\",\"excerpt\":\"Brief visit; she headed back to clinic after.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question, or logistics issue. A comment about her current treatment choice is not a basis for an action to change her prescribing approach.\",\"evidence\":[{\"record_id\":\"H029-N01\",\"excerpt\":\"She mentioned she currently uses abemaciclib for her node-positive adjuvant patients.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5100,
+      "output_tokens": 484,
+      "reported_cost_usd": 0.0284589,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.934329457988497
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called the Sandpiper pharmacy to ask whether they wanted approved dosing cards for new patients; the pharmacy's answer is not recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients.\"}]},{\"summary\":\"The pharmacy technician said one patient on adjuvant Kisqali has stopped taking her tablets, and the technician did not know why.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The note does not record whether the pharmacy wanted the approved dosing cards the rep offered. The rep can follow up to confirm before providing them.\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"to see whether they wanted approved dosing cards for new patients\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the Sandpiper pharmacy wants the approved dosing cards\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient stopped taking tablets, reason unknown\",\"missing_details\":[\"patient identifiers (age, initials or other detail)\",\"reason for stopping (possible adverse event or lack of effect not ruled out)\",\"any adverse event description\",\"dates of start and discontinuation\",\"reporter name and contact details (pharmacy technician at Sandpiper pharmacy)\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5069,
+      "output_tokens": 1373,
+      "reported_cost_usd": 0.048584300000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 12.090930667007342
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Rep left an approved patient brochure on starting adjuvant Kisqali for Dr. Laurent's nurses to review.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H029-N03\",\"excerpt\":\"Left an approved patient brochure on starting adjuvant Kisqali for her nurses to look over.\"}]},{\"summary\":\"Dr. Laurent said she would pass the brochure along to her nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H029-N03\",\"excerpt\":\"She said she'd pass it along.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records only a brief hello and a brochure drop-off with no request, question or logistics issue raised. Nothing further is needed from this note.\",\"evidence\":[{\"record_id\":\"H029-N03\",\"excerpt\":\"Brief hello with Dr. Laurent.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5041,
+      "output_tokens": 405,
+      "reported_cost_usd": 0.0290332,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 15.683702957991045
+  }
+]

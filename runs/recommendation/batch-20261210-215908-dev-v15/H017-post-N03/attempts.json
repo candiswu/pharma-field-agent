@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor asked for approved materials her nurses can use to explain the liver test schedule and the timing of those tests to patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"She wants something the nursing staff can work from when they go over the timing of those tests with patients.\"}]},{\"summary\":\"The rep said they would check which approved materials are available; nothing has been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Okafor asked for a specific resource, approved patient-facing material on the liver test schedule for her nursing staff to use. The note records only the rep's promise to check, not that anything was provided.\",\"evidence\":[{\"record_id\":\"H017-N03\",\"excerpt\":\"She asked whether there are any approved materials her nurses could use to explain the liver test schedule to patients.\"},{\"record_id\":\"H017-N03\",\"excerpt\":\"Told her I would check what approved materials are available.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5469,
+      "output_tokens": 987,
+      "reported_cost_usd": 0.041498200000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.992104000004474
+  }
+]

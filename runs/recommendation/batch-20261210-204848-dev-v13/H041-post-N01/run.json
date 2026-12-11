@@ -1,0 +1,112 @@
+{
+  "run_id": "H041-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H041",
+  "decision_at": "2026-01-22T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lam said he currently uses abemaciclib for most of his node-positive adjuvant patients; this records his stated practice and calls for no action.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H041-N01",
+            "excerpt": "Dr. Lam said that for now he uses abemaciclib for most of his node-positive adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse practitioner asked an unsolicited scientific question about published results for node-negative patients broken out by tumor size.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H041-N01",
+            "excerpt": "His NP asked whether there are published results for node-negative patients broken out by tumor size."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would send the NP's question to medical information; this is an intent, and no record shows it has been submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H041-N01",
+            "excerpt": "Told her I would send the question to medical information."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse asked for approved patient brochures on starting therapy, and the rep left a supply at the nurses' station, so the request appears fulfilled.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H041-N01",
+            "excerpt": "The nurse asked for approved patient brochures on starting therapy."
+          },
+          {
+            "record_id": "H041-N01",
+            "excerpt": "Left a supply of the brochures with her at the nurses' station."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The NP asked an unsolicited scientific question about node-negative results by tumor size, which medical information should answer in writing. The rep has only stated an intent to send it, and no submission is documented.",
+        "evidence": [
+          {
+            "record_id": "H041-N01",
+            "excerpt": "His NP asked whether there are published results for node-negative patients broken out by tumor size."
+          },
+          {
+            "record_id": "H041-N01",
+            "excerpt": "Told her I would send the question to medical information."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lam said he currently uses abemaciclib for most of his node-positive adjuvant patients; this records his stated practice and calls for no action.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"Dr. Lam said that for now he uses abemaciclib for most of his node-positive adjuvant patients.\"}]},{\"summary\":\"The nurse practitioner asked an unsolicited scientific question about published results for node-negative patients broken out by tumor size.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"His NP asked whether there are published results for node-negative patients broken out by tumor size.\"}]},{\"summary\":\"The rep said they would send the NP's question to medical information; this is an intent, and no record shows it has been submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"Told her I would send the question to medical information.\"}]},{\"summary\":\"The nurse asked for approved patient brochures on starting therapy, and the rep left a supply at the nurses' station, so the request appears fulfilled.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"The nurse asked for approved patient brochures on starting therapy.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Left a supply of the brochures with her at the nurses' station.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The NP asked an unsolicited scientific question about node-negative results by tumor size, which medical information should answer in writing. The rep has only stated an intent to send it, and no submission is documented.\",\"evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"His NP asked whether there are published results for node-negative patients broken out by tumor size.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Told her I would send the question to medical information.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4869,
+    "output_tokens": 1063,
+    "reported_cost_usd": 0.04065869999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.241,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.235
+}

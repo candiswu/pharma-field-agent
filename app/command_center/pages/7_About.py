@@ -3,7 +3,7 @@ from cc_common import footer, page_setup
 
 page_setup(
     "About and access",
-    "Who may see what in the Command Center, and why.",
+    "Who may see what in the Field Insights Hub, and why.",
     section="Reference",
 )
 
@@ -47,8 +47,9 @@ The sidebar lists only the pages your role may open; each page also checks the r
 The sign-in is a demo role check (`.streamlit/secrets.toml`, section `[command_center.users]`),
 not production authentication.
 
-**Data.** Fictional notes from `data/pilot/approved_v3` (36 doctors, 3 territories incl. South); synthetic Rx data `brand_v3`; territories,
-alignment and goals from the data spine `data/pilot/context/ctx_v1`; saved model runs and scores in
+**Data.** Fictional notes from `data/pilot/approved_v4` (46 doctors, 184 notes, 3 territories incl. South; revised to the
+mentor's Dec 2 review); synthetic Rx data `brand_v4` (Kisqali and abemaciclib, trend shaped to Kisqali's real direction);
+territories, call plan, goals and CRM calls from the data spine `data/pilot/context/ctx_v2`; saved model runs and scores in
 `runs/`. Details: `docs/worklog/command-center.md`.
 """
 )

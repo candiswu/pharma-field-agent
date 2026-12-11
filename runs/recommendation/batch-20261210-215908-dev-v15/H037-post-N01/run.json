@@ -1,0 +1,81 @@
+{
+  "run_id": "H037-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H037",
+  "decision_at": "2026-01-13T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Reyes said she has been discussing adjuvant options with appropriate patients in her clinic; no request was made.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H037-N01",
+            "excerpt": "She mentioned she has been discussing adjuvant options with appropriate patients in her clinic."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left the approved NATALEE summary and recorded no requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H037-N01",
+            "excerpt": "Left her the approved NATALEE summary. No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question or logistics issue, and the approved material was already left. This does not imply any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H037-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Reyes said she has been discussing adjuvant options with appropriate patients in her clinic; no request was made.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"She mentioned she has been discussing adjuvant options with appropriate patients in her clinic.\"}]},{\"summary\":\"The rep left the approved NATALEE summary and recorded no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"Left her the approved NATALEE summary. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question or logistics issue, and the approved material was already left. This does not imply any issue is resolved.\",\"evidence\":[{\"record_id\":\"H037-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H037-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5100,
+    "output_tokens": 395,
+    "reported_cost_usd": 0.0266765,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.032,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.026
+}

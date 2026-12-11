@@ -1,0 +1,90 @@
+{
+  "run_id": "H048-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "decision_at": "2026-03-12T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Okonkwo's nurse practitioners asked whether NATALEE reported results for premenopausal women.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H048-N03",
+            "excerpt": "One of Dr. Okonkwo's nurse practitioners asked whether NATALEE reported results for premenopausal women."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would send the question to medical information; the note does not record that it was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H048-N03",
+            "excerpt": "Told her I would send the question to medical information."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The nurse practitioner asked an unsolicited scientific question about NATALEE results in premenopausal women, and the rep said they would route it to medical information. No record shows the request was submitted yet.",
+        "evidence": [
+          {
+            "record_id": "H048-N03",
+            "excerpt": "asked whether NATALEE reported results for premenopausal women"
+          },
+          {
+            "record_id": "H048-N03",
+            "excerpt": "Told her I would send the question to medical information."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Okonkwo's nurse practitioners asked whether NATALEE reported results for premenopausal women.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H048-N03\",\"excerpt\":\"One of Dr. Okonkwo's nurse practitioners asked whether NATALEE reported results for premenopausal women.\"}]},{\"summary\":\"The rep said they would send the question to medical information; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H048-N03\",\"excerpt\":\"Told her I would send the question to medical information.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The nurse practitioner asked an unsolicited scientific question about NATALEE results in premenopausal women, and the rep said they would route it to medical information. No record shows the request was submitted yet.\",\"evidence\":[{\"record_id\":\"H048-N03\",\"excerpt\":\"asked whether NATALEE reported results for premenopausal women\"},{\"record_id\":\"H048-N03\",\"excerpt\":\"Told her I would send the question to medical information.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H048-N03",
+    "H048-N01",
+    "H048-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5370,
+    "output_tokens": 899,
+    "reported_cost_usd": 0.0389514,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.36,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.356
+}

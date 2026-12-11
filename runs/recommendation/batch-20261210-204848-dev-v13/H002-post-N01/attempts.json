@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hartley said he has been discussing adjuvant options with appropriate patients and had no questions for the rep.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"He mentioned he has been discussing adjuvant options with appropriate patients. No questions for me.\"}]},{\"summary\":\"Dr. Hartley asked that future time with the care team be arranged through the office manager.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"office manager\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked that future time with the care team be scheduled through the office manager, so the rep can route the next meeting request that way.\",\"evidence\":[{\"record_id\":\"H002-N01\",\"excerpt\":\"Asked that future time with the care team be set up through the office manager.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4775,
+      "output_tokens": 548,
+      "reported_cost_usd": 0.0296836,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.64548762497725
+  }
+]

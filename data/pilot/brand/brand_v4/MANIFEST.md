@@ -3,14 +3,14 @@
 Fictional. Built by `scripts/generate_brand.py` on top of the notes listed below (notes unchanged).
 Rules: `config/brand_rules.yaml`; research: `research/brand_data/BRAND_DATA_RESEARCH.md`; assumptions A9, A13 (revised after the mentor's review, S059).
 
-- Rules sha 7864f5d7ad171792, seed 20261123; months 2026-01 to 2026-06; available 14 days after month end
+- Rules sha f9e157d7498aebc7, seed 20261123; months 2026-01 to 2026-06; available 14 days after month end
 - Note sets: data/pilot/approved_v4, data/pilot/generated/smoke-1
-- Prescribers: 48 (45 reported; not reported: H021, H024, H029)
+- Prescribers: 70 (63 reported; not reported: H021, H024, H029, T01-X01, T01-X05, T02-X02, T03-X04)
 - Practices with in-office dispensing (account cartons): S015, S016, S017, S020, S025, S028, S029, S03, S034, S035, S040, S045, S047, S049, S07, S08, S14
-- Rows: 2094; measures nbrx, nrx, trx (prescriber) and account_cartons (practice, by NDC)
-- CDK4/6 class total per prescriber (class_nbrx, class_trx; Kisqali + abemaciclib, adjuvant only; mentor S059; new-patient shares calibrated to S084, A13): Kisqali 2967.8 of 6872.9 class TRx = 43%; share basis per prescriber: default 40, mainly_uses_other_therapy 3, uses_both_options 2. Abemaciclib also shown by itself (abemaciclib_nbrx, abemaciclib_trx; A9)
-- Market trend (S001 launch stock, S034 course length, direction from S036/S037/S083/S084; A13): territory TRx by month [414.3, 440.8, 485.4, 493.5, 551.4, 582.4] (+33% last two vs first two months), NBRx [33.0, 33.2, 42.3, 42.7, 45.8, 50.1]; Kisqali share of new CDK4/6 patients 56% (S084: >60% US); share of class TRx 39% -> 47%
-- Reduced-dose (200 mg) cartons: 180.0 of 1119.0 = 16.1% (rule 15%); practices dispensing in-house: 17 of 48 = 35% (rule 35%)
+- Rows: 2850; measures nbrx, nrx, trx (prescriber) and account_cartons (practice, by NDC)
+- CDK4/6 class total per prescriber (class_nbrx, class_trx; Kisqali + abemaciclib, adjuvant only; mentor S059; new-patient shares calibrated to S084, A13): Kisqali 4453.9 of 10214.9 class TRx = 44%; share basis per prescriber: default 58, mainly_uses_other_therapy 3, uses_both_options 2. Abemaciclib also shown by itself (abemaciclib_nbrx, abemaciclib_trx; A9)
+- Market trend (S001 launch stock, S034 course length, direction from S036/S037/S083/S084; A13): territory TRx by month [628.8, 658.5, 719.4, 745.0, 817.3, 884.9] (+32% last two vs first two months), NBRx [53.0, 46.1, 61.5, 68.2, 68.5, 77.8]; Kisqali share of new CDK4/6 patients 56% (S084: >60% US); share of class TRx 39% -> 47%
+- Reduced-dose (200 mg) cartons: 180.0 of 1119.0 = 16.1% (rule 15%); practices dispensing in-house: 17 of 70 = 24% (rule 35%)
 - Adjuvant doses only (400 mg, 200 mg): metastatic use (600 mg) is left out on purpose; real pharmacy counts mix both and cannot separate them
 - Stops: front-loaded rate by months on therapy; stops or pauses stated in notes are enforced (6 anchors)
 - Alignment: 0 stated anchors contradicted; soft preferences not met: 0 (none)

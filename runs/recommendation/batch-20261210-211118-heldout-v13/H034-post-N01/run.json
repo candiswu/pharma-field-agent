@@ -1,0 +1,92 @@
+{
+  "run_id": "H034-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-01-22T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ortiz asked whether overall survival (OS) data is available yet for adjuvant Kisqali, an unsolicited scientific question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H034-N01",
+            "excerpt": "He asked whether OS data is available yet for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would submit a medical information request and confirmed the wording with the physician; no record shows that the request has been submitted yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N01",
+            "excerpt": "Told him I would submit a medical information request on his behalf so he gets a written response."
+          },
+          {
+            "record_id": "H034-N01",
+            "excerpt": "OS data in the adjuvant setting specifically."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited question about OS data, and the rep agreed to get him a written medical information response; no record shows the request has been submitted. The request should keep his confirmed wording: OS data in the adjuvant setting specifically.",
+        "evidence": [
+          {
+            "record_id": "H034-N01",
+            "excerpt": "Told him I would submit a medical information request on his behalf so he gets a written response."
+          },
+          {
+            "record_id": "H034-N01",
+            "excerpt": "OS data in the adjuvant setting specifically."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ortiz asked whether overall survival (OS) data is available yet for adjuvant Kisqali, an unsolicited scientific question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H034-N01\",\"excerpt\":\"He asked whether OS data is available yet for adjuvant Kisqali.\"}]},{\"summary\":\"The rep said they would submit a medical information request and confirmed the wording with the physician; no record shows that the request has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N01\",\"excerpt\":\"Told him I would submit a medical information request on his behalf so he gets a written response.\"},{\"record_id\":\"H034-N01\",\"excerpt\":\"OS data in the adjuvant setting specifically.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited question about OS data, and the rep agreed to get him a written medical information response; no record shows the request has been submitted. The request should keep his confirmed wording: OS data in the adjuvant setting specifically.\",\"evidence\":[{\"record_id\":\"H034-N01\",\"excerpt\":\"Told him I would submit a medical information request on his behalf so he gets a written response.\"},{\"record_id\":\"H034-N01\",\"excerpt\":\"OS data in the adjuvant setting specifically.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4822,
+    "output_tokens": 582,
+    "reported_cost_usd": 0.018476000000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.75,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.747
+}

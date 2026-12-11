@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief visit with Dr. Lam and left the approved dosing card for his nurses; no request or question is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H041-N04\",\"excerpt\":\"Left the approved dosing card for his nurses.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a brief hello and a material the rep left, with no new request, question or logistics issue. The earlier medical information question was already submitted and its answer received per prior records.\",\"evidence\":[{\"record_id\":\"H041-N04\",\"excerpt\":\"Quick hello with Dr. Lam.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5489,
+      "output_tokens": 326,
+      "reported_cost_usd": 0.0291153,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.046339000022272
+  }
+]

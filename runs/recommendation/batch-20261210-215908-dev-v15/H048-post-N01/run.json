@@ -1,0 +1,81 @@
+{
+  "run_id": "H048-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H048",
+  "decision_at": "2026-01-28T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep gave a group presentation on NATALEE results and the adjuvant indication with the approved visual aid to Dr. Okonkwo, her two nurse practitioners and several nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Went through the NATALEE results and the adjuvant indication with the approved visual aid."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and chooses depending on the patient; no request or question was recorded.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and picks depending on the patient."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a completed presentation and a statement of the physician's practice, with no request, question or logistics issue to act on. Her treatment choices are her own and are not a basis for any action.",
+        "evidence": [
+          {
+            "record_id": "H048-N01",
+            "excerpt": "picks depending on the patient"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep gave a group presentation on NATALEE results and the adjuvant indication with the approved visual aid to Dr. Okonkwo, her two nurse practitioners and several nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"Went through the NATALEE results and the adjuvant indication with the approved visual aid.\"}]},{\"summary\":\"Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and chooses depending on the patient; no request or question was recorded.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"Dr. Okonkwo said she uses both CDK4/6 options in the adjuvant setting and picks depending on the patient.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records a completed presentation and a statement of the physician's practice, with no request, question or logistics issue to act on. Her treatment choices are her own and are not a basis for any action.\",\"evidence\":[{\"record_id\":\"H048-N01\",\"excerpt\":\"picks depending on the patient\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H048-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5142,
+    "output_tokens": 545,
+    "reported_cost_usd": 0.030005599999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.724,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.721
+}

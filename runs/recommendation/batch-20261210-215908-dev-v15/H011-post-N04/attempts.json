@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist said the monitoring calendars dropped off in March have been useful.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the monitoring calendars have been useful\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the monitoring calendars Dr. Lindqvist requested in February\"}]},{\"summary\":\"Dr. Lindqvist asked whether an approved patient-friendly sheet exists explaining why ECG visits are scheduled early in treatment; the note does not record that one was given.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]},{\"summary\":\"The rep recorded that no other requests were raised during the brief visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Lindqvist asked for an approved patient-friendly sheet on why ECG visits are scheduled early, and the note does not record one as provided. The rep can check whether such approved material exists and, if it does, bring it; if none exists, tell her so.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5788,
+      "output_tokens": 941,
+      "reported_cost_usd": 0.04315480000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.604626833985094
+  }
+]

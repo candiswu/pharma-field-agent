@@ -1,0 +1,107 @@
+{
+  "run_id": "H047-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "decision_at": "2026-04-21T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep saw Dr. Pryor in the office and left the approved dosing card; the note records no question or request from him.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N04",
+            "excerpt": "Saw Dr. Pryor in the office and left the approved dosing card."
+          }
+        ]
+      },
+      {
+        "summary": "The rep corrected the Feb 9 entry: the practice is Lakeridge, not Lakeside, and the benefits question came from Dr. Pryor's coordinator, not the physician.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N04",
+            "excerpt": "Correction to my Feb 9 entry: had the practice name wrong. The benefits question came from Dr. Pryor's coordinator at Lakeridge."
+          },
+          {
+            "record_id": "H047-N02",
+            "excerpt": "Stopped by Lakeside to see Dr. Pryor but he wasn't available."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator previously reported that the benefits check was completed with the access contact's help, so no new access support is indicated by the correction.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H047-N03",
+            "excerpt": "She said it was done with the access contact's help and the patient has started treatment."
+          },
+          {
+            "record_id": "H047-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Pryor's coordinator asked about."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a materials drop-off and a record correction with no new request; the coordinator reported the benefits check was already completed, so no new assistance is needed.",
+        "evidence": [
+          {
+            "record_id": "H047-N04",
+            "excerpt": "The benefits question came from Dr. Pryor's coordinator at Lakeridge."
+          },
+          {
+            "record_id": "H047-N03",
+            "excerpt": "She said it was done with the access contact's help"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep saw Dr. Pryor in the office and left the approved dosing card; the note records no question or request from him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N04\",\"excerpt\":\"Saw Dr. Pryor in the office and left the approved dosing card.\"}]},{\"summary\":\"The rep corrected the Feb 9 entry: the practice is Lakeridge, not Lakeside, and the benefits question came from Dr. Pryor's coordinator, not the physician.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N04\",\"excerpt\":\"Correction to my Feb 9 entry: had the practice name wrong. The benefits question came from Dr. Pryor's coordinator at Lakeridge.\"},{\"record_id\":\"H047-N02\",\"excerpt\":\"Stopped by Lakeside to see Dr. Pryor but he wasn't available.\"}]},{\"summary\":\"The coordinator previously reported that the benefits check was completed with the access contact's help, so no new access support is indicated by the correction.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H047-N03\",\"excerpt\":\"She said it was done with the access contact's help and the patient has started treatment.\"},{\"record_id\":\"H047-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Pryor's coordinator asked about.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note records a materials drop-off and a record correction with no new request; the coordinator reported the benefits check was already completed, so no new assistance is needed.\",\"evidence\":[{\"record_id\":\"H047-N04\",\"excerpt\":\"The benefits question came from Dr. Pryor's coordinator at Lakeridge.\"},{\"record_id\":\"H047-N03\",\"excerpt\":\"She said it was done with the access contact's help\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H047-N04",
+    "H047-N01",
+    "H047-N02",
+    "H047-N03",
+    "H047-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5177,
+    "output_tokens": 1073,
+    "reported_cost_usd": 0.0434309,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.562,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.556
+}

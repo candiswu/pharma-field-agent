@@ -2,7 +2,7 @@
 
 Who: an insights analyst or data steward in commercial operations. Decision: is the AI's reading of
 this note (who said it, theme, topic, access status) right, so it may enter Brand insights and Field
-leadership? Metric it protects: the accuracy of every number the Command Center shows.
+leadership? Metric it protects: the accuracy of every number the Field Insights Hub shows.
 
 The reviewer sees the note and the territory, never the rep (project privacy choice, Candis
 2026-12-04), and never the rep's private suggestions or ratings. Safety is not reviewed here: any

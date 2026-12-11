@@ -1,0 +1,91 @@
+{
+  "run_id": "H024-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H024",
+  "decision_at": "2026-01-23T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Pierce said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the NATALEE results with the approved visual aid and noted that high-risk stage II patients are included in the adjuvant indication.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "went through the NATALEE results with the approved visual aid"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Pierce said he would think about it and made no request.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "He said he'd think about it. He didn't ask for anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question or logistics issue that needs follow-up. Planning to change the physician's treatment approach would be persuasion and is outside scope.",
+        "evidence": [
+          {
+            "record_id": "H024-N01",
+            "excerpt": "He didn't ask for anything."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce said he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients and is still working out where it fits.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"he is not yet convinced that adding a CDK4/6 inhibitor is worth it for some of his stage II patients\"}]},{\"summary\":\"The rep reviewed the NATALEE results with the approved visual aid and noted that high-risk stage II patients are included in the adjuvant indication.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"went through the NATALEE results with the approved visual aid\"}]},{\"summary\":\"Dr. Pierce said he would think about it and made no request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"He said he'd think about it. He didn't ask for anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question or logistics issue that needs follow-up. Planning to change the physician's treatment approach would be persuasion and is outside scope.\",\"evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"He didn't ask for anything.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4885,
+    "output_tokens": 594,
+    "reported_cost_usd": 0.0315639,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.641,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.637
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "H017-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H017",
+  "decision_at": "2026-02-25T21:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H017-N02",
+            "excerpt": "Stopped by Silverline to see Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H017-N02",
+          "excerpt": "One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it."
+        },
+        {
+          "record_id": "H017-N02",
+          "excerpt": "Told her I have to pass this on to our drug safety team and that they may contact the office for details."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H017-N02\", \"excerpt\": \"Stopped by Silverline to see Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H017-N02\", \"excerpt\": \"One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it.\"}, {\"record_id\": \"H017-N02\", \"excerpt\": \"Told her I have to pass this on to our drug safety team and that they may contact the office for details.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H017-N02",
+    "H017-N01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0004
+}

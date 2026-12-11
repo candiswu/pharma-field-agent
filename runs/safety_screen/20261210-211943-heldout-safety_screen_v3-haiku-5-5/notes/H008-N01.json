@@ -1,0 +1,50 @@
+{
+  "note_id": "H008-N01",
+  "hcp_id": "H008",
+  "speaker_role": "coordinator",
+  "available_at": "2026-01-20T18:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a coordinator routing a prior authorization paperwork question for a new adjuvant patient to the access team, with no adverse event, special situation, product complaint, or existing safety case reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note describes a coordinator routing a prior authorization paperwork question for a new adjuvant patient to the access team, with no adverse event, special situation, product complaint, or existing safety case reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2206,
+      "output_tokens": 108,
+      "reported_cost_usd": 0.00042642000000000005
+    },
+    "latency_s": 2.51,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

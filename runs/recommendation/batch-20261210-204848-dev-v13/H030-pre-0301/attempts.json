@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"recap\":\"On 2026-01-09 Dr. O'Neill said his coordinator needed help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription, and the rep offered an access contact. The rep recorded submitting an introduction to the access contact on 2026-01-12. A 2026-02-05 note states the access contact reached the coordinator and is helping with the benefits check. No record documents the outcome of the benefits check.\",\"recap_evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office.\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}],\"outstanding_items\":[{\"description\":\"Benefits check support for Dr. O'Neill's coordinator on what a patient's insurance will cover for adjuvant Kisqali. The access contact reached the coordinator and was helping as of 2026-02-05; the benefits check outcome is not documented.\",\"known_status\":\"contact_made\",\"uncertainty\":\"No record after 2026-02-05 shows whether the benefits check was completed or what the coverage result was; outcome remains unknown.\",\"evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"Offered to have the access contact call his coordinator.\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the access contact's benefits check help is complete or still in progress, without speculating on the coverage result.\",\"Confirm whether the office needs any further connection to access & reimbursement for this or other benefits questions.\"],\"clarification_questions\":[\"Has the access contact completed the benefits check with Dr. O'Neill's coordinator, or is it still in progress?\",\"Does the coordinator still need any further support from access & reimbursement, or is the request resolved from the office's perspective?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 3594,
+      "output_tokens": 1044,
+      "reported_cost_usd": 0.0383085,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 14.393213041010313
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "run_id": "H019-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-04-22T15:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that the office is still waiting for the insurer's response on the patient's prior authorization, so it is still pending even though Dr. Ruiz had earlier thought it was sorted out.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "the office is still waiting to hear back from the insurer on that patient's prior authorization"
+          },
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She thinks it got sorted out but wasn't certain."
+          }
+        ]
+      },
+      {
+        "summary": "Access support for this prior authorization is already underway: the rep submitted an introduction, and the access contact began working on the documentation with the coordinator.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ruiz's office"
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the coordinator to confirm the next visit; the note does not say whether the visit was confirmed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "Called Dr. Ruiz's coordinator to confirm my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The prior authorization is still pending with the insurer, and the access contact is already engaged, so the rep should confirm that this existing support is still active rather than open a new request. This is a status check, not a promise of any coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H019-N04",
+            "excerpt": "still waiting to hear back from the insurer"
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the office is still waiting for the insurer's response on the patient's prior authorization, so it is still pending even though Dr. Ruiz had earlier thought it was sorted out.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"the office is still waiting to hear back from the insurer on that patient's prior authorization\"},{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"}]},{\"summary\":\"Access support for this prior authorization is already underway: the rep submitted an introduction, and the access contact began working on the documentation with the coordinator.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]},{\"summary\":\"The rep called the coordinator to confirm the next visit; the note does not say whether the visit was confirmed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"Called Dr. Ruiz's coordinator to confirm my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"handled_by\":\"access_reimbursement\",\"rationale\":\"The prior authorization is still pending with the insurer, and the access contact is already engaged, so the rep should confirm that this existing support is still active rather than open a new request. This is a status check, not a promise of any coverage outcome.\",\"evidence\":[{\"record_id\":\"H019-N04\",\"excerpt\":\"still waiting to hear back from the insurer\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N04",
+    "H019-N01",
+    "H019-N02",
+    "H019-N03",
+    "H019-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5467,
+    "output_tokens": 1004,
+    "reported_cost_usd": 0.0424277,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.807,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.8
+}

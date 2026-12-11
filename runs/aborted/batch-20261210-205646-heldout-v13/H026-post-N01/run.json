@@ -1,0 +1,104 @@
+{
+  "run_id": "H026-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H026",
+  "decision_at": "2026-02-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The physician asked how the primary endpoint in NATALEE was defined.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "how the primary endpoint in the trial was defined"
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed the physician where the clinical studies section of the PI defines the primary endpoint, addressing the first question with on-label material.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "Showed him where the clinical studies section of the PI defines the primary endpoint"
+          }
+        ]
+      },
+      {
+        "summary": "The physician asked whether longer follow-up from the NATALEE study has been published.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "whether longer follow-up from the study has been published"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would submit a medical information request for the follow-up question; no record documents that it was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "told him I would submit a medical information request"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician's unsolicited question about published longer-term follow-up from NATALEE belongs with medical information, and the rep only stated an intent to submit the request. Submitting it would fulfill the commitment recorded in the note.",
+        "evidence": [
+          {
+            "record_id": "H026-N01",
+            "excerpt": "For the follow-up question, told him I would submit a medical information request."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The physician asked how the primary endpoint in NATALEE was defined.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"how the primary endpoint in the trial was defined\"}]},{\"summary\":\"The rep showed the physician where the clinical studies section of the PI defines the primary endpoint, addressing the first question with on-label material.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"Showed him where the clinical studies section of the PI defines the primary endpoint\"}]},{\"summary\":\"The physician asked whether longer follow-up from the NATALEE study has been published.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"whether longer follow-up from the study has been published\"}]},{\"summary\":\"The rep said they would submit a medical information request for the follow-up question; no record documents that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"told him I would submit a medical information request\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician's unsolicited question about published longer-term follow-up from NATALEE belongs with medical information, and the rep only stated an intent to submit the request. Submitting it would fulfill the commitment recorded in the note.\",\"evidence\":[{\"record_id\":\"H026-N01\",\"excerpt\":\"For the follow-up question, told him I would submit a medical information request.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H026-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4819,
+    "output_tokens": 641,
+    "reported_cost_usd": 0.03188969999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.75,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.747
+}

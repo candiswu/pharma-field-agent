@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Feld asked a general question about how often ECGs are recommended during the first months of Kisqali treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"He had a general question about how often ECGs are recommended during the first months of Kisqali treatment.\"}]},{\"summary\":\"The rep pointed Dr. Feld to the PI monitoring section and offered a medical information request, which he accepted; the note does not record that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"Pointed him to the monitoring section of the PI and offered to put in a medical information request so he could get a written answer. He said yes to the request.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Feld accepted the offer of a written medical information answer to his unsolicited ECG monitoring question, and no record shows the request was submitted. Route it to medical information for a written response.\",\"evidence\":[{\"record_id\":\"H012-N02\",\"excerpt\":\"offered to put in a medical information request so he could get a written answer. He said yes to the request.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5396,
+      "output_tokens": 690,
+      "reported_cost_usd": 0.035594900000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.317137959005777
+  }
+]

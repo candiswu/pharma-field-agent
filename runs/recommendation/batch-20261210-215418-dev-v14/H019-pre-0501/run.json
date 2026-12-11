@@ -1,0 +1,102 @@
+{
+  "run_id": "H019-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H019",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Ruiz asked on 2026-01-14 who could help with a prior authorization the health plan sent back for more documentation, and the rep submitted an introduction to the access contact on 2026-01-15. By 2026-02-11 the access contact had reached the coordinator and they began the documentation together. Dr. Ruiz was unsure on 2026-03-18 whether it was resolved, and on 2026-04-22 the coordinator said the office is still waiting to hear back from the insurer; the coordinator also confirmed the rep's next visit then.",
+    "recap_evidence": [
+      {
+        "record_id": "H019-N01",
+        "excerpt": "the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation"
+      },
+      {
+        "record_id": "H019-E01",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Ruiz's office"
+      },
+      {
+        "record_id": "H019-N02",
+        "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+      },
+      {
+        "record_id": "H019-N03",
+        "excerpt": "She thinks it got sorted out but wasn't certain."
+      },
+      {
+        "record_id": "H019-N04",
+        "excerpt": "the office is still waiting to hear back from the insurer on that patient's prior authorization"
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The prior authorization the health plan returned for more documentation is still pending. The access contact connected with the office and began the documentation, but the insurer's decision is not documented.",
+        "known_status": "contact_made",
+        "uncertainty": "The insurer's outcome is unknown. Dr. Ruiz thought it was sorted out (2026-03-18), but the coordinator later said the office is still waiting on the insurer (2026-04-22). Whether the documentation was resubmitted is not recorded.",
+        "evidence": [
+          {
+            "record_id": "H019-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ruiz's office regarding a patient's prior authorization"
+          },
+          {
+            "record_id": "H019-N02",
+            "excerpt": "The access contact reached her, and the two of them have started on the prior authorization documentation together."
+          },
+          {
+            "record_id": "H019-N03",
+            "excerpt": "She thinks it got sorted out but wasn't certain."
+          },
+          {
+            "record_id": "H019-N04",
+            "excerpt": "the office is still waiting to hear back from the insurer on that patient's prior authorization"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask whether the office has heard back from the insurer on the pending prior authorization and whether it wants continued help from the access contact, without implying any coverage outcome.",
+      "Confirm the visit logistics that were arranged with Dr. Ruiz's coordinator on 2026-04-22."
+    ],
+    "clarification_questions": [
+      "Has the access contact recorded whether the additional documentation was resubmitted to the health plan, and when?",
+      "Does the office want the access contact to follow up with the insurer again, or do they already have it in hand?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Ruiz asked on 2026-01-14 who could help with a prior authorization the health plan sent back for more documentation, and the rep submitted an introduction to the access contact on 2026-01-15. By 2026-02-11 the access contact had reached the coordinator and they began the documentation together. Dr. Ruiz was unsure on 2026-03-18 whether it was resolved, and on 2026-04-22 the coordinator said the office is still waiting to hear back from the insurer; the coordinator also confirmed the rep's next visit then.\",\"recap_evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation\"},{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"},{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N04\",\"excerpt\":\"the office is still waiting to hear back from the insurer on that patient's prior authorization\"}],\"outstanding_items\":[{\"description\":\"The prior authorization the health plan returned for more documentation is still pending. The access contact connected with the office and began the documentation, but the insurer's decision is not documented.\",\"known_status\":\"contact_made\",\"uncertainty\":\"The insurer's outcome is unknown. Dr. Ruiz thought it was sorted out (2026-03-18), but the coordinator later said the office is still waiting on the insurer (2026-04-22). Whether the documentation was resubmitted is not recorded.\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office regarding a patient's prior authorization\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"},{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N04\",\"excerpt\":\"the office is still waiting to hear back from the insurer on that patient's prior authorization\"}]}],\"discussion_objectives\":[\"Ask whether the office has heard back from the insurer on the pending prior authorization and whether it wants continued help from the access contact, without implying any coverage outcome.\",\"Confirm the visit logistics that were arranged with Dr. Ruiz's coordinator on 2026-04-22.\"],\"clarification_questions\":[\"Has the access contact recorded whether the additional documentation was resubmitted to the health plan, and when?\",\"Does the office want the access contact to follow up with the insurer again, or do they already have it in hand?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N01",
+    "H019-N02",
+    "H019-N03",
+    "H019-N04",
+    "H019-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3985,
+    "output_tokens": 1298,
+    "reported_cost_usd": 0.045537499999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.521,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.518
+}

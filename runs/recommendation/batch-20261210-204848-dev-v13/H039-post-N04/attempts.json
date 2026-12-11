@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep briefly saw Dr. Benson between patients and left patient brochures for her nurses; no new request, question or issue was recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N04\",\"excerpt\":\"left patient brochures for her nurses. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only a brief visit and a brochure drop-off, with no request or open issue. The earlier pharmacy-hold item is not mentioned in this note and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H039-N04\",\"excerpt\":\"Nothing new.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5130,
+      "output_tokens": 435,
+      "reported_cost_usd": 0.030304,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.751429541007383
+  }
+]

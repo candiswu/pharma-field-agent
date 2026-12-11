@@ -1,0 +1,90 @@
+{
+  "run_id": "H046-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "decision_at": "2026-04-16T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ellison's physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the PA the access contact can call the office, but no record shows a referral was submitted or contact made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Let her know the access contact can call the office about it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The PA raised an out-of-pocket affordability concern and the rep said the access contact can call; no record shows that hand-off was made. The access team owns affordability and financial-help questions.",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "what help exists for a patient worried about out-of-pocket cost"
+          },
+          {
+            "record_id": "H046-N03",
+            "excerpt": "the access contact can call the office about it"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ellison's physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told the PA the access contact can call the office, but no record shows a referral was submitted or contact made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The PA raised an out-of-pocket affordability concern and the rep said the access contact can call; no record shows that hand-off was made. The access team owns affordability and financial-help questions.\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"what help exists for a patient worried about out-of-pocket cost\"},{\"record_id\":\"H046-N03\",\"excerpt\":\"the access contact can call the office about it\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N03",
+    "H046-N01",
+    "H046-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5399,
+    "output_tokens": 723,
+    "reported_cost_usd": 0.0356758,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.154,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.148
+}

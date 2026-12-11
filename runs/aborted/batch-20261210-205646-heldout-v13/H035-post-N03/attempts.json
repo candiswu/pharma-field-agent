@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan said she believes the patient's coverage was approved, which is her own unconfirmed belief and not a documented outcome.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N03\",\"excerpt\":\"She said she believes the patient's coverage was approved.\"}]},{\"summary\":\"This conflicts with an earlier secondhand report from a nurse, not the physician, that the patient's coverage was denied.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"the nurse mentioned she had heard the patient's coverage was denied\"}]},{\"summary\":\"The rep already submitted an introduction to the access contact about this patient's coverage, so access help is already underway; what that contact has done since is unknown.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician believes coverage was approved, but a nurse earlier heard it was denied, so the current status is unclear. Confirming it with the office decides whether any further access help is needed.\",\"evidence\":[{\"record_id\":\"H035-N03\",\"excerpt\":\"she believes the patient's coverage was approved\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"An access introduction was already submitted for this coverage question. The rep can check its status with the access contact instead of opening a duplicate request.\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Actual current coverage status for the patient (the physician's belief of approval conflicts with the nurse's secondhand report of denial)\",\"Whether the access contact has connected with the office since the 2026-01-16 introduction\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5103,
+      "output_tokens": 1192,
+      "reported_cost_usd": 0.04524670000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.60375045897672
+  }
+]

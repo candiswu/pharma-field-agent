@@ -44,6 +44,19 @@ alignment_published_at: "2025-12-15T09:00"
 plan_cycles:
   - {cycle: "2026-Q1", months: ["2026-01", "2026-02", "2026-03"], published_at: "2025-12-15T09:00"}
   - {cycle: "2026-Q2", months: ["2026-04", "2026-05", "2026-06"], published_at: "2026-03-16T09:00"}
+# Target doctors the rep has no notes about (ctx_v2 on; Kira 2026-12-10). Real call plans list more target doctors
+# than a rep reaches in a cycle, so reach and coverage are below 100%; in ctx_v1 every target came from the notes,
+# so reach was always 100% (unrealistic). These doctors are on the plan at 1 call a month, aligned to the territory,
+# and get an occasional call with no note (call_probability_per_month in calls_rules.yaml). They have no notes and
+# brand data rows from brand_v4 on (plan_only_prescribers in brand_rules.yaml); ctx_v2 goals use district_forecast_by_set.
+#   PROPOSED-A#T9: counts per territory chosen so cycle reach lands near 75-85%; industry coverage figures seen
+#   (60-70% for launches, a generic vendor library, not registered) and S085 (calls are a proxy) are not oncology
+#   benchmarks, so the numbers stay an assumption.
+plan_only_targets:
+  applies_to_sets: [ctx_v2]
+  per_territory: {T01: 8, T02: 8, T03: 6}
+  planned_calls_per_month: 1
+
 plan_frequency:
   values: [1, 2]
   share_two_per_month: 0.4
@@ -67,6 +80,18 @@ district_forecast:
   "2026-04": 50
   "2026-05": 52
   "2026-06": 52
+# ctx_v2 forecast (Kira 2026-12-10): brand_v4 now also covers the plan-only target doctors (syndicated data covers
+# every prescriber), so the district's NBRx is ~1.58x the note-doctor panel. Same PROPOSED-A#T7 basis: the forecast is
+# scaled by that one factor (not fitted month by month), so attainment keeps its shape (about 70% in January to
+# about 95% in June, year to date in the high 70s as before). ctx_v1 keeps district_forecast above.
+district_forecast_by_set:
+  ctx_v2:
+    "2026-01": 74
+    "2026-02": 74
+    "2026-03": 78
+    "2026-04": 78
+    "2026-05": 82
+    "2026-06": 82
 # Allocation driver: territory market-potential index (in reality: claims-based eligible-patient
 # estimates bought from a data vendor). Territory level only, never per HCP (no HCP ranking).
 #   PROPOSED-A#T8: fictional indices; South is smaller (fewer prescribers in the panel).

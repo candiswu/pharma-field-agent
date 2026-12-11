@@ -1,0 +1,96 @@
+{
+  "run_id": "H023-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-02-09T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "A nurse in Dr. Chen's office asked how practices usually explain the 21-days-on, 7-days-off dosing schedule.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the dosing section of the PI; the note does not say whether that met her need.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the office to confirm the next visit; the note does not record whether it was confirmed.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Called Dr. Chen's office to confirm my next visit"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The nurse's question is about how practices explain the on-label dosing schedule, which is practical oral-therapy education for office staff. The rep could offer a clinical educator session or label-based onboarding materials if the office wants more than the PI reference.",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"A nurse in Dr. Chen's office asked how practices usually explain the 21-days-on, 7-days-off dosing schedule.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule\"}]},{\"summary\":\"The rep pointed the nurse to the dosing section of the PI; the note does not say whether that met her need.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]},{\"summary\":\"The rep called the office to confirm the next visit; the note does not record whether it was confirmed.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Called Dr. Chen's office to confirm my next visit\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The nurse's question is about how practices explain the on-label dosing schedule, which is practical oral-therapy education for office staff. The rep could offer a clinical educator session or label-based onboarding materials if the office wants more than the PI reference.\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N02",
+    "H023-N01",
+    "H023-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5025,
+    "output_tokens": 1102,
+    "reported_cost_usd": 0.0428391,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.122,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.975
+}

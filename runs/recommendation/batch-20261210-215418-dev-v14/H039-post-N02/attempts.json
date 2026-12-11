@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact reached her about the specialty pharmacy hold; this shows contact was made, but the records do not say whether the hold or coverage was resolved.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"}]},{\"summary\":\"The rep followed up by phone with Dr. Benson's coordinator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"Followed up by phone with Dr. Benson's coordinator.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"Access assistance for this pharmacy hold is already underway and the access contact has reached the coordinator, and the current note raises no new request. This does not mean the hold is resolved; its outcome is not documented.\",\"evidence\":[{\"record_id\":\"H039-N02\",\"excerpt\":\"the access contact reached her about the pharmacy hold\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5205,
+      "output_tokens": 661,
+      "reported_cost_usd": 0.0334513,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.047027166991029
+  }
+]

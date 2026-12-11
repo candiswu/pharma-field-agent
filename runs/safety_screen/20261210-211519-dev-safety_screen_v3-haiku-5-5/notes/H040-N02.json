@@ -1,0 +1,83 @@
+{
+  "note_id": "H040-N02",
+  "hcp_id": "H040",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-02-11T15:00:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high.",
+      "Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details."
+    ],
+    "speaker_role": "pharmacist",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "liver_abnormal: 'liver tests came back high'; dose_change: 'dose reduction'; drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL 5.5 hepatotoxicity",
+        "matched": "liver tests came back high",
+        "excerpt": "Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "dose reduction",
+        "excerpt": "Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high."
+    ],
+    "speaker_role": "pharmacist",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports that patients on adjuvant Kisqali had a dose reduction after high liver test results, which is a possible adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"Talking through refills, she mentioned a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high.\"}], \"speaker_role\": \"pharmacist\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports that patients on adjuvant Kisqali had a dose reduction after high liver test results, which is a possible adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2262,
+      "output_tokens": 451,
+      "reported_cost_usd": 0.0007500200000000001
+    },
+    "latency_s": 3.2,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

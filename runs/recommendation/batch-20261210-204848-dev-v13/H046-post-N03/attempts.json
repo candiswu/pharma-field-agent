@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told the PA the access contact can call the office; this is an offer, and no referral or contact is documented as made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}]},{\"summary\":\"Dr. Ellison was in clinic during the visit; the request came from her PA, not the physician.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Stopped by Bluff City while Dr. Ellison was in clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The PA asked about help for a patient's out-of-pocket cost, and the rep offered an access contact call. No submission or contact is documented yet, so the rep can decide whether to route the request to the access and reimbursement team.\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali\"},{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5061,
+      "output_tokens": 925,
+      "reported_cost_usd": 0.03953450000000001,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.438450582994847
+  }
+]

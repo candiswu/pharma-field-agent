@@ -1,0 +1,132 @@
+{
+  "run_id": "H006-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H006",
+  "decision_at": "2026-04-08T13:10:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse educator called about the patient materials; the note does not say what she needs, and no record shows the materials promised in February were delivered.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "Call from the nurse educator about the patient materials."
+          }
+        ]
+      },
+      {
+        "summary": "The rep had previously said they would bring approved patient education materials to the nurse educator.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse educator asked what they should check for a patient on adjuvant Kisqali whose heart feels like it's racing, which is a clinical question about a specific patient.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The note does not say what the nurse educator needs regarding the patient materials, such as delivery, content or quantity. The answer decides whether the rep provides approved materials or does something else.",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "Call from the nurse educator about the patient materials."
+          },
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "This is an unsolicited clinical question about what to check in a specific patient, so the rep should not answer it, and patient management belongs to the prescriber. Medical information can respond in writing if the nurse educator wants that.",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "What the nurse educator needs regarding the patient materials"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H006-N03",
+          "excerpt": "a patient on adjuvant Kisqali whose heart feels like it's racing"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient's heart feels like it's racing",
+      "missing_details": [
+        "patient identifiers (e.g., age, initials)",
+        "onset date and duration of the event",
+        "patient outcome and any evaluation performed",
+        "dose and therapy start date",
+        "concomitant medications and relevant history",
+        "nurse educator's name and contact details"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse educator called about the patient materials; the note does not say what she needs, and no record shows the materials promised in February were delivered.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"Call from the nurse educator about the patient materials.\"}]},{\"summary\":\"The rep had previously said they would bring approved patient education materials to the nurse educator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"}]},{\"summary\":\"The nurse educator asked what they should check for a patient on adjuvant Kisqali whose heart feels like it's racing, which is a clinical question about a specific patient.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The note does not say what the nurse educator needs regarding the patient materials, such as delivery, content or quantity. The answer decides whether the rep provides approved materials or does something else.\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"Call from the nurse educator about the patient materials.\"},{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"}],\"assumptions\":[]},{\"action_type\":\"request_medical_follow_up\",\"handled_by\":\"medical_information\",\"rationale\":\"This is an unsolicited clinical question about what to check in a specific patient, so the rep should not answer it, and patient management belongs to the prescriber. Medical information can respond in writing if the nurse educator wants that.\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"What the nurse educator needs regarding the patient materials\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"a patient on adjuvant Kisqali whose heart feels like it's racing\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient's heart feels like it's racing\",\"missing_details\":[\"patient identifiers (e.g., age, initials)\",\"onset date and duration of the event\",\"patient outcome and any evaluation performed\",\"dose and therapy start date\",\"concomitant medications and relevant history\",\"nurse educator's name and contact details\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N03",
+    "H006-N01",
+    "H006-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5100,
+    "output_tokens": 1703,
+    "reported_cost_usd": 0.0554395,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 29.495,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 29.343
+}

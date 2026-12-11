@@ -50,7 +50,9 @@ def test_goal_gap_is_as_of_and_lagged():
     june = [r for r in rows if r["month"] == "2026-06"]
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
-    assert may["T01"]["goal"] == 21 and may["T01"]["actual"] == 18 and may["T01"]["gap"] == -3
+    # approved_v4 + brand_v4 incl. plan-only targets, ctx_v2 forecast (projected decimals, S026): May, North
+    assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
+    assert may["T01"]["gap"] == pytest.approx(-11.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
     assert {r["cycle"] for r in early} == {"2026-Q1"}  # Q2 goals invisible before Mar 16
 
@@ -59,7 +61,8 @@ def test_goals_sum_to_district_forecast():
     by_month: dict[str, int] = {}
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
-    assert by_month["2026-01"] == 48 and by_month["2026-06"] == 52
+    # ctx_v2 forecast (district_forecast_by_set)
+    assert by_month["2026-01"] == 74 and by_month["2026-06"] == 82
 
 
 def test_access_issue_territory_uses_alignment():
@@ -161,7 +164,7 @@ def test_lineage_page_is_for_the_platform_owner_only():
     at = _page("6_Lineage.py", role="ai_ops")
     assert not at.error
     at = _page("6_Lineage.py")
-    at.selectbox[0].select("Prescription data (brand_v3)").run()
+    at.selectbox[0].select("Prescription data (brand_v4)").run()
     text = _text(at)
     title = cc_data.source_register()["S025"]["title"]
     assert title in text  # expanders render their content in AppTest
@@ -306,9 +309,9 @@ def test_baseline_comparison_has_both_splits_and_model_adds():
     assert set(top) == {"dev", "heldout"}
     for r in top.values():
         assert r["model"] > r["rule baseline"]
-    # approved_v3 held-out (run once, Dec 4) vs the rule baseline on the same 80 cases
-    assert top["heldout"]["model batch"] == "batch-20261204-195737-heldout-v11"
-    assert top["heldout"]["cases"].endswith("/80 vs 74/80")
+    # approved_v4 held-out (frozen eval-freeze-20261210, run once Dec 10) vs the rule baseline on the same 105 cases
+    assert top["heldout"]["model batch"] == "batch-20261210-211118-heldout-v13"
+    assert top["heldout"]["cases"].endswith("/105 vs 100/105")
 
 
 def test_quality_page_shows_baseline_gap():
@@ -333,7 +336,7 @@ def test_every_rn_key_resolves_to_a_registered_source():
 
 def test_lineage_page_shows_rn_as_source():
     at = _page("6_Lineage.py")
-    at.selectbox[0].select("Payers and PA policies (ctx_v1 formulary)").run()
+    at.selectbox[0].select("Payers and PA policies (ctx_v2 formulary)").run()
     text = _text(at)
     assert "S039:" in text and "cited as `RN1-11`" in text
     assert "not yet in the source register" not in text
@@ -364,3 +367,22 @@ def test_territory_rx_has_class_share_on_brand_v4():
     months = cc_data.territory_rx(path)
     assert len(months) == 6 and all(0 < m["trx_share"] < 1 for m in months)
     assert months[-1]["trx"] > months[0]["trx"]  # stock on a 3-year course still building (S034)
+
+
+def test_segment_rules():
+    assert cc_data.segment_of(0, 0) == "No CDK4/6 starts yet"
+    assert cc_data.segment_of(0, 2) == "Not yet prescribing Kisqali"
+    assert cc_data.segment_of(1.2, 2) == "Kisqali-first"
+    assert cc_data.segment_of(1, 2) == "Uses both"
+    assert cc_data.segment_of(0.4, 2) == "Mainly abemaciclib"
+
+
+def test_adoption_segments_counts_and_unknowns():
+    rows, no_rx = cc_data.adoption_segments(datetime(2026, 6, 30, 23, 59))
+    assert rows and {r["segment"] for r in rows} <= set(cc_data.SEGMENTS)
+    assert not any("hcp_id" in r for r in rows)  # counts only, no doctor listed
+    # not-reported prescribers (3 note doctors + 4 plan-only targets in brand_v4) stay unknown, never zero
+    assert sum(no_rx.values()) == 7
+    early, _ = cc_data.adoption_segments(datetime(2026, 1, 1))
+    # lag: nothing published yet in early January
+    assert sum(r["doctors"] for r in early) < sum(r["doctors"] for r in rows)

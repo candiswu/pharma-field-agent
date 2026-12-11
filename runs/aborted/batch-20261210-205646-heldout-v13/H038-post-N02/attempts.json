@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Jensen asked for printed copies of the prescribing information to keep in the clinic.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic.\"}]},{\"summary\":\"The rep said they would bring printed PI copies; the records do not document that this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Jensen asked for printed prescribing information for the clinic and the rep committed to bring some, but no record shows they were delivered. The rep can provide approved PI copies directly.\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic.\"},{\"record_id\":\"H038-N02\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4867,
+      "output_tokens": 471,
+      "reported_cost_usd": 0.0288939,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.6700022500008345
+  }
+]

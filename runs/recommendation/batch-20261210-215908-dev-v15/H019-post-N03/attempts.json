@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ruiz raised her patient's prior authorization again and said she believes it was resolved but was not certain, so its current status is unconfirmed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"}]},{\"summary\":\"Access help for this same prior authorization is already underway: the rep submitted the introduction to the access contact, and the access contact then started on the documentation with the coordinator.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"handled_by\":\"access_reimbursement\",\"rationale\":\"The physician is unsure whether the prior authorization was resolved, and access support for it is already in progress. The rep should check status with the existing access contact rather than open a new request.\",\"evidence\":[{\"record_id\":\"H019-N03\",\"excerpt\":\"She thinks it got sorted out but wasn't certain.\"},{\"record_id\":\"H019-N02\",\"excerpt\":\"have started on the prior authorization documentation together\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the prior authorization was approved, is still pending, or needs further action; no record documents an outcome.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5445,
+      "output_tokens": 818,
+      "reported_cost_usd": 0.0378992,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.750861791020725
+  }
+]

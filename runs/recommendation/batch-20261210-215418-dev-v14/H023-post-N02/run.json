@@ -1,0 +1,97 @@
+{
+  "run_id": "H023-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H023",
+  "decision_at": "2026-02-09T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the PI dosing section, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the office to confirm the next visit with Dr. Chen.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Called Dr. Chen's office to confirm my next visit"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse's question was answered on-label by pointing to the PI, and she asked for nothing more. At the upcoming visit, the rep could offer approved practical dosing-schedule material if the office wants it.",
+        "evidence": [
+          {
+            "record_id": "H023-N02",
+            "excerpt": "asking how practices usually explain the 21-days-on, 7-days-off schedule"
+          },
+          {
+            "record_id": "H023-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Chen's nurses asked how practices usually explain the 21-days-on, 7-days-off dosing schedule.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"one of her nurses came on the line asking how practices usually explain the 21-days-on, 7-days-off schedule\"}]},{\"summary\":\"The rep pointed the nurse to the PI dosing section, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]},{\"summary\":\"The rep called the office to confirm the next visit with Dr. Chen.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"Called Dr. Chen's office to confirm my next visit\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse's question was answered on-label by pointing to the PI, and she asked for nothing more. At the upcoming visit, the rep could offer approved practical dosing-schedule material if the office wants it.\",\"evidence\":[{\"record_id\":\"H023-N02\",\"excerpt\":\"asking how practices usually explain the 21-days-on, 7-days-off schedule\"},{\"record_id\":\"H023-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H023-N02",
+    "H023-N01",
+    "H023-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5268,
+    "output_tokens": 874,
+    "reported_cost_usd": 0.0382373,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.071,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.066
+}
