@@ -617,3 +617,17 @@ def test_live_access_issue_reaches_field_leadership_tagged():
     at = _page("2_Field_leadership.py", role="leadership")
     text = _text(at)
     assert "from live calls in the Rep Assistant" in text
+
+
+def test_field_leadership_maps_open_access_issues_by_place_in_new_york():
+    """Candis, Dec 11 (A42): a map of open access issues by place, under 'Open access issues', so a
+    district manager can send access support by area. Counts only: no doctor names in the tooltip."""
+    at = _page("2_Field_leadership.py")
+    decks = at.get("deck_gl_json_chart")
+    assert len(decks) == 1
+    spec = json.loads(decks[0].proto.json)
+    view = spec["initialViewState"]
+    assert 40.4 < view["latitude"] < 41.9 and -74.4 < view["longitude"] < -72.8  # New York
+    rows = spec["layers"][0]["data"]
+    assert rows and all("open access issue" in r["count"] for r in rows)
+    assert not any("Dr." in str(v) for r in rows for v in r.values())  # counts, never doctor names

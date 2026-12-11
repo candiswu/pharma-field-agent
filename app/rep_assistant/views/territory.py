@@ -3,7 +3,7 @@
 Own territory only (BUSINESS_CASE R1/R2): no other rep's numbers, no comparison, no ranking. Goal
 progress is context for the rep (incentive pay is set against this goal); it never orders the
 follow-up list. Dec 11 (Candis): a map of the rep's own doctors, for planning visits by area (A42:
-fictional practices at real Ohio city points).
+fictional practices at real New York place points).
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ if mine:
             "open": f"{n} open item{'s' if n != 1 else ''}" if n else "nothing open",
         })  # fmt: skip
     ui.legend({"Has open items": "#f47230", "Nothing open": "#9AA0A6"})
-    ui.map_points(pts, tooltip="<b>{name}</b><br/>{site}<br/>{city}, Ohio · {open}",
+    ui.map_points(pts, tooltip="<b>{name}</b><br/>{site}<br/>{city}, NY · {open}",
                   key="my-map", height=340)  # fmt: skip
     by_city = (
         pd.DataFrame(pts)
@@ -61,7 +61,7 @@ if mine:
         .sort_values("City")
     )
     st.dataframe(by_city, hide_index=True, width="stretch")
-    st.caption("Group visits by city to save driving time. " + geo.CAPTION)
+    st.caption("Group visits by place to save travel time. " + geo.CAPTION)
     st.subheader("Your goal")
 
 metric = (view.metric or "").upper().replace("RX", "Rx")  # nbrx -> NBRx

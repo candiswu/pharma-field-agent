@@ -1,11 +1,22 @@
 """Build fictional practice locations for the maps (A42, Proposed; Candis, Dec 11).
 
-The pilot district is placed in Ohio: North around Cleveland and Toledo, Central around Columbus,
-South around Cincinnati and Dayton. Real US territories are aligned by ZIP code (Oracle Siebel and
-Veeva Align documentation, source register); we use whole cities instead, which is enough for a demo
-map. Each fictional practice gets a real city's Census internal point (TIGERweb Places, INTPTLAT /
-INTPTLON) plus a small fixed offset, so practices in one city don't sit on top of each other. Never a
-street address, never a real practice: the practice names are invented.
+The pilot district is placed in the New York metro area (Candis, Dec 11: "a map that's local to NY"),
+following Kira's nine territories inside the three payer regions (A39):
+
+    North    T01 North (Westchester), T04 North Ridge (Rockland, Ramapo ridge),
+             T05 North Valley (Hudson Valley)
+    Central  T02 Central (Manhattan, Bronx, Queens), T06 Central Plains (Hempstead Plains, Nassau),
+             T07 Central Lakes (Lake Grove / Lake Ronkonkoma, Suffolk)
+    South    T03 South (Brooklyn, Staten Island), T08 South Coast (Long Island South Shore),
+             T09 South Bay (Great South Bay)
+
+Real US territories are aligned by ZIP code (Oracle Siebel and Veeva Align documentation, source
+register); we use whole places instead, which is enough for a demo map. Each fictional practice gets a
+real place's Census internal point (TIGERweb: Incorporated Places, Census Designated Places, or
+County Subdivisions for the five NYC boroughs; INTPTLAT / INTPTLON) plus a small fixed offset, so
+practices in one place don't sit on top of each other. Never a street address, never a real practice:
+the practice names are invented, and the points are place centers, not the many real cancer centers
+in this area.
 
 Run: PYTHONPATH=src python scripts/build_site_geography.py
 Writes data/pilot/geo/site_locations.csv (deterministic: the same input gives the same file).
@@ -18,41 +29,74 @@ import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-HCPS = ROOT / "data/pilot/approved_v4/hcps.csv"
-ALIGNMENT = ROOT / "data/pilot/context/ctx_v2/alignment.csv"
+HCPS = ROOT / "data/pilot/approved_v5/hcps.csv"
+ALIGNMENT = ROOT / "data/pilot/context/ctx_v3/alignment.csv"
 OUT = ROOT / "data/pilot/geo/site_locations.csv"
-SOURCE = "US Census Bureau TIGERweb Places (internal point), retrieved 2026-12-11"
+SOURCE = "US Census Bureau TIGERweb (internal point), retrieved 2026-12-11"
 
-# (city, lat, lon, weight): the weight is how many practices a city gets per round, so the big
-# metros hold most practices, as cancer care concentrates in metro areas.
+# (place, lat, lon, weight): the weight is how many practices a place gets per round, so the dense
+# places hold most practices, as cancer care concentrates there. Internal points from TIGERweb,
+# Places_CouSub_ConCity_SubMCD current layers (4 Incorporated Places, 5 Census Designated Places,
+# 1 County Subdivisions), state 36, retrieved 2026-12-11.
 CITIES = {
-    "T01": [  # North
-        ("Cleveland", 41.4784623, -81.6794351, 3),
-        ("Akron", 41.0804559, -81.5214295, 2),
-        ("Toledo", 41.6640710, -83.5818608, 2),
-        ("Canton", 40.8076499, -81.3672284, 1),
-        ("Youngstown", 41.0990950, -80.6459017, 1),
+    "T01": [  # North: Westchester
+        ("White Plains", 41.0238004, -73.7510485, 3),
+        ("Yonkers", 40.9458622, -73.8674464, 3),
+        ("New Rochelle", 40.9232433, -73.7793439, 2),
+        ("Mount Vernon", 40.9131051, -73.8293172, 1),
     ],
-    "T02": [  # Central
-        ("Columbus", 39.9873674, -82.9851797, 4),
-        ("Mansfield", 40.7663082, -82.5316587, 1),
-        ("Newark", 40.0715032, -82.4242210, 1),
-        ("Zanesville", 39.9570266, -82.0119544, 1),
+    "T02": [  # Central: NYC boroughs north of the harbor
+        ("Manhattan", 40.7765730, -73.9702623, 4),
+        ("Bronx", 40.8487111, -73.8529390, 2),
+        ("Queens", 40.6546581, -73.8412089, 2),
     ],
-    "T03": [  # South
-        ("Cincinnati", 39.1401830, -84.5058289, 3),
-        ("Dayton", 39.7847429, -84.1996322, 2),
-        ("Chillicothe", 39.3405024, -82.9961023, 1),
-        ("Portsmouth", 38.7533774, -82.9494591, 1),
-        ("Athens", 39.3262858, -82.1001865, 1),
+    "T03": [  # South: NYC boroughs south of the harbor
+        ("Brooklyn", 40.6350451, -73.9506398, 3),
+        ("Staten Island", 40.5612628, -74.1398995, 1),
+    ],
+    "T04": [  # North Ridge: Rockland County
+        ("Spring Valley", 41.1145669, -74.0487124, 2),
+        ("Nyack", 41.0929498, -73.9152358, 1),
+        ("Suffern", 41.1119828, -74.1413819, 1),
+        ("Haverstraw", 41.1782452, -73.9433313, 1),
+    ],
+    "T05": [  # North Valley: Hudson Valley
+        ("Poughkeepsie", 41.6945945, -73.9198692, 2),
+        ("Newburgh", 41.5032494, -74.0196402, 1),
+        ("Beacon", 41.5032396, -73.9647353, 1),
+        ("Peekskill", 41.2873963, -73.9235971, 1),
+    ],
+    "T06": [  # Central Plains: Hempstead Plains, Nassau County
+        ("Hempstead", 40.7043737, -73.6194451, 2),
+        ("Garden City", 40.7254015, -73.6458824, 1),
+        ("Mineola", 40.7470263, -73.6393630, 1),
+        ("Westbury", 40.7598798, -73.5891846, 1),
+    ],
+    "T07": [  # Central Lakes: central Suffolk County
+        ("Lake Grove", 40.8578166, -73.1168438, 1),
+        ("Lake Ronkonkoma", 40.8303179, -73.1132984, 1),
+        ("Smithtown", 40.8574820, -73.2166698, 1),
+    ],
+    "T08": [  # South Coast: Long Island South Shore
+        ("Long Beach", 40.5858353, -73.6654031, 1),
+        ("Rockville Centre", 40.6640241, -73.6380479, 1),
+        ("Freeport", 40.6508506, -73.5845750, 1),
+        ("Babylon", 40.6936792, -73.3260004, 1),
+    ],
+    "T09": [  # South Bay: Great South Bay
+        ("Bay Shore", 40.7293769, -73.2501414, 2),
+        ("Islip", 40.7303187, -73.2161128, 1),
+        ("Sayville", 40.7475875, -73.0852315, 1),
+        ("Patchogue", 40.7637098, -73.0197730, 1),
     ],
 }
 
 
 def _offset(site_id: str) -> tuple[float, float]:
-    """A fixed offset of up to about 2 km, from the site ID (no randomness between runs)."""
+    """A fixed offset of up to about 1 km, from the site ID (no randomness between runs). Smaller
+    than in a spread-out state because the places here sit close together."""
     h = hashlib.sha1(site_id.encode()).digest()
-    return (h[0] / 255 - 0.5) * 0.036, (h[1] / 255 - 0.5) * 0.05
+    return (h[0] / 255 - 0.5) * 0.018, (h[1] / 255 - 0.5) * 0.024
 
 
 def build() -> list[dict]:
@@ -75,7 +119,7 @@ def build() -> list[dict]:
                 "site_name": sites[site_id],
                 "territory_id": tid,
                 "city": city,
-                "state": "OH",
+                "state": "NY",
                 "lat": round(lat + dlat, 5),
                 "lon": round(lon + dlon, 5),
                 "coord_source": SOURCE,
@@ -93,7 +137,9 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    print(f"{len(rows)} practices placed in {len({r['city'] for r in rows})} Ohio cities → {OUT}")
+    print(
+        f"{len(rows)} practices placed in {len({r['city'] for r in rows})} New York places → {OUT}"
+    )
 
 
 if __name__ == "__main__":

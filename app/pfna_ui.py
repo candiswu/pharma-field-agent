@@ -225,7 +225,7 @@ def map_points(points: list[dict], *, tooltip: str, key: str, height: int = 360)
         rows.append(row)
     lats, lons = [p["lat"] for p in points], [p["lon"] for p in points]
     mid_lat = (max(lats) + min(lats)) / 2
-    # Fit the points' height into ~70% of the map (Mercator stretches latitude ~1.3x in Ohio);
+    # Fit the points' height into ~70% of the map (Mercator stretches latitude ~1.3x at New York's latitude);
     # the map is wide, so longitude rarely binds.
     span = max(max(lats) - min(lats), (max(lons) - min(lons)) * 0.4, 0.2)
     # deck.gl zoom counts 512-px tiles: zoom z shows 360 / (512 * 2**z) degrees per pixel.
