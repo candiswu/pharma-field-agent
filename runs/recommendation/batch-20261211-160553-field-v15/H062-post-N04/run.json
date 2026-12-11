@@ -1,0 +1,127 @@
+{
+  "run_id": "H062-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-04-29T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ostrander's nurse reported that a patient is still waiting on insurer approval and has not started treatment.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H062-N04",
+            "excerpt": "Dr. Ostrander's nurse said that patient is still waiting on approval from the insurer and hasn't started yet."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse's status conflicts with the coordinator's earlier report that coverage came through and the patient was set to start, and the note does not confirm it is the same patient.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "She said the patient's coverage came through and the patient is set to start."
+          },
+          {
+            "record_id": "H062-N04",
+            "excerpt": "that patient is still waiting on approval from the insurer"
+          }
+        ]
+      },
+      {
+        "summary": "Access help was already underway: the rep introduced the coordinator to the access contact for a benefits check.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse's report conflicts with the coordinator's March update that coverage came through. Confirm with the office whether this is the same patient and which approval step is still pending.",
+        "evidence": [
+          {
+            "record_id": "H062-N04",
+            "excerpt": "that patient is still waiting on approval from the insurer and hasn't started yet"
+          },
+          {
+            "record_id": "H062-N03",
+            "excerpt": "the patient's coverage came through and the patient is set to start"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The access contact was already introduced for this office's benefits check. Check whether that engagement is still active before proposing any new access request, so help is not duplicated.",
+        "evidence": [
+          {
+            "record_id": "H062-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check"
+          },
+          {
+            "record_id": "H062-N04",
+            "excerpt": "still waiting on approval from the insurer"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether 'that patient' is the same patient the coordinator described in February and March",
+      "Which approval step is pending with the insurer, given the coordinator's earlier report that coverage came through"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ostrander's nurse reported that a patient is still waiting on insurer approval and has not started treatment.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H062-N04\",\"excerpt\":\"Dr. Ostrander's nurse said that patient is still waiting on approval from the insurer and hasn't started yet.\"}]},{\"summary\":\"The nurse's status conflicts with the coordinator's earlier report that coverage came through and the patient was set to start, and the note does not confirm it is the same patient.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"},{\"record_id\":\"H062-N04\",\"excerpt\":\"that patient is still waiting on approval from the insurer\"}]},{\"summary\":\"Access help was already underway: the rep introduced the coordinator to the access contact for a benefits check.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The nurse's report conflicts with the coordinator's March update that coverage came through. Confirm with the office whether this is the same patient and which approval step is still pending.\",\"evidence\":[{\"record_id\":\"H062-N04\",\"excerpt\":\"that patient is still waiting on approval from the insurer and hasn't started yet\"},{\"record_id\":\"H062-N03\",\"excerpt\":\"the patient's coverage came through and the patient is set to start\"}],\"assumptions\":[]},{\"action_type\":\"check_existing_assistance\",\"handled_by\":\"access_reimbursement\",\"rationale\":\"The access contact was already introduced for this office's benefits check. Check whether that engagement is still active before proposing any new access request, so help is not duplicated.\",\"evidence\":[{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check\"},{\"record_id\":\"H062-N04\",\"excerpt\":\"still waiting on approval from the insurer\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether 'that patient' is the same patient the coordinator described in February and March\",\"Which approval step is pending with the insurer, given the coordinator's earlier report that coverage came through\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N04",
+    "H062-N01",
+    "H062-N02",
+    "H062-N03",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5506,
+    "output_tokens": 1179,
+    "reported_cost_usd": 0.030505799999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.0,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.995
+}

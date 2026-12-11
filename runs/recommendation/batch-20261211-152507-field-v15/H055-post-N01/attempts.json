@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oyelaran asked whether a specific patient of his with high-risk node-negative disease would have qualified for NATALEE.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"He asked whether a patient of his with high-risk node-negative disease would have qualified for NATALEE.\"}]},{\"summary\":\"The rep declined to address the specific patient, pointed to the PI clinical studies section, and offered a medical information request, which the physician accepted; the note does not record it as submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Told him I can't speak to a specific patient and showed him where the clinical studies section of the PI describes who was enrolled.\"},{\"record_id\":\"H055-N01\",\"excerpt\":\"Offered a medical information request for anything beyond that, and he agreed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician agreed to a medical information request for his question about NATALEE enrollment beyond what the PI describes, and the note does not show it was submitted. Medical information gives the written answer; any decision about his specific patient stays with the prescriber.\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Offered a medical information request for anything beyond that, and he agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5171,
+      "output_tokens": 739,
+      "reported_cost_usd": 0.0340248,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.663081875012722
+  }
+]

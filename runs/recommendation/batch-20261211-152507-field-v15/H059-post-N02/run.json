@@ -1,0 +1,86 @@
+{
+  "run_id": "H059-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H059",
+  "decision_at": "2026-03-30T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse practitioner asked for patient brochures, and the note does not record them as given.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H059-N02",
+            "excerpt": "The NP asked for patient brochures."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Marchetti said he is sticking with what he knows for now, consistent with his earlier stated comfort with abemaciclib.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H059-N02",
+            "excerpt": "Dr. Marchetti said he is sticking with what he knows for now."
+          },
+          {
+            "record_id": "H059-N01",
+            "excerpt": "He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The NP asked for patient brochures and the note does not record them as provided. The rep can supply approved patient brochures directly.",
+        "evidence": [
+          {
+            "record_id": "H059-N02",
+            "excerpt": "The NP asked for patient brochures."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner asked for patient brochures, and the note does not record them as given.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"The NP asked for patient brochures.\"}]},{\"summary\":\"Dr. Marchetti said he is sticking with what he knows for now, consistent with his earlier stated comfort with abemaciclib.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"Dr. Marchetti said he is sticking with what he knows for now.\"},{\"record_id\":\"H059-N01\",\"excerpt\":\"He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The NP asked for patient brochures and the note does not record them as provided. The rep can supply approved patient brochures directly.\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"The NP asked for patient brochures.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H059-N02",
+    "H059-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5199,
+    "output_tokens": 476,
+    "reported_cost_usd": 0.0291276,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.35,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.34
+}

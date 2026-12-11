@@ -1,0 +1,71 @@
+{
+  "run_id": "H073-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H073",
+  "decision_at": "2026-01-13T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep made a brief in-person stop with Dr. Mosley and recorded nothing new from him.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H073-N01",
+            "excerpt": "Quick in-person stop with Dr. Mosley between patients. Nothing new from him."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics issue to act on. This does not mean any earlier item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H073-N01",
+            "excerpt": "Nothing new from him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep made a brief in-person stop with Dr. Mosley and recorded nothing new from him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H073-N01\",\"excerpt\":\"Quick in-person stop with Dr. Mosley between patients. Nothing new from him.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records no request, question or logistics issue to act on. This does not mean any earlier item is resolved.\",\"evidence\":[{\"record_id\":\"H073-N01\",\"excerpt\":\"Nothing new from him.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H073-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5059,
+    "output_tokens": 296,
+    "reported_cost_usd": 0.0127487,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.498,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.495
+}

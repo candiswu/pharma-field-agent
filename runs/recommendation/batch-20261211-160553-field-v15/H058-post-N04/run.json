@@ -1,0 +1,83 @@
+{
+  "run_id": "H058-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H058",
+  "decision_at": "2026-04-02T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the office's written appeal is still pending with the insurer and no response has been received; access support for this issue was already introduced (H058-E01) and is in contact with the coordinator (H058-N03).",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H058-N04",
+            "excerpt": "She said the appeal is still with the insurer and they haven't heard back."
+          },
+          {
+            "record_id": "H058-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the prior authorization denial Dr. Whitcombe raised"
+          },
+          {
+            "record_id": "H058-N03",
+            "excerpt": "Coordinator said they had talked."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The appeal is still pending, and access support for this issue is already underway. The current note contains no new request, so no new action is needed; this does not mean the issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H058-N04",
+            "excerpt": "the appeal is still with the insurer and they haven't heard back"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the office's written appeal is still pending with the insurer and no response has been received; access support for this issue was already introduced (H058-E01) and is in contact with the coordinator (H058-N03).\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H058-N04\",\"excerpt\":\"She said the appeal is still with the insurer and they haven't heard back.\"},{\"record_id\":\"H058-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the prior authorization denial Dr. Whitcombe raised\"},{\"record_id\":\"H058-N03\",\"excerpt\":\"Coordinator said they had talked.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The appeal is still pending, and access support for this issue is already underway. The current note contains no new request, so no new action is needed; this does not mean the issue is resolved.\",\"evidence\":[{\"record_id\":\"H058-N04\",\"excerpt\":\"the appeal is still with the insurer and they haven't heard back\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H058-N04",
+    "H058-N01",
+    "H058-N02",
+    "H058-N03",
+    "H058-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5626,
+    "output_tokens": 558,
+    "reported_cost_usd": 0.0180874,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.771,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.755
+}

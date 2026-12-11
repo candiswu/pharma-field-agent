@@ -4,10 +4,10 @@ Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
 - demo_crm/validated/              (Proposed SPEC v1.15: the demo CRM's validated layer = the golden
-                                   approved_v4 notes + live notes a reviewer approved; pfna.crm)
-- data/pilot/brand/brand_v4/       (synthetic Rx data, available_at-dated)
+                                   approved_v5 notes + live notes a reviewer approved; pfna.crm)
+- data/pilot/brand/brand_v5/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
-- data/pilot/context/ctx_v2/       (territories, alignment, goals; via pfna.context, as-of)
+- data/pilot/context/ctx_v3/       (territories, alignment, goals; via pfna.context, as-of)
 - runs/safety_screen/ (per-note screen output for the safety queue; score.json aggregates for Quality),
   runs/eval_gate/, runs/baseline/ (Quality page; derived scores only)
 - config/*.yaml, research/source_register.csv, docs/ASSUMPTIONS.md (Lineage page)
@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GOLDEN = ROOT / "data/pilot/approved_v4"  # read only; the demo CRM is copied from it on reset
+GOLDEN = ROOT / "data/pilot/approved_v5"  # read only; the demo CRM is copied from it on reset
 
 from pfna import crm  # noqa: E402
 
@@ -34,8 +34,8 @@ crm.ensure()
 DATA = (
     crm.validated_dir()
 )  # validated layer only: the Field Insights Hub never reads unreviewed notes
-BRAND = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
-CONTEXT_SET = ROOT / "data/pilot/context/ctx_v2"
+BRAND = ROOT / "data/pilot/brand/brand_v5/brand_metrics.csv"
+CONTEXT_SET = ROOT / "data/pilot/context/ctx_v3"
 INSIGHTS_RUNS = ROOT / "runs/insights"
 REC_RUNS = ROOT / "runs/recommendation"
 DOLLAR_CONFIG = ROOT / "app/dashboard_config.json"
@@ -459,9 +459,17 @@ NOT_CALLED_DAYS = 60
 segment_of = hcp_seg.adoption_of
 
 
-def _targets(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND):
-    """Target doctors aligned to a territory on ``as_of``, their year-to-date prescription sums from
-    data published by then (lag, A13), and their last call. Shared by the segment views."""
+def _targets(
+    as_of: datetime,
+    set_dir: Path = CONTEXT_SET,
+    brand: Path = BRAND,
+    rx_published_by: datetime | None = None,
+    rx_from_month: str | None = None,
+):
+    """Target doctors aligned to a territory on ``as_of``, their prescription sums from data published
+    by ``rx_published_by`` (default ``as_of``; lag, A13) for months from ``rx_from_month`` on (default:
+    all), and their last call by ``as_of``. Shared by the segment views."""
+    rx_published_by = rx_published_by or as_of
     from pfna.context import as_of as visible
     from pfna.context import load_context
 
@@ -472,7 +480,12 @@ def _targets(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND):
     }
     rx: dict[str, dict[str, float]] = {}
     for r in _csv(brand):
-        if r["family"] == "B" and r["hcp_id"] in hcp_terr and _dt(r["available_at"]) <= as_of:
+        if (
+            r["family"] == "B"
+            and r["hcp_id"] in hcp_terr
+            and _dt(r["available_at"]) <= rx_published_by
+            and (rx_from_month is None or r["month"] >= rx_from_month)
+        ):
             d = rx.setdefault(r["hcp_id"], {})
             d[r["measure"]] = d.get(r["measure"], 0.0) + float(r["value"])
     last_call: dict[str, datetime] = {}
@@ -511,11 +524,18 @@ def adoption_segments(
 def hcp_segments(
     as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
 ) -> tuple[dict[str, dict], int]:
-    """Each target doctor's potential tier, adoption group and segment (A38), from prescription data
-    published by ``as_of``. INTERNAL: pages show counts per segment, never a doctor's own segment.
-    Potential = CDK4/6 class prescriptions year to date. Returns (per doctor, doctors without
-    prescription data: unknown, never counted as zero)."""
-    names, hcp_terr, rx, last_call = _targets(as_of, set_dir, brand)
+    """Each target doctor's potential tier, adoption group and segment (A38) from the latest segment
+    build published by ``as_of``: prescription data published by the build date, last 12 months only.
+    Segments are held between builds, like real target lists; territory and last call are as of
+    ``as_of``. INTERNAL: pages show counts per segment, never a doctor's own segment. Returns (per
+    doctor, doctors without prescription data in the build: unknown, never counted as zero)."""
+    build = hcp_seg.latest_build(as_of)
+    if build is None:
+        names, hcp_terr, _, _ = _targets(as_of, set_dir, brand)
+        return {}, len(hcp_terr)
+    names, hcp_terr, rx, last_call = _targets(
+        as_of, set_dir, brand, rx_published_by=build, rx_from_month=hcp_seg.window_start(build)
+    )
     known = {h: d for h, d in rx.items() if "class_nbrx" in d and "class_trx" in d}
     tiers = hcp_seg.potential_tiers({h: d["class_trx"] for h, d in known.items()})
     out = {}
@@ -532,6 +552,20 @@ def hcp_segments(
             "last_call": last_call.get(h),
         }
     return out, len(hcp_terr) - len(out)
+
+
+def segment_build(as_of: datetime, brand: Path = BRAND) -> dict:
+    """Which segment build is in force on ``as_of``: its date, the prescription months it used (published
+    by the build date, last 12 months) and the next rebuild. Read from the data, so it follows any change."""
+    build = hcp_seg.latest_build(as_of)
+    months: list[str] = []
+    if build is not None:
+        start = hcp_seg.window_start(build)
+        months = sorted({
+            r["month"] for r in _csv(brand)
+            if r["family"] == "B" and _dt(r["available_at"]) <= build and r["month"] >= start
+        })  # fmt: skip
+    return {"build": build, "months": months, "next": hcp_seg.next_build(as_of)}
 
 
 # Theme types that describe a barrier to treatment or a need the field can act on. Safety themes go
@@ -570,7 +604,25 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
             "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
             "open_access_issues": open_issues.get(s, 0),
             "starts_at_risk_usd": open_issues.get(s, 0) * per_issue,
+            "small": len(members) < hcp_seg.MIN_SEGMENT_DOCTORS,
         })  # fmt: skip
+    # A segment of one or two doctors would show those doctors' own prescription numbers, so its rates
+    # are hidden (counts and actions stay). Volume shares add up to 100%, so if exactly one share is
+    # hidden, the next smallest is hidden too and the hidden one can't be worked out (A18's rule).
+    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden as
+    # well. Totals are known (the headline), so the hidden segments together must hold at least 3 doctors;
+    # if not, the next smallest segment is hidden too. Shares are hidden by the same rule.
+    for r in rows:
+        if r["small"]:
+            r["volume_share"] = r["kisqali_new_share"] = None
+            r["open_access_issues"] = r["starts_at_risk_usd"] = r["not_called"] = None
+    while 0 < sum(
+        r["doctors"] for r in rows if r["small"]
+    ) < hcp_seg.MIN_SEGMENT_DOCTORS and not all(r["small"] for r in rows):
+        nxt = min((r for r in rows if not r["small"]), key=lambda r: r["doctors"])
+        nxt["small"] = True
+        nxt["volume_share"] = nxt["kisqali_new_share"] = None
+        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = nxt["not_called"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]
@@ -586,6 +638,9 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         by_territory[k] = by_territory.get(k, 0) + 1
     return {
         "segments": rows,
+        "open_issues_total": sum(
+            open_issues.values()
+        ),  # all segments together (= the headline count)
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
         "grid": grid,
@@ -593,6 +648,11 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "doctors": len(docs),
         "no_data": no_data,
         "per_issue_usd": per_issue,
+        **segment_build(as_of),
+        # totals only (no doctor ids), for "Kisqali's share across all doctors" next to a segment's share
+        "doctor_totals": [
+            {"nbrx": x["nbrx"], "class_nbrx": x["class_nbrx"]} for x in docs.values()
+        ],
     }
 
 
@@ -1361,10 +1421,10 @@ SOURCE_REGISTER = ROOT / "research/source_register.csv"
 ASSUMPTIONS = ROOT / "docs/ASSUMPTIONS.md"
 RESEARCH_NOTES = ROOT / "research/notes/2026-11-24_researcher_runs.md"
 LINEAGE_FILES = [
-    ("CRM call activity (ctx_v2 calls)", ROOT / "config/calls_rules.yaml"),
-    ("Territories, call plan, goals (ctx_v2)", ROOT / "config/territory_rules.yaml"),
-    ("Payers and PA policies (ctx_v2 formulary)", ROOT / "config/formulary_rules.yaml"),
-    ("Prescription data (brand_v4)", ROOT / "config/brand_rules.yaml"),
+    ("CRM call activity (ctx_v3 calls)", ROOT / "config/calls_rules.yaml"),
+    ("Territories, call plan, goals (ctx_v3)", ROOT / "config/territory_rules.yaml"),
+    ("Payers and PA policies (ctx_v3 formulary)", ROOT / "config/formulary_rules.yaml"),
+    ("Prescription data (brand_v5)", ROOT / "config/brand_rules.yaml"),
     ("Synthetic rep notes (generator)", ROOT / "docs/synthetic_data/SYNTHETIC_DATA_AGENT.md"),
 ]
 
@@ -1588,6 +1648,22 @@ def live_safety_items(as_of: datetime) -> list[dict]:
     return out
 
 
+def analysed_notes_by_quarter(ins: dict) -> dict[str, int]:
+    """Every note the AI read successfully (with or without a theme), by quarter of the interaction:
+    the denominator for theme rates, so a quarter with fewer notes doesn't look like a falling theme.
+    Batch notes take their date from the run's data folder; reviewed live notes from the demo CRM."""
+    when = {
+        nid: m["occurred_at"] for nid, m in notes_meta(ROOT / ins["manifest"]["data_dir"]).items()
+    }
+    when.update({row["note_id"]: row["occurred_at"] for row, _ in crm.validated_live_tags()})
+    out: dict[str, int] = {}
+    for r in ins["records"]:
+        if r.get("status") == "complete" and r["note_id"] in when:
+            q = f"Q{(int(when[r['note_id']][5:7]) - 1) // 3 + 1}"
+            out[q] = out.get(q, 0) + 1
+    return out
+
+
 def load_insights(run_dir: Path | None) -> dict | None:
     """The saved insights run plus every live note the rep confirmed (held-out ones excluded).
 
@@ -1615,3 +1691,37 @@ def load_insights(run_dir: Path | None) -> dict | None:
     ins = {**ins, "records": ins["records"] + [r.to_json() for r in records]}
     ins["themes"] = ins["themes"] + theme_rows(records, notes, terr)
     return ins
+
+
+# ---- executive trend view: the same headline numbers at earlier dates (Overview, Field leadership) ----
+
+
+def quarter_start_before(as_of: datetime) -> datetime:
+    """End of the previous quarter (the comparison point for 'vs last quarter'), e.g. Jun 30 -> Mar 31 23:59."""
+    first_month = 3 * ((as_of.month - 1) // 3) + 1
+    return datetime(as_of.year, first_month, 1) - timedelta(minutes=1)
+
+
+def month_ends(start: datetime, end: datetime) -> list[datetime]:
+    """Last minute of every month from start's month through end's month (end itself if mid-month)."""
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        last = datetime(y, m, calendar.monthrange(y, m)[1], 23, 59)
+        out.append(min(last, end))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def headline_at(insights: dict | None, when: datetime) -> dict:
+    """Open and resolved access issues and safety forwarding as known at `when`, by the same rules as
+    the Overview's headline numbers, so a past value and today's value are always comparable."""
+    n_open = n_res = 0
+    if insights:
+        issues = access_issues(insights, as_of=when, territories=territory_of(when))
+        n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
+        n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+    sf = safety_summary(when)  # the same safety numbers as every other Hub page (rep forwards)
+    judged, on_time = sf["judged"], sf["on_time"]
+    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(sf["items"]),
+            "safety_judged": judged, "safety_on_time": on_time,
+            "on_time_rate": on_time / judged if judged else None}  # fmt: skip

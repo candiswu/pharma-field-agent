@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the office's written appeal is still with the insurer and no decision has been received, so the outcome is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H058-N04\",\"excerpt\":\"She said the appeal is still with the insurer and they haven't heard back.\"}]},{\"summary\":\"Access support for this denial is already underway: the rep submitted an introduction to the access contact, the contact spoke with the coordinator, and the office sent a written appeal.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H058-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the prior authorization denial Dr. Whitcombe raised\"},{\"record_id\":\"H058-N03\",\"excerpt\":\"Coordinator said they had talked.\"},{\"record_id\":\"H058-N03\",\"excerpt\":\"the office has sent a written appeal with the additional documentation\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note is a status update on an appeal that is still pending, and access assistance is already underway with no new request. This does not mean the appeal is resolved.\",\"evidence\":[{\"record_id\":\"H058-N04\",\"excerpt\":\"the appeal is still with the insurer and they haven't heard back\"},{\"record_id\":\"H058-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5624,
+      "output_tokens": 713,
+      "reported_cost_usd": 0.0372854,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.160107750009047
+  }
+]

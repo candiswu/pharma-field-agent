@@ -14,7 +14,7 @@ from datetime import datetime, time
 
 import pandas as pd
 import streamlit as st
-from cc_common import footer, page_setup, require, ui
+from cc_common import footer, glossary, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_SAFETY_STATES,
@@ -382,4 +382,5 @@ st.caption(
     "Earlier intake decisions in the pilot are synthetic, made by one stated rule. No commercial "
     "actions or prescription data appear here."
 )
+glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()

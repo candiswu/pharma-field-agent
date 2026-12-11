@@ -1,0 +1,87 @@
+{
+  "run_id": "H059-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H059",
+  "decision_at": "2026-06-18T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Marchetti asked whether NATALEE enrolled patients without node involvement.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H059-N03",
+            "excerpt": "He asked whether NATALEE enrolled patients without node involvement."
+          }
+        ]
+      },
+      {
+        "summary": "The rep answered on-label from the approved visual aid and pointed to the clinical studies section of the PI; no further request was recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H059-N03",
+            "excerpt": "Walked him through the study population on the approved visual aid"
+          },
+          {
+            "record_id": "H059-N03",
+            "excerpt": "Showed him where the clinical studies section of the PI lays out the full criteria."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician's question was answered on-label with approved material and the PI, and nothing further was requested. The earlier NP brochure request is not raised in this note and is left to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H059-N03",
+            "excerpt": "Showed him where the clinical studies section of the PI lays out the full criteria."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Marchetti asked whether NATALEE enrolled patients without node involvement.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H059-N03\",\"excerpt\":\"He asked whether NATALEE enrolled patients without node involvement.\"}]},{\"summary\":\"The rep answered on-label from the approved visual aid and pointed to the clinical studies section of the PI; no further request was recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H059-N03\",\"excerpt\":\"Walked him through the study population on the approved visual aid\"},{\"record_id\":\"H059-N03\",\"excerpt\":\"Showed him where the clinical studies section of the PI lays out the full criteria.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician's question was answered on-label with approved material and the PI, and nothing further was requested. The earlier NP brochure request is not raised in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H059-N03\",\"excerpt\":\"Showed him where the clinical studies section of the PI lays out the full criteria.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H059-N03",
+    "H059-N01",
+    "H059-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5378,
+    "output_tokens": 476,
+    "reported_cost_usd": 0.01631,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.255,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.195
+}

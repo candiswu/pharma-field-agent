@@ -2,7 +2,7 @@
 
 Fictional. Built by `scripts/generate_context_data.py` (no model calls) on top of the notes below (notes unchanged). Rules: `config/calls_rules.yaml`, `config/territory_rules.yaml`, `config/formulary_rules.yaml`. Unsourced rules are tagged `PROPOSED-A#...` there and in `docs/worklog/data-spine.md`. Runtime access only through `pfna.context` (as-of filter).
 
-- Rules sha 6881d3f12cfee5e2, seed 20261124; period 2026-01-01 to 2026-06-30
+- Rules sha 6328d47362d981a6, seed 20261124; period 2026-01-01 to 2026-06-30
 - Note sets: data/pilot/approved_v4, data/pilot/generated/smoke-1 (192 notes)
 - Calls: 376 (anchor 5, noted 192, plan 179); channels: email 34, in_person 254, phone 57, virtual 31
 - Territories: 3; aligned HCPs: 70; call-plan rows: 140; goal rows: 18

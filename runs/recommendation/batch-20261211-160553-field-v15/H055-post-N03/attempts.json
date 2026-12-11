@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oyelaran's nurse said the office is running low on dosing cards and asked for more.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H055-N03\",\"excerpt\":\"She said they're running low and asked for more.\"}]},{\"summary\":\"The rep said they would bring dosing cards; the note does not record that they have been delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H055-N03\",\"excerpt\":\"Told her I'd bring them.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for more dosing cards and the rep said they would bring them; nothing records that the cards were delivered.\",\"evidence\":[{\"record_id\":\"H055-N03\",\"excerpt\":\"She said they're running low and asked for more.\"},{\"record_id\":\"H055-N03\",\"excerpt\":\"Told her I'd bring them.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5447,
+      "output_tokens": 423,
+      "reported_cost_usd": 0.0153975,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.395325250021415
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "run_id": "H060-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H060",
+  "decision_at": "2026-03-12T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Delacroix asked about longer-term results from NATALEE and agreed to have her question sent to medical information.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE."
+          },
+          {
+            "record_id": "H060-N02",
+            "excerpt": "she was fine with that"
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to send the question to medical information; the note does not record that it was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Offered to send her question to medical information"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited scientific question about longer-term NATALEE results and accepted a medical information response; the rep's offer is not yet a documented submission.",
+        "evidence": [
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE."
+          },
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Offered to send her question to medical information and she was fine with that."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Delacroix asked about longer-term results from NATALEE and agreed to have her question sent to medical information.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"she was fine with that\"}]},{\"summary\":\"The rep offered to send the question to medical information; the note does not record that it was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Offered to send her question to medical information\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited scientific question about longer-term NATALEE results and accepted a medical information response; the rep's offer is not yet a documented submission.\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"Offered to send her question to medical information and she was fine with that.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N02",
+    "H060-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5238,
+    "output_tokens": 513,
+    "reported_cost_usd": 0.0301436,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.062,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.984
+}

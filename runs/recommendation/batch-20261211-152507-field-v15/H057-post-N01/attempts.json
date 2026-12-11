@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Front desk stated the practice now sees reps by scheduled appointment only.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"Front desk said the practice now sees reps by scheduled appointment only.\"}]},{\"summary\":\"Front desk offered to set up a virtual visit with Dr. Chu instead of an in-person drop-in.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"They offered to set up a virtual visit with Dr. Chu instead.\"}]},{\"summary\":\"Rep stopped by the practice without a scheduled appointment.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"Stopped by Fernhill Cancer Care.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office now requires scheduled appointments and offered a virtual visit with Dr. Chu; the rep can decide whether to accept that offer or schedule an appointment through the front desk.\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"the practice now sees reps by scheduled appointment only\"},{\"record_id\":\"H057-N01\",\"excerpt\":\"They offered to set up a virtual visit with Dr. Chu instead.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5091,
+      "output_tokens": 570,
+      "reported_cost_usd": 0.0299966,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.038836332998471
+  }
+]

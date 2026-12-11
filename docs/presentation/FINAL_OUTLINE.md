@@ -133,7 +133,7 @@ Start from the Overview screen the demo ended on.
 
 | Likely question | Short answer |
 |---|---|
-| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (91 sources in the register, 46 with a publication date). |
+| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (105 sources in the register, 55 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
 | How did you get $388k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
 | Did the AI improve outcomes? | We don't claim that. We measure decisions it makes correctly; outcomes need the pilot. |
 | No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect. That's why the pilot gate is no misses on the audit, measured continuously. |
@@ -155,7 +155,8 @@ Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, wh
   (S001) on therapy for up to 3 years (S009, S039): new patients level off at ~56% of new CDK4/6 starts (Novartis
   claims above 60% in the US, S084) while TRx keeps rising ~+32% Jan to Jun. Novartis's global sales (all settings,
   direction only) were still growing in early 2026 but more slowly (S083). On the demo screen (Jun 30, Jan-May
-  published) the TRx trend reads +21% and the share 55%: June data is not out yet. The build
+  published) TRx reads +21% (Apr–May vs Jan–Feb) and new-patient share 54%, flat while CDK4/6 new patients grew
+  38% (55% year to date): June data is not out yet. The build
   fails if the data leaves these bands. Researched by our researcher agent; US prescription counts are not public,
   so we match direction and size, not exact numbers (A13).
 - **Looks like syndicated data.** Values are projected estimates with decimals (e.g. 3.4 TRx), like IQVIA

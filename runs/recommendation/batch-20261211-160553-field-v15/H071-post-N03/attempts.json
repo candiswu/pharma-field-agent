@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Baptiste said the practice's treatment pathway lists abemaciclib first for node-positive patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H071-N03\",\"excerpt\":\"He said the practice's treatment pathway lists abemaciclib first for node-positive patients.\"}]},{\"summary\":\"Dr. Baptiste asked for the approved NATALEE summary to share with the pathway committee.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H071-N03\",\"excerpt\":\"He asked for the approved NATALEE summary to share with the pathway committee.\"}]},{\"summary\":\"The rep sent copies of the requested summary after the call, so the request is documented as fulfilled.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H071-N03\",\"excerpt\":\"Sent him copies after the call.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The only request in the current note, the approved NATALEE summary, is documented as sent. The pathway committee's decision belongs to the practice, so no step to influence it is proposed.\",\"evidence\":[{\"record_id\":\"H071-N03\",\"excerpt\":\"Sent him copies after the call.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5401,
+      "output_tokens": 584,
+      "reported_cost_usd": 0.0186933,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.781975374993635
+  }
+]

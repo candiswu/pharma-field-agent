@@ -1,0 +1,79 @@
+{
+  "run_id": "H060-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H060",
+  "decision_at": "2026-06-04T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Delacroix said she still uses endocrine therapy alone for most stage II patients and is considering adding Kisqali for the highest-risk ones; this restates her approach from January and raises no request, question or logistics need.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H060-N04",
+            "excerpt": "she's still using endocrine therapy alone for most of her stage II patients and is considering adding Kisqali for the highest-risk ones"
+          },
+          {
+            "record_id": "H060-N01",
+            "excerpt": "she keeps added therapy for her highest-risk patients"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records the physician's own treatment approach with no request, question or logistics item; her prescribing choices are hers and are not a basis for any action. Earlier items (e.g., the medical information request submitted 2026-03-13) are not raised in this note and belong to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H060-N04",
+            "excerpt": "Stopped in to see Dr. Delacroix."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Delacroix said she still uses endocrine therapy alone for most stage II patients and is considering adding Kisqali for the highest-risk ones; this restates her approach from January and raises no request, question or logistics need.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N04\",\"excerpt\":\"she's still using endocrine therapy alone for most of her stage II patients and is considering adding Kisqali for the highest-risk ones\"},{\"record_id\":\"H060-N01\",\"excerpt\":\"she keeps added therapy for her highest-risk patients\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records the physician's own treatment approach with no request, question or logistics item; her prescribing choices are hers and are not a basis for any action. Earlier items (e.g., the medical information request submitted 2026-03-13) are not raised in this note and belong to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H060-N04\",\"excerpt\":\"Stopped in to see Dr. Delacroix.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N04",
+    "H060-N01",
+    "H060-N02",
+    "H060-N03",
+    "H060-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5591,
+    "output_tokens": 454,
+    "reported_cost_usd": 0.015912799999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.99,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.974
+}

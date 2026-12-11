@@ -190,8 +190,12 @@ after a reset.
   issues by city** (bigger dot = more open issues; hover for the dollar estimate). *"Zanesville has
   3 open access issues, Akron, Canton and Columbus 2 each: that's where the access & reimbursement
   contact goes first."* Territories are listed, never ranked.
-- **Brand insights → What the field hears**: top themes in notes known by Apr 13; small topics are
-  held back for privacy. **HCP segments**: counts only, no doctor listed, reps never see it.
+- **Brand insights** (Kira's one-page story, read top to bottom): the bold headline first (new-patient
+  share vs the CDK4/6 market, and what reps hear from Grow doctors), then the prescription tiles, then
+  **What the field is hearing** (topics as a share of notes; small topics held back for privacy, safety
+  topics never shown here), then **Which doctors** (HCP segments: counts only, no doctor listed, reps
+  never see it) and **Where to act** (open access issues go to the access team in every segment).
+  Read the numbers off the screen on the day: they changed with the 9-rep data.
 
 ## What we cut, and where it went
 

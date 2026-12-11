@@ -1,0 +1,98 @@
+{
+  "run_id": "H070-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H070",
+  "decision_at": "2026-04-24T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the patient's first fill is still stuck and she still does not know why.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H070-N03",
+            "excerpt": "She said the fill is still stuck and she still doesn't know why."
+          }
+        ]
+      },
+      {
+        "summary": "An introduction to the access contact for this specialty pharmacy hold was submitted on 2026-03-03, but the records do not show whether the access contact reached the office or what was found.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H070-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill"
+          },
+          {
+            "record_id": "H070-N02",
+            "excerpt": "She isn't sure whether the hold is on the insurer's side or the pharmacy's."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "An access introduction for this same hold was already submitted, so the rep should check its status with the access contact instead of opening a duplicate request. It is still unknown whether the insurer or the pharmacy is causing the hold.",
+        "evidence": [
+          {
+            "record_id": "H070-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold"
+          },
+          {
+            "record_id": "H070-N03",
+            "excerpt": "the fill is still stuck and she still doesn't know why"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the access contact has reached the coordinator since the 2026-03-03 introduction, and what they found",
+      "Whether the hold is on the insurer's side or the specialty pharmacy's side"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the patient's first fill is still stuck and she still does not know why.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H070-N03\",\"excerpt\":\"She said the fill is still stuck and she still doesn't know why.\"}]},{\"summary\":\"An introduction to the access contact for this specialty pharmacy hold was submitted on 2026-03-03, but the records do not show whether the access contact reached the office or what was found.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"She isn't sure whether the hold is on the insurer's side or the pharmacy's.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"An access introduction for this same hold was already submitted, so the rep should check its status with the access contact instead of opening a duplicate request. It is still unknown whether the insurer or the pharmacy is causing the hold.\",\"evidence\":[{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"},{\"record_id\":\"H070-N03\",\"excerpt\":\"the fill is still stuck and she still doesn't know why\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the access contact has reached the coordinator since the 2026-03-03 introduction, and what they found\",\"Whether the hold is on the insurer's side or the specialty pharmacy's side\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N03",
+    "H070-N01",
+    "H070-N02",
+    "H070-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5404,
+    "output_tokens": 861,
+    "reported_cost_usd": 0.024088200000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.953,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.949
+}

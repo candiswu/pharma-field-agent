@@ -1,0 +1,98 @@
+{
+  "run_id": "H052-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H052",
+  "decision_at": "2026-02-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep used the visual aid to cover the adjuvant indication with a focus on high-risk stage II and III patients.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H052-N01",
+            "excerpt": "Used the visual aid to cover the adjuvant indication, focusing on the high-risk stage II and III patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Solberg said most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects, which is an unsolicited comparative question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H052-N01",
+            "excerpt": "most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects"
+          }
+        ]
+      },
+      {
+        "summary": "The rep declined to make the comparison and offered to send the question to medical information, and Dr. Solberg agreed; the note does not record that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H052-N01",
+            "excerpt": "Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "Dr. Solberg agreed to have her unsolicited comparative side-effect question sent to medical information for a written answer. The note records only the rep's offer, not a submission.",
+        "evidence": [
+          {
+            "record_id": "H052-N01",
+            "excerpt": "asked how Kisqali compares on side effects"
+          },
+          {
+            "record_id": "H052-N01",
+            "excerpt": "offered to send the question to medical information. She agreed."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep used the visual aid to cover the adjuvant indication with a focus on high-risk stage II and III patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"Used the visual aid to cover the adjuvant indication, focusing on the high-risk stage II and III patients.\"}]},{\"summary\":\"Dr. Solberg said most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects, which is an unsolicited comparative question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"most of her node-positive patients go on abemaciclib and asked how Kisqali compares on side effects\"}]},{\"summary\":\"The rep declined to make the comparison and offered to send the question to medical information, and Dr. Solberg agreed; the note does not record that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Solberg agreed to have her unsolicited comparative side-effect question sent to medical information for a written answer. The note records only the rep's offer, not a submission.\",\"evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"asked how Kisqali compares on side effects\"},{\"record_id\":\"H052-N01\",\"excerpt\":\"offered to send the question to medical information. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H052-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5150,
+    "output_tokens": 786,
+    "reported_cost_usd": 0.0348896,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.002,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.997
+}

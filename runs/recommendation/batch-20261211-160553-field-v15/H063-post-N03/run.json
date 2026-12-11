@@ -1,0 +1,73 @@
+{
+  "run_id": "H063-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H063",
+  "decision_at": "2026-05-05T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Banerjee's nurse reported that the monitoring calendars are helping the team plan visits and asked for more copies.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H063-N03",
+            "excerpt": "the monitoring calendars are helping the team plan visits and asked for more copies"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse asked for more copies of the approved monitoring calendar, and the note does not record that they were provided. The rep can supply the approved material directly.",
+        "evidence": [
+          {
+            "record_id": "H063-N03",
+            "excerpt": "asked for more copies"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Banerjee's nurse reported that the monitoring calendars are helping the team plan visits and asked for more copies.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H063-N03\",\"excerpt\":\"the monitoring calendars are helping the team plan visits and asked for more copies\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for more copies of the approved monitoring calendar, and the note does not record that they were provided. The rep can supply the approved material directly.\",\"evidence\":[{\"record_id\":\"H063-N03\",\"excerpt\":\"asked for more copies\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N03",
+    "H063-N01",
+    "H063-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5415,
+    "output_tokens": 339,
+    "reported_cost_usd": 0.013730299999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.858,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.855
+}

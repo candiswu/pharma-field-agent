@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the adjuvant Kisqali dosing card with Dr. Fenwick.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"reviewed the dosing card for adjuvant Kisqali\"}]},{\"summary\":\"Dr. Fenwick said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked the rep to stop by there.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"in-house pharmacy\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Fenwick asked the rep to stop by the practice's in-house pharmacy; the note does not record that this visit happened yet.\",\"evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"asked me to stop by there\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5103,
+      "output_tokens": 462,
+      "reported_cost_usd": 0.016067599999999998,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.149381833005464
+  }
+]

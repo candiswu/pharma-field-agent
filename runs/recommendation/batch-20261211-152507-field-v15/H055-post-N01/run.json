@@ -1,0 +1,88 @@
+{
+  "run_id": "H055-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H055",
+  "decision_at": "2026-02-05T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Oyelaran asked whether a specific patient of his with high-risk node-negative disease would have qualified for NATALEE.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H055-N01",
+            "excerpt": "He asked whether a patient of his with high-risk node-negative disease would have qualified for NATALEE."
+          }
+        ]
+      },
+      {
+        "summary": "The rep declined to address the specific patient, pointed to the PI clinical studies section, and offered a medical information request, which the physician accepted; the note does not record it as submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H055-N01",
+            "excerpt": "Told him I can't speak to a specific patient and showed him where the clinical studies section of the PI describes who was enrolled."
+          },
+          {
+            "record_id": "H055-N01",
+            "excerpt": "Offered a medical information request for anything beyond that, and he agreed."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician agreed to a medical information request for his question about NATALEE enrollment beyond what the PI describes, and the note does not show it was submitted. Medical information gives the written answer; any decision about his specific patient stays with the prescriber.",
+        "evidence": [
+          {
+            "record_id": "H055-N01",
+            "excerpt": "Offered a medical information request for anything beyond that, and he agreed."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oyelaran asked whether a specific patient of his with high-risk node-negative disease would have qualified for NATALEE.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"He asked whether a patient of his with high-risk node-negative disease would have qualified for NATALEE.\"}]},{\"summary\":\"The rep declined to address the specific patient, pointed to the PI clinical studies section, and offered a medical information request, which the physician accepted; the note does not record it as submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Told him I can't speak to a specific patient and showed him where the clinical studies section of the PI describes who was enrolled.\"},{\"record_id\":\"H055-N01\",\"excerpt\":\"Offered a medical information request for anything beyond that, and he agreed.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician agreed to a medical information request for his question about NATALEE enrollment beyond what the PI describes, and the note does not show it was submitted. Medical information gives the written answer; any decision about his specific patient stays with the prescriber.\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Offered a medical information request for anything beyond that, and he agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H055-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5171,
+    "output_tokens": 739,
+    "reported_cost_usd": 0.0340248,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.674,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.663
+}

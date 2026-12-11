@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner asked for patient brochures; the note does not record that they were provided.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"The NP asked for patient brochures.\"}]},{\"summary\":\"Dr. Marchetti said he is sticking with what he knows for now, consistent with his prior stated comfort with his current approach.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"Dr. Marchetti said he is sticking with what he knows for now.\"},{\"record_id\":\"H059-N01\",\"excerpt\":\"He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The NP requested patient brochures and the note does not record them as given. The rep can provide approved patient brochures directly.\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"The NP asked for patient brochures.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5197,
+      "output_tokens": 472,
+      "reported_cost_usd": 0.016281,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.6937753750244156
+  }
+]

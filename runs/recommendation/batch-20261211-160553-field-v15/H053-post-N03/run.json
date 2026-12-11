@@ -1,0 +1,102 @@
+{
+  "run_id": "H053-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H053",
+  "decision_at": "2026-04-22T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The office manager asked to schedule a follow-up session for two new nurses.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Office manager asked to schedule a follow-up session for two new nurses."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Albright asked for more dosing cards for the nurses' station.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Dr. Albright wants more dosing cards for the nurses' station."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The office manager asked for a follow-up session for two new nurses, similar to the in-service the rep ran on the approved monitoring calendar. The rep can schedule it directly with the office manager.",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Office manager asked to schedule a follow-up session for two new nurses."
+          },
+          {
+            "record_id": "H053-N02",
+            "excerpt": "Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "nurses' station",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Albright requested more dosing cards, and the note does not record that any were given.",
+        "evidence": [
+          {
+            "record_id": "H053-N03",
+            "excerpt": "Dr. Albright wants more dosing cards for the nurses' station."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The office manager asked to schedule a follow-up session for two new nurses.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Office manager asked to schedule a follow-up session for two new nurses.\"}]},{\"summary\":\"Dr. Albright asked for more dosing cards for the nurses' station.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Dr. Albright wants more dosing cards for the nurses' station.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office manager asked for a follow-up session for two new nurses, similar to the in-service the rep ran on the approved monitoring calendar. The rep can schedule it directly with the office manager.\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Office manager asked to schedule a follow-up session for two new nurses.\"},{\"record_id\":\"H053-N02\",\"excerpt\":\"Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar.\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurses' station\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Albright requested more dosing cards, and the note does not record that any were given.\",\"evidence\":[{\"record_id\":\"H053-N03\",\"excerpt\":\"Dr. Albright wants more dosing cards for the nurses' station.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N03",
+    "H053-N01",
+    "H053-N02",
+    "H053-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5493,
+    "output_tokens": 917,
+    "reported_cost_usd": 0.025329900000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.698,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.693
+}

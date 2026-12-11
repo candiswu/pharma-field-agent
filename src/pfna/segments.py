@@ -9,9 +9,18 @@ How real companies do it (A38, A37; S032, S090, S091, S095, S096): volume decile
 prescription data, combined with an adoption measure, rebuilt once or twice a year. Ours are
 simple, labeled rules on synthetic data. Counts only: a doctor's segment is never shown on its own
 and never orders a rep's work (SPEC v1 scope: no HCP ranking). Missing data stays unknown.
+
+Known limits (Kira's review, 2026-12-11): the synthetic Rx data is adjuvant-only by design (A13), but
+real prescriber Rx data has no diagnosis, so real class volume mixes adjuvant and metastatic use (and
+palbociclib); an adjuvant team would add claims-based estimates of eligible early-breast-cancer patients.
+With few new patients per doctor, one patient can move a doctor between adoption groups. A segment sets call time only: an open access issue gets the access team in every segment.
 """
 
 from __future__ import annotations
+
+from datetime import datetime
+
+from .insights import A14_MIN_HCPS
 
 # ---------- adoption: Kisqali's share of the doctor's new CDK4/6 patients (A37, Kira) ----------
 
@@ -82,6 +91,37 @@ GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY = (
     "Too early to tell",
 )
 SEGMENTS = (GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY)
+# Below this many doctors a segment's rates (share of volume, Kisqali share) would be one or two
+# doctors' own numbers, so they are hidden; same floor as the A14 doctor minimum.
+MIN_SEGMENT_DOCTORS = A14_MIN_HCPS
+
+# ---------- rebuild schedule: segments are built on fixed dates and held in between ----------
+# Real target lists and segments are rebuilt once or twice a year (S090, S098; definitions reviewed at
+# least semi-annually, S095) and held so call plans stay stable. Ours: twice a year, on the day a plan
+# is published, about 2 weeks before the half-year starts (same timing as the call plans, territory
+# rules A#T4). Each build uses the prescription data published by that day, last 12 months only.
+# The pilot's prescription data starts January 2026, so the Dec 15, 2025 build has no data: it shows
+# as unknown, never as zero, and fills in by itself if earlier data is ever added (A38).
+BUILD_DATES = (datetime(2025, 12, 15, 9, 0), datetime(2026, 6, 15, 9, 0))
+WINDOW_MONTHS = 12
+
+
+def latest_build(as_of: datetime) -> datetime | None:
+    """The newest segment build published by ``as_of`` (None before the first one)."""
+    done = [b for b in BUILD_DATES if b <= as_of]
+    return max(done) if done else None
+
+
+def next_build(as_of: datetime) -> datetime | None:
+    later = [b for b in BUILD_DATES if b > as_of]
+    return min(later) if later else None
+
+
+def window_start(build: datetime) -> str:
+    """First month (YYYY-MM) in a build's 12-month window."""
+    m = build.year * 12 + build.month - 1 - WINDOW_MONTHS
+    return f"{m // 12:04d}-{m % 12 + 1:02d}"
+
 
 # What each segment is and the support it usually gets. Generic industry practice for targeting
 # (S090, S091, S096), not company policy (A38): the brand team sets the real playbook.
@@ -94,11 +134,11 @@ DESCRIPTION = {
     EARLY: "Enough patients, but too few new ones this year to read a share",
 }
 TYPICAL_SUPPORT = {
-    GROW: "Most of the opportunity. Clear the documented barriers first, then add call time.",
-    DEFEND: "Keep access smooth and answers fast; watch for competitor mentions.",
+    GROW: "Most of the class volume: more call time with approved materials.",
+    DEFEND: "Regular service calls; fast answers through approved channels; note competitor mentions.",
     DEVELOP: "Targeted education with approved materials; close open questions.",
     MAINTAIN: "Regular service calls.",
-    LIGHT: "Approved materials and remote contact; fewer in-person calls.",
+    LIGHT: "Fewer in-person calls; approved materials and remote contact.",
     EARLY: "Revisit when more new-patient data is published.",
 }
 

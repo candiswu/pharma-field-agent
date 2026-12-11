@@ -546,7 +546,8 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
     plan_only = None
     if set_dir.name in po.get("applies_to_sets", []):
         plan_only = re.compile(po["id_pattern"])
-        with (root / po["alignment"]).open(encoding="utf-8") as f:
+        alignment = po.get("alignment_by_set", {}).get(set_dir.name, po["alignment"])
+        with (root / alignment).open(encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 if plan_only.match(r["hcp_id"]):
                     sites.setdefault(r["hcp_id"], r["site_id"])

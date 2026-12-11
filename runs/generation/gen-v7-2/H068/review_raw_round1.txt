@@ -1,0 +1,28 @@
+```json
+{
+  "issues": [
+    {
+      "record_id": "H068-N01",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Went through the NATALEE data and the adjuvant indication with the approved visual aid.",
+      "suggested_fix": "The plan only says the rep went through the approved visual aid. Naming 'NATALEE data' and 'the adjuvant indication' adds detail beyond the plan, though both are allowed facts (F1, F3). Keep the rep message as planned or keep the additions minimal."
+    },
+    {
+      "record_id": "H068-N01",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Note is about 45 words; target_words is [55, 130].",
+      "suggested_fix": "Bring the note into the 55–130 word range without adding new requests, outcomes or numbers."
+    },
+    {
+      "record_id": "H068-N01",
+      "issue_type": "speaker",
+      "severity": "warning",
+      "evidence": "Mentioned she mostly uses abemaciclib for her node-positive patients.",
+      "suggested_fix": "The sentence has no subject, so the speaker is only implied. Name Dr. Lumley as the speaker, for example by joining it to the previous 'She said' sentence."
+    }
+  ],
+  "overall": "pass"
+}
+```

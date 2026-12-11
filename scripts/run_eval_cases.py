@@ -7,6 +7,9 @@ to the agent. Held-out cases are refused until their answers are frozen with a g
 
   python scripts/run_eval_cases.py --split dev --backend claude-code --workers 4
   python scripts/run_eval_cases.py --split dev --backend claude-code --case H003-post-N03
+Field notes (no eval case, e.g. pilot_v7's reps): one post-interaction run per note, made the same way as an
+eval case (decision time = when the note became available), never scored:
+  python scripts/run_eval_cases.py --split field --data-dir data/pilot/approved_v5 --backend claude-code --workers 4
 Then score:  python scripts/score_eval.py runs/recommendation/<batch_id>
 """
 
@@ -48,7 +51,7 @@ def main() -> int:
     except ImportError:
         pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--split", required=True, choices=["dev", "heldout"])
+    ap.add_argument("--split", required=True, choices=["dev", "heldout", "field"])
     ap.add_argument("--backend", choices=["claude-code", "api", "mock"],
                     default=os.environ.get("PFNA_BACKEND", "claude-code"))  # fmt: skip
     ap.add_argument("--data-dir", default=str(ROOT / "data/pilot/approved_v1"))
@@ -75,18 +78,34 @@ def main() -> int:
             "then pass --allow-heldout."
         )
 
+    data = Path(args.data_dir).resolve()  # relative paths (e.g. data/pilot/approved_v2) work too
+    notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
+    answers = [json.loads(p.read_text(encoding="utf-8"))
+               for p in sorted((ROOT / "eval/answers").glob("*.json"))]  # fmt: skip
     cases = []
-    for p in sorted((ROOT / "eval/answers").glob("*.json")):
-        a = json.loads(p.read_text(encoding="utf-8"))
-        if a.get("split") == args.split and (not args.case or a["case_id"] in args.case):
-            cases.append((a["case_id"], {k: a.get(k) for k in RUN_FIELDS}))
+    if args.split == "field":
+        # Every note no eval case is triggered by gets the same post-interaction run an eval case gets: the
+        # history's doctor (site-level notes too, as in the eval), decision time = when the note became available.
+        # Only the note ID is used from the answer files (to skip notes the eval already covers).
+        covered = {a.get("trigger_note_id") for a in answers if a.get("mode") == "post_interaction"}
+        for n in sorted(notes, key=lambda n: n.note_id):
+            if n.note_id in covered or "-" not in n.note_id:
+                continue
+            hist, num = n.note_id.split("-", 1)
+            case_id = f"{hist}-post-{num}"
+            if not args.case or case_id in args.case:
+                c = {"mode": "post_interaction", "hcp_id": hist, "site_id": n.site_id,
+                     "decision_at": n.available_at.isoformat(timespec="minutes"),
+                     "trigger_note_id": n.note_id}  # fmt: skip
+                cases.append((case_id, c))
+    else:
+        for a in answers:
+            if a.get("split") == args.split and (not args.case or a["case_id"] in args.case):
+                cases.append((a["case_id"], {k: a.get(k) for k in RUN_FIELDS}))
     if not cases:
         raise SystemExit("no matching cases")
     if args.split == "heldout":
         require_frozen([cid for cid, _ in cases])
-
-    data = Path(args.data_dir).resolve()  # relative paths (e.g. data/pilot/approved_v2) work too
-    notes, events = load_notes(data / "notes.csv"), load_events(data / "followup_events.csv")
     batch_id = f"batch-{datetime.now():%Y%m%d-%H%M%S}-{args.split}-{args.prompt_version}"
     batch_dir = ROOT / "runs/recommendation" / batch_id
     batch_dir.mkdir(parents=True)

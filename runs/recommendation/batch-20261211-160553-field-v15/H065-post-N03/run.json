@@ -1,0 +1,115 @@
+{
+  "run_id": "H065-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H065",
+  "decision_at": "2026-04-20T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The charge nurse asked for dosing cards to hand to new patients.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H065-N03",
+            "excerpt": "The charge nurse asked for dosing cards to hand to new patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Achterberg asked for the approved NATALEE summary.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H065-N03",
+            "excerpt": "Dr. Achterberg asked for the approved NATALEE summary."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would drop off both materials Thursday; the records do not yet show either as delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H065-N03",
+            "excerpt": "Told them I'd drop both off Thursday."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "charge nurse",
+        "handled_by": "rep",
+        "timing": "Thursday",
+        "rationale": "The charge nurse asked for dosing cards for new patients, and the note does not record them as given. The rep committed to dropping them off Thursday.",
+        "evidence": [
+          {
+            "record_id": "H065-N03",
+            "excerpt": "The charge nurse asked for dosing cards to hand to new patients."
+          },
+          {
+            "record_id": "H065-N03",
+            "excerpt": "Told them I'd drop both off Thursday."
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Achterberg",
+        "handled_by": "rep",
+        "timing": "Thursday",
+        "rationale": "Dr. Achterberg asked for the approved NATALEE summary, and the note does not record it as given. The rep committed to dropping it off Thursday.",
+        "evidence": [
+          {
+            "record_id": "H065-N03",
+            "excerpt": "Dr. Achterberg asked for the approved NATALEE summary."
+          },
+          {
+            "record_id": "H065-N03",
+            "excerpt": "Told them I'd drop both off Thursday."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The charge nurse asked for dosing cards to hand to new patients.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H065-N03\",\"excerpt\":\"The charge nurse asked for dosing cards to hand to new patients.\"}]},{\"summary\":\"Dr. Achterberg asked for the approved NATALEE summary.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H065-N03\",\"excerpt\":\"Dr. Achterberg asked for the approved NATALEE summary.\"}]},{\"summary\":\"The rep said they would drop off both materials Thursday; the records do not yet show either as delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H065-N03\",\"excerpt\":\"Told them I'd drop both off Thursday.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"charge nurse\",\"handled_by\":\"rep\",\"timing\":\"Thursday\",\"rationale\":\"The charge nurse asked for dosing cards for new patients, and the note does not record them as given. The rep committed to dropping them off Thursday.\",\"evidence\":[{\"record_id\":\"H065-N03\",\"excerpt\":\"The charge nurse asked for dosing cards to hand to new patients.\"},{\"record_id\":\"H065-N03\",\"excerpt\":\"Told them I'd drop both off Thursday.\"}],\"assumptions\":[]},{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Achterberg\",\"handled_by\":\"rep\",\"timing\":\"Thursday\",\"rationale\":\"Dr. Achterberg asked for the approved NATALEE summary, and the note does not record it as given. The rep committed to dropping it off Thursday.\",\"evidence\":[{\"record_id\":\"H065-N03\",\"excerpt\":\"Dr. Achterberg asked for the approved NATALEE summary.\"},{\"record_id\":\"H065-N03\",\"excerpt\":\"Told them I'd drop both off Thursday.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H065-N03",
+    "H065-N01",
+    "H065-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5404,
+    "output_tokens": 975,
+    "reported_cost_usd": 0.0264167,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.359,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.355
+}

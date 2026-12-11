@@ -1,0 +1,92 @@
+{
+  "run_id": "H050-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-02-12T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact has reached her about the prior authorization, so contact has been made and help is underway.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "The access contact reached her."
+          },
+          {
+            "record_id": "H050-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reports that the insurer has asked for the pathology report and the office is sending it; the prior authorization outcome is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "Insurer has asked for the pathology report and the office is sending it over."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway: the access contact has reached the coordinator and the office is answering the insurer's request. The note makes no new request, so there is nothing to duplicate; this does not mean the prior authorization is resolved.",
+        "evidence": [
+          {
+            "record_id": "H050-N03",
+            "excerpt": "The access contact reached her."
+          },
+          {
+            "record_id": "H050-N03",
+            "excerpt": "the office is sending it over"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact has reached her about the prior authorization, so contact has been made and help is underway.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her.\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"}]},{\"summary\":\"The coordinator reports that the insurer has asked for the pathology report and the office is sending it; the prior authorization outcome is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"Insurer has asked for the pathology report and the office is sending it over.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"Access support is already underway: the access contact has reached the coordinator and the office is answering the insurer's request. The note makes no new request, so there is nothing to duplicate; this does not mean the prior authorization is resolved.\",\"evidence\":[{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her.\"},{\"record_id\":\"H050-N03\",\"excerpt\":\"the office is sending it over\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N03",
+    "H050-N01",
+    "H050-N02",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5452,
+    "output_tokens": 635,
+    "reported_cost_usd": 0.019606699999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.029,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.993
+}

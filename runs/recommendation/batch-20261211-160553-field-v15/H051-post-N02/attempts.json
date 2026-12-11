@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits.\"}]},{\"summary\":\"The rep left a dozen monitoring calendars with the nurse, fulfilling the request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Left her a dozen.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The nurse's request for monitoring calendars was fulfilled during the visit, and the note raises nothing further.\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Left her a dozen.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5252,
+      "output_tokens": 399,
+      "reported_cost_usd": 0.01492,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.5543541249935515
+  }
+]
