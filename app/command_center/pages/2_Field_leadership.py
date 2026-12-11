@@ -32,7 +32,7 @@ from pfna.insights import latest_run
 
 page_setup(
     "Field leadership",
-    "For district and regional sales leaders: are we on goal, where are patient starts at risk, and are safety "
+    "For district and regional sales leaders (sales-force effectiveness): are we on goal, where are patient starts at risk, and are safety "
     "reports on time?",
     section="Commercial",
 )
@@ -116,7 +116,7 @@ with ui.card("fl-scorecard"):
         revenue_at_risk(n_open_prev, abandon, value),
     )
     kpi(s[1], "Revenue at risk (estimate)", f"${risk:,.0f}", risk - risk_prev if has_prev else None,
-        f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev) / 1000:,.0f}k", better="down", since=since,
+        f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev):,.0f}", better="down", since=since,
         help=f"{n_open} open access issues ({n_open_prev} on {prev:%b %-d}). Lower is better. Detail below.")  # fmt: skip
     if sk["flags"]:
         rate, rate_prev = sk["on_time"] / sk["flags"], (sk_prev["on_time_rate"] or 0)
@@ -212,8 +212,9 @@ else:
 
 # ---- 3. Field execution: leading indicators from the CRM call log ----
 st.subheader(
-    "Field execution (leading indicators)",
-    help="Reach = share of target doctors called this quarter; adherence = calls made vs planned. They move before prescriptions do.",
+    "Field execution: reach and calls vs plan (leading indicators)",
+    help="Reach = share of target doctors called at least once this cycle; calls vs plan = calls made on targets vs "
+    "planned so far. They move before prescriptions do.",
 )
 fe = pd.DataFrame(field_execution(as_of))
 if fe.empty:
@@ -222,13 +223,13 @@ else:
     fe = fe.assign(reach=fe["reach"] * 100, adherence=fe["adherence"] * 100)
     fe_show = fe.rename(columns={"territory": "Territory", "cycle": "Cycle", "targets": "Target doctors",
                                  "reached": "Reached", "reach": "Reach", "planned_calls": "Planned calls to date",
-                                 "calls_on_targets": "Calls on targets", "adherence": "Call-plan adherence"})  # fmt: skip
+                                 "calls_on_targets": "Calls on targets", "adherence": "Calls vs plan"})  # fmt: skip
     st.dataframe(
         fe_show[["Territory", "Cycle", "Target doctors", "Reached", "Reach", "Planned calls to date",
-                 "Calls on targets", "Call-plan adherence"]],
+                 "Calls on targets", "Calls vs plan"]],
         hide_index=True, width="stretch",
         column_config={"Reach": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
-                       "Call-plan adherence": st.column_config.ProgressColumn(format="%.0f%%", min_value=0,
+                       "Calls vs plan": st.column_config.ProgressColumn(format="%.0f%%", min_value=0,
                                                                               max_value=100)},
     )  # fmt: skip
 
@@ -483,6 +484,8 @@ how_it_works(
     ]
 )
 
-glossary(["NBRx", "Goal attainment / IC", "Leading vs lagging indicators", "Call plan / reach & frequency",
-          "Hub services / PA", "Abandonment", "WAC / LTV", "OIG / Anti-Kickback", "Pharmacovigilance / AE"])  # fmt: skip
+glossary(["Field force / SFE", "NBRx", "Goal attainment / IC", "Leading vs lagging indicators",
+          "Reach and frequency", "Call / detail", "Hub / patient services", "Utilization management (PA, step edit)",
+          "Specialty pharmacy", "Abandonment", "WAC / gross-to-net", "Lifetime value", "Compliance / anti-kickback",
+          "Pharmacovigilance (PV)"])  # fmt: skip
 footer()

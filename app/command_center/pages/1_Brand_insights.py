@@ -45,7 +45,8 @@ from pfna.insights import (
 
 page_setup(
     "Brand insights",
-    "What doctors and their offices are telling the field, Jan–Jun 2026, and how the brand is doing.",
+    "For the brand team: how Kisqali is doing in the market, what doctors and their offices tell the field "
+    "(Jan–Jun 2026), and which doctors to act on.",
     section="Commercial",
 )
 require("brand_insights")
@@ -382,7 +383,7 @@ else:
             )
             st.markdown(
                 f"**Access, every segment:** {n_all} issues with no resolution logged → access & reimbursement team, "
-                f"whatever the segment (revenue at risk ${n_all * per_issue:,.0f}, estimate at WAC list price, not a forecast)."
+                f"whatever the segment (revenue at risk ${n_all * per_issue:,.0f}, estimate at WAC, before gross-to-net, not a forecast)."
                 f"{light}"
             )  # fmt: skip
         g = seg_rows.get(sg.GROW)
@@ -587,7 +588,8 @@ details(
         "doctor's own numbers appear.",
     ],
 )
-glossary(["NBRx", "TRx", "Market share", "Syndicated data", "HCP segmentation", "Decile",
-          "Call plan / reach & frequency", "Hub services / PA", "WAC / LTV", "MLR", "MSL / Medical Information",
-          "Pharmacovigilance / AE", "OIG / Anti-Kickback"])  # fmt: skip
+glossary(["Brand team", "NBRx", "TRx", "Share", "Rx panel / syndicated data", "NLP topic extraction",
+          "MLR review", "Targeting / segmentation", "Decile", "Writer", "Reach and frequency", "Market access",
+          "Hub / patient services", "Utilization management (PA, step edit)", "WAC / gross-to-net",
+          "Medical affairs / MSL", "Pharmacovigilance (PV)", "Compliance / anti-kickback"])  # fmt: skip
 footer()
