@@ -1,4 +1,4 @@
-"""Safety queue (S1): drug safety's intake worklist. Default: Mon Apr 13, now (same day as the
+"""Safety queue (S1): drug safety's intake worklist. Default: Mon Jun 29, now (same day as the
 Rep Assistant).
 
 Open items first, most urgent first: the reported words (verbatim), the one-business-day target
@@ -45,7 +45,7 @@ day = top[0].date_input(
     value=_today,
     min_value=datetime(2026, 1, 1).date(),
     max_value=_today,  # Candis, Dec 11: never the future (a later date made today's note look late)
-    help="Today is the demo day (Mon Apr 13). An earlier date shows the queue as it stood at the end "
+    help="Today is the demo day (Mon Jun 29). An earlier date shows the queue as it stood at the end "
     "of that day. The assistant has read every note since the pilot began in January.",
 )
 # Today: the demo's "now" (real time of day), so a note logged a moment ago shows at once.

@@ -8,7 +8,7 @@ from __future__ import annotations
 import inspect
 import json
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
@@ -438,6 +438,8 @@ def test_report_drug_safety_already_has_leaves_the_reps_list(tmp_crm):
     """Candis, Dec 11: no 75-day-old safety banner. Drug safety took Kowalski's Apr 8 report in on
     Apr 9 through the assistant's flag, so on Apr 13 the rep sees a short note, not a to-do."""
     at = _signed_in_rep1()
+    at.session_state["demo_day"] = date(2026, 4, 13)  # the old demo day (now Jun 29)
+    at.run()
     assert not at.exception
     assert not any("Potential safety information" in e.value for e in at.error)
     note = next(i.value for i in at.info if "Drug safety has it" in i.value)
@@ -827,6 +829,7 @@ def test_visit_prep_without_a_saved_brief_checks_the_notes_itself():
     """Candis, Dec 11: Dr. Walsh (H036) has no AI prep before May 1. The page reads his notes with
     the free keyword check instead of saying the safety screen is not available."""
     at = _signed_in_rep1()
+    at.session_state["demo_day"] = date(2026, 4, 13)  # before his May 1 prep (demo day is now Jun 29)
     at.session_state["hcp_id"] = "H036"
     at.switch_page("views/brief.py")
     at.run()

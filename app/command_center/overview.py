@@ -58,7 +58,7 @@ END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
 PREV = quarter_start_before(END)  # Mar 31: "vs last quarter"
 SAFETY_DAY = (
     safety_demo_as_of()
-)  # the safety queue's default clock: Apr 13, or a newer live note's day
+)  # the safety queue's default clock: Jun 29, or a newer live note's day
 run_dir = latest_run(INSIGHTS_RUNS)
 ins = load_insights(run_dir) if run_dir else None
 

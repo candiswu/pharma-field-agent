@@ -23,9 +23,9 @@ FOOTER = (
     "Student prototype. Fictional HCPs, practices and data. "
     "Not affiliated with or endorsed by Novartis."
 )
-# Demo day (Candis, Dec 11): Monday Apr 13. Rep 1's one safety flag (Dr. Kowalski, Apr 8 note)
-# is then 4 days past its 1-business-day target, and the to-do list is full.
-DEMO_DEFAULT_DAY = date(2026, 4, 13)
+# Demo day (Candis, Dec 11): Monday Jun 29, the same day the Field Insights Hub shows (pilot through
+# Jun 30), so a note logged live reaches leadership and drug safety on one clock. Moved from Apr 13.
+DEMO_DEFAULT_DAY = date(2026, 6, 29)
 DEMO_MIN_DAY, DEMO_MAX_DAY = date(2026, 1, 1), date(2026, 6, 30)
 DAY_START = time(8, 0)  # the rep plans the day at 8:00; records logged later that day are not seen
 
