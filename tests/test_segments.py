@@ -58,9 +58,8 @@ def test_every_target_with_data_gets_one_segment_and_unknowns_stay_unknown():
 def test_segments_use_only_published_prescription_data():
     early, _ = cc_data.hcp_segments(datetime(2026, 2, 1))  # January is published mid-February
     assert early == {}
-    apr, _ = cc_data.hcp_segments(datetime(2026, 4, 13, 23, 59))
-    jun, _ = cc_data.hcp_segments(END)
-    assert all(apr[h]["class_trx"] <= jun[h]["class_trx"] for h in apr)
+    jun, _ = cc_data.hcp_segments(END)  # the Jun 15 build: only months published by then
+    assert jun and cc_data.segment_build(END)["months"][-1] == "2026-05"
 
 
 def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
@@ -88,7 +87,7 @@ def test_small_segments_never_show_one_doctors_numbers():
     from pfna.insights import Threshold, latest_run
 
     run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
-    for month_end in (datetime(2026, 4, 30, 23, 59), datetime(2026, 5, 31, 23, 59), END):
+    for month_end in (END, datetime(2026, 7, 31, 23, 59)):
         rows = cc_data.segment_summary(month_end, run, Threshold())["segments"]
         for r in rows:
             if r["doctors"] < sg.MIN_SEGMENT_DOCTORS:
@@ -108,15 +107,15 @@ def test_access_issues_outside_grow_are_called_out():
         for r in cc_data.segment_summary(END, run, Threshold())["segments"]
         if r["segment"] == sg.LIGHT
     )
-    text = _text(_page("9_HCP_segments.py", role="field_leadership"))
-    assert ("Segments alone would miss this" in text) == bool(light["open_access_issues"])
+    text = _text(_page("1_Brand_insights.py", role="field_leadership"))
+    assert ("Prescription data alone would miss" in text) == bool(light["open_access_issues"])
     assert "access team" in sg.TYPICAL_SUPPORT[sg.LIGHT]
 
 
 def test_page_shows_counts_and_never_a_doctor():
     from test_apps_command_center import _page, _text
 
-    at = _page("9_HCP_segments.py", role="field_leadership")
+    at = _page("1_Brand_insights.py", role="field_leadership")
     text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
     assert "Grow" in text and "Where to act" in text
     names = {v["hcp_name"] for v in cc_data.hcp_names().values() if v.get("hcp_name")}
@@ -128,8 +127,35 @@ def test_drug_safety_and_reps_cannot_open_segments():
     import cc_common
     from test_apps_command_center import _page
 
-    assert "drug_safety" not in cc_common.PAGE_ROLES["segments"]
-    at = _page("9_HCP_segments.py", role="drug_safety")
+    assert "drug_safety" not in cc_common.PAGE_ROLES["brand_insights"]
+    at = _page("1_Brand_insights.py", role="drug_safety")
     assert any("isn't part of your view" in i.value for i in at.info)
     for f in (ROOT / "app/rep_assistant").rglob("*.py"):
         assert "segment" not in f.read_text().replace("segmented_control", "")
+
+
+def test_segments_are_held_between_builds():
+    """Built on fixed dates (A38) and held in between, like real target lists: no reshuffle each month."""
+    jun15, _ = cc_data.hcp_segments(datetime(2026, 6, 15, 9, 0))
+    jun30, _ = cc_data.hcp_segments(END)
+    jul31, _ = cc_data.hcp_segments(datetime(2026, 7, 31, 23, 59))  # June data published Jul 14
+    assert jun15 and {h: d["segment"] for h, d in jun15.items()} == {
+        h: d["segment"] for h, d in jul31.items()
+    }
+    assert {h: d["class_trx"] for h, d in jun30.items()} == {
+        h: d["class_trx"] for h, d in jul31.items()
+    }
+    # before the first build with data: nothing is guessed, every target doctor counts as unknown
+    docs, unknown = cc_data.hcp_segments(datetime(2026, 5, 31, 23, 59))
+    assert docs == {} and unknown > 0
+    b = cc_data.segment_build(END)
+    assert b["build"] == datetime(2026, 6, 15, 9, 0)
+    assert b["months"] == ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05"]
+
+
+def test_theme_rate_denominator_counts_every_note_read():
+    from pfna.insights import latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    per_q = cc_data.analysed_notes_by_quarter(run)
+    assert sum(per_q.values()) == sum(1 for r in run["records"] if r["status"] == "complete")

@@ -542,6 +542,20 @@ def hcp_segments(
     return out, len(hcp_terr) - len(out)
 
 
+def segment_build(as_of: datetime, brand: Path = BRAND) -> dict:
+    """Which segment build is in force on ``as_of``: its date, the prescription months it used (published
+    by the build date, last 12 months) and the next rebuild. Read from the data, so it follows any change."""
+    build = hcp_seg.latest_build(as_of)
+    months: list[str] = []
+    if build is not None:
+        start = hcp_seg.window_start(build)
+        months = sorted({
+            r["month"] for r in _csv(brand)
+            if r["family"] == "B" and _dt(r["available_at"]) <= build and r["month"] >= start
+        })  # fmt: skip
+    return {"build": build, "months": months, "next": hcp_seg.next_build(as_of)}
+
+
 # Theme types that describe a barrier to treatment or a need the field can act on. Safety themes go
 # to drug safety, never into commercial views; "other" is not actionable.
 BARRIER_TYPES = ("access_barrier", "education_need", "objection", "competitor_mention")
@@ -613,6 +627,11 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "doctors": len(docs),
         "no_data": no_data,
         "per_issue_usd": per_issue,
+        **segment_build(as_of),
+        # totals only (no doctor ids), for "Kisqali's share across all doctors" next to a segment's share
+        "doctor_totals": [
+            {"nbrx": x["nbrx"], "class_nbrx": x["class_nbrx"]} for x in docs.values()
+        ],
     }
 
 
@@ -1523,6 +1542,22 @@ def live_safety_items(as_of: datetime) -> list[dict]:
     return out
 
 
+def analysed_notes_by_quarter(ins: dict) -> dict[str, int]:
+    """Every note the AI read successfully (with or without a theme), by quarter of the interaction:
+    the denominator for theme rates, so a quarter with fewer notes doesn't look like a falling theme.
+    Batch notes take their date from the run's data folder; reviewed live notes from the demo CRM."""
+    when = {
+        nid: m["occurred_at"] for nid, m in notes_meta(ROOT / ins["manifest"]["data_dir"]).items()
+    }
+    when.update({row["note_id"]: row["occurred_at"] for row, _ in crm.validated_live_tags()})
+    out: dict[str, int] = {}
+    for r in ins["records"]:
+        if r.get("status") == "complete" and r["note_id"] in when:
+            q = f"Q{(int(when[r['note_id']][5:7]) - 1) // 3 + 1}"
+            out[q] = out.get(q, 0) + 1
+    return out
+
+
 def load_insights(run_dir: Path | None) -> dict | None:
     """The saved insights run plus every live note a Field data reviewer approved or corrected.
 
@@ -1550,3 +1585,38 @@ def load_insights(run_dir: Path | None) -> dict | None:
     ins = {**ins, "records": ins["records"] + [r.to_json() for r in records]}
     ins["themes"] = ins["themes"] + theme_rows(records, notes, terr)
     return ins
+
+
+# ---- executive trend view: the same headline numbers at earlier dates (Overview, Field leadership) ----
+
+
+def quarter_start_before(as_of: datetime) -> datetime:
+    """End of the previous quarter (the comparison point for 'vs last quarter'), e.g. Jun 30 -> Mar 31 23:59."""
+    first_month = 3 * ((as_of.month - 1) // 3) + 1
+    return datetime(as_of.year, first_month, 1) - timedelta(minutes=1)
+
+
+def month_ends(start: datetime, end: datetime) -> list[datetime]:
+    """Last minute of every month from start's month through end's month (end itself if mid-month)."""
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (end.year, end.month):
+        last = datetime(y, m, calendar.monthrange(y, m)[1], 23, 59)
+        out.append(min(last, end))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def headline_at(insights: dict | None, when: datetime) -> dict:
+    """Open and resolved access issues and safety forwarding as known at `when`, by the same rules as
+    the Overview's headline numbers, so a past value and today's value are always comparable."""
+    n_open = n_res = 0
+    if insights:
+        issues = access_issues(insights, as_of=when, territories=territory_of(when))
+        n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
+        n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+    items = safety_worklist(latest_case_runs(), screen_notes(), when)
+    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
+    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
+    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(items),
+            "safety_judged": len(judged), "safety_on_time": on_time,
+            "on_time_rate": on_time / len(judged) if judged else None}  # fmt: skip

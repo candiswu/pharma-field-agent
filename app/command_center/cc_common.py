@@ -49,7 +49,6 @@ BLOCKED_ROLES = {"rep", "field_rep", "sales_rep"}
 PAGE_ROLES = {
     "brand_insights": {"leadership", "admin"},
     "field_leadership": {"leadership", "admin"},
-    "segments": {"leadership", "admin"},  # counts only; reps never see segments
     "drug_safety": {"drug_safety", "leadership", "admin"},
     "ai_ops": {"admin"},
     "quality": {"admin"},
@@ -146,6 +145,55 @@ def note(text: str) -> None:
 
 def how_it_works(lines: list[str]) -> None:
     with st.expander("How this works", icon=":material/info:"):
+        st.markdown("\n".join(f"- {line}" for line in lines))
+
+
+def kpi(
+    col,
+    label: str,
+    value: str,
+    change: float | None = None,
+    change_text: str | None = None,
+    *,
+    better: str | None = None,
+    since: str = "",
+    help: str | None = None,
+    trend: list[float] | None = None,
+) -> None:
+    """A headline tile whose arrow is colour-coded by MEANING, not by sign (executive feedback, Dec 10).
+
+    better="up": a rise is good (green ▲, a fall red ▼). better="down": a rise is bad (red ▲), e.g.
+    revenue at risk. better=None: an activity count with no good/bad reading: gray, no arrow.
+    The colour legend (`legend_line`) explains green/red once per page; the gray text beside the arrow
+    only says what it compares with (Kira, Dec 10: no "better"/"worse" words). `trend` draws a small
+    sparkline in the same colour.
+    """
+    if change is None:
+        col.metric(label, value, help=help, chart_data=trend, chart_type="area")
+        return
+    if better is None:
+        col.metric(label, value, change_text, delta_color="off", delta_arrow="off",
+                   delta_description=since or None, help=help, chart_data=trend, chart_type="bar")  # fmt: skip
+        return
+    if change == 0:
+        change_text = "no change"
+    col.metric(label, value, change_text, delta_color="normal" if better == "up" else "inverse",
+               delta_description=since or None, help=help,
+               chart_data=trend, chart_type="area")  # fmt: skip
+
+
+def legend_line(note: str = "") -> None:
+    """One line under a row of tiles that explains the colours, once per page."""
+    st.markdown(
+        f'<p class="pf-meta">{ui.chip("▲▼ green = better", "green")} {ui.chip("▲▼ red = worse", "red")} '
+        f"{ui.chip('gray = activity, no judgement', 'gray')} {ui.e(note)}</p>",
+        unsafe_allow_html=True,
+    )
+
+
+def details(title: str, lines: list[str]) -> None:
+    """Fine print (sources, assumption IDs, method) folded away, so the page reads at a glance."""
+    with st.expander(title, icon=":material/info:"):
         st.markdown("\n".join(f"- {line}" for line in lines))
 
 

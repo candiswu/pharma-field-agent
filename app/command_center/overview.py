@@ -1,22 +1,39 @@
-"""Overview: the landing page after sign-in, written for business stakeholders (mentor, Dec 4).
+"""Overview: the landing page after sign-in, written for the business: field leadership, brand, drug safety.
 
-Top: four plain numbers (call records, safety items and the 24-hour target, revenue at risk, value
-protected). Then "What to act on": at most a few concrete items. Then one card per page the role
-may open. Data quality and lineage are the platform owner's job (AI operations), not shown here."""
+Executive feedback (Kira, Dec 10): too much text; arrows colour-coded; and remember who uses it. So the
+page shows only business numbers: new patients vs goal, revenue at risk, value protected and safety
+reports on time, each against the end of the previous quarter, then what to act on and the business
+pages. AI cost, quality, lineage and data review are the IT / AI operations team's pages: they sit in a
+separate, collapsed "Platform team" section (or lead the page for a role that has only those).
+Method, sources and assumption IDs are folded into "How these numbers are calculated".
+"""
 
 from datetime import datetime
 
 import streamlit as st
-from cc_common import PAGE_ROLES, ROLES, current_role, footer, page_setup, ui
+from cc_common import (
+    PAGE_ROLES,
+    ROLES,
+    current_role,
+    details,
+    footer,
+    kpi,
+    legend_line,
+    page_setup,
+    ui,
+)
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
     access_issues,
     batch_stats,
     dollar_defaults,
+    goal_gap,
+    headline_at,
     latest_case_runs,
-    load_insights,  # noqa: E402
-    notes_meta,
+    load_insights,
+    month_ends,
+    quarter_start_before,
     revenue_at_risk,
     safety_demo_as_of,
     safety_worklist,
@@ -25,16 +42,20 @@ from cc_data import (
     value_protected,
 )
 
+from pfna import crm
 from pfna.insights import latest_run
 
 role = current_role()
 page_setup(
     "Overview",
-    f"Signed in as {ROLES[role]}. Start with what needs action, then open your pages.",
+    f"Signed in as {ROLES[role]}. Pilot results at a glance, Jan–Jun 2026; arrows compare with "
+    "the end of the previous quarter.",
     section="PFNA Field Insights Hub",
 )
 
+START = datetime(2026, 1, 1)
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
+PREV = quarter_start_before(END)  # Mar 31: "vs last quarter"
 SAFETY_DAY = (
     safety_demo_as_of()
 )  # the safety queue's default clock: Apr 13, or a newer live note's day
@@ -42,104 +63,160 @@ run_dir = latest_run(INSIGHTS_RUNS)
 ins = load_insights(run_dir) if run_dir else None
 
 
-def _kpis() -> None:
-    """Mentor, Dec 4: what a business stakeholder wants first: records, safety, dollars."""
-    from pfna import crm
+@st.cache_data(show_spinner=False)
+def _series(run_key: str, n_live: int, n_reviewed: int) -> list[dict]:
+    """Headline numbers at each month end. Cached until the saved run or the live notes change
+    (updates only when data is saved, never on a timer)."""
+    return [headline_at(ins, w) for w in month_ends(START, END)]
 
-    n_hist = len(notes_meta())
-    n_live = len(crm.live_notes())
-    items = safety_worklist(latest_case_runs(), screen_notes(), END)
-    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
-    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
+
+def _attainment(when: datetime) -> float | None:
+    """Year-to-date NBRx vs goal, published months only (same basis as Field leadership)."""
+    rows = [r for r in goal_gap(when) if r["actual"] is not None and r["actual"] == r["actual"]]
+    goal = sum(r["goal"] for r in rows)
+    return sum(r["actual"] for r in rows) / goal if goal else None
+
+
+def _attainment_by_month(when: datetime) -> list[float]:
+    by: dict[str, list[float]] = {}
+    for r in goal_gap(when):
+        if r["actual"] is not None and r["actual"] == r["actual"]:
+            g, a = by.setdefault(r["month"], [0.0, 0.0])
+            by[r["month"]] = [g + r["goal"], a + r["actual"]]
+    return [a / g for _, (g, a) in sorted(by.items()) if g]
+
+
+def _n(k: int, word: str) -> str:
+    """'1 safety report' / '5 safety reports'."""
+    return f"{k} {word}{'' if k == 1 else 's'}"
+
+
+def _money(x: float) -> str:
+    """Signed dollars, sign first so the arrow points the right way: +$139,680 / -$69,840."""
+    return f"{'+' if x >= 0 else '-'}${abs(x):,.0f}"
+
+
+def _kpis() -> None:
     d = dollar_defaults()
     value, rate = float(d["value_per_patient_usd"]), float(d["abandon_rate"])
-    n_open = n_resolved = 0
-    if ins:
-        issues = access_issues(ins, as_of=END, territories=territory_of(END))
-        n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
-        n_resolved = sum(1 for i in issues if i.status == "resolved_per_office")
+    per = rate * value
+    rs = crm.review_summary()
+    s = _series(str(run_dir), len(crm.live_notes()), sum(rs.get("decisions", {}).values()))
+    now = s[-1]
+    prev = next(h for h in s if h["as_of"] == PREV)
+    since = "vs Mar 31"
+
     with ui.card("ov-kpis"):
         k = st.columns(4)
-        k[0].metric("Call records", f"{n_hist + n_live}", help="Pilot notes plus live notes.")
-        k[1].metric(
-            "Safety items",
-            len(items),
-            f"{on_time} of {len(judged)} forwarded within one business day" if judged else None,
-            delta_color="off",
+        att_now, att_prev, att_months = (
+            _attainment(END),
+            _attainment(PREV),
+            _attainment_by_month(END),
         )
-        k[2].metric("Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}",
-                    f"{n_open} open access issues", delta_color="off")  # fmt: skip
-        k[3].metric("Value protected", f"${value_protected(n_resolved, rate, value):,.0f}",
-                    f"{n_resolved} resolved per office", delta_color="off")  # fmt: skip
-        st.caption(
-            f"Pilot period, as of Jun 30. Dollar figures are estimates: open access issues × "
-            f"{rate:.0%} chance a patient never starts × ${value / 1000:,.0f}k lifetime value per "
-            "patient (list price). The pilot notes include more safety cases than real field notes "
-            "(about 1 in 100) so the safety workflow can be shown."
+        if att_now is not None:
+            pts = round(100 * (att_now - (att_prev or 0)))
+            kpi(k[0], "New patients vs goal (NBRx)", f"{att_now:.0%}", pts, f"{pts:+d} pts", better="up",
+                since=since, trend=[100 * a for a in att_months],
+                help="New-to-brand patients vs goal, year to date; 100% = on goal. The number incentive pay is "
+                     "tied to. Small chart: each month's attainment.")  # fmt: skip
+        risk_now, risk_prev = (
+            revenue_at_risk(now["open"], rate, value),
+            revenue_at_risk(prev["open"], rate, value),
         )
+        kpi(k[1], "Revenue at risk (estimate)", f"${risk_now:,.0f}", risk_now - risk_prev,
+            _money(risk_now - risk_prev),
+            better="down", since=since, trend=[h["open"] * per for h in s],
+            help=f"{now['open']} open or unknown access issues × ${per:,.0f} each. Lower is better.")  # fmt: skip
+        prot_now, prot_prev = (value_protected(now["resolved"], rate, value),
+                               value_protected(prev["resolved"], rate, value))  # fmt: skip
+        kpi(k[2], "Value protected (estimate)", f"${prot_now:,.0f}", prot_now - prot_prev,
+            _money(prot_now - prot_prev),
+            better="up", since=since, trend=[h["resolved"] * per for h in s],
+            help=f"{now['resolved']} access issues the office reports resolved. Higher is better.")  # fmt: skip
+        if now["on_time_rate"] is not None:
+            pts = round(100 * (now["on_time_rate"] - (prev["on_time_rate"] or 0)))
+            kpi(k[3], "Safety reports on time", f"{now['on_time_rate']:.0%}", pts, f"{pts:+d} pts",
+                better="up", since=since, trend=[100 * (h["on_time_rate"] or 0) for h in s],
+                help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded to drug safety within "
+                     "24 hours (one business day). Target: all of them.")  # fmt: skip
+        legend_line("Small charts: Jan → Jun.")
+
+    details(
+        "How these numbers are calculated",
+        [
+            "Pilot period Jan–Jun 2026, as of Jun 30; arrows compare with Mar 31 (end of Q1). Small "
+            "charts show each month end. All data is fictional.",
+            "**New patients vs goal** = new-to-brand patients (NBRx) as a share of goal, year to date, "
+            "published months only (about two weeks' lag). Goals are fictional forecast splits by territory.",
+            f"**Revenue at risk** = open or unknown access issues × {rate:.0%} × ${value:,.0f}. "
+            f"{rate:.0%} of new oral cancer prescriptions are never filled within 90 days (S066, applied "
+            f"per open issue, A19); ${value:,.0f} = lifetime value of one patient at list price (A10).",
+            "**Value protected** = issues the office reports resolved × the same amount: value at "
+            "stake, not proof that PFNA caused the start.",
+            "**Safety reports on time** = flags forwarded to drug safety within 24 hours (company "
+            "convention, A4) out of all flags due; a flag never forwarded counts as late.",
+            "Back office only: reps cannot sign in, and no page shows note text.",
+            "Test notes carry more safety cases than real ones on purpose; in real field notes about "
+            "1% carry a safety signal (mentor, A35).",
+        ],
+    )
 
 
-def _actions() -> list[tuple[str, str, str]]:
-    """'What to act on': (page key, text, page path). Only items the role may open."""
-    from pfna import crm
-
+def _actions() -> list[tuple[str, str, str, str, str]]:
+    """'What to act on': (page key, urgency, chip tone, text, page path). Only pages the role may open."""
     out = []
     # Same day as the safety queue opens on, so the numbers match after "Open".
     items = safety_worklist(latest_case_runs(), screen_notes(), SAFETY_DAY)
     late = [i for i in items if i["state"] == "overdue"]
     recent = [i for i in late if (SAFETY_DAY - i["due"]).days <= 7]
     review = [i for i in items if i["state"] in ("review", "incomplete")]
-    if late or review:
+    if late:
         lead = (
-            f"{len(recent)} report(s) from the past week are past the one-business-day target"
-            + (
-                f" ({len(late) - len(recent)} older ones also open)"
-                if len(late) > len(recent)
-                else ""
-            )
+            f"{_n(len(recent), 'safety report')} from the past week past the 24-hour target"
+            + (f" ({len(late) - len(recent)} older also open)" if len(late) > len(recent) else "")
             if recent
-            else f"{len(late)} report(s) past the one-business-day target"
+            else f"{_n(len(late), 'safety report')} past the 24-hour target"
         )
-        out.append((
-            "drug_safety",
-            f"**Drug safety, {SAFETY_DAY:%a %b} {SAFETY_DAY.day}:** {lead}, with no forward on "
-            f"record; {len(review)} waiting for a person to decide.",
-            "pages/3_Drug_safety_queue.py",
-        ))  # fmt: skip
+        out.append(("drug_safety", "Urgent", "red", f"{lead} ({SAFETY_DAY:%b} {SAFETY_DAY.day})",
+                    "pages/3_Drug_safety_queue.py"))  # fmt: skip
+    if review:
+        out.append(("drug_safety", "Review", "amber",
+                    f"{_n(len(review), 'possible safety item')} need a person's decision", "pages/3_Drug_safety_queue.py"))  # fmt: skip
     if ins:
         d = dollar_defaults()
         per = float(d["abandon_rate"]) * float(d["value_per_patient_usd"])
-        issues = access_issues(ins, as_of=END, territories=territory_of(END))
         by_t: dict[str, int] = {}
-        for i in issues:
+        for i in access_issues(ins, as_of=END, territories=territory_of(END)):
             if i.status in OPEN_STATUSES:
                 by_t[i.territory] = by_t.get(i.territory, 0) + 1
         for t, n in sorted(by_t.items(), key=lambda x: -x[1])[:2]:
-            out.append((
-                "field_leadership",
-                f"**Access support:** {t} has {n} open or unknown access issue(s), about "
-                f"${n * per:,.0f} at risk. Send the access & reimbursement contact there first.",
-                "pages/2_Field_leadership.py",
-            ))  # fmt: skip
-    from pfna.insights import Threshold
+            out.append(("field_leadership", "This week", "amber",
+                        f"{t}: {n} open access issues, ${n * per:,.0f} at risk. Send access support",
+                        "pages/2_Field_leadership.py"))  # fmt: skip
+        # Grow segment (A38, on Brand insights): where the prescription opportunity is, with its open
+        # access issues. Same as-of date as the access lines above.
+        from cc_data import segment_summary
 
-    g = _grow(Threshold())
-    if g and g["kisqali_new_share"] is not None:
-        out.append((
-            "segments",
-            f"**Grow segment:** {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 "
-            f"prescriptions, but Kisqali has {g['kisqali_new_share']:.0%} of their new patients. "
-            "See what reps hear from them and where support should go.",
-            "pages/9_HCP_segments.py",
-        ))  # fmt: skip
+        from pfna.insights import Threshold
+
+        g = next(
+            (
+                r
+                for r in segment_summary(END, ins, Threshold())["segments"]
+                if r["segment"] == "Grow"
+            ),
+            None,
+        )
+        if g and g["volume_share"] is not None and g["kisqali_new_share"] is not None:
+            out.append(("brand_insights", "Plan", "gray",
+                        f"Grow segment: {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 prescriptions; "
+                        f"Kisqali has {g['kisqali_new_share']:.0%} of their new patients",
+                        "pages/1_Brand_insights.py"))  # fmt: skip
     rs = crm.review_summary()
     if rs.get("pending"):
-        out.append((
-            "data_review",
-            f"**Field data review:** {rs['pending']} new note(s) need a person's check "
-            "(the AI was unsure about them).",
-            "pages/8_Field_data_review.py",
-        ))  # fmt: skip
+        out.append(("data_review", "Review", "amber",
+                    f"{_n(rs['pending'], 'new note')} need a person's check (the AI was unsure)",
+                    "pages/8_Field_data_review.py"))  # fmt: skip
     return [a for a in out if role in PAGE_ROLES[a[0]]]
 
 
@@ -154,64 +231,40 @@ def _access() -> str:
     if not ins:
         return "Field insights not ready yet"
     issues = access_issues(ins, as_of=END, territories=territory_of(END))
-    n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
-    return f"{n_open} open or unknown access issues (Jun 30)"
+    return f"{sum(1 for i in issues if i.status in OPEN_STATUSES)} open access issues"
 
 
 def _brand() -> str:
-    if not ins:
-        return "Field insights not ready yet"
-    return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} topic mentions"
-
-
-def _segments() -> str:
-    from pfna.insights import Threshold
-
-    g = _grow(Threshold())
-    return (
-        f"Grow: {g['doctors']} doctors, {g['volume_share']:.0%} of CDK4/6 volume"
-        if g
-        else "No Grow doctors yet"
-    )
-
-
-def _grow(threshold) -> dict | None:
-    if not ins:
-        return None
-    from cc_data import segment_summary
-
-    rows = segment_summary(END, ins, threshold)["segments"]
-    return next((r for r in rows if r["segment"] == "Grow"), None)
+    return f"{ins['usage']['notes']} notes analysed" if ins else "Field insights not ready yet"
 
 
 def _review() -> str:
-    from pfna import crm
-
     return f"{crm.review_summary()['pending']} notes need a person"
 
 
 def _ops() -> str:
     stats = [b for b in batch_stats() if b.get("mean_cost_usd") is not None]
-    return f"${stats[-1]['mean_cost_usd']:.3f} per case, latest batch" if stats else "No runs yet"
+    return f"${stats[-1]['mean_cost_usd']:.3f} per brief" if stats else "No runs yet"
 
 
-CARDS = [
-    ("drug_safety", "pages/3_Drug_safety_queue.py", "Safety queue",
-     "Is each field-sourced report complete and forwarded on time?", _safety),
+BUSINESS = [
     ("field_leadership", "pages/2_Field_leadership.py", "Field leadership",
-     "Where should access support go first, next to each territory's goal gap?", _access),
+     "Are we on goal, and where should access support go?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
-     "Which access barriers, questions and competitor mentions recur?", _brand),
-    ("segments", "pages/9_HCP_segments.py", "HCP segments",
-     "Which groups of doctors hold the opportunity, and what support does each need?", _segments),
+     "What is the field hearing from doctors?", _brand),
+    ("drug_safety", "pages/3_Drug_safety_queue.py", "Safety queue",
+     "Are field safety reports complete and on time?", _safety),
+]  # fmt: skip
+# For the IT / AI operations team (platform owner), not for business users.
+PLATFORM = [
     ("data_review", "pages/8_Field_data_review.py", "Field data review",
-     "Is the AI's reading right on the notes it was not sure about?", _review),
+     "Is the AI right on the notes it was unsure about?", _review),
     ("ai_ops", "pages/4_AI_operations.py", "Cost and scale",
-     "What would PFNA cost for N reps, and how fast is it?", _ops),
+     "What would PFNA cost at scale?", _ops),
     ("quality", "pages/5_Quality.py", "Quality",
-     "May a new prompt or model version become the default?", None),
+     "May a new AI version go live?", None),
     ("lineage", "pages/6_Lineage.py", "Data lineage",
-     "Which rule and dated source sit behind a number?", None),
+     "Which rule and source sit behind a number?", None),
 ]  # fmt: skip
 
 try:
@@ -225,32 +278,43 @@ try:
 except Exception:  # noqa: BLE001
     acts = []
 if acts:
-    for _key, text, path in acts:
-        c1, c2 = st.columns([5, 1], vertical_alignment="center")
-        c1.markdown(text)
-        c2.page_link(path, label="Open", icon=":material/arrow_forward:")
+    with ui.card("ov-actions"):
+        for _key, urgency, tone, text, path in acts:
+            c1, c2 = st.columns([6, 1], vertical_alignment="center")
+            c1.markdown(f"{ui.chip(urgency, tone)}&nbsp; {ui.e(text)}", unsafe_allow_html=True)
+            c2.page_link(path, label="Open", icon=":material/arrow_forward:")
 else:
     st.success("Nothing needs action for your role right now.")
 
-st.subheader("Your pages")
-mine = [c for c in CARDS if role in PAGE_ROLES[c[0]]]
-for start in range(0, len(mine), 3):
-    cols = st.columns(3)
-    for col, (key, path, title, question, headline) in zip(
-        cols, mine[start : start + 3], strict=False
-    ):
-        with col, ui.card(f"ov-{key}"):
-            st.markdown(f"**{title}**")
-            st.caption(question)
-            if headline:
-                try:
-                    st.markdown(ui.chip(headline(), "gray"), unsafe_allow_html=True)
-                except Exception:  # noqa: BLE001 - a missing file must not break the landing page
-                    st.caption("Number unavailable.")
-            st.page_link(path, label="Open", icon=":material/arrow_forward:")
 
-st.caption(
-    "Back office only. Field reps use the separate Rep Assistant and cannot sign in here. "
-    "Managers and brand teams never see note text."
-)
+def _cards(cards: list, n_cols: int) -> None:
+    for start in range(0, len(cards), n_cols):
+        cols = st.columns(n_cols)
+        for col, (key, path, title, question, headline) in zip(
+            cols, cards[start : start + n_cols], strict=False
+        ):
+            with col, ui.card(f"ov-{key}"):
+                st.markdown(f"**{title}**", help=question)
+                if headline:
+                    try:
+                        st.markdown(ui.chip(headline(), "gray"), unsafe_allow_html=True)
+                    except Exception:  # noqa: BLE001 - a missing file must not break the landing page
+                        st.caption("Number unavailable.")
+                st.page_link(path, label="Open", icon=":material/arrow_forward:")
+
+
+biz = [c for c in BUSINESS if role in PAGE_ROLES[c[0]]]
+plat = [c for c in PLATFORM if role in PAGE_ROLES[c[0]]]
+if biz:
+    st.subheader("Your pages")
+    _cards(biz, 3)
+    if plat:
+        with st.expander(
+            "Platform team (IT / AI operations): cost, quality, data review", icon=":material/dns:"
+        ):
+            _cards(plat, 4)
+elif plat:
+    st.subheader("Your pages")
+    _cards(plat, 4)
+
 footer()
