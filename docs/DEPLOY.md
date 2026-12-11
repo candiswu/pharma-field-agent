@@ -1,7 +1,7 @@
 # Deploying the two apps (Streamlit Community Cloud, private)
 
 Decision D4 (Dec 2, 2026): deploy privately, then share the links with the professor and team once the held-out run
-was done. That run is done (Dec 10: v15, 102/105 held-out) and `main` holds everything, so **deploy from `main` now**.
+was done. That run is done (Dec 10: official held-out score 100/105, answers frozen beforehand) and `main` holds everything, so **deploy from `main` now**.
 Rehearse the demo on the live links and keep the local apps (`app/README.md`) as the backup on Dec 15.
 
 **Who does it:** anyone on the team with **admin** rights on the GitHub repository. Streamlit Community Cloud deploys

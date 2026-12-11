@@ -442,7 +442,7 @@ def test_safety_item_is_a_banner_not_a_todo():
     at.text_input[0].input("rep1")
     at.text_input[1].input("demo-r01")
     at.button[0].click()
-    at.run()  # default demo day May 15: H006 has potential safety information, not forwarded
+    at.run()  # default demo day Apr 13: H006 has potential safety information, not forwarded
     assert not at.exception
     banners = [e.value for e in at.error]
     assert any("Potential safety information" in b for b in banners)
@@ -503,7 +503,7 @@ def test_marks_are_saved_in_the_demo_crm_and_never_touch_golden_data():
 
     def digest():
         h = hashlib.sha256()
-        for d in ("data/pilot/approved_v2", "runs/recommendation"):
+        for d in ("data/pilot/approved_v2", "data/pilot/approved_v4", "runs/recommendation"):
             for p in sorted((ROOT / d).rglob("*")):
                 if p.is_file():
                     h.update(p.read_bytes())
@@ -513,12 +513,13 @@ def test_marks_are_saved_in_the_demo_crm_and_never_touch_golden_data():
     crm.reset()
     common = _rep_common()
     ds, runs = fu.load_dataset(), fu.load_saved_runs()
-    plan = fu.call_plan_as_of(ds, DEMO)
-    rows = fu.todays_followups("R01", DEMO, ds, plan, runs)
+    app_day = datetime.combine(common.DEMO_DEFAULT_DAY, common.DAY_START)  # the app's demo day
+    plan = fu.call_plan_as_of(ds, app_day)
+    rows = fu.todays_followups("R01", app_day, ds, plan, runs)
     todo = next(i for r in rows for i in r.items if i.urgency != fu.Urgency.safety)
     crm.set_mark(rep_id="R01", item_key=common.todo_key(todo), state="Waiting",
                  reason=todo.reason, origin_record_id=todo.evidence[0].record_id,
-                 hcp_id=todo.hcp_id, at=DEMO)  # fmt: skip
+                 hcp_id=todo.hcp_id, at=app_day)  # fmt: skip
     at = _signed_in_rep1()
     assert not at.exception
     assert any("1 marked" in m.value for m in at.markdown)
@@ -543,7 +544,7 @@ def test_log_a_call_shows_saved_result_only_after_asking():
     at.run()
     assert not at.exception
     assert not any("Next steps" == s.value for s in at.subheader)
-    next(b for b in at.button if b.label == "Get next steps").click()
+    next(b for b in at.button if b.label == "Show next steps").click()
     at.run()
     assert not at.exception
     assert any("Next steps" == s.value for s in at.subheader)
@@ -597,7 +598,136 @@ def test_written_note_is_saved_and_a_failed_ai_run_is_incomplete_never_no_action
     assert not at.exception
     notes = crm.live_notes("R01")
     assert notes[0]["review_status"] == "pending"  # failed run → a person checks it (A36)
-    assert any("Incomplete" in w.value for w in at.warning)
+    assert any("couldn't finish this note" in w.value for w in at.warning)  # never "no action"
     # Only reviewed notes reach the Command Center's validated layer.
     assert notes[0]["note_id"] not in (crm.validated_dir() / "notes.csv").read_text()
     crm.reset()
+
+
+# ---------- fixes kept from the Dec 7 class check-in ----------
+
+
+@pytest.fixture
+def tmp_crm(tmp_path, monkeypatch):
+    """A fresh demo CRM for this test alone (no test touches the real one: see conftest.py)."""
+    from pfna import crm
+
+    monkeypatch.setattr(crm, "CRM_DIR", tmp_path / "crm")
+    crm.reset()
+    return crm
+
+
+FORWARD = "I forwarded it to drug safety"
+
+
+def test_rep_records_the_safety_forward_from_today_in_one_click(tmp_crm):
+    """Mentor feedback (Dec 4): one click records that the rep forwarded potential safety
+    information. Drug safety owns it from then on, so the banner leaves the rep's list."""
+    at = _signed_in_rep1()  # Apr 13: H006 has potential safety information, not forwarded
+    assert any("Potential safety information" in e.value for e in at.error)
+    assert tmp_crm.safety_forwarded("H006-N03") is None
+    next(b for b in at.button if b.label == FORWARD).click()
+    at.run()
+    assert not at.exception
+    assert not any("Potential safety information" in e.value for e in at.error)
+    assert tmp_crm.safety_forwarded("H006-N03") is not None
+
+
+def test_no_forward_button_when_drug_safety_asked_the_rep_something(tmp_crm):
+    """A banner that is a request FROM drug safety (the case is already with them) needs a reply,
+    not a forward: recording 'forwarded' there would be an untrue follow-up record."""
+    import hashlib
+    from datetime import date
+
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "app/rep_assistant/Home.py"), default_timeout=60)
+    at.secrets["rep_users"] = {
+        "rep2": {
+            "rep_id": "R02",
+            "display_name": "Demo Rep 2",
+            "password_sha256": hashlib.sha256(b"test-only").hexdigest(),
+        }
+    }
+    at.run()
+    at.text_input[0].input("rep2")
+    at.text_input[1].input("test-only")
+    at.button[0].click()
+    at.run()
+    for day in (date(2026, 3, 18), date(2026, 3, 20)):  # rule-based, then from the saved brief
+        at.date_input(key="demo_day").set_value(day)
+        at.run()
+        assert not at.exception
+        assert any("Drug safety asked" in e.value for e in at.error)
+        # Dr. Lindqvist (H011): drug safety asked the rep something, so no forward button there.
+        # (Another doctor's unforwarded flag on the same day still gets its own button.)
+        assert not any(b.key and b.key.startswith("fwd-H011-") for b in at.button)
+
+
+def test_two_identical_items_on_one_card_do_not_stop_the_page(tmp_crm, monkeypatch):
+    """Two items can be identical (same doctor, day and text), e.g. after two hand-offs on one
+    conversation. Each control still needs its own key, or the page stops with an error (the
+    Handed off crash in the Dec 7 class demo)."""
+    import copy
+
+    real = fu.todays_followups
+
+    def doubled(*args, **kwargs):
+        rows = real(*args, **kwargs)
+        for r in rows:
+            r.items.extend([copy.copy(i) for i in r.items])  # every item twice, safety included
+        return rows
+
+    monkeypatch.setattr(fu, "todays_followups", doubled)
+    at = _signed_in_rep1()  # fails if the page stopped with an error
+    assert sum(b.label == FORWARD for b in at.button) == 2
+
+
+# ---------- Today: a safety flag shows from the morning after the note (Dec 11) ----------
+
+
+def _safety_on(rep: str, day: str, crm=None):
+    ds = fu.load_dataset(crm.rep_dir()) if crm else fu.load_dataset()
+    runs = fu.load_saved_runs(known_records=set(ds.records_by_id))
+    at = dt(day)
+    plan = fu.call_plan_as_of(ds, at)
+    rows = fu.todays_followups(rep, at, ds, plan, runs)
+    return at, [i for r in rows for i in r.items if i.urgency == fu.Urgency.safety]
+
+
+def test_forwarding_is_due_the_next_business_day():
+    assert fu.safety_due(dt("2026-04-08T15:00")).isoformat() == "2026-04-09"  # Wed → Thu
+    assert fu.safety_due(dt("2026-04-10T15:00")).isoformat() == "2026-04-13"  # Fri → Mon
+    assert fu.safety_due(dt("2026-04-11T15:00")).isoformat() == "2026-04-13"  # Sat → Mon
+
+
+def test_after_call_flag_shows_the_next_morning_with_how_late_it_is():
+    """H006-N03 (Apr 8): nurse relays a patient's racing heart. Never forwarded in the data."""
+    for day, status in (
+        ("2026-04-09T08:00", "due today"),
+        ("2026-04-13T08:00", "overdue by 4 days"),
+    ):
+        at, items = _safety_on("R01", day)
+        h006 = [i for i in items if i.hcp_id == "H006"]
+        assert len(h006) == 1 and fu.needs_forwarding(h006[0])
+        assert {e.record_id for e in h006[0].evidence} == {"H006-N03"}
+        assert fu.safety_status(h006[0], at) == status
+
+
+def test_no_flag_before_the_note_could_be_seen():
+    _, items = _safety_on("R01", "2026-04-08T08:00")  # the note is logged later that day
+    assert not any(e.record_id == "H006-N03" for i in items for e in i.evidence)
+
+
+def test_one_banner_per_note_when_the_brief_also_flags_it():
+    _, items = _safety_on("R01", "2026-05-15T08:00")  # the saved brief cites H006-N03 too
+    cited = [e.record_id for i in items for e in i.evidence if e.record_id == "H006-N03"]
+    assert len(cited) == 1
+
+
+def test_forwarded_flag_leaves_today(tmp_crm):
+    tmp_crm.record_safety_forward(note_id="H006-N03", at=dt("2026-04-13T09:00"))
+    _, before = _safety_on("R01", "2026-04-13T08:00", tmp_crm)  # recorded at 9:00, after this
+    assert any(i.hcp_id == "H006" for i in before)
+    _, after = _safety_on("R01", "2026-04-14T08:00", tmp_crm)
+    assert not any(i.hcp_id == "H006" for i in after)

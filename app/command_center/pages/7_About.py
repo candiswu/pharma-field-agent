@@ -1,11 +1,12 @@
 import streamlit as st
-from cc_common import footer, page_setup
+from cc_common import footer, page_setup, require
 
 page_setup(
     "About and access",
     "Who may see what in the Field Insights Hub, and why.",
-    section="Reference",
+    section="Platform team",
 )
+require("about")
 
 st.markdown(
     """

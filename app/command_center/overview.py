@@ -18,6 +18,7 @@ from cc_data import (
     load_insights,  # noqa: E402
     notes_meta,
     revenue_at_risk,
+    safety_demo_as_of,
     safety_worklist,
     screen_notes,
     territory_of,
@@ -29,12 +30,14 @@ from pfna.insights import latest_run
 role = current_role()
 page_setup(
     "Overview",
-    f"Signed in as {ROLES[role]}. Start with the page for your decision.",
+    f"Signed in as {ROLES[role]}. Start with what needs action, then open your pages.",
     section="PFNA Field Insights Hub",
 )
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
-SAFETY_DAY = datetime(2026, 5, 5, 9, 0)  # the safety queue's default demo clock
+SAFETY_DAY = (
+    safety_demo_as_of()
+)  # the safety queue's default clock: Apr 13, or a newer live note's day
 run_dir = latest_run(INSIGHTS_RUNS)
 ins = load_insights(run_dir) if run_dir else None
 
@@ -61,7 +64,7 @@ def _kpis() -> None:
         k[1].metric(
             "Safety items",
             len(items),
-            f"{on_time} of {len(judged)} forwarded within 24 h" if judged else None,
+            f"{on_time} of {len(judged)} forwarded within one business day" if judged else None,
             delta_color="off",
         )
         k[2].metric("Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}",
@@ -69,11 +72,10 @@ def _kpis() -> None:
         k[3].metric("Value protected", f"${value_protected(n_resolved, rate, value):,.0f}",
                     f"{n_resolved} resolved per office", delta_color="off")  # fmt: skip
         st.caption(
-            f"Pilot period, as of Jun 30. Dollars are estimates (A10): each access issue = "
-            f"{rate:.0%} abandonment (S066: approved oral cancer prescriptions not filled within 90 days; applied "
-            f"per open issue, A19) × ${value:,.0f} lifetime value per patient "
-            "(list price). Our test notes are enriched with safety cases on purpose; in real "
-            "field notes about 1% carry a safety signal (mentor, A35)."
+            f"Pilot period, as of Jun 30. Dollar figures are estimates: open access issues × "
+            f"{rate:.0%} chance a patient never starts × ${value / 1000:,.0f}k lifetime value per "
+            "patient (list price). The pilot notes include more safety cases than real field notes "
+            "(about 1 in 100) so the safety workflow can be shown."
         )
 
 
@@ -82,13 +84,25 @@ def _actions() -> list[tuple[str, str, str]]:
     from pfna import crm
 
     out = []
-    items = safety_worklist(latest_case_runs(), screen_notes(), END)
+    # Same day as the safety queue opens on, so the numbers match after "Open".
+    items = safety_worklist(latest_case_runs(), screen_notes(), SAFETY_DAY)
     late = [i for i in items if i["state"] == "overdue"]
+    recent = [i for i in late if (SAFETY_DAY - i["due"]).days <= 7]
     review = [i for i in items if i["state"] in ("review", "incomplete")]
     if late or review:
+        lead = (
+            f"{len(recent)} report(s) from the past week are past the one-business-day target"
+            + (
+                f" ({len(late) - len(recent)} older ones also open)"
+                if len(late) > len(recent)
+                else ""
+            )
+            if recent
+            else f"{len(late)} report(s) past the one-business-day target"
+        )
         out.append((
             "drug_safety",
-            f"**Drug safety:** {len(late)} item(s) past the 24-hour target with no forward on "
+            f"**Drug safety, {SAFETY_DAY:%a %b} {SAFETY_DAY.day}:** {lead}, with no forward on "
             f"record; {len(review)} waiting for a person to decide.",
             "pages/3_Drug_safety_queue.py",
         ))  # fmt: skip
@@ -112,7 +126,7 @@ def _actions() -> list[tuple[str, str, str]]:
         out.append((
             "data_review",
             f"**Field data review:** {rs['pending']} new note(s) need a person's check "
-            "(the AI was not fully certain, or the note has a safety flag).",
+            "(the AI was unsure about them).",
             "pages/8_Field_data_review.py",
         ))  # fmt: skip
     return [a for a in out if role in PAGE_ROLES[a[0]]]
@@ -122,12 +136,12 @@ def _safety() -> str:
     w = safety_worklist(latest_case_runs(), screen_notes(), SAFETY_DAY)
     late = sum(1 for i in w if i["state"] == "overdue")
     due = sum(1 for i in w if i["state"] == "due")
-    return f"{late} past target · {due} due today (as of May 5)"
+    return f"{late} past target · {due} due today ({SAFETY_DAY:%b} {SAFETY_DAY.day})"
 
 
 def _access() -> str:
     if not ins:
-        return "No insights run yet"
+        return "Field insights not ready yet"
     issues = access_issues(ins, as_of=END, territories=territory_of(END))
     n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
     return f"{n_open} open or unknown access issues (Jun 30)"
@@ -135,8 +149,8 @@ def _access() -> str:
 
 def _brand() -> str:
     if not ins:
-        return "No insights run yet"
-    return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} themes"
+        return "Field insights not ready yet"
+    return f"{ins['usage']['notes']} notes analysed · {len(ins['themes'])} topic mentions"
 
 
 def _review() -> str:
@@ -170,7 +184,7 @@ CARDS = [
 try:
     _kpis()
 except Exception:  # noqa: BLE001 - a missing file must not break the landing page
-    st.caption("Headline numbers unavailable.")
+    st.info("Headline numbers are not available right now. The pages below still work.")
 
 st.subheader("What to act on")
 try:
@@ -183,7 +197,7 @@ if acts:
         c1.markdown(text)
         c2.page_link(path, label="Open", icon=":material/arrow_forward:")
 else:
-    st.caption("Nothing needs action for your role right now.")
+    st.success("Nothing needs action for your role right now.")
 
 st.subheader("Your pages")
 mine = [c for c in CARDS if role in PAGE_ROLES[c[0]]]

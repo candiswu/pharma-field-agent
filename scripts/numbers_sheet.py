@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime
@@ -47,6 +48,10 @@ from pfna.insights import latest_run  # noqa: E402
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
 GATE = ROOT / "runs/eval_gate/baseline_v6.json"
 OUT = ROOT / "docs/NUMBERS.md"
+# The official held-out score: the FIRST run on approved_v4, with every answer frozen beforehand
+# (tag eval-freeze-20261210). After it, 4 answer keys were corrected (eval/answers/CHANGELOG.md,
+# 2026-12-10), so later held-out scores were measured on keys changed after seeing outputs.
+FIRST_HELDOUT = ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13"
 
 
 def _caught(counts: dict, metrics: dict, split: str) -> int:
@@ -54,6 +59,13 @@ def _caught(counts: dict, metrics: dict, split: str) -> int:
     if f"{split}_flags_caught" in counts:
         return counts[f"{split}_flags_caught"]
     return round(metrics[f"safety_recall_{split}"] * counts[f"{split}_expected_flags"])
+
+
+def _passed(score_md: Path) -> tuple[int, int]:
+    m = re.search(r"Passed all automatic checks: (\d+)/(\d+)", score_md.read_text())
+    if not m:
+        raise ValueError(f"no pass count in {score_md}")
+    return int(m.group(1)), int(m.group(2))
 
 
 def _pct(x: float) -> str:
@@ -89,17 +101,19 @@ def build() -> str:
                    ROOT / "eval/answers")  # fmt: skip
     lv = ltv["inputs"]
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
+    first = _passed(FIRST_HELDOUT / "SCORE.md")
 
     rows = [
         ("Data", "Doctors (approved_v4)", f"{len(hcp_names())}", "data/pilot/approved_v4/hcps.csv"),
         ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v4/notes.csv"),
         ("Data", "Data-check results", f"{sum(rep.checks.values()):,} checks, {len(rep.errors)} errors, {len(rep.warnings)} warnings (explained)", "scripts/validate_data.py"),
         ("Quality", "Dev cases passing every check", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
-        ("Quality", "Held-out cases passing (never tuned on, run once)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),
+        ("Quality", "Held-out cases passing: **official score** (first run, answers frozen beforehand)", f"{first[0]}/{first[1]} ({_pct(first[0] / first[1])})", str(FIRST_HELDOUT.relative_to(ROOT))),
+        ("Quality", "Held-out, current prompt v15 (scored on 4 answer keys corrected after the first run: don't quote as the headline)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),
         ("Quality", "Safety recall, held-out (main agent OR second check)", f"{_pct(m['safety_recall_heldout'])} ({_caught(c, m, 'heldout')} of {c['heldout_expected_flags']})", gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety precision, held-out (system)", _pct(m["safety_precision_heldout"]), gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety recall, dev (system)", f"{_pct(m['safety_recall_dev'])} ({_caught(c, m, 'dev')} of {c['dev_expected_flags']})", gate["built_from"]["dev_screen"]),
-        *[("Quality", f"Keyword rules vs AI, {b['split']}: {b['check'].lower()}" + (" (held-out keyword safety rules are post hoc, A24: favours the rules)" if b["split"] == "heldout" else ""), b["cases"], f"runs/baseline/{b['baseline batch']}")
+        *[("Quality", f"Keyword rules vs AI, {b['split']}: {b['check'].lower()}" + (" (held-out keyword safety rules are post hoc, A24: favours the rules; both on the corrected answer keys)" if b["split"] == "heldout" else ""), b["cases"], f"runs/baseline/{b['baseline batch']}")
           for b in baseline_comparison() if b["check"] in ("Passed every check", "Open items with right status (pre-call)")],
         ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),

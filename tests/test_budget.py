@@ -133,10 +133,12 @@ def test_no_allocation_means_no_paid_calls(tmp_path):
         )
 
 
-def test_shipped_config_caps_total_spend_at_five_dollars():
-    # Candis, 2026-11-22: "make sure the run is under 5 dollars". Only data generation is on.
+def test_shipped_config_caps_total_spend():
+    # Candis, 2026-11-22: "make sure the run is under 5 dollars"; 2026-12-11: "raise the limit to
+    # 50 dollars for the demos" (allocation $5 + $50). A single run stays under $5.
     shipped = BudgetConfig.load()
-    assert shipped.allocation_usd == 5.0 and shipped.run_limit_usd <= 5.0
+    assert shipped.allocation_usd == 55.0 and shipped.run_limit_usd <= 5.0
+    assert shipped.phases["live_demo"]["limit_usd"] == 50.0
     assert all(
         p["limit_usd"] is None or p["limit_usd"] <= shipped.allocation_usd
         for p in shipped.phases.values()

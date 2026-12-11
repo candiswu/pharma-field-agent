@@ -8,6 +8,7 @@ passed to these helpers is HTML-escaped here.
 from __future__ import annotations
 
 import html
+import re
 
 import streamlit as st
 
@@ -55,9 +56,22 @@ div[data-testid="stCaptionContainer"] {{ color: {MUTED}; }}
 """
 
 
+# Internal assumption codes ("(prototype assumption A4)", "(A2, A8)", "A12") belong in the project
+# docs, not on screen. Saved AI results can still contain them, so text is cleaned before display.
+_CODES = re.compile(
+    r"\s*\((?:labeled |prototype )?(?:assumptions? )?A\d{1,2}(?:\s*[,/–-]\s*A?\d{1,2})*\)"
+    r"|,\s*A\d{1,2}\b(?=\))|\s+\bA\d{1,2}\b(?=[).,;:]|$)"
+)
+
+
+def clean(text: object) -> str:
+    """Text for users: drop internal assumption codes."""
+    return _CODES.sub("", "" if text is None else str(text))
+
+
 def e(text: object) -> str:
-    """HTML-escape any value for the helpers below."""
-    return html.escape("" if text is None else str(text), quote=False)
+    """HTML-escape any value for the helpers below (codes dropped)."""
+    return html.escape(clean(text), quote=False)
 
 
 def style() -> None:

@@ -295,8 +295,9 @@ with q[1]:
     total = sum(d.values())
     if rs["decisions"].get("auto_accept"):
         st.caption(
-            f"{rs['decisions']['auto_accept']} record(s) were accepted without a person (A36) and "
-            "are not counted below; the random audit checks them."
+            f"{rs['decisions']['auto_accept']} record(s) were accepted without a person (A36: no "
+            "uncertainty found) and are not counted below. There is no random audit since Dec 11, "
+            "so their error rate is not measured; the rep's own check is the guard."
         )
     if total:
         st.metric("Approved without change", f"{d.get('approve', 0)} / {total}")
