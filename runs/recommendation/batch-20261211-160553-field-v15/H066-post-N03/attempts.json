@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Gulfbreeze to reach the coordinator, could not reach her, and left a message; the note does not state the call's purpose.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Called Gulfbreeze for the coordinator.\"},{\"record_id\":\"H066-N03\",\"excerpt\":\"Left a message.\"}]},{\"summary\":\"Front desk staff said the coordinator was with a patient.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Front desk said she was with a patient.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep left a message for the coordinator, and no reply is recorded, so the rep may plan another attempt to reach her. The access introduction for the earlier prior authorizations was already submitted on 2026-02-18 (H066-E01), so this follow-up should not repeat it.\",\"evidence\":[{\"record_id\":\"H066-N03\",\"excerpt\":\"Front desk said she was with a patient. Left a message.\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5453,
+      "output_tokens": 889,
+      "reported_cost_usd": 0.024800600000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.407038083008956
+  }
+]

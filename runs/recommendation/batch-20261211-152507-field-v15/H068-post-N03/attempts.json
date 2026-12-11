@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"Dr. Lumley's coordinator asked who can help with prior authorization paperwork for a new Kisqali patient.\"}]},{\"summary\":\"The rep said they would ask the access contact to call the coordinator; no record documents that this request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"Told her I'd ask our access contact to give her a call.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Lumley's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with prior authorization paperwork, and the rep's plan to involve the access contact is only an intention so far. A hand-off to access and reimbursement would act on the request; it does not imply any coverage outcome.\",\"evidence\":[{\"record_id\":\"H068-N03\",\"excerpt\":\"asked who can help with prior authorization paperwork for a new Kisqali patient\"},{\"record_id\":\"H068-N03\",\"excerpt\":\"Told her I'd ask our access contact to give her a call.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5320,
+      "output_tokens": 550,
+      "reported_cost_usd": 0.0315409,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.78453870798694
+  }
+]

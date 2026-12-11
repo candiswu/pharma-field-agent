@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Torvik's nurse requested a desk reference showing how the label's dose-reduction steps are laid out.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H072-N02\",\"excerpt\":\"asking for something to keep at her desk showing how the label's dose-reduction steps are laid out\"}]},{\"summary\":\"The rep mailed the nurse the approved dosing guide, so the request is recorded as fulfilled.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H072-N02\",\"excerpt\":\"Mailed her the approved dosing guide.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The nurse's request for a dosing reference was fulfilled when the rep mailed the approved dosing guide. Nothing else in the current note needs action.\",\"evidence\":[{\"record_id\":\"H072-N02\",\"excerpt\":\"Mailed her the approved dosing guide.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5276,
+      "output_tokens": 416,
+      "reported_cost_usd": 0.0286227,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.389621082984377
+  }
+]

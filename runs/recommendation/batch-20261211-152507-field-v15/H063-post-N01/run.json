@@ -1,0 +1,88 @@
+{
+  "run_id": "H063-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H063",
+  "decision_at": "2026-01-26T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits, which makes her hesitant to start patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed NATALEE results with the approved visual aid and walked through the approved monitoring calendar for ECG checks.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "Went through the NATALEE results with her using the approved visual aid"
+          },
+          {
+            "record_id": "H063-N01",
+            "excerpt": "Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician raised a practical scheduling barrier for label-described ECG monitoring visits. On a later visit, the rep could ask whether the office wants approved practical monitoring-workflow material or a staff session through the hypothetical clinical educator pathway, without trying to influence her treatment choices.",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits, which makes her hesitant to start patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients\"}]},{\"summary\":\"The rep reviewed NATALEE results with the approved visual aid and walked through the approved monitoring calendar for ECG checks.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"Went through the NATALEE results with her using the approved visual aid\"},{\"record_id\":\"H063-N01\",\"excerpt\":\"Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician raised a practical scheduling barrier for label-described ECG monitoring visits. On a later visit, the rep could ask whether the office wants approved practical monitoring-workflow material or a staff session through the hypothetical clinical educator pathway, without trying to influence her treatment choices.\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5152,
+    "output_tokens": 884,
+    "reported_cost_usd": 0.036902700000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.313,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.305
+}

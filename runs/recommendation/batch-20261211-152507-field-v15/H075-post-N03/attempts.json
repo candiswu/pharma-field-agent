@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Oduya said the patient his coordinator had discussed with the rep has started treatment; the records do not say how the earlier prior authorization question was resolved.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"the patient his coordinator spoke to me about has started treatment\"},{\"record_id\":\"H075-N02\",\"excerpt\":\"the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report\"}]},{\"summary\":\"The rep noted that Dr. Oduya raised no other questions or requests in the hallway conversation.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note is a status update with no request, question or logistics issue, and access help was already set in motion via the access contact introduction. This does not confirm any prior authorization outcome.\",\"evidence\":[{\"record_id\":\"H075-N03\",\"excerpt\":\"No other questions.\"},{\"record_id\":\"H075-E01\",\"excerpt\":\"Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5644,
+      "output_tokens": 619,
+      "reported_cost_usd": 0.035566900000000005,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.95481587498216
+  }
+]

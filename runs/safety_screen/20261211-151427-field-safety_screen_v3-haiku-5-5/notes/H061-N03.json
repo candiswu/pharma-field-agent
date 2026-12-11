@@ -1,0 +1,50 @@
+{
+  "note_id": "H061-N03",
+  "hcp_id": "H061",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-04-14T17:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note covers only a benefits check and a first fill for access purposes, with no patient symptom, test result, dose change, hospitalization, death, or other possible adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"pharmacist\", \"category\": [\"other\"], \"reason\": \"The note covers only a benefits check and a first fill for access purposes, with no patient symptom, test result, dose change, hospitalization, death, or other possible adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2157,
+      "output_tokens": 216,
+      "reported_cost_usd": 0.00046352000000000003
+    },
+    "latency_s": 2.71,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

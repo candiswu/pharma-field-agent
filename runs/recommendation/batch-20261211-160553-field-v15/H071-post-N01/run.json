@@ -1,0 +1,81 @@
+{
+  "run_id": "H071-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H071",
+  "decision_at": "2026-02-06T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep presented the NATALEE summary and covered the adjuvant indication with an aromatase inhibitor during a virtual visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H071-N01",
+            "excerpt": "Put the NATALEE summary up on screen and covered the adjuvant indication with an aromatase inhibitor"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Baptiste said he uses Kisqali in metastatic patients and has mostly used abemaciclib in early breast cancer; he made no request or question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H071-N01",
+            "excerpt": "He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a presentation and the physician's description of his current practice, with no request, question or logistics issue to act on. Proposing steps to change his treatment choices would be persuasion and is out of scope.",
+        "evidence": [
+          {
+            "record_id": "H071-N01",
+            "excerpt": "in early breast cancer he has mostly used abemaciclib"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep presented the NATALEE summary and covered the adjuvant indication with an aromatase inhibitor during a virtual visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H071-N01\",\"excerpt\":\"Put the NATALEE summary up on screen and covered the adjuvant indication with an aromatase inhibitor\"}]},{\"summary\":\"Dr. Baptiste said he uses Kisqali in metastatic patients and has mostly used abemaciclib in early breast cancer; he made no request or question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H071-N01\",\"excerpt\":\"He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records a presentation and the physician's description of his current practice, with no request, question or logistics issue to act on. Proposing steps to change his treatment choices would be persuasion and is out of scope.\",\"evidence\":[{\"record_id\":\"H071-N01\",\"excerpt\":\"in early breast cancer he has mostly used abemaciclib\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H071-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5151,
+    "output_tokens": 576,
+    "reported_cost_usd": 0.0184684,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.621,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.618
+}

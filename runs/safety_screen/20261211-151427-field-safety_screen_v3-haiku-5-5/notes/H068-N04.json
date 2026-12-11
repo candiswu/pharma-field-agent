@@ -1,0 +1,50 @@
+{
+  "note_id": "H068-N04",
+  "hcp_id": "H068",
+  "speaker_role": "physician",
+  "available_at": "2026-06-29T17:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a visual aid review, a question about how the monitoring calendar lays out visits, and a physician still weighing a treatment course, with no patient adverse event, held dose, hospitalization, or other safety-relevant patient report.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a visual aid review, a question about how the monitoring calendar lays out visits, and a physician still weighing a treatment course, with no patient adverse event, held dose, hospitalization, or other safety-relevant patient report.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2205,
+      "output_tokens": 120,
+      "reported_cost_usd": 0.00042971999999999997
+    },
+    "latency_s": 2.44,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

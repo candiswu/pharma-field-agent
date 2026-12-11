@@ -1,0 +1,52 @@
+{
+  "note_id": "H050-N02",
+  "hcp_id": "H050",
+  "speaker_role": "coordinator",
+  "available_at": "2026-02-10T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "her coordinator mentioned that a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a delay in a new patient's Kisqali prior authorization, which is an access issue rather than a clear adverse event, but it is ambiguous whether any patient harm or treatment interruption occurred, so it is flagged for human review rather than cleared.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"her coordinator mentioned that a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note describes a delay in a new patient's Kisqali prior authorization, which is an access issue rather than a clear adverse event, but it is ambiguous whether any patient harm or treatment interruption occurred, so it is flagged for human review rather than cleared.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2227,
+      "output_tokens": 192,
+      "reported_cost_usd": 0.00048499
+    },
+    "latency_s": 5.14,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

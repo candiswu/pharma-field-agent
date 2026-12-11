@@ -1,0 +1,50 @@
+{
+  "note_id": "H066-N02",
+  "hcp_id": "H066",
+  "speaker_role": "coordinator",
+  "available_at": "2026-02-17T18:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is about insurance prior authorizations for two pending Kisqali prescriptions and contains no patient adverse event, special situation, product complaint, or existing safety case.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note is about insurance prior authorizations for two pending Kisqali prescriptions and contains no patient adverse event, special situation, product complaint, or existing safety case.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2224,
+      "output_tokens": 100,
+      "reported_cost_usd": 0.00027952
+    },
+    "latency_s": 2.67,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

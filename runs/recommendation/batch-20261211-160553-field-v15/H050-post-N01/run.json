@@ -1,0 +1,95 @@
+{
+  "run_id": "H050-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H050",
+  "decision_at": "2026-01-13T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep reviewed the NATALEE summary with Dr. Moreno, focused on her high-risk stage II and III patients.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N01",
+            "excerpt": "Covered the NATALEE summary with her, focused on her high-risk stage II and III patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Moreno asked for monitoring calendars for her nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H050-N01",
+            "excerpt": "She asked for monitoring calendars for her nurses."
+          }
+        ]
+      },
+      {
+        "summary": "Rep said they would bring monitoring calendars on the next visit; no record shows they have been provided yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H050-N01",
+            "excerpt": "Told her I'd bring some on the next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Moreno's nurses",
+        "handled_by": "rep",
+        "timing": "next visit",
+        "rationale": "Dr. Moreno asked for monitoring calendars for her nurses, and the rep committed to bring approved ones on the next visit. Nothing yet documents that they were delivered.",
+        "evidence": [
+          {
+            "record_id": "H050-N01",
+            "excerpt": "She asked for monitoring calendars for her nurses."
+          },
+          {
+            "record_id": "H050-N01",
+            "excerpt": "Told her I'd bring some on the next visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep reviewed the NATALEE summary with Dr. Moreno, focused on her high-risk stage II and III patients.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"Covered the NATALEE summary with her, focused on her high-risk stage II and III patients.\"}]},{\"summary\":\"Dr. Moreno asked for monitoring calendars for her nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"She asked for monitoring calendars for her nurses.\"}]},{\"summary\":\"Rep said they would bring monitoring calendars on the next visit; no record shows they have been provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"Told her I'd bring some on the next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Moreno's nurses\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"Dr. Moreno asked for monitoring calendars for her nurses, and the rep committed to bring approved ones on the next visit. Nothing yet documents that they were delivered.\",\"evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"She asked for monitoring calendars for her nurses.\"},{\"record_id\":\"H050-N01\",\"excerpt\":\"Told her I'd bring some on the next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5115,
+    "output_tokens": 589,
+    "reported_cost_usd": 0.018605800000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.481,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.447
+}

@@ -1,0 +1,85 @@
+{
+  "run_id": "H062-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-02-18T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ostrander's coordinator asked for help checking a new patient's insurance benefits before the first fill of adjuvant Kisqali.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "asked for help checking the patient's insurance benefits before the first fill"
+          }
+        ]
+      },
+      {
+        "summary": "The rep gave the coordinator the access contact's name and phone number and told the access contact to expect her call; whether the coordinator has called is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "Gave her our access contact's name and phone number, and let the access contact know to expect her call."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The benefits check hand-off to the access contact is already underway, so no new access request is needed. The rep can confirm with the coordinator or the access contact that they connected, since that contact is not yet documented.",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "let the access contact know to expect her call"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ostrander's coordinator asked for help checking a new patient's insurance benefits before the first fill of adjuvant Kisqali.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"asked for help checking the patient's insurance benefits before the first fill\"}]},{\"summary\":\"The rep gave the coordinator the access contact's name and phone number and told the access contact to expect her call; whether the coordinator has called is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"Gave her our access contact's name and phone number, and let the access contact know to expect her call.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The benefits check hand-off to the access contact is already underway, so no new access request is needed. The rep can confirm with the coordinator or the access contact that they connected, since that contact is not yet documented.\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"let the access contact know to expect her call\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N02",
+    "H062-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5239,
+    "output_tokens": 751,
+    "reported_cost_usd": 0.0219482,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.962,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.956
+}

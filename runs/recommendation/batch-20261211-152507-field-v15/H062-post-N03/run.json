@@ -1,0 +1,88 @@
+{
+  "run_id": "H062-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-03-25T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called the Lakemont coordinator to check whether the access contact had reached her about the benefits check she requested on 2026-02-18.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "Called the coordinator at Lakemont to see whether the access contact had reached her."
+          },
+          {
+            "record_id": "H062-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reported that the patient's coverage came through and the patient is set to start; the note does not say whether the access contact reached her.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "She said the patient's coverage came through and the patient is set to start."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator reports that coverage came through and raises no new request, so no further access step follows from this note. This does not confirm what role the access contact played.",
+        "evidence": [
+          {
+            "record_id": "H062-N03",
+            "excerpt": "the patient's coverage came through and the patient is set to start"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called the Lakemont coordinator to check whether the access contact had reached her about the benefits check she requested on 2026-02-18.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"Called the coordinator at Lakemont to see whether the access contact had reached her.\"},{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"}]},{\"summary\":\"The coordinator reported that the patient's coverage came through and the patient is set to start; the note does not say whether the access contact reached her.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The coordinator reports that coverage came through and raises no new request, so no further access step follows from this note. This does not confirm what role the access contact played.\",\"evidence\":[{\"record_id\":\"H062-N03\",\"excerpt\":\"the patient's coverage came through and the patient is set to start\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N03",
+    "H062-N01",
+    "H062-N02",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5410,
+    "output_tokens": 685,
+    "reported_cost_usd": 0.0350084,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.719,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.676
+}

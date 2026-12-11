@@ -1,0 +1,119 @@
+{
+  "run_id": "H074-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H074",
+  "decision_at": "2026-06-09T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The nurse educator asked where the label covers other medicines patients should avoid while taking Kisqali, a general label question with no patient event described.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "She asked where the label covers other medicines patients should avoid while taking Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep answered by pointing her to the drug interactions section of the PI, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Pointed her to the drug interactions section of the PI."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called to check on the nurse educator's calendar supply, which she had earlier asked to have more of, but the note does not record what the check found.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+          },
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The call was made to check the nurse educator's calendar supply, but the result is not recorded. Whether she still needs more calendars decides whether the rep should bring them.",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+          },
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      },
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The rep already answered the label question about interacting medicines by pointing her to the PI drug interactions section, and nothing more was asked for.",
+        "evidence": [
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Pointed her to the drug interactions section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Outcome of the calendar supply check: whether the nurse educator still needs more monitoring calendars."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The nurse educator asked where the label covers other medicines patients should avoid while taking Kisqali, a general label question with no patient event described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"She asked where the label covers other medicines patients should avoid while taking Kisqali.\"}]},{\"summary\":\"The rep answered by pointing her to the drug interactions section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}]},{\"summary\":\"The rep called to check on the nurse educator's calendar supply, which she had earlier asked to have more of, but the note does not record what the check found.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The call was made to check the nurse educator's calendar supply, but the result is not recorded. Whether she still needs more calendars decides whether the rep should bring them.\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"}],\"assumptions\":[\"A5\"]},{\"action_type\":\"no_additional_action\",\"rationale\":\"The rep already answered the label question about interacting medicines by pointing her to the PI drug interactions section, and nothing more was asked for.\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[\"Outcome of the calendar supply check: whether the nurse educator still needs more monitoring calendars.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N03",
+    "H074-N01",
+    "H074-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5612,
+    "output_tokens": 1319,
+    "reported_cost_usd": 0.0493026,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.364,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.358
+}

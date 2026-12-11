@@ -1,0 +1,91 @@
+{
+  "run_id": "H058-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H058",
+  "decision_at": "2026-01-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep presented the visual aid on the adjuvant indication to Dr. Whitcombe and her nurse.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H058-N01",
+            "excerpt": "Started with the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Whitcombe said she has started a few patients on Kisqali.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H058-N01",
+            "excerpt": "Dr. Whitcombe said she has started a few patients on Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse asked for dosing cards to hand out to patients; the note does not record them as given.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H058-N01",
+            "excerpt": "Her nurse asked for dosing cards to hand out to those patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Whitcombe's nurse",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse requested dosing cards for patients, and the note does not record that they were provided. The rep can supply approved dosing cards directly.",
+        "evidence": [
+          {
+            "record_id": "H058-N01",
+            "excerpt": "Her nurse asked for dosing cards to hand out to those patients."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep presented the visual aid on the adjuvant indication to Dr. Whitcombe and her nurse.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Started with the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence\"}]},{\"summary\":\"Dr. Whitcombe said she has started a few patients on Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Dr. Whitcombe said she has started a few patients on Kisqali.\"}]},{\"summary\":\"The nurse asked for dosing cards to hand out to patients; the note does not record them as given.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Her nurse asked for dosing cards to hand out to those patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Whitcombe's nurse\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse requested dosing cards for patients, and the note does not record that they were provided. The rep can supply approved dosing cards directly.\",\"evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Her nurse asked for dosing cards to hand out to those patients.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H058-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5144,
+    "output_tokens": 564,
+    "reported_cost_usd": 0.018111,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.31,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.306
+}

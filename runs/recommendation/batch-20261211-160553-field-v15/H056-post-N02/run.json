@@ -1,0 +1,90 @@
+{
+  "run_id": "H056-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H056",
+  "decision_at": "2026-03-03T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Hargrove's nurse asked a general label question about which liver test results call for a dose change; no specific patient or event is described.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the PI's warnings and dosage and administration sections, and she said she would review them; nothing further was requested.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "Pointed her to the warnings and the dosage and administration sections of the PI"
+          },
+          {
+            "record_id": "H056-N02",
+            "excerpt": "She said she'd look through those sections."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's on-label question was answered by pointing her to the relevant PI sections, and no further material or follow-up was requested. The approved monitoring calendar was already left with Dr. Hargrove in a prior visit, so nothing new is needed.",
+        "evidence": [
+          {
+            "record_id": "H056-N02",
+            "excerpt": "She said she'd look through those sections."
+          },
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hargrove's nurse asked a general label question about which liver test results call for a dose change; no specific patient or event is described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"Dr. Hargrove's nurse asked what the label says about liver test results that call for a dose change\"}]},{\"summary\":\"The rep pointed the nurse to the PI's warnings and dosage and administration sections, and she said she would review them; nothing further was requested.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"Pointed her to the warnings and the dosage and administration sections of the PI\"},{\"record_id\":\"H056-N02\",\"excerpt\":\"She said she'd look through those sections.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The nurse's on-label question was answered by pointing her to the relevant PI sections, and no further material or follow-up was requested. The approved monitoring calendar was already left with Dr. Hargrove in a prior visit, so nothing new is needed.\",\"evidence\":[{\"record_id\":\"H056-N02\",\"excerpt\":\"She said she'd look through those sections.\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N02",
+    "H056-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5318,
+    "output_tokens": 614,
+    "reported_cost_usd": 0.0192314,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.78,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.776
+}

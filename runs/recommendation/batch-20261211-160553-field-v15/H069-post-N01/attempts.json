@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep presented the short NATALEE overview from the approved summary to Dr. Penrose.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H069-N01\",\"excerpt\":\"Gave him the short NATALEE overview from the approved summary.\"}]},{\"summary\":\"Dr. Penrose said the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy; he made no request or question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H069-N01\",\"excerpt\":\"He said the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question or logistics issue; the physician's comment about tumor board discussions is informational, and patient selection is the practice's clinical decision.\",\"evidence\":[{\"record_id\":\"H069-N01\",\"excerpt\":\"the practice's breast tumor board has been discussing which high-risk patients to consider\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5113,
+      "output_tokens": 551,
+      "reported_cost_usd": 0.017917399999999997,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.475281834020279
+  }
+]

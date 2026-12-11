@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lumley said a three-year course is a hard sell for her patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"She said a three-year course is a hard sell for her patients\"}]},{\"summary\":\"Dr. Lumley said she mostly uses abemaciclib for her node-positive patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"she mostly uses abemaciclib for her node-positive patients\"}]},{\"summary\":\"The rep reviewed the NATALEE data and adjuvant indication with the approved visual aid, and no request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"Went through the NATALEE data and the adjuvant indication with the approved visual aid\"},{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician shared her views on treatment duration and her current practice but made no request or question needing follow-up. Changing her prescribing approach is not a valid action.\",\"evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5124,
+      "output_tokens": 523,
+      "reported_cost_usd": 0.0173035,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.031722292013001
+  }
+]

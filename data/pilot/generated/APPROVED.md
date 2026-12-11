@@ -11,6 +11,9 @@ is an earlier or superseded iteration kept only as a record; do not use it as da
 | `20261115-170751` | H005–H009 | `data/scenarios/pilot_v2_draft.yaml` (now `pilot_v2.yaml`) | v3 / v2 | KJ, 2026-11-15 |
 | `20261118-091800` | H011–H012 | `data/scenarios/pilot_v3.yaml` | v5 / v3 | KJ, 2026-11-18 |
 | `gen-v5-1` | H015–H039 | `data/scenarios/pilot_v5.yaml` | see `runs/generation/gen-v5-1/` | KJ, 2026-12-03 |
+| `gen-v7-1` | H050–H062 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |
+| `gen-v7-2` | H063–H073 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |
+| `gen-v7-3` | H074–H077 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |
 
 Notes:
 - Six approved notes (H002-N01–N03, H005-N01, H007-N03, H009-N03) were reworded by hand on
@@ -46,3 +49,8 @@ Notes:
   group calls, NP/PA, pathways and tumor board, concrete access steps, in-service and virtual formats, rep follow-up calls,
   messy notes, plural or hidden safety mentions, metastatic mentions). Data-reviewer edits and two renames logged in its
   `review_log.csv`; sign-off: `docs/worklog/gen-v6-1-signoff.md`. Built into `approved_v4`.
+- **gen-v7-1, gen-v7-2, gen-v7-3 (H050–H077, approved by Kira 2026-12-11):** 108 notes, 18 follow-up events from
+  `data/scenarios/pilot_v7.yaml` for six more reps (R04–R09, A39 proposed) and the mentor's last coverage gaps (A40
+  proposed). 46 records edited on two independent data-reviewer passes and Kira's wording request (reasons in each
+  `review_log.csv`); gen-v7-1's partial H063 was dropped (gen-v7-2 has it). Sign-off: `docs/worklog/gen-v7-signoff.md`.
+  Built into `approved_v5`; approved_v4 stays as the record behind the frozen Dec 10 scores.

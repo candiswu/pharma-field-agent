@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hargrove asked for monitoring calendars her nurses can hand out; the note does not record them as provided.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out\"}]},{\"summary\":\"Dr. Hargrove said she remains cautious about the monitoring visits, consistent with her earlier stated concern about the ECG and liver test schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"she's still cautious about the monitoring visits\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"the ECG and liver test schedule is the main reason she hasn't used it much\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for approved monitoring calendars for her nurses to hand out, and the note does not record them as given. A single copy was left in January, but this is a new request for handout supplies.\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5422,
+      "output_tokens": 539,
+      "reported_cost_usd": 0.017613999999999998,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.3959199160162825
+  }
+]

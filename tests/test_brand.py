@@ -263,7 +263,10 @@ def test_saved_brand_v4_has_the_class_total():
 
 # --- market trend model (brand_v4 on, 2026-12-10; S001, S034, S083, S084) ------------------------------
 def test_trend_model_is_off_for_brand_v3_and_on_for_brand_v4():
-    assert RULES["trend_model"]["applies_to_sets"] == ["brand_v4"]
+    sets = RULES["trend_model"]["applies_to_sets"]
+    assert (
+        "brand_v3" not in sets and "brand_v4" in sets and "brand_v5" in sets
+    )  # v5: pilot_v7, 9 reps
 
 
 def test_launch_stock_starts_january_with_patients_from_since_approval():

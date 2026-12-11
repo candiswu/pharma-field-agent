@@ -8,6 +8,8 @@ ever sees one note's text, date and speaker.
   python scripts/run_safety_screen.py run --split dev --backend claude-code --workers 4
   # 2. score it against the reviewed answers, next to the main agent's own safety result
   python scripts/run_safety_screen.py score runs/safety_screen/<run_id>
+  # field notes (no eval case, e.g. the pilot_v7 reps): screened like a nightly run, never scored
+  python scripts/run_safety_screen.py run --split field --backend claude-code --workers 4
   # held-out: only once, at the end, after tuning stopped (answers frozen with eval-freeze-* tag)
   python scripts/run_safety_screen.py run --split heldout --allow-heldout --backend claude-code
 
@@ -48,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_freeze import require_frozen  # noqa: E402
 
 DEFAULT_MODEL = "claude-haiku-5-5"
-DEFAULT_DATA = "data/pilot/approved_v4"
+DEFAULT_DATA = "data/pilot/approved_v5"
 # The main agent's latest saved batch per split (its own `safety` result is compared, not re-run).
 # approved_v3 (Dec 4): dev batch-20261204-201019-dev-v11, held-out batch-20261204-195737-heldout-v11.
 MAIN_BATCH = {
@@ -93,11 +95,22 @@ def cmd_run(args) -> int:
                 f"A held-out screen already exists ({earlier}). Held-out runs ONCE so its score stays "
                 "honest. If a rerun is truly needed (e.g. a crash), pass --heldout-rerun-reason."
             )
-    answers = load_answers(args.split)
-    if args.split == "heldout":
-        require_frozen([a["case_id"] for a in answers])
     data = ROOT / args.data_dir
-    notes = notes_for_split(load_notes(data / "notes.csv"), answers)
+    all_notes = load_notes(data / "notes.csv")
+    if args.split == "field":
+        # Field notes: every note no eval case can see (e.g. pilot_v7's new reps). Screened the way a nightly
+        # production run would be; there is no answer key, so a field run is never scored.
+        cases = {
+            n.note_id
+            for sp in ("dev", "heldout")
+            for n in notes_for_split(all_notes, load_answers(sp))
+        }
+        notes = [n for n in all_notes if n.note_id not in cases]
+    else:
+        answers = load_answers(args.split)
+        if args.split == "heldout":
+            require_frozen([a["case_id"] for a in answers])
+        notes = notes_for_split(all_notes, answers)
     if args.note:
         notes = [n for n in notes if n.note_id in args.note]
     client = None
@@ -150,7 +163,12 @@ def cmd_run(args) -> int:
         "wall_s": round((datetime.now() - started).total_seconds(), 1),
     }
     (run_dir / "run.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"Saved to {run_dir.relative_to(ROOT)}/  — next: score it")
+    nxt = (
+        "field run: shown in the drug-safety queue, not scored"
+        if args.split == "field"
+        else "next: score it"
+    )
+    print(f"Saved to {run_dir.relative_to(ROOT)}/  — {nxt}")
     return 0
 
 
@@ -249,6 +267,8 @@ def cmd_score(args) -> int:
     run_dir = Path(args.run_dir).resolve()
     meta = json.loads((run_dir / "run.json").read_text())
     split = meta["split"]
+    if split == "field":
+        raise SystemExit("Field runs have no answer key and are never scored.")
     main_batch = ROOT / (args.main_batch or MAIN_BATCH[split])
     screens = {
         p.stem: ScreenResult.model_validate_json(p.read_text())
@@ -385,6 +405,8 @@ def cmd_rescore(args) -> int:
     """
     src = Path(args.run_dir).resolve()
     meta = json.loads((src / "run.json").read_text())
+    if meta["split"] == "field":
+        raise SystemExit("Field runs have no answer key and are never scored.")
     data = ROOT / meta["data_dir"]
     by_id = {n.note_id: n for n in load_notes(data / "notes.csv")}
     run_id = f"{datetime.now():%Y%m%d-%H%M%S}-{meta['split']}-{meta['prompt_version']}-rescore-{RULES_VERSION}"
@@ -413,7 +435,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--split", required=True, choices=["dev", "heldout"])
+    r.add_argument("--split", required=True, choices=["dev", "heldout", "field"])
     r.add_argument("--backend", choices=["claude-code", "rules-only"], default="claude-code")
     r.add_argument("--model", default=DEFAULT_MODEL)
     r.add_argument("--data-dir", default=DEFAULT_DATA)

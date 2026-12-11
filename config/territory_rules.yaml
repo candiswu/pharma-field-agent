@@ -28,6 +28,27 @@ territories:
   - {territory_id: T02, territory_name: Central, region: Central, rep_id: R02}
   - {territory_id: T03, territory_name: South, region: South, rep_id: R03}
 
+# ctx_v3 (A39, proposed; Kira 2026-12-11): the same district at 9 territories, one rep each. The new territories sit
+# inside the existing payer regions, so they reuse the existing payer mix (formulary_rules.yaml); nothing else changes.
+#   basis: S099 (about 9-10 reps per pharma district manager), S100 (8.5 across B2B sales).
+territories_by_set:
+  ctx_v3:
+    - {territory_id: T01, territory_name: North, region: North, rep_id: R01}
+    - {territory_id: T02, territory_name: Central, region: Central, rep_id: R02}
+    - {territory_id: T03, territory_name: South, region: South, rep_id: R03}
+    - {territory_id: T04, territory_name: North Ridge, region: North, rep_id: R04}
+    - {territory_id: T05, territory_name: North Valley, region: North, rep_id: R05}
+    - {territory_id: T06, territory_name: Central Plains, region: Central, rep_id: R06}
+    - {territory_id: T07, territory_name: Central Lakes, region: Central, rep_id: R07}
+    - {territory_id: T08, territory_name: South Coast, region: South, rep_id: R08}
+    - {territory_id: T09, territory_name: South Bay, region: South, rep_id: R09}
+# Doctors aligned to a territory but NOT on its target list (A40, proposed; ctx_v3 only): on the plan with 0 planned
+# calls, so the rep still sees the account and its open issues, and leadership counts the calls but not as calls on
+# target. Target lists are rebuilt about once or twice a year (S098, S103), so the doctor stays off-target in Q2.
+#   H075: general oncologist, mostly lung and GI patients (pilot_v7).
+non_target_hcps_by_set:
+  ctx_v3: [H075]
+
 # Alignment (which HCP is in which territory) is published before the year starts.
 #   PROPOSED-A#T3: alignment published 2025-12-15 for calendar 2026; no mid-period realignment.
 alignment_published_at: "2025-12-15T09:00"
@@ -53,8 +74,12 @@ plan_cycles:
 #   (60-70% for launches, a generic vendor library, not registered) and S085 (calls are a proxy) are not oncology
 #   benchmarks, so the numbers stay an assumption.
 plan_only_targets:
-  applies_to_sets: [ctx_v2]
+  applies_to_sets: [ctx_v2, ctx_v3]
   per_territory: {T01: 8, T02: 8, T03: 6}
+  # ctx_v3: the new territories have 4-6 noted doctors each (the notes sample each rep's doctors), so 3-4 plan-only
+  # targets each keep cycle reach near the same 75-85% (PROPOSED-A#T9, same basis as ctx_v2).
+  per_territory_by_set:
+    ctx_v3: {T01: 8, T02: 8, T03: 6, T04: 3, T05: 4, T06: 3, T07: 3, T08: 3, T09: 3}
   planned_calls_per_month: 1
 
 plan_frequency:
@@ -92,6 +117,16 @@ district_forecast_by_set:
     "2026-04": 78
     "2026-05": 82
     "2026-06": 82
+  # ctx_v3 (pilot_v7, 9 territories; 2026-12-11): same single-factor method (A#T7). brand_v5's district NBRx Jan-Jun is
+  # 1.7545x brand_v4's without the unreviewed smoke-1 doctors H013/H014 (658.1 / 375.1; final review 2026-12-11 took
+  # smoke-1 out of ctx_v3 and brand_v5), so ctx_v2's forecast x 1.7545, rounded.
+  ctx_v3:
+    "2026-01": 130
+    "2026-02": 130
+    "2026-03": 137
+    "2026-04": 137
+    "2026-05": 144
+    "2026-06": 144
 # Allocation driver: territory market-potential index (in reality: claims-based eligible-patient
 # estimates bought from a data vendor). Territory level only, never per HCP (no HCP ranking).
 #   PROPOSED-A#T8: fictional indices; South is smaller (fewer prescribers in the panel).
@@ -100,3 +135,8 @@ market_potential_index:
   T01: 40
   T02: 36
   T03: 24
+# ctx_v3 (Kira 2026-12-11, "what you think is best"): index = the territory's number of target doctors (noted targets +
+# plan-only targets; H075 is not a target). ctx_v2's 40/36/24 already tracks its 27/26/17 targets, so this is the same
+# rule made explicit. PROPOSED-A#T8 still applies: fictional, a stand-in for claims-based eligible-patient estimates.
+market_potential_index_by_set:
+  ctx_v3: {T01: 26, T02: 25, T03: 17, T04: 7, T05: 10, T06: 7, T07: 7, T08: 7, T09: 8}

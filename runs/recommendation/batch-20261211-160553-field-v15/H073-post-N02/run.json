@@ -1,0 +1,93 @@
+{
+  "run_id": "H073-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H073",
+  "decision_at": "2026-02-25T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Mosley's coordinator reports a patient's insurer requires documentation of high-risk features before approving adjuvant Kisqali and asked who could help with the paperwork.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H073-N02",
+            "excerpt": "a patient's insurer is asking for documentation of the patient's high-risk features before it will approve adjuvant Kisqali"
+          },
+          {
+            "record_id": "H073-N02",
+            "excerpt": "she wanted to know who could help her with the paperwork"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would connect the coordinator with the access contact by email; no record shows this was done.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H073-N02",
+            "excerpt": "Told her I'd put her in touch with our access contact by email."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with insurer documentation paperwork for coverage approval, which is a coverage-process need for the access team. The rep's promised email introduction is not yet documented as made, and no coverage outcome is implied.",
+        "evidence": [
+          {
+            "record_id": "H073-N02",
+            "excerpt": "she wanted to know who could help her with the paperwork"
+          },
+          {
+            "record_id": "H073-N02",
+            "excerpt": "Told her I'd put her in touch with our access contact by email."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mosley's coordinator reports a patient's insurer requires documentation of high-risk features before approving adjuvant Kisqali and asked who could help with the paperwork.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H073-N02\",\"excerpt\":\"a patient's insurer is asking for documentation of the patient's high-risk features before it will approve adjuvant Kisqali\"},{\"record_id\":\"H073-N02\",\"excerpt\":\"she wanted to know who could help her with the paperwork\"}]},{\"summary\":\"The rep said they would connect the coordinator with the access contact by email; no record shows this was done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H073-N02\",\"excerpt\":\"Told her I'd put her in touch with our access contact by email.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with insurer documentation paperwork for coverage approval, which is a coverage-process need for the access team. The rep's promised email introduction is not yet documented as made, and no coverage outcome is implied.\",\"evidence\":[{\"record_id\":\"H073-N02\",\"excerpt\":\"she wanted to know who could help her with the paperwork\"},{\"record_id\":\"H073-N02\",\"excerpt\":\"Told her I'd put her in touch with our access contact by email.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H073-N02",
+    "H073-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5206,
+    "output_tokens": 584,
+    "reported_cost_usd": 0.0185525,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.782,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.778
+}

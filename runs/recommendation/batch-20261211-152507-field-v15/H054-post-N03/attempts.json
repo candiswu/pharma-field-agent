@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Valley Crest to reach Dr. Vance's coordinator, who was out, so the rep left a message with the front desk; the note does not say why the rep called.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H054-N03\",\"excerpt\":\"Called Valley Crest for Dr. Vance's coordinator, she was out. Left a message w/ front desk.\"}]},{\"summary\":\"Access support for the patient's cost concern is already underway: the coordinator said she is working through it with the access contact.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H054-N02\",\"excerpt\":\"the coordinator is working through it with the access contact\"},{\"record_id\":\"H054-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records only an unanswered call and a message left, with no new request or issue; access support is already underway, so no duplicate access request is warranted. This does not mean the access matter is resolved.\",\"evidence\":[{\"record_id\":\"H054-N03\",\"excerpt\":\"Left a message w/ front desk.\"},{\"record_id\":\"H054-N02\",\"excerpt\":\"working through it with the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5421,
+      "output_tokens": 921,
+      "reported_cost_usd": 0.039887500000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.905392915999983
+  }
+]

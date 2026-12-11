@@ -1,0 +1,35 @@
+```json
+{
+  "issues": [
+    {
+      "record_id": "H067-N04",
+      "issue_type": "plan_mismatch",
+      "severity": "error",
+      "evidence": "Note ends with \"His NP asked for monitoring calendars.\" and never records that Dr. Quintero had no questions.",
+      "suggested_fix": "Add the planned statement that Dr. Quintero had no questions. Record it plainly, without emphasizing who did or did not speak."
+    },
+    {
+      "record_id": "H067-N04",
+      "issue_type": "realism",
+      "severity": "warning",
+      "evidence": "About 43 words, below the planned 55–130 range for a three-person meeting.",
+      "suggested_fix": "Bring the note within the target length using only planned content, such as the missing physician line and plain context about the meeting."
+    },
+    {
+      "record_id": "H067-N03",
+      "issue_type": "realism",
+      "severity": "warning",
+      "evidence": "\"Brief visit with Dr. Quintero between patients. He asked for dosing cards for his nurses.\" is about 15 words, below the 20–60 target.",
+      "suggested_fix": "Expand slightly with neutral context about the visit. Do not mention a specific patient or add new requests."
+    },
+    {
+      "record_id": "H067-N01",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "\"would call his office to follow up with his staff\"",
+      "suggested_fix": "Keep to the plan's wording that the access contact would call his office. Drop the added detail about following up with his staff."
+    }
+  ],
+  "overall": "revise"
+}
+```

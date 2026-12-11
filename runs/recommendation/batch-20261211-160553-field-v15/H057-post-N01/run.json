@@ -1,0 +1,95 @@
+{
+  "run_id": "H057-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H057",
+  "decision_at": "2026-02-11T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk stated the practice now sees reps by scheduled appointment only.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H057-N01",
+            "excerpt": "Front desk said the practice now sees reps by scheduled appointment only"
+          }
+        ]
+      },
+      {
+        "summary": "Front desk offered to set up a virtual visit with Dr. Chu instead of the walk-in visit.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H057-N01",
+            "excerpt": "They offered to set up a virtual visit with Dr. Chu instead."
+          }
+        ]
+      },
+      {
+        "summary": "Rep stopped by Fernhill Cancer Care unscheduled and did not see Dr. Chu.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H057-N01",
+            "excerpt": "Stopped by Fernhill Cancer Care."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The office offered to schedule a virtual visit with Dr. Chu under its new appointment-only policy; the rep can decide whether to accept and arrange it with the front desk.",
+        "evidence": [
+          {
+            "record_id": "H057-N01",
+            "excerpt": "the practice now sees reps by scheduled appointment only"
+          },
+          {
+            "record_id": "H057-N01",
+            "excerpt": "They offered to set up a virtual visit with Dr. Chu instead."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk stated the practice now sees reps by scheduled appointment only.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"Front desk said the practice now sees reps by scheduled appointment only\"}]},{\"summary\":\"Front desk offered to set up a virtual visit with Dr. Chu instead of the walk-in visit.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"They offered to set up a virtual visit with Dr. Chu instead.\"}]},{\"summary\":\"Rep stopped by Fernhill Cancer Care unscheduled and did not see Dr. Chu.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"Stopped by Fernhill Cancer Care.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The office offered to schedule a virtual visit with Dr. Chu under its new appointment-only policy; the rep can decide whether to accept and arrange it with the front desk.\",\"evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"the practice now sees reps by scheduled appointment only\"},{\"record_id\":\"H057-N01\",\"excerpt\":\"They offered to set up a virtual visit with Dr. Chu instead.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H057-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5089,
+    "output_tokens": 581,
+    "reported_cost_usd": 0.018290999999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.5,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.497
+}

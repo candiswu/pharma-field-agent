@@ -1,0 +1,35 @@
+```json
+{
+  "issues": [
+    {
+      "record_id": "H067-N01",
+      "issue_type": "plan_mismatch",
+      "severity": "error",
+      "evidence": "He said that works and that the front desk can route the call.",
+      "suggested_fix": "Remove the added physician response and front-desk routing detail. The plan ends with the rep saying the access contact would call his office."
+    },
+    {
+      "record_id": "H067-N03",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "Quick visit with Dr. Quintero between patients. He asked for dosing cards for his nurses.",
+      "suggested_fix": "The note is about 15 words, below the 20–60 word target. Expand it with neutral visit context that adds no new requests or outcomes."
+    },
+    {
+      "record_id": "H067-N04",
+      "issue_type": "plan_mismatch",
+      "severity": "error",
+      "evidence": "she added them to the list she keeps at her desk",
+      "suggested_fix": "Remove this outcome, which the plan does not include. Record only that the rep gave her the access contact's details."
+    },
+    {
+      "record_id": "H067-N04",
+      "issue_type": "plan_mismatch",
+      "severity": "warning",
+      "evidence": "His NP asked for monitoring calendars for the clinic.",
+      "suggested_fix": "Drop 'for the clinic'. The plan says only that the nurse practitioner asked for monitoring calendars."
+    }
+  ],
+  "overall": "revise"
+}
+```

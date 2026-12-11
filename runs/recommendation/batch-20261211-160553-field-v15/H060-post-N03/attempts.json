@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The nurse practitioner requested monitoring calendars, which the rep left.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"The NP asked for monitoring calendars\"}]},{\"summary\":\"The nurse requested patient brochures, which the rep left.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"the nurse asked for patient brochures. Left both.\"}]},{\"summary\":\"Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"Dr. Delacroix asked how her nurses should explain the 21 days on, 7 days off schedule to patients\"}]},{\"summary\":\"The rep went through the approved dosing card with the group, including the 28-day cycle.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"went through the approved dosing card with the group, including the 28-day cycle\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested calendars and brochures were left, and the rep answered the dosing-schedule question on-label with the approved dosing card. The note records no further request.\",\"evidence\":[{\"record_id\":\"H060-N03\",\"excerpt\":\"Left both.\"},{\"record_id\":\"H060-N03\",\"excerpt\":\"went through the approved dosing card with the group\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5483,
+      "output_tokens": 616,
+      "reported_cost_usd": 0.0192746,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.13353166700108
+  }
+]
