@@ -497,6 +497,32 @@ def test_rep_report_shows_on_the_drug_safety_card_and_stays_open():
     assert any(b.key == f"take-{nid}" for b in at.button)  # still open: drug safety decides
 
 
+def test_rep_answer_to_drug_safetys_question_shows_on_the_card():
+    """Candis, Dec 11 (demo round trip): drug safety asks the rep for details; once the rep sends more,
+    the card says so instead of "Waiting on the rep", and drug safety can take it in."""
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H012", speaker_role="physician", channel="in_person",
+                       text="He said a patient had a low white blood cell count, so he is holding the dose.",
+                       occurred_at=datetime(2026, 6, 29, 0, 1))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 2))
+    crm.record_triage(
+        item_key=nid, decision="asked_rep", at=datetime(2026, 6, 29, 0, 3), by="safety"
+    )
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 4),
+                           details={"patient": "woman, 50s"})  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Rep sent more details" in text and "woman, 50s" in text
+    assert any(b.key == f"take-{nid}" for b in at.button)
+
+
 # ---------- executive view (Kira, Dec 10): arrows coloured by meaning, comparison with last quarter ----------
 RED, GREEN, GRAY = 0, 1, 2  # MetricProto.color
 NO_INSIGHTS = pytest.mark.skipif(
