@@ -1,4 +1,4 @@
-"""Fictional geography for the maps (A40, Proposed; Candis, Dec 11)."""
+"""Fictional geography for the maps (A42, Proposed; Candis, Dec 11)."""
 
 import csv
 import importlib.util

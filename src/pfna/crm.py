@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = ROOT / "data/pilot/approved_v4"  # golden set (frozen eval-freeze-20261210, run Dec 10)
 CRM_DIR = Path(os.environ.get("PFNA_CRM_DIR", ROOT / "demo_crm"))
-# Drug safety's intake decisions on the pilot's flags, made by a stated rule (synthetic, A39,
+# Drug safety's intake decisions on the pilot's flags, made by a stated rule (synthetic, A41,
 # scripts/build_safety_intake_seed.py). Loaded on reset so the demo starts from a worked queue.
 TRIAGE_SEED = ROOT / "data/pilot/demo/safety_intake_seed.csv"
 # Drug safety's three intake actions on a queue item (Candis, Dec 11).
@@ -57,7 +57,7 @@ EVENT_COLS = [
 VALIDATED_STATES = ("historical", "approved", "corrected")
 MARK_STATES = ("Done", "Handed off", "Not needed", "Waiting")
 
-# The rep's safety reports, sent from the Rep Assistant (A42, Candis Dec 11). Read only by drug
+# The rep's safety reports, sent from the Rep Assistant (A44, Candis Dec 11). Read only by drug
 # safety: the follow-up log gets one line with the report number and no report content.
 SCHEMA_REPORTS = """
 CREATE TABLE IF NOT EXISTS safety_reports (  -- one row per note the report cites
@@ -175,7 +175,7 @@ def _migrate(con) -> None:
 
 
 def _load_triage_seed(con) -> None:
-    """Load drug safety's synthetic earlier intake decisions (A39) once; remembered in meta."""
+    """Load drug safety's synthetic earlier intake decisions (A41) once; remembered in meta."""
     con.execute("INSERT OR REPLACE INTO meta VALUES ('triage_seed', ?)", (_now(),))
     if TRIAGE_SEED.exists():
         con.executemany(
@@ -496,7 +496,7 @@ def send_safety_report(
     details: dict[str, str] | None = None,
     crm_dir: Path | None = None,
 ) -> str:
-    """The rep's report to drug safety, sent from the Rep Assistant (A4, A42). This is the report,
+    """The rep's report to drug safety, sent from the Rep Assistant (A4, A44). This is the report,
     not a claim that one was made elsewhere: drug safety's queue shows it with the send time, and
     that time is the rep's forwarding time for each note it cites. Details are what the rep knows
     (blank = unknown; never a patient's name). Returns the report number (SR-0001)."""

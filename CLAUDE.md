@@ -30,7 +30,7 @@ The team is learning agent development — explain unfamiliar concepts briefly a
 ## Commands
 - Tests: `pytest -q` (invariants: `pytest -q tests/test_invariants.py`)
 - Lint/format: `ruff check . && ruff format .`
-- Apps (SPEC v1.12, v1.23, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Field Insights Hub**
+- Apps (SPEC v1.12, v1.26, docs/ROADMAP_V2.md): **Rep Assistant** (front office) and **Field Insights Hub**
   (`app/command_center`, back office: Brand insights with HCP segments, Field leadership, drug safety's Safety queue).
   Cost, quality and lineage are backend/presentation material, not Hub pages (Dec 11). Never put the two apps in one
   (professor, Nov 2026). Dollar view required (A10).

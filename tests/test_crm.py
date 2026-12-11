@@ -121,7 +121,7 @@ def test_safety_flag_reaches_drug_safety_before_any_review(db):
     assert items[0]["key"] == nid and items[0]["state"] == "due"
     rid = crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 16, 16, 0))
     items = cc_data.live_safety_items(datetime(2026, 6, 17, 9, 0))
-    # A42: the rep's report arrives for intake; it stays open until drug safety decides.
+    # A44: the rep's report arrives for intake; it stays open until drug safety decides.
     assert items[0]["state"] == "due" and items[0]["forwarded_at"] == datetime(2026, 6, 16, 16, 0)
     assert rid == "SR-0001" and crm.safety_reports()[0]["note_id"] == nid
 

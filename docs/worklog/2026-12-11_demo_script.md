@@ -102,7 +102,7 @@ after a reset.
      ticked: that's the compliance moment.
   3. *Your day*: morning **Today**, before a visit **Visit prep**, after a visit **Log a call**. Who
      sees what: your notes stay yours, drug safety sees flags at once, your manager sees counts.
-- Say why a rep comes back: *"Reps spend about 17% of their time on admin (S108). This gives them
+- Say why a rep comes back: *"Reps spend about 17% of their time on admin (S116). This gives them
   a 30-second voice note instead of typing, visit prep in one tap, and a to-do list that remembers
   their promises. It's for them first."*
 
@@ -198,12 +198,12 @@ after a reset.
 - Field data review, Cost and scale, Quality, Data lineage and About are gone from the Hub: they
   were for us, not for a commercial team. Cost per note, the held-out score and the sources go on
   the slides.
-- Maps are back (Dec 11) with fictional practices at real Ohio cities (A40).
+- Maps are back (Dec 11) with fictional practices at real Ohio cities (A42).
 
 ## Your questions from Dec 11, answered
 
 - **Why did the safety queue look like it started late?** It doesn't: the assistant read every note
-  from January. The pilot's earlier drug safety decisions are a synthetic log (A39) that takes each
+  from January. The pilot's earlier drug safety decisions are a synthetic log (A41) that takes each
   flag in the next business morning, starting in January.
 - **Why were there safety items 75 days overdue?** That was the **rep's** Today page: reports the rep
   never forwarded kept their red banner even though drug safety had taken them in the next morning.
@@ -218,16 +218,16 @@ after a reset.
 - **"Your call plan 2026-Q2 (published Mar 16, 2026)"?** The list of doctors sales operations assigns
   each rep for the quarter, published two weeks before the quarter starts. The sidebar now says that in
   plain words.
-- **Why 19 to-dos, and is that normal?** No. Oncology reps make about 3 calls a day (S104), and too
-  many suggestions get ignored (S107). The 19 were mostly items 49–94 days old that nobody had marked
-  finished. Today now shows the last 30 days, 5 at a time; older ones fold away (A41).
+- **Why 19 to-dos, and is that normal?** No. Oncology reps make about 3 calls a day (S112), and too
+  many suggestions get ignored (S115). The 19 were mostly items 49–94 days old that nobody had marked
+  finished. Today now shows the last 30 days, 5 at a time; older ones fold away (A43).
 - **How are to-dos ordered?** Patient access first (a patient may be waiting on a first fill), then
   office requests and promises, then answers from other teams; oldest first in each group. This
   helps the company (patients start therapy, promises kept, an audit trail) and the rep (the most
   urgent thing is on top). Never by doctor value.
 - **Done / Handed off / Waiting?** *Waiting* is gone: an item you're waiting on stays on the list by
   itself. Now **Done**, **Handed off**, **Not needed**, matching how CRMs let reps complete or
-  dismiss a suggestion (S105).
+  dismiss a suggestion (S113).
 - **How many doctors does a rep have?** We didn't find a public number for oncology. Our pilot reps
   have 11–18 on the call plan; oncology plans are account-based and small (S056).
 - **Why did Dr. Walsh's visit prep say "safety screen not available"?** Only 7 of 46 doctors have a
@@ -242,8 +242,8 @@ after a reset.
 - **What did "I forwarded it to drug safety" do, and was it realistic?** It only recorded the rep's
   own claim; nothing was sent, and companies don't accept a self-check as proof. It's now **Send to
   drug safety**: the report itself, filled in from the note, sent to drug safety's queue with a report
-  number and time (A42). The assistant's automatic flag stays as the safety net.
-- **Is the evidence format better?** Yes: research (NN/g, Google PAIR, S110–S114) says show the key
+  number and time (A44). The assistant's automatic flag stays as the safety net.
+- **Is the evidence format better?** Yes: research (NN/g, Google PAIR, S118–S122) says show the key
   quote inline, say who and when, and put the full source one tap away. Drop-downs now hold only
   extra quotes.
 

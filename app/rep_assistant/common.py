@@ -174,7 +174,7 @@ def app_now() -> datetime:
 
 
 def safety_decisions() -> dict[str, dict]:
-    """note id -> drug safety's latest intake decision by now (shared CRM; A39)."""
+    """note id -> drug safety's latest intake decision by now (shared CRM; A41)."""
     return crm.triage_log(app_now())
 
 
@@ -234,7 +234,7 @@ def split_safety(items: list[fu.OpenItem]) -> tuple[list[fu.OpenItem], list[tupl
     return keep, handled
 
 
-# ---- the rep's safety report (A42, Candis Dec 11): the report itself, not "I did it elsewhere" --
+# ---- the rep's safety report (A44, Candis Dec 11): the report itself, not "I did it elsewhere" --
 
 _TITLE_NAME = re.compile(r"\b(?:Mr|Mrs|Ms|Miss|Mx)\.?\s+[A-Z]")
 _DOB = re.compile(r"\b(?:\d{1,2}/\d{1,2}/\d{2,4}|DOB|date of birth|born on)\b", re.I)

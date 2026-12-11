@@ -429,7 +429,7 @@ def test_app_smoke_login_and_rep_isolation():
 
 
 def _no_intake(crm) -> None:
-    """Drop drug safety's intake decisions (A39 seed), so a report still waits on the rep."""
+    """Drop drug safety's intake decisions (A41 seed), so a report still waits on the rep."""
     with crm.connect() as con:
         con.execute("DELETE FROM safety_triage")
 
@@ -661,7 +661,7 @@ def _field(at, prefix: str, kind: str = "text_input"):
 
 
 def test_rep_sends_the_safety_report_from_today(tmp_crm):
-    """Candis, Dec 11 (A42): the rep sends the report itself, filled in from the note, instead of
+    """Candis, Dec 11 (A44): the rep sends the report itself, filled in from the note, instead of
     clicking "I forwarded it". Drug safety gets it with the send time; Today shows the receipt."""
     at = _open_report_form(tmp_crm)
     assert "nurse" in _field(at, "rp-who-").value.lower()  # the nurse said it (preserve speaker)

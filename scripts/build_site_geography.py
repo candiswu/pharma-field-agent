@@ -1,4 +1,4 @@
-"""Build fictional practice locations for the maps (A40, Proposed; Candis, Dec 11).
+"""Build fictional practice locations for the maps (A42, Proposed; Candis, Dec 11).
 
 The pilot district is placed in Ohio: North around Cleveland and Toledo, Central around Columbus,
 South around Cincinnati and Dayton. Real US territories are aligned by ZIP code (Oracle Siebel and

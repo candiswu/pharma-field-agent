@@ -2,10 +2,10 @@
 Rep Assistant).
 
 Open items first, most urgent first: the reported words (verbatim), the one-business-day target
-(A4), the minimum case elements still missing, and drug safety's three intake actions (A39, Candis
+(A4), the minimum case elements still missing, and drug safety's three intake actions (A41, Candis
 Dec 11): Taken in, Asked the rep for details, Not a report. A report the rep sends from the Rep
 Assistant shows on its card (number, time, what the rep filled in) and stays open until drug safety
-decides (A42). Closed items below: taken in (with the rep's report record and, where the rep never
+decides (A44). Closed items below: taken in (with the rep's report record and, where the rep never
 sent one, why it may have been missed) and not a report.
 """
 
@@ -165,7 +165,7 @@ REPORT_FIELDS = {"event": "What happened", "product": "Drug", "patient": "Patien
 
 
 def rep_reports(i: dict) -> None:
-    """The rep's own report(s) on this note, as sent from the Rep Assistant (A42)."""
+    """The rep's own report(s) on this note, as sent from the Rep Assistant (A44)."""
     for rp in i.get("reports") or []:
         at = datetime.fromisoformat(rp["sent_at"])
         ui.row(ui.chip(f"Report {rp['report_id']} from the rep", "green"),

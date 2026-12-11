@@ -459,7 +459,7 @@ class OpenItem:
     known_status: str | None = None
     uncertainty: str | None = None
     # Safety flags only: what the safety check found documented (A4 minimum case elements), so the
-    # rep's report form can say what the note has and what it doesn't (A42).
+    # rep's report form can say what the note has and what it doesn't (A44).
     case: dict | None = None
 
 

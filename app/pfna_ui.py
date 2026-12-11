@@ -188,7 +188,7 @@ def evidence(quotes: list[dict], key: str, show: int = 1) -> None:
                 one(q, f"ev-{key}-{n}")
 
 
-# ------------------------------------------------------------------ maps (A40, Dec 11)
+# ------------------------------------------------------------------ maps (A42, Dec 11)
 
 TERRITORY_COLORS = {"North": "#257de0", "Central": "#f47230", "South": "#00b894"}  # validated order
 
