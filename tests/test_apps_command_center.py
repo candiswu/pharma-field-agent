@@ -62,7 +62,7 @@ def test_goal_gap_is_as_of_and_lagged():
     june = [r for r in rows if r["month"] == "2026-06"]
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
-    # approved_v4 + brand_v4 incl. plan-only targets, ctx_v2 forecast (projected decimals, S026): May, North
+    # approved_v5 + brand_v5 incl. plan-only targets, ctx_v3 forecast (projected decimals, S026): May, North
     assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
     assert may["T01"]["gap"] == pytest.approx(-11.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
@@ -73,8 +73,8 @@ def test_goals_sum_to_district_forecast():
     by_month: dict[str, int] = {}
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
-    # ctx_v2 forecast (district_forecast_by_set)
-    assert by_month["2026-01"] == 74 and by_month["2026-06"] == 82
+    # ctx_v3 forecast (district_forecast_by_set; 9 territories)
+    assert by_month["2026-01"] == 130 and by_month["2026-06"] == 144
 
 
 def test_access_issue_territory_uses_alignment():
@@ -386,9 +386,11 @@ def test_safety_queue_skips_test_bench_runs():
 # ---------- brand performance panel (brand insights): territory Rx trend and CDK4/6 class share ----------
 def test_brand_performance_panel_renders():
     at = _page("1_Brand_insights.py")
-    assert "Brand performance: territory prescriptions by month" in [s.value for s in at.subheader]
-    # metric names the latest month PUBLISHED by the demo day: Feb on Apr 13 (March is out 04-14, A13)
-    assert any(m.label == "Kisqali TRx, 2026-02" for m in at.metric)
+    assert "Brand performance: district prescriptions, Jan–May 2026" in [
+        s.value for s in at.subheader
+    ]
+    # tiles use the last two PUBLISHED months: Apr–May at the run date (June is out on 07-14, A13)
+    assert any(m.label == "TRx / month · Apr–May" for m in at.metric)
 
 
 def test_territory_rx_has_class_share_on_brand_v4():
@@ -416,8 +418,8 @@ def test_adoption_segments_counts_and_unknowns():
     rows, no_rx = cc_data.adoption_segments(datetime(2026, 6, 30, 23, 59))
     assert rows and {r["segment"] for r in rows} <= set(cc_data.SEGMENTS)
     assert not any("hcp_id" in r for r in rows)  # counts only, no doctor listed
-    # not-reported prescribers (3 note doctors + 4 plan-only targets in brand_v4) stay unknown, never zero
-    assert sum(no_rx.values()) == 7
+    # not-reported prescribers in brand_v5 (note doctors + plan-only targets, 9 territories) stay unknown, never zero
+    assert sum(no_rx.values()) == 10
     early, _ = cc_data.adoption_segments(datetime(2026, 1, 1))
     # lag: nothing published yet in early January
     assert sum(r["doctors"] for r in early) < sum(r["doctors"] for r in rows)
@@ -450,15 +452,16 @@ def test_miss_reasons_come_from_the_record():
 
 
 def test_every_page_shows_the_same_safety_numbers():
-    """Overview, Field leadership and the Safety queue use one summary on one day (Candis, Dec 11)."""
+    """Overview and Field leadership use one summary on the same day (Candis, Dec 11), live
+    reports included."""
     if not any(cc_data.INSIGHTS_RUNS.glob("*/manifest.json")):
         pytest.skip("no insights run saved")
-    s = cc_data.safety_summary(cc_data.safety_demo_as_of())
-    shown = f"{s['on_time']} of {s['judged']}"
-    for page, role in (("overview", "leadership"), ("2_Field_leadership.py", "leadership"),
-                       ("3_Drug_safety_queue.py", "drug_safety")):  # fmt: skip
-        at = _overview(role) if page == "overview" else _page(page, role=role)
-        assert shown in [str(m.value) for m in at.metric], page
+    s = cc_data.safety_summary(datetime(2026, 6, 30, 23, 59))
+    rate = f"{s['on_time'] / s['judged']:.0%}"
+    ov = {m.label: str(m.value) for m in _overview("leadership").metric}
+    fl = {m.label: str(m.value) for m in _page("2_Field_leadership.py", role="leadership").metric}
+    assert ov["Safety reports on time"] == rate
+    assert fl["Forwarded within one business day"] == rate
 
 
 def test_field_execution_prorates_the_current_month():
@@ -493,3 +496,125 @@ def test_rep_report_shows_on_the_drug_safety_card_and_stays_open():
     text = _text(at)
     assert "Report SR-0001 from the rep" in text and "raised liver enzymes, dose paused" in text
     assert any(b.key == f"take-{nid}" for b in at.button)  # still open: drug safety decides
+
+
+# ---------- executive view (Kira, Dec 10): arrows coloured by meaning, comparison with last quarter ----------
+RED, GREEN, GRAY = 0, 1, 2  # MetricProto.color
+NO_INSIGHTS = pytest.mark.skipif(
+    not any(cc_data.INSIGHTS_RUNS.glob("*/manifest.json")), reason="no insights run saved"
+)
+DOWN, UP, NO_ARROW = 0, 1, 2  # MetricProto.direction
+
+
+def test_quarter_and_month_end_helpers():
+    assert cc_data.quarter_start_before(datetime(2026, 6, 30, 23, 59)) == datetime(
+        2026, 3, 31, 23, 59
+    )
+    assert cc_data.quarter_start_before(datetime(2026, 2, 10)) == datetime(2025, 12, 31, 23, 59)
+    ends = cc_data.month_ends(datetime(2026, 1, 1), datetime(2026, 6, 30, 23, 59))
+    assert (
+        len(ends) == 6
+        and ends[1] == datetime(2026, 2, 28, 23, 59)
+        and ends[-1] == datetime(2026, 6, 30, 23, 59)
+    )
+    assert cc_data.month_ends(datetime(2026, 1, 1), datetime(2026, 2, 10))[-1] == datetime(
+        2026, 2, 10
+    )
+
+
+def test_headline_at_matches_the_overview_rules():
+    from pfna.insights import latest_run
+
+    ins = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    end = datetime(2026, 6, 30, 23, 59)
+    h = cc_data.headline_at(ins, end)
+    issues = cc_data.access_issues(ins, as_of=end, territories=cc_data.territory_of(end))
+    assert h["open"] == sum(1 for i in issues if i.status in cc_data.OPEN_STATUSES)
+    assert h["safety_on_time"] <= h["safety_judged"] <= h["safety_items"]
+
+
+@NO_INSIGHTS
+def test_overview_arrows_are_coloured_by_meaning_not_sign():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP / "overview.py"), default_timeout=90)
+    at.session_state["cc_role"] = "admin"
+    at.session_state["cc_user"] = "test"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    tiles = {m.label: m.proto for m in at.metric}
+    risk = tiles["Revenue at risk (estimate)"]
+    # a rise in revenue at risk is bad news: red, whichever way the arrow points
+    assert (risk.direction, risk.color) in ((UP, RED), (DOWN, GREEN), (NO_ARROW, GRAY))
+    prot = tiles["Value protected (estimate)"]
+    assert (prot.direction, prot.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
+    nbrx = tiles["New patients vs goal (NBRx)"]
+    assert (nbrx.direction, nbrx.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
+    assert "Call records" not in tiles  # activity, not a business result
+    # the gray text says only what the arrow compares with (no "better"/"worse" words, Kira, Dec 10)
+    for p in (risk, prot, tiles["Safety reports on time"]):
+        assert p.delta_description == "vs Mar 31", p.delta_description
+
+
+@NO_INSIGHTS
+@pytest.mark.parametrize("role,sees_platform", [("field_leadership", False), ("admin", False)])
+def test_overview_keeps_it_pages_out_of_the_business_view(role, sees_platform):
+    """Cost per brief, quality and lineage are for the IT / AI operations team (Kira, Dec 10)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP / "overview.py"), default_timeout=90)
+    at.session_state["cc_role"] = role
+    at.session_state["cc_user"] = "test"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    platform = [e for e in at.expander if e.label.startswith("Platform team")]
+    assert bool(platform) == sees_platform
+    everywhere = sum("Cost and scale" in m.value for m in at.main.markdown)
+    in_platform = sum("Cost and scale" in m.value for e in platform for m in e.markdown)
+    assert everywhere == in_platform  # never among the business cards
+
+
+@NO_INSIGHTS
+def test_field_leadership_month_selector_changes_the_numbers():
+    """The as-of control must move the data (Kira, Dec 10): Jun and Mar differ, and Q1 shows no arrow
+    because its comparison point (Dec 31) is before the pilot."""
+    at = _page("2_Field_leadership.py", "field_leadership")
+    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk (estimate)")  # noqa: E731
+    jun = risk(at)
+    at.segmented_control[0].set_value("Mar").run()
+    assert not at.exception
+    mar = risk(at)
+    assert jun.value != mar.value
+    assert jun.delta and not mar.delta
+
+
+def test_live_access_issue_reaches_field_leadership_tagged():
+    """Candis, Dec 11: a note the rep logs and confirms live shows up in leadership's open access
+    issues (Kira's dates, as of Jun 30), tagged so it can be found in the oldest-first list."""
+    from pfna import crm
+    from pfna.insights import latest_run
+
+    run = latest_run(cc_data.INSIGHTS_RUNS)
+    if run is None:
+        pytest.skip("no insights run saved")
+    ins = cc_data.load_insights(run)
+    taken = {i.hcp_id for i in cc_data.access_issues(ins, as_of=datetime(2026, 6, 30, 23, 59))}
+    meta = next(m for m in cc_data.notes_meta().values()
+                if m["hcp_id"] and m["hcp_id"] not in taken and m["speaker_role"] == "physician")  # fmt: skip
+    theme = next(th for r in ins["records"] for th in (r.get("extraction") or {}).get("themes", [])
+                 if th.get("theme_type") == "access_barrier")  # fmt: skip
+    nid = crm.add_note(rep_id=meta["rep_id"], hcp_id=meta["hcp_id"], speaker_role="physician",
+                       channel="in_person", text="The office says the prior authorization is stuck again.",
+                       occurred_at=datetime(2026, 6, 29, 10, 0))  # fmt: skip
+    ext = {"note_id": nid, "access_status_update": None,
+           "themes": [{**theme, "speaker_role": "physician", "mentions_earlier_request": False}]}  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "none_detected",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "none_detected"}}}),
+        "screen_json": json.dumps({"result": "none_detected"}),
+        "tags_json": json.dumps(ext), "tags_status": "complete",
+    })  # fmt: skip
+    crm.confirm_note(nid, at=datetime(2026, 6, 29, 10, 5))
+    at = _page("2_Field_leadership.py", role="leadership")
+    text = _text(at)
+    assert "from live calls in the Rep Assistant" in text

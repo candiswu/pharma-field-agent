@@ -1,0 +1,91 @@
+{
+  "run_id": "H076-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H076",
+  "decision_at": "2026-01-21T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep presented NATALEE results with the approved visual aid, covering enrollment and treatment duration.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H076-N01",
+            "excerpt": "Went through the NATALEE results with the approved visual aid"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Halvorsen asked for patient brochures for her nurses to keep on hand for new patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H076-N01",
+            "excerpt": "She asked for patient brochures her nurses can keep on hand for new patients."
+          }
+        ]
+      },
+      {
+        "summary": "Rep left a supply of brochures with her for the nursing staff, fulfilling the request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H076-N01",
+            "excerpt": "Left a supply with her for the nursing staff."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The brochure request was fulfilled during the visit and no other request or question was raised.",
+        "evidence": [
+          {
+            "record_id": "H076-N01",
+            "excerpt": "Left a supply with her for the nursing staff."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep presented NATALEE results with the approved visual aid, covering enrollment and treatment duration.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H076-N01\",\"excerpt\":\"Went through the NATALEE results with the approved visual aid\"}]},{\"summary\":\"Dr. Halvorsen asked for patient brochures for her nurses to keep on hand for new patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H076-N01\",\"excerpt\":\"She asked for patient brochures her nurses can keep on hand for new patients.\"}]},{\"summary\":\"Rep left a supply of brochures with her for the nursing staff, fulfilling the request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H076-N01\",\"excerpt\":\"Left a supply with her for the nursing staff.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The brochure request was fulfilled during the visit and no other request or question was raised.\",\"evidence\":[{\"record_id\":\"H076-N01\",\"excerpt\":\"Left a supply with her for the nursing staff.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H076-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5161,
+    "output_tokens": 476,
+    "reported_cost_usd": 0.0288574,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.774,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.77
+}

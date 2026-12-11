@@ -1,0 +1,101 @@
+{
+  "run_id": "H056-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H056",
+  "decision_at": "2026-04-28T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Hargrove asked for monitoring calendars that her nurses can hand out, and the note does not record them as given.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H056-N03",
+            "excerpt": "asked for monitoring calendars her nurses can hand out"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Hargrove said she remains cautious about the monitoring visits, the same concern she raised in January.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H056-N03",
+            "excerpt": "she's still cautious about the monitoring visits"
+          },
+          {
+            "record_id": "H056-N01",
+            "excerpt": "She said the ECG and liver test schedule is the main reason she hasn't used it much"
+          }
+        ]
+      },
+      {
+        "summary": "In January the rep left a single copy of the approved monitoring calendar; the new request is for handout copies for her nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar, which puts the ECG and lab visits on one page."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Hargrove asked for monitoring calendars for her nurses to hand out, and the note does not record that any were provided. The rep can supply copies of the approved monitoring calendar previously left in January.",
+        "evidence": [
+          {
+            "record_id": "H056-N03",
+            "excerpt": "asked for monitoring calendars her nurses can hand out"
+          },
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Hargrove asked for monitoring calendars that her nurses can hand out, and the note does not record them as given.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out\"}]},{\"summary\":\"Dr. Hargrove said she remains cautious about the monitoring visits, the same concern she raised in January.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"she's still cautious about the monitoring visits\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"She said the ECG and liver test schedule is the main reason she hasn't used it much\"}]},{\"summary\":\"In January the rep left a single copy of the approved monitoring calendar; the new request is for handout copies for her nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar, which puts the ECG and lab visits on one page.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Hargrove asked for monitoring calendars for her nurses to hand out, and the note does not record that any were provided. The rep can supply copies of the approved monitoring calendar previously left in January.\",\"evidence\":[{\"record_id\":\"H056-N03\",\"excerpt\":\"asked for monitoring calendars her nurses can hand out\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N03",
+    "H056-N01",
+    "H056-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5416,
+    "output_tokens": 827,
+    "reported_cost_usd": 0.0377716,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.205,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.193
+}

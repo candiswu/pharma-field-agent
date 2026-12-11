@@ -1,0 +1,102 @@
+{
+  "run_id": "H074-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H074",
+  "decision_at": "2026-03-04T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep delivered the brochures and monitoring calendars the nurse educator had asked for at the February staff meeting, so that earlier request is fulfilled.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "Dropped off brochures and monitoring calendars for Harborline's nurse educator, per her request at the staff meeting."
+          },
+          {
+            "record_id": "H074-N01",
+            "excerpt": "Told her I would bring brochures and monitoring calendars on the next visit."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse educator asked how the brochure lays out the 21 days on, 7 days off schedule, and the rep went through that page with her, so the question was addressed.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked how the brochure lays out the 21 days on, 7 days off schedule so she can walk patients through it."
+          },
+          {
+            "record_id": "H074-N02",
+            "excerpt": "Went through that page of the brochure with her."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse educator asked for more monitoring calendars for future teaching visits, and the note does not record them as provided.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Harborline's nurse educator",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse educator asked for additional monitoring calendars, and the note does not record them as given. The rep can supply the approved calendars directly.",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the brochures and monitoring calendars the nurse educator had asked for at the February staff meeting, so that earlier request is fulfilled.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"Dropped off brochures and monitoring calendars for Harborline's nurse educator, per her request at the staff meeting.\"},{\"record_id\":\"H074-N01\",\"excerpt\":\"Told her I would bring brochures and monitoring calendars on the next visit.\"}]},{\"summary\":\"The nurse educator asked how the brochure lays out the 21 days on, 7 days off schedule, and the rep went through that page with her, so the question was addressed.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked how the brochure lays out the 21 days on, 7 days off schedule so she can walk patients through it.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"Went through that page of the brochure with her.\"}]},{\"summary\":\"The nurse educator asked for more monitoring calendars for future teaching visits, and the note does not record them as provided.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Harborline's nurse educator\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse educator asked for additional monitoring calendars, and the note does not record them as given. The rep can supply the approved calendars directly.\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N02",
+    "H074-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5498,
+    "output_tokens": 949,
+    "reported_cost_usd": 0.0409777,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.173,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.164
+}

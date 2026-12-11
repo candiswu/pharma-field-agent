@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Fairbanks's coordinator reported a patient whose first fill is stuck at the specialty pharmacy and is unsure whether the hold is on the insurer's or the pharmacy's side.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"She brought up a patient whose first fill is stuck at the specialty pharmacy.\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"She isn't sure whether the hold is on the insurer's side or the pharmacy's.\"}]},{\"summary\":\"The rep offered to have the access contact look into the hold with the coordinator; the records do not show that a request has been submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"Offered to have our access contact look into it with her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator reports a first fill stuck at the specialty pharmacy, and the rep offered access help, but no submission is documented. The access team can work with the coordinator to find out whether the hold sits with the insurer or the pharmacy.\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"She brought up a patient whose first fill is stuck at the specialty pharmacy.\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"Offered to have our access contact look into it with her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5234,
+      "output_tokens": 804,
+      "reported_cost_usd": 0.023040200000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.430238291010028
+  }
+]

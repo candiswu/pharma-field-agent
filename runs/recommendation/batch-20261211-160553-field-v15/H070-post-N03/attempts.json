@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the patient's first fill is still stuck and she still does not know why.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H070-N03\",\"excerpt\":\"She said the fill is still stuck and she still doesn't know why.\"}]},{\"summary\":\"An introduction to the access contact for this specialty pharmacy hold was submitted on 2026-03-03, but the records do not show whether the access contact reached the office or what was found.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"She isn't sure whether the hold is on the insurer's side or the pharmacy's.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"An access introduction for this same hold was already submitted, so the rep should check its status with the access contact instead of opening a duplicate request. It is still unknown whether the insurer or the pharmacy is causing the hold.\",\"evidence\":[{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"},{\"record_id\":\"H070-N03\",\"excerpt\":\"the fill is still stuck and she still doesn't know why\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the access contact has reached the coordinator since the 2026-03-03 introduction, and what they found\",\"Whether the hold is on the insurer's side or the specialty pharmacy's side\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5404,
+      "output_tokens": 861,
+      "reported_cost_usd": 0.024088200000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.9490285420033615
+  }
+]

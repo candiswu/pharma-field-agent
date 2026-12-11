@@ -1,0 +1,88 @@
+{
+  "run_id": "H061-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H061",
+  "decision_at": "2026-04-14T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Cottonwood pharmacist reported that the benefits check came back and the patient has the first fill, an update on the access issue she raised earlier and for which the rep submitted an access introduction.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H061-N03",
+            "excerpt": "She said the benefits check came back and the patient has the first fill."
+          },
+          {
+            "record_id": "H061-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check"
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the pharmacist to ask whether the pharmacy still needed anything on access.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H061-N03",
+            "excerpt": "Called the Cottonwood pharmacist to see whether the pharmacy still needed anything on access."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The pharmacist reports the benefits check came back and the first fill happened, and the note records no new request. This does not establish coverage for later fills.",
+        "evidence": [
+          {
+            "record_id": "H061-N03",
+            "excerpt": "the benefits check came back and the patient has the first fill"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Cottonwood pharmacist reported that the benefits check came back and the patient has the first fill, an update on the access issue she raised earlier and for which the rep submitted an access introduction.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H061-N03\",\"excerpt\":\"She said the benefits check came back and the patient has the first fill.\"},{\"record_id\":\"H061-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check\"}]},{\"summary\":\"The rep called the pharmacist to ask whether the pharmacy still needed anything on access.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H061-N03\",\"excerpt\":\"Called the Cottonwood pharmacist to see whether the pharmacy still needed anything on access.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The pharmacist reports the benefits check came back and the first fill happened, and the note records no new request. This does not establish coverage for later fills.\",\"evidence\":[{\"record_id\":\"H061-N03\",\"excerpt\":\"the benefits check came back and the patient has the first fill\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H061-N03",
+    "H061-N01",
+    "H061-N02",
+    "H061-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5461,
+    "output_tokens": 482,
+    "reported_cost_usd": 0.0313224,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.484,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.47
+}

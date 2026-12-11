@@ -187,12 +187,15 @@ def build_territory(
 
     po = tr.get("plan_only_targets") or {}
     if set_name in po.get("applies_to_sets", []):
-        for tid, n in sorted(po["per_territory"].items()):
+        per_territory = po.get("per_territory_by_set", {}).get(set_name, po["per_territory"])
+        for tid, n in sorted(per_territory.items()):
             for i in range(1, n + 1):
                 alignment.append({"hcp_id": f"{tid}-X{i:02d}", "site_id": f"{tid}-XS{i:02d}",
                                   "territory_id": tid, "published_at": pub,
                                   "available_at": pub})  # fmt: skip
     pf = tr["plan_frequency"]
+    # doctors in the territory but not on the target list (A40, ctx_v3): on the plan with 0 planned calls
+    non_target = set(tr.get("non_target_hcps_by_set", {}).get(set_name, []))
     call_plan, forecast, goals = [], [], []
     prev: dict[str, int] = {}
     tid_rep = {t["territory_id"]: t["rep_id"] for t in tr["territories"]}
@@ -202,6 +205,8 @@ def build_territory(
             rng = _rng(seed, "plan", cyc["cycle"], a["hcp_id"])
             if is_plan_only(a["hcp_id"]):
                 freq = po["planned_calls_per_month"]
+            elif a["hcp_id"] in non_target:
+                freq = 0
             elif a["hcp_id"] in prev and rng.random() >= pf["q2_change_probability"]:
                 freq = prev[a["hcp_id"]]
             elif a["hcp_id"] in prev:
@@ -313,8 +318,11 @@ def build_calls(rules: Rules, notes: list[NoteRow], call_plan: list[dict]) -> tu
     # Blackouts (original visit slots that were moved away) and anchors first.
     no_visit: dict[str, list[tuple[date, date]]] = {}
     anchors_out = []
+    loaded_hcps = {n.hcp_id for n in notes}
     for a in cr["anchors"]:
         n = by_id.get(a["note_id"])
+        if n is None and a["note_id"].split("-")[0] not in loaded_hcps:
+            continue  # a note from a later note set (e.g. pilot_v7 rules while rebuilding ctx_v1)
         if n is None:
             raise ValueError(f"call anchor {a['note_id']} not found in note sets")
         if _norm(a["quote"]) not in _norm(n.text):
@@ -330,6 +338,8 @@ def build_calls(rules: Rules, notes: list[NoteRow], call_plan: list[dict]) -> tu
         return any(lo <= d <= hi for lo, hi in no_visit.get(hcp, []))
 
     for a in cr["anchors"]:
+        if a["note_id"] not in by_id:
+            continue  # later note set (skipped above)
         n = by_id[a["note_id"]]
         nd = n.occurred_at.date()
         k = key(n.hcp_id, n.site_id)
@@ -627,7 +637,10 @@ def validate(rules: Rules, notes: list[NoteRow], data: dict[str, list[dict]]) ->
         first_month = datetime.combine(_d(cyc["months"][0] + "-01"), time())
         if _dt(cyc["published_at"]) > first_month:
             errs.append(f"{cyc['cycle']}: published after the cycle starts")
+    non_target = {h for hs in tr.get("non_target_hcps_by_set", {}).values() for h in hs}
     for p in data["call_plan"]:
+        if p["planned_calls_per_month"] == 0 and p["hcp_id"] in non_target:
+            continue  # A40: in the territory, not a target
         if p["planned_calls_per_month"] not in tr["plan_frequency"]["values"]:
             errs.append(f"call_plan: frequency {p['planned_calls_per_month']}")
     # goals sum to forecast
@@ -719,6 +732,11 @@ def generate(
     # a set built on a larger brand panel gets its own forecast (ctx_v2; A#T7)
     if set_name in by_set:
         rules.territory["district_forecast"] = by_set[set_name]
+    # a set with more territories (ctx_v3, A39) replaces the territory list and the allocation driver
+    for key in ("territories", "market_potential_index"):
+        override = rules.territory.get(f"{key}_by_set", {}).get(set_name)
+        if override is not None:
+            rules.territory[key] = override
     note_sets = rules.calls["note_sets"]
     notes = load_notes(root, note_sets)
     hcp_sites = load_hcp_sites(root, note_sets)
@@ -760,7 +778,7 @@ def build(
 
 
 # the brand set each context set is used with (default brand_v3)
-BRAND_FOR_SET = {"ctx_v2": "brand_v4"}
+BRAND_FOR_SET = {"ctx_v2": "brand_v4", "ctx_v3": "brand_v5"}
 
 
 def _brand_attainment(root: Path | None, data: dict, brand: str = "brand_v3") -> list[str]:

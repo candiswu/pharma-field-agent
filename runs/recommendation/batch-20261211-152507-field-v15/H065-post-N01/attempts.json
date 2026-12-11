@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep walked Dr. Achterberg through the approved dosing card and left a card with him; no question or request from the physician is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H065-N01\",\"excerpt\":\"Walked him through the approved dosing card\"},{\"record_id\":\"H065-N01\",\"excerpt\":\"Left a card with him.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records only the rep's on-label dosing review and the card being left; no request, question or open issue is raised.\",\"evidence\":[{\"record_id\":\"H065-N01\",\"excerpt\":\"Left a card with him.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5113,
+      "output_tokens": 324,
+      "reported_cost_usd": 0.025454699999999997,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 3.665521124989027
+  }
+]

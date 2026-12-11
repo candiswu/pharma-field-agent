@@ -64,7 +64,7 @@ ndc_by_dose:
 # so nbrx <= nrx <= trx <= class totals still hold; zero stays zero. Account cartons (family A) are actual shipments
 # and stay whole numbers. Factor range is an assumption (A13). Alignment checks run on the true counts first.
 projection:
-  applies_to_sets: [brand_v4]
+  applies_to_sets: [brand_v4, brand_v5]
   factor_range: [0.85, 1.20]
   decimals: 1
 
@@ -79,7 +79,7 @@ projection:
 # TRx edges up. Sales are global, in dollars and include metastatic use, so they set the DIRECTION and rough size
 # only, never exact numbers (A13; researcher report 2026-12-10).
 trend_model:
-  applies_to_sets: [brand_v4]
+  applies_to_sets: [brand_v4, brand_v5]
   adjuvant_approval_month: "2024-09"   # S001
   launch_ramp_months: 3                # fast early ramp (A13; the '~52% share within ~3 months' snippet in S084's
                                        # limitations is unverified, not a source)
@@ -116,12 +116,15 @@ trend_model:
 # prescriber). Their practices are never in-house dispensers (cartons stay tied to the note practices). Goals for
 # ctx_v2 are recalibrated for the larger panel (territory_rules.yaml, district_forecast_by_set).
 plan_only_prescribers:
-  applies_to_sets: [brand_v4]
+  applies_to_sets: [brand_v4, brand_v5]
   alignment: data/pilot/context/ctx_v2/alignment.csv
+  # brand_v5 (pilot_v7, 9 territories; Kira 2026-12-11) takes its plan-only targets from ctx_v3
+  alignment_by_set:
+    brand_v5: data/pilot/context/ctx_v3/alignment.csv
   id_pattern: '^T\d+-X\d+$'
 
 class_view:
-  applies_to_sets: [brand_v4]
+  applies_to_sets: [brand_v4, brand_v5]
   products: [Kisqali, abemaciclib]   # S007, S008
   measures:
     class_nbrx:

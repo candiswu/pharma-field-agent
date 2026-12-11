@@ -1,0 +1,93 @@
+{
+  "run_id": "H070-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H070",
+  "decision_at": "2026-03-03T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that a patient's first fill is stuck at the specialty pharmacy and she does not know whether the hold is on the insurer's side or the pharmacy's.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H070-N02",
+            "excerpt": "She brought up a patient whose first fill is stuck at the specialty pharmacy."
+          },
+          {
+            "record_id": "H070-N02",
+            "excerpt": "She isn't sure whether the hold is on the insurer's side or the pharmacy's."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to have the access contact look into the stuck fill with the coordinator; the note does not record that a request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H070-N02",
+            "excerpt": "Offered to have our access contact look into it with her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator raised a first fill stuck at the specialty pharmacy with the source of the hold unknown, and the rep offered access help that is not yet documented as submitted. The access team can work with the coordinator to identify whether the hold is with the insurer or the pharmacy.",
+        "evidence": [
+          {
+            "record_id": "H070-N02",
+            "excerpt": "She brought up a patient whose first fill is stuck at the specialty pharmacy."
+          },
+          {
+            "record_id": "H070-N02",
+            "excerpt": "Offered to have our access contact look into it with her."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that a patient's first fill is stuck at the specialty pharmacy and she does not know whether the hold is on the insurer's side or the pharmacy's.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"She brought up a patient whose first fill is stuck at the specialty pharmacy.\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"She isn't sure whether the hold is on the insurer's side or the pharmacy's.\"}]},{\"summary\":\"The rep offered to have the access contact look into the stuck fill with the coordinator; the note does not record that a request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"Offered to have our access contact look into it with her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator raised a first fill stuck at the specialty pharmacy with the source of the hold unknown, and the rep offered access help that is not yet documented as submitted. The access team can work with the coordinator to identify whether the hold is with the insurer or the pharmacy.\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"She brought up a patient whose first fill is stuck at the specialty pharmacy.\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"Offered to have our access contact look into it with her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N02",
+    "H070-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5225,
+    "output_tokens": 850,
+    "reported_cost_usd": 0.036686,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.871,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.811
+}

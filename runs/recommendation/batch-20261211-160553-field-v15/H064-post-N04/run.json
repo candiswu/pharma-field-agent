@@ -1,0 +1,90 @@
+{
+  "run_id": "H064-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H064",
+  "decision_at": "2026-06-26T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Kessler's nurse practitioner asked where the label covers ECG and liver test monitoring, and the rep showed her the warnings and precautions section of the PI and the matching monitoring calendar pages.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H064-N04",
+            "excerpt": "The nurse practitioner asked where the label covers ECG and liver test monitoring"
+          },
+          {
+            "record_id": "H064-N04",
+            "excerpt": "showed her the warnings and precautions section of the PI and the matching pages of the monitoring calendar"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Kessler raised nothing new during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H064-N04",
+            "excerpt": "Dr. Kessler had nothing new for me."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The NP's label question was answered on-label with the PI and the monitoring calendar, and nothing further was requested. The earlier reauthorization item is not raised in the current note and belongs to the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H064-N04",
+            "excerpt": "showed her the warnings and precautions section of the PI and the matching pages of the monitoring calendar"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kessler's nurse practitioner asked where the label covers ECG and liver test monitoring, and the rep showed her the warnings and precautions section of the PI and the matching monitoring calendar pages.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H064-N04\",\"excerpt\":\"The nurse practitioner asked where the label covers ECG and liver test monitoring\"},{\"record_id\":\"H064-N04\",\"excerpt\":\"showed her the warnings and precautions section of the PI and the matching pages of the monitoring calendar\"}]},{\"summary\":\"Dr. Kessler raised nothing new during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H064-N04\",\"excerpt\":\"Dr. Kessler had nothing new for me.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The NP's label question was answered on-label with the PI and the monitoring calendar, and nothing further was requested. The earlier reauthorization item is not raised in the current note and belongs to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H064-N04\",\"excerpt\":\"showed her the warnings and precautions section of the PI and the matching pages of the monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H064-N04",
+    "H064-N01",
+    "H064-N02",
+    "H064-N03",
+    "H064-E01",
+    "H064-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5786,
+    "output_tokens": 526,
+    "reported_cost_usd": 0.034747,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.223,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.219
+}

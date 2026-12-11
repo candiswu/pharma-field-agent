@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Harborline's nurse educator to check on her calendar supply, but the note does not record what she said about it.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"}]},{\"summary\":\"The nurse educator asked a general question about where the label covers other medicines patients should avoid while taking Kisqali.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"She asked where the label covers other medicines patients should avoid while taking Kisqali.\"}]},{\"summary\":\"The rep pointed her to the drug interactions section of the PI, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The rep answered the label-location question by pointing to the PI drug interactions section, and nothing more was asked for. The note does not record a new calendar request.\",\"evidence\":[{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[\"The note does not record what the nurse educator said about her calendar supply, so whether she needs more calendars is unknown.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5613,
+      "output_tokens": 1072,
+      "reported_cost_usd": 0.028456,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.293114874977618
+  }
+]

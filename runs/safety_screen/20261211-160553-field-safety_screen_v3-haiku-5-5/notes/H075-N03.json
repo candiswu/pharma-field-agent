@@ -1,0 +1,52 @@
+{
+  "note_id": "H075-N03",
+  "hcp_id": "H075",
+  "speaker_role": "physician",
+  "available_at": "2026-06-02T17:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He mentioned that the patient his coordinator spoke to me about has started treatment."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note says a patient started treatment but refers to an earlier coordinator conversation whose content is not in the record, so it cannot be confirmed that no patient event was discussed.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He mentioned that the patient his coordinator spoke to me about has started treatment.\"}], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The note says a patient started treatment but refers to an earlier coordinator conversation whose content is not in the record, so it cannot be confirmed that no patient event was discussed.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2152,
+      "output_tokens": 862,
+      "reported_cost_usd": 0.00083602
+    },
+    "latency_s": 5.48,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

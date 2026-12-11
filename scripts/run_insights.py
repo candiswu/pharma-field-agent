@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import statistics
 import sys
@@ -54,11 +55,11 @@ from pfna.model_client import ModelResponse  # noqa: E402
 from pfna.retrieval import load_notes  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
-DEFAULT_DATA = ROOT / "data/pilot/approved_v4"
+DEFAULT_DATA = ROOT / "data/pilot/approved_v5"
 # Region mapping: the data spine's agreed territory alignment (ctx_v1), read as of --as-of, so the
 # Brand insights and Field leadership pages put every HCP in the same region. A CSV with
 # hcp_id,territory columns (e.g. Kira's older data/dashboard/territories.csv) still works.
-DEFAULT_TERRITORIES = ROOT / "data/pilot/context/ctx_v2"
+DEFAULT_TERRITORIES = ROOT / "data/pilot/context/ctx_v3"
 FORBIDDEN = ("eval", "scenarios")
 
 
@@ -282,6 +283,8 @@ def main() -> int:
         "as_of": as_of.isoformat(),
         "notes_in_set": len(all_notes),
         "notes_processed": len(notes),
+        # fingerprint of the notes file read, so an audit can prove the run saw the current text
+        "notes_sha256": hashlib.sha256((data_dir / "notes.csv").read_bytes()).hexdigest(),
         "territories_file": str(Path(args.territories).resolve().relative_to(ROOT)),
         "territories_source": f"{Path(args.territories).name} alignment (as of run date)"
         if Path(args.territories).is_dir()

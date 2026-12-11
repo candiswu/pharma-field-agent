@@ -1,0 +1,1348 @@
+{
+ "run_id": "gen-v7-1",
+ "is_mock": false,
+ "backend": "claude-code",
+ "created_at": "2026-12-11T14:01:45",
+ "scenario_file": "data/scenarios/pilot_v7.yaml",
+ "scenario_sha256": "bc3074eebbccb61d",
+ "scenario_status": "approved by Kira 2026-12-11 for generation",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v8.md",
+   "sha256": "7530d4673032ae6b"
+  },
+  "reviewer": {
+   "file": "review_history_v5.md",
+   "sha256": "facfa2cb920e68b2"
+  }
+ },
+ "max_attempts": 2,
+ "review_rounds": 2,
+ "workers": 3,
+ "calls": [
+  {
+   "call": "H052:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5139,
+    "output_tokens": 496,
+    "reported_cost_usd": 0.0314911,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.87,
+   "at": "2026-12-11T13:59:12"
+  },
+  {
+   "call": "H051:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5021,
+    "output_tokens": 432,
+    "reported_cost_usd": 0.029300599999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.88,
+   "at": "2026-12-11T13:59:12"
+  },
+  {
+   "call": "H050:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5370,
+    "output_tokens": 705,
+    "reported_cost_usd": 0.020894499999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.43,
+   "at": "2026-12-11T13:59:15"
+  },
+  {
+   "call": "H051:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4150,
+    "output_tokens": 308,
+    "reported_cost_usd": 0.0302998,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.81,
+   "at": "2026-12-11T13:59:18"
+  },
+  {
+   "call": "H052:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4348,
+    "output_tokens": 548,
+    "reported_cost_usd": 0.03679929999999999,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.6,
+   "at": "2026-12-11T13:59:19"
+  },
+  {
+   "call": "H054:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5054,
+    "output_tokens": 395,
+    "reported_cost_usd": 0.0287773,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.95,
+   "at": "2026-12-11T13:59:24"
+  },
+  {
+   "call": "H050:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4659,
+    "output_tokens": 953,
+    "reported_cost_usd": 0.0473194,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.07,
+   "at": "2026-12-11T13:59:24"
+  },
+  {
+   "call": "H053:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5157,
+    "output_tokens": 614,
+    "reported_cost_usd": 0.0339521,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.01,
+   "at": "2026-12-11T13:59:25"
+  },
+  {
+   "call": "H055:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5186,
+    "output_tokens": 512,
+    "reported_cost_usd": 0.0322247,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.93,
+   "at": "2026-12-11T13:59:30"
+  },
+  {
+   "call": "H053:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4337,
+    "output_tokens": 596,
+    "reported_cost_usd": 0.0375707,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.17,
+   "at": "2026-12-11T13:59:32"
+  },
+  {
+   "call": "H054:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4156,
+    "output_tokens": 1184,
+    "reported_cost_usd": 0.048045899999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 12.06,
+   "at": "2026-12-11T13:59:36"
+  },
+  {
+   "call": "H055:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4409,
+    "output_tokens": 648,
+    "reported_cost_usd": 0.039197,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.32,
+   "at": "2026-12-11T13:59:37"
+  },
+  {
+   "call": "H056:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4988,
+    "output_tokens": 453,
+    "reported_cost_usd": 0.0292751,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.41,
+   "at": "2026-12-11T13:59:38"
+  },
+  {
+   "call": "H054:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5153,
+    "output_tokens": 381,
+    "reported_cost_usd": 0.0293493,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.77,
+   "at": "2026-12-11T13:59:42"
+  },
+  {
+   "call": "H055:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5315,
+    "output_tokens": 497,
+    "reported_cost_usd": 0.0329703,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.53,
+   "at": "2026-12-11T13:59:43"
+  },
+  {
+   "call": "H055:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4396,
+    "output_tokens": 352,
+    "reported_cost_usd": 0.033284,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.48,
+   "at": "2026-12-11T13:59:47"
+  },
+  {
+   "call": "H056:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4145,
+    "output_tokens": 1460,
+    "reported_cost_usd": 0.0532984,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 12.94,
+   "at": "2026-12-11T13:59:51"
+  },
+  {
+   "call": "H057:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5030,
+    "output_tokens": 393,
+    "reported_cost_usd": 0.028410700000000004,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.48,
+   "at": "2026-12-11T13:59:52"
+  },
+  {
+   "call": "H054:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4148,
+    "output_tokens": 1004,
+    "reported_cost_usd": 0.0442015,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 10.17,
+   "at": "2026-12-11T13:59:52"
+  },
+  {
+   "call": "H058:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5146,
+    "output_tokens": 494,
+    "reported_cost_usd": 0.0315701,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.55,
+   "at": "2026-12-11T13:59:56"
+  },
+  {
+   "call": "H059:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4809,
+    "output_tokens": 351,
+    "reported_cost_usd": 0.025783900000000002,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.5,
+   "at": "2026-12-11T13:59:56"
+  },
+  {
+   "call": "H057:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4137,
+    "output_tokens": 940,
+    "reported_cost_usd": 0.0429461,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.98,
+   "at": "2026-12-11T14:00:02"
+  },
+  {
+   "call": "H059:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3850,
+    "output_tokens": 654,
+    "reported_cost_usd": 0.0347853,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.03,
+   "at": "2026-12-11T14:00:03"
+  },
+  {
+   "call": "H060:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5138,
+    "output_tokens": 476,
+    "reported_cost_usd": 0.0311137,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.14,
+   "at": "2026-12-11T14:00:07"
+  },
+  {
+   "call": "H058:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4345,
+    "output_tokens": 1442,
+    "reported_cost_usd": 0.05464709999999999,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 12.32,
+   "at": "2026-12-11T14:00:09"
+  },
+  {
+   "call": "H061:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5270,
+    "output_tokens": 538,
+    "reported_cost_usd": 0.033257800000000004,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.38,
+   "at": "2026-12-11T14:00:10"
+  },
+  {
+   "call": "H062:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5248,
+    "output_tokens": 504,
+    "reported_cost_usd": 0.032589099999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.36,
+   "at": "2026-12-11T14:00:14"
+  },
+  {
+   "call": "H060:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4315,
+    "output_tokens": 1037,
+    "reported_cost_usd": 0.046373399999999995,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.93,
+   "at": "2026-12-11T14:00:17"
+  },
+  {
+   "call": "H061:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4519,
+    "output_tokens": 820,
+    "reported_cost_usd": 0.0436579,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 8.17,
+   "at": "2026-12-11T14:00:18"
+  },
+  {
+   "call": "H062:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4454,
+    "output_tokens": 474,
+    "reported_cost_usd": 0.03621869999999999,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.79,
+   "at": "2026-12-11T14:00:20"
+  },
+  {
+   "call": "H051:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5027,
+    "output_tokens": 411,
+    "reported_cost_usd": 0.0149675,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.27,
+   "at": "2026-12-11T14:00:32"
+  },
+  {
+   "call": "H052:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5146,
+    "output_tokens": 476,
+    "reported_cost_usd": 0.016293500000000002,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.95,
+   "at": "2026-12-11T14:00:33"
+  },
+  {
+   "call": "H050:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5379,
+    "output_tokens": 576,
+    "reported_cost_usd": 0.0185545,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.33,
+   "at": "2026-12-11T14:00:33"
+  },
+  {
+   "call": "H052:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4329,
+    "output_tokens": 472,
+    "reported_cost_usd": 0.0350278,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.75,
+   "at": "2026-12-11T14:00:38"
+  },
+  {
+   "call": "H050:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4659,
+    "output_tokens": 375,
+    "reported_cost_usd": 0.035761999999999995,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.16,
+   "at": "2026-12-11T14:00:39"
+  },
+  {
+   "call": "H051:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4126,
+    "output_tokens": 1148,
+    "reported_cost_usd": 0.046905999999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 11.14,
+   "at": "2026-12-11T14:00:43"
+  },
+  {
+   "call": "H054:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5055,
+    "output_tokens": 405,
+    "reported_cost_usd": 0.0148221,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.41,
+   "at": "2026-12-11T14:00:45"
+  },
+  {
+   "call": "H053:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5158,
+    "output_tokens": 642,
+    "reported_cost_usd": 0.019712,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 8.05,
+   "at": "2026-12-11T14:00:46"
+  },
+  {
+   "call": "H055:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5191,
+    "output_tokens": 500,
+    "reported_cost_usd": 0.0169243,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.21,
+   "at": "2026-12-11T14:00:50"
+  },
+  {
+   "call": "H053:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4324,
+    "output_tokens": 509,
+    "reported_cost_usd": 0.0357273,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.66,
+   "at": "2026-12-11T14:00:53"
+  },
+  {
+   "call": "H054:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4168,
+    "output_tokens": 757,
+    "reported_cost_usd": 0.0395974,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 8.65,
+   "at": "2026-12-11T14:00:53"
+  },
+  {
+   "call": "H054:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5178,
+    "output_tokens": 393,
+    "reported_cost_usd": 0.0298222,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.32,
+   "at": "2026-12-11T14:00:58"
+  },
+  {
+   "call": "H055:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4397,
+    "output_tokens": 631,
+    "reported_cost_usd": 0.03885929999999999,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.53,
+   "at": "2026-12-11T14:00:58"
+  },
+  {
+   "call": "H056:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4989,
+    "output_tokens": 442,
+    "reported_cost_usd": 0.015511999999999998,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.09,
+   "at": "2026-12-11T14:00:58"
+  },
+  {
+   "call": "H057:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5030,
+    "output_tokens": 386,
+    "reported_cost_usd": 0.0144023,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.1,
+   "at": "2026-12-11T14:01:02"
+  },
+  {
+   "call": "H054:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4156,
+    "output_tokens": 781,
+    "reported_cost_usd": 0.0398067,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 8.26,
+   "at": "2026-12-11T14:01:06"
+  },
+  {
+   "call": "H057:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4129,
+    "output_tokens": 838,
+    "reported_cost_usd": 0.040872399999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 8.92,
+   "at": "2026-12-11T14:01:11"
+  },
+  {
+   "call": "H058:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5147,
+    "output_tokens": 503,
+    "reported_cost_usd": 0.017058999999999998,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.39,
+   "at": "2026-12-11T14:01:11"
+  },
+  {
+   "call": "H056:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4132,
+    "output_tokens": 1426,
+    "reported_cost_usd": 0.052609800000000005,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 14.34,
+   "at": "2026-12-11T14:01:13"
+  },
+  {
+   "call": "H059:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4808,
+    "output_tokens": 351,
+    "reported_cost_usd": 0.0136859,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.36,
+   "at": "2026-12-11T14:01:15"
+  },
+  {
+   "call": "H060:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5141,
+    "output_tokens": 494,
+    "reported_cost_usd": 0.016843300000000002,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.41,
+   "at": "2026-12-11T14:01:18"
+  },
+  {
+   "call": "H058:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4353,
+    "output_tokens": 878,
+    "reported_cost_usd": 0.043455,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.66,
+   "at": "2026-12-11T14:01:21"
+  },
+  {
+   "call": "H059:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3848,
+    "output_tokens": 641,
+    "reported_cost_usd": 0.034512299999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.06,
+   "at": "2026-12-11T14:01:22"
+  },
+  {
+   "call": "H059:gen2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4910,
+    "output_tokens": 338,
+    "reported_cost_usd": 0.026478999999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.16,
+   "at": "2026-12-11T14:01:27"
+  },
+  {
+   "call": "H060:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4338,
+    "output_tokens": 1072,
+    "reported_cost_usd": 0.0471002,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 10.78,
+   "at": "2026-12-11T14:01:29"
+  },
+  {
+   "call": "H062:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5248,
+    "output_tokens": 492,
+    "reported_cost_usd": 0.016754500000000002,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 5.15,
+   "at": "2026-12-11T14:01:34"
+  },
+  {
+   "call": "H059:review2",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 3839,
+    "output_tokens": 673,
+    "reported_cost_usd": 0.0350755,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.64,
+   "at": "2026-12-11T14:01:34"
+  },
+  {
+   "call": "H061:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5270,
+    "output_tokens": 1413,
+    "reported_cost_usd": 0.035048600000000006,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 14.27,
+   "at": "2026-12-11T14:01:35"
+  },
+  {
+   "call": "H063:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5032,
+    "output_tokens": 454,
+    "reported_cost_usd": 0.029649999999999996,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 4.97,
+   "at": "2026-12-11T14:01:39"
+  },
+  {
+   "call": "H062:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4450,
+    "output_tokens": 713,
+    "reported_cost_usd": 0.0408291,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 7.62,
+   "at": "2026-12-11T14:01:42"
+  },
+  {
+   "call": "H061:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4545,
+    "output_tokens": 1054,
+    "reported_cost_usd": 0.048417600000000005,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 9.71,
+   "at": "2026-12-11T14:01:45"
+  }
+ ],
+ "totals": {
+  "calls": 31,
+  "input_tokens": 145502,
+  "output_tokens": 20244,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H050": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H051": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H052": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H053": {
+   "status": "passed",
+   "attempts": 1
+  },
+  "H054": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H055": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H056": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H057": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H058": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H059": {
+   "status": "needs_human_review",
+   "attempts": 2
+  },
+  "H060": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H061": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H062": {
+   "status": "needs_human_review",
+   "attempts": 1
+  },
+  "H063": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H064": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H065": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H066": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H067": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H068": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H069": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H070": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H071": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H072": {
+   "status": "skipped_budget",
+   "attempts": 1
+  },
+  "H073": {
+   "status": "skipped_budget",
+   "attempts": 1
+  }
+ }
+}

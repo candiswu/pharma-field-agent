@@ -1,0 +1,85 @@
+{
+  "run_id": "H051-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H051",
+  "decision_at": "2026-01-21T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Adeyemi said the early-treatment ECG and liver test visits are a burden for his patients, many of whom drive a long way to the center, and that this is why he hasn't used it much.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H051-N01",
+            "excerpt": "He said the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the NATALEE results with the approved visual aid and walked through the approved monitoring calendar with him.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H051-N01",
+            "excerpt": "Went through the NATALEE results with the approved visual aid."
+          },
+          {
+            "record_id": "H051-N01",
+            "excerpt": "Showed him the approved monitoring calendar and walked through how it lays out the monitoring visits."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician voiced a concern about monitoring-visit burden but made no request, and the rep already shared the approved monitoring calendar. A plan to change his prescribing would be persuasion, which is out of scope; this does not mean his concern is resolved.",
+        "evidence": [
+          {
+            "record_id": "H051-N01",
+            "excerpt": "this is why he hasn't used it much"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Adeyemi said the early-treatment ECG and liver test visits are a burden for his patients, many of whom drive a long way to the center, and that this is why he hasn't used it much.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H051-N01\",\"excerpt\":\"He said the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center\"}]},{\"summary\":\"The rep reviewed the NATALEE results with the approved visual aid and walked through the approved monitoring calendar with him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H051-N01\",\"excerpt\":\"Went through the NATALEE results with the approved visual aid.\"},{\"record_id\":\"H051-N01\",\"excerpt\":\"Showed him the approved monitoring calendar and walked through how it lays out the monitoring visits.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician voiced a concern about monitoring-visit burden but made no request, and the rep already shared the approved monitoring calendar. A plan to change his prescribing would be persuasion, which is out of scope; this does not mean his concern is resolved.\",\"evidence\":[{\"record_id\":\"H051-N01\",\"excerpt\":\"this is why he hasn't used it much\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H051-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5157,
+    "output_tokens": 637,
+    "reported_cost_usd": 0.0319355,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.66,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.653
+}

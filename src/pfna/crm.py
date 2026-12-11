@@ -32,7 +32,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE_DIR = ROOT / "data/pilot/approved_v4"  # golden set (frozen eval-freeze-20261210, run Dec 10)
+SOURCE_DIR = (
+    ROOT / "data/pilot/approved_v5"
+)  # app data: approved_v4 + pilot_v7 (9 reps). The frozen eval stays on approved_v4.
 CRM_DIR = Path(os.environ.get("PFNA_CRM_DIR", ROOT / "demo_crm"))
 # Drug safety's intake decisions on the pilot's flags, made by a stated rule (synthetic, A41,
 # scripts/build_safety_intake_seed.py). Loaded on reset so the demo starts from a worked queue.

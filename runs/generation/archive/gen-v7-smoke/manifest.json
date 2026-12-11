@@ -1,0 +1,73 @@
+{
+ "run_id": "gen-v7-smoke",
+ "is_mock": false,
+ "backend": "claude-code",
+ "created_at": "2026-12-11T13:58:54",
+ "scenario_file": "data/scenarios/pilot_v7.yaml",
+ "scenario_sha256": "bc3074eebbccb61d",
+ "scenario_status": "approved by Kira 2026-12-11 for generation",
+ "prompts": {
+  "generator": {
+   "file": "generate_history_v8.md",
+   "sha256": "7530d4673032ae6b"
+  },
+  "reviewer": {
+   "file": "review_history_v5.md",
+   "sha256": "facfa2cb920e68b2"
+  }
+ },
+ "max_attempts": 2,
+ "review_rounds": 2,
+ "workers": 1,
+ "calls": [
+  {
+   "call": "H050:gen1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 5373,
+    "output_tokens": 569,
+    "reported_cost_usd": 0.054682600000000005,
+    "helper_models": [
+     "claude-haiku-5-5"
+    ]
+   },
+   "latency_s": 6.77,
+   "at": "2026-12-11T13:58:50"
+  },
+  {
+   "call": "H050:review1",
+   "model_id": "claude-opus-5-5",
+   "settings": {
+    "backend": "claude-code-cli",
+    "model_flag": "opus",
+    "max_turns": 1,
+    "tools": "none"
+   },
+   "usage": {
+    "input_tokens": 4658,
+    "output_tokens": 229,
+    "reported_cost_usd": 0.041836000000000005
+   },
+   "latency_s": 3.66,
+   "at": "2026-12-11T13:58:54"
+  }
+ ],
+ "totals": {
+  "calls": 2,
+  "input_tokens": 10031,
+  "output_tokens": 798,
+  "estimated_cost_usd": null
+ },
+ "histories": {
+  "H050": {
+   "status": "passed",
+   "attempts": 1
+  }
+ }
+}

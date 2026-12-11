@@ -1,0 +1,52 @@
+{
+  "note_id": "H054-N02",
+  "hcp_id": "H054",
+  "speaker_role": "coordinator",
+  "available_at": "2026-02-19T14:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "One of their patients is on Medicare and worried about her share of the cost, and the coordinator is working through it with the access contact."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note describes a patient worried about out-of-pocket cost, which is a access or reimbursement matter rather than a clear adverse event, but it does not explicitly rule out a safety-relevant cause for the patient's concern, so it is flagged for human confirmation.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"One of their patients is on Medicare and worried about her share of the cost, and the coordinator is working through it with the access contact.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note describes a patient worried about out-of-pocket cost, which is a access or reimbursement matter rather than a clear adverse event, but it does not explicitly rule out a safety-relevant cause for the patient's concern, so it is flagged for human confirmation.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2169,
+      "output_tokens": 181,
+      "reported_cost_usd": 0.00030902
+    },
+    "latency_s": 2.02,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

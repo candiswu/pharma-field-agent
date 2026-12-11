@@ -3,7 +3,7 @@
 Checks the records themselves, how they hang together, and that the answer key quotes them exactly.
 No model calls. Errors make the exit code 1; warnings are listed for a person to judge.
 
-  python scripts/validate_data.py                       # approved_v4 + ctx_v2 + brand_v4 + eval/answers
+  python scripts/validate_data.py                       # approved_v5 + ctx_v3 + brand_v5 + eval/answers
   python scripts/validate_data.py --data-dir data/pilot/approved_v2 --no-answers
 
 Evaluation-side script: it reads eval/answers; runtime code (src/pfna/) never does.
@@ -28,10 +28,12 @@ from pfna_gen.checks import MEAL  # noqa: E402
 
 PERIOD = (datetime(2026, 1, 1), datetime(2026, 7, 1))
 CHANNELS = {"in_person", "phone", "virtual", "email"}
-REPS = {"R01", "R02", "R03"}
+REPS = {f"R0{i}" for i in range(1, 10)}  # R04-R09 from pilot_v7 (A39, proposed)
 PLACEHOLDER = re.compile(
     r"\{[A-Za-z_]*\}|\bTODO\b|\bTBD\b|lorem ipsum|\[(?:R|NAME|HCP)\]|XXX", re.I
 )
+# Misspelled doctor names written on purpose (mentor S059 "messy notes"); shown as a warning, never an error.
+PLANNED_MISSPELLINGS = {"H055-N02": "Oyelarin"}  # Dr. Oyelaran (pilot_v7)
 DR = re.compile(
     r"\bDr\.\s+([A-Z][a-zA-Z'\-]+(?:\s+[A-Z][a-zA-Z'\-]+)?)"
 )  # "Dr. Ruiz" or "Dr. Claire Donovan"
@@ -146,6 +148,14 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
         here |= {x["hcp_name"].split()[-1] for x in hcps if x["site_id"] == n["site_id"]}
         for m in DR.findall(t):
             words = [w.removesuffix("'s") for w in m.split()]
+            if PLANNED_MISSPELLINGS.get(i) in words:
+                r.check(
+                    "planned misspelled name",
+                    False,
+                    f"{i}: Dr. {words[0]} (messy note, on purpose)",
+                    warn=True,
+                )
+                continue
             r.check("named doctor matches the note", any(w in here for w in words),
                     f"{i} ({h or 'site-level'}): mentions Dr. {words[0]}, expected {sorted(here)}")  # fmt: skip
         hist = i.split("-")[0] if "-" in i else (h or "legacy")
@@ -274,9 +284,9 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--data-dir", default="data/pilot/approved_v4")
-    ap.add_argument("--context-dir", default="data/pilot/context/ctx_v2")
-    ap.add_argument("--brand-dir", default="data/pilot/brand/brand_v4")
+    ap.add_argument("--data-dir", default="data/pilot/approved_v5")
+    ap.add_argument("--context-dir", default="data/pilot/context/ctx_v3")
+    ap.add_argument("--brand-dir", default="data/pilot/brand/brand_v5")
     ap.add_argument("--no-answers", action="store_true")
     a = ap.parse_args()
     rep = validate(ROOT / a.data_dir, ROOT / a.context_dir, ROOT / a.brand_dir,

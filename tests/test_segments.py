@@ -58,9 +58,8 @@ def test_every_target_with_data_gets_one_segment_and_unknowns_stay_unknown():
 def test_segments_use_only_published_prescription_data():
     early, _ = cc_data.hcp_segments(datetime(2026, 2, 1))  # January is published mid-February
     assert early == {}
-    apr, _ = cc_data.hcp_segments(datetime(2026, 4, 13, 23, 59))
-    jun, _ = cc_data.hcp_segments(END)
-    assert all(apr[h]["class_trx"] <= jun[h]["class_trx"] for h in apr)
+    jun, _ = cc_data.hcp_segments(END)  # the Jun 15 build: only months published by then
+    assert jun and cc_data.segment_build(END)["months"][-1] == "2026-05"
 
 
 def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
@@ -69,7 +68,11 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
     run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
     s = cc_data.segment_summary(END, run, Threshold())
     assert sum(r["doctors"] for r in s["segments"]) == s["doctors"] == sum(s["grid"].values())
-    assert abs(sum(r["volume_share"] for r in s["segments"]) - 1) < 1e-9
+    shown = [r["volume_share"] for r in s["segments"] if r["volume_share"] is not None]
+    if len(shown) == len(s["segments"]):
+        assert abs(sum(shown) - 1) < 1e-9
+    else:
+        assert sum(shown) < 1
     for b in s["barriers"]:
         assert b["theme_type"] in cc_data.BARRIER_TYPES  # never safety themes
         if not b["suppressed"]:
@@ -78,10 +81,54 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
             assert b["notes"] is None  # a hidden group never shows how small it was
 
 
+def test_small_segments_never_show_one_doctors_numbers():
+    """Kira's review (Dec 11): a segment of 1-2 doctors would show their own shares. Its rates are
+    hidden, and a hidden volume share can't be recovered by subtracting the others from 100%."""
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    for month_end in (END, datetime(2026, 7, 31, 23, 59)):
+        rows = cc_data.segment_summary(month_end, run, Threshold())["segments"]
+        for r in rows:
+            if r["doctors"] < sg.MIN_SEGMENT_DOCTORS:
+                assert r["small"] and r["volume_share"] is None and r["kisqali_new_share"] is None
+                assert r["open_access_issues"] is None and r["starts_at_risk_usd"] is None
+        # hidden segments together hold at least 3 doctors, so the headline total can't single one out
+        hidden = sum(r["doctors"] for r in rows if r["small"])
+        assert hidden == 0 or hidden >= sg.MIN_SEGMENT_DOCTORS
+
+
+def test_access_support_is_never_assigned_by_segment():
+    """Reimbursement help offered by prescribing level is the OIG inducement pattern (A2, S075): access gets its
+    own line across all segments, and no segment's typical support mentions access."""
+    from test_apps_command_center import _page, _text
+
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    s = cc_data.segment_summary(END, run, Threshold())
+    at = _page("1_Brand_insights.py", role="field_leadership")
+    text = _text(at)
+    assert ("Access, every segment" in text) == bool(s["open_issues_total"])
+    assert "whatever the segment" in text and "not a forecast" in text
+    assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
+    grow = next(m.value for m in at.markdown if m.value.startswith("**Grow**"))
+    assert "access" not in grow.split("Next:")[1].lower()
+
+
+def test_no_safety_themes_on_the_commercial_page():
+    """Pharmacovigilance owns safety signals (A4): the commercial page never trends safety themes."""
+    from test_apps_command_center import _page, _text
+
+    at = _page("1_Brand_insights.py", role="field_leadership")
+    text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
+    assert "Safety theme" not in text and "Liver tests" not in text and "liver_tests" not in text
+
+
 def test_page_shows_counts_and_never_a_doctor():
     from test_apps_command_center import _page, _text
 
-    at = _page("1_Brand_insights.py", role="field_leadership")  # segments are a tab here
+    at = _page("1_Brand_insights.py", role="field_leadership")
     text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
     assert "Grow" in text and "Where to act" in text
     names = {v["hcp_name"] for v in cc_data.hcp_names().values() if v.get("hcp_name")}
@@ -98,3 +145,61 @@ def test_drug_safety_and_reps_cannot_open_segments():
     assert any("isn't part of your view" in i.value for i in at.info)
     for f in (ROOT / "app/rep_assistant").rglob("*.py"):
         assert "segment" not in f.read_text().replace("segmented_control", "")
+
+
+def test_segments_are_held_between_builds():
+    """Built on fixed dates (A38) and held in between, like real target lists: no reshuffle each month."""
+    jun15, _ = cc_data.hcp_segments(datetime(2026, 6, 15, 9, 0))
+    jun30, _ = cc_data.hcp_segments(END)
+    jul31, _ = cc_data.hcp_segments(datetime(2026, 7, 31, 23, 59))  # June data published Jul 14
+    assert jun15 and {h: d["segment"] for h, d in jun15.items()} == {
+        h: d["segment"] for h, d in jul31.items()
+    }
+    assert {h: d["class_trx"] for h, d in jun30.items()} == {
+        h: d["class_trx"] for h, d in jul31.items()
+    }
+    # before the first build with data: nothing is guessed, every target doctor counts as unknown
+    docs, unknown = cc_data.hcp_segments(datetime(2026, 5, 31, 23, 59))
+    assert docs == {} and unknown > 0
+    b = cc_data.segment_build(END)
+    assert b["build"] == datetime(2026, 6, 15, 9, 0)
+    assert b["months"] == ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05"]
+
+
+def test_theme_rate_denominator_counts_every_note_read():
+    from pfna.insights import latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    per_q = cc_data.analysed_notes_by_quarter(run)
+    assert sum(per_q.values()) == sum(1 for r in run["records"] if r["status"] == "complete")
+
+
+def test_field_leadership_access_list_is_oldest_first_without_rx():
+    """Access support never follows prescribing volume (A2, OIG inducement concern): the open-issue worklist
+    on Field leadership is ordered oldest first and shows no prescription columns."""
+    from test_apps_command_center import _page
+
+    at = _page("2_Field_leadership.py", role="field_leadership")
+    tables = [df.value for df in at.dataframe if "Days open" in df.value.columns]
+    assert tables
+    t = tables[0]
+    assert not any("TRx" in c or "NBRx" in c or "share" in c.lower() for c in t.columns)
+    assert list(t["Days open"]) == sorted(t["Days open"], reverse=True)
+
+
+def test_pages_tell_one_story_without_duplicates():
+    """Kira, Dec 11: one question per page. Market share and TRx vs the competitor live only on Brand
+    insights; the revenue-at-risk figure is the same number, under the same name, on every page."""
+    from test_apps_command_center import _page
+
+    fl = _page("2_Field_leadership.py", "field_leadership")
+    bi = _page("1_Brand_insights.py", "leadership")
+    assert not fl.exception and not bi.exception
+    fl_labels = [m.label for m in fl.metric]
+    assert not any("share" in x.lower() or x.startswith("TRx") for x in fl_labels)
+    risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (estimate)"}
+    bi_text = " ".join(md.value for md in bi.markdown)
+    assert len(risk) == 1 and next(iter(risk)) in bi_text  # same $ on both pages
+    assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
+    subs = [s.value for s in bi.subheader]
+    assert subs[0].startswith("Brand performance") and subs[-1].startswith("Which doctors")

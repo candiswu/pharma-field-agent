@@ -1,0 +1,91 @@
+{
+  "run_id": "H056-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H056",
+  "decision_at": "2026-01-27T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the approved dosing card with Dr. Hargrove.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Hargrove said the ECG and liver test schedule is the main reason she hasn't used it much, because she wants to keep things simple for her patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H056-N01",
+            "excerpt": "She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left the approved monitoring calendar, which puts the ECG and lab visits on one page.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar, which puts the ECG and lab visits on one page."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician raised a monitoring-schedule concern but made no request, and the rep already left the approved monitoring calendar. Proposing plans to change her prescribing approach would be outside scope.",
+        "evidence": [
+          {
+            "record_id": "H056-N01",
+            "excerpt": "Left her the approved monitoring calendar"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the approved dosing card with Dr. Hargrove.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off.\"}]},{\"summary\":\"Dr. Hargrove said the ECG and liver test schedule is the main reason she hasn't used it much, because she wants to keep things simple for her patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients.\"}]},{\"summary\":\"The rep left the approved monitoring calendar, which puts the ECG and lab visits on one page.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar, which puts the ECG and lab visits on one page.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician raised a monitoring-schedule concern but made no request, and the rep already left the approved monitoring calendar. Proposing plans to change her prescribing approach would be outside scope.\",\"evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5171,
+    "output_tokens": 731,
+    "reported_cost_usd": 0.0340185,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.626,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.622
+}

@@ -60,6 +60,9 @@ submit_hour: "18:00"
 anchors:
   - {note_id: H012-N03, type: returned_call, quote: "Navigator returned my call.", days_before: [1, 5]}
   - {note_id: H013-N03, type: returned_call, quote: "coordinator returned my call.", days_before: [1, 5]}
+  # pilot_v7 (gen-v7-1, gen-v7-2), added by Claude 2026-12-11 for Kira's review (ctx_v3):
+  - {note_id: H050-N03, type: returned_call, quote: "coordinator called back.", days_before: [1, 5]}
+  - {note_id: H073-N02, type: returned_call, quote: "coordinator returned my call.", days_before: [1, 5]}
   - {note_id: H003-N03, type: visit, quote: "called to reschedule my next visit", window_days: [3, 21]}
   - {note_id: H011-N02, type: visit, quote: "push my next visit to the following week", window_days: [7, 14], no_visit_days: [1, 6]}
   - {note_id: H016-N02, type: visit, quote: "book my next visit with him for late March", window: ["2026-03-20", "2026-03-31"]}

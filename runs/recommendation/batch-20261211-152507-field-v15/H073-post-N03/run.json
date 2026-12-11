@@ -1,0 +1,86 @@
+{
+  "run_id": "H073-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H073",
+  "decision_at": "2026-04-09T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk at Palm Hollow reported the practice now accepts rep drop-offs only and visits are by appointment.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H073-N03",
+            "excerpt": "the practice is now taking rep drop-offs only, and visits are by appointment"
+          }
+        ]
+      },
+      {
+        "summary": "The rep stopped at Palm Hollow; the note is site-level and records no HCP interaction.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H073-N03",
+            "excerpt": "Stopped at Palm Hollow."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The practice changed its access policy to drop-offs only with visits by appointment, so the rep should plan future contact through an appointment.",
+        "evidence": [
+          {
+            "record_id": "H073-N03",
+            "excerpt": "visits are by appointment"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk at Palm Hollow reported the practice now accepts rep drop-offs only and visits are by appointment.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"the practice is now taking rep drop-offs only, and visits are by appointment\"}]},{\"summary\":\"The rep stopped at Palm Hollow; the note is site-level and records no HCP interaction.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"Stopped at Palm Hollow.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"handled_by\":\"rep\",\"rationale\":\"The practice changed its access policy to drop-offs only with visits by appointment, so the rep should plan future contact through an appointment.\",\"evidence\":[{\"record_id\":\"H073-N03\",\"excerpt\":\"visits are by appointment\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H073-N03",
+    "H073-N01",
+    "H073-N02",
+    "H073-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5375,
+    "output_tokens": 408,
+    "reported_cost_usd": 0.0292174,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.141,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.137
+}

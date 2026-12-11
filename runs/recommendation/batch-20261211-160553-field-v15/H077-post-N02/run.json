@@ -1,0 +1,92 @@
+{
+  "run_id": "H077-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H077",
+  "decision_at": "2026-03-13T12:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep corrects the attribution of the March 11 call note: it was saved under Dr. Halvorsen's account by mistake, and its brochure request was Dr. Ferraro's.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H077-N02",
+            "excerpt": "it was saved under Dr. Halvorsen's account by mistake. The brochure request in that note was Dr. Ferraro's."
+          }
+        ]
+      },
+      {
+        "summary": "The rep called Dr. Ferraro's nurse to check on the brochure delivery.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H077-N02",
+            "excerpt": "Called Dr. Ferraro's nurse today to check that the brochures got to her"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ferraro's nurse confirmed that the brochures arrived, so the brochure request is addressed.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H077-N02",
+            "excerpt": "she said they did"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The brochure request this note raises has been addressed: Dr. Ferraro's nurse confirmed the brochures arrived. The note's other content is a record-keeping correction and needs no commercial follow-up.",
+        "evidence": [
+          {
+            "record_id": "H077-N02",
+            "excerpt": "Called Dr. Ferraro's nurse today to check that the brochures got to her, and she said they did."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep corrects the attribution of the March 11 call note: it was saved under Dr. Halvorsen's account by mistake, and its brochure request was Dr. Ferraro's.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H077-N02\",\"excerpt\":\"it was saved under Dr. Halvorsen's account by mistake. The brochure request in that note was Dr. Ferraro's.\"}]},{\"summary\":\"The rep called Dr. Ferraro's nurse to check on the brochure delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H077-N02\",\"excerpt\":\"Called Dr. Ferraro's nurse today to check that the brochures got to her\"}]},{\"summary\":\"Dr. Ferraro's nurse confirmed that the brochures arrived, so the brochure request is addressed.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H077-N02\",\"excerpt\":\"she said they did\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The brochure request this note raises has been addressed: Dr. Ferraro's nurse confirmed the brochures arrived. The note's other content is a record-keeping correction and needs no commercial follow-up.\",\"evidence\":[{\"record_id\":\"H077-N02\",\"excerpt\":\"Called Dr. Ferraro's nurse today to check that the brochures got to her, and she said they did.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H077-N02",
+    "H077-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5226,
+    "output_tokens": 1219,
+    "reported_cost_usd": 0.0310988,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.021,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.017
+}

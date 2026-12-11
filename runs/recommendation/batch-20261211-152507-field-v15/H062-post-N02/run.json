@@ -1,0 +1,87 @@
+{
+  "run_id": "H062-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H062",
+  "decision_at": "2026-02-18T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ostrander's coordinator asked for help checking a new patient's insurance benefits before the first fill of adjuvant Kisqali.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "asked for help checking the patient's insurance benefits before the first fill"
+          }
+        ]
+      },
+      {
+        "summary": "The rep gave the coordinator the access contact's name and phone number and told the access contact to expect her call; the records do not show that the coordinator has called or that the benefits check was done.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "Gave her our access contact's name and phone number, and let the access contact know to expect her call."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The rep has already handed the benefits-check request to the access contact, so a new request would duplicate it. Confirm with the access contact whether the coordinator called and whether the benefits check is underway.",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "let the access contact know to expect her call"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the coordinator has contacted the access contact, and the status of the benefits check"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ostrander's coordinator asked for help checking a new patient's insurance benefits before the first fill of adjuvant Kisqali.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"asked for help checking the patient's insurance benefits before the first fill\"}]},{\"summary\":\"The rep gave the coordinator the access contact's name and phone number and told the access contact to expect her call; the records do not show that the coordinator has called or that the benefits check was done.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"Gave her our access contact's name and phone number, and let the access contact know to expect her call.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The rep has already handed the benefits-check request to the access contact, so a new request would duplicate it. Confirm with the access contact whether the coordinator called and whether the benefits check is underway.\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"let the access contact know to expect her call\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the coordinator has contacted the access contact, and the status of the benefits check\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N02",
+    "H062-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5236,
+    "output_tokens": 866,
+    "reported_cost_usd": 0.03724000000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.531,
+    "peak_rss_mb": 41.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.516
+}

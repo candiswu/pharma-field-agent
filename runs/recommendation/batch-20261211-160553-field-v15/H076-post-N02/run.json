@@ -1,0 +1,92 @@
+{
+  "run_id": "H076-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H076",
+  "decision_at": "2026-03-11T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ferraro asked for patient brochures for his nurses, and the rep left a stack with him, so the request is recorded as fulfilled.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H076-N02",
+            "excerpt": "He asked for patient brochures for his nurses."
+          },
+          {
+            "record_id": "H076-N02",
+            "excerpt": "Left a stack with him."
+          }
+        ]
+      },
+      {
+        "summary": "Both notes are linked to HCP H076 but name different physicians (Dr. Ferraro now, Dr. Halvorsen in January), so the note may be attached to the wrong HCP profile.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H076-N02",
+            "excerpt": "Caught Dr. Ferraro between patients at Cedar Bend."
+          },
+          {
+            "record_id": "H076-N01",
+            "excerpt": "Visit with Dr. Halvorsen at Cedar Bend."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The brochure request was fulfilled during the visit, and the note raises nothing else that needs action. The rep may want to check which HCP profile this note belongs to, since H076 is linked to two different physician names.",
+        "evidence": [
+          {
+            "record_id": "H076-N02",
+            "excerpt": "Left a stack with him."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether H076 is Dr. Ferraro or Dr. Halvorsen; the two notes linked to H076 name different physicians at Cedar Bend."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferraro asked for patient brochures for his nurses, and the rep left a stack with him, so the request is recorded as fulfilled.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H076-N02\",\"excerpt\":\"He asked for patient brochures for his nurses.\"},{\"record_id\":\"H076-N02\",\"excerpt\":\"Left a stack with him.\"}]},{\"summary\":\"Both notes are linked to HCP H076 but name different physicians (Dr. Ferraro now, Dr. Halvorsen in January), so the note may be attached to the wrong HCP profile.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H076-N02\",\"excerpt\":\"Caught Dr. Ferraro between patients at Cedar Bend.\"},{\"record_id\":\"H076-N01\",\"excerpt\":\"Visit with Dr. Halvorsen at Cedar Bend.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The brochure request was fulfilled during the visit, and the note raises nothing else that needs action. The rep may want to check which HCP profile this note belongs to, since H076 is linked to two different physician names.\",\"evidence\":[{\"record_id\":\"H076-N02\",\"excerpt\":\"Left a stack with him.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether H076 is Dr. Ferraro or Dr. Halvorsen; the two notes linked to H076 name different physicians at Cedar Bend.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H076-N02",
+    "H076-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5256,
+    "output_tokens": 872,
+    "reported_cost_usd": 0.0243026,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.7,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.696
+}
