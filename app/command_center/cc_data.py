@@ -447,9 +447,17 @@ NOT_CALLED_DAYS = 60
 segment_of = hcp_seg.adoption_of
 
 
-def _targets(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND):
-    """Target doctors aligned to a territory on ``as_of``, their year-to-date prescription sums from
-    data published by then (lag, A13), and their last call. Shared by the segment views."""
+def _targets(
+    as_of: datetime,
+    set_dir: Path = CONTEXT_SET,
+    brand: Path = BRAND,
+    rx_published_by: datetime | None = None,
+    rx_from_month: str | None = None,
+):
+    """Target doctors aligned to a territory on ``as_of``, their prescription sums from data published
+    by ``rx_published_by`` (default ``as_of``; lag, A13) for months from ``rx_from_month`` on (default:
+    all), and their last call by ``as_of``. Shared by the segment views."""
+    rx_published_by = rx_published_by or as_of
     from pfna.context import as_of as visible
     from pfna.context import load_context
 
@@ -460,7 +468,12 @@ def _targets(as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND):
     }
     rx: dict[str, dict[str, float]] = {}
     for r in _csv(brand):
-        if r["family"] == "B" and r["hcp_id"] in hcp_terr and _dt(r["available_at"]) <= as_of:
+        if (
+            r["family"] == "B"
+            and r["hcp_id"] in hcp_terr
+            and _dt(r["available_at"]) <= rx_published_by
+            and (rx_from_month is None or r["month"] >= rx_from_month)
+        ):
             d = rx.setdefault(r["hcp_id"], {})
             d[r["measure"]] = d.get(r["measure"], 0.0) + float(r["value"])
     last_call: dict[str, datetime] = {}
@@ -499,11 +512,18 @@ def adoption_segments(
 def hcp_segments(
     as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
 ) -> tuple[dict[str, dict], int]:
-    """Each target doctor's potential tier, adoption group and segment (A38), from prescription data
-    published by ``as_of``. INTERNAL: pages show counts per segment, never a doctor's own segment.
-    Potential = CDK4/6 class prescriptions year to date. Returns (per doctor, doctors without
-    prescription data: unknown, never counted as zero)."""
-    names, hcp_terr, rx, last_call = _targets(as_of, set_dir, brand)
+    """Each target doctor's potential tier, adoption group and segment (A38) from the latest segment
+    build published by ``as_of``: prescription data published by the build date, last 12 months only.
+    Segments are held between builds, like real target lists; territory and last call are as of
+    ``as_of``. INTERNAL: pages show counts per segment, never a doctor's own segment. Returns (per
+    doctor, doctors without prescription data in the build: unknown, never counted as zero)."""
+    build = hcp_seg.latest_build(as_of)
+    if build is None:
+        names, hcp_terr, _, _ = _targets(as_of, set_dir, brand)
+        return {}, len(hcp_terr)
+    names, hcp_terr, rx, last_call = _targets(
+        as_of, set_dir, brand, rx_published_by=build, rx_from_month=hcp_seg.window_start(build)
+    )
     known = {h: d for h, d in rx.items() if "class_nbrx" in d and "class_trx" in d}
     tiers = hcp_seg.potential_tiers({h: d["class_trx"] for h, d in known.items()})
     out = {}
