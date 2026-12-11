@@ -496,7 +496,7 @@ how_it_works(
         "Territories are listed in fixed order, not ranked. Each territory has one rep in this pilot, so "
         "the territory table is a manager view only, never shown to reps.",
         "**Brand data** is fictional, shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: "
-        "new patients level off at a high share while total prescriptions keep rising, because patients stay on "
+        "Kisqali's share of new patients holds steady while total prescriptions keep rising, because patients stay on "
         "therapy for up to 3 years and abemaciclib has been approved for adjuvant use longer. Published monthly, "
         "about two weeks after month end. Arrows on the scorecard compare with the end of the previous quarter.",
         "**Goals** are fictional: the brand forecast split across territories by market potential. Actual = "
