@@ -46,6 +46,14 @@ SETS["v4"] = {
     **SETS["v3"],
     **{f"H0{n}": "gen-v6-1" for n in range(40, 50)},
 }  # + pilot_v6, approved by Kira 2026-12-10
+# v5 = v4 + pilot_v7 (H050-H077, six more reps; A39/A40 proposed). Built only after Kira's per-record sign-off
+# (docs/worklog/gen-v7-signoff.md); approved_v4 stays on disk as the record behind the frozen Dec 10 scores.
+SETS["v5"] = {
+    **SETS["v4"],
+    **{f"H0{n}": "gen-v7-1" for n in range(50, 63)},
+    **{f"H0{n}": "gen-v7-2" for n in range(63, 74)},
+    **{f"H0{n}": "gen-v7-3" for n in range(74, 78)},
+}
 FILES = {"notes.csv": "note_id", "followup_events.csv": "event_id"}
 
 

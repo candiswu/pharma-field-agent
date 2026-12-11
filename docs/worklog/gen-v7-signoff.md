@@ -1,41 +1,58 @@
-# pilot_v7 (gen-v7-1 H050–H062, gen-v7-2 H063–H073): sign-off (pending Kira)
+# pilot_v7 (gen-v7-1 H050–H062, gen-v7-2 H063–H073, gen-v7-3 H074–H077): sign-off (pending Kira)
 
 Generated 2026-12-11 with generator v8 / reviewer v5 (Opus, Claude subscription, `--backend claude-code`) from
 `data/scenarios/pilot_v7.yaml` (approved by Kira 2026-12-11). Purpose: six new reps (R04–R09, A39 proposed, SPEC v1.24)
-so themes can reach the A14 privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors) in the Standard view.
+so themes can reach the A14 privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors) in the Standard view. H074–H077 close the
+mentor's remaining coverage gaps (Kira: "close all gaps").
 
-**Totals:** 24 doctors, 96 notes, 17 follow-up events. Notes per rep: R04 17, R05 16, R06 16, R07 16, R08 16, R09 15.
-The physician is the speaker in 60 of 96 notes (62%).
+**Totals:** 28 doctors, 108 notes, 18 follow-up events. Notes per rep: R04 17, R05 22, R06 16, R07 16, R08 16, R09 21.
+The physician is the speaker in 68 of 108 notes (63%). Group conversations: 19 of 108 (about 1 in 5).
 
-**Review:** each run had an independent `data-reviewer` pass (gen-v7-1: 55 accept, 13 edit, 0 reject;
-gen-v7-2: 32 accept, 10 edit, 0 reject). 21 records were edited using its text (marked ✎; reasons are in each run's
-`review_log.csv`, column `human_notes`).
-- gen-v7-1's partial H063 was dropped. The run hit its token cap partway through that history, and gen-v7-2 has the
-  complete version. The raw output stays in `runs/generation/gen-v7-1/`.
-- gen-v7-smoke (H050 only) was moved to `archive/`.
-- Three plan designs were fixed so a rerun doesn't bring the problems back: H065-N02 (classification sentence),
-  H069-N03 ("in passing" label), H073-N02 ("connected" before the next-day event). H052-N03 (F6 list) had been fixed earlier.
+**Review:** each run had an independent `data-reviewer` pass. Totals were 95 accept, 27 edit and 0 reject:
+- gen-v7-1: 55 accept, 13 edit
+- gen-v7-2: 32 accept, 10 edit
+- gen-v7-3: 8 accept, 4 edit
 
-**Drug facts:** only F1–F7. F6 (the NATALEE population) and F7 (the 3-year course) cite S024, the FDA label dated
-2025-12-15, so every note date can use it (no future leakage). The four notes that use them are H050-N05, H052-N03,
-H055-N04 and H059-N03.
+27 records changed (marked ✎; the reason for each is in its run's `review_log.csv`, column `human_notes`):
+- 25 text edits using the reviewer's wording. The other 2 reviewer edits were to gen-v7-1's partial H063, which was
+  dropped (gen-v7-2 has the complete history).
+- 2 nurse-educator notes made site-level (H074-N02, H074-N03). SPEC §5: she serves the whole practice, so her
+  requests are not Dr. Kanwar's.
+- gen-v7-smoke moved to `archive/`.
+- Plan designs fixed so a rerun can't bring the problems back: H052-N03, H065-N02, H069-N03, H073-N02.
+
+**Mentor gaps, all closed:**
+- Group presentation: H074-N01.
+- The practice's own nurse educator: H074 (S104, S105).
+- A call saved under the wrong doctor and corrected later: H076-N02 → H077-N02.
+- A doctor not on the target list: H075. **A40 proposed:** he is in R09's territory with 0 planned calls, so the rep
+  still sees him and his access issue, and leadership counts his calls but not as calls on target. No public source says
+  outright that reps log non-target calls (S101–S103 support the parts around it), so A40 asks the mentor.
+- The other gaps were already covered: pharmacists, NPs, tumor board, pathway, in-service, virtual visits, rep phone
+  follow-ups, misspelled name, almost-empty note, hidden plural safety mention, metastatic mention.
+
+**Drug facts:** only F1–F7. F6 (the NATALEE population) and F7 (the 3-year course) cite S024, the FDA label in force from
+2025-12-15, so every note date can use it (no future leakage).
 
 **Known limits (accepted unless you say otherwise):**
-- "Went through the approved X" is the most common opening (about 1 in 4 notes).
+- "Went through the approved X" is the most common opening.
 - Group notes often end with a request for materials.
-- The F1 indication is restated in a few notes.
-- Not covered anywhere in pilot_v7: a wrong account corrected later, and a doctor not on the target list (data model).
-- The automatic checks flag F5 numbers (21/7/28/400) and "HER2"/"CDK4/6" as invented numbers, and flag
-  "Dr. X's coordinator said" as a speaker problem. These are known false positives; the reviewer checked each one.
+- The new reps have 4–6 doctors each in the notes against 11–18 for R01–R03. The notes are a sample, as before, and
+  goals follow each territory's target count.
+- The automatic checks flag F5 numbers (21/7/28/400), "HER2" and "CDK4/6" as invented numbers, and flag "Dr. X's
+  coordinator said" as a speaker problem. These are known false positives; the reviewers checked each one.
 
-**Heads-up for test answers:**
+**Heads-up for test answers (if any of these become eval cases):**
 - H053-N02 is a clear patient safety event (forwarded in H053-E01).
-- H069-N03 is the hidden plural form (pharmacist, no drug-safety cue, no forward record): expect
-  `potential_safety_information`, and accept `unclear_review_needed`.
-- H056-N02, H063-N04 and H065-N02 are general label questions with no event. The keyword rules may flag them.
+- H069-N03 is the hidden plural form: expect `potential_safety_information`, and accept `unclear_review_needed`.
+- These are general label questions with no event, and some will trip the keyword rules: H056-N02, H063-N04, H065-N02,
+  H074-N03, H077-N03.
+- H076-N02 is saved under Dr. Halvorsen but is Dr. Ferraro's conversation. Never attribute it to Halvorsen.
+- H077-N02 must not create a duplicate request.
 
-**To approve:** read the ✎ records at least, then say "approve gen-v7" (or list the records to change). Claude then
-fills `human_decision` / `reviewed_by` / `reviewed_at`, adds both runs to `APPROVED.md` and builds the next input set.
+**To approve:** read at least the ✎ records, then say "approve gen-v7" (or list the records to change). Claude then
+fills `human_decision` / `reviewed_by` / `reviewed_at`, adds the three runs to `APPROVED.md`, and runs the finish steps
+in `docs/worklog/2026-12-11_scale_reps.md`.
 
 ### H050 Dr. Rachel Moreno · Pinecrest Oncology · R04 · routine · gen-v7-1
 
@@ -269,3 +286,36 @@ fills `human_decision` / `reviewed_by` / `reviewed_at`, adds both runs to `APPRO
 | H073-N03 | office_staff · in_person | Stopped at Palm Hollow. Front desk told me the practice is now taking rep drop-offs only, and visits are by appointment. |
 | H073-N04 | physician · virtual | Scheduled virtual visit with Dr. Mosley and his office manager. Went through the approved dosing card with them. Dr. Mosley mentioned the coverage paperwork for that patient went through. Office manager asked how to book the next visit. |
 | H073-E01 | event · request_submitted | Sent an introduction to the access contact regarding the coverage paperwork Dr. Mosley's coordinator raised. |
+
+### H074 Dr. Priya Kanwar · Harborline Oncology Associates · R09 · challenge · gen-v7-3
+
+| Record | Speaker · channel / status | Text |
+|---|---|---|
+| H074-N01 ✎ | physician · in_person | Gave the approved NATALEE presentation at Harborline's clinical staff meeting. Dr. Kanwar was there with her practice partner, Dr. Oduya, and the practice's nurse educator. Covered NATALEE as the trial behind the adjuvant indication and went through the deck in order. Dr. Kanwar asked whether patients without nodal involvement were in the trial. Went back to the study population slide with her and walked through who was enrolled, including stage IIA node-negative patients with grade 3 disease, or grade 2 with additional high-risk features. Dr. Oduya asked how long treatment lasts. Showed him the treatment duration on the slide: 3 years, or until recurrence or unacceptable toxicity. Near the end the nurse educator asked for patient materials she can use when she teaches new patients. Told her I would bring brochures and monitoring calendars on the next visit. |
+| H074-N02 ✎ | nurse · in_person | Dropped off brochures and monitoring calendars for Harborline's nurse educator, per her request at the staff meeting. She sees every patient starting an oral cancer medicine before the first dose. She asked how the brochure lays out the 21 days on, 7 days off schedule so she can walk patients through it. Went through that page of the brochure with her. She asked for more calendars to have on hand for future teaching visits. |
+| H074-N03 ✎ | nurse · phone | Called the nurse educator at Harborline to check on her calendar supply. She asked where the label covers other medicines patients should avoid while taking Kisqali. Pointed her to the drug interactions section of the PI. |
+
+### H075 Dr. Martin Oduya · Harborline Oncology Associates · R09 · challenge · gen-v7-3
+
+| Record | Speaker · channel / status | Text |
+|---|---|---|
+| H075-N01 | physician · in_person | At Harborline today. Dr. Oduya stopped me after I finished with the nurse educator. First one-on-one with him. He said most of his patients have lung or GI cancers but he sees some breast cancer patients. Asked for the approved dosing card and the patient brochure; left both with him. |
+| H075-N02 | coordinator · phone | Phone call to Harborline. Front desk put me through to the coordinator who works with Dr. Oduya. She said the insurer sent back the prior authorization for one of his patients starting adjuvant Kisqali and is asking for the pathology report. She wanted to know who could help her with it. Gave her our access contact's details and let her know they would call her. |
+| H075-N03 ✎ | physician · in_person | Ran into Dr. Oduya in the hallway at Harborline. He mentioned that the patient his coordinator spoke to me about has started treatment. No other questions. |
+| H075-E01 | event · request_submitted | Sent an introduction to the access contact regarding the prior authorization Dr. Oduya's coordinator asked about. |
+
+### H076 Dr. Nora Halvorsen · Cedar Bend Hematology & Oncology · R05 · challenge · gen-v7-3
+
+| Record | Speaker · channel / status | Text |
+|---|---|---|
+| H076-N01 ✎ | physician · in_person | Visit with Dr. Halvorsen at Cedar Bend. Went through the NATALEE results with the approved visual aid, the phase III trial behind the adjuvant indication with an aromatase inhibitor, and took her through the pages on who was enrolled and how long treatment lasts. She asked for patient brochures her nurses can keep on hand for new patients. Left a supply with her for the nursing staff. |
+| H076-N02 | physician · in_person | Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses. Left a stack with him. |
+| H076-N03 | physician · virtual | Virtual visit with Dr. Halvorsen. Went through the approved dosing card with her. She mentioned it had been a while since we last spoke. No questions. |
+
+### H077 Dr. Samuel Ferraro · Cedar Bend Hematology & Oncology · R05 · challenge · gen-v7-3
+
+| Record | Speaker · channel / status | Text |
+|---|---|---|
+| H077-N01 | physician · in_person | Saw Dr. Ferraro at Cedar Bend. Went over the approved dosing card with him. He mentioned he has used abemaciclib for most of his adjuvant patients so far. No requests. |
+| H077-N02 | nurse · phone | Correction to my March 11 call note: it was saved under Dr. Halvorsen's account by mistake. The brochure request in that note was Dr. Ferraro's. Called Dr. Ferraro's nurse today to check that the brochures got to her, and she said they did. |
+| H077-N03 ✎ | physician · in_person | Met with Dr. Ferraro and his nurse practitioner at Cedar Bend. The NP asked for monitoring calendars to give new patients, so I left a few with her. Dr. Ferraro wanted to know where the label covers QT prolongation. Walked him through the warnings and precautions section of the PI. |

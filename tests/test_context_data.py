@@ -179,3 +179,44 @@ def test_context_never_imports_eval_or_generator():
     mods = [n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]
     mods += [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names]
     assert not [m for m in mods if m.startswith(("eval", "pfna_gen"))]
+
+
+# ---------- ctx_v3: 9 territories (A39) and doctors not on the target list (A40) ----------
+def _one_note(hcp, rep, site):
+    from pfna_gen.context_data import NoteRow
+
+    t = datetime(2026, 2, 10, 10, 0)
+    return NoteRow(f"{hcp}-N01", hcp, site, rep, "physician", t, t, "in_person", "Visit.", "test")
+
+
+def _v3_territory():
+    import copy
+
+    from pfna_gen.context_data import build_territory, load_rules
+
+    rules = load_rules(ROOT)
+    for key in ("territories", "market_potential_index"):
+        rules.territory[key] = copy.deepcopy(rules.territory[f"{key}_by_set"]["ctx_v3"])
+    notes = [_one_note(f"H0{50 + i}", f"R0{i}", f"S0{50 + i}") for i in range(1, 10)]
+    notes.append(_one_note("H075", "R09", "S074"))
+    return build_territory(rules, notes, {}, "ctx_v3")
+
+
+def test_ctx_v3_has_nine_territories_one_rep_each_ctx_v1_keeps_three(built):
+    terr = _v3_territory()["territories"]
+    assert len(terr) == 9 and len({t["rep_id"] for t in terr}) == 9
+    assert {t["region"] for t in terr} == {"North", "Central", "South"}  # payer regions reused
+    assert len(built[2]["territories"]) == 3
+
+
+def test_non_target_doctor_is_on_the_plan_with_zero_calls_and_goals_still_sum():
+    data = _v3_territory()
+    plan = [p for p in data["call_plan"] if p["hcp_id"] == "H075"]
+    assert plan and all(
+        p["planned_calls_per_month"] == 0 for p in plan
+    )  # visible to the rep, not a target
+    others = [p for p in data["call_plan"] if p["hcp_id"] != "H075"]
+    assert all(p["planned_calls_per_month"] > 0 for p in others)
+    for cyc, m in {(g["cycle"], g["month"]) for g in data["goals"]}:
+        rows = [g for g in data["goals"] if g["cycle"] == cyc and g["month"] == m]
+        assert len(rows) == 9 and sum(g["goal"] for g in rows) == rows[0]["district_forecast"]
