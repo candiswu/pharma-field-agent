@@ -7,9 +7,11 @@ comes from. If you change a fact or a click here, change it there too.
 
 **Speakers:** Candis until the handoff, then Kira.
 
-**Length.** The opening is about 1:20 and works best on your problem slide, just before you switch to
-the app. The demo itself is about 9 minutes with clicks. Lines and scenes marked *(optional)* add
-about a minute; drop them when a run is long. With the optional parts out, the demo is about 8.
+**Length (counted, at a normal 150 words a minute).** The opening is about 230 words, 1½ minutes;
+it works best on your problem slide, just before you switch to the app. The demo is about 1,560
+words, roughly 10½ minutes with Kira's part. The *(optional)* lines and scenes are about 125 words;
+without them it's about 9½. That's longer than the 8 minutes we planned, because the "why" lines
+take time. Practise it once, time it, then cut what you'd least miss.
 
 Every outside fact has its source at the bottom, so you can answer "where's that from?"
 
