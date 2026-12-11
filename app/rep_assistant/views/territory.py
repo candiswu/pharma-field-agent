@@ -62,17 +62,16 @@ else:
     latest = published[-1].month if published else "none yet"
     common.how_it_works(
         [
-            f"Goal metric: {metric} ({unit}), your territory only. Goals come from the "
-            "(fictional) brand forecast split across territories.",
-            "Actual = synthetic prescription data for doctors aligned to your territory; latest "
-            f"month published: {latest} (about 2 weeks' lag). Blank = not published yet.",
-            "Context only: this never orders your follow-ups, and nobody else's numbers are shown.",
-            f"Your {plan.source}.",
+            f"**Your goal:** {metric} ({unit}) for your territory, set from the brand forecast.",
+            "**Actual** comes from prescription data for the doctors in your territory, about two "
+            f"weeks behind (latest month: {latest}). A blank month isn't published yet.",
+            "**Only your territory is shown.** These numbers never change the order of your "
+            "follow-ups.",
         ]
         + (
             [
-                f"{n} doctors on your plan have no notes in this prototype's data set, so the "
-                "assistant has nothing to show for them."
+                f"{n} doctors on your plan have no call notes yet, so there's nothing to show "
+                "for them."
             ]
             if (n := len(plan.without_records.get(user["rep_id"], set())))
             else []

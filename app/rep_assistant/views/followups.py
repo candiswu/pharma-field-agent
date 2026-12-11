@@ -10,6 +10,7 @@ import common
 import pfna_ui as ui
 import streamlit as st
 
+from pfna import crm
 from pfna import followups as fu
 
 ds, plan, runs = common.data()
@@ -79,9 +80,14 @@ for row in rows:
         # forwarding lives only in the safety result, apart from commercial actions).
         safety_items = [i for i in row.items if i.urgency == fu.Urgency.safety]
         todo_items = [i for i in row.items if i.urgency != fu.Urgency.safety]
-        for item in safety_items:
+        for n, item in enumerate(safety_items):
+            when = (
+                fu.safety_status(item, now)
+                if fu.needs_forwarding(item)
+                else f"open {item.age_days} day{'s' if item.age_days != 1 else ''}"
+            )
             st.error(
-                f"**Safety** · {item.age_days} days  \n{common.esc(item.reason)}  \n"
+                f"**Safety** · {when}  \n{common.esc(item.reason)}  \n"
                 "Follow your company's drug-safety process. This is not a sales to-do.",
                 icon=":material/health_and_safety:",
             )
@@ -89,10 +95,23 @@ for row in rows:
                 if item.uncertainty:
                     st.caption(f"Unknown: {item.uncertainty}")
                 common.show_evidence(item.evidence)
+            # Mentor feedback (Dec 4): the rep records the forward in one click; drug safety then
+            # owns it and the banner leaves this list (A4, A11). A request FROM drug safety needs
+            # a reply instead, so it gets no button. Keys include the position: items can repeat.
+            if fu.needs_forwarding(item) and st.button(
+                "I forwarded it to drug safety",
+                key=f"fwd-{row.hcp_id}-{n}-{common.todo_key(item)}",
+                type="primary",
+                icon=":material/forward_to_inbox:",
+            ):
+                for ev in item.evidence:
+                    if crm.get_note(ev.record_id) is not None:
+                        crm.record_safety_forward(note_id=ev.record_id, at=now)
+                st.rerun()
 
         # Unmarked to-dos first; marked ones sink to the bottom of the card.
         todo_items.sort(key=lambda i: common.todo_key(i) in marks)
-        for item in todo_items:
+        for n, item in enumerate(todo_items):
             key = common.todo_key(item)
             mark = marks.get(key)
             ui.hr()
@@ -115,13 +134,12 @@ for row in rows:
                     "Mark",
                     common.TODO_STATES,
                     default=mark,
-                    key=f"mark-{key}",
+                    key=f"mark-{row.hcp_id}-{n}-{key}",  # unique even if two items are identical
                     label_visibility="collapsed",
                     on_change=_set_mark,
                     args=(key, item),
                 )
-            src = "saved brief" if item.source == "saved_brief" else "rule-based"
-            with st.expander(f"Why ({src})"):
+            with st.expander("Why"):
                 if item.uncertainty:
                     st.caption(f"Unknown: {item.uncertainty}")
                 common.show_evidence(item.evidence)
@@ -130,7 +148,6 @@ for row in rows:
             "Prep this visit: 3 talking points",
             key=f"open-{row.hcp_id}",
             icon=":material/arrow_forward:",
-            help=row.source_note,
         ):
             st.session_state["hcp_id"] = row.hcp_id
             st.switch_page("views/brief.py")
@@ -138,22 +155,14 @@ for row in rows:
 st.write("")
 common.how_it_works(
     [
-        "**Who:** only doctors on your own call plan. Nobody else's doctors are loaded.",
-        "**Safety is not a to-do.** Unforwarded potential safety information (or a drug-safety "
-        "request) shows as a red banner above the to-dos, never as a task to check off.",
-        "**Order:** doctors with a safety banner first, then requests from the office (or your own "
-        "promises) with no documented completion, then items waiting on another team "
-        "(e.g. Medical Information). Within each, the oldest first.",
-        "**Not a ranking of doctor value.** Prescription data is never used to order this list.",
-        "**Where items come from:** the saved visit-prep brief for each doctor (its quotes are "
-        "re-checked word for word against your notes). Where there is no saved brief, or records "
-        "arrived after it, these rules are used: " + "; ".join(common.esc(r) for r in fu.RULES),
-        "A drug-safety flag already forwarded to drug safety (per your follow-up log) is not a "
-        "to-do here; drug safety owns it. It still shows on the visit-prep brief.",
-        "**Marks (Done / Handed off / Waiting)** are saved in the CRM. Done and Handed off are "
-        "logged as your follow-up record, exactly as you report it (not reviewed: it is your "
-        "own record, not an AI reading). It closes the item and feeds your manager's "
-        "follow-through time by territory. Waiting only marks the item.",
-        "Missing history stays unknown: an item with no record of completion stays open.",
+        "**Your doctors only.** This list covers the doctors on your call plan.",
+        "**Red banner = potential safety information** that hasn't been forwarded yet. Report it "
+        "through your company's drug-safety process within 1 business day, then tap **I "
+        "forwarded it to drug safety**. Drug safety owns it from then on and the banner goes away.",
+        "**Then your to-dos:** things the office asked for or you promised, then items waiting "
+        "on another team (like Medical Information). Oldest first.",
+        "**Mark each to-do** Done, Handed off or Waiting. Done and Handed off are saved to your "
+        "call history. An item stays open until you say it's done.",
+        "Tap **Why** to see the exact words in your notes that an item comes from.",
     ]
 )

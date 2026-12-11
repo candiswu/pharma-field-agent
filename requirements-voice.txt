@@ -1,0 +1,5 @@
+# Optional: the Rep Assistant's record button (speech to text on this computer).
+# Not part of requirements.txt, so the cloud deploy stays small; without it the app shows
+# "Voice notes aren't set up on this computer yet" and the rep types instead.
+# Install: pip install -r requirements-voice.txt  (first use downloads the ~150 MB "base.en" model)
+faster-whisper==1.2.1

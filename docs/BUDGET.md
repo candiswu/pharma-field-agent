@@ -26,10 +26,10 @@ and is not counted here; `mock` is free.
 
 ## Live demo phase (SPEC v1.15)
 
-`live_demo`: **$1.00**, set by Candis on 2026-12-04 inside the existing $5 allocation (the total is unchanged).
+`live_demo`: **$50.00**, raised by Candis on 2026-12-11 (was $1.00, set 2026-12-04 inside the $5 allocation). The allocation rose by the same amount, from $5 to **$55**, so data generation keeps its own limits.
 Used only by the Rep Assistant's "Write a note" (`src/pfna/live.py`): per note one Opus call (next steps,
 `recommendation`), one Haiku call (`safety_screen`) and one Sonnet call (`insight_tags`), plus at most one repair
-each. Measured about $0.05 per note, so the phase covers roughly 15–20 demo notes. Reservations are released as
+each. Measured about $0.04–0.08 per note, so the phase covers several hundred demo notes. Reservations are released as
 each call settles. The allocation is a **lifetime** cap for this app, not a monthly or daily one; the Console's
 organization spend limit (below) is the monthly one.
 

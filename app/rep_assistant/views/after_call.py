@@ -19,14 +19,14 @@ import common
 import pfna_ui as ui
 import streamlit as st
 
-from pfna import crm, live
+from pfna import crm, live, voice
 from pfna import followups as fu
 from pfna.schemas import PostInteractionResult, RunRecord
 
 user = common.current_user()
 now = common.decision_at()
 
-ui.header("Log a call", "Add a call record, confirm it, and get your next steps.")
+ui.header("Log a call", "Record or type your note after a visit, confirm it, get your next steps.")
 
 SPEAKERS = {
     "physician": "The doctor",
@@ -201,13 +201,12 @@ def show_live(note_id: str) -> None:
     rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None
     if rec is None or rec.result is None:
         st.warning(
-            "**Incomplete**: the AI result failed or did not pass its checks, so no next steps are "
-            "shown. That does not mean no action or no safety concern; read your note again."
+            "**The assistant couldn't finish this note**, so no next steps are shown. That doesn't "
+            "mean there's nothing to do or no safety concern: read your note again, or try later."
         )
         common.safety_unavailable("this note")
         if r.get("errors"):
-            with st.expander("What failed"):
-                st.code(r["errors"][:2000])
+            st.caption("If this keeps happening, tell your sales operations team.")
         return
     screen = r["screen_json"] or {}
     if screen.get("result") in ("potential_safety_information", "unclear_review_needed") and (
@@ -219,10 +218,71 @@ def show_live(note_id: str) -> None:
             icon=":material/health_and_safety:",
         )
     render_result(rec.result, ds, f"live-{note_id}", note_id)
-    st.caption(
-        f"Processed in {r['latency_s']:.0f} s · {r['backend']} · about ${r['cost_usd']:.3f} "
-        "for this note"
-    )
+    st.caption(f"Ready in {r['latency_s']:.0f} seconds.")
+
+
+# The recorder's mic button, made a big red record button. Streamlit names the box
+# `.st-key-voice` (from its key) and the button by its test id; when recording, the button's label
+# changes to "Stop recording" and it pulses.
+_VOICE_CSS = """
+<style>
+.st-key-voice [data-testid="stAudioInput"] > div { min-height: 5.2rem; align-items: center; }
+.st-key-voice [data-testid="stAudioInputActionButton"] {
+  width: 4rem; height: 4rem; min-width: 4rem; border-radius: 50%;
+  background: #C62828; color: #FFFFFF; box-shadow: 0 2px 6px rgba(198, 40, 40, 0.35);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.st-key-voice [data-testid="stAudioInputActionButton"]:hover { background: #A61F1F; color: #FFFFFF; }
+.st-key-voice [data-testid="stAudioInputActionButton"]:active { transform: scale(0.95); }
+.st-key-voice [data-testid="stAudioInputActionButton"] svg { width: 1.9rem; height: 1.9rem; }
+.st-key-voice [data-testid="stAudioInputActionButton"][aria-label*="Stop"] {
+  animation: pf-rec 1.4s ease-in-out infinite;
+}
+@keyframes pf-rec {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.45); }
+  50% { box-shadow: 0 0 0 12px rgba(198, 40, 40, 0); }
+}
+</style>
+"""
+
+
+def voice_recorder(hcp: dict) -> None:
+    """Big red record button (mentor, Dec 4). Speech becomes text in the note box below, on this
+    computer; the rep checks it before saving. The recording itself is never stored."""
+    with st.container(key="voice", border=True):
+        st.markdown("**Record your note**")
+        if not voice.available():
+            st.caption("Voice notes aren't set up on this computer yet. Type your note below.")
+            return
+        st.caption(
+            "Tap the red button and talk through the visit. Tap again to stop. Your words appear "
+            "in the note box below for you to check. The recording stays on this device and is "
+            "not saved."
+        )
+        st.markdown(_VOICE_CSS, unsafe_allow_html=True)
+        n = st.session_state.setdefault("rec_n", 0)
+        audio = st.audio_input("Record", key=f"rec-{n}", label_visibility="collapsed")
+        if audio is None:
+            return
+        try:
+            with st.spinner("Turning your words into text…"):
+                said = voice.transcribe(
+                    audio.getvalue(), names=[hcp.get("hcp_name", ""), hcp.get("site_name", "")]
+                )
+        except Exception:  # the rep can always type instead
+            st.error("Couldn't turn that recording into text. Try again, or type your note below.")
+            return
+        st.session_state["rec_n"] = n + 1  # a fresh recorder for the next take
+        if not said:
+            st.session_state["rec_msg"] = ("warn", "No words heard. Try again closer to the mic.")
+        else:
+            before = st.session_state.get("note_text", "").strip()
+            st.session_state["note_text"] = f"{before} {said}".strip()
+            st.session_state["rec_msg"] = (
+                "ok",
+                "Added to your note. Check it, then add the record.",
+            )
+        st.rerun()
 
 
 if mode == NEW:
@@ -231,6 +291,12 @@ if mode == NEW:
         st.stop()
     ds, plan, _ = common.data()
     fu.assert_on_plan(user["rep_id"], hcp_id, plan)  # defense in depth
+    voice_recorder(ds.hcps[hcp_id])
+    kind, msg = st.session_state.pop("rec_msg", (None, None))
+    if kind == "ok":
+        st.success(msg, icon=":material/mic:")
+    elif kind == "warn":
+        st.warning(msg, icon=":material/mic_off:")
     with st.form("new-note", clear_on_submit=True, border=True):
         c1, c2 = st.columns(2)
         speaker = c1.selectbox(
@@ -241,8 +307,10 @@ if mode == NEW:
         channel = c2.selectbox("How?", list(CHANNELS), format_func=CHANNELS.get)
         text = st.text_area(
             "Your note",
+            key="note_text",
             height=160,
-            placeholder="What was discussed, any requests, what you promised. No patient names.",
+            placeholder="Record above or type: what was discussed, any requests, what you "
+            "promised. No patient names.",
         )
         go = st.form_submit_button(
             "Add record", type="primary", icon=":material/add_circle:", width="stretch"
@@ -280,23 +348,16 @@ if mode == NEW:
         show_live(picked)
     common.how_it_works(
         [
-            "**Saved first:** your note goes into the CRM exactly as written. Then the AI runs: "
-            "an independent safety check, your next steps with a separate safety result, and "
-            "proposed tags (who said it, the topic, any access problem).",
-            "**You validate the call:** check how the AI read it, then **Confirm and submit** (or "
-            "say what is wrong). Your next steps appear after you confirm.",
-            "**Private to you:** your next steps and your thumbs up/down are yours. Your manager "
-            "never sees them; AI operations sees only totals across all reps.",
-            "**Safety does not wait:** any flag is visible to drug safety at once. You still follow "
-            "your company's process.",
-            "**Checked before it counts:** a confirmed record whose reading is certain counts in "
-            "brand and field reports at once; anything uncertain, any safety flag, anything you "
-            "flag, and 1 in 10 at random go to a Field data reviewer first (they see the "
-            "territory, not your name).",
-            "Each statement keeps its speaker. Every quote is re-checked word for word; a result "
-            "that fails is marked incomplete, never 'no action'.",
-            "The note is dated on the demo day at the current clock time; Today shows it once it is before the 8:00 demo clock (else from the next demo day).",
-            "Runs on the Claude API with a hard $1.00 demo limit (config/budget.yaml).",
+            "**Record or type your note** right after the visit. Check the text, then tap **Add "
+            "record**. No patient names.",
+            "**In about 15 seconds** the assistant checks for safety information, suggests your "
+            "next steps, and notes what was discussed and by whom.",
+            "**You confirm the record.** Check how it was read, then **Confirm and submit**, or "
+            "tell us what's wrong. Your next steps appear once you confirm.",
+            "**Safety never waits:** a flagged note reaches drug safety right away. Still follow "
+            "your company's drug-safety process.",
+            "**Private to you:** your next steps and ratings. Your manager only sees totals across "
+            "all reps.",
         ]
     )
     st.stop()
@@ -317,7 +378,7 @@ if not results:
 def _label(c: fu.CheckedRun) -> str:
     trig = ds.records_by_id.get(c.run.trigger_note_id or "")
     if trig is None:
-        return f"Saved result {c.run.run_id}"
+        return "Earlier call"
     who = trig.speaker_role.value.replace("_", " ")
     site = ", site-level" if trig.hcp_id is None else ""
     return f"{common.fmt_day(trig.occurred_at)} · talked with the {who}{site}"
@@ -328,7 +389,7 @@ run_id = st.selectbox(
     "Call",
     list(by_id),
     format_func=lambda r: _label(by_id[r]),
-    help="Pilot history: one of your saved notes and the result saved for it.",
+    help="Your earlier notes for this doctor and what the assistant suggested.",
 )
 c = by_id[run_id]
 trig = ds.records_by_id.get(c.run.trigger_note_id or "")
@@ -338,19 +399,17 @@ st.text_area(
     value=trig.text if trig is not None else "",
     height=150,
     disabled=True,
-    help="Demo: the saved note is shown read-only, and its saved result appears below.",
 )
 done = st.session_state.setdefault("logged_calls", set())
-if st.button("Get next steps", type="primary", icon=":material/bolt:", width="stretch"):
+if st.button("Show next steps", type="primary", icon=":material/bolt:", width="stretch"):
     done.add(run_id)
 if run_id not in done:
-    st.caption("Demo: shows the saved result for this note. No live AI call.")
     st.stop()
 
 if not c.ok:
     st.warning(
-        "**Incomplete**: this result failed validation, so it is not shown. It does not mean no "
-        "action or no safety concern; read the note yourself."
+        "**This result didn't pass its checks**, so it isn't shown. That doesn't mean there's "
+        "nothing to do or no safety concern: read the note yourself."
     )
     common.safety_unavailable("this note")
     st.stop()

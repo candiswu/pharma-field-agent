@@ -317,7 +317,7 @@ def test_rep_role_is_refused(monkeypatch):
     monkeypatch.setattr(cc_common, "_users", lambda: users)
     assert cc_common.check_login("r", "x") is None
     assert cc_common.check_login("b", "wrong") is None
-    assert cc_common.check_login("b", "y") == "brand"
+    assert cc_common.check_login("b", "y") == "leadership"  # old brand accounts act as Leadership
 
 
 NO_RUN = pytest.mark.skipif(
@@ -374,7 +374,9 @@ def test_login_flow_reads_namespaced_secrets(user, pw, ok):
     at.text_input[0].input(user)
     at.text_input[1].input(pw)
     at.button[0].click().run()
-    assert (at.session_state["cc_role"] == "brand") if ok else ("cc_role" not in at.session_state)
+    assert (
+        (at.session_state["cc_role"] == "leadership") if ok else ("cc_role" not in at.session_state)
+    )
 
 
 # ---------- cc-polish: insights regions = the data spine's alignment ----------

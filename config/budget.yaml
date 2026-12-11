@@ -8,8 +8,10 @@
 # Code itself can draw on the same organization's credit pool without appearing here; use a dedicated
 # workspace with its own spend limit in the Console as the second layer.
 
-allocation_usd: 5.00          # total USD this project may spend through this app (all phases).
+allocation_usd: 55.00         # total USD this project may spend through this app (all phases).
                               # Set 2026-11-22 by Candis: "make sure the run is under 5 dollars".
+                              # Raised 2026-12-11 by Candis to $55: the old $5 plus $50 for live demos
+                              # ("u can raise the limit to 50 dollars for the demos").
                               # This is a ceiling, not the account balance; if the real remaining
                               # credit is lower, the provider stops first.
 
@@ -22,10 +24,11 @@ phases:                       # limit per phase; reserved phases are protected f
     limit_usd: null           # off: only the data-generation agent runs for now
     protected_reserve_usd: null
   live_demo:
-    limit_usd: 1.00           # Set 2026-12-04 by Candis: "$1.00 for live demo limit inside the existing $5".
-                              # Rep Assistant "Write a note": one live note = recommendation (Opus) +
-                              # safety classifier (Haiku) + insight tags (Sonnet), about $0.04 measured
-                              # per note on the subscription runs; the total $5 allocation is unchanged.
+    limit_usd: 50.00          # Raised 2026-12-11 by Candis from $1.00 ("raise the limit to 50 dollars
+                              # for the demos"); the allocation grew by the same amount.
+                              # Rep Assistant "Log a call": one live note = recommendation (Opus) +
+                              # safety classifier (Haiku) + insight tags (Sonnet), about $0.04-0.08
+                              # per note measured, so roughly 600+ demo notes.
 
 run_limit_usd: 5.00           # cap for any single run (a run is one command invocation)
 

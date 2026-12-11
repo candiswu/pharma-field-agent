@@ -424,6 +424,10 @@ URGENCY_LABEL = {
     Urgency.awaiting_other_team: "Waiting on another team",
 }
 
+# How a banner starts when the brief's safety check flagged a note the rep must still forward.
+# Other safety banners are requests FROM drug safety: they need a reply, not a forward.
+SAFETY_FLAG_LABELS = ("Potential safety information", "Unclear: safety review needed")
+
 
 @dataclass
 class EvidenceView:
@@ -540,9 +544,9 @@ def items_from_brief(
         dates = [e.record_date for e in ev if e.record_date]
         opened = min(dates) if dates else checked.run.decision_at
         label = (
-            "Potential safety information"
+            SAFETY_FLAG_LABELS[0]
             if s.result == SafetyResult.potential_safety_information
-            else "Unclear: safety review needed"
+            else SAFETY_FLAG_LABELS[1]
         )
         items.append(
             OpenItem(
@@ -574,6 +578,76 @@ def already_forwarded(record_ids: list[str], dataset: Dataset, decision_at: date
         if e.available_at <= decision_at and _FORWARDED.search(e.description)
     }
     return all(n in fwd for n in notes)
+
+
+def after_call_safety_items(
+    hcp_id: str, decision_at: datetime, dataset: Dataset, runs: list[SavedRun]
+) -> list[OpenItem]:
+    """Safety flags from the check that runs on every note as soon as it is saved.
+
+    The rep should see a flag the morning after the note, not only once a visit-prep brief is
+    prepared weeks later (mentor, Dec 4: "a safety thing that came yesterday"). Same rule as the
+    brief: only re-checked results visible by the decision time, and nothing already forwarded.
+    """
+    items = []
+    for c in recent_after_call_results(hcp_id, decision_at, runs, dataset, limit=10_000):
+        if not c.ok or not isinstance(c.result, PostInteractionResult):
+            continue
+        s = c.result.safety
+        note = dataset.records_by_id.get(c.run.trigger_note_id or "")
+        if s.result == SafetyResult.none_detected or not isinstance(note, Note):
+            continue
+        cited = [e.record_id for e in s.evidence] or [note.note_id]
+        if already_forwarded(cited, dataset, decision_at):
+            continue
+        ev = [evidence_view(e.record_id, e.excerpt, dataset) for e in s.evidence]
+        label = (
+            SAFETY_FLAG_LABELS[0]
+            if s.result == SafetyResult.potential_safety_information
+            else SAFETY_FLAG_LABELS[1]
+        )
+        items.append(
+            OpenItem(
+                hcp_id=hcp_id,
+                urgency=Urgency.safety,
+                reason=f"{label}. {_cap(s.proposed_pathway)}".strip(),
+                opened_at=note.occurred_at,
+                age_days=_age(note.occurred_at, decision_at),
+                evidence=ev or [evidence_view(note.note_id, "", dataset)],
+                source="after_call",
+            )
+        )
+    return items
+
+
+def _merge_safety(items: list[OpenItem], extra: list[OpenItem]) -> list[OpenItem]:
+    """Add after-call flags whose notes no existing safety item already cites (one banner per note)."""
+    cited = {e.record_id for i in items if i.urgency == Urgency.safety for e in i.evidence}
+    return items + [i for i in extra if not {e.record_id for e in i.evidence} & cited]
+
+
+def safety_due(opened: datetime) -> date:
+    """Forward within 1 business day: the next weekday after the note (a weekend moves to Monday)."""
+    d = date.fromordinal(opened.date().toordinal() + 1)
+    while d.weekday() >= 5:
+        d = date.fromordinal(d.toordinal() + 1)
+    return d
+
+
+def safety_status(item: OpenItem, decision_at: datetime) -> str:
+    """Plain words for how late a safety flag is: 'due today', 'overdue by 4 days'."""
+    late = (decision_at.date() - safety_due(item.opened_at)).days
+    if late < 0:
+        return "due tomorrow" if late == -1 else f"due {safety_due(item.opened_at):%b %d}"
+    if late == 0:
+        return "due today"
+    return f"overdue by {late} day{'s' if late != 1 else ''}"
+
+
+def needs_forwarding(item: OpenItem) -> bool:
+    """True for a safety flag the rep must still forward (it gets the one-click 'I forwarded it'
+    button). A request from drug safety is also a safety banner, but it needs a reply."""
+    return item.urgency == Urgency.safety and item.reason.startswith(SAFETY_FLAG_LABELS)
 
 
 # --- transparent rule-based check (fallback; every rule is listed in the UI) ---
@@ -709,11 +783,12 @@ def followups_for_hcp(
     row = dataset.hcps[hcp_id]
     sel = _selection(dataset, hcp_id, decision_at)
     checked = latest_brief(hcp_id, decision_at, runs, dataset)
+    flags = after_call_safety_items(hcp_id, decision_at, dataset, runs)
     if checked and checked.ok:
         items = items_from_brief(checked, dataset, decision_at)
         bdate = checked.run.decision_at
         newer = rule_based_items(sel, hcp_id, dataset, only_after=bdate)
-        items += newer
+        items = _merge_safety(items + newer, flags)
         note = f"Saved pre-call brief of {bdate:%b %d, %Y} (evidence re-checked)"
         n_newer = sum(1 for r in [*sel.prior_notes, *sel.events] if r.available_at > bdate)
         if n_newer:
@@ -727,9 +802,8 @@ def followups_for_hcp(
     note = "Rule-based check of notes and follow-up log (no saved brief for this date)"
     if checked and not checked.ok:
         note = "Rule-based check (the saved brief failed re-validation and is not shown)"
-    return HcpFollowups(
-        hcp_id, row["hcp_name"], row["site_name"], rule_based_items(sel, hcp_id, dataset), note
-    )
+    items = _merge_safety(rule_based_items(sel, hcp_id, dataset), flags)
+    return HcpFollowups(hcp_id, row["hcp_name"], row["site_name"], items, note)
 
 
 def order_followups(rows: list[HcpFollowups]) -> list[HcpFollowups]:

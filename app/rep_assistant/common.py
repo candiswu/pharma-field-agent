@@ -22,7 +22,9 @@ FOOTER = (
     "Student prototype. Fictional HCPs, practices and data. "
     "Not affiliated with or endorsed by Novartis."
 )
-DEMO_DEFAULT_DAY = date(2026, 5, 15)
+# Demo day (Candis, Dec 11): Monday Apr 13. Rep 1's one safety flag (Dr. Kowalski, Apr 8 note)
+# is then 4 days past its 1-business-day target, and the to-do list is full.
+DEMO_DEFAULT_DAY = date(2026, 4, 13)
 DEMO_MIN_DAY, DEMO_MAX_DAY = date(2026, 1, 1), date(2026, 6, 30)
 DAY_START = time(8, 0)  # the rep plans the day at 8:00; records logged later that day are not seen
 
@@ -45,7 +47,7 @@ HANDLER_LABEL = {
     "medical_information": "Medical Information",
     "msl": "MSL (medical)",
     "access_reimbursement": "Access & reimbursement",
-    "clinical_educator": "Clinical educator (hypothetical pathway, A12)",
+    "clinical_educator": "Clinical educator",
 }
 STATUS_LABEL = {
     "assistance_recommended": "assistance recommended",
@@ -172,13 +174,13 @@ def sidebar() -> None:
         ui.brand_mark("Rep Assistant")
         st.markdown(f"**{esc(user['display_name'])}**  \nRep ID {user['rep_id']}")
         st.date_input(
-            "Today (demo clock)",
+            "Demo date",
             value=DEMO_DEFAULT_DAY,
             min_value=DEMO_MIN_DAY,
             max_value=DEMO_MAX_DAY,
             key="demo_day",
-            help="The fictional data runs Jan–Jun 2026. The app shows only what you could have "
-            "known by 8:00 that morning.",
+            help="Pick any day from January to June 2026. You see only what you'd have known "
+            "by 8:00 that morning.",
         )
         st.caption(f"Your {plan.source}.")
         if st.button("Sign out", icon=":material/logout:"):
@@ -195,6 +197,7 @@ def first_name() -> str:
 
 def esc(text: str | None) -> str:
     """Escape characters Streamlit markdown would interpret ($ → LaTeX, * _ → emphasis)."""
+    text = ui.clean(text)  # internal assumption codes never reach the rep's screen
     if not text:
         return ""
     for ch in ("\\", "$", "*", "_", "`", "#", "[", "]", "<", ">"):
@@ -347,7 +350,9 @@ def feedback(key: str, what: str) -> None:
         val = st.feedback("thumbs", key=f"fb-{key}")
     if val is not None:
         store[key] = {"what": what, "useful": bool(val)}
-        c2.caption("Thanks: noted for this demo session." if val else "Thanks: flagged for review.")
+        c2.caption(
+            "Thanks for the feedback." if val else "Thanks. This helps us improve the assistant."
+        )
     else:
         c2.caption(f"Was this {what} useful?")
 
