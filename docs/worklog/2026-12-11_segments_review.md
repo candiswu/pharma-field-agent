@@ -24,11 +24,17 @@ Light touch 29 (19% of volume). Open access issues 12 in total ($838,080, matche
 ## Findings
 | # | Finding | Status |
 |---|---|---|
-| 1 | Segments use year-to-date data: none on Jan 31; on Feb 28, 32 of 63 are "Too early"; 8–16 doctors change segment each month (Mar–Jun). Real segments are held for 6–12 months. Prescription data starts Jan 2026. | **Open**: extend Rx data into 2025 or hold segments from a fixed build date. Stated on the page for now. |
-| 2 | Light touch holds the most open access issues (4, $279,360) but was told "fewer in-person calls". | **Fixed**: the segment sets call time only; the card adds "Segments alone would miss this". |
+| 1 | Segments use year-to-date data: none on Jan 31; on Feb 28, 32 of 63 are "Too early"; 8–16 doctors change segment each month (Mar–Jun). Real segments are held for 6–12 months. Prescription data starts Jan 2026. | **Fixed**: built Dec 15 and Jun 15 and held in between (Jun 15 build = Jan–May data). Extending Rx data into 2025 would fill the Dec 15 build by itself (after the demo). |
+| 2 | Light touch holds the most open access issues (4, $279,360) but was told "fewer in-person calls". | **Fixed**: the segment sets call time only; the card adds "Prescription data alone would miss". |
 | 3 | Privacy minimum: 2 of 52 segment × topic cells and 5 of 16 segment × theme cells pass with 3 reps. "Grow: access barriers, 5 notes, 3 reps, 4 doctors" passes. | Needs more reps (`kira/scale-reps`). |
 | 4 | Defend (2 doctors) and Too early (1) showed shares, i.e. one or two doctors' own numbers. | **Fixed**: shares hidden under 3 doctors, with A18 complementary hiding. |
 | 5 | Potential = CDK4/6 class volume, mostly metastatic use; an adjuvant team would add claims-based eligible-patient estimates. | Stated as a limit on the page. |
-| 6 | Gray captions and inline sources on the main page (against the Dec 10 readability rule). | **Fixed**: tooltips and a "How this works" expander. |
+| 6 | Gray captions and inline sources on the main page (against the Dec 10 readability rule). | **Fixed**: tooltips and expanders. |
+| 7 | Separate page with its own colours (blue/orange/pink), duplicating Field leadership's adoption chart. | **Fixed**: moved into Brand insights ("Which doctors"); app colours (validated); duplicate chart removed. |
+| 8 | Brand insights tiles compared Q2 vs Q1 raw counts (Q2 has 72 notes vs 112), so themes looked like they fell. | **Fixed**: share of notes analysed; e.g. education requests 34% → 24% (−10 pts), not −21 notes. |
 
-Tests: 10 in `tests/test_segments.py` (2 new); full suite 429 passed.
+Cross-checks run: segment totals = district Rx tiles (63 prescribers, Jan–May, Kisqali 55% of new patients);
+open access issues across segments = 12 = the $838,080 headline; numbers sheet unchanged except new segment rows;
+`validate_data.py` 0 errors.
+
+Tests: `tests/test_segments.py` 12 tests; full suite 436 passed.

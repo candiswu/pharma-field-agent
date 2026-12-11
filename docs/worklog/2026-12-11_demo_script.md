@@ -57,10 +57,12 @@ The demo date defaults to **Monday Apr 13, 2026**. Don't change it.
 - **Brand insights**: top themes. Topics with too few notes, reps or doctors are held back for
   privacy.
 
-- **HCP segments**: the "Where to act" card. Grow is 15 doctors writing 44% of CDK4/6 prescriptions,
-  but Kisqali has only 45% of their new patients. Reps hear education needs and access barriers, so
-  send access support to the 2 open issues (~$140K of starts at risk) and plan education, not just
-  more calls. Counts only: no doctor is listed, and reps never see a segment.
+- **Brand insights → Which doctors** (segments moved here, Kira Dec 11): Grow is 15 doctors writing 44% of
+  CDK4/6 prescriptions, but Kisqali has only 45% of their new patients (all doctors: 55%). Reps hear education
+  needs and access barriers: send access support to the 2 open issues (~$140K at risk) and plan education.
+  Then the line prescription data alone would miss: Light touch doctors (19% of volume) hold 4 open access issues,
+  $279,360 at risk, the most of any segment. Segments are built Jun 15 from Jan–May data and held until the next
+  rebuild, like real target lists. Counts only: no doctor listed, reps never see a segment.
 
 ## 5. Drug safety (safety_demo, optional): the queue (30 s)
 

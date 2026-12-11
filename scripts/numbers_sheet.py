@@ -38,12 +38,13 @@ from cc_data import (  # noqa: E402
     revenue_at_risk,
     safety_worklist,
     screen_notes,
+    segment_summary,
     territory_of,
     value_protected,
 )
 from validate_data import validate  # noqa: E402
 
-from pfna.insights import latest_run  # noqa: E402
+from pfna.insights import Threshold, latest_run  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
 GATE = ROOT / "runs/eval_gate/baseline_v6.json"
@@ -103,6 +104,7 @@ def build() -> str:
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
     first = _passed(FIRST_HELDOUT / "SCORE.md")
 
+    seg = segment_summary(END, ins, Threshold())
     rows = [
         ("Data", "Doctors (approved_v4)", f"{len(hcp_names())}", "data/pilot/approved_v4/hcps.csv"),
         ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v4/notes.csv"),
@@ -130,6 +132,14 @@ def build() -> str:
         ("Dollars", "Access issues the office reports resolved", f"{n_res}", f"insights run {run_dir.name}"),
         ("Dollars", "Value protected (estimate, not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview"),
         ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
+        ("Segments", "Segment build in force on Jun 30", f"{seg['build']:%b %d, %Y} from {seg['months'][0]} to {seg['months'][-1]} Rx data", "A38; pfna.segments.BUILD_DATES"),
+        ("Segments", "Doctors per segment (with Rx data)", " · ".join(f"{r['segment']} {r['doctors']}" for r in seg["segments"]) + f" ({seg['no_data']} unknown)", "Brand insights, Which doctors"),
+        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients · open access issues · at risk",
+           ("hidden (under 3 doctors)" if r["volume_share"] is None else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%}")
+           + f" · {r['open_access_issues']} · ${r['starts_at_risk_usd']:,.0f}", "Brand insights, Which doctors")
+          for r in seg["segments"]],
+        ("Segments", "Kisqali share of new CDK4/6 patients, all doctors (Jan-May)", f"{sum(d['nbrx'] for d in seg['doctor_totals']) / sum(d['class_nbrx'] for d in seg['doctor_totals']):.0%}", "Brand insights (same as the New-patient share tile)"),
+        ("Segments", "Open access issues across segments (must equal the Dollars row)", f"{sum(r['open_access_issues'] for r in seg['segments'])}", "check"),
     ]  # fmt: skip
     lines = [
         "# Numbers sheet (quote these in slides and Q&A)",
