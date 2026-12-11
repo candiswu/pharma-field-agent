@@ -1,4 +1,4 @@
-"""Fictional practice locations for the maps (A40, Proposed; built by
+"""Fictional practice locations for the maps (A42, Proposed; built by
 scripts/build_site_geography.py). City-level points only: no street address, no real practice."""
 
 from __future__ import annotations

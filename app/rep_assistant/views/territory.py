@@ -2,7 +2,7 @@
 
 Own territory only (BUSINESS_CASE R1/R2): no other rep's numbers, no comparison, no ranking. Goal
 progress is context for the rep (incentive pay is set against this goal); it never orders the
-follow-up list. Dec 11 (Candis): a map of the rep's own doctors, for planning visits by area (A40:
+follow-up list. Dec 11 (Candis): a map of the rep's own doctors, for planning visits by area (A42:
 fictional practices at real Ohio city points).
 """
 

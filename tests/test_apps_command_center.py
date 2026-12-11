@@ -272,7 +272,7 @@ def test_safety_worklist_puts_open_items_first_then_closed():
     assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
     by_key = {i["key"]: i for i in w}
     assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
-    # A42: the rep's report doesn't close itself; it waits for drug safety's intake decision.
+    # A44: the rep's report doesn't close itself; it waits for drug safety's intake decision.
     assert by_key["H003-N03"]["rep_forward"] == "on_time"
     assert by_key["H003-N03"]["state"] in cc_data.OPEN_SAFETY_STATES
     assert by_key["H006-N01"]["state"] == "review"  # only the second check flagged it
@@ -297,7 +297,7 @@ def test_safety_worklist_deadline_is_next_business_day():
 
 def test_safety_demo_day_rep_is_late_but_drug_safety_took_it_in():
     """Candis, Dec 11: the rep's forward is a few days late on the demo day, but the report reached
-    drug safety within one business day through the assistant's flag (A39 seed)."""
+    drug safety within one business day through the assistant's flag (A41 seed)."""
     if cc_data.crm.live_notes():
         pytest.skip("a live note moves the demo clock")
     day = cc_data.safety_demo_as_of()
@@ -474,7 +474,7 @@ def test_queue_never_shows_a_date_after_today():
 
 
 def test_rep_report_shows_on_the_drug_safety_card_and_stays_open():
-    """A42 (Candis, Dec 11): the rep's report arrives in the queue with its number, time and what
+    """A44 (Candis, Dec 11): the rep's report arrives in the queue with its number, time and what
     the rep filled in, and stays open until drug safety takes it in."""
     from pfna import crm
 

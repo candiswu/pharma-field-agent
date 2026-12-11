@@ -1,10 +1,10 @@
 """Build data/pilot/demo/safety_intake_seed.csv: drug safety's intake decisions on the pilot's
-safety queue, made by one stated rule (A39, Proposed Dec 11; synthetic, not observed data):
+safety queue, made by one stated rule (A41, Proposed Dec 11; synthetic, not observed data):
 
     Drug safety takes in every open queue item at 10:00 on the next business day after it appeared
     in the queue: when the assistant flagged the note, or when the note was saved (second-check
     items). That includes reports the rep forwarded: a rep's report arrives for intake and stays
-    open until drug safety decides (A42, Dec 11).
+    open until drug safety decides (A44, Dec 11).
 
 The rep's own forwarding record is not touched: a report the rep never forwarded still counts as
 "never forwarded" for the rep, even after drug safety took it in from the flag.
@@ -29,7 +29,7 @@ import cc_data as d  # noqa: E402
 from pfna.crm import TRIAGE_SEED  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
-BY = "Drug safety intake (synthetic seed, A39)"
+BY = "Drug safety intake (synthetic seed, A41)"
 REASON = "Seeded by rule: taken in the next business morning after it appeared in the queue."
 
 

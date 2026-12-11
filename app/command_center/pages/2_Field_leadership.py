@@ -342,7 +342,7 @@ with st.expander("Goal vs actual by month"):
         )
         st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
-# ---- Where the open access issues are (A40, Candis Dec 11: fictional Ohio geography) ----
+# ---- Where the open access issues are (A42, Candis Dec 11: fictional Ohio geography) ----
 locs = geo.site_locations()
 terr_name = {t.territory_id: t.territory_name for t in load_context().territories}
 if locs:

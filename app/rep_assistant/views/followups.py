@@ -3,7 +3,7 @@
 Reorganized Dec 11 (Candis: "a lot more organized"; 19 to-dos is not how a rep's day looks):
 
 1. **Safety** first and apart (D2): a report the rep still has to forward, or a request from drug
-   safety. Once drug safety has a report (A39) it leaves this list; for a week the rep sees a short
+   safety. Once drug safety has a report (A41) it leaves this list; for a week the rep sees a short
    note that drug safety picked it up, so the miss is visible without nagging.
 2. **To do**: requests from the last 30 days, at most 5 on screen. A patient waiting on access
    first, then other office requests and the rep's promises, then answers due from another team;
@@ -14,7 +14,7 @@ Reorganized Dec 11 (Candis: "a lot more organized"; 19 to-dos is not how a rep's
 
 Oncology reps make about 3 calls a day (ZS via MM&M, undated; source register), so a short list
 beats a long one (IQVIA, 2025: too many suggestions get ignored). The 30-day window and the cap of 5
-are proposed (A41).
+are proposed (A43).
 """
 
 from __future__ import annotations
@@ -32,8 +32,8 @@ ds, plan, runs = common.data()
 user = common.current_user()
 now = common.decision_at()
 
-RECENT_DAYS = 30  # A41 (Proposed): older open items fold into "Older items to check"
-SHOW_FIRST = 5  # A41 (Proposed): at most this many to-dos on screen before "Show more"
+RECENT_DAYS = 30  # A43 (Proposed): older open items fold into "Older items to check"
+SHOW_FIRST = 5  # A43 (Proposed): at most this many to-dos on screen before "Show more"
 COACH_DAYS = 7  # how long the rep sees "drug safety picked up a report you didn't forward"
 
 rows = fu.todays_followups(user["rep_id"], now, ds, plan, runs)
@@ -152,7 +152,7 @@ for n, item in enumerate(safety):
         common.show_evidence(item.evidence, key=f"safety-{n}-{common.todo_key(item)}", show=2)
         if item.uncertainty:
             st.caption(f"Unknown: {common.esc(item.uncertainty)}")
-        # Candis, Dec 11 (A42): the rep sends the report from here, filled in from the note; drug
+        # Candis, Dec 11 (A44): the rep sends the report from here, filled in from the note; drug
         # safety's queue gets it with the send time. A request FROM drug safety for details gets
         # "Send more details". Keys include the position: items can repeat.
         cited = [e.record_id for e in item.evidence if crm.get_note(e.record_id) is not None]
