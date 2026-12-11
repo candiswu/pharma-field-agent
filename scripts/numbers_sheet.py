@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "app/command_center"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from cc_data import (  # noqa: E402
+    BRAND,
     DATA,
     INSIGHTS_RUNS,
     OPEN_STATUSES,
@@ -38,12 +39,14 @@ from cc_data import (  # noqa: E402
     revenue_at_risk,
     safety_worklist,
     screen_notes,
+    segment_summary,
     territory_of,
+    territory_rx,
     value_protected,
 )
 from validate_data import validate  # noqa: E402
 
-from pfna.insights import latest_run  # noqa: E402
+from pfna.insights import Threshold, latest_run  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
 GATE = ROOT / "runs/eval_gate/baseline_v6.json"
@@ -52,6 +55,27 @@ OUT = ROOT / "docs/NUMBERS.md"
 # (tag eval-freeze-20261210). After it, 4 answer keys were corrected (eval/answers/CHANGELOG.md,
 # 2026-12-10), so later held-out scores were measured on keys changed after seeing outputs.
 FIRST_HELDOUT = ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13"
+
+
+def _rx_tiles() -> list[tuple[str, str]]:
+    """The Brand insights Rx tiles: last two published months vs the first two, as of the pilot end."""
+    rx = territory_rx(BRAND, END)
+    f, la = rx[:2], rx[-2:]
+    tot = lambda rows, k: sum(r[k] for r in rows)  # noqa: E731
+    nb0, nb1 = tot(f, "nbrx") / tot(f, "class_nbrx"), tot(la, "nbrx") / tot(la, "class_nbrx")
+    tr0, tr1 = tot(f, "trx") / tot(f, "class_trx"), tot(la, "trx") / tot(la, "class_trx")
+    return [
+        (
+            "Kisqali TRx per month",
+            f"{tot(la, 'trx') / 2:,.0f} ({tot(la, 'trx') / tot(f, 'trx') - 1:+.0%})",
+        ),
+        (
+            "Kisqali NBRx per month",
+            f"{tot(la, 'nbrx') / 2:,.0f} ({tot(la, 'nbrx') / tot(f, 'nbrx') - 1:+.0%}; CDK4/6 class NBRx {tot(la, 'class_nbrx') / tot(f, 'class_nbrx') - 1:+.0%})",
+        ),
+        ("Kisqali NBRx share", f"{nb1:.0%} ({round((nb1 - nb0) * 100):+d} pts)"),
+        ("Kisqali TRx share", f"{tr1:.0%} ({round((tr1 - tr0) * 100):+d} pts)"),
+    ]
 
 
 def _caught(counts: dict, metrics: dict, split: str) -> int:
@@ -103,6 +127,7 @@ def build() -> str:
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
     first = _passed(FIRST_HELDOUT / "SCORE.md")
 
+    seg = segment_summary(END, ins, Threshold())
     rows = [
         ("Data", "Doctors (approved_v5)", f"{len(hcp_names())}", "data/pilot/approved_v5/hcps.csv"),
         ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v5/notes.csv"),
@@ -130,6 +155,16 @@ def build() -> str:
         ("Dollars", "Access issues the office reports resolved", f"{n_res}", f"insights run {run_dir.name}"),
         ("Dollars", "Value protected (estimate, not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview"),
         ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
+        ("Segments", "Segment build in force on Jun 30", f"{seg['build']:%b %d, %Y} from {seg['months'][0]} to {seg['months'][-1]} Rx data", "A38; pfna.segments.BUILD_DATES"),
+        ("Segments", "Doctors per segment (with Rx data)", " · ".join(f"{r['segment']} {r['doctors']}" for r in seg["segments"]) + f" ({seg['no_data']} unknown)", "Brand insights, Which doctors"),
+        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients · open or unknown access issues · est. at risk",
+           ("hidden (small segment)" if r["volume_share"] is None
+            else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%} · {r['open_access_issues']} · ${r['starts_at_risk_usd']:,.0f}"), "Brand insights, Which doctors")
+          for r in seg["segments"]],
+        ("Segments", "Kisqali share of new CDK4/6 patients, all doctors (Jan-May)", f"{sum(d['nbrx'] for d in seg['doctor_totals']) / sum(d['class_nbrx'] for d in seg['doctor_totals']):.0%}", "Brand insights, NBRx share tile (year to date, in its help)"),
+        *[("Brand", f"{lbl}, Apr–May vs Jan–Feb", val, "Brand insights, Rx tiles (same code)")
+          for lbl, val in _rx_tiles()],
+        ("Segments", "Open access issues across segments (must equal the Dollars row)", f"{seg['open_issues_total']}", "check"),
     ]  # fmt: skip
     lines = [
         "# Numbers sheet (quote these in slides and Q&A)",

@@ -175,8 +175,10 @@ def kpi(
         col.metric(label, value, change_text, delta_color="off", delta_arrow="off",
                    delta_description=since or None, help=help, chart_data=trend, chart_type="bar")  # fmt: skip
         return
-    if change == 0:
-        change_text = "no change"
+    if change == 0:  # flat: gray, no arrow (an up-arrow in green would read as good news)
+        col.metric(label, value, "no change", delta_color="off", delta_arrow="off",
+                   delta_description=since or None, help=help, chart_data=trend, chart_type="area")  # fmt: skip
+        return
     col.metric(label, value, change_text, delta_color="normal" if better == "up" else "inverse",
                delta_description=since or None, help=help,
                chart_data=trend, chart_type="area")  # fmt: skip
