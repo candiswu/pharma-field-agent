@@ -17,6 +17,8 @@ patients. A segment sets call time only: an open access issue gets the access te
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from .insights import A14_MIN_HCPS
 
 # ---------- adoption: Kisqali's share of the doctor's new CDK4/6 patients (A37, Kira) ----------
@@ -91,6 +93,34 @@ SEGMENTS = (GROW, DEFEND, DEVELOP, MAINTAIN, LIGHT, EARLY)
 # Below this many doctors a segment's rates (share of volume, Kisqali share) would be one or two
 # doctors' own numbers, so they are hidden; same floor as the A14 doctor minimum.
 MIN_SEGMENT_DOCTORS = A14_MIN_HCPS
+
+# ---------- rebuild schedule: segments are built on fixed dates and held in between ----------
+# Real target lists and segments are rebuilt once or twice a year (S090, S098; definitions reviewed at
+# least semi-annually, S095) and held so call plans stay stable. Ours: twice a year, on the day a plan
+# is published, about 2 weeks before the half-year starts (same timing as the call plans, territory
+# rules A#T4). Each build uses the prescription data published by that day, last 12 months only.
+# The pilot's prescription data starts January 2026, so the Dec 15, 2025 build has no data: it shows
+# as unknown, never as zero, and fills in by itself if earlier data is ever added (A38).
+BUILD_DATES = (datetime(2025, 12, 15, 9, 0), datetime(2026, 6, 15, 9, 0))
+WINDOW_MONTHS = 12
+
+
+def latest_build(as_of: datetime) -> datetime | None:
+    """The newest segment build published by ``as_of`` (None before the first one)."""
+    done = [b for b in BUILD_DATES if b <= as_of]
+    return max(done) if done else None
+
+
+def next_build(as_of: datetime) -> datetime | None:
+    later = [b for b in BUILD_DATES if b > as_of]
+    return min(later) if later else None
+
+
+def window_start(build: datetime) -> str:
+    """First month (YYYY-MM) in a build's 12-month window."""
+    m = build.year * 12 + build.month - 1 - WINDOW_MONTHS
+    return f"{m // 12:04d}-{m % 12 + 1:02d}"
+
 
 # What each segment is and the support it usually gets. Generic industry practice for targeting
 # (S090, S091, S096), not company policy (A38): the brand team sets the real playbook.
