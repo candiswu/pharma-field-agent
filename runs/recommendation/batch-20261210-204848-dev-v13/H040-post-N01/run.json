@@ -1,0 +1,99 @@
+{
+  "run_id": "H040-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "decision_at": "2026-01-14T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep presented NATALEE results with the approved visual aid, focused on the high-risk stage II and III adjuvant indication population.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N01",
+            "excerpt": "Went through the NATALEE results with the approved visual aid"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Castellano said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked the rep to meet her oncology pharmacist, who handles refills and dose changes.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H040-N01",
+            "excerpt": "asked me to meet her oncology pharmacist, who handles refills and dose changes"
+          },
+          {
+            "record_id": "H040-N01",
+            "excerpt": "the practice fills oral cancer prescriptions through its own in-house pharmacy"
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would stop by the pharmacy on the next visit; the note does not show that this meeting has happened.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N01",
+            "excerpt": "Told her I'd stop by the pharmacy on my next visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": "oncology pharmacist at Ashford Oncology in-house pharmacy",
+        "handled_by": "rep",
+        "timing": "next visit",
+        "rationale": "Dr. Castellano asked the rep to meet her oncology pharmacist, and the rep committed to stopping by the pharmacy on the next visit. This is an introduction the rep can arrange directly.",
+        "evidence": [
+          {
+            "record_id": "H040-N01",
+            "excerpt": "asked me to meet her oncology pharmacist"
+          },
+          {
+            "record_id": "H040-N01",
+            "excerpt": "Told her I'd stop by the pharmacy on my next visit."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep presented NATALEE results with the approved visual aid, focused on the high-risk stage II and III adjuvant indication population.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N01\",\"excerpt\":\"Went through the NATALEE results with the approved visual aid\"}]},{\"summary\":\"Dr. Castellano said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked the rep to meet her oncology pharmacist, who handles refills and dose changes.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H040-N01\",\"excerpt\":\"asked me to meet her oncology pharmacist, who handles refills and dose changes\"},{\"record_id\":\"H040-N01\",\"excerpt\":\"the practice fills oral cancer prescriptions through its own in-house pharmacy\"}]},{\"summary\":\"The rep said they would stop by the pharmacy on the next visit; the note does not show that this meeting has happened.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N01\",\"excerpt\":\"Told her I'd stop by the pharmacy on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":\"oncology pharmacist at Ashford Oncology in-house pharmacy\",\"handled_by\":\"rep\",\"timing\":\"next visit\",\"rationale\":\"Dr. Castellano asked the rep to meet her oncology pharmacist, and the rep committed to stopping by the pharmacy on the next visit. This is an introduction the rep can arrange directly.\",\"evidence\":[{\"record_id\":\"H040-N01\",\"excerpt\":\"asked me to meet her oncology pharmacist\"},{\"record_id\":\"H040-N01\",\"excerpt\":\"Told her I'd stop by the pharmacy on my next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4851,
+    "output_tokens": 893,
+    "reported_cost_usd": 0.037264700000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.831,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.825
+}

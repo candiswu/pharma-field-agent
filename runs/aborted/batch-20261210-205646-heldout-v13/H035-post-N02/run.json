@@ -1,0 +1,138 @@
+{
+  "run_id": "H035-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "decision_at": "2026-02-19T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "One of Dr. Donovan's nurses called the rep about scheduling; the note does not say what is being scheduled.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "Call from one of Dr. Donovan's nurses about scheduling."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse said secondhand that she had heard a patient's coverage was denied; the note does not confirm the denial or say which patient.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "the nurse mentioned she had heard the patient's coverage was denied"
+          }
+        ]
+      },
+      {
+        "summary": "Access help for a patient's coverage is already underway: the rep submitted an introduction to the access contact after Dr. Donovan asked who could help.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage."
+          },
+          {
+            "record_id": "H035-N01",
+            "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "An access introduction was submitted on 2026-01-16, and the nurse now reports a secondhand, unconfirmed denial. Check the status of that existing request with the access contact before starting any new request.",
+        "evidence": [
+          {
+            "record_id": "H035-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Donovan's office"
+          },
+          {
+            "record_id": "H035-N02",
+            "excerpt": "she had heard the patient's coverage was denied"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The denial was reported as hearsay, and the note does not say whether it concerns the same patient as Dr. Donovan's earlier question. Confirm both points with the office, because the answer decides whether the existing access request covers it or a new one is needed.",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "she had heard the patient's coverage was denied"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The nurse called about scheduling. The rep should follow up on that call.",
+        "evidence": [
+          {
+            "record_id": "H035-N02",
+            "excerpt": "Call from one of Dr. Donovan's nurses about scheduling."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the reported denial is confirmed and whether it concerns the same patient as Dr. Donovan's 2026-01-15 coverage question",
+      "What the nurse's scheduling request was about"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"One of Dr. Donovan's nurses called the rep about scheduling; the note does not say what is being scheduled.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"Call from one of Dr. Donovan's nurses about scheduling.\"}]},{\"summary\":\"The nurse said secondhand that she had heard a patient's coverage was denied; the note does not confirm the denial or say which patient.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"the nurse mentioned she had heard the patient's coverage was denied\"}]},{\"summary\":\"Access help for a patient's coverage is already underway: the rep submitted an introduction to the access contact after Dr. Donovan asked who could help.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office regarding her question about a patient's coverage.\"},{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"An access introduction was submitted on 2026-01-16, and the nurse now reports a secondhand, unconfirmed denial. Check the status of that existing request with the access contact before starting any new request.\",\"evidence\":[{\"record_id\":\"H035-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Donovan's office\"},{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The denial was reported as hearsay, and the note does not say whether it concerns the same patient as Dr. Donovan's earlier question. Confirm both points with the office, because the answer decides whether the existing access request covers it or a new one is needed.\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"she had heard the patient's coverage was denied\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse called about scheduling. The rep should follow up on that call.\",\"evidence\":[{\"record_id\":\"H035-N02\",\"excerpt\":\"Call from one of Dr. Donovan's nurses about scheduling.\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the reported denial is confirmed and whether it concerns the same patient as Dr. Donovan's 2026-01-15 coverage question\",\"What the nurse's scheduling request was about\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N02",
+    "H035-N01",
+    "H035-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5008,
+    "output_tokens": 1620,
+    "reported_cost_usd": 0.0530396,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.111,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.106
+}

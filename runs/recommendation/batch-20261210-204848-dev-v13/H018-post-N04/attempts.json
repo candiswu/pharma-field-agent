@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Rep visited Dr. Whitaker, discussed his clinic schedule, and left the approved monitoring calendar for his navigator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N04\",\"excerpt\":\"Left the approved monitoring calendar for his navigator.\"}]},{\"summary\":\"The note records no requests from the office during this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N04\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note documents a completed material drop-off and states there were no requests; nothing new is actionable.\",\"evidence\":[{\"record_id\":\"H018-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5254,
+      "output_tokens": 352,
+      "reported_cost_usd": 0.0296851,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.304053500003647
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "run_id": "H020-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-03-17T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep had a general conversation with Dr. Lindqvist about his adjuvant patients, and neither he nor the rep raised the dosing guides, so his interest in them is unknown, not declined.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H020-N03",
+            "excerpt": "He didn't bring up the dosing guides and I didn't ask."
+          }
+        ]
+      },
+      {
+        "summary": "The only earlier dosing-guide request is a site-level comment from an unnamed person, and it did not say which doctor wanted them, so it is not confirmed as Dr. Lindqvist's request.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H020-N01",
+            "excerpt": "Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The current note mentions the dosing guides, but the earlier request is unattributed and names no doctor, so it is unclear whether anyone still wants them. Confirming with the office who asked and whether they still want the guides decides whether the rep should provide them.",
+        "evidence": [
+          {
+            "record_id": "H020-N03",
+            "excerpt": "He didn't bring up the dosing guides and I didn't ask."
+          },
+          {
+            "record_id": "H020-N01",
+            "excerpt": "it wasn't clear which doctor they meant"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Who at Maple Grove asked for the dosing guides, which doctor they meant, and whether the office still wants them."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep had a general conversation with Dr. Lindqvist about his adjuvant patients, and neither he nor the rep raised the dosing guides, so his interest in them is unknown, not declined.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N03\",\"excerpt\":\"He didn't bring up the dosing guides and I didn't ask.\"}]},{\"summary\":\"The only earlier dosing-guide request is a site-level comment from an unnamed person, and it did not say which doctor wanted them, so it is not confirmed as Dr. Lindqvist's request.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H020-N01\",\"excerpt\":\"Someone at the front mentioned the doctor would like some dosing guides for the office. Didn't get the person's name, and it wasn't clear which doctor they meant.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The current note mentions the dosing guides, but the earlier request is unattributed and names no doctor, so it is unclear whether anyone still wants them. Confirming with the office who asked and whether they still want the guides decides whether the rep should provide them.\",\"evidence\":[{\"record_id\":\"H020-N03\",\"excerpt\":\"He didn't bring up the dosing guides and I didn't ask.\"},{\"record_id\":\"H020-N01\",\"excerpt\":\"it wasn't clear which doctor they meant\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[\"Who at Maple Grove asked for the dosing guides, which doctor they meant, and whether the office still wants them.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N03",
+    "H020-N01",
+    "H020-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4932,
+    "output_tokens": 1027,
+    "reported_cost_usd": 0.0404468,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.491,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.487
+}

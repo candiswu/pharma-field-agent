@@ -1,0 +1,112 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "An unnamed care team member reported a patient having trouble with out-of-pocket cost and asked whether anything could help.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would look into the cost question; no request has been submitted yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      },
+      {
+        "summary": "The rep dropped off materials at the nurses' station during a busy visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Dropped off materials at the nurses' station, very busy."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "clarify_missing_information",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The person who asked is unnamed, and what kind of cost help is needed is not specified. The rep should find out who asked and what exactly is needed before handing off to another team.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "didn't catch her name"
+          }
+        ],
+        "assumptions": []
+      },
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The office asked about help with a patient's out-of-pocket cost. Once the contact and the need are confirmed, this affordability question goes to access and reimbursement, with no coverage promise.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "a patient having trouble with out-of-pocket cost and asked if anything could help"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Who on the care team asked about out-of-pocket cost help",
+      "What specific affordability help is needed"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"An unnamed care team member reported a patient having trouble with out-of-pocket cost and asked whether anything could help.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep said they would look into the cost question; no request has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]},{\"summary\":\"The rep dropped off materials at the nurses' station during a busy visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"}]}],\"proposed_actions\":[{\"action_type\":\"clarify_missing_information\",\"handled_by\":\"rep\",\"rationale\":\"The person who asked is unnamed, and what kind of cost help is needed is not specified. The rep should find out who asked and what exactly is needed before handing off to another team.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"didn't catch her name\"}],\"assumptions\":[]},{\"action_type\":\"request_access_support\",\"handled_by\":\"access_reimbursement\",\"rationale\":\"The office asked about help with a patient's out-of-pocket cost. Once the contact and the need are confirmed, this affordability question goes to access and reimbursement, with no coverage promise.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"a patient having trouble with out-of-pocket cost and asked if anything could help\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Who on the care team asked about out-of-pocket cost help\",\"What specific affordability help is needed\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5192,
+    "output_tokens": 702,
+    "reported_cost_usd": 0.034071699999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.523,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.517
+}

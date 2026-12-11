@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep called Dr. Ruiz's coordinator to check on the prior authorization assistance arranged earlier.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"Called Dr. Ruiz's coordinator to check in on the prior authorization.\"}]},{\"summary\":\"The coordinator reports that the access contact reached her and they have started on the prior authorization documentation together; the outcome of the prior authorization is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"The access contact reached her, and the two of them have started on the prior authorization documentation together.\"},{\"record_id\":\"H019-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ruiz's office\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support for this prior authorization is already underway, and the coordinator made no new request. The prior authorization's outcome is still unknown, so this does not mean the issue is resolved.\",\"evidence\":[{\"record_id\":\"H019-N02\",\"excerpt\":\"the two of them have started on the prior authorization documentation together\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5337,
+      "output_tokens": 626,
+      "reported_cost_usd": 0.0332244,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.664266707986826
+  }
+]

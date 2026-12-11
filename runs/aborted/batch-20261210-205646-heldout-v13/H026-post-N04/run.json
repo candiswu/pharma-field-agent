@@ -1,0 +1,84 @@
+{
+  "run_id": "H026-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H026",
+  "decision_at": "2026-05-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Harlow's nurses said they already use the dosing card, so no new resource request is documented.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H026-N04",
+            "excerpt": "His nurses said they already use the dosing card."
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded a brief visit with Dr. Harlow that raised no new questions or requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H026-N04",
+            "excerpt": "Quick hello with Dr. Harlow. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no new request, question or logistics issue, and the nurses already have the dosing card. This does not mean any earlier item is resolved.",
+        "evidence": [
+          {
+            "record_id": "H026-N04",
+            "excerpt": "Nothing new. His nurses said they already use the dosing card."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Harlow's nurses said they already use the dosing card, so no new resource request is documented.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"His nurses said they already use the dosing card.\"}]},{\"summary\":\"The rep recorded a brief visit with Dr. Harlow that raised no new questions or requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Quick hello with Dr. Harlow. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no new request, question or logistics issue, and the nurses already have the dosing card. This does not mean any earlier item is resolved.\",\"evidence\":[{\"record_id\":\"H026-N04\",\"excerpt\":\"Nothing new. His nurses said they already use the dosing card.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H026-N04",
+    "H026-N01",
+    "H026-N02",
+    "H026-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5073,
+    "output_tokens": 509,
+    "reported_cost_usd": 0.0313944,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.054,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.051
+}

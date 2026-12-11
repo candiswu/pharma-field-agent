@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferreira said a patient discussed earlier is doing better; the note does not say which patient, what the earlier issue was, or any related request.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"She mentioned that the patient we had talked about earlier is doing better.\"}]},{\"summary\":\"The rep made a short stop to see Dr. Ferreira at Northshore Oncology.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"Short stop at Northshore Oncology to see Dr. Ferreira.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records a general update with no request, question or logistics issue. Access help for the earlier cost question was already submitted (H031-E01), and this update gives no reason to add to it.\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"the patient we had talked about earlier is doing better\"},{\"record_id\":\"H031-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ferreira's office\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5062,
+      "output_tokens": 625,
+      "reported_cost_usd": 0.0335723,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 11.795661125011975
+  }
+]

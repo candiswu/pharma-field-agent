@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist reported that her adjuvant Kisqali patients are keeping up with their monitoring visits on schedule.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"the adjuvant patients she has started on Kisqali are keeping up with their monitoring visits on schedule\"}]},{\"summary\":\"Dr. Lindqvist asked for a few approved monitoring calendars to keep at the nurses' station for the team.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few approved monitoring calendars to keep at the nurses' station so the team has them on hand.\"}]},{\"summary\":\"The rep said they would bring the calendars on the next visit; the records do not show this has happened yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring some on my next visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"nurses' station at Willow Creek (requested by Dr. Lindqvist)\",\"handled_by\":\"rep\",\"timing\":\"next visit (as the rep told Dr. Lindqvist)\",\"rationale\":\"Dr. Lindqvist asked for approved monitoring calendars for her nursing team, and the rep said they would bring some. This is a direct request for approved material that the rep can fulfill.\",\"evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few approved monitoring calendars to keep at the nurses' station\"},{\"record_id\":\"H011-N01\",\"excerpt\":\"Told her I would bring some on my next visit.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4808,
+      "output_tokens": 885,
+      "reported_cost_usd": 0.0367322,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.314221457985695
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "run_id": "H018-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "decision_at": "2026-02-19T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitaker's navigator asked a practical workflow question about how other offices schedule the early ECG visits around the first cycles.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the navigator to the PI monitoring section, which partly addresses the question; whether she needs more is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "Pointed her to the monitoring section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The navigator's question is about the practical monitoring-visit workflow (ECG timing in early cycles), which fits label-consistent office-staff education from a clinical educator rather than other offices' practices shared by the rep. The rep can offer this beyond the PI reference already given, and the office decides whether to take it.",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "how other offices line up the early ECG visits with the first cycles"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitaker's navigator asked a practical workflow question about how other offices schedule the early ECG visits around the first cycles.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles.\"}]},{\"summary\":\"The rep pointed the navigator to the PI monitoring section, which partly addresses the question; whether she needs more is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"Pointed her to the monitoring section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The navigator's question is about the practical monitoring-visit workflow (ECG timing in early cycles), which fits label-consistent office-staff education from a clinical educator rather than other offices' practices shared by the rep. The rep can offer this beyond the PI reference already given, and the office decides whether to take it.\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"how other offices line up the early ECG visits with the first cycles\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N02",
+    "H018-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4965,
+    "output_tokens": 884,
+    "reported_cost_usd": 0.0379783,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.849,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.843
+}

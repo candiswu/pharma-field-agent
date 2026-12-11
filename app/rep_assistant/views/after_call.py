@@ -7,7 +7,7 @@ before the record moves on. Safety never waits for that click.
 Live (Proposed SPEC v1.15): the note is saved in the demo CRM and processed by the AI at once
 (`pfna.live`, on the Claude API by default). The rep's next steps are private to the rep and are not
 reviewed; the rep can rate each one. Safety flags go to drug safety at once. The note's tags wait for
-the Field data reviewer before anything reaches the Command Center.
+the Field data reviewer before anything reaches the Field Insights Hub.
 """
 
 from __future__ import annotations

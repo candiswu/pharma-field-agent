@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Stone's front desk confirmed a visit for mid-March, which fits the timing of the physician's earlier request to return once the new nurse practitioner has started.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"},{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]},{\"summary\":\"The rep called Dr. Stone's front desk to arrange the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Called Dr. Stone's front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The mid-March visit is already confirmed, so the note raises nothing new to act on. The rep can keep the planned visit in the normal course of the work.\",\"evidence\":[{\"record_id\":\"H033-N02\",\"excerpt\":\"Visit confirmed for mid-March.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5164,
+      "output_tokens": 714,
+      "reported_cost_usd": 0.033466600000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.522242958017159
+  }
+]

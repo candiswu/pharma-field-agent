@@ -1,0 +1,75 @@
+{
+  "run_id": "H037-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H037",
+  "decision_at": "2026-04-07T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep had a brief hello with Dr. Reyes and left the approved dosing card for her nurses; no request was made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H037-N03",
+            "excerpt": "Left the approved dosing card for her nurses; she didn't ask for anything."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics issue; earlier open items are for the pre-call brief.",
+        "evidence": [
+          {
+            "record_id": "H037-N03",
+            "excerpt": "she didn't ask for anything"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief hello with Dr. Reyes and left the approved dosing card for her nurses; no request was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H037-N03\",\"excerpt\":\"Left the approved dosing card for her nurses; she didn't ask for anything.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records no request, question or logistics issue; earlier open items are for the pre-call brief.\",\"evidence\":[{\"record_id\":\"H037-N03\",\"excerpt\":\"she didn't ask for anything\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H037-N03",
+    "H037-N01",
+    "H037-N02",
+    "H037-E01",
+    "H037-E02"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5440,
+    "output_tokens": 305,
+    "reported_cost_usd": 0.0281423,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.544,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.539
+}

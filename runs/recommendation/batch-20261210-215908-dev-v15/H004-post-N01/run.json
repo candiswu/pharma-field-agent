@@ -1,0 +1,111 @@
+{
+  "run_id": "H004-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H004",
+  "decision_at": "2026-01-27T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Physician was not present; the rep spoke with the coordinator instead.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "Dr. Ortiz out. Spoke with the coordinator"
+          }
+        ]
+      },
+      {
+        "summary": "Coordinator reported that prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process"
+          }
+        ]
+      },
+      {
+        "summary": "Coordinator asked for the current patient support program information sheet to keep at the front desk.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could walk the team through the prior authorization process that is taking longer than expected; this is coverage-process help for the access and reimbursement team. No coverage outcome is implied.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked who could walk the team through the process"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      },
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator asked for the current patient support program information sheet, and the note does not record that it was given.",
+        "evidence": [
+          {
+            "record_id": "H004-N01",
+            "excerpt": "she asked for the current patient support program information sheet to keep at the front desk"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Physician was not present; the rep spoke with the coordinator instead.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"Dr. Ortiz out. Spoke with the coordinator\"}]},{\"summary\":\"Coordinator reported that prior authorization paperwork for a new adjuvant patient is taking longer than expected and asked who could walk the team through the process.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"prior authorization paperwork for a new adjuvant patient is taking longer than expected, and she asked who could walk the team through the process\"}]},{\"summary\":\"Coordinator asked for the current patient support program information sheet to keep at the front desk.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk the team through the prior authorization process that is taking longer than expected; this is coverage-process help for the access and reimbursement team. No coverage outcome is implied.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked who could walk the team through the process\"}],\"assumptions\":[\"A2\",\"A8\"]},{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator asked for the current patient support program information sheet, and the note does not record that it was given.\",\"evidence\":[{\"record_id\":\"H004-N01\",\"excerpt\":\"she asked for the current patient support program information sheet to keep at the front desk\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H004-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5141,
+    "output_tokens": 714,
+    "reported_cost_usd": 0.0334232,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.265,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.26
+}

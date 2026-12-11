@@ -1,0 +1,100 @@
+{
+  "run_id": "H046-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "decision_at": "2026-03-05T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep ran the in-service on the dosing schedule and ECG and liver test monitoring visits that Dr. Ellison had requested, using approved materials.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H046-N02",
+            "excerpt": "Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator."
+          },
+          {
+            "record_id": "H046-N02",
+            "excerpt": "Went through the 21 days on, 7 days off schedule with the approved dosing card, then the ECG and liver test visits using the monitoring calendar."
+          },
+          {
+            "record_id": "H046-N01",
+            "excerpt": "She asked me to run an in-service for her nurses on the dosing schedule and monitoring."
+          }
+        ]
+      },
+      {
+        "summary": "A nurse asked a general question about how often diarrhea is reported with Kisqali; no specific patient event was described.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H046-N02",
+            "excerpt": "One of the nurses asked how often diarrhea is reported with Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep answered by pointing to the adverse reactions section of the PI, and no further material was requested.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H046-N02",
+            "excerpt": "Pointed her to the adverse reactions section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested in-service took place, and the general side-effect question was answered by pointing to the PI with nothing further requested. This does not imply anything beyond what the note records.",
+        "evidence": [
+          {
+            "record_id": "H046-N02",
+            "excerpt": "Pointed her to the adverse reactions section of the PI."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep ran the in-service on the dosing schedule and ECG and liver test monitoring visits that Dr. Ellison had requested, using approved materials.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N02\",\"excerpt\":\"Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator.\"},{\"record_id\":\"H046-N02\",\"excerpt\":\"Went through the 21 days on, 7 days off schedule with the approved dosing card, then the ECG and liver test visits using the monitoring calendar.\"},{\"record_id\":\"H046-N01\",\"excerpt\":\"She asked me to run an in-service for her nurses on the dosing schedule and monitoring.\"}]},{\"summary\":\"A nurse asked a general question about how often diarrhea is reported with Kisqali; no specific patient event was described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H046-N02\",\"excerpt\":\"One of the nurses asked how often diarrhea is reported with Kisqali.\"}]},{\"summary\":\"The rep answered by pointing to the adverse reactions section of the PI, and no further material was requested.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N02\",\"excerpt\":\"Pointed her to the adverse reactions section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The requested in-service took place, and the general side-effect question was answered by pointing to the PI with nothing further requested. This does not imply anything beyond what the note records.\",\"evidence\":[{\"record_id\":\"H046-N02\",\"excerpt\":\"Pointed her to the adverse reactions section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N02",
+    "H046-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5183,
+    "output_tokens": 876,
+    "reported_cost_usd": 0.037478700000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.728,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.724
+}

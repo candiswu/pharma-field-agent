@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The Cedar Hollow coordinator reported that paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"the paperwork for a patient starting adjuvant therapy is taking a while and asked who could walk her through the support options\"}]},{\"summary\":\"The rep said they would connect the coordinator with the right contact; no connection or submission is documented yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could walk her through support options for a new start's slow paperwork, which is coverage-process help. The rep promised a connection, but no hand-off is documented.\",\"evidence\":[{\"record_id\":\"H005-N03\",\"excerpt\":\"asked who could walk her through the support options\"},{\"record_id\":\"H005-N03\",\"excerpt\":\"Told her I'd get her connected with the right contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5323,
+      "output_tokens": 856,
+      "reported_cost_usd": 0.038315400000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.996341749996645
+  }
+]

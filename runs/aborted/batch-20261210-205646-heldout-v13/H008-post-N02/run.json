@@ -1,0 +1,85 @@
+{
+  "run_id": "H008-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-02-24T10:45:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Front desk staff reported the office is closed to vendor visits the week of March 23 for an electronic records changeover.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23 for the electronic records changeover."
+          }
+        ]
+      },
+      {
+        "summary": "The rep stopped by and spoke with the front desk.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Stopped by, spoke with the front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Plan upcoming visits to avoid the week the site-level note says the office is closed to vendor visits for the records changeover.",
+        "evidence": [
+          {
+            "record_id": "H008-N02",
+            "excerpt": "Office closed to vendor visits the week of March 23"
+          }
+        ],
+        "assumptions": [
+          "A5"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff reported the office is closed to vendor visits the week of March 23 for an electronic records changeover.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23 for the electronic records changeover.\"}]},{\"summary\":\"The rep stopped by and spoke with the front desk.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Stopped by, spoke with the front desk.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Plan upcoming visits to avoid the week the site-level note says the office is closed to vendor visits for the records changeover.\",\"evidence\":[{\"record_id\":\"H008-N02\",\"excerpt\":\"Office closed to vendor visits the week of March 23\"}],\"assumptions\":[\"A5\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N02",
+    "H008-N01",
+    "H008-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4974,
+    "output_tokens": 562,
+    "reported_cost_usd": 0.0315707,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.448,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.443
+}

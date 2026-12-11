@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Chen asked an unsolicited scientific question about how node-negative patients fared in NATALEE compared with the overall trial population.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"She asked how node-negative patients fared in NATALEE compared with the overall trial population.\"}]},{\"summary\":\"The rep did not answer, offered to submit a medical information request, and confirmed the question's wording with her; the note does not document that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"offered to submit a medical information request so the medical team could respond to her directly. She agreed.\"},{\"record_id\":\"H023-N01\",\"excerpt\":\"Went over the wording of her question with her before I left so the request would capture exactly what she wanted to know.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":\"Dr. Chen\",\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"Dr. Chen agreed to have her unsolicited question answered directly by the medical team, and the rep offered to submit the request. No record shows it has been submitted yet.\",\"evidence\":[{\"record_id\":\"H023-N01\",\"excerpt\":\"offered to submit a medical information request so the medical team could respond to her directly. She agreed.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4824,
+      "output_tokens": 702,
+      "reported_cost_usd": 0.0331854,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.161368500004755
+  }
+]

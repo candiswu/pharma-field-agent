@@ -1,0 +1,99 @@
+{
+  "run_id": "H005-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-02-18T18:40:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off materials at the nurses' station during a busy visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Dropped off materials at the nurses' station, very busy."
+          }
+        ]
+      },
+      {
+        "summary": "An unnamed care team member said a patient was having trouble with out-of-pocket cost and asked whether anything could help.",
+        "speaker_role": "unknown",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would look into it; this is a stated intention, and no record shows that any assistance request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "A care team member asked whether anything could help a patient with out-of-pocket cost, and only the rep's intention to look into it is documented. Affordability and financial-help questions go to the access and reimbursement team, with no promise of coverage or eligibility.",
+        "evidence": [
+          {
+            "record_id": "H005-N02",
+            "excerpt": "mentioned a patient having trouble with out-of-pocket cost and asked if anything could help"
+          },
+          {
+            "record_id": "H005-N02",
+            "excerpt": "Told her I'd look into it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off materials at the nurses' station during a busy visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Dropped off materials at the nurses' station, very busy.\"}]},{\"summary\":\"An unnamed care team member said a patient was having trouble with out-of-pocket cost and asked whether anything could help.\",\"speaker_role\":\"unknown\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Someone on the care team (didn't catch her name) mentioned a patient having trouble with out-of-pocket cost and asked if anything could help.\"}]},{\"summary\":\"The rep said they would look into it; this is a stated intention, and no record shows that any assistance request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"A care team member asked whether anything could help a patient with out-of-pocket cost, and only the rep's intention to look into it is documented. Affordability and financial-help questions go to the access and reimbursement team, with no promise of coverage or eligibility.\",\"evidence\":[{\"record_id\":\"H005-N02\",\"excerpt\":\"mentioned a patient having trouble with out-of-pocket cost and asked if anything could help\"},{\"record_id\":\"H005-N02\",\"excerpt\":\"Told her I'd look into it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N02",
+    "H005-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4946,
+    "output_tokens": 912,
+    "reported_cost_usd": 0.0382605,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.303,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.289
+}

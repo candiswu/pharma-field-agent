@@ -1,0 +1,123 @@
+{
+  "run_id": "H028-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "decision_at": "2026-02-26T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Alvarez asked for approved patient brochures on starting adjuvant Kisqali for his new-patient packets.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring the brochures; the note does not document that they have been delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "I said I would bring them."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Alvarez reported that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG and that her dose was reduced.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced"
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the physician the information must be passed to drug safety; the records do not document that it has been forwarded yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "Told him I'm required to pass that on to our drug safety team and that they may contact him for details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for approved patient brochures on starting adjuvant Kisqali, and the rep committed to bring them. Delivery is not yet documented.",
+        "evidence": [
+          {
+            "record_id": "H028-N02",
+            "excerpt": "He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets."
+          },
+          {
+            "record_id": "H028-N02",
+            "excerpt": "I said I would bring them."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H028-N02",
+          "excerpt": "one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); QT prolongation on a recent ECG, with dose reduced",
+      "missing_details": [
+        "Patient identifiers beyond sex (e.g., age, initials)",
+        "Event onset date and ECG/QT values",
+        "Kisqali dose and start date, and the reduced dose",
+        "Concomitant medications and relevant history",
+        "Outcome or current status of the event",
+        "Reporter contact details"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Alvarez asked for approved patient brochures on starting adjuvant Kisqali for his new-patient packets.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets.\"}]},{\"summary\":\"The rep said they would bring the brochures; the note does not document that they have been delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"I said I would bring them.\"}]},{\"summary\":\"Dr. Alvarez reported that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG and that her dose was reduced.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced\"}]},{\"summary\":\"The rep told the physician the information must be passed to drug safety; the records do not document that it has been forwarded yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"Told him I'm required to pass that on to our drug safety team and that they may contact him for details.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for approved patient brochures on starting adjuvant Kisqali, and the rep committed to bring them. Delivery is not yet documented.\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"He asked for a few approved patient brochures on starting adjuvant Kisqali for his new-patient packets.\"},{\"record_id\":\"H028-N02\",\"excerpt\":\"I said I would bring them.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H028-N02\",\"excerpt\":\"one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); QT prolongation on a recent ECG, with dose reduced\",\"missing_details\":[\"Patient identifiers beyond sex (e.g., age, initials)\",\"Event onset date and ECG/QT values\",\"Kisqali dose and start date, and the reduced dose\",\"Concomitant medications and relevant history\",\"Outcome or current status of the event\",\"Reporter contact details\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N02",
+    "H028-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4949,
+    "output_tokens": 1378,
+    "reported_cost_usd": 0.0477587,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.925,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.919
+}

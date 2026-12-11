@@ -1,0 +1,97 @@
+{
+  "run_id": "H007-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-03-17T17:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Vasquez asked in general terms how the NATALEE trial was set up, and the rep gave a high-level overview of the study design and the adjuvant indication.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Vasquez asked for approved dosing guides her nurses can use when starting patients, and the note does not record them as given.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "she asked for approved dosing guides her nurses can use when they start patients"
+          }
+        ]
+      },
+      {
+        "summary": "Two nurses attended the visit and mostly listened, raising no requests of their own.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "Nurses mostly listened."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for approved dosing guides for her nurses to use when starting patients, and the note does not record them as provided. The earlier patient brochures on starting adjuvant therapy (H007-N02) are a different material, so this is not a duplicate.",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "she asked for approved dosing guides her nurses can use when they start patients"
+          },
+          {
+            "record_id": "H007-N02",
+            "excerpt": "Left the approved patient brochures on starting adjuvant therapy with her nurses."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez asked in general terms how the NATALEE trial was set up, and the rep gave a high-level overview of the study design and the adjuvant indication.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"She asked how the NATALEE trial was set up, in general terms, and I gave a high-level overview of the study design and the adjuvant indication.\"}]},{\"summary\":\"Dr. Vasquez asked for approved dosing guides her nurses can use when starting patients, and the note does not record them as given.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for approved dosing guides her nurses can use when they start patients\"}]},{\"summary\":\"Two nurses attended the visit and mostly listened, raising no requests of their own.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"Nurses mostly listened.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for approved dosing guides for her nurses to use when starting patients, and the note does not record them as provided. The earlier patient brochures on starting adjuvant therapy (H007-N02) are a different material, so this is not a duplicate.\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for approved dosing guides her nurses can use when they start patients\"},{\"record_id\":\"H007-N02\",\"excerpt\":\"Left the approved patient brochures on starting adjuvant therapy with her nurses.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N03",
+    "H007-N01",
+    "H007-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5377,
+    "output_tokens": 933,
+    "reported_cost_usd": 0.0396893,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.639,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.635
+}

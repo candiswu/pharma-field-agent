@@ -1,4 +1,4 @@
-"""PFNA Command Center: back-office app (ROADMAP_V2 tier C). Reps have no access.
+"""PFNA Field Insights Hub: back-office app (ROADMAP_V2 tier C). Reps have no access.
 
 Run from the repo root:  streamlit run app/command_center/Home.py
 
@@ -11,7 +11,9 @@ from pathlib import Path
 import streamlit as st
 from cc_common import PAGE_ROLES, current_role, footer, login_form, ui
 
-st.set_page_config(page_title="PFNA Command Center", page_icon=":material/insights:", layout="wide")
+st.set_page_config(
+    page_title="PFNA Field Insights Hub", page_icon=":material/insights:", layout="wide"
+)
 ui.style()
 
 role = current_role()
@@ -49,5 +51,5 @@ for section, key, path, title, icon in PAGES:
             st.Page(path, title=title, icon=icon, default=path.name == "overview.py")
         )
 with st.sidebar:
-    ui.brand_mark("Command Center")
+    ui.brand_mark("Field Insights Hub")
 st.navigation(nav).run()

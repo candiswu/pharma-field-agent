@@ -1,0 +1,92 @@
+{
+  "run_id": "H031-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H031",
+  "decision_at": "2026-03-31T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ferreira mentioned that a previously discussed patient is doing better; the note does not say which patient or what improved, and raises no request or question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H031-N03",
+            "excerpt": "She mentioned that the patient we had talked about earlier is doing better."
+          }
+        ]
+      },
+      {
+        "summary": "The only patient discussed earlier was the out-of-pocket cost concern, and an introduction to the access contact was already submitted for it; the current note raises no new access need.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H031-N01",
+            "excerpt": "a patient is worried about what adjuvant Kisqali will cost out of pocket"
+          },
+          {
+            "record_id": "H031-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Ferreira's office"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note is a general update with no request, question or logistics item, and access help for the earlier cost question is already underway. This does not mean any earlier issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H031-N03",
+            "excerpt": "the patient we had talked about earlier is doing better"
+          },
+          {
+            "record_id": "H031-E01",
+            "excerpt": "Submitted an introduction to the access contact"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferreira mentioned that a previously discussed patient is doing better; the note does not say which patient or what improved, and raises no request or question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"She mentioned that the patient we had talked about earlier is doing better.\"}]},{\"summary\":\"The only patient discussed earlier was the out-of-pocket cost concern, and an introduction to the access contact was already submitted for it; the current note raises no new access need.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"a patient is worried about what adjuvant Kisqali will cost out of pocket\"},{\"record_id\":\"H031-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Ferreira's office\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note is a general update with no request, question or logistics item, and access help for the earlier cost question is already underway. This does not mean any earlier issue is resolved.\",\"evidence\":[{\"record_id\":\"H031-N03\",\"excerpt\":\"the patient we had talked about earlier is doing better\"},{\"record_id\":\"H031-E01\",\"excerpt\":\"Submitted an introduction to the access contact\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H031-N03",
+    "H031-N01",
+    "H031-N02",
+    "H031-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5314,
+    "output_tokens": 999,
+    "reported_cost_usd": 0.041108500000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.894,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.89
+}

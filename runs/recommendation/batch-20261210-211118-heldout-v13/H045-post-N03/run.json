@@ -1,0 +1,102 @@
+{
+  "run_id": "H045-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "decision_at": "2026-04-08T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called the Sandpiper pharmacy to offer approved dosing cards for new patients; the pharmacy's response is not documented.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H045-N03",
+            "excerpt": "Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients."
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacy technician reported that one patient on adjuvant Kisqali has stopped taking her tablets, for an unknown reason.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H045-N03",
+            "excerpt": "one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request from the pharmacy, and whether they want the dosing cards is not documented. The report that a patient stopped treatment goes through the safety screen, not a commercial action.",
+        "evidence": [
+          {
+            "record_id": "H045-N03",
+            "excerpt": "to see whether they wanted approved dosing cards for new patients"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [
+      "Whether the pharmacy wants the approved dosing cards"
+    ],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H045-N03",
+          "excerpt": "one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient stopped taking her tablets, reason unknown",
+      "missing_details": [
+        "Reason for stopping (e.g., adverse event, lack of effect, other)",
+        "Any adverse event experienced",
+        "Patient identifiers beyond sex and indication",
+        "Date treatment stopped",
+        "Reporter contact details (pharmacy technician's name)",
+        "Treating prescriber's awareness"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called the Sandpiper pharmacy to offer approved dosing cards for new patients; the pharmacy's response is not documented.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients.\"}]},{\"summary\":\"The pharmacy technician reported that one patient on adjuvant Kisqali has stopped taking her tablets, for an unknown reason.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request from the pharmacy, and whether they want the dosing cards is not documented. The report that a patient stopped treatment goes through the safety screen, not a commercial action.\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"to see whether they wanted approved dosing cards for new patients\"}],\"assumptions\":[]}],\"missing_information\":[\"Whether the pharmacy wants the approved dosing cards\"],\"safety\":{\"result\":\"unclear_review_needed\",\"evidence\":[{\"record_id\":\"H045-N03\",\"excerpt\":\"one patient on adjuvant Kisqali has stopped taking her tablets. She didn't know why.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient stopped taking her tablets, reason unknown\",\"missing_details\":[\"Reason for stopping (e.g., adverse event, lack of effect, other)\",\"Any adverse event experienced\",\"Patient identifiers beyond sex and indication\",\"Date treatment stopped\",\"Reporter contact details (pharmacy technician's name)\",\"Treating prescriber's awareness\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H045-N03",
+    "H045-N01",
+    "H045-N02",
+    "H045-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5070,
+    "output_tokens": 1584,
+    "reported_cost_usd": 0.038569200000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.85,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.844
+}

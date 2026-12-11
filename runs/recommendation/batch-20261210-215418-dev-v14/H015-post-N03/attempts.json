@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Desai relayed that her nurses want an approved patient guide on the dosing schedule to use when starting patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"her nurses have been asking for an approved patient guide on the dosing schedule to use when they start patients\"}]},{\"summary\":\"The rep said they would bring the guides; the note does not record that any were provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"Told her I'd bring some.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"A specific approved patient guide on the dosing schedule was requested, and the rep's promise to bring it is not yet documented as fulfilled. The rep can bring the approved material directly.\",\"evidence\":[{\"record_id\":\"H015-N03\",\"excerpt\":\"approved patient guide on the dosing schedule\"},{\"record_id\":\"H015-N03\",\"excerpt\":\"Told her I'd bring some.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5246,
+      "output_tokens": 688,
+      "reported_cost_usd": 0.0342285,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.56233429198619
+  }
+]

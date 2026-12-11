@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Front desk staff reported that a new staff member has taken over prior authorizations for the practice; no request or open issue was raised.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"}]},{\"summary\":\"The rep stopped by Sunnyside Cancer Institute, and the note records no request, question or follow-up commitment.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"Stopped by Sunnyside Cancer Institute.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The site-level note records only a staffing change for prior authorizations, with no request, question or open issue to act on. This does not mean any issue is resolved.\",\"evidence\":[{\"record_id\":\"H027-N01\",\"excerpt\":\"Front desk staff mentioned that a new staff member has taken over prior authorizations\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4750,
+      "output_tokens": 692,
+      "reported_cost_usd": 0.032390800000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.724463291990105
+  }
+]

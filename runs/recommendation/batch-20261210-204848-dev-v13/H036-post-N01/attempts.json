@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Walsh reported that a female patient on adjuvant Kisqali had elevated liver enzymes and that he stopped her treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"}]},{\"summary\":\"The rep thanked Dr. Walsh, and the visit was short with no request, question or logistics item recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"Thanked him for letting me know about the patient. Short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records no request, question or logistics item for the rep to act on; the patient event is handled only through the safety screen.\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"He headed back to clinic after that.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H036-N01\",\"excerpt\":\"He brought up a patient of his who has been on adjuvant Kisqali.\"},{\"record_id\":\"H036-N01\",\"excerpt\":\"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver enzymes; treatment stopped by physician\",\"missing_details\":[\"Patient age or other identifiers beyond sex\",\"Onset date and timing relative to Kisqali start\",\"Enzyme values and severity\",\"Concomitant medications and relevant history\",\"Current patient status and outcome\",\"Dose and therapy dates\",\"Reporter contact details beyond name and practice\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4822,
+      "output_tokens": 882,
+      "reported_cost_usd": 0.036759900000000005,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 10.631291249999776
+  }
+]

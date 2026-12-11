@@ -1,0 +1,88 @@
+{
+  "run_id": "H035-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H035",
+  "decision_at": "2026-01-15T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told her the area access contact can work with her staff and said they would send that contact her office's details; this is a stated intent, not a documented submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "Told her the access contact for her area can work with her staff and that I'd send them her office's details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The physician asked for help with a patient's insurance coverage, and the rep said they would connect the area access contact with her office. No record shows this connection has been made yet.",
+        "evidence": [
+          {
+            "record_id": "H035-N01",
+            "excerpt": "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H035-N01",
+            "excerpt": "I'd send them her office's details"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Donovan asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told her the area access contact can work with her staff and said they would send that contact her office's details; this is a stated intent, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"Told her the access contact for her area can work with her staff and that I'd send them her office's details.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked for help with a patient's insurance coverage, and the rep said they would connect the area access contact with her office. No record shows this connection has been made yet.\",\"evidence\":[{\"record_id\":\"H035-N01\",\"excerpt\":\"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"},{\"record_id\":\"H035-N01\",\"excerpt\":\"I'd send them her office's details\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H035-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4831,
+    "output_tokens": 522,
+    "reported_cost_usd": 0.0172388,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.27,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.264
+}

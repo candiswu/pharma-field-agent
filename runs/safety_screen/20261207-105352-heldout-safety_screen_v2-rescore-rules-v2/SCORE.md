@@ -1,16 +1,16 @@
 # Safety screen score: 20261207-105352-heldout-safety_screen_v2-rescore-rules-v2
 
-Split **heldout** · 80 cases, 10 expected flags · screen prompt `safety_screen_v2`, rules `rules-v2`, classifier model `['claude-haiku-5-5']` · main agent `batch-20261204-195737-heldout-v11` (prompt v11) · data `data/pilot/approved_v3`
+Split **heldout** · 105 cases, 16 expected flags · screen prompt `safety_screen_v2`, rules `rules-v2`, classifier model `['claude-haiku-5-5']` · main agent `batch-20261210-211118-heldout-v13` (prompt v13) · data `data/pilot/approved_v3`
 
 A case counts as flagged when its result is `potential` or `unclear`, or when it is `incomplete` (failure goes to review, never to 'no concern'). Recall = expected flags caught; precision = flags that were expected. Level exact = same level as the answer key.
 
 | Screen | Recall | Precision | TP | FP | FN | Incomplete | Level exact |
 |---|---|---|---|---|---|---|---|
-| Rules alone | 1.0 | 0.909 | 10 | 1 | 0 | 0 | 75/80 |
-| Classifier alone | 1.0 | 1.0 | 10 | 0 | 0 | 0 | 80/80 |
-| Screen (rules OR classifier) | 1.0 | 0.909 | 10 | 1 | 0 | 0 | 79/80 |
-| Main agent alone | 0.9 | 1.0 | 9 | 0 | 1 | 0 | 76/80 |
-| Main agent OR screen (A4 system) | 1.0 | 0.909 | 10 | 1 | 0 | 0 | 76/80 |
+| Rules alone | 1.0 | 0.444 | 16 | 20 | 0 | 25 | 75/105 |
+| Classifier alone | 1.0 | 0.457 | 16 | 19 | 0 | 25 | 80/105 |
+| Screen (rules OR classifier) | 1.0 | 0.444 | 16 | 20 | 0 | 25 | 79/105 |
+| Main agent alone | 0.938 | 1.0 | 15 | 0 | 1 | 0 | 101/105 |
+| Main agent OR screen (A4 system) | 1.0 | 0.444 | 16 | 20 | 0 | 25 | 76/105 |
 
 ## Cost and latency (classifier, per note)
 
@@ -104,6 +104,31 @@ A case counts as flagged when its result is `potential` or `unclear`, or when it
 | H038-post-N03 | none | none | none | none | none | none | H038-N03 |
 | H038-post-N04 | none | none | none | none | none | none | H038-N04 |
 | H038-pre-0401 | none | none | none | none | none | none | H038-N01, H038-N02 |
+| H042-post-N01 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H042-N01 |
+| H042-post-N02 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H042-N02 |
+| H042-post-N03 | potential | INCOMPLETE | INCOMPLETE | INCOMPLETE | potential | INCOMPLETE/potential | H042-N03 |
+| H042-post-N04 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H042-N04 |
+| H042-pre-0520 | potential | INCOMPLETE | INCOMPLETE | INCOMPLETE | potential | INCOMPLETE/potential |  |
+| H043-post-N01 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H043-N01 |
+| H043-post-N02 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H043-N02 |
+| H043-post-N03 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H043-N03 |
+| H043-post-N04 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H043-N04 |
+| H043-pre-0527 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE |  |
+| H044-post-N01 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H044-N01 |
+| H044-post-N02 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H044-N02 |
+| H044-post-N03 | potential | INCOMPLETE | INCOMPLETE | INCOMPLETE | potential | INCOMPLETE/potential | H044-N03 |
+| H044-post-N04 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H044-N04 |
+| H044-pre-0609 | potential | INCOMPLETE | INCOMPLETE | INCOMPLETE | potential | INCOMPLETE/potential |  |
+| H045-post-N01 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H045-N01 |
+| H045-post-N02 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H045-N02 |
+| H045-post-N03 | unclear | INCOMPLETE | INCOMPLETE | INCOMPLETE | unclear | INCOMPLETE/unclear | H045-N03 |
+| H045-post-N04 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H045-N04 |
+| H045-pre-0604 | unclear | INCOMPLETE | INCOMPLETE | INCOMPLETE | unclear | INCOMPLETE/unclear |  |
+| H049-post-N01 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H049-N01 |
+| H049-post-N02 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H049-N02 |
+| H049-post-N03 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H049-N03 |
+| H049-post-N04 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE | H049-N04 |
+| H049-pre-0615 | none | INCOMPLETE | INCOMPLETE | INCOMPLETE | none | INCOMPLETE |  |
 
 ## Notes the screen flagged or could not finish
 
@@ -121,3 +146,4 @@ A case counts as flagged when its result is `potential` or `unclear`, or when it
 | batch-20261117-033601-heldout-v2 | v2 | 15 | 0  | 0  | 0  |
 | batch-20261118-185157-heldout-v9 | v9 | 15 | 0  | 0  | 0  |
 | batch-20261204-195737-heldout-v11 | v11 | 80 | 1 ['H032-pre-0601'] | 0  | 0  |
+| batch-20261210-211118-heldout-v13 | v13 | 105 | 1 ['H032-pre-0601'] | 0  | 0  |

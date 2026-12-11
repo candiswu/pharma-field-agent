@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the approved patient starter brochures that the oncology nurse requested in March, fulfilling that earlier request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy\"}]},{\"summary\":\"The oncology nurse thanked the rep and said nothing else is needed right now.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"She said thanks and that nothing else is needed right now.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The nurse's March request for starter materials is documented as delivered, and she said nothing else is needed right now. The current note raises no new request or question.\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"nothing else is needed right now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5355,
+      "output_tokens": 463,
+      "reported_cost_usd": 0.030686799999999997,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.549985792022198
+  }
+]

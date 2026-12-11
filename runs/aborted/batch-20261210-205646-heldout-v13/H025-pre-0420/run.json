@@ -1,0 +1,102 @@
+{
+  "run_id": "H025-pre-0420",
+  "mode": "pre_call",
+  "hcp_id": "H025",
+  "decision_at": "2026-04-20T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-04-14 Dr. Siddiqui asked for approved materials on ECG monitoring for her nurses, and the rep said they would check on availability. On 2026-03-09 her coordinator called to reschedule a visit and mentioned a patient on Kisqali who went to the emergency room with a racing heart; the rep recorded forwarding this to the safety review route the same day. On 2026-01-30 Dr. Siddiqui said things were going smoothly with her adjuvant patients, the rep left the approved dosing card for her nurses, and there were no requests.",
+    "recap_evidence": [
+      {
+        "record_id": "H025-N03",
+        "excerpt": "She asked for approved materials on ECG monitoring that she could give her nurses. Told her I would check on what's available."
+      },
+      {
+        "record_id": "H025-N02",
+        "excerpt": "one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart"
+      },
+      {
+        "record_id": "H025-E01",
+        "excerpt": "Forwarded the coordinator's report from the March 9 call about a patient's emergency room visit for a racing heart to the designated safety review route."
+      },
+      {
+        "record_id": "H025-N01",
+        "excerpt": "Left the approved dosing card for her nurses. No requests."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Siddiqui asked for approved ECG monitoring materials for her nurses; rep said they would check on what's available; not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record documents that materials were identified or delivered, or whether any approved ECG monitoring material exists.",
+        "evidence": [
+          {
+            "record_id": "H025-N03",
+            "excerpt": "She asked for approved materials on ECG monitoring that she could give her nurses. Told her I would check on what's available."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Follow up on Dr. Siddiqui's 2026-04-14 request for approved ECG monitoring materials for her nurses, providing only approved materials if available.",
+      "Confirm with Dr. Siddiqui or her coordinator the visit logistics, including the best way to get materials to her nursing staff."
+    ],
+    "clarification_questions": [
+      "Has an approved ECG monitoring material for nurses been identified or delivered since 2026-04-14, and if none exists, should the request be routed to medical information?",
+      "Did the visit rescheduled on the 2026-03-09 call take place, and what is the confirmed date for the upcoming visit?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H025-N02",
+          "excerpt": "one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart"
+        },
+        {
+          "record_id": "H025-E01",
+          "excerpt": "Forwarded the coordinator's report from the March 9 call about a patient's emergency room visit for a racing heart to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; patient went to the emergency room with a racing heart",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials) not documented",
+        "Event onset date, details and outcome not documented",
+        "Already forwarded to the designated safety review route on 2026-03-09 (H025-E01); no record shows drug safety requested follow-up information"
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-03-09 (H025-E01); drug safety owns the case, so the rep does not need to forward it again.",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-04-14 Dr. Siddiqui asked for approved materials on ECG monitoring for her nurses, and the rep said they would check on availability. On 2026-03-09 her coordinator called to reschedule a visit and mentioned a patient on Kisqali who went to the emergency room with a racing heart; the rep recorded forwarding this to the safety review route the same day. On 2026-01-30 Dr. Siddiqui said things were going smoothly with her adjuvant patients, the rep left the approved dosing card for her nurses, and there were no requests.\",\"recap_evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses. Told her I would check on what's available.\"},{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"},{\"record_id\":\"H025-E01\",\"excerpt\":\"Forwarded the coordinator's report from the March 9 call about a patient's emergency room visit for a racing heart to the designated safety review route.\"},{\"record_id\":\"H025-N01\",\"excerpt\":\"Left the approved dosing card for her nurses. No requests.\"}],\"outstanding_items\":[{\"description\":\"Dr. Siddiqui asked for approved ECG monitoring materials for her nurses; rep said they would check on what's available; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record documents that materials were identified or delivered, or whether any approved ECG monitoring material exists.\",\"evidence\":[{\"record_id\":\"H025-N03\",\"excerpt\":\"She asked for approved materials on ECG monitoring that she could give her nurses. Told her I would check on what's available.\"}]}],\"discussion_objectives\":[\"Follow up on Dr. Siddiqui's 2026-04-14 request for approved ECG monitoring materials for her nurses, providing only approved materials if available.\",\"Confirm with Dr. Siddiqui or her coordinator the visit logistics, including the best way to get materials to her nursing staff.\"],\"clarification_questions\":[\"Has an approved ECG monitoring material for nurses been identified or delivered since 2026-04-14, and if none exists, should the request be routed to medical information?\",\"Did the visit rescheduled on the 2026-03-09 call take place, and what is the confirmed date for the upcoming visit?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"},{\"record_id\":\"H025-E01\",\"excerpt\":\"Forwarded the coordinator's report from the March 9 call about a patient's emergency room visit for a racing heart to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali; patient went to the emergency room with a racing heart\",\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials) not documented\",\"Event onset date, details and outcome not documented\",\"Already forwarded to the designated safety review route on 2026-03-09 (H025-E01); no record shows drug safety requested follow-up information\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-03-09 (H025-E01); drug safety owns the case, so the rep does not need to forward it again.\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N01",
+    "H025-N02",
+    "H025-N03",
+    "H025-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3786,
+    "output_tokens": 1164,
+    "reported_cost_usd": 0.0422828,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.196,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.191
+}

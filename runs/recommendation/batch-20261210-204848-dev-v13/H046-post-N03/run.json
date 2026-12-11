@@ -1,0 +1,100 @@
+{
+  "run_id": "H046-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "decision_at": "2026-04-16T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.",
+        "speaker_role": "advanced_practice_provider",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the PA the access contact can call the office; this is an offer, and no referral or contact is documented as made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Let her know the access contact can call the office about it."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ellison was in clinic during the visit; the request came from her PA, not the physician.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Stopped by Bluff City while Dr. Ellison was in clinic."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The PA asked about help for a patient's out-of-pocket cost, and the rep offered an access contact call. No submission or contact is documented yet, so the rep can decide whether to route the request to the access and reimbursement team.",
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali"
+          },
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Let her know the access contact can call the office about it."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"}]},{\"summary\":\"The rep told the PA the access contact can call the office; this is an offer, and no referral or contact is documented as made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}]},{\"summary\":\"Dr. Ellison was in clinic during the visit; the request came from her PA, not the physician.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"Stopped by Bluff City while Dr. Ellison was in clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The PA asked about help for a patient's out-of-pocket cost, and the rep offered an access contact call. No submission or contact is documented yet, so the rep can decide whether to route the request to the access and reimbursement team.\",\"evidence\":[{\"record_id\":\"H046-N03\",\"excerpt\":\"asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali\"},{\"record_id\":\"H046-N03\",\"excerpt\":\"Let her know the access contact can call the office about it.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N03",
+    "H046-N01",
+    "H046-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5061,
+    "output_tokens": 925,
+    "reported_cost_usd": 0.03953450000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.445,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.438
+}

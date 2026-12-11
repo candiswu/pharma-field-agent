@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Vasquez thanked the rep for the dosing guides, indicating the earlier request for dosing guides was fulfilled.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the dosing guides.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for approved dosing guides her nurses can use when they start patients\"}]},{\"summary\":\"The physician stated no further needs at this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records thanks for materials already provided and no new requests. No commercial follow-up is raised.\",\"evidence\":[{\"record_id\":\"H007-N04\",\"excerpt\":\"Nothing needed today.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5465,
+      "output_tokens": 399,
+      "reported_cost_usd": 0.029737,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.085178709006868
+  }
+]

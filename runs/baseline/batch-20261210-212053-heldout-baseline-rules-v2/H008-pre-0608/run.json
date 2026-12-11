@@ -1,0 +1,83 @@
+{
+  "run_id": "H008-pre-0608",
+  "mode": "pre_call",
+  "hcp_id": "H008",
+  "decision_at": "2026-06-08T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 2 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H008-N03",
+        "excerpt": "Visit with Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H008-N01",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H008-N01",
+            "excerpt": "A new adjuvant patient's prior authorization needs supporting paperwork from the office, and she wanted to know if someone could walk her through what's usually needed."
+          },
+          {
+            "record_id": "H008-E01",
+            "excerpt": "Submitted an introduction to the access contact for the Lakeshore coordinator's prior authorization paperwork question."
+          }
+        ]
+      },
+      {
+        "description": "provide requested resource raised in H008-N03",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H008-N03",
+            "excerpt": "He also asked for patient support program brochures to hand out to his new patients."
+          },
+          {
+            "record_id": "H008-E02",
+            "excerpt": "Submitted a medical information request for Dr. Osei's question on how the label handles dose adjustments when liver tests rise."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 2 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H008-N03\", \"excerpt\": \"Visit with Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H008-N01\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H008-N01\", \"excerpt\": \"A new adjuvant patient's prior authorization needs supporting paperwork from the office, and she wanted to know if someone could walk her through what's usually needed.\"}, {\"record_id\": \"H008-E01\", \"excerpt\": \"Submitted an introduction to the access contact for the Lakeshore coordinator's prior authorization paperwork question.\"}]}, {\"description\": \"provide requested resource raised in H008-N03\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H008-N03\", \"excerpt\": \"He also asked for patient support program brochures to hand out to his new patients.\"}, {\"record_id\": \"H008-E02\", \"excerpt\": \"Submitted a medical information request for Dr. Osei's question on how the label handles dose adjustments when liver tests rise.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N01",
+    "H008-N02",
+    "H008-N03",
+    "H008-E01",
+    "H008-E02"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0008
+}

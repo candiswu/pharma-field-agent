@@ -1,0 +1,111 @@
+{
+  "run_id": "H033-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-03-16T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep met Dr. Stone and her new nurse practitioner and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Met with Dr. Stone and her new nurse practitioner at Hillcrest."
+          },
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Gave them a short overview of the adjuvant indication and the dosing schedule with the approved visual aid."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Stone asked for an approved monitoring calendar for ECG and liver tests to use with patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would bring some calendars by, but the note does not record that any were delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Told her I would bring a few by."
+          }
+        ]
+      },
+      {
+        "summary": "This visit follows Dr. Stone's earlier request that the rep return after the new nurse practitioner started so she could introduce them.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H033-N01",
+            "excerpt": "asked me to come back once he's started so she can introduce us"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Stone asked for an approved ECG and liver-test monitoring calendar. The rep promised to bring some, and the note does not record them as delivered.",
+        "evidence": [
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests"
+          },
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Told her I would bring a few by."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep met Dr. Stone and her new nurse practitioner and gave an overview of the adjuvant indication and dosing schedule using the approved visual aid.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Met with Dr. Stone and her new nurse practitioner at Hillcrest.\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Gave them a short overview of the adjuvant indication and the dosing schedule with the approved visual aid.\"}]},{\"summary\":\"Dr. Stone asked for an approved monitoring calendar for ECG and liver tests to use with patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients.\"}]},{\"summary\":\"The rep said they would bring some calendars by, but the note does not record that any were delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}]},{\"summary\":\"This visit follows Dr. Stone's earlier request that the rep return after the new nurse practitioner started so she could introduce them.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H033-N01\",\"excerpt\":\"asked me to come back once he's started so she can introduce us\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Stone asked for an approved ECG and liver-test monitoring calendar. The rep promised to bring some, and the note does not record them as delivered.\",\"evidence\":[{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Told her I would bring a few by.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N03",
+    "H033-N01",
+    "H033-N02"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5240,
+    "output_tokens": 1036,
+    "reported_cost_usd": 0.0411398,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.01,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.003
+}

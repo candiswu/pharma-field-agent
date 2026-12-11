@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"A nurse in Dr. Ortiz's office asked how the 21-days-on, 7-days-off schedule is usually explained to patients, a general dosing-education question with no patient event described.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients.\"}]},{\"summary\":\"The rep answered the nurse's question during the call by pointing her to the dosing section of the PI.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]},{\"summary\":\"The rep called the office to confirm a visit time, a routine logistics contact.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Called Dr. Ortiz's office to confirm a visit time.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The nurse's dosing-schedule question was addressed in the call by referring her to the PI dosing section, and the visit-time call is routine logistics. The prior OS medical information request (submitted 2026-01-23) is not raised in this note and is left to the pre-call brief.\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5016,
+      "output_tokens": 1013,
+      "reported_cost_usd": 0.0409515,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 9.424349874985637
+  }
+]

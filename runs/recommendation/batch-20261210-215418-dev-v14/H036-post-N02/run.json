@@ -1,0 +1,77 @@
+{
+  "run_id": "H036-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H036",
+  "decision_at": "2026-03-04T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep had a brief hallway greeting with Dr. Walsh and recorded that nothing new was raised.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H036-N02",
+            "excerpt": "Quick hello with Dr. Walsh in the hallway at Greenfield. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics item. The earlier liver-enzyme report was already forwarded to safety review on 2026-01-27, and the current note does not reopen it.",
+        "evidence": [
+          {
+            "record_id": "H036-N02",
+            "excerpt": "Nothing new."
+          },
+          {
+            "record_id": "H036-E01",
+            "excerpt": "Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep had a brief hallway greeting with Dr. Walsh and recorded that nothing new was raised.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H036-N02\",\"excerpt\":\"Quick hello with Dr. Walsh in the hallway at Greenfield. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records no request, question or logistics item. The earlier liver-enzyme report was already forwarded to safety review on 2026-01-27, and the current note does not reopen it.\",\"evidence\":[{\"record_id\":\"H036-N02\",\"excerpt\":\"Nothing new.\"},{\"record_id\":\"H036-E01\",\"excerpt\":\"Forwarded Dr. Walsh's January 27 report of a patient's elevated liver enzymes to the designated safety review route.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N02",
+    "H036-N01",
+    "H036-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5240,
+    "output_tokens": 532,
+    "reported_cost_usd": 0.0311475,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.095,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.09
+}

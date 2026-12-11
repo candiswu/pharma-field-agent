@@ -22,7 +22,7 @@ from pydantic import BaseModel, model_validator
 
 from .retrieval import _rows, _visible
 
-DEFAULT_SET = Path(__file__).resolve().parents[2] / "data/pilot/context/ctx_v1"
+DEFAULT_SET = Path(__file__).resolve().parents[2] / "data/pilot/context/ctx_v2"
 
 
 # ---------- row schemas (validated on load) ----------

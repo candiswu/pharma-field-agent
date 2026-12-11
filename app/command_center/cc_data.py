@@ -1,13 +1,13 @@
-"""Data loaders and calculations for the Command Center. No Streamlit here, so tests can import it.
+"""Data loaders and calculations for the Field Insights Hub. No Streamlit here, so tests can import it.
 
 Reads only saved outputs and approved inputs:
 - runs/insights/<run_id>/          (scripts/run_insights.py)
 - runs/recommendation/batch-*/     (scripts/run_eval_cases.py; latest batch per case wins)
 - demo_crm/validated/              (Proposed SPEC v1.15: the demo CRM's validated layer = the golden
-                                   approved_v3 notes + live notes a reviewer approved; pfna.crm)
-- data/pilot/brand/brand_v3/       (synthetic Rx data, available_at-dated)
+                                   approved_v4 notes + live notes a reviewer approved; pfna.crm)
+- data/pilot/brand/brand_v4/       (synthetic Rx data, available_at-dated)
 - app/dashboard_config.json        (Kira's dollar inputs; read only)
-- data/pilot/context/ctx_v1/       (territories, alignment, goals; via pfna.context, as-of)
+- data/pilot/context/ctx_v2/       (territories, alignment, goals; via pfna.context, as-of)
 - runs/safety_screen/ (per-note screen output for the safety queue; score.json aggregates for Quality),
   runs/eval_gate/, runs/baseline/ (Quality page; derived scores only)
 - config/*.yaml, research/source_register.csv, docs/ASSUMPTIONS.md (Lineage page)
@@ -25,14 +25,16 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-GOLDEN = ROOT / "data/pilot/approved_v3"  # read only; the demo CRM is copied from it on reset
+GOLDEN = ROOT / "data/pilot/approved_v4"  # read only; the demo CRM is copied from it on reset
 
 from pfna import crm  # noqa: E402
 
 crm.ensure()
-DATA = crm.validated_dir()  # validated layer only: the Command Center never reads unreviewed notes
-BRAND = ROOT / "data/pilot/brand/brand_v3/brand_metrics.csv"
-CONTEXT_SET = ROOT / "data/pilot/context/ctx_v1"
+DATA = (
+    crm.validated_dir()
+)  # validated layer only: the Field Insights Hub never reads unreviewed notes
+BRAND = ROOT / "data/pilot/brand/brand_v4/brand_metrics.csv"
+CONTEXT_SET = ROOT / "data/pilot/context/ctx_v2"
 INSIGHTS_RUNS = ROOT / "runs/insights"
 REC_RUNS = ROOT / "runs/recommendation"
 DOLLAR_CONFIG = ROOT / "app/dashboard_config.json"
@@ -356,6 +358,180 @@ def territory_rx(path: Path = BRAND) -> list[dict]:
             d["nbrx_share"] = d["nbrx"] / d["class_nbrx"] if d.get("class_nbrx") else None
         out.append(d)
     return out
+
+
+# ---------- field leadership scorecard (SPEC v1.18; research 2026-12-10: S025, S085-S088) ----------
+def _months_between(a: str, b: str) -> int:
+    (ya, ma), (yb, mb) = map(int, a.split("-")), map(int, b.split("-"))
+    return (yb - ya) * 12 + (mb - ma)
+
+
+def field_execution(as_of: datetime, set_dir: Path = CONTEXT_SET) -> list[dict]:
+    """Leading indicators per territory for the call-plan cycle that contains ``as_of`` (S085): target doctors on
+    the plan, how many were reached (at least one call this cycle), planned calls to date vs calls made on targets
+    (call-plan adherence). From the CRM call log and the published plan; territories, never reps ranked (R2)."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    terr = {t.territory_id: t for t in visible(ctx.territories, as_of)}
+    m = as_of.strftime("%Y-%m")
+    plan = [p for p in visible(ctx.call_plan, as_of)
+            if p.month_start <= m <= p.month_end and p.territory_id in terr]  # fmt: skip
+    calls = visible(ctx.calls, as_of)
+    out = []
+    for tid, t in sorted(terr.items()):
+        rows = [p for p in plan if p.territory_id == tid]
+        if not rows:
+            continue
+        start = min(p.month_start for p in rows)
+        elapsed = _months_between(start, m) + 1
+        targets = {p.hcp_id for p in rows if p.planned_calls_per_month > 0}
+        planned = sum(p.planned_calls_per_month for p in rows if p.hcp_id in targets) * elapsed
+        cyc = [
+            c
+            for c in calls
+            if c.rep_id == t.rep_id and start <= c.occurred_at.strftime("%Y-%m") <= m
+        ]
+        on_target = [c for c in cyc if c.hcp_id in targets]
+        reached = {c.hcp_id for c in on_target}
+        out.append({
+            "territory": t.territory_name, "territory_id": tid, "cycle": rows[0].cycle,
+            "months_elapsed": elapsed, "targets": len(targets), "reached": len(reached),
+            "reach": len(reached) / len(targets) if targets else None,
+            "planned_calls": planned, "calls_on_targets": len(on_target),
+            "adherence": len(on_target) / planned if planned else None, "all_calls": len(cyc),
+        })  # fmt: skip
+    return out
+
+
+def territory_month_rx(
+    as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
+) -> list[dict]:
+    """Prescriber measures summed per territory and month, only months published by ``as_of`` (lag, A13)."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    names = {t.territory_id: t.territory_name for t in visible(ctx.territories, as_of)}
+    hcp_terr = {a.hcp_id: a.territory_id for a in visible(ctx.alignment, as_of)}
+    acc: dict[tuple[str, str], dict] = {}
+    for r in _csv(brand):
+        if r["family"] != "B" or r["hcp_id"] not in hcp_terr or _dt(r["available_at"]) > as_of:
+            continue
+        tid = hcp_terr[r["hcp_id"]]
+        d = acc.setdefault((tid, r["month"]), {"territory_id": tid, "territory": names.get(tid, tid),
+                                               "month": r["month"]})  # fmt: skip
+        d[r["measure"]] = d.get(r["measure"], 0.0) + float(r["value"])
+    return [acc[k] for k in sorted(acc)]
+
+
+# Adoption segments (PROPOSED A37, not yet in the spec): Kisqali's share of the doctor's new CDK4/6 patients,
+# year to date in published data. Descriptive groups for planning, never a ranking of doctors (SPEC v1 scope).
+SEGMENTS = (
+    "Kisqali-first",
+    "Uses both",
+    "Mainly abemaciclib",
+    "Not yet prescribing Kisqali",
+    "No CDK4/6 starts yet",
+)
+SEGMENT_CUTS = (
+    0.6,
+    0.3,
+)  # share >= 0.6 Kisqali-first; >= 0.3 uses both; below that mainly abemaciclib (A37)
+NOT_CALLED_DAYS = 60
+
+
+def segment_of(nbrx: float, class_nbrx: float) -> str:
+    if class_nbrx <= 0:
+        return "No CDK4/6 starts yet"
+    if nbrx <= 0:
+        return "Not yet prescribing Kisqali"
+    share = nbrx / class_nbrx
+    if share >= SEGMENT_CUTS[0]:
+        return "Kisqali-first"
+    return "Uses both" if share >= SEGMENT_CUTS[1] else "Mainly abemaciclib"
+
+
+def adoption_segments(
+    as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
+) -> tuple[list[dict], dict[str, int]]:
+    """Target doctors per territory by adoption segment, with how many were not called in the last
+    ``NOT_CALLED_DAYS`` days. Only data published by ``as_of`` (lag, A13). Counts only, no doctor listed.
+    Returns (rows of territory x segment, doctors without prescription data per territory)."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    ctx = load_context(set_dir)
+    names = {t.territory_id: t.territory_name for t in visible(ctx.territories, as_of)}
+    hcp_terr = {
+        a.hcp_id: a.territory_id for a in visible(ctx.alignment, as_of) if a.territory_id in names
+    }
+    rx: dict[str, dict[str, float]] = {}
+    for r in _csv(brand):
+        if r["family"] == "B" and r["hcp_id"] in hcp_terr and _dt(r["available_at"]) <= as_of:
+            d = rx.setdefault(r["hcp_id"], {})
+            d[r["measure"]] = d.get(r["measure"], 0.0) + float(r["value"])
+    last_call: dict[str, datetime] = {}
+    for c in visible(ctx.calls, as_of):
+        if c.occurred_at <= as_of and c.occurred_at > last_call.get(c.hcp_id, datetime.min):
+            last_call[c.hcp_id] = c.occurred_at
+    cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
+    acc: dict[tuple[str, str], dict] = {}
+    no_data: dict[str, int] = {}
+    for h, tid in hcp_terr.items():
+        d = rx.get(h)
+        if (
+            not d or "class_nbrx" not in d
+        ):  # not in the demo brand set: unknown, never "zero" (missing stays unknown)
+            no_data[names[tid]] = no_data.get(names[tid], 0) + 1
+            continue
+        seg = segment_of(d.get("nbrx", 0.0), d["class_nbrx"])
+        row = acc.setdefault((tid, seg), {"territory_id": tid, "territory": names[tid], "segment": seg,
+                                          "doctors": 0, "not_called": 0})  # fmt: skip
+        row["doctors"] += 1
+        row["not_called"] += last_call.get(h, datetime.min) < cutoff
+    order = {s: i for i, s in enumerate(SEGMENTS)}
+    return sorted(acc.values(), key=lambda r: (r["territory_id"], order[r["segment"]])), no_data
+
+
+def safety_kpis(items: list[dict]) -> dict:
+    """Compliance view of field-reported potential safety information (A4: forward within one business day).
+    Counts and timeliness only; case content stays in the drug safety queue."""
+    flags = [i for i in items if i.get("kind") == "flag"]
+    fwd = [i for i in flags if i.get("forwarded_at")]
+    on_time = [i for i in fwd if i.get("forwarded_within_24h")]
+    hours = [i["hours_to_flag"] for i in flags if i.get("hours_to_flag") is not None]
+    return {"flags": len(flags), "forwarded": len(fwd), "on_time": len(on_time),
+            "not_forwarded": len(flags) - len(fwd),
+            "incomplete": sum(1 for i in items if i.get("kind") == "incomplete"),
+            "on_time_rate": len(on_time) / len(fwd) if fwd else None,
+            "median_hours_to_flag": statistics.median(hours) if hours else None}  # fmt: skip
+
+
+def adoption(crm_dir: Path | None = None) -> dict:
+    """Real usage of the assistant from the demo CRM (S087 frames adoption as usage, satisfaction and time): live
+    calls logged, AI result completeness and latency, suggestions rated helpful, actions marked done or handed off,
+    and AI tags the reviewer kept vs corrected. Zero until people use the app; never filled in."""
+    with crm.connect(crm_dir) as con:
+        q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
+        lat = [
+            r[0]
+            for r in con.execute("SELECT latency_s FROM ai_results WHERE latency_s IS NOT NULL")
+        ]
+        return {
+            "live_notes": q("SELECT COUNT(*) FROM notes WHERE origin = 'live'"),
+            "rep_confirmed": q("SELECT COUNT(*) FROM notes WHERE origin = 'live' AND rep_confirmed_at IS NOT NULL"),
+            "ai_results": q("SELECT COUNT(*) FROM ai_results"),
+            "ai_complete": q("SELECT COUNT(*) FROM ai_results WHERE status = 'complete'"),
+            "median_latency_s": statistics.median(lat) if lat else None,
+            "ratings": q("SELECT COUNT(*) FROM suggestion_ratings"),
+            "helpful": q("SELECT COUNT(*) FROM suggestion_ratings WHERE rating = 1"),
+            "marked_done": q("SELECT COUNT(*) FROM marks WHERE state = 'Done'"),
+            "marked_handed_off": q("SELECT COUNT(*) FROM marks WHERE state = 'Handed off'"),
+            "reviews": q("SELECT COUNT(*) FROM reviews"),
+            "reviews_kept": q("SELECT COUNT(*) FROM reviews WHERE decision = 'approve'"),
+        }  # fmt: skip
 
 
 def revenue_at_risk(open_issues: int, abandon_rate: float, value_per_patient: float) -> float:
@@ -976,10 +1152,10 @@ SOURCE_REGISTER = ROOT / "research/source_register.csv"
 ASSUMPTIONS = ROOT / "docs/ASSUMPTIONS.md"
 RESEARCH_NOTES = ROOT / "research/notes/2026-11-24_researcher_runs.md"
 LINEAGE_FILES = [
-    ("CRM call activity (ctx_v1 calls)", ROOT / "config/calls_rules.yaml"),
-    ("Territories, call plan, goals (ctx_v1)", ROOT / "config/territory_rules.yaml"),
-    ("Payers and PA policies (ctx_v1 formulary)", ROOT / "config/formulary_rules.yaml"),
-    ("Prescription data (brand_v3)", ROOT / "config/brand_rules.yaml"),
+    ("CRM call activity (ctx_v2 calls)", ROOT / "config/calls_rules.yaml"),
+    ("Territories, call plan, goals (ctx_v2)", ROOT / "config/territory_rules.yaml"),
+    ("Payers and PA policies (ctx_v2 formulary)", ROOT / "config/formulary_rules.yaml"),
+    ("Prescription data (brand_v4)", ROOT / "config/brand_rules.yaml"),
     ("Synthetic rep notes (generator)", ROOT / "docs/synthetic_data/SYNTHETIC_DATA_AGENT.md"),
 ]
 

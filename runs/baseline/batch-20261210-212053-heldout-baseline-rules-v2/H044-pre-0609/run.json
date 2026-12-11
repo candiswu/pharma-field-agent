@@ -1,0 +1,59 @@
+{
+  "run_id": "H044-pre-0609",
+  "mode": "pre_call",
+  "hcp_id": "H044",
+  "decision_at": "2026-06-09T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 2 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H044-N03",
+        "excerpt": "Asked Dr."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [],
+    "clarification_questions": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H044-N02",
+          "excerpt": "The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 2 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H044-N03\", \"excerpt\": \"Asked Dr.\"}], \"outstanding_items\": [], \"discussion_objectives\": [], \"clarification_questions\": [], \"safety\": {\"result\": \"unclear_review_needed\", \"evidence\": [{\"record_id\": \"H044-N02\", \"excerpt\": \"The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N01",
+    "H044-N02",
+    "H044-N03",
+    "H044-E01",
+    "H044-E02"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}

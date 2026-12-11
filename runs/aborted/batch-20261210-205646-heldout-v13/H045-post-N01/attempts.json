@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Nakamura reported that a new adjuvant patient's prescription has been at the specialty pharmacy for over a week and asked who could look into it.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H045-N01\",\"excerpt\":\"a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week and asked who could look into it\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; the note does not document that this connection has been made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N01\",\"excerpt\":\"Said I'd put his office in touch with the access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked who could look into a prescription delayed at the specialty pharmacy, and the rep committed to connecting his office with the access contact. No record shows that connection or any request was made yet.\",\"evidence\":[{\"record_id\":\"H045-N01\",\"excerpt\":\"asked who could look into it\"},{\"record_id\":\"H045-N01\",\"excerpt\":\"Said I'd put his office in touch with the access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4776,
+      "output_tokens": 787,
+      "reported_cost_usd": 0.034559400000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.872290999977849
+  }
+]

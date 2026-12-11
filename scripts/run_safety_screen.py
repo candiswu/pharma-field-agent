@@ -48,11 +48,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_freeze import require_frozen  # noqa: E402
 
 DEFAULT_MODEL = "claude-haiku-5-5"
-DEFAULT_DATA = "data/pilot/approved_v3"
+DEFAULT_DATA = "data/pilot/approved_v4"
 # The main agent's latest saved batch per split (its own `safety` result is compared, not re-run).
+# approved_v3 (Dec 4): dev batch-20261204-201019-dev-v11, held-out batch-20261204-195737-heldout-v11.
 MAIN_BATCH = {
-    "dev": "runs/recommendation/batch-20261204-201019-dev-v11",  # approved_v3 (after the Dec 4 name fix)
-    "heldout": "runs/recommendation/batch-20261204-195737-heldout-v11",  # approved_v3, run once
+    "dev": "runs/recommendation/batch-20261210-204848-dev-v13",  # approved_v4
+    "heldout": "runs/recommendation/batch-20261210-211118-heldout-v13",  # approved_v4, run once (eval-freeze-20261210)
 }
 OUT = ROOT / "runs/safety_screen"
 

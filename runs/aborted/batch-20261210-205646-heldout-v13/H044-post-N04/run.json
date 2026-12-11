@@ -1,0 +1,90 @@
+{
+  "run_id": "H044-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "decision_at": "2026-06-09T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitfield reported that the program's adjuvant pathway now lists both CDK4/6 options, an update to the tumor board pathway review discussed in earlier notes.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N04",
+            "excerpt": "She said the program's adjuvant pathway now lists both CDK4/6 options."
+          },
+          {
+            "record_id": "H044-N03",
+            "excerpt": "the tumor board wants more real-world experience before making a decision"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the monitoring schedule with Dr. Whitfield using the approved monitoring calendar; no request or question is recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H044-N04",
+            "excerpt": "Went through the monitoring schedule with the approved monitoring calendar."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a pathway update and a completed review of approved materials, with no request, question or logistics item needing follow-up. This does not mean all open items are resolved.",
+        "evidence": [
+          {
+            "record_id": "H044-N04",
+            "excerpt": "the program's adjuvant pathway now lists both CDK4/6 options"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitfield reported that the program's adjuvant pathway now lists both CDK4/6 options, an update to the tumor board pathway review discussed in earlier notes.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"She said the program's adjuvant pathway now lists both CDK4/6 options.\"},{\"record_id\":\"H044-N03\",\"excerpt\":\"the tumor board wants more real-world experience before making a decision\"}]},{\"summary\":\"The rep reviewed the monitoring schedule with Dr. Whitfield using the approved monitoring calendar; no request or question is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"Went through the monitoring schedule with the approved monitoring calendar.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records a pathway update and a completed review of approved materials, with no request, question or logistics item needing follow-up. This does not mean all open items are resolved.\",\"evidence\":[{\"record_id\":\"H044-N04\",\"excerpt\":\"the program's adjuvant pathway now lists both CDK4/6 options\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N04",
+    "H044-N01",
+    "H044-N02",
+    "H044-N03",
+    "H044-E01",
+    "H044-E02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5363,
+    "output_tokens": 667,
+    "reported_cost_usd": 0.0367432,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.744,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.739
+}

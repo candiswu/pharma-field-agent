@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the approved patient starter brochures that the oncology nurse requested in March, fulfilling the rep's earlier commitment to get back to her.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]},{\"summary\":\"The nurse acknowledged the delivery and said nothing else is needed right now.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"She said thanks and that nothing else is needed right now.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The requested materials were delivered, and the nurse said nothing else is needed right now. The current note raises no new request, question or logistics item.\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"nothing else is needed right now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5105,
+      "output_tokens": 569,
+      "reported_cost_usd": 0.032817599999999995,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 5.32455870899139
+  }
+]

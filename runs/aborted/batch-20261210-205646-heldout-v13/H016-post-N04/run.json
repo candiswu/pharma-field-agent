@@ -1,0 +1,102 @@
+{
+  "run_id": "H016-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-05-07T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Bell said he has not yet seen a written response to his medical information question.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          }
+        ]
+      },
+      {
+        "summary": "The rep submitted a medical information request for this question on 2026-03-27; the records do not show whether a response was sent or delivered.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Bell raised nothing else during this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "Nothing else he wanted to raise today."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "A medical information request was already submitted on 2026-03-27, so the rep should check its status with medical information instead of resubmitting it. The rep should not answer the comparative question directly.",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "he hadn't seen a written response to his medical information question yet"
+          },
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell said he has not yet seen a written response to his medical information question.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"}]},{\"summary\":\"The rep submitted a medical information request for this question on 2026-03-27; the records do not show whether a response was sent or delivered.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"Dr. Bell raised nothing else during this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"Nothing else he wanted to raise today.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request was already submitted on 2026-03-27, so the rep should check its status with medical information instead of resubmitting it. The rep should not answer the comparative question directly.\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"he hadn't seen a written response to his medical information question yet\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N04",
+    "H016-N01",
+    "H016-N02",
+    "H016-N03",
+    "H016-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5320,
+    "output_tokens": 781,
+    "reported_cost_usd": 0.0387894,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.857,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.853
+}

@@ -109,6 +109,16 @@ trend_model:
 # (A13); S036-S038 are global sales incl. metastatic. Real syndicated class data has the same
 # metastatic problem as Kisqali (abemaciclib's dose is the same in both settings), so this view is
 # adjuvant-only on purpose, like the rest of the data.
+# Target doctors without notes (ctx_v2 plan-only targets, IDs like T01-X01; Kira 2026-12-10). Syndicated prescription
+# data covers every prescriber, not only the ones a rep writes notes about, so these doctors get rows too. They have no
+# notes, so no anchors: the pattern is drawn from pattern_weights alone (not_reported stays possible, as for any
+# prescriber). Their practices are never in-house dispensers (cartons stay tied to the note practices). Goals for
+# ctx_v2 are recalibrated for the larger panel (territory_rules.yaml, district_forecast_by_set).
+plan_only_prescribers:
+  applies_to_sets: [brand_v4]
+  alignment: data/pilot/context/ctx_v2/alignment.csv
+  id_pattern: '^T\d+-X\d+$'
+
 class_view:
   applies_to_sets: [brand_v4]
   products: [Kisqali, abemaciclib]   # S007, S008

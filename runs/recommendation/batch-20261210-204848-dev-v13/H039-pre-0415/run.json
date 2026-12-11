@@ -1,0 +1,97 @@
+{
+  "run_id": "H039-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H039",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-20 Dr. Benson's coordinator reported that a specialty pharmacy was holding a new adjuvant Kisqali prescription pending the patient's coverage and asked who could help; the rep submitted an introduction to the access contact on 2026-01-21. On 2026-02-18 the coordinator said the access contact had reached her about the hold. On 2026-03-23 Dr. Benson said the pharmacy issue got handled, she thinks, but she wasn't sure of the details.",
+    "recap_evidence": [
+      {
+        "record_id": "H039-N01",
+        "excerpt": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help."
+      },
+      {
+        "record_id": "H039-E01",
+        "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold that Dr. Benson's coordinator raised."
+      },
+      {
+        "record_id": "H039-N02",
+        "excerpt": "She said the access contact reached her about the pharmacy hold."
+      },
+      {
+        "record_id": "H039-N03",
+        "excerpt": "She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The coordinator asked for help with a specialty pharmacy hold on a new adjuvant Kisqali prescription pending coverage. The rep's introduction to the access contact is documented, and the access contact reached the coordinator; the final resolution is not confirmed.",
+        "known_status": "contact_made",
+        "uncertainty": "Dr. Benson thinks the issue got handled but wasn't sure of the details. No record documents whether the hold was lifted or what the coverage outcome was.",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "Told her I would ask the access contact to call her."
+          },
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold that Dr. Benson's coordinator raised."
+          },
+          {
+            "record_id": "H039-N02",
+            "excerpt": "She said the access contact reached her about the pharmacy hold."
+          },
+          {
+            "record_id": "H039-N03",
+            "excerpt": "She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the specialty pharmacy hold raised on 2026-01-20 was resolved, or whether further access & reimbursement support is still needed.",
+      "Confirm the office still has the access contact's details for any future pharmacy or coverage questions, without discussing or promising any coverage outcome."
+    ],
+    "clarification_questions": [
+      "Is the coordinator who raised the pharmacy hold the right person to ask about its resolution at this visit, or should the rep ask the access contact for status instead?",
+      "Does the office need anything further from the access contact on this hold, or can the item be closed once the coordinator confirms it is resolved?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-20 Dr. Benson's coordinator reported that a specialty pharmacy was holding a new adjuvant Kisqali prescription pending the patient's coverage and asked who could help; the rep submitted an introduction to the access contact on 2026-01-21. On 2026-02-18 the coordinator said the access contact had reached her about the hold. On 2026-03-23 Dr. Benson said the pharmacy issue got handled, she thinks, but she wasn't sure of the details.\",\"recap_evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help.\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold that Dr. Benson's coordinator raised.\"},{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"},{\"record_id\":\"H039-N03\",\"excerpt\":\"She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details.\"}],\"outstanding_items\":[{\"description\":\"The coordinator asked for help with a specialty pharmacy hold on a new adjuvant Kisqali prescription pending coverage. The rep's introduction to the access contact is documented, and the access contact reached the coordinator; the final resolution is not confirmed.\",\"known_status\":\"contact_made\",\"uncertainty\":\"Dr. Benson thinks the issue got handled but wasn't sure of the details. No record documents whether the hold was lifted or what the coverage outcome was.\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"},{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold that Dr. Benson's coordinator raised.\"},{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"},{\"record_id\":\"H039-N03\",\"excerpt\":\"She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the specialty pharmacy hold raised on 2026-01-20 was resolved, or whether further access & reimbursement support is still needed.\",\"Confirm the office still has the access contact's details for any future pharmacy or coverage questions, without discussing or promising any coverage outcome.\"],\"clarification_questions\":[\"Is the coordinator who raised the pharmacy hold the right person to ask about its resolution at this visit, or should the rep ask the access contact for status instead?\",\"Does the office need anything further from the access contact on this hold, or can the item be closed once the coordinator confirms it is resolved?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N01",
+    "H039-N02",
+    "H039-N03",
+    "H039-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3696,
+    "output_tokens": 1178,
+    "reported_cost_usd": 0.0417164,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.99,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.984
+}

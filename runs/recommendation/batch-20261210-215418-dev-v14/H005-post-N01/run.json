@@ -1,0 +1,95 @@
+{
+  "run_id": "H005-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H005",
+  "decision_at": "2026-01-21T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Raman discussed in general terms how she decides which early breast cancer patients she considers for adjuvant therapy.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Raman mentioned that her team handles most of the paperwork for new starts.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Mentioned her team handles most of the paperwork for new starts"
+          }
+        ]
+      },
+      {
+        "summary": "The rep used the approved visual aid to review NATALEE enrollment and treatment duration, and recorded no requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "Used the approved visual aid to go over who was enrolled in NATALEE and how long treatment lasts"
+          },
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records a general on-label discussion and explicitly states no requests, so nothing in it needs follow-up. The mention of her team handling paperwork is context, not a request for help.",
+        "evidence": [
+          {
+            "record_id": "H005-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Raman discussed in general terms how she decides which early breast cancer patients she considers for adjuvant therapy.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Talked in general terms about how she decides which early breast cancer patients she considers for adjuvant therapy\"}]},{\"summary\":\"Dr. Raman mentioned that her team handles most of the paperwork for new starts.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Mentioned her team handles most of the paperwork for new starts\"}]},{\"summary\":\"The rep used the approved visual aid to review NATALEE enrollment and treatment duration, and recorded no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"Used the approved visual aid to go over who was enrolled in NATALEE and how long treatment lasts\"},{\"record_id\":\"H005-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records a general on-label discussion and explicitly states no requests, so nothing in it needs follow-up. The mention of her team handling paperwork is context, not a request for help.\",\"evidence\":[{\"record_id\":\"H005-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H005-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5075,
+    "output_tokens": 559,
+    "reported_cost_usd": 0.030391400000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.364,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.358
+}

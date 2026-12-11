@@ -1,7 +1,7 @@
 """PFNA Rep Assistant (front office). Run: `streamlit run app/rep_assistant/Home.py`.
 
 Private to one rep: sign in, see only your call plan. Reads saved results; no model calls.
-The back-office Command Center is a separate app and is intentionally not linked from here.
+The back-office Field Insights Hub is a separate app and is intentionally not linked from here.
 """
 
 from __future__ import annotations

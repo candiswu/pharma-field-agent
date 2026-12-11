@@ -1,0 +1,78 @@
+{
+  "run_id": "H041-pre-0602",
+  "mode": "pre_call",
+  "hcp_id": "H041",
+  "decision_at": "2026-06-02T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-22 the rep met Dr. Lam, his NP and a nurse at Harborview to review NATALEE. The NP's question on node-negative results by tumor size was submitted to medical information the same day, and brochures were left with the nurse. On 2026-02-24 Dr. Lam said the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP had received and shared the medical information response, and no later contact is recorded before this 2026-06-02 brief.",
+    "recap_evidence": [
+      {
+        "record_id": "H041-N01",
+        "excerpt": "His NP asked whether there are published results for node-negative patients broken out by tumor size."
+      },
+      {
+        "record_id": "H041-E01",
+        "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+      },
+      {
+        "record_id": "H041-N01",
+        "excerpt": "Left a supply of the brochures with her at the nurses' station."
+      },
+      {
+        "record_id": "H041-N02",
+        "excerpt": "the adjuvant setting is still new for his group"
+      },
+      {
+        "record_id": "H041-N03",
+        "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask the NP whether she has any follow-up questions on the medical information response; if so, route them to medical information or an MSL.",
+      "Ask the nursing staff whether they need more of the approved patient brochures on starting therapy, which were last left on 2026-01-22.",
+      "Confirm visit logistics and which members of Dr. Lam's team, such as the NP and nurses, should attend."
+    ],
+    "clarification_questions": [
+      "Has the NP raised any further questions since receiving the medical information response, which Dr. Lam mentioned on 2026-04-07?",
+      "Does the nurses' station still have enough of the approved brochures, or should the rep bring a new supply?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-22 the rep met Dr. Lam, his NP and a nurse at Harborview to review NATALEE. The NP's question on node-negative results by tumor size was submitted to medical information the same day, and brochures were left with the nurse. On 2026-02-24 Dr. Lam said the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP had received and shared the medical information response, and no later contact is recorded before this 2026-06-02 brief.\",\"recap_evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"His NP asked whether there are published results for node-negative patients broken out by tumor size.\"},{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Left a supply of the brochures with her at the nurses' station.\"},{\"record_id\":\"H041-N02\",\"excerpt\":\"the adjuvant setting is still new for his group\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask the NP whether she has any follow-up questions on the medical information response; if so, route them to medical information or an MSL.\",\"Ask the nursing staff whether they need more of the approved patient brochures on starting therapy, which were last left on 2026-01-22.\",\"Confirm visit logistics and which members of Dr. Lam's team, such as the NP and nurses, should attend.\"],\"clarification_questions\":[\"Has the NP raised any further questions since receiving the medical information response, which Dr. Lam mentioned on 2026-04-07?\",\"Does the nurses' station still have enough of the approved brochures, or should the rep bring a new supply?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"missing_details\":[],\"minimum_elements_documented\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N01",
+    "H041-N02",
+    "H041-N03",
+    "H041-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3931,
+    "output_tokens": 1040,
+    "reported_cost_usd": 0.039940500000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.783,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.777
+}

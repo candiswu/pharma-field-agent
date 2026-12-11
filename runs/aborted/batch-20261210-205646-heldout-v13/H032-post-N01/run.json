@@ -1,0 +1,81 @@
+{
+  "run_id": "H032-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H032",
+  "decision_at": "2026-01-08T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Kim stated he currently prescribes both CDK4/6 options in the adjuvant setting; this is informational only and does not prompt any action aimed at changing his prescribing.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H032-N01",
+            "excerpt": "he is currently prescribing both CDK4/6 options in the adjuvant setting"
+          }
+        ]
+      },
+      {
+        "summary": "The rep recorded that no requests were made during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H032-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note documents no requests, questions or logistics needing follow-up. This does not mean every issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H032-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Kim stated he currently prescribes both CDK4/6 options in the adjuvant setting; this is informational only and does not prompt any action aimed at changing his prescribing.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H032-N01\",\"excerpt\":\"he is currently prescribing both CDK4/6 options in the adjuvant setting\"}]},{\"summary\":\"The rep recorded that no requests were made during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H032-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note documents no requests, questions or logistics needing follow-up. This does not mean every issue is resolved.\",\"evidence\":[{\"record_id\":\"H032-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H032-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4763,
+    "output_tokens": 392,
+    "reported_cost_usd": 0.026524199999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.408,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.404
+}

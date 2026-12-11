@@ -1,0 +1,91 @@
+{
+  "run_id": "H041-pre-0602",
+  "mode": "pre_call",
+  "hcp_id": "H041",
+  "decision_at": "2026-06-02T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-22 the rep reviewed NATALEE results with Dr. Lam, his NP and a nurse at Harborview; Dr. Lam said he currently uses abemaciclib for most node-positive adjuvant patients, the NP asked a medical information question, and the nurse received patient brochures. On 2026-02-24 Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP had received the written medical information response and shared it with the group. No interaction is documented after 2026-04-07.",
+    "recap_evidence": [
+      {
+        "record_id": "H041-N01",
+        "excerpt": "Dr. Lam said that for now he uses abemaciclib for most of his node-positive adjuvant patients."
+      },
+      {
+        "record_id": "H041-N01",
+        "excerpt": "Left a supply of the brochures with her at the nurses' station."
+      },
+      {
+        "record_id": "H041-N02",
+        "excerpt": "He said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group."
+      },
+      {
+        "record_id": "H041-N03",
+        "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The NP's question about published node-negative results by tumor size was submitted to medical information, and Dr. Lam reported that the NP received the written response. It appears resolved; any follow-up questions should go back to medical information.",
+        "known_status": "request_addressed",
+        "uncertainty": "Receipt is documented only through Dr. Lam's secondhand report. It is unknown whether the NP has follow-up questions.",
+        "evidence": [
+          {
+            "record_id": "H041-E01",
+            "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+          },
+          {
+            "record_id": "H041-N03",
+            "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the NP whether the medical information response fully answered her question, and offer to submit a new medical information request for any follow-up.",
+      "Check with the nurse whether the patient brochures on starting therapy left on 2026-01-22 need restocking.",
+      "Confirm the visit logistics and who in Dr. Lam's group (physician, NP, nursing staff) is available to meet, given no documented contact since 2026-04-07."
+    ],
+    "clarification_questions": [
+      "Has there been any contact with Dr. Lam's office since 2026-04-07 that is not in these records?",
+      "Does the NP have any follow-up questions after the medical information response that would need a new medical information request?",
+      "Does the nursing staff still have enough patient brochures, or have they asked for other approved resources?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-22 the rep reviewed NATALEE results with Dr. Lam, his NP and a nurse at Harborview; Dr. Lam said he currently uses abemaciclib for most node-positive adjuvant patients, the NP asked a medical information question, and the nurse received patient brochures. On 2026-02-24 Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group. On 2026-04-07 Dr. Lam said his NP had received the written medical information response and shared it with the group. No interaction is documented after 2026-04-07.\",\"recap_evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"Dr. Lam said that for now he uses abemaciclib for most of his node-positive adjuvant patients.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Left a supply of the brochures with her at the nurses' station.\"},{\"record_id\":\"H041-N02\",\"excerpt\":\"He said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}],\"outstanding_items\":[{\"description\":\"The NP's question about published node-negative results by tumor size was submitted to medical information, and Dr. Lam reported that the NP received the written response. It appears resolved; any follow-up questions should go back to medical information.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Receipt is documented only through Dr. Lam's secondhand report. It is unknown whether the NP has follow-up questions.\",\"evidence\":[{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}]}],\"discussion_objectives\":[\"Ask the NP whether the medical information response fully answered her question, and offer to submit a new medical information request for any follow-up.\",\"Check with the nurse whether the patient brochures on starting therapy left on 2026-01-22 need restocking.\",\"Confirm the visit logistics and who in Dr. Lam's group (physician, NP, nursing staff) is available to meet, given no documented contact since 2026-04-07.\"],\"clarification_questions\":[\"Has there been any contact with Dr. Lam's office since 2026-04-07 that is not in these records?\",\"Does the NP have any follow-up questions after the medical information response that would need a new medical information request?\",\"Does the nursing staff still have enough patient brochures, or have they asked for other approved resources?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N01",
+    "H041-N02",
+    "H041-N03",
+    "H041-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3929,
+    "output_tokens": 1306,
+    "reported_cost_usd": 0.0327599,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.426,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.419
+}

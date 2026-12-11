@@ -1,0 +1,73 @@
+{
+  "note_id": "H036-N01",
+  "hcp_id": "H036",
+  "speaker_role": "physician",
+  "available_at": "2026-01-27T19:00:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Walsh, she had elevated liver enzymes, and he stopped her treatment."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "liver_abnormal: 'elevated liver'; dose_change: 'stopped her treatment'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL 5.5 hepatotoxicity",
+        "matched": "elevated liver",
+        "excerpt": "Walsh, she had elevated liver enzymes, and he stopped her treatment.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "stopped her treatment",
+        "excerpt": "Walsh, she had elevated liver enzymes, and he stopped her treatment.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports a patient on adjuvant Kisqali with elevated liver enzymes whose treatment was stopped, which is a possible adverse event with a treatment interruption.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"Per Dr. Walsh, she had elevated liver enzymes, and he stopped her treatment.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports a patient on adjuvant Kisqali with elevated liver enzymes whose treatment was stopped, which is a possible adverse event with a treatment interruption.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2222,
+      "output_tokens": 314,
+      "reported_cost_usd": 0.00064622
+    },
+    "latency_s": 2.91,
+    "attempts": 1
+  },
+  "rules_version": "rules-v2",
+  "prompt_version": "safety_screen_v3"
+}

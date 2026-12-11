@@ -1,0 +1,81 @@
+{
+  "run_id": "H025-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-01-30T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Siddiqui said things are going smoothly with her adjuvant patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "She said things are going smoothly with her adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left the approved dosing card for the nurses, and the note records no requests.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "Left the approved dosing card for her nurses. No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note raises no requests, questions or open logistics. The dosing card was already left.",
+        "evidence": [
+          {
+            "record_id": "H025-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Siddiqui said things are going smoothly with her adjuvant patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"She said things are going smoothly with her adjuvant patients.\"}]},{\"summary\":\"The rep left the approved dosing card for the nurses, and the note records no requests.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"Left the approved dosing card for her nurses. No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no requests, questions or open logistics. The dosing card was already left.\",\"evidence\":[{\"record_id\":\"H025-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4769,
+    "output_tokens": 359,
+    "reported_cost_usd": 0.025886600000000003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.862,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.856
+}

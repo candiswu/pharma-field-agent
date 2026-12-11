@@ -40,7 +40,7 @@ from validate_data import validate  # noqa: E402
 from pfna.insights import latest_run  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
-GATE = ROOT / "runs/eval_gate/baseline_v3.json"
+GATE = ROOT / "runs/eval_gate/baseline_v4.json"
 OUT = ROOT / "docs/NUMBERS.md"
 
 
@@ -73,14 +73,14 @@ def build() -> str:
     meta = notes_meta()
     gate = json.loads(GATE.read_text())
     m, c = gate["metrics"], gate["counts"]
-    rep = validate(DATA, ROOT / "data/pilot/context/ctx_v1", ROOT / "data/pilot/brand/brand_v3",
+    rep = validate(DATA, ROOT / "data/pilot/context/ctx_v2", ROOT / "data/pilot/brand/brand_v4",
                    ROOT / "eval/answers")  # fmt: skip
     lv = ltv["inputs"]
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
 
     rows = [
-        ("Data", "Doctors (approved_v3)", f"{len(hcp_names())}", "data/pilot/approved_v3/hcps.csv"),
-        ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v3/notes.csv"),
+        ("Data", "Doctors (approved_v4)", f"{len(hcp_names())}", "data/pilot/approved_v4/hcps.csv"),
+        ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v4/notes.csv"),
         ("Data", "Data-check results", f"{sum(rep.checks.values()):,} checks, {len(rep.errors)} errors, {len(rep.warnings)} warnings (explained)", "scripts/validate_data.py"),
         ("Quality", "Dev cases passing every check", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
         ("Quality", "Held-out cases passing (never tuned on, run once)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),

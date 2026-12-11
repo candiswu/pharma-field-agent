@@ -328,13 +328,16 @@ def generate(
     anchors: dict[str, list[dict]],
     class_view: bool = False,
     trend: bool = False,
+    plan_only: re.Pattern | None = None,
 ) -> tuple[list[dict], dict]:
     months, beh, seed, lag = rules["months"], rules["behaviour"], rules["seed"], rules["lag_days"]
     label, meas = rules["source_label"], rules["measures"]
     rows, decisions = [], {}
     site_trx: dict[str, list[int]] = {}
     site_reduced: dict[str, list[int]] = {}
-    dispensing = _dispensing_sites(sorted(set(sites.values())), beh, seed)
+    note_sites = sorted({s for h, s in sites.items() if not plan_only or not plan_only.match(h)})
+    # note practices only (plan-only targets never dispense)
+    dispensing = _dispensing_sites(note_sites, beh, seed)
     for hcp_id in sorted(sites):
         if hcp_id not in anchors:
             raise ValueError(f"{hcp_id}: no anchor file (run the anchors step first)")
@@ -539,7 +542,16 @@ def build_brand_set(root: Path, note_sets: list[str], set_dir: Path, raw_dir: Pa
     problems = stale_anchors(root, note_sets, anchors)
     class_view = set_dir.name in rules.get("class_view", {}).get("applies_to_sets", [])
     trend = set_dir.name in rules.get("trend_model", {}).get("applies_to_sets", [])
-    rows, decisions = generate(rules, sites, anchors, class_view, trend)
+    po = rules.get("plan_only_prescribers", {})
+    plan_only = None
+    if set_dir.name in po.get("applies_to_sets", []):
+        plan_only = re.compile(po["id_pattern"])
+        with (root / po["alignment"]).open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if plan_only.match(r["hcp_id"]):
+                    sites.setdefault(r["hcp_id"], r["site_id"])
+                    anchors.setdefault(r["hcp_id"], [])  # no notes, so nothing anchors the pattern
+    rows, decisions = generate(rules, sites, anchors, class_view, trend, plan_only)
     if trend:
         problems += trend_problems(rows, rules)
     problems += check_alignment(rows, {h: anchors[h] for h in sites}, rules["months"], rules)

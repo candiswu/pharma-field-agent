@@ -1,0 +1,97 @@
+{
+  "run_id": "H039-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "decision_at": "2026-03-23T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Benson said she believes the specialty pharmacy issue was handled but was unsure of the details, so the outcome is unconfirmed.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H039-N03",
+            "excerpt": "She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details."
+          }
+        ]
+      },
+      {
+        "summary": "Access help is already underway for this pharmacy hold: the rep submitted an introduction to the access contact, and the coordinator later confirmed the access contact reached her; no record documents the final outcome.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H039-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold"
+          },
+          {
+            "record_id": "H039-N02",
+            "excerpt": "She said the access contact reached her about the pharmacy hold."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician's status update is uncertain, and access support is already in progress, so the rep could confirm with the coordinator or the access contact whether the pharmacy hold was resolved. This avoids opening a duplicate request.",
+        "evidence": [
+          {
+            "record_id": "H039-N03",
+            "excerpt": "the pharmacy issue got handled, she thinks, but wasn't sure of the details"
+          },
+          {
+            "record_id": "H039-N02",
+            "excerpt": "the access contact reached her about the pharmacy hold"
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the specialty pharmacy hold was actually resolved; the coordinator, who raised it, may know."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Benson said she believes the specialty pharmacy issue was handled but was unsure of the details, so the outcome is unconfirmed.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H039-N03\",\"excerpt\":\"She mentioned the pharmacy issue got handled, she thinks, but wasn't sure of the details.\"}]},{\"summary\":\"Access help is already underway for this pharmacy hold: the rep submitted an introduction to the access contact, and the coordinator later confirmed the access contact reached her; no record documents the final outcome.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold\"},{\"record_id\":\"H039-N02\",\"excerpt\":\"She said the access contact reached her about the pharmacy hold.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician's status update is uncertain, and access support is already in progress, so the rep could confirm with the coordinator or the access contact whether the pharmacy hold was resolved. This avoids opening a duplicate request.\",\"evidence\":[{\"record_id\":\"H039-N03\",\"excerpt\":\"the pharmacy issue got handled, she thinks, but wasn't sure of the details\"},{\"record_id\":\"H039-N02\",\"excerpt\":\"the access contact reached her about the pharmacy hold\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[\"Whether the specialty pharmacy hold was actually resolved; the coordinator, who raised it, may know.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N03",
+    "H039-N01",
+    "H039-N02",
+    "H039-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5303,
+    "output_tokens": 968,
+    "reported_cost_usd": 0.0402908,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.541,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.534
+}

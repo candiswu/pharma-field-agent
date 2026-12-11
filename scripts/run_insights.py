@@ -54,11 +54,11 @@ from pfna.model_client import ModelResponse  # noqa: E402
 from pfna.retrieval import load_notes  # noqa: E402
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
-DEFAULT_DATA = ROOT / "data/pilot/approved_v3"
+DEFAULT_DATA = ROOT / "data/pilot/approved_v4"
 # Region mapping: the data spine's agreed territory alignment (ctx_v1), read as of --as-of, so the
 # Brand insights and Field leadership pages put every HCP in the same region. A CSV with
 # hcp_id,territory columns (e.g. Kira's older data/dashboard/territories.csv) still works.
-DEFAULT_TERRITORIES = ROOT / "data/pilot/context/ctx_v1"
+DEFAULT_TERRITORIES = ROOT / "data/pilot/context/ctx_v2"
 FORBIDDEN = ("eval", "scenarios")
 
 
@@ -283,10 +283,10 @@ def main() -> int:
         "notes_in_set": len(all_notes),
         "notes_processed": len(notes),
         "territories_file": str(Path(args.territories).resolve().relative_to(ROOT)),
-        "territories_source": "ctx_v1 alignment (as of run date)"
+        "territories_source": f"{Path(args.territories).name} alignment (as of run date)"
         if Path(args.territories).is_dir()
         else "csv mapping",
-        # ctx_v1's alignment itself rests on PROPOSED data-spine rules (T1-T9), so still a proposal
+        # the data spine's alignment rests on PROPOSED data-spine rules (T1-T9), so still a proposal
         "territories_is_proposal": True,
         "thresholds": {"a14": a14.describe(), "demo": demo.describe()},
     }

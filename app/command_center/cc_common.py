@@ -1,4 +1,4 @@
-"""Shared pieces for every Command Center page: login, role checks, header line, footer.
+"""Shared pieces for every Field Insights Hub page: login, role checks, header line, footer.
 
 Login is a demo role check for internal users, read from the `[command_center.users]` section of
 `.streamlit/secrets.toml` (never committed; see `app/command_center/secrets.toml.example`). It is not production authentication: no hashing, no SSO.
@@ -59,7 +59,7 @@ def _users() -> dict:
 
 def check_login(username: str, password: str) -> str | None:
     """Return the role if the demo credentials match and the role is internal; else None."""
-    u = _users().get(username)
+    u = _users().get(username.strip().lower())
     if not u:
         return None
     if not hmac.compare_digest(str(u.get("password", "")), password):
@@ -75,7 +75,7 @@ def current_role() -> str | None:
 
 
 def login_form() -> None:
-    ui.brand_mark("Command Center")
+    ui.brand_mark("Field Insights Hub")
     ui.header(
         "Sign in",
         "Back office for brand, field leadership, drug safety and AI operations. "
@@ -95,7 +95,7 @@ def login_form() -> None:
             role = check_login(username, password)
             if role:
                 st.session_state["cc_role"] = role
-                st.session_state["cc_user"] = username
+                st.session_state["cc_user"] = username.strip().lower()
                 st.rerun()
             else:
                 st.error("Sign-in failed. Internal roles only; field reps have no access.")
@@ -116,7 +116,7 @@ def sidebar_user() -> None:
 
 def page_setup(title: str, who_and_decision: str, section: str | None = None) -> None:
     """Header for every page: small section label, title, and one line on who it is for."""
-    st.set_page_config(page_title=f"{title} · PFNA Command Center", layout="wide")
+    st.set_page_config(page_title=f"{title} · PFNA Field Insights Hub", layout="wide")
     ui.style()
     sidebar_user()
     ui.header(title, who_and_decision, eyebrow=section)

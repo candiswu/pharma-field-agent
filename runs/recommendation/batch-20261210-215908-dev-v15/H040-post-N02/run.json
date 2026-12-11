@@ -1,0 +1,134 @@
+{
+  "run_id": "H040-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "decision_at": "2026-02-11T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep met the practice's oncology pharmacist at the Ashford pharmacy, following up on Dr. Castellano's earlier request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "met the practice's oncology pharmacist, per Dr. Castellano's request"
+          },
+          {
+            "record_id": "H040-N01",
+            "excerpt": "asked me to meet her oncology pharmacist, who handles refills and dose changes"
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacist asked for the approved 21-days-on, 7-days-off dosing card for patients.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "She asked for the approved dosing card showing the 21 days on, 7 days off schedule to give to patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep records leaving a stack of the dosing cards with the pharmacist.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "Left a stack with her."
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacist reported that a couple of patients on adjuvant Kisqali had a dose reduction after high liver test results.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high"
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the pharmacist the report would go to drug safety, but the records do not document that it was forwarded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The requested dosing card was provided during the visit, and the note raises no other commercial request. The safety report is handled only through the safety screen.",
+        "evidence": [
+          {
+            "record_id": "H040-N02",
+            "excerpt": "Left a stack with her."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H040-N02",
+          "excerpt": "a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); liver tests came back high, followed by dose reduction in a couple of patients",
+      "missing_details": [
+        "identifiable patient details (e.g., initials, age, sex) for each patient",
+        "exact number of patients affected",
+        "pharmacist's name and contact details",
+        "specific liver test results and values",
+        "dates of onset and of the dose reduction",
+        "outcome or current status of the patients",
+        "concomitant medications and relevant history",
+        "no record yet shows the report was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep met the practice's oncology pharmacist at the Ashford pharmacy, following up on Dr. Castellano's earlier request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"met the practice's oncology pharmacist, per Dr. Castellano's request\"},{\"record_id\":\"H040-N01\",\"excerpt\":\"asked me to meet her oncology pharmacist, who handles refills and dose changes\"}]},{\"summary\":\"The pharmacist asked for the approved 21-days-on, 7-days-off dosing card for patients.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"She asked for the approved dosing card showing the 21 days on, 7 days off schedule to give to patients.\"}]},{\"summary\":\"The rep records leaving a stack of the dosing cards with the pharmacist.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"Left a stack with her.\"}]},{\"summary\":\"The pharmacist reported that a couple of patients on adjuvant Kisqali had a dose reduction after high liver test results.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high\"}]},{\"summary\":\"The rep told the pharmacist the report would go to drug safety, but the records do not document that it was forwarded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"Told her I need to pass that on to our drug safety team and they may contact the pharmacy for details.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The requested dosing card was provided during the visit, and the note raises no other commercial request. The safety report is handled only through the safety screen.\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"Left a stack with her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H040-N02\",\"excerpt\":\"a couple of their patients on adjuvant Kisqali had a dose reduction after liver tests came back high\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); liver tests came back high, followed by dose reduction in a couple of patients\",\"missing_details\":[\"identifiable patient details (e.g., initials, age, sex) for each patient\",\"exact number of patients affected\",\"pharmacist's name and contact details\",\"specific liver test results and values\",\"dates of onset and of the dose reduction\",\"outcome or current status of the patients\",\"concomitant medications and relevant history\",\"no record yet shows the report was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N02",
+    "H040-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5386,
+    "output_tokens": 1295,
+    "reported_cost_usd": 0.0470271,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.713,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.676
+}

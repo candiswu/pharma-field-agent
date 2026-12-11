@@ -1,0 +1,85 @@
+{
+  "run_id": "H022-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-01-21T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks stated he uses both CDK4/6 options in the adjuvant setting, choosing based on the individual patient.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H022-N01",
+            "excerpt": "He uses both CDK4/6 options in the adjuvant setting, picking based on the individual patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep visited between clinic patients and recorded that no requests were made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H022-N01",
+            "excerpt": "Stopped in to see Dr. Brooks between clinic patients."
+          },
+          {
+            "record_id": "H022-N01",
+            "excerpt": "No requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no request, question, access issue or logistics item to act on. The physician's description of how he chooses treatment is his clinical decision and does not call for any action.",
+        "evidence": [
+          {
+            "record_id": "H022-N01",
+            "excerpt": "No requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks stated he uses both CDK4/6 options in the adjuvant setting, choosing based on the individual patient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H022-N01\",\"excerpt\":\"He uses both CDK4/6 options in the adjuvant setting, picking based on the individual patient.\"}]},{\"summary\":\"The rep visited between clinic patients and recorded that no requests were made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H022-N01\",\"excerpt\":\"Stopped in to see Dr. Brooks between clinic patients.\"},{\"record_id\":\"H022-N01\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no request, question, access issue or logistics item to act on. The physician's description of how he chooses treatment is his clinical decision and does not call for any action.\",\"evidence\":[{\"record_id\":\"H022-N01\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4754,
+    "output_tokens": 442,
+    "reported_cost_usd": 0.0274476,
+    "attempts": 1,
+    "retried_calls": 1,
+    "wall_s": 6.552,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.544
+}

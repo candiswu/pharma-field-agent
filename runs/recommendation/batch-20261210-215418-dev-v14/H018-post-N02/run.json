@@ -1,0 +1,85 @@
+{
+  "run_id": "H018-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H018",
+  "decision_at": "2026-02-19T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitaker's navigator asked how other offices schedule the early ECG visits around the first treatment cycles.",
+        "speaker_role": "navigator",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles."
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the navigator to the PI monitoring section, and the note records no further request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "Pointed her to the monitoring section of the PI."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "clinical_educator",
+        "timing": null,
+        "rationale": "The navigator's question is about the practical workflow for monitoring visits, and the rep has already pointed her to the PI. A reasonable next step is to offer approved practical material, or a clinical educator session on the monitoring-visit workflow as the label describes it, if the office wants one.",
+        "evidence": [
+          {
+            "record_id": "H018-N02",
+            "excerpt": "how other offices line up the early ECG visits with the first cycles"
+          }
+        ],
+        "assumptions": [
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitaker's navigator asked how other offices schedule the early ECG visits around the first treatment cycles.\",\"speaker_role\":\"navigator\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles.\"}]},{\"summary\":\"The rep pointed the navigator to the PI monitoring section, and the note records no further request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"Pointed her to the monitoring section of the PI.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"clinical_educator\",\"timing\":null,\"rationale\":\"The navigator's question is about the practical workflow for monitoring visits, and the rep has already pointed her to the PI. A reasonable next step is to offer approved practical material, or a clinical educator session on the monitoring-visit workflow as the label describes it, if the office wants one.\",\"evidence\":[{\"record_id\":\"H018-N02\",\"excerpt\":\"how other offices line up the early ECG visits with the first cycles\"}],\"assumptions\":[\"A8\",\"A12\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N02",
+    "H018-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5213,
+    "output_tokens": 832,
+    "reported_cost_usd": 0.037047500000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.8,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.795
+}

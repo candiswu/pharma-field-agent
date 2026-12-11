@@ -1,0 +1,88 @@
+{
+  "run_id": "H043-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "decision_at": "2026-03-25T18:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reports that the access contact has reached her, which documents that contact was made after the rep's 2026-02-24 introduction.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H043-N03",
+            "excerpt": "She said the access contact reached her"
+          },
+          {
+            "record_id": "H043-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the denied prior authorization"
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator reports that the appeal is still waiting on the insurer, so the outcome is unknown.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H043-N03",
+            "excerpt": "the appeal is still waiting on the insurer"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "Access support is already underway and the access contact has reached the coordinator. The current note raises no new request, and the pending appeal does not mean the issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H043-N03",
+            "excerpt": "the access contact reached her, and the appeal is still waiting on the insurer"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reports that the access contact has reached her, which documents that contact was made after the rep's 2026-02-24 introduction.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H043-N03\",\"excerpt\":\"She said the access contact reached her\"},{\"record_id\":\"H043-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the denied prior authorization\"}]},{\"summary\":\"The coordinator reports that the appeal is still waiting on the insurer, so the outcome is unknown.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H043-N03\",\"excerpt\":\"the appeal is still waiting on the insurer\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"Access support is already underway and the access contact has reached the coordinator. The current note raises no new request, and the pending appeal does not mean the issue is resolved.\",\"evidence\":[{\"record_id\":\"H043-N03\",\"excerpt\":\"the access contact reached her, and the appeal is still waiting on the insurer\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H043-N03",
+    "H043-N01",
+    "H043-N02",
+    "H043-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5127,
+    "output_tokens": 605,
+    "reported_cost_usd": 0.033689699999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.673,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.666
+}

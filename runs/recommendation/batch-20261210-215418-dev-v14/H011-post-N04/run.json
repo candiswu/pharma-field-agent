@@ -1,0 +1,96 @@
+{
+  "run_id": "H011-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H011",
+  "decision_at": "2026-05-06T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist said the monitoring calendars have been useful.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "She said the monitoring calendars have been useful"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Lindqvist asked whether there is an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+          }
+        ]
+      },
+      {
+        "summary": "The note records no other requests from Dr. Lindqvist.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Lindqvist asked for a specific approved patient-facing material on early ECG monitoring visits, and the note does not record it as given. The rep can check whether such an approved sheet exists and provide it if so, without adding any clinical commentary.",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist said the monitoring calendars have been useful.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the monitoring calendars have been useful\"}]},{\"summary\":\"Dr. Lindqvist asked whether there is an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]},{\"summary\":\"The note records no other requests from Dr. Lindqvist.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Lindqvist asked for a specific approved patient-facing material on early ECG monitoring visits, and the note does not record it as given. The rep can check whether such an approved sheet exists and provide it if so, without adding any clinical commentary.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N04",
+    "H011-N01",
+    "H011-N02",
+    "H011-N03",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5712,
+    "output_tokens": 794,
+    "reported_cost_usd": 0.040298200000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.324,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.317
+}

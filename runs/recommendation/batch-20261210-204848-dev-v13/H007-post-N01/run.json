@@ -1,0 +1,81 @@
+{
+  "run_id": "H007-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H007",
+  "decision_at": "2026-01-13T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep visited Riverside but could not see Dr. Vasquez, who was in clinic all day, and left a card with the front desk.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Dr. Vasquez in clinic all day, not available. Left card with front desk."
+          }
+        ]
+      },
+      {
+        "summary": "The rep plans to try visiting again next month; no request, question or logistics issue was raised by the office.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "next month",
+        "rationale": "The note documents only an unsuccessful visit and the rep's own stated plan to return next month. No office request or open issue is raised.",
+        "evidence": [
+          {
+            "record_id": "H007-N01",
+            "excerpt": "Will try again next month."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep visited Riverside but could not see Dr. Vasquez, who was in clinic all day, and left a card with the front desk.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Dr. Vasquez in clinic all day, not available. Left card with front desk.\"}]},{\"summary\":\"The rep plans to try visiting again next month; no request, question or logistics issue was raised by the office.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Will try again next month.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"next month\",\"rationale\":\"The note documents only an unsuccessful visit and the rep's own stated plan to return next month. No office request or open issue is raised.\",\"evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Will try again next month.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4748,
+    "output_tokens": 633,
+    "reported_cost_usd": 0.031191899999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.28,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.236
+}

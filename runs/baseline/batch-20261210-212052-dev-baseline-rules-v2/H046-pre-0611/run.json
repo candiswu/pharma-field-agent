@@ -1,0 +1,80 @@
+{
+  "run_id": "H046-pre-0611",
+  "mode": "pre_call",
+  "hcp_id": "H046",
+  "decision_at": "2026-06-11T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 1 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H046-N03",
+        "excerpt": "Stopped by Bluff City while Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H046-N03",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H046-N03",
+            "excerpt": "Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H046-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H046-N02",
+          "excerpt": "One of the nurses asked how often diarrhea is reported with Kisqali."
+        },
+        {
+          "record_id": "H046-N02",
+          "excerpt": "Pointed her to the adverse reactions section of the PI."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 1 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H046-N03\", \"excerpt\": \"Stopped by Bluff City while Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H046-N03\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H046-N03\", \"excerpt\": \"Her physician assistant asked what help exists for a patient worried about out-of-pocket cost for adjuvant Kisqali.\"}, {\"record_id\": \"H046-E01\", \"excerpt\": \"Submitted an introduction to the access contact regarding the patient cost question raised by Dr. Ellison's physician assistant at Bluff City Oncology.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"unclear_review_needed\", \"evidence\": [{\"record_id\": \"H046-N02\", \"excerpt\": \"One of the nurses asked how often diarrhea is reported with Kisqali.\"}, {\"record_id\": \"H046-N02\", \"excerpt\": \"Pointed her to the adverse reactions section of the PI.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N01",
+    "H046-N02",
+    "H046-N03",
+    "H046-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0007
+}

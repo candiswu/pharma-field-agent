@@ -1,0 +1,88 @@
+{
+  "run_id": "H039-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H039",
+  "decision_at": "2026-01-20T14:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Benson's coordinator reported that a specialty pharmacy is holding a new adjuvant Kisqali prescription pending resolution of the patient's coverage and asked who could help.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help."
+          }
+        ]
+      },
+      {
+        "summary": "The rep told the coordinator they would ask the access contact to call her; the note does not document that this request has been made.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "Dr. Benson's coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked who could help with a coverage issue holding a new prescription at the specialty pharmacy, and the rep committed to having the access contact call her. The note documents only the rep's intent, not a submitted request.",
+        "evidence": [
+          {
+            "record_id": "H039-N01",
+            "excerpt": "she asked who could help"
+          },
+          {
+            "record_id": "H039-N01",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Benson's coordinator reported that a specialty pharmacy is holding a new adjuvant Kisqali prescription pending resolution of the patient's coverage and asked who could help.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"A specialty pharmacy is holding a new adjuvant Kisqali prescription until the patient's coverage is sorted out, and she asked who could help.\"}]},{\"summary\":\"The rep told the coordinator they would ask the access contact to call her; the note does not document that this request has been made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"Dr. Benson's coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked who could help with a coverage issue holding a new prescription at the specialty pharmacy, and the rep committed to having the access contact call her. The note documents only the rep's intent, not a submitted request.\",\"evidence\":[{\"record_id\":\"H039-N01\",\"excerpt\":\"she asked who could help\"},{\"record_id\":\"H039-N01\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H039-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5028,
+    "output_tokens": 553,
+    "reported_cost_usd": 0.029848,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.339,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.335
+}

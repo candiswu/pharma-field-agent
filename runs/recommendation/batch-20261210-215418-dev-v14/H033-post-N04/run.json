@@ -1,0 +1,78 @@
+{
+  "run_id": "H033-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H033",
+  "decision_at": "2026-04-20T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off the monitoring calendars for Dr. Stone's nurse practitioner, fulfilling the request Dr. Stone made at the March visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H033-N04",
+            "excerpt": "Dropped off the monitoring calendars for Dr. Stone's nurse practitioner."
+          },
+          {
+            "record_id": "H033-N03",
+            "excerpt": "Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records that the requested monitoring calendars were delivered, and it raises no new request, question or logistics issue.",
+        "evidence": [
+          {
+            "record_id": "H033-N04",
+            "excerpt": "Dropped off the monitoring calendars"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the monitoring calendars for Dr. Stone's nurse practitioner, fulfilling the request Dr. Stone made at the March visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H033-N04\",\"excerpt\":\"Dropped off the monitoring calendars for Dr. Stone's nurse practitioner.\"},{\"record_id\":\"H033-N03\",\"excerpt\":\"Dr. Stone asked for an approved monitoring calendar for the ECG and liver tests that he can use with patients.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records that the requested monitoring calendars were delivered, and it raises no new request, question or logistics issue.\",\"evidence\":[{\"record_id\":\"H033-N04\",\"excerpt\":\"Dropped off the monitoring calendars\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H033-N04",
+    "H033-N01",
+    "H033-N02",
+    "H033-N03"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5326,
+    "output_tokens": 453,
+    "reported_cost_usd": 0.0302621,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.334,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.327
+}

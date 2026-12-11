@@ -1,0 +1,75 @@
+{
+  "run_id": "H028-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "decision_at": "2026-05-18T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reports nothing new from a brief after-clinic conversation with Dr. Alvarez and that the rep showed him the monitoring calendar his nurses have been using.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N04",
+            "excerpt": "Nothing new; showed him the monitoring calendar his nurses have been using."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics issue that needs follow-up. Earlier items (brochures delivered, QT report already forwarded on 2026-02-26) are not raised in this note.",
+        "evidence": [
+          {
+            "record_id": "H028-N04",
+            "excerpt": "Nothing new"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reports nothing new from a brief after-clinic conversation with Dr. Alvarez and that the rep showed him the monitoring calendar his nurses have been using.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N04\",\"excerpt\":\"Nothing new; showed him the monitoring calendar his nurses have been using.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records no request, question or logistics issue that needs follow-up. Earlier items (brochures delivered, QT report already forwarded on 2026-02-26) are not raised in this note.\",\"evidence\":[{\"record_id\":\"H028-N04\",\"excerpt\":\"Nothing new\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N04",
+    "H028-N01",
+    "H028-N02",
+    "H028-N03",
+    "H028-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5228,
+    "output_tokens": 478,
+    "reported_cost_usd": 0.0319813,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.835,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.831
+}

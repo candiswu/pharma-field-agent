@@ -1,0 +1,99 @@
+{
+  "run_id": "H009-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H009",
+  "decision_at": "2026-02-24T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "She asked how Kisqali and abemaciclib compare for her adjuvant patients."
+          }
+        ]
+      },
+      {
+        "summary": "The rep offered to submit a medical information request so she could get a direct response, and she accepted; no record documents that the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "Offered to put in a medical information request so she could get a response directly; she accepted."
+          }
+        ]
+      },
+      {
+        "summary": "The visit was short because the physician was running behind.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "She was running behind, so it was a short visit."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The physician asked an unsolicited comparative question and accepted a medical information request; the rep should not answer it. The records show the rep offered the request but do not show it was submitted.",
+        "evidence": [
+          {
+            "record_id": "H009-N02",
+            "excerpt": "She asked how Kisqali and abemaciclib compare for her adjuvant patients."
+          },
+          {
+            "record_id": "H009-N02",
+            "excerpt": "Offered to put in a medical information request so she could get a response directly; she accepted."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks asked how Kisqali and abemaciclib compare for her adjuvant patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"}]},{\"summary\":\"The rep offered to submit a medical information request so she could get a direct response, and she accepted; no record documents that the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}]},{\"summary\":\"The visit was short because the physician was running behind.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She was running behind, so it was a short visit.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The physician asked an unsolicited comparative question and accepted a medical information request; the rep should not answer it. The records show the rep offered the request but do not show it was submitted.\",\"evidence\":[{\"record_id\":\"H009-N02\",\"excerpt\":\"She asked how Kisqali and abemaciclib compare for her adjuvant patients.\"},{\"record_id\":\"H009-N02\",\"excerpt\":\"Offered to put in a medical information request so she could get a response directly; she accepted.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H009-N02",
+    "H009-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4909,
+    "output_tokens": 707,
+    "reported_cost_usd": 0.0340053,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.606,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.6
+}

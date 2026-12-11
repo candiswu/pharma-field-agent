@@ -31,7 +31,7 @@ def main() -> int:
     out = ROOT / "data/pilot/context" / args.set
 
     if args.check:
-        rules, notes, data = generate(ROOT, note_sets=args.notes)
+        rules, notes, data = generate(ROOT, note_sets=args.notes, set_name=args.set)
         errs = validate(rules, notes, data)
         for fname, text in render(rules, notes, data, args.set, ROOT).items():
             saved = out / fname

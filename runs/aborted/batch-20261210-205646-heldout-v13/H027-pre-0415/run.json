@@ -1,0 +1,90 @@
+{
+  "run_id": "H027-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H027",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-16 Dr. Mitchell said a patient's prior authorization for adjuvant Kisqali was stuck and asked who could help her staff, and the rep submitted an introduction to the access contact on 2026-02-17. Earlier, on 2026-01-12, front desk staff said a new staff member had taken over prior authorizations at Sunnyside Cancer Institute. On 2026-03-30 the rep reviewed NATALEE enrollment using the PI clinical studies section, and Dr. Mitchell had no questions. No record documents whether the access contact reached the office or how the authorization turned out.",
+    "recap_evidence": [
+      {
+        "record_id": "H027-N02",
+        "excerpt": "one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving"
+      },
+      {
+        "record_id": "H027-E01",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+      },
+      {
+        "record_id": "H027-N01",
+        "excerpt": "a new staff member has taken over prior authorizations for the practice"
+      },
+      {
+        "record_id": "H027-N03",
+        "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Mitchell asked who could help her staff with a stuck prior authorization for adjuvant Kisqali. The rep submitted an introduction to the access contact on 2026-02-17.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether the access contact reached the office, or what happened with the prior authorization or coverage.",
+        "evidence": [
+          {
+            "record_id": "H027-N02",
+            "excerpt": "She asked who on our side could help her staff with it."
+          },
+          {
+            "record_id": "H027-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Mitchell's office whether the access contact has connected with their staff about the stuck prior authorization, without commenting on any coverage outcome.",
+      "Confirm who now handles prior authorizations at Sunnyside, so access-related follow-up goes to the right staff member.",
+      "If the office still needs prior authorization help, re-route the request to the access & reimbursement contact rather than handling it directly."
+    ],
+    "clarification_questions": [
+      "Has the access contact recorded any outreach to Dr. Mitchell's office since the 2026-02-17 introduction?",
+      "Is the new prior authorization staff member mentioned on 2026-01-12 the person the access contact should work with, and do you have their name?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-16 Dr. Mitchell said a patient's prior authorization for adjuvant Kisqali was stuck and asked who could help her staff, and the rep submitted an introduction to the access contact on 2026-02-17. Earlier, on 2026-01-12, front desk staff said a new staff member had taken over prior authorizations at Sunnyside Cancer Institute. On 2026-03-30 the rep reviewed NATALEE enrollment using the PI clinical studies section, and Dr. Mitchell had no questions. No record documents whether the access contact reached the office or how the authorization turned out.\",\"recap_evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"},{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"},{\"record_id\":\"H027-N03\",\"excerpt\":\"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions.\"}],\"outstanding_items\":[{\"description\":\"Dr. Mitchell asked who could help her staff with a stuck prior authorization for adjuvant Kisqali. The rep submitted an introduction to the access contact on 2026-02-17.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether the access contact reached the office, or what happened with the prior authorization or coverage.\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"}]}],\"discussion_objectives\":[\"Ask Dr. Mitchell's office whether the access contact has connected with their staff about the stuck prior authorization, without commenting on any coverage outcome.\",\"Confirm who now handles prior authorizations at Sunnyside, so access-related follow-up goes to the right staff member.\",\"If the office still needs prior authorization help, re-route the request to the access & reimbursement contact rather than handling it directly.\"],\"clarification_questions\":[\"Has the access contact recorded any outreach to Dr. Mitchell's office since the 2026-02-17 introduction?\",\"Is the new prior authorization staff member mentioned on 2026-01-12 the person the access contact should work with, and do you have their name?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N01",
+    "H027-N02",
+    "H027-N03",
+    "H027-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3739,
+    "output_tokens": 1092,
+    "reported_cost_usd": 0.04034120000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.798,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.794
+}

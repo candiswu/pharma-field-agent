@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"An oncology nurse asked whether printed, patient-friendly starter materials are available that explain what to expect early in therapy, including the monitoring visits.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"one of the oncology nurses asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy, including the monitoring visits\"}]},{\"summary\":\"The rep said they would check which approved materials are available and get back to the nurse; the note does not record any materials as provided yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}]},{\"summary\":\"The care team meeting booked through the office manager took place, and Dr. Hartley attended part of it.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"Met with the care team. Dr. Hartley stayed for part of it.\"},{\"record_id\":\"H002-N02\",\"excerpt\":\"Booked time with the care team for March 12\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"oncology nurse who asked (H002 care team)\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The nurse asked for a specific resource: approved, printed patient-friendly starter materials covering early therapy and monitoring visits. The note records only the rep's promise to check, not that anything was provided.\",\"evidence\":[{\"record_id\":\"H002-N03\",\"excerpt\":\"asked if we have printed, patient-friendly starter materials\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"Told her I would check which approved materials are available and get back to her.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5340,
+      "output_tokens": 951,
+      "reported_cost_usd": 0.039739100000000006,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.560475750011392
+  }
+]

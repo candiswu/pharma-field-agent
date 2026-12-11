@@ -1,0 +1,102 @@
+{
+  "run_id": "H047-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "decision_at": "2026-03-10T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The coordinator reported that the benefits check was completed with the access contact's help, which updates the request from H047-N02 that the rep had introduced to the access contact (H047-E01).",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H047-N03",
+            "excerpt": "She said it was done with the access contact's help"
+          },
+          {
+            "record_id": "H047-N02",
+            "excerpt": "She asked who could help with a benefits check for a new adjuvant patient."
+          },
+          {
+            "record_id": "H047-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Pryor's coordinator asked about."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator said the patient has started treatment.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H047-N03",
+            "excerpt": "the patient has started treatment"
+          }
+        ]
+      },
+      {
+        "summary": "The rep called the coordinator to follow up on the benefits check.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N03",
+            "excerpt": "Called Dr. Pryor's coordinator to follow up on the benefits check."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The coordinator reports that the benefits check was completed with the access contact and raises no new request or question. Nothing further is actionable from this note.",
+        "evidence": [
+          {
+            "record_id": "H047-N03",
+            "excerpt": "She said it was done with the access contact's help"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The coordinator reported that the benefits check was completed with the access contact's help, which updates the request from H047-N02 that the rep had introduced to the access contact (H047-E01).\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H047-N03\",\"excerpt\":\"She said it was done with the access contact's help\"},{\"record_id\":\"H047-N02\",\"excerpt\":\"She asked who could help with a benefits check for a new adjuvant patient.\"},{\"record_id\":\"H047-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Pryor's coordinator asked about.\"}]},{\"summary\":\"The coordinator said the patient has started treatment.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H047-N03\",\"excerpt\":\"the patient has started treatment\"}]},{\"summary\":\"The rep called the coordinator to follow up on the benefits check.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N03\",\"excerpt\":\"Called Dr. Pryor's coordinator to follow up on the benefits check.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The coordinator reports that the benefits check was completed with the access contact and raises no new request or question. Nothing further is actionable from this note.\",\"evidence\":[{\"record_id\":\"H047-N03\",\"excerpt\":\"She said it was done with the access contact's help\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H047-N03",
+    "H047-N01",
+    "H047-N02",
+    "H047-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5312,
+    "output_tokens": 690,
+    "reported_cost_usd": 0.0349914,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.994,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.989
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": "H019-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H019",
+  "decision_at": "2026-01-14T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ruiz reported that the health plan returned a prior authorization for a patient starting adjuvant therapy requesting more documentation, and her office is struggling to get it through.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation"
+          },
+          {
+            "record_id": "H019-N01",
+            "excerpt": "her office has been struggling to get it through"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Ruiz asked who could help her office with the prior authorization.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "She asked who could help them."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to reach out to the office; this is a stated intent, not a documented submission.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "Said I'd ask the access contact to reach out to her office"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": null,
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "Dr. Ruiz asked who could help with a prior authorization returned for more documentation; the rep's plan to connect the access contact is not yet documented as submitted. Prior authorization help belongs to the access and reimbursement team.",
+        "evidence": [
+          {
+            "record_id": "H019-N01",
+            "excerpt": "She asked who could help them."
+          },
+          {
+            "record_id": "H019-N01",
+            "excerpt": "Said I'd ask the access contact to reach out to her office so they have someone to work through it with."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ruiz reported that the health plan returned a prior authorization for a patient starting adjuvant therapy requesting more documentation, and her office is struggling to get it through.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"the health plan sent back the prior authorization for a patient starting adjuvant therapy, asking for more documentation\"},{\"record_id\":\"H019-N01\",\"excerpt\":\"her office has been struggling to get it through\"}]},{\"summary\":\"Dr. Ruiz asked who could help her office with the prior authorization.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"She asked who could help them.\"}]},{\"summary\":\"The rep said they would ask the access contact to reach out to the office; this is a stated intent, not a documented submission.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"Said I'd ask the access contact to reach out to her office\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"Dr. Ruiz asked who could help with a prior authorization returned for more documentation; the rep's plan to connect the access contact is not yet documented as submitted. Prior authorization help belongs to the access and reimbursement team.\",\"evidence\":[{\"record_id\":\"H019-N01\",\"excerpt\":\"She asked who could help them.\"},{\"record_id\":\"H019-N01\",\"excerpt\":\"Said I'd ask the access contact to reach out to her office so they have someone to work through it with.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H019-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5149,
+    "output_tokens": 657,
+    "reported_cost_usd": 0.032293300000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.71,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.703
+}

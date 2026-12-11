@@ -1,0 +1,91 @@
+{
+  "run_id": "H021-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H021",
+  "decision_at": "2026-01-29T15:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep reviewed NATALEE results with Dr. Holloway using the approved visual aid, focused on the adjuvant-indicated stage II and III high-risk population.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H021-N01",
+            "excerpt": "Reviewed the NATALEE results with her using the approved visual aid"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Holloway said she is comfortable discussing adjuvant Kisqali with appropriate patients.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H021-N01",
+            "excerpt": "She said she's comfortable discussing adjuvant Kisqali with appropriate patients."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Holloway raised no questions or requests during the visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H021-N01",
+            "excerpt": "She had no questions."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records no questions, requests, access issues or logistics needing follow-up. This does not imply any issue is resolved.",
+        "evidence": [
+          {
+            "record_id": "H021-N01",
+            "excerpt": "She had no questions."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep reviewed NATALEE results with Dr. Holloway using the approved visual aid, focused on the adjuvant-indicated stage II and III high-risk population.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"Reviewed the NATALEE results with her using the approved visual aid\"}]},{\"summary\":\"Dr. Holloway said she is comfortable discussing adjuvant Kisqali with appropriate patients.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"She said she's comfortable discussing adjuvant Kisqali with appropriate patients.\"}]},{\"summary\":\"Dr. Holloway raised no questions or requests during the visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"She had no questions.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The note records no questions, requests, access issues or logistics needing follow-up. This does not imply any issue is resolved.\",\"evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"She had no questions.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H021-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4810,
+    "output_tokens": 503,
+    "reported_cost_usd": 0.016834799999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.869,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.864
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ferreira reported a patient is worried about out-of-pocket cost for adjuvant Kisqali and asked who could help.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"a patient is worried about what adjuvant Kisqali will cost out of pocket and asked who could help with that\"}]},{\"summary\":\"The rep said they would connect the office with the access contact; no record documents that this connection was made.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"Said I would put her office in touch with the access contact.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":null,\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The physician asked who could help with a patient's out-of-pocket cost concern, and the rep's promise to connect the office has no documented follow-through. Connect the office with the access and reimbursement contact for affordability support, without any coverage promises.\",\"evidence\":[{\"record_id\":\"H031-N01\",\"excerpt\":\"asked who could help with that\"},{\"record_id\":\"H031-N01\",\"excerpt\":\"Said I would put her office in touch with the access contact.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5111,
+      "output_tokens": 513,
+      "reported_cost_usd": 0.029142300000000003,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.94287570900633
+  }
+]

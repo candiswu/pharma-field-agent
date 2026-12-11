@@ -1,0 +1,99 @@
+{
+  "run_id": "H003-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H003",
+  "decision_at": "2026-02-05T18:20:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Okafor's nurse asked in general terms how practices organize the ECG and liver function test visits early in adjuvant therapy, to plan clinic scheduling.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "she is trying to plan clinic scheduling around them"
+          }
+        ]
+      },
+      {
+        "summary": "The rep pointed the nurse to the PI monitoring section and offered a medical information connection; whether she accepted is not recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Pointed her to the monitoring section of the Kisqali prescribing information."
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The rep offered a medical information connection for more detail on monitoring-visit planning, but the nurse's answer is not recorded. A follow-up would confirm whether she wants that connection, or label-based monitoring-workflow education under the prototype clinical-educator pathway.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          },
+          {
+            "record_id": "H003-N01",
+            "excerpt": "she is trying to plan clinic scheduling around them"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8",
+          "A12"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether the nurse wants the offered medical information connection or further detail beyond the prescribing information."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Okafor's nurse asked in general terms how practices organize the ECG and liver function test visits early in adjuvant therapy, to plan clinic scheduling.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"she is trying to plan clinic scheduling around them\"}]},{\"summary\":\"The rep pointed the nurse to the PI monitoring section and offered a medical information connection; whether she accepted is not recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Pointed her to the monitoring section of the Kisqali prescribing information.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The rep offered a medical information connection for more detail on monitoring-visit planning, but the nurse's answer is not recorded. A follow-up would confirm whether she wants that connection, or label-based monitoring-workflow education under the prototype clinical-educator pathway.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"she is trying to plan clinic scheduling around them\"}],\"assumptions\":[\"A3\",\"A8\",\"A12\"]}],\"missing_information\":[\"Whether the nurse wants the offered medical information connection or further detail beyond the prescribing information.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4826,
+    "output_tokens": 1256,
+    "reported_cost_usd": 0.0443472,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.139,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.134
+}

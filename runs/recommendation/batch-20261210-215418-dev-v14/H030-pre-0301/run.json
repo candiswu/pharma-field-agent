@@ -1,0 +1,88 @@
+{
+  "run_id": "H030-pre-0301",
+  "mode": "pre_call",
+  "hcp_id": "H030",
+  "decision_at": "2026-03-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-09 Dr. O'Neill at Brookside said his coordinator needed help checking a patient's insurance coverage for adjuvant Kisqali before the first prescription, and an access contact was offered. An introduction to the access contact was submitted on 2026-01-12. On 2026-02-05 the record states the access contact reached the coordinator and is helping with the benefits check; no outcome is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H030-N01",
+        "excerpt": "his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription"
+      },
+      {
+        "record_id": "H030-E01",
+        "excerpt": "Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office."
+      },
+      {
+        "record_id": "H030-N02",
+        "excerpt": "The access contact reached her and is helping her with the benefits check."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The coordinator's benefits check for adjuvant Kisqali is with the access contact, who reached her and is helping. No completion or coverage outcome is documented.",
+        "known_status": "contact_made",
+        "uncertainty": "Whether the benefits check is complete and what the coverage result is are unknown. Nothing after 2026-02-05 is documented.",
+        "evidence": [
+          {
+            "record_id": "H030-N01",
+            "excerpt": "Offered to have the access contact call his coordinator."
+          },
+          {
+            "record_id": "H030-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check question"
+          },
+          {
+            "record_id": "H030-N02",
+            "excerpt": "The access contact reached her and is helping her with the benefits check."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. O'Neill's coordinator whether she still needs anything from the access contact for the benefits check, without discussing or promising any coverage outcome.",
+      "Confirm the coordinator still has the access contact's details and knows to bring any further coverage questions to access & reimbursement."
+    ],
+    "clarification_questions": [
+      "Has the access contact or the coordinator reported that the benefits check is finished, and is any follow-up still pending?",
+      "Is the coordinator the right person to meet at this visit, or should the time go to Dr. O'Neill?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-09 Dr. O'Neill at Brookside said his coordinator needed help checking a patient's insurance coverage for adjuvant Kisqali before the first prescription, and an access contact was offered. An introduction to the access contact was submitted on 2026-01-12. On 2026-02-05 the record states the access contact reached the coordinator and is helping with the benefits check; no outcome is documented.\",\"recap_evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"his coordinator needs help checking what a patient's insurance will cover for adjuvant Kisqali before the first prescription\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question from Dr. O'Neill's office.\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}],\"outstanding_items\":[{\"description\":\"The coordinator's benefits check for adjuvant Kisqali is with the access contact, who reached her and is helping. No completion or coverage outcome is documented.\",\"known_status\":\"contact_made\",\"uncertainty\":\"Whether the benefits check is complete and what the coverage result is are unknown. Nothing after 2026-02-05 is documented.\",\"evidence\":[{\"record_id\":\"H030-N01\",\"excerpt\":\"Offered to have the access contact call his coordinator.\"},{\"record_id\":\"H030-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check question\"},{\"record_id\":\"H030-N02\",\"excerpt\":\"The access contact reached her and is helping her with the benefits check.\"}]}],\"discussion_objectives\":[\"Ask Dr. O'Neill's coordinator whether she still needs anything from the access contact for the benefits check, without discussing or promising any coverage outcome.\",\"Confirm the coordinator still has the access contact's details and knows to bring any further coverage questions to access & reimbursement.\"],\"clarification_questions\":[\"Has the access contact or the coordinator reported that the benefits check is finished, and is any follow-up still pending?\",\"Is the coordinator the right person to meet at this visit, or should the time go to Dr. O'Neill?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H030-N01",
+    "H030-N02",
+    "H030-E01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3715,
+    "output_tokens": 923,
+    "reported_cost_usd": 0.035995700000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.65,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.647
+}

@@ -1,0 +1,88 @@
+{
+  "run_id": "H002-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H002",
+  "decision_at": "2026-04-22T14:05:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep dropped off the approved patient starter brochures that the oncology nurse requested in March, fulfilling that earlier request.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H002-N04",
+            "excerpt": "Dropped off the approved patient starter brochures the oncology nurse asked for in March."
+          },
+          {
+            "record_id": "H002-N03",
+            "excerpt": "asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy"
+          }
+        ]
+      },
+      {
+        "summary": "The oncology nurse thanked the rep and said nothing else is needed right now.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H002-N04",
+            "excerpt": "She said thanks and that nothing else is needed right now."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The nurse's March request for starter materials is documented as delivered, and she said nothing else is needed right now. The current note raises no new request or question.",
+        "evidence": [
+          {
+            "record_id": "H002-N04",
+            "excerpt": "nothing else is needed right now"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep dropped off the approved patient starter brochures that the oncology nurse requested in March, fulfilling that earlier request.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"Dropped off the approved patient starter brochures the oncology nurse asked for in March.\"},{\"record_id\":\"H002-N03\",\"excerpt\":\"asked if we have printed, patient-friendly starter materials explaining what to expect early in therapy\"}]},{\"summary\":\"The oncology nurse thanked the rep and said nothing else is needed right now.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"She said thanks and that nothing else is needed right now.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The nurse's March request for starter materials is documented as delivered, and she said nothing else is needed right now. The current note raises no new request or question.\",\"evidence\":[{\"record_id\":\"H002-N04\",\"excerpt\":\"nothing else is needed right now\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H002-N04",
+    "H002-N01",
+    "H002-N02",
+    "H002-N03"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5355,
+    "output_tokens": 463,
+    "reported_cost_usd": 0.030686799999999997,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.554,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.55
+}

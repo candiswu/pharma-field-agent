@@ -1,0 +1,73 @@
+{
+  "run_id": "H045-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "decision_at": "2026-04-08T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H045-N03",
+            "excerpt": "Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H045-N03",
+          "excerpt": "The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"pharmacist\", \"evidence\": [{\"record_id\": \"H045-N03\", \"excerpt\": \"Called the Sandpiper pharmacy to see whether they wanted approved dosing cards for new patients.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H045-N03\", \"excerpt\": \"The pharmacy technician mentioned one patient on adjuvant Kisqali has stopped taking her tablets.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H045-N03",
+    "H045-N01",
+    "H045-N02",
+    "H045-E01"
+  ],
+  "prompt_version": "baseline-rules-v2",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0002
+}

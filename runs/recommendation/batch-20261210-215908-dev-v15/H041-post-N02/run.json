@@ -1,0 +1,83 @@
+{
+  "run_id": "H041-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H041",
+  "decision_at": "2026-02-24T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H041-N02",
+            "excerpt": "most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group"
+          }
+        ]
+      },
+      {
+        "summary": "The rep reviewed the high-risk stage II and III patients covered by the adjuvant indication during a short visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H041-N02",
+            "excerpt": "Reviewed the high-risk stage II and III patients covered by the adjuvant indication."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records Dr. Lam's comment and the rep's on-label review; no request, question or logistics issue was raised. The prior NP medical information request is already submitted (H041-E01) and is not mentioned in the current note.",
+        "evidence": [
+          {
+            "record_id": "H041-N02",
+            "excerpt": "Short visit with Dr. Lam."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lam said most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H041-N02\",\"excerpt\":\"most of his current Kisqali patients are metastatic and the adjuvant setting is still new for his group\"}]},{\"summary\":\"The rep reviewed the high-risk stage II and III patients covered by the adjuvant indication during a short visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H041-N02\",\"excerpt\":\"Reviewed the high-risk stage II and III patients covered by the adjuvant indication.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records Dr. Lam's comment and the rep's on-label review; no request, question or logistics issue was raised. The prior NP medical information request is already submitted (H041-E01) and is not mentioned in the current note.\",\"evidence\":[{\"record_id\":\"H041-N02\",\"excerpt\":\"Short visit with Dr. Lam.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N02",
+    "H041-N01",
+    "H041-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5405,
+    "output_tokens": 459,
+    "reported_cost_usd": 0.0304638,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.363,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.343
+}

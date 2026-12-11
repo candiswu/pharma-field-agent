@@ -240,8 +240,9 @@ how_it_works(
         f"Run `{m['run_id']}` · notes available by {m['as_of'][:10]} · model "
         f"`{m['model_requested']}` · prompt `{m['prompt_version']}`. Region = "
         + (
-            "data-spine territory alignment (ctx_v1, same as Field leadership; itself a proposal)."
-            if m.get("territories_source", "").startswith("ctx_v1")
+            f"data-spine territory alignment ({m['territories_source'].split()[0]}, same as Field leadership; "
+            "itself a proposal)."
+            if m.get("territories_source", "").startswith("ctx_v")
             else f"older proposed mapping `{m.get('territories_file')}`."
         ),
         "Limits: small fictional pilot; labels by a model and validated for verbatim evidence, "

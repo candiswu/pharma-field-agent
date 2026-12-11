@@ -1,0 +1,111 @@
+{
+  "run_id": "H044-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "decision_at": "2026-04-14T13:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Whitfield said the tumor board wants more real-world experience before deciding on the pathway review, so no decision has been documented.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N03",
+            "excerpt": "the tumor board wants more real-world experience before making a decision"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Whitfield reported that a few of the program's patients had liver problems while on Kisqali, which she described as nothing unusual.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N03",
+            "excerpt": "a few of their patients had liver problems while on Kisqali, nothing unusual in her view"
+          }
+        ]
+      },
+      {
+        "summary": "The rep asked Dr. Whitfield for a status update on the tumor board's pathway review.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H044-N03",
+            "excerpt": "Asked Dr. Whitfield where the pathway review stands."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The pathway update contains no request, question or logistics item for the rep to act on, and proposing material to influence the tumor board's decision would be persuasion. The liver report is handled only through the safety screen.",
+        "evidence": [
+          {
+            "record_id": "H044-N03",
+            "excerpt": "the tumor board wants more real-world experience before making a decision"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H044-N03",
+          "excerpt": "a few of their patients had liver problems while on Kisqali, nothing unusual in her view"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; \"liver problems\" in \"a few of their patients\"",
+      "missing_details": [
+        "identifiable patient details (no age, initials or other identifier for any patient)",
+        "number of patients affected",
+        "nature of the liver problems (e.g. lab findings, diagnosis)",
+        "onset dates and timing relative to Kisqali",
+        "seriousness and outcome",
+        "action taken with Kisqali",
+        "concomitant medications and relevant history"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Whitfield said the tumor board wants more real-world experience before deciding on the pathway review, so no decision has been documented.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N03\",\"excerpt\":\"the tumor board wants more real-world experience before making a decision\"}]},{\"summary\":\"Dr. Whitfield reported that a few of the program's patients had liver problems while on Kisqali, which she described as nothing unusual.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N03\",\"excerpt\":\"a few of their patients had liver problems while on Kisqali, nothing unusual in her view\"}]},{\"summary\":\"The rep asked Dr. Whitfield for a status update on the tumor board's pathway review.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N03\",\"excerpt\":\"Asked Dr. Whitfield where the pathway review stands.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The pathway update contains no request, question or logistics item for the rep to act on, and proposing material to influence the tumor board's decision would be persuasion. The liver report is handled only through the safety screen.\",\"evidence\":[{\"record_id\":\"H044-N03\",\"excerpt\":\"the tumor board wants more real-world experience before making a decision\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H044-N03\",\"excerpt\":\"a few of their patients had liver problems while on Kisqali, nothing unusual in her view\"}],\"product_or_event_as_documented\":\"Kisqali; \\\"liver problems\\\" in \\\"a few of their patients\\\"\",\"missing_details\":[\"identifiable patient details (no age, initials or other identifier for any patient)\",\"number of patients affected\",\"nature of the liver problems (e.g. lab findings, diagnosis)\",\"onset dates and timing relative to Kisqali\",\"seriousness and outcome\",\"action taken with Kisqali\",\"concomitant medications and relevant history\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N03",
+    "H044-N01",
+    "H044-N02",
+    "H044-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5173,
+    "output_tokens": 1113,
+    "reported_cost_usd": 0.044353,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.72,
+    "peak_rss_mb": 35.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.716
+}

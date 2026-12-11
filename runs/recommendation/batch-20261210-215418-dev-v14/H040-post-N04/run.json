@@ -1,0 +1,90 @@
+{
+  "run_id": "H040-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H040",
+  "decision_at": "2026-05-06T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Castellano reported that the prior authorization the pharmacist had raised was approved and the patient has started therapy.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H040-N04",
+            "excerpt": "She said the prior auth the pharmacist had mentioned came through and the patient has started."
+          },
+          {
+            "record_id": "H040-E02",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call."
+          }
+        ]
+      },
+      {
+        "summary": "The rep left the approved monitoring calendar for the practice's nurses.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H040-N04",
+            "excerpt": "Left the approved monitoring calendar for her nurses."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician reports the prior authorization the access introduction addressed has come through, and the monitoring calendar was already left. The note raises no new request or open logistics.",
+        "evidence": [
+          {
+            "record_id": "H040-N04",
+            "excerpt": "the prior auth the pharmacist had mentioned came through and the patient has started"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Castellano reported that the prior authorization the pharmacist had raised was approved and the patient has started therapy.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"She said the prior auth the pharmacist had mentioned came through and the patient has started.\"},{\"record_id\":\"H040-E02\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization the Ashford pharmacist raised on the Mar 18 call.\"}]},{\"summary\":\"The rep left the approved monitoring calendar for the practice's nurses.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"Left the approved monitoring calendar for her nurses.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The physician reports the prior authorization the access introduction addressed has come through, and the monitoring calendar was already left. The note raises no new request or open logistics.\",\"evidence\":[{\"record_id\":\"H040-N04\",\"excerpt\":\"the prior auth the pharmacist had mentioned came through and the patient has started\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H040-N04",
+    "H040-N01",
+    "H040-N02",
+    "H040-N03",
+    "H040-E01",
+    "H040-E02"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5745,
+    "output_tokens": 624,
+    "reported_cost_usd": 0.0369905,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.928,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.923
+}

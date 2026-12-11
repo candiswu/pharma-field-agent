@@ -1,0 +1,87 @@
+{
+  "run_id": "H046-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "decision_at": "2026-01-29T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ellison asked the rep to run an in-service for her nurses on the dosing schedule and monitoring.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H046-N01",
+            "excerpt": "She asked me to run an in-service for her nurses on the dosing schedule and monitoring."
+          }
+        ]
+      },
+      {
+        "summary": "The practice's own nurse educator will set up the in-service.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H046-N01",
+            "excerpt": "The practice's own nurse educator will set it up."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked the rep to run a nurse in-service on dosing schedule and monitoring, using approved on-label materials. The rep can coordinate scheduling with the practice's nurse educator, who will set it up.",
+        "evidence": [
+          {
+            "record_id": "H046-N01",
+            "excerpt": "She asked me to run an in-service for her nurses on the dosing schedule and monitoring."
+          },
+          {
+            "record_id": "H046-N01",
+            "excerpt": "The practice's own nurse educator will set it up."
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ellison asked the rep to run an in-service for her nurses on the dosing schedule and monitoring.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H046-N01\",\"excerpt\":\"She asked me to run an in-service for her nurses on the dosing schedule and monitoring.\"}]},{\"summary\":\"The practice's own nurse educator will set up the in-service.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H046-N01\",\"excerpt\":\"The practice's own nurse educator will set it up.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked the rep to run a nurse in-service on dosing schedule and monitoring, using approved on-label materials. The rep can coordinate scheduling with the practice's nurse educator, who will set it up.\",\"evidence\":[{\"record_id\":\"H046-N01\",\"excerpt\":\"She asked me to run an in-service for her nurses on the dosing schedule and monitoring.\"},{\"record_id\":\"H046-N01\",\"excerpt\":\"The practice's own nurse educator will set it up.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N01"
+  ],
+  "prompt_version": "v14",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5015,
+    "output_tokens": 710,
+    "reported_cost_usd": 0.0328853,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.29,
+    "peak_rss_mb": 40.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.287
+}

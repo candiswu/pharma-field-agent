@@ -1,0 +1,99 @@
+{
+  "run_id": "H047-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H047",
+  "decision_at": "2026-02-09T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Pryor's coordinator asked who could help with a benefits check for a new adjuvant patient.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H047-N02",
+            "excerpt": "She asked who could help with a benefits check for a new adjuvant patient."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would ask the access contact to call the coordinator; this is a stated intent, and no record shows the request was submitted.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N02",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Pryor was not available during the visit, so the rep spoke with his coordinator.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H047-N02",
+            "excerpt": "Stopped by Lakeside to see Dr. Pryor but he wasn't available."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_access_support",
+        "recipient": "coordinator",
+        "handled_by": "access_reimbursement",
+        "timing": null,
+        "rationale": "The coordinator asked for help with a benefits check, and the rep committed to having the access contact call her. No record shows the request has been made yet.",
+        "evidence": [
+          {
+            "record_id": "H047-N02",
+            "excerpt": "She asked who could help with a benefits check for a new adjuvant patient."
+          },
+          {
+            "record_id": "H047-N02",
+            "excerpt": "Told her I would ask the access contact to call her."
+          }
+        ],
+        "assumptions": [
+          "A2",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pryor's coordinator asked who could help with a benefits check for a new adjuvant patient.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H047-N02\",\"excerpt\":\"She asked who could help with a benefits check for a new adjuvant patient.\"}]},{\"summary\":\"The rep said they would ask the access contact to call the coordinator; this is a stated intent, and no record shows the request was submitted.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N02\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}]},{\"summary\":\"Dr. Pryor was not available during the visit, so the rep spoke with his coordinator.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H047-N02\",\"excerpt\":\"Stopped by Lakeside to see Dr. Pryor but he wasn't available.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_access_support\",\"recipient\":\"coordinator\",\"handled_by\":\"access_reimbursement\",\"timing\":null,\"rationale\":\"The coordinator asked for help with a benefits check, and the rep committed to having the access contact call her. No record shows the request has been made yet.\",\"evidence\":[{\"record_id\":\"H047-N02\",\"excerpt\":\"She asked who could help with a benefits check for a new adjuvant patient.\"},{\"record_id\":\"H047-N02\",\"excerpt\":\"Told her I would ask the access contact to call her.\"}],\"assumptions\":[\"A2\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H047-N02",
+    "H047-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4884,
+    "output_tokens": 591,
+    "reported_cost_usd": 0.0313402,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.549,
+    "peak_rss_mb": 40.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.544
+}
