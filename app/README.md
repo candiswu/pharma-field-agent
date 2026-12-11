@@ -70,7 +70,7 @@ when they became available ("no future leakage").
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
 | **Today** | The rep | Who to contact first today (click a doctor's name to open their visit prep): a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting, saved in the demo CRM as the rep's follow-up record. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
-| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
+| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **up to 3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
 | **Log a call** | The rep, after a visit | **Add a call record** (saved in the demo CRM, read live on the Claude API in ~15–20 s); the rep checks the AI's reading and **confirms and submits** it (they validate the call), then sees a separate safety check and private next steps they rate 👍/👎; safety reaches drug safety at once, before the confirmation, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |
 
@@ -95,7 +95,7 @@ Live end-to-end loop (SPEC v1.15, about 6 minutes): `docs/worklog/2026-12-04_dem
 Short tour (4 minutes):
 
 1. Rep Assistant as `rep1` → first sign-in tour (3 steps; reopens from *App tour*) → **Today** (Dr. Kowalski's
-   report: "Drug safety has it"; mark a to-do Done) → **Visit prep** (3 talking points with the rep's own words) →
+   report: "Drug safety has it"; mark a to-do Done) → **Visit prep** (up to 3 talking points with the rep's own words) →
    **Log a call** → **My territory** (map of the rep's own doctors).
 2. Sign out, sign in as `rep2`: a completely different list; rep 1's HCPs are not selectable anywhere.
 3. Field Insights Hub as `safety_demo` → **Safety queue** (click *Taken in*), then as `leader_demo` → **Overview** →

@@ -216,24 +216,13 @@ def show_live(note_id: str) -> None:
             st.success(
                 f"**Report {rid} sent** at {at:%-I:%M %p}.", icon=":material/mark_email_read:"
             )
+            if common.awaiting_details(note_id):  # drug safety asked: the rep answers from here
+                ev, case = common.report_evidence(note_id)
+                common.report_button([note_id], note["hcp_id"], ev, case, key=f"more-{note_id}",
+                                     label="Send more details")  # fmt: skip
         else:
-            rec0 = (
-                RunRecord.model_validate(r["recommendation_json"])
-                if r["recommendation_json"]
-                else None
-            )
-            safety0 = rec0.result.safety if rec0 and rec0.result else None
-            ds, _, _ = common.data()
-            ev = (
-                common.evidence_views(safety0.evidence, ds)
-                if safety0 and safety0.evidence
-                else []
-            ) or [fu.EvidenceView(note_id, note["text"][:300], "note", note["speaker_role"],
-                                  datetime.fromisoformat(note["occurred_at"]))]  # fmt: skip
-            common.report_button(
-                [note_id], note["hcp_id"], ev,
-                fu.safety_case(safety0) if safety0 else None, key=f"live-{note_id}",
-            )  # fmt: skip
+            ev, case = common.report_evidence(note_id)
+            common.report_button([note_id], note["hcp_id"], ev, case, key=f"live-{note_id}")
     if not confirm_block(note, r):
         return
     rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None

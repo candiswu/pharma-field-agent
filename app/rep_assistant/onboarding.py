@@ -72,7 +72,7 @@ def tour() -> None:
             "**Your day with the assistant**\n\n"
             "1. **Morning, Today:** safety first, then up to 5 to-dos from your notes. Mark each "
             "Done, Handed off or Not needed.\n"
-            "2. **Before a visit, Visit prep:** 3 talking points and the open items, each with the "
+            "2. **Before a visit, Visit prep:** up to 3 talking points and the open items, each with the "
             "words from your notes.\n"
             "3. **After a visit, Log a call:** talk for 30 seconds, check what the assistant read, "
             "confirm. Your next steps come back in about 15 seconds.\n\n"
