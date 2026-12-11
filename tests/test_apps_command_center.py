@@ -461,3 +461,93 @@ def test_field_execution_prorates_the_current_month():
     mid = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 15, 23, 59))}
     end = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 30, 23, 59))}
     assert mid["T01"]["planned_calls"] < end["T01"]["planned_calls"]
+
+
+# ---------- executive view (Kira, Dec 10): arrows coloured by meaning, comparison with last quarter ----------
+RED, GREEN, GRAY = 0, 1, 2  # MetricProto.color
+NO_INSIGHTS = pytest.mark.skipif(
+    not any(cc_data.INSIGHTS_RUNS.glob("*/manifest.json")), reason="no insights run saved"
+)
+DOWN, UP, NO_ARROW = 0, 1, 2  # MetricProto.direction
+
+
+def test_quarter_and_month_end_helpers():
+    assert cc_data.quarter_start_before(datetime(2026, 6, 30, 23, 59)) == datetime(
+        2026, 3, 31, 23, 59
+    )
+    assert cc_data.quarter_start_before(datetime(2026, 2, 10)) == datetime(2025, 12, 31, 23, 59)
+    ends = cc_data.month_ends(datetime(2026, 1, 1), datetime(2026, 6, 30, 23, 59))
+    assert (
+        len(ends) == 6
+        and ends[1] == datetime(2026, 2, 28, 23, 59)
+        and ends[-1] == datetime(2026, 6, 30, 23, 59)
+    )
+    assert cc_data.month_ends(datetime(2026, 1, 1), datetime(2026, 2, 10))[-1] == datetime(
+        2026, 2, 10
+    )
+
+
+def test_headline_at_matches_the_overview_rules():
+    from pfna.insights import latest_run
+
+    ins = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    end = datetime(2026, 6, 30, 23, 59)
+    h = cc_data.headline_at(ins, end)
+    issues = cc_data.access_issues(ins, as_of=end, territories=cc_data.territory_of(end))
+    assert h["open"] == sum(1 for i in issues if i.status in cc_data.OPEN_STATUSES)
+    assert h["safety_on_time"] <= h["safety_judged"] <= h["safety_items"]
+
+
+@NO_INSIGHTS
+def test_overview_arrows_are_coloured_by_meaning_not_sign():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP / "overview.py"), default_timeout=90)
+    at.session_state["cc_role"] = "admin"
+    at.session_state["cc_user"] = "test"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    tiles = {m.label: m.proto for m in at.metric}
+    risk = tiles["Revenue at risk (estimate)"]
+    # a rise in revenue at risk is bad news: red, whichever way the arrow points
+    assert (risk.direction, risk.color) in ((UP, RED), (DOWN, GREEN), (NO_ARROW, GRAY))
+    prot = tiles["Value protected (estimate)"]
+    assert (prot.direction, prot.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
+    nbrx = tiles["New patients vs goal (NBRx)"]
+    assert (nbrx.direction, nbrx.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
+    assert "Call records" not in tiles  # activity, not a business result
+    # the gray text says only what the arrow compares with (no "better"/"worse" words, Kira, Dec 10)
+    for p in (risk, prot, tiles["Safety reports on time"]):
+        assert p.delta_description == "vs Mar 31", p.delta_description
+
+
+@NO_INSIGHTS
+@pytest.mark.parametrize("role,sees_platform", [("field_leadership", False), ("admin", True)])
+def test_overview_keeps_it_pages_out_of_the_business_view(role, sees_platform):
+    """Cost per brief, quality and lineage are for the IT / AI operations team (Kira, Dec 10)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP / "overview.py"), default_timeout=90)
+    at.session_state["cc_role"] = role
+    at.session_state["cc_user"] = "test"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    platform = [e for e in at.expander if e.label.startswith("Platform team")]
+    assert bool(platform) == sees_platform
+    everywhere = sum("Cost and scale" in m.value for m in at.main.markdown)
+    in_platform = sum("Cost and scale" in m.value for e in platform for m in e.markdown)
+    assert everywhere == in_platform  # never among the business cards
+
+
+@NO_INSIGHTS
+def test_field_leadership_month_selector_changes_the_numbers():
+    """The as-of control must move the data (Kira, Dec 10): Jun and Mar differ, and Q1 shows no arrow
+    because its comparison point (Dec 31) is before the pilot."""
+    at = _page("2_Field_leadership.py", "field_leadership")
+    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk")  # noqa: E731
+    jun = risk(at)
+    at.segmented_control[0].set_value("Mar").run()
+    assert not at.exception
+    mar = risk(at)
+    assert jun.value != mar.value
+    assert jun.delta and not mar.delta
