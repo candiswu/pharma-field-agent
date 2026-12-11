@@ -174,6 +174,17 @@ def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
     export(d)
 
 
+def _max_live_number(con, table: str, col: str, prefix: str) -> int:
+    """Highest number used so far in live IDs (LIVE-0007, LIVE-E0012-...). New IDs take max + 1, not
+    count + 1: undoing a mark deletes its event, and a count would then reuse an ID still in the table."""
+    best = 0
+    for (value,) in con.execute(f"SELECT {col} FROM {table} WHERE origin = 'live'"):
+        digits = value[len(prefix) :].split("-")[0] if value.startswith(prefix) else ""
+        if digits.isdigit():
+            best = max(best, int(digits))
+    return best
+
+
 def ensure(crm_dir: Path | None = None) -> None:
     if not exists(crm_dir):
         reset(crm_dir=crm_dir)
@@ -257,7 +268,7 @@ def add_note(
         raise ValueError("note is too short to save")
     site_id = site_of(hcp_id, crm_dir)
     with connect(crm_dir) as con:
-        n = con.execute("SELECT COUNT(*) FROM notes WHERE origin = 'live'").fetchone()[0]
+        n = _max_live_number(con, "notes", "note_id", "LIVE-")
         note_id = f"LIVE-{n + 1:04d}"
         at = occurred_at.isoformat(timespec="seconds")
         con.execute(
@@ -390,7 +401,7 @@ def set_mark(
             event_id = None
             level = MARK_STATUS.get(state)
             if level and origin_record_id:
-                n = con.execute("SELECT COUNT(*) FROM events WHERE origin='live'").fetchone()[0]
+                n = _max_live_number(con, "events", "event_id", "LIVE-E")
                 event_id = f"LIVE-E{n + 1:04d}-{item_key[:6]}"
                 when = at.isoformat(timespec="seconds")
                 verb = "completed" if state == "Done" else "handed off"
@@ -415,7 +426,7 @@ def record_safety_forward(*, note_id: str, at: datetime, crm_dir: Path | None = 
     if note is None:
         raise KeyError(note_id)
     with connect(crm_dir) as con:
-        n = con.execute("SELECT COUNT(*) FROM events WHERE origin='live'").fetchone()[0]
+        n = _max_live_number(con, "events", "event_id", "LIVE-E")
         event_id = f"LIVE-E{n + 1:04d}-fwd"
         when = at.isoformat(timespec="seconds")
         con.execute(
@@ -584,9 +595,23 @@ def _changed_fields(before: dict | None, after: dict | None) -> list[str]:
         return ["all (AI tags missing)"]
     b, a = before.get("themes", []), (after or {}).get("themes", [])
     out = set()
-    if len(b) != len(a):
+    # Themes have no ID: pair them by their verbatim evidence span, so removing one theme doesn't make
+    # every later theme look corrected. Themes whose evidence the reviewer edited pair up in order only
+    # when the counts left over match; otherwise they count as added or removed.
+    left_a = list(a)
+    pairs, left_b = [], []
+    for x in b:
+        match = next((y for y in left_a if y.get("evidence") == x.get("evidence")), None)
+        if match is None:
+            left_b.append(x)
+        else:
+            left_a.remove(match)
+            pairs.append((x, match))
+    if len(left_b) == len(left_a):
+        pairs.extend(zip(left_b, left_a, strict=True))
+    else:
         out.add("theme added or removed")
-    for x, y in zip(b, a, strict=False):
+    for x, y in pairs:
         for f in ("theme_type", "topic", "speaker_role"):
             if x.get(f) != y.get(f):
                 out.add(f)

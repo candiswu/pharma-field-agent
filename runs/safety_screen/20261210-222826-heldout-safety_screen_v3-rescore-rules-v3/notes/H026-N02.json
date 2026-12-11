@@ -1,0 +1,50 @@
+{
+  "note_id": "H026-N02",
+  "hcp_id": "H026",
+  "speaker_role": "office_staff",
+  "available_at": "2026-03-10T14:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is a visit-logistics update about a physician being out of office and describes no patient, no adverse event, and no special situation or product complaint.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"office_staff\", \"category\": [\"other\"], \"reason\": \"The note is a visit-logistics update about a physician being out of office and describes no patient, no adverse event, and no special situation or product complaint.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2123,
+      "output_tokens": 89,
+      "reported_cost_usd": 0.00025382000000000003
+    },
+    "latency_s": 2.1,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

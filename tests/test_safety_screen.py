@@ -249,3 +249,30 @@ def test_rules_known_limits_documented():
     assert rule_screen(note("A patient said she has felt off since starting.")).result == NONE
     edu = "She asked what side effects she should be preparing patients to watch for."
     assert rule_screen(note(edu)).result in (POT, UNC)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Coordinator said she is so tired of the PA paperwork.",
+        "Called the manufacturer hub about the PA.",
+        "She had already reported the PA denial to the payer.",
+        "He asked about the rate of recurrence during treatment in NATALEE.",
+    ],
+)
+def test_rules_v3_access_and_trial_talk_is_not_safety(text):
+    """rules-v3 (review finding, 2026-12-10): access paperwork and trial statistics are not safety."""
+    assert rule_screen(note(text)).result.value == "none_detected"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Nurse said the patient is so tired she can barely get up.",
+        "The office already reported the rash to the company.",
+        "Her cancer came back while on Kisqali.",
+        "Dr. Lee said the patient relapsed during treatment.",
+    ],
+)
+def test_rules_v3_keeps_real_signals(text):
+    assert rule_screen(note(text)).result.value != "none_detected"

@@ -1,0 +1,74 @@
+{
+  "run_id": "H046-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H046",
+  "decision_at": "2026-03-05T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H046-N02",
+            "excerpt": "Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H046-N02",
+          "excerpt": "One of the nurses asked how often diarrhea is reported with Kisqali."
+        },
+        {
+          "record_id": "H046-N02",
+          "excerpt": "Pointed her to the adverse reactions section of the PI."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"nurse\", \"evidence\": [{\"record_id\": \"H046-N02\", \"excerpt\": \"Ran the in-service for the Bluff City nurses, set up by the practice's nurse educator.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"unclear_review_needed\", \"evidence\": [{\"record_id\": \"H046-N02\", \"excerpt\": \"One of the nurses asked how often diarrhea is reported with Kisqali.\"}, {\"record_id\": \"H046-N02\", \"excerpt\": \"Pointed her to the adverse reactions section of the PI.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H046-N02",
+    "H046-N01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0004
+}

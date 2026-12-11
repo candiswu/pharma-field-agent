@@ -1,0 +1,75 @@
+{
+  "run_id": "H044-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "decision_at": "2026-02-17T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Keyword match: request_medical_follow_up",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Dropped off the approved NATALEE summaries with Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "keyword rule (baseline-rules-v3)",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Dropped off the approved NATALEE summaries with Dr."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "unclear_review_needed",
+      "evidence": [
+        {
+          "record_id": "H044-N02",
+          "excerpt": "The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"Keyword match: request_medical_follow_up\", \"speaker_role\": \"physician\", \"evidence\": [{\"record_id\": \"H044-N02\", \"excerpt\": \"Dropped off the approved NATALEE summaries with Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"request_medical_follow_up\", \"handled_by\": \"medical_information\", \"rationale\": \"keyword rule (baseline-rules-v3)\", \"evidence\": [{\"record_id\": \"H044-N02\", \"excerpt\": \"Dropped off the approved NATALEE summaries with Dr.\"}]}], \"safety\": {\"result\": \"unclear_review_needed\", \"evidence\": [{\"record_id\": \"H044-N02\", \"excerpt\": \"The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N02",
+    "H044-N01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0003
+}

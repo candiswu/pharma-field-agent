@@ -1,0 +1,77 @@
+{
+  "run_id": "H036-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H036",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "3 earlier notes and 2 follow-up records visible.",
+    "recap_evidence": [
+      {
+        "record_id": "H036-N03",
+        "excerpt": "Met with Dr."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "request access support raised in H036-N03",
+        "known_status": "request_submitted",
+        "uncertainty": null,
+        "evidence": [
+          {
+            "record_id": "H036-N03",
+            "excerpt": "He mentioned that another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that."
+          },
+          {
+            "record_id": "H036-E02",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Walsh's patient cost question."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Review open items from earlier notes"
+    ],
+    "clarification_questions": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H036-N01",
+          "excerpt": "Walsh, she had elevated liver enzymes, and he stopped her treatment."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\": \"3 earlier notes and 2 follow-up records visible.\", \"recap_evidence\": [{\"record_id\": \"H036-N03\", \"excerpt\": \"Met with Dr.\"}], \"outstanding_items\": [{\"description\": \"request access support raised in H036-N03\", \"known_status\": \"request_submitted\", \"uncertainty\": null, \"evidence\": [{\"record_id\": \"H036-N03\", \"excerpt\": \"He mentioned that another patient of his is worried about the out-of-pocket cost of adjuvant Kisqali, and he asked who could help the office with that.\"}, {\"record_id\": \"H036-E02\", \"excerpt\": \"Submitted an introduction to the access contact for Dr. Walsh's patient cost question.\"}]}], \"discussion_objectives\": [\"Review open items from earlier notes\"], \"clarification_questions\": [], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H036-N01\", \"excerpt\": \"Walsh, she had elevated liver enzymes, and he stopped her treatment.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H036-N01",
+    "H036-N02",
+    "H036-N03",
+    "H036-E01",
+    "H036-E02"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0006
+}

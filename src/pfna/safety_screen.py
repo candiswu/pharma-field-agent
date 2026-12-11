@@ -29,7 +29,9 @@ from .brand import Brand, load_brand, render
 from .model_client import ModelClient
 from .schemas import Note, RunStatus, SafetyResult, SpeakerRole
 
-RULES_VERSION = "rules-v2"  # A24 revised 2026-12-07 (was rules-v1)
+RULES_VERSION = (
+    "rules-v3"  # A24: v2 2026-12-07; v3 2026-12-10 removes four access/trial-talk false alarms
+)
 PROMPT_VERSION = "safety_screen_v3"  # v3 = v2 + pharmacist and NP/PA roles (SPEC v1.18)
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
 
@@ -125,6 +127,8 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
             Category.special_situation,
             r"\b(?:(?:cancer|disease|tumou?r)\s+(?:has\s+|had\s+)?(?:came|come|coming)\s+back|"
             r"(?:she|he|patient|they)\s+(?:has\s+|had\s+)?(?:recurred|relapsed|progressed)|"
+            # rules-v3: not trial statistics ("rate/risk of recurrence during treatment")
+            r"(?<!rate\sof\s)(?<!rates\sof\s)(?<!risk\sof\s)"
             r"(?:recurred|relapsed|progressed|recurrence|relapse|progression)\s+(?:\w+\s+){0,2}"
             r"(?:on|while\s+on|during)\s+(?:\w+\s+){0,2}(?:" + names + r"|treatment|therapy))",
             "A6 / CFR failure of expected pharmacologic action (recurrence on adjuvant therapy)",
@@ -147,11 +151,14 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
             "drug_safety_reference",
             Category.existing_safety_case,
             r"\b(?:drug\s+safety|pharmacovigilance|safety\s+(?:team|report|department)|(?-i:PV)\s+team|"
-            r"already\s+(?:been\s+)?reported|reported\s+(?:it\s+)?(?:to\s+)?(?:the\s+)?(?:company|FDA|"
+            # rules-v3: an access report ("already reported the PA denial to the payer") is not safety
+            r"already\s+(?:been\s+)?reported(?!\s+(?:the\s+|a\s+)?(?:PA\b|prior\s+auth\w*|denial|claim|coverage|"
+            r"appeal))|reported\s+(?:it\s+)?(?:to\s+)?(?:the\s+)?(?:company|FDA|"
             + names
             + r")|MedWatch|called\s+(?:the\s+)?(?:company|manufacturer|"
             + names
-            + r"))",
+            # rules-v3: the manufacturer's hub / access / co-pay line is an access call, not safety
+            + r")(?!\s+(?:hub|patient\s+support|access|co-?pay|reimbursement)))",
             "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up "
             "information or duplicate; PV intake decides)",
         ),

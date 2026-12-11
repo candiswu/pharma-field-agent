@@ -92,6 +92,12 @@ else:
         c1.metric(f"{name}: rule baseline passes", f"{top['rule baseline']:.0%}")
         c2.metric(f"{name}: model passes", f"{top['model']:.0%}")
         c3.metric(f"{name}: model adds", f"{top['model adds (points)']:+d} points")
+        if split == "heldout":
+            st.caption(
+                "Held-out baseline caveat: its safety keywords are post hoc (rules-v2 added lay terms "
+                "after a held-out miss was known, A24). That can only help the keyword baseline, so "
+                "the held-out gap shown here is, if anything, understated."
+            )
         st.dataframe(
             part.drop(columns=["split"]),
             hide_index=True,

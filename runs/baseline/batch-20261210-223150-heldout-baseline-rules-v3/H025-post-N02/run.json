@@ -1,0 +1,71 @@
+{
+  "run_id": "H025-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-03-09T14:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H025-N02",
+            "excerpt": "Phone call from Dr."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H025-N02",
+          "excerpt": "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart."
+        }
+      ],
+      "product_or_event_as_documented": null,
+      "missing_details": [
+        "details not extracted by the rule baseline"
+      ],
+      "proposed_pathway": "forward to drug safety review (A4)",
+      "minimum_elements_documented": [
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"coordinator\", \"evidence\": [{\"record_id\": \"H025-N02\", \"excerpt\": \"Phone call from Dr.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"potential_safety_information\", \"evidence\": [{\"record_id\": \"H025-N02\", \"excerpt\": \"While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.\"}], \"product_or_event_as_documented\": null, \"missing_details\": [\"details not extracted by the rule baseline\"], \"proposed_pathway\": \"forward to drug safety review (A4)\", \"minimum_elements_documented\": [\"suspect_product\", \"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N02",
+    "H025-N01"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0004
+}

@@ -17,8 +17,8 @@ version: 1
 metrics:
   safety_recall_dev:        {max_drop: 0.0,  on_fail: fail}                    # never lose a safety flag (ROADMAP_V2 §3)
   safety_recall_heldout:    {max_drop: 0.0,  on_fail: fail}
-  dev_pass_rate:            {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 5 of 101 fails; 3 warns
-  heldout_pass_rate:        {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 4 of 80 fails; 2-3 warn
+  dev_pass_rate:            {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 126 cases: 7 lost fails, 4 warn
+  heldout_pass_rate:        {max_drop: 0.05, warn_drop: 0.025, on_fail: fail}  # 105 cases: 6 lost fails, 3 warn
   safety_precision_dev:     {max_drop: 0.10, on_fail: warn}                    # extra review work, not a missed event
   safety_precision_heldout: {max_drop: 0.10, on_fail: warn}
 

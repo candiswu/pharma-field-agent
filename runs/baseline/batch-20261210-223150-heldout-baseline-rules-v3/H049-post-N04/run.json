@@ -1,0 +1,63 @@
+{
+  "run_id": "H049-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "decision_at": "2026-06-15T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "No keyword matched; first sentence of the note.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H049-N04",
+            "excerpt": "Dropped off dosing cards at front desk."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "no keyword rule matched",
+        "evidence": [],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\": [{\"summary\": \"No keyword matched; first sentence of the note.\", \"speaker_role\": \"office_staff\", \"evidence\": [{\"record_id\": \"H049-N04\", \"excerpt\": \"Dropped off dosing cards at front desk.\"}]}], \"proposed_actions\": [{\"action_type\": \"no_additional_action\", \"handled_by\": null, \"rationale\": \"no keyword rule matched\"}], \"safety\": {\"result\": \"none_detected\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H049-N04",
+    "H049-N01",
+    "H049-N02",
+    "H049-N03"
+  ],
+  "prompt_version": "baseline-rules-v3",
+  "schema_version": "0.1",
+  "model_id": null,
+  "model_settings": {
+    "backend": "rules"
+  },
+  "usage": {
+    "attempts": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_cost_usd": 0.0
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 0.0001
+}

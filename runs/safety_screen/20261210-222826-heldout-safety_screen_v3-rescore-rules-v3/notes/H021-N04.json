@@ -1,0 +1,48 @@
+{
+  "note_id": "H021-N04",
+  "hcp_id": "H021",
+  "speaker_role": "physician",
+  "available_at": "2026-06-04T17:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "The note records a brief visit with a physician and a question-free encounter; it describes no patient adverse event, special situation, product complaint, or existing safety case.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [], \"reason\": \"The note records a brief visit with a physician and a question-free encounter; it describes no patient adverse event, special situation, product complaint, or existing safety case.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2121,
+      "output_tokens": 89,
+      "reported_cost_usd": 0.00039002000000000004
+    },
+    "latency_s": 1.98,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

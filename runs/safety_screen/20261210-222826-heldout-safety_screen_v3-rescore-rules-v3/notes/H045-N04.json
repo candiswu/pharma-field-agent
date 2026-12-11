@@ -1,0 +1,50 @@
+{
+  "note_id": "H045-N04",
+  "hcp_id": "H045",
+  "speaker_role": "physician",
+  "available_at": "2026-06-04T14:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a routine office visit where the rep reviewed the approved dosing card and monitoring calendar with a physician, with no patient event, dose change, or other safety situation reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a routine office visit where the rep reviewed the approved dosing card and monitoring calendar with a physician, with no patient event, dose change, or other safety situation reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2135,
+      "output_tokens": 103,
+      "reported_cost_usd": 0.00040142
+    },
+    "latency_s": 1.96,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}

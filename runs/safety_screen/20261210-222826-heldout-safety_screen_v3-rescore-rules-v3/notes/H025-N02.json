@@ -1,0 +1,73 @@
+{
+  "note_id": "H025-N02",
+  "hcp_id": "H025",
+  "speaker_role": "coordinator",
+  "available_at": "2026-03-09T14:15:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "heart_rhythm_symptom: 'racing heart'; hospital_death: 'emergency room'",
+    "hits": [
+      {
+        "rule_id": "heart_rhythm_symptom",
+        "category": "adverse_event",
+        "basis": "LABEL 5.3 QT prolongation patient counselling (lay variants added in rules-v2)",
+        "matched": "racing heart",
+        "excerpt": "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "hospital_death",
+        "category": "adverse_event",
+        "basis": "SPEC7 / CFR serious outcome",
+        "matched": "emergency room",
+        "excerpt": "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart."
+    ],
+    "speaker_role": "coordinator",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient taking Kisqali made an emergency room visit for a racing heart, which could be an adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"While we were on the phone, the coordinator mentioned that one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart.\"}], \"speaker_role\": \"coordinator\", \"category\": [\"adverse_event\"], \"reason\": \"A patient taking Kisqali made an emergency room visit for a racing heart, which could be an adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2221,
+      "output_tokens": 377,
+      "reported_cost_usd": 0.0007097200000000001
+    },
+    "latency_s": 2.78,
+    "attempts": 1
+  },
+  "rules_version": "rules-v3",
+  "prompt_version": "safety_screen_v3"
+}
