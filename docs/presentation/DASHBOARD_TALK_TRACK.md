@@ -24,9 +24,9 @@ answers one decision that person makes every week."
 
 ## Overview (everyone, especially leadership)
 "Four numbers a VP reads first, then what to act on this week."
-- **New patients vs goal (NBRx) 97%, up 4 pts since March (93%).** New patients vs the forecast-based goal that
+- **NBRx goal attainment (YTD) 97%, up 4 pts since March (93%).** New patients vs the forecast-based goal that
   drives incentive pay (S025). Goals are illustrative (fictional, recalibrated Dec 11 so the district sits near goal).
-- **Revenue at risk (estimate) $1.47M–$2.10M (red, top end up $488,880).** A range: 21 known open access issues
+- **Revenue at risk (est., WAC) $1.47M–$2.10M (red, top end up $488,880).** A range: 21 known open access issues
   (handed to the access contact, or the office says still open) up to 30 open or unknown (9 with no update or an
   unclear one), × 18% of new oral oncology scripts never filled within 90 days (S066) × $388,000 lifetime value per
   patient at list price, before rebates (A10). Conservative case: $0.38M–$0.54M. Say "a sized opportunity for a
@@ -35,7 +35,7 @@ answers one decision that person makes every week."
 - **Access issues resolved 8 of 38 (+2).** A count, not dollars: the office, the access team and the payer did the
   work. The value at stake ($558,720) is only in the help. If one office note says "it's handled" while issues on
   different topics are open there, none counts as resolved ("Office update, topic unclear"): we never guess.
-- **Safety reports on time 65% (11 of 17), down 8 pts.** Forwarded by the rep within one business day (A4). The
+- **AE reports forwarded on time 65% (11 of 17), down 8 pts.** Forwarded by the rep within one business day (A4). The
   target is 100%, so the "Urgent" line below points straight at the 6 late ones. All 17 still reached drug safety
   on time through the assistant's flag.
 - Drug safety's login sees **only the safety tile** here (commercial/safety firewall).
@@ -52,8 +52,8 @@ answers one decision that person makes every week."
   good or bad news), revenue at risk (the same range as the Overview), safety reports on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
 - **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory. Goal
-  table = this quarter to date (Apr–May): Central 121%, South Bay 115%, Central Plains 114%, North Valley 113%,
-  Central Lakes 96%, South Coast 91%, North 90%, North Ridge 86%, South 78%. The caption says goals are illustrative
+  table = this quarter to date (Apr–May): Manhattan–Bronx–Queens 121%, Suffolk South Shore 115%, Nassau Central 114%, Hudson Valley 113%,
+  Suffolk North 96%, Nassau South Shore 91%, Westchester 90%, Rockland 86%, Brooklyn–Staten Island 78%. The caption says goals are illustrative
   and each territory is a sample of its accounts (7–26 doctors).
 - **Field execution: reach and calls vs plan** (leading indicators, from the CRM): reach = % of target doctors called
   at least once this cycle. We say "calls vs plan", not "adherence": in pharma, adherence means the patient taking the drug.

@@ -68,9 +68,9 @@ Check everything still works (free, no model calls):
 
 | App | Username | Password | What it shows |
 |---|---|---|---|
-| Rep Assistant | `rep1` | `demo-r01` | Rep R01, North territory (18 doctors). **Use this one in the demo.** |
-| Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory (17 doctors) |
-| Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory (11 doctors) |
+| Rep Assistant | `rep1` | `demo-r01` | Rep R01, Westchester territory (18 doctors). **Use this one in the demo.** |
+| Rep Assistant | `rep2` | `demo-r02` | Rep R02, Manhattan–Bronx–Queens territory (17 doctors) |
+| Rep Assistant | `rep3` | `demo-r03` | Rep R03, Brooklyn–Staten Island territory (11 doctors) |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Drug safety: Overview, Safety queue |
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Leadership: Overview, Brand insights (with HCP segments), Field leadership |
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
@@ -318,12 +318,12 @@ at list price over the course. About 18% of new oral cancer prescriptions are ne
 each open access issue puts about $70,000 at risk.
 
 Why a range? Twenty-one issues are known to be open; the rest have no update, and we don't guess. It's
-a sized opportunity for a pilot to test, not a forecast. And North now has eleven open access issues.
+a sized opportunity for a pilot to test, not a forecast. And Westchester now has eleven open access issues.
 This morning it had ten. That's our call, on a VP's screen the same day, weeks before it would show
 up in prescription data."
 
 **Click:** the four tiles → **How these numbers are calculated** (open it for the dollar) → **What to
-act on** → **North → Open**.
+act on** → **Westchester → Open**.
 
 **Numbers:** $15,280 per 28-day cycle = Novartis's published list price (S094) × about 25.4 expected
 cycles (most patients finish 3 years, about 1 in 5 stop early for side effects: S065, S064) ≈
@@ -332,13 +332,13 @@ before rebates, not a forecast (A10, `docs/DOLLAR_MODEL.md`). Tiles before the l
 patients vs goal (NBRx) 97%** (+4 pts vs Mar 31's 93%), **Revenue at risk $1.47M–$2.10M** (21 known
 open up to 30 open or unknown; the call adds one open issue, so the top moves to about $2.17M),
 **Access issues resolved 8 of 38** (the value at stake, $558,720, is only in its help: not proof we
-caused it), **Safety reports on time 65%** (11 of 17). Goals are illustrative: fictional incentive
+caused it), **AE reports forwarded on time 65%** (11 of 17). Goals are illustrative: fictional incentive
 goals split from a forecast, recalibrated Dec 11 so the district sits near goal, like a working plan.
 
 ### 9. Field leadership (1:00)
 
 **Say:** "This is the district manager's Monday. Are we on goal? The district is close, at 97%. This
-quarter Central, Central Plains, North Valley and South Bay are over goal; South is lowest, at 78%. Are reps reaching their doctors? Then the question that changes this week's
+quarter Manhattan–Bronx–Queens, Nassau Central, Hudson Valley and Suffolk South Shore are over goal; Brooklyn–Staten Island is lowest, at 78%. Are reps reaching their doctors? Then the question that changes this week's
 plan: where are patients stuck on insurance? Here's Mount Vernon, a new blue dot. That's Dr. Feld's
 coordinator, a few minutes ago, and it's where the access team goes this week. Territories are
 listed, not ranked, and there are no prescription numbers next to access issues: offering help
@@ -356,9 +356,9 @@ reporting compliance** → **Assistant adoption**.
 
 **Numbers:** scorecard: NBRx vs goal **97%, −3 pts to goal** (gray: a gap, not good or bad news),
 revenue at risk **$1.47M–$2.10M** before the call (Mar → Jun: $1.05M–$1.61M → $1.47M–$2.10M; open
-issues 23 → 30; NBRx 93% → 97%). Goal table = Q2 to date (Apr–May): Central 121%, Central Plains
-114%, South Bay 115%, North Valley 113%, Central Lakes 96%, South Coast 91%, North 90%, North Ridge
-86%, South 78%. The access card reads *Known open · unknown*, *Starts at stake $69,840 each* and
+issues 23 → 30; NBRx 93% → 97%). Goal table = Q2 to date (Apr–May): Manhattan–Bronx–Queens 121%, Nassau Central
+114%, Suffolk South Shore 115%, Hudson Valley 113%, Suffolk North 96%, Nassau South Shore 91%, Westchester 90%, Rockland
+86%, Brooklyn–Staten Island 78%. The access card reads *Known open · unknown*, *Starts at stake $69,840 each* and
 *Access issues resolved 8 of 38*. Goal attainment, field execution and access counts all come from the same fictional
 district: 9 reps, 74 doctors, 292 notes (`approved_v5`, `ctx_v3`). The map uses real Census place
 points (S107, S124, S125); the practices on them are fictional. Adoption counts come straight from
