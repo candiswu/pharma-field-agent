@@ -122,14 +122,14 @@ with ui.card("fl-scorecard"):
         pts = round((att - 1) * 100)
         # Gray gap to goal, not a red/green arrow: the Overview's arrow for this number compares with
         # last quarter, and two opposite arrows on one number confused readers (QA review, Dec 11).
-        kpi(s[0], "New patients vs goal (NBRx)", f"{att:.0%}", pts, f"{pts:+d} pts to goal", better=None,
+        kpi(s[0], "NBRx goal attainment (YTD)", f"{att:.0%}", pts, f"{pts:+d} pts to goal", better=None,
             since="", help="New-to-brand patients vs goal, year to date. 100% = on goal. Goals are the "
                                   "brand forecast split across territories, the basis of incentive pay.")  # fmt: skip
     risk, risk_prev = (
         revenue_at_risk(n_open, abandon, value),
         revenue_at_risk(n_open_prev, abandon, value),
     )
-    kpi(s[1], "Revenue at risk (estimate)", risk_range(n_known, n_open, abandon, value),
+    kpi(s[1], "Revenue at risk (est., WAC)", risk_range(n_known, n_open, abandon, value),
         risk - risk_prev if has_prev else None,
         f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev):,.0f}", better="down", since=since,
         help=f"{n_known} known open, up to {n_open} open or unknown access issues ({n_open_prev} on {prev:%b %-d}); "
@@ -137,14 +137,14 @@ with ui.card("fl-scorecard"):
     if sk["flags"]:
         rate, rate_prev = sk["on_time"] / sk["flags"], sk_prev["on_time_rate"]
         pts = None if rate_prev is None or not has_prev else round(100 * (rate - rate_prev))
-        kpi(s[2], "Safety reports on time", f"{rate:.0%}", pts, None if pts is None else f"{pts:+d} pts", better="up",
+        kpi(s[2], "AE reports forwarded on time", f"{rate:.0%}", pts, None if pts is None else f"{pts:+d} pts", better="up",
             since=since,
-            help=f"{sk['on_time']} of {sk['flags']} forwarded by the rep within one business day (A4). Target: all.")  # fmt: skip
+            help=f"{sk['on_time']} of {sk['flags']} forwarded by the rep within one business day. Target: all.")  # fmt: skip
     legend_line()
 
 # ---- 2. Goal attainment: new patients vs goal, district and territory ----
 st.subheader(
-    "Goal attainment (IC goals)",
+    "NBRx goal attainment (IC goals)",
     help="Market share and Kisqali vs the competitor are on Brand insights; this page is about goal and execution.",
 )
 if trm.empty:
@@ -157,14 +157,14 @@ else:
     month["Month"] = month["month"].map(lambda ym: datetime.strptime(ym, "%Y-%m").strftime("%b"))
     m_order = list(month["Month"])
     x_month = alt.X("Month:N", title=None, sort=m_order, axis=alt.Axis(labelAngle=0))
-    st.markdown("**New patients vs goal** · bars = patients, dashed line = goal")
+    st.markdown("**NBRx vs goal by month** · bars = NBRx (new patients), dashed line = goal")
     bars = (
         alt.Chart(month)
         .mark_bar(color="#1F6B5A", opacity=0.85, cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
         .encode(
             x=x_month,
-            y=alt.Y("nbrx:Q", title="Patients (NBRx)"),
-            tooltip=["Month", alt.Tooltip("nbrx:Q", format=".0f", title="Patients"),
+            y=alt.Y("nbrx:Q", title="NBRx (new patients)"),
+            tooltip=["Month", alt.Tooltip("nbrx:Q", format=".0f", title="NBRx"),
                      alt.Tooltip("goal:Q", format=".0f", title="Goal")],
         )
     )  # fmt: skip
@@ -191,30 +191,54 @@ else:
         tt["Share of new CDK4/6 patients (3 mo)"] = tt["nbrx"] / tt["class_nbrx"]
     show = [
         c
-        for c in ("territory", "NBRx YTD", "Attainment YTD", "Share of new CDK4/6 patients (3 mo)")
+        for c in (
+            "territory_id",
+            "territory",
+            "NBRx YTD",
+            "Attainment YTD",
+            "Share of new CDK4/6 patients (3 mo)",
+        )
         if c in tt
     ]
     for c in show:  # whole percentages read faster than 74.90%
         if "Attainment" in c or "Share" in c:
             tt[c] = tt[c] * 100
     pct = st.column_config.NumberColumn(format="%.0f%%")
-    st.dataframe(tt[show].rename(columns={"territory": "Territory"}), hide_index=True, width="stretch",
-                 column_config={c: pct for c in show if "Attainment" in c or "Share" in c} |
+    st.dataframe(tt[show].rename(columns={"territory_id": "ID", "territory": "Territory",
+                                          "Attainment YTD": "NBRx goal attainment YTD",
+                                          "Share of new CDK4/6 patients (3 mo)": "NBRx share (last 3 mo)"}),
+                 hide_index=True, width="stretch",
+                 column_config={c: pct for c in ("NBRx goal attainment YTD", "NBRx share (last 3 mo)")} |
                  {c: st.column_config.NumberColumn(format="%.0f") for c in ("NBRx YTD",)})  # fmt: skip
     if "Attainment YTD" in tt and tt["Attainment YTD"].notna().any():
-        st.markdown("**New patients vs goal by territory, year to date** · dashed line = 100%")
+        st.markdown(
+            "**NBRx goal attainment by territory, year to date** · dashed line = 100% of goal · "
+            "<span style='color:#1F7A4D;font-weight:600'>green = on or above goal</span> · "
+            "<span style='color:#B42318;font-weight:600'>red = below goal</span>",
+            unsafe_allow_html=True,
+        )
         att_df = tt[["territory", "Attainment YTD"]].dropna()
         att_df["Attainment YTD"] = att_df["Attainment YTD"] / 100
-        att_df["Label"] = att_df["Attainment YTD"].map(lambda a: f"{a:.0%} of goal")
+        # Same two colours as the goal-gap table below, so "below goal" reads the same everywhere on the page.
+        # The label also says it in words (not colour alone, for colour-blind readers).
+        att_df["Status"] = att_df["Attainment YTD"].map(
+            lambda a: "On or above goal" if a >= 1 else "Below goal"
+        )
+        att_df["Label"] = att_df["Attainment YTD"].map(
+            lambda a: f"{a:.0%} of goal" + ("" if a >= 1 else " · below")
+        )
         enc = {"y": alt.Y("territory:N", title=None, sort=None)}
         att_bars = (
             alt.Chart(att_df)
-            .mark_bar(cornerRadiusEnd=4, color="#1F6B5A", opacity=0.85)
+            .mark_bar(cornerRadiusEnd=4, opacity=0.85)
             .encode(
                 **enc,
                 x=alt.X("Attainment YTD:Q", title="Actual vs goal", axis=alt.Axis(format="%"),
                         scale=alt.Scale(domain=[0, max(1.1, float(att_df["Attainment YTD"].max()) + 0.15)])),
-                tooltip=["territory", alt.Tooltip("Attainment YTD:Q", format=".0%", title="Of goal")],
+                color=alt.Color("Status:N", legend=None,
+                                scale=alt.Scale(domain=["On or above goal", "Below goal"],
+                                                range=["#1F7A4D", "#B42318"])),
+                tooltip=["territory", alt.Tooltip("Attainment YTD:Q", format=".0%", title="Of goal"), "Status:N"],
             )
         ) + alt.Chart(att_df).mark_text(align="left", dx=6, color="#1E2124").encode(
             **enc, x="Attainment YTD:Q", text="Label:N"
@@ -228,24 +252,28 @@ else:
 
 # ---- 3. Field execution: leading indicators from the CRM call log ----
 st.subheader(
-    "Field execution: reach and calls vs plan (leading indicators)",
-    help="Reach = share of target doctors called at least once this cycle; calls vs plan = calls made on targets vs "
+    "Field execution: reach and call plan adherence (leading indicators)",
+    help="Reach = share of target HCPs called at least once this cycle; call plan adherence = calls made on targets vs "
     "planned so far. They move before prescriptions do.",
 )
 fe = pd.DataFrame(field_execution(as_of))
 if fe.empty:
     st.write("No call plan for this date.")
 else:
-    fe = fe.assign(reach=fe["reach"] * 100, adherence=fe["adherence"] * 100)
-    fe_show = fe.rename(columns={"territory": "Territory", "cycle": "Cycle", "targets": "Target doctors",
+    fe = fe.assign(
+        reach=fe["reach"] * 100,
+        adherence=fe["adherence"] * 100,
+        cycle=fe["cycle"].map(lambda c: " ".join(reversed(str(c).split("-")))),
+    )  # 2026-Q2 -> Q2 2026
+    fe_show = fe.rename(columns={"territory": "Territory", "cycle": "Cycle", "targets": "Target HCPs",
                                  "reached": "Reached", "reach": "Reach", "planned_calls": "Planned calls to date",
-                                 "calls_on_targets": "Calls on targets", "adherence": "Calls vs plan"})  # fmt: skip
+                                 "calls_on_targets": "Calls on targets", "adherence": "Call plan adherence"})  # fmt: skip
     st.dataframe(
-        fe_show[["Territory", "Cycle", "Target doctors", "Reached", "Reach", "Planned calls to date",
-                 "Calls on targets", "Calls vs plan"]],
+        fe_show[["Territory", "Cycle", "Target HCPs", "Reached", "Reach", "Planned calls to date",
+                 "Calls on targets", "Call plan adherence"]],
         hide_index=True, width="stretch",
         column_config={"Reach": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
-                       "Calls vs plan": st.column_config.ProgressColumn(format="%.0f%%", min_value=0,
+                       "Call plan adherence": st.column_config.ProgressColumn(format="%.0f%%", min_value=0,
                                                                               max_value=100)},
     )  # fmt: skip
 
@@ -310,8 +338,8 @@ by_t["revenue_at_risk_estimate"] = by_t["open_or_unknown"].map(
 TERR_LABELS = {
     "territory_id": "ID",
     "territory": "Territory",
-    "goal": "Goal",
-    "actual": "Actual",
+    "goal": "NBRx goal",
+    "actual": "NBRx actual",
     "gap": "Gap",
     "access_issues": "Access issues",
     "open_or_unknown": "Open / unknown",
@@ -341,21 +369,25 @@ st.dataframe(
     hide_index=True,
     width="stretch",
     column_config={c: st.column_config.NumberColumn(format="%.0f")
-                   for c in ("Goal", "Actual", "Access issues", "Open / unknown")},
+                   for c in ("NBRx goal", "NBRx actual", "Access issues", "Open / unknown")},
 )  # fmt: skip
 if not with_data.empty:
-    st.caption(f"Goal, Actual and Gap: {cycle} to date ({names}), published months only. Goals are illustrative "
-               "(a fictional forecast split by market potential); each territory here is a sample of its accounts "
-               "(7–26 doctors), not a full alignment.")  # fmt: skip
-with st.expander("Goal vs actual by month"):
+    st.caption(f"NBRx goal, actual and gap: {' '.join(reversed(str(cycle).split('-')))} to date ({names}), "
+               "published months only. Goals split the brand forecast across territories by market potential.")  # fmt: skip
+with st.expander("NBRx goal vs actual by month"):
     if not gg.empty:
         st.dataframe(
-            gg[["territory", "cycle", "month", "goal", "actual", "gap"]].rename(
-                columns=str.capitalize
+            gg.assign(
+                cycle=gg["cycle"].map(lambda c: " ".join(reversed(str(c).split("-")))),
+                month=gg["month"].map(lambda ym: datetime.strptime(ym, "%Y-%m").strftime("%b %Y")),
+            )[["territory", "cycle", "month", "goal", "actual", "gap"]].rename(
+                columns={"territory": "Territory", "cycle": "Quarter", "month": "Month",
+                         "goal": "NBRx goal", "actual": "NBRx actual", "gap": "Gap"}
             ),
             hide_index=True,
             width="stretch",
-            column_config={c: st.column_config.NumberColumn(format="%.1f") for c in ("Goal", "Actual", "Gap")},
+            column_config={c: st.column_config.NumberColumn(format="%.1f")
+                           for c in ("NBRx goal", "NBRx actual", "Gap")},
         )  # fmt: skip
         st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
@@ -363,7 +395,7 @@ with st.expander("Goal vs actual by month"):
 st.subheader(
     "Open access issues",
     help="Oldest first. Every open issue gets access support, whatever the doctor prescribes, so this list "
-    "deliberately shows no prescription volumes (OIG inducement concern, A2).",
+    "deliberately shows no prescription volumes (OIG inducement concern).",
 )
 names = hcp_names()
 df["Doctor"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("hcp_name", h or "site-level"))
@@ -371,8 +403,15 @@ df["Practice"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("site_name", ""
 df["Topic"] = df["topic"].str.replace("_", " ").str.capitalize()
 df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
 df["Status"] = df["status_label"]
-df["Status from"] = df["status_source"]
-df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
+# "H030-E01 (rep recorded)" -> "Rep recorded": who the status comes from; record IDs stay in the back end.
+df["Status from"] = (
+    df["status_source"]
+    .fillna("")
+    .map(lambda s: (s[s.find("(") + 1 : s.rfind(")")] if "(" in s else s).capitalize() or "–")
+)
+df["Also raised in"] = df["also_raised_in"].map(
+    lambda ids: f"{len(ids)} later note{'s' if len(ids) != 1 else ''}" if ids else ""
+)
 df["Territory"] = df["territory"]
 df["Raised"] = df["raised_at"].map(
     lambda t: f"{t:%b} {t.day}, {t:%Y}"
@@ -421,16 +460,24 @@ if not open_df.empty:
         # next to a busy place (Mount Vernon beside New Rochelle) stays visible on top.
         .sort_values(["live", "n"], ascending=[True, False])
     )
+    # Dot area grows with the count, scaled to the busiest place (5 px for 1 issue up to 22 px for the
+    # most). The old 6 + 3n capped at 18 px, so every place with 4+ issues looked the same.
+    max_n = max(int(by_place["n"].max()), 2)
     pts = [
         {
-            "lat": r.lat, "lon": r.lon, "radius": min(6 + 3 * r.n, 18),
+            "lat": r.lat, "lon": r.lon, "radius": 5 + 17 * ((r.n - 1) / (max_n - 1)) ** 0.5,
             "color": LIVE_C if r.live else OPEN_C, "city": r.city, "territory": r.territory,
             "count": f"{r.n} open access issue{'s' if r.n != 1 else ''}",
             "new": f"{int(r.live)} new from a live call" if r.live else "",
         }
         for r in by_place.itertuples()
     ]  # fmt: skip
-    ui.legend({"Open access issues": OPEN_C, "Includes a new one from a live call": LIVE_C})
+    # Blue only exists once a rep logs an access issue in the Rep Assistant (a live call); show its
+    # legend entry only then, so the legend never names a colour that isn't on the map.
+    legend = {"Open access issues": OPEN_C}
+    if by_place["live"].any():
+        legend["Includes a new one a rep just logged in the Rep Assistant"] = LIVE_C
+    ui.legend(legend)
     ui.map_points(
         pts,
         tooltip="<b>{city}, NY</b><br/>{territory}<br/>{count}<br/>{new}",
@@ -459,7 +506,7 @@ st.dataframe(
 with st.expander("All issues, including resolved"):
     st.caption(
         "One row per access problem. A later note at the same office about the same kind of "
-        'problem, while it is still open, updates that row ("Also raised in") instead of '
+        'problem, while it is still open, updates that row ("Raised again") instead of '
         "counting again, so dollars are not double counted."
     )
     st.dataframe(
@@ -474,7 +521,7 @@ with st.expander("All issues, including resolved"):
                 "Status from",
                 "Also raised in",
             ]
-        ],
+        ].rename(columns={"Also raised in": "Raised again"}),
         hide_index=True,
         width="stretch",
     )
@@ -487,6 +534,7 @@ ft = pd.DataFrame(followthrough(territories=terr))
 if ft.empty:
     st.write("No follow-up events recorded.")
 else:
+    ft["kind"] = ft["kind"].astype(str).str.capitalize()  # "hand-off" -> "Hand-off"
     summ = (
         ft.groupby(["territory", "kind"])["days"]
         .agg(["count", "median", "max"])
@@ -519,7 +567,7 @@ st.subheader(
     "Case details stay with drug safety.",
 )
 k = st.columns(4)
-k[0].metric("Potential safety reports from field notes", sk["flags"])
+k[0].metric("Potential AEs in field notes", sk["flags"])
 k[1].metric("Forwarded to drug safety", sk["forwarded"])
 k[2].metric("Forwarded within one business day",
             f"{sk['on_time_rate']:.0%}" if sk["on_time_rate"] is not None else "–")  # fmt: skip
@@ -559,11 +607,11 @@ how_it_works(
     [
         "Territories are listed in fixed order, not ranked. Each territory has one rep in this pilot, so "
         "the territory table is a manager view only, never shown to reps.",
-        "**Brand data** is fictional, shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: "
+        "**Brand data** is modelled on Kisqali's real direction since the Sept 2024 adjuvant approval: "
         "Kisqali's share of new patients holds steady while total prescriptions keep rising, because patients stay on "
         "therapy for up to 3 years and abemaciclib has been approved for adjuvant use longer. Published monthly, "
         "about two weeks after month end. Arrows on the scorecard compare with the end of the previous quarter.",
-        "**Goals** are fictional: the brand forecast split across territories by market potential. Actual = "
+        "**Goals** split the brand forecast across territories by market potential. Actual = "
         "new-to-brand patients of the doctors aligned to the territory.",
         f"**Dollar estimates:** with the conservative ${low:,.0f} per patient, "
         f"{risk_range(n_known, n_open, abandon, low)} is at risk. The share never picked up "
