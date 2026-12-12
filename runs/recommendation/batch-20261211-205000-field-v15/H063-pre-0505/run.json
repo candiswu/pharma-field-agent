@@ -1,0 +1,96 @@
+{
+  "run_id": "H063-pre-0505",
+  "mode": "pre_call",
+  "hcp_id": "H063",
+  "decision_at": "2026-05-05T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-26 Dr. Banerjee (Willowmere Cancer Center) reviewed NATALEE results with the rep and said her clinic has trouble scheduling the extra early ECG visits, and the rep walked through the approved monitoring calendar. On 2026-03-16 a nurse asked how other offices fit ECG and liver test visits into their schedules, and the rep went over the calendar cycle by cycle. Dr. Banerjee also asked for materials to help patients manage side effects at home, and the rep left the patient brochure. No later records exist, so it is unknown whether the brochure met her need or whether the scheduling concern is resolved.",
+    "recap_evidence": [
+      {
+        "record_id": "H063-N01",
+        "excerpt": "She said her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients."
+      },
+      {
+        "record_id": "H063-N02",
+        "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules."
+      },
+      {
+        "record_id": "H063-N02",
+        "excerpt": "Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Banerjee asked for materials to help patients manage side effects at home; the rep left the patient brochure.",
+        "known_status": "request_addressed",
+        "uncertainty": "No record shows whether the brochure fully met her need or whether she wants more or different materials.",
+        "evidence": [
+          {
+            "record_id": "H063-N02",
+            "excerpt": "Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee."
+          }
+        ]
+      },
+      {
+        "description": "The clinic reported trouble scheduling the early ECG visits, and a nurse asked how other offices fit ECG and liver test visits into their schedules. The rep reviewed the monitoring calendar both times, but no record shows the practical scheduling issue resolved.",
+        "known_status": null,
+        "uncertainty": "Unknown whether the calendar review was enough or whether staff still want practical scheduling support.",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          },
+          {
+            "record_id": "H063-N02",
+            "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules. Went over the monitoring calendar with her, cycle by cycle."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Banerjee whether the patient brochure left on 2026-03-16 met her request for home side-effect management materials, or whether she wants other approved resources.",
+      "Ask whether the nurse and office staff still have open questions about fitting ECG and liver test visits into their schedule, and offer a clinical educator connection for practical oral-therapy education if they want it (hypothetical pathway A12).",
+      "Confirm who on the care team should be included in the visit and in any follow-up on monitoring-logistics resources."
+    ],
+    "clarification_questions": [
+      "Did the rep receive any feedback after 2026-03-16 on whether the patient brochure was useful or sufficient?",
+      "Has the clinic's ECG scheduling difficulty changed since March, and would staff welcome a clinical educator contact?",
+      "Will the same nurse who asked about scheduling be available at this visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-26 Dr. Banerjee (Willowmere Cancer Center) reviewed NATALEE results with the rep and said her clinic has trouble scheduling the extra early ECG visits, and the rep walked through the approved monitoring calendar. On 2026-03-16 a nurse asked how other offices fit ECG and liver test visits into their schedules, and the rep went over the calendar cycle by cycle. Dr. Banerjee also asked for materials to help patients manage side effects at home, and the rep left the patient brochure. No later records exist, so it is unknown whether the brochure met her need or whether the scheduling concern is resolved.\",\"recap_evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"She said her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients.\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules.\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee.\"}],\"outstanding_items\":[{\"description\":\"Dr. Banerjee asked for materials to help patients manage side effects at home; the rep left the patient brochure.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"No record shows whether the brochure fully met her need or whether she wants more or different materials.\",\"evidence\":[{\"record_id\":\"H063-N02\",\"excerpt\":\"Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee.\"}]},{\"description\":\"The clinic reported trouble scheduling the early ECG visits, and a nurse asked how other offices fit ECG and liver test visits into their schedules. The rep reviewed the monitoring calendar both times, but no record shows the practical scheduling issue resolved.\",\"known_status\":null,\"uncertainty\":\"Unknown whether the calendar review was enough or whether staff still want practical scheduling support.\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules. Went over the monitoring calendar with her, cycle by cycle.\"}]}],\"discussion_objectives\":[\"Ask Dr. Banerjee whether the patient brochure left on 2026-03-16 met her request for home side-effect management materials, or whether she wants other approved resources.\",\"Ask whether the nurse and office staff still have open questions about fitting ECG and liver test visits into their schedule, and offer a clinical educator connection for practical oral-therapy education if they want it (hypothetical pathway A12).\",\"Confirm who on the care team should be included in the visit and in any follow-up on monitoring-logistics resources.\"],\"clarification_questions\":[\"Did the rep receive any feedback after 2026-03-16 on whether the patient brochure was useful or sufficient?\",\"Has the clinic's ECG scheduling difficulty changed since March, and would staff welcome a clinical educator contact?\",\"Will the same nurse who asked about scheduling be available at this visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N01",
+    "H063-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3753,
+    "output_tokens": 1533,
+    "reported_cost_usd": 0.048486600000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.573,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.464
+}

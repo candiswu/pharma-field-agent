@@ -30,10 +30,10 @@ none was skipped.
 
 | # | Stage | What happens | Proof in the repo |
 |---|---|---|---|
-| 1 | **Sources** | 105 dated public sources: 34 label/research/guidance and 71 workflow/clinician. The FDA label (S024, Dec 2025 version) backs the drug facts. | `research/source_register.csv` |
-| 2 | **Assumptions** | Anything a real company would decide (e.g. forward safety info within 1 business day, the privacy minimum) is an open assumption with an ID, not invented policy. There are 39 of them. | `docs/ASSUMPTIONS.md` |
+| 1 | **Sources** | 106 public sources (56 with a publication date): 34 label/research/guidance and 72 workflow/clinician. The FDA label (S024, Dec 2025 version) backs the drug facts. | `research/source_register.csv` |
+| 2 | **Assumptions** | Anything a real company would decide (e.g. forward safety info within 1 business day, the privacy minimum) is an open assumption with an ID, not invented policy. There are 40 of them (A40 is still a proposal). | `docs/ASSUMPTIONS.md` |
 | 3 | **Scenario plan** | Each doctor's story is written before any text exists: who said what, which issue, which allowed facts, which use case. Plans pilot_v1 to pilot_v7 cover 289 notes, plus the SPEC worked example (3 notes). | `data/scenarios/pilot_v*.yaml` |
-| 4 | **AI writes notes** | The generator (prompt v8, Claude via our subscription) turns one plan into rep notes. It sees only the facts the plan allows. | `runs/generation/<run>/` (input, raw output, model) |
+| 4 | **AI writes notes** | The generator (prompt v8 for the newest 108 notes; earlier runs used older versions, see APPROVED.md; Claude via our subscription) turns one plan into rep notes. It sees only the facts the plan allows. | `runs/generation/<run>/` (input, raw output, model) |
 | 5 | **Rule checks** | Code rejects banned content automatically: food/meals (A7), infusion wording (oral drug), notes that leak plan labels, and dates out of order. | `src/pfna_gen/checks.py` |
 | 6 | **AI reviewer** | A second prompt (reviewer v5) checks speaker, facts and realism, and sends notes back for rewriting. | `review.json` per history |
 | 7 | **Independent review agent** | A separate reviewer that never saw how the data was made reads plans and notes. For the newest 108 notes it ran 5 passes, with no reject and no drug-fact errors (details below). | `docs/worklog/2026-12-11_scale_reps.md` |
@@ -132,7 +132,7 @@ without being in the set (plan-only target doctors excepted).
 **What the audit does not prove** (say it before someone asks):
 - **Insights vary from run to run.** Brand insights is an AI reading. Rerunning it on the same notes changed the
   access themes on 13 notes and the topics on 41 of 292. That moved the open access issues from 21 to 26, and
-  revenue at risk from $1.47M to $1.82M. The apps show the latest run on the final text. This is why the Rep
+  revenue at risk from $1.47M to $1.82M (before the Dec 11 cautious rule for office status notes, A19; now $2,095,200). The apps show the latest run on the final text. This is why the Rep
   Assistant's field data review step has a person check the AI's theme, topic and access status: the headline is
   an estimate from an AI reading, not a count.
 - **Note text vs facts.** The audit checks that each fact the plan allows has a dated source. That the note text

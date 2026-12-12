@@ -58,6 +58,9 @@ def main() -> int:
     ap.add_argument("--prompt-version", default="v15")
     ap.add_argument("--case", action="append", help="run only these case IDs (repeatable)")
     ap.add_argument("--allow-heldout", action="store_true")
+    ap.add_argument("--field-mode", choices=["post_interaction", "pre_call"], default="post_interaction",
+                    help="field split only: after-call runs (one per note) or visit-prep briefs (one before "
+                         "each visit that has earlier records, at 8:00 that day)")  # fmt: skip
     ap.add_argument(
         "--workers",
         type=int,
@@ -88,7 +91,30 @@ def main() -> int:
         # history's doctor (site-level notes too, as in the eval), decision time = when the note became available.
         # Only the note ID is used from the answer files (to skip notes the eval already covers).
         covered = {a.get("trigger_note_id") for a in answers if a.get("mode") == "post_interaction"}
-        for n in sorted(notes, key=lambda n: n.note_id):
+        if args.field_mode == "pre_call":
+            # Visit prep for doctors the eval has no brief for: one brief at 8:00 on each visit day that has
+            # earlier records (what the rep knew that morning). Never scored, like every field run.
+            briefed = {a.get("hcp_id") for a in answers if a.get("mode") == "pre_call"}
+            by_hist: dict[str, list] = {}
+            for n in notes:
+                if "-" in n.note_id:
+                    by_hist.setdefault(n.note_id.split("-", 1)[0], []).append(n)
+            for hist, ns in sorted(by_hist.items()):
+                if hist in briefed:
+                    continue
+                for day in sorted({n.occurred_at.date() for n in ns}):
+                    at = datetime.combine(day, datetime.min.time()).replace(hour=8)
+                    if not any(n.available_at <= at for n in ns):
+                        continue  # nothing logged yet: no brief to prepare
+                    case_id = f"{hist}-pre-{day:%m%d}"
+                    if not args.case or case_id in args.case:
+                        site = next(n.site_id for n in ns)
+                        cases.append((case_id, {"mode": "pre_call", "hcp_id": hist, "site_id": site,
+                                                "decision_at": at.isoformat(timespec="minutes"),
+                                                "trigger_note_id": None}))  # fmt: skip
+        for n in (
+            sorted(notes, key=lambda n: n.note_id) if args.field_mode == "post_interaction" else []
+        ):
             if n.note_id in covered or "-" not in n.note_id:
                 continue
             hist, num = n.note_id.split("-", 1)

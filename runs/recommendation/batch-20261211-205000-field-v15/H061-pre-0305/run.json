@@ -1,0 +1,74 @@
+{
+  "run_id": "H061-pre-0305",
+  "mode": "pre_call",
+  "hcp_id": "H061",
+  "decision_at": "2026-03-05T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-29 the rep met Dr. Fenwick and reviewed the dosing card for adjuvant Kisqali. Dr. Fenwick said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked the rep to stop by there. No later records are available.",
+    "recap_evidence": [
+      {
+        "record_id": "H061-N01",
+        "excerpt": "Met with Dr. Fenwick and reviewed the dosing card for adjuvant Kisqali."
+      },
+      {
+        "record_id": "H061-N01",
+        "excerpt": "He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Fenwick asked the rep to stop by the practice's in-house pharmacy; no record documents that this visit happened.",
+        "known_status": null,
+        "uncertainty": "No later record shows whether the rep visited the in-house pharmacy or made contact with its staff.",
+        "evidence": [
+          {
+            "record_id": "H061-N01",
+            "excerpt": "asked me to stop by there"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Fenwick or staff the right contact and timing for the requested stop at the practice's in-house pharmacy.",
+      "Ask whether Dr. Fenwick or his team have any open questions after the 2026-01-29 dosing card review, routing any in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the rep already visited the in-house pharmacy since 2026-01-29, and if so, what happened?",
+      "Who is the contact at the in-house pharmacy, and what are its hours or visit requirements?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-29 the rep met Dr. Fenwick and reviewed the dosing card for adjuvant Kisqali. Dr. Fenwick said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked the rep to stop by there. No later records are available.\",\"recap_evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"Met with Dr. Fenwick and reviewed the dosing card for adjuvant Kisqali.\"},{\"record_id\":\"H061-N01\",\"excerpt\":\"He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there.\"}],\"outstanding_items\":[{\"description\":\"Dr. Fenwick asked the rep to stop by the practice's in-house pharmacy; no record documents that this visit happened.\",\"known_status\":null,\"uncertainty\":\"No later record shows whether the rep visited the in-house pharmacy or made contact with its staff.\",\"evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"asked me to stop by there\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Fenwick or staff the right contact and timing for the requested stop at the practice's in-house pharmacy.\",\"Ask whether Dr. Fenwick or his team have any open questions after the 2026-01-29 dosing card review, routing any in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has the rep already visited the in-house pharmacy since 2026-01-29, and if so, what happened?\",\"Who is the contact at the in-house pharmacy, and what are its hours or visit requirements?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H061-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3536,
+    "output_tokens": 801,
+    "reported_cost_usd": 0.032079500000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.398,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.389
+}

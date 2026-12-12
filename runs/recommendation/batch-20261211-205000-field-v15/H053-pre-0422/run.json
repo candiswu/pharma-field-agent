@@ -1,0 +1,91 @@
+{
+  "run_id": "H053-pre-0422",
+  "mode": "pre_call",
+  "hcp_id": "H053",
+  "decision_at": "2026-04-22T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-28 the rep reviewed the 21-days-on/7-days-off dosing card with Dr. Albright, who asked the rep to brief his nurses on the monitoring schedule. On 2026-03-18 the rep ran that in-service on the approved monitoring calendar and lab visit scheduling, which completed the request. During the session a nurse said a patient on Kisqali had high liver tests and that treatment was paused. The rep recorded forwarding this to drug safety the same day.",
+    "recap_evidence": [
+      {
+        "record_id": "H053-N01",
+        "excerpt": "Reviewed the dosing card with him: 21 days on and 7 days off. He asked if I could brief his nurses on the monitoring schedule."
+      },
+      {
+        "record_id": "H053-N02",
+        "excerpt": "Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar."
+      },
+      {
+        "record_id": "H053-N02",
+        "excerpt": "a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment"
+      },
+      {
+        "record_id": "H053-E01",
+        "excerpt": "Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Albright and his nursing staff whether they have any further questions or resource needs after the 2026-03-18 in-service on the approved monitoring calendar and lab visit scheduling.",
+      "Confirm visit logistics with the office manager, including who will attend and how much time is available."
+    ],
+    "clarification_questions": [
+      "Has drug safety asked you for any follow-up information on the case forwarded on 2026-03-18? If so, that request should be tracked as an open item.",
+      "Has the office raised any new requests since 2026-03-18 that aren't in the records?",
+      "Who from the practice (Dr. Albright, nurses, office manager) is expected at this visit?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H053-N02",
+          "excerpt": "one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment"
+        },
+        {
+          "record_id": "H053-E01",
+          "excerpt": "Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; liver tests came back high, treatment paused",
+      "missing_details": [
+        "Patient identifiers (e.g., age, sex, initials) are not documented",
+        "Specific liver test values and dates are not documented",
+        "Outcome is not documented",
+        "Already forwarded to drug safety on 2026-03-18 (H053-E01)"
+      ],
+      "proposed_pathway": "Forwarded to drug safety on 2026-03-18 (H053-E01). Drug safety owns the case, so no re-forwarding is needed. Route any new safety information the office shares to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4).",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-28 the rep reviewed the 21-days-on/7-days-off dosing card with Dr. Albright, who asked the rep to brief his nurses on the monitoring schedule. On 2026-03-18 the rep ran that in-service on the approved monitoring calendar and lab visit scheduling, which completed the request. During the session a nurse said a patient on Kisqali had high liver tests and that treatment was paused. The rep recorded forwarding this to drug safety the same day.\",\"recap_evidence\":[{\"record_id\":\"H053-N01\",\"excerpt\":\"Reviewed the dosing card with him: 21 days on and 7 days off. He asked if I could brief his nurses on the monitoring schedule.\"},{\"record_id\":\"H053-N02\",\"excerpt\":\"Ran a short in-service for Dr. Albright's nurses on the approved monitoring calendar.\"},{\"record_id\":\"H053-N02\",\"excerpt\":\"a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment\"},{\"record_id\":\"H053-E01\",\"excerpt\":\"Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Albright and his nursing staff whether they have any further questions or resource needs after the 2026-03-18 in-service on the approved monitoring calendar and lab visit scheduling.\",\"Confirm visit logistics with the office manager, including who will attend and how much time is available.\"],\"clarification_questions\":[\"Has drug safety asked you for any follow-up information on the case forwarded on 2026-03-18? If so, that request should be tracked as an open item.\",\"Has the office raised any new requests since 2026-03-18 that aren't in the records?\",\"Who from the practice (Dr. Albright, nurses, office manager) is expected at this visit?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H053-N02\",\"excerpt\":\"one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment\"},{\"record_id\":\"H053-E01\",\"excerpt\":\"Forwarded to drug safety what Dr. Albright's nurse told me on March 18 about a patient's high liver tests and paused treatment.\"}],\"product_or_event_as_documented\":\"Kisqali; liver tests came back high, treatment paused\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"],\"missing_details\":[\"Patient identifiers (e.g., age, sex, initials) are not documented\",\"Specific liver test values and dates are not documented\",\"Outcome is not documented\",\"Already forwarded to drug safety on 2026-03-18 (H053-E01)\"],\"proposed_pathway\":\"Forwarded to drug safety on 2026-03-18 (H053-E01). Drug safety owns the case, so no re-forwarding is needed. Route any new safety information the office shares to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4).\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H053-N01",
+    "H053-N02",
+    "H053-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3826,
+    "output_tokens": 1414,
+    "reported_cost_usd": 0.046678199999999996,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.57,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.565
+}

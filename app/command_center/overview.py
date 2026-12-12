@@ -153,7 +153,8 @@ def _kpis() -> None:
             f"{rate:.0%} of new oral cancer prescriptions are never filled within 90 days (S066, applied "
             f"per open issue, A19); ${value:,.0f} = lifetime value of one patient at list price (A10).",
             "**Value protected** = issues the office reports resolved × the same amount: value at "
-            "stake, not proof that PFNA caused the start.",
+            'stake, not proof that PFNA caused the start. An office note saying "it\'s handled" while '
+            'issues on different topics are open there resolves none of them ("topic unclear", A19).',
             "**Safety reports on time** = flags forwarded to drug safety within 24 hours (company "
             "convention, A4) out of all flags due; a flag never forwarded counts as late.",
             "Back office only: reps cannot sign in, and no page shows note text.",

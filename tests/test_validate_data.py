@@ -85,3 +85,19 @@ def test_follow_up_of_a_follow_up_is_traced_to_its_note(tmp_path):
     msgs = " ".join(validate(d, CTX, None, None).errors)
     assert "H003-E90" in msgs and "origin H003-N02" in msgs
     assert "H003-E91: chain from H003-E92 never reaches a note" in msgs
+
+
+def test_generation_content_rules_are_rechecked_on_the_final_set(tmp_path):
+    """A human edit must not bring back what the generator was blocked from writing (reviewer, Dec 11)."""
+    d = _copy(tmp_path)
+    _edit(
+        d / "notes.csv", "H016-N02", "text", "Dr. Alvarez asked about chair time for the infusion."
+    )
+    _edit(
+        d / "notes.csv", "H016-N03", "text", "Per A14 the theme is hidden. Nothing else new today."
+    )
+    _edit(d / "notes.csv", "H016-N04", "text", "Classic challenge case today with the coordinator.")
+    errs = "\n".join(validate(d, CTX, BRAND, None).errors)
+    assert "H016-N02: 'chair time'" in errs
+    assert "H016-N03: 'A14'" in errs
+    assert "H016-N04: 'challenge case'" in errs

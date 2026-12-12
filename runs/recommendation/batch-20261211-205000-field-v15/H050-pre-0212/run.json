@@ -1,0 +1,89 @@
+{
+  "run_id": "H050-pre-0212",
+  "mode": "pre_call",
+  "hcp_id": "H050",
+  "decision_at": "2026-02-12T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-13 the rep covered the NATALEE summary with Dr. Moreno at Pinecrest, focusing on her high-risk stage II and III patients, and she asked for monitoring calendars for her nurses. On 2026-02-10 the rep documented dropping off those calendars. At that visit her coordinator said a new patient's adjuvant Kisqali prescription had been waiting on the insurer's prior authorization for more than a week and asked whether anyone could help. On 2026-02-11 the rep recorded submitting an introduction to the access contact; no response or prior authorization outcome is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H050-N01",
+        "excerpt": "Covered the NATALEE summary with her, focused on her high-risk stage II and III patients. She asked for monitoring calendars for her nurses."
+      },
+      {
+        "record_id": "H050-N02",
+        "excerpt": "Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff."
+      },
+      {
+        "record_id": "H050-N02",
+        "excerpt": "her coordinator mentioned that a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week. She asked whether anyone could help the office with it."
+      },
+      {
+        "record_id": "H050-E01",
+        "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Moreno's coordinator asked whether anyone could help the office with a pending insurer prior authorization for a new patient's adjuvant Kisqali prescription. The rep submitted an introduction to the access contact.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether the access contact has reached the office. The prior authorization outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "She asked whether anyone could help the office with it. Said I would put her in touch with our access contact."
+          },
+          {
+            "record_id": "H050-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the access contact has reached the office about the prior authorization question, and route any further access or reimbursement needs to that contact without commenting on the coverage outcome.",
+      "Ask whether the nursing staff need anything more about the monitoring calendars delivered on 2026-02-10, and offer the clinical educator pathway for any practical oral-therapy education questions."
+    ],
+    "clarification_questions": [
+      "Has the access contact acknowledged the 2026-02-11 introduction or reported contacting Pinecrest's coordinator, so the rep knows whether a follow-up is needed?",
+      "What are the coordinator's name and preferred contact details, so the access team can reach the right person?",
+      "The speaker labels on H050-N01 and H050-N02 ('physician', 'coordinator') do not match the first-person rep narrative. Can the rep confirm who authored these notes?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-13 the rep covered the NATALEE summary with Dr. Moreno at Pinecrest, focusing on her high-risk stage II and III patients, and she asked for monitoring calendars for her nurses. On 2026-02-10 the rep documented dropping off those calendars. At that visit her coordinator said a new patient's adjuvant Kisqali prescription had been waiting on the insurer's prior authorization for more than a week and asked whether anyone could help. On 2026-02-11 the rep recorded submitting an introduction to the access contact; no response or prior authorization outcome is documented.\",\"recap_evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"Covered the NATALEE summary with her, focused on her high-risk stage II and III patients. She asked for monitoring calendars for her nurses.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"her coordinator mentioned that a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week. She asked whether anyone could help the office with it.\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"}],\"outstanding_items\":[{\"description\":\"Dr. Moreno's coordinator asked whether anyone could help the office with a pending insurer prior authorization for a new patient's adjuvant Kisqali prescription. The rep submitted an introduction to the access contact.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether the access contact has reached the office. The prior authorization outcome is unknown.\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"She asked whether anyone could help the office with it. Said I would put her in touch with our access contact.\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the access contact has reached the office about the prior authorization question, and route any further access or reimbursement needs to that contact without commenting on the coverage outcome.\",\"Ask whether the nursing staff need anything more about the monitoring calendars delivered on 2026-02-10, and offer the clinical educator pathway for any practical oral-therapy education questions.\"],\"clarification_questions\":[\"Has the access contact acknowledged the 2026-02-11 introduction or reported contacting Pinecrest's coordinator, so the rep knows whether a follow-up is needed?\",\"What are the coordinator's name and preferred contact details, so the access team can reach the right person?\",\"The speaker labels on H050-N01 and H050-N02 ('physician', 'coordinator') do not match the first-person rep narrative. Can the rep confirm who authored these notes?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N01",
+    "H050-N02",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3797,
+    "output_tokens": 1474,
+    "reported_cost_usd": 0.060315299999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.353,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.334
+}

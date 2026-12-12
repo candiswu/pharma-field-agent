@@ -1,0 +1,86 @@
+{
+  "run_id": "H061-pre-0414",
+  "mode": "pre_call",
+  "hcp_id": "H061",
+  "decision_at": "2026-04-14T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-29 Dr. Fenwick reviewed the adjuvant Kisqali dosing card and asked the rep to stop by the practice's in-house pharmacy, which the rep did on 2026-03-05. There, the pharmacist reported a new adjuvant Kisqali prescription on hold pending insurance coverage confirmation and asked for help with the benefits check. On 2026-03-06 the rep submitted an introduction to the access contact; no later record documents contact or outcome.",
+    "recap_evidence": [
+      {
+        "record_id": "H061-N01",
+        "excerpt": "He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there."
+      },
+      {
+        "record_id": "H061-N02",
+        "excerpt": "She said a new adjuvant Kisqali prescription is on hold while the pharmacy confirms what the patient's insurance will cover, and it is taking longer than usual."
+      },
+      {
+        "record_id": "H061-E01",
+        "excerpt": "Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Cottonwood Oncology pharmacist asked for help with a benefits check on a pending adjuvant Kisqali prescription; the rep submitted an introduction to the access contact on 2026-03-06.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record documents whether the access contact called the pharmacist, whether the benefits check was completed, or the coverage outcome.",
+        "evidence": [
+          {
+            "record_id": "H061-N02",
+            "excerpt": "She asked whether someone could help with the benefits check. Told her I would have our access contact call her directly."
+          },
+          {
+            "record_id": "H061-E01",
+            "excerpt": "Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the Cottonwood Oncology pharmacist whether the access contact reached her about the benefits check requested on 2026-03-05.",
+      "If the benefits-check request is still unresolved, offer to re-route it to access & reimbursement without making any coverage promises.",
+      "Confirm with the office whether the rep should continue visiting both Dr. Fenwick and the in-house pharmacy, and the preferred timing for each."
+    ],
+    "clarification_questions": [
+      "Has the access contact reported back on whether they spoke with the Cottonwood pharmacist after the 2026-03-06 introduction?",
+      "Is there a named access & reimbursement contact or case reference for this introduction that the rep can check status against?",
+      "Is the visit planned with Dr. Fenwick, the pharmacy, or both?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-29 Dr. Fenwick reviewed the adjuvant Kisqali dosing card and asked the rep to stop by the practice's in-house pharmacy, which the rep did on 2026-03-05. There, the pharmacist reported a new adjuvant Kisqali prescription on hold pending insurance coverage confirmation and asked for help with the benefits check. On 2026-03-06 the rep submitted an introduction to the access contact; no later record documents contact or outcome.\",\"recap_evidence\":[{\"record_id\":\"H061-N01\",\"excerpt\":\"He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there.\"},{\"record_id\":\"H061-N02\",\"excerpt\":\"She said a new adjuvant Kisqali prescription is on hold while the pharmacy confirms what the patient's insurance will cover, and it is taking longer than usual.\"},{\"record_id\":\"H061-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription.\"}],\"outstanding_items\":[{\"description\":\"Cottonwood Oncology pharmacist asked for help with a benefits check on a pending adjuvant Kisqali prescription; the rep submitted an introduction to the access contact on 2026-03-06.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record documents whether the access contact called the pharmacist, whether the benefits check was completed, or the coverage outcome.\",\"evidence\":[{\"record_id\":\"H061-N02\",\"excerpt\":\"She asked whether someone could help with the benefits check. Told her I would have our access contact call her directly.\"},{\"record_id\":\"H061-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription.\"}]}],\"discussion_objectives\":[\"Ask the Cottonwood Oncology pharmacist whether the access contact reached her about the benefits check requested on 2026-03-05.\",\"If the benefits-check request is still unresolved, offer to re-route it to access & reimbursement without making any coverage promises.\",\"Confirm with the office whether the rep should continue visiting both Dr. Fenwick and the in-house pharmacy, and the preferred timing for each.\"],\"clarification_questions\":[\"Has the access contact reported back on whether they spoke with the Cottonwood pharmacist after the 2026-03-06 introduction?\",\"Is there a named access & reimbursement contact or case reference for this introduction that the rep can check status against?\",\"Is the visit planned with Dr. Fenwick, the pharmacy, or both?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H061-N01",
+    "H061-N02",
+    "H061-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3804,
+    "output_tokens": 1099,
+    "reported_cost_usd": 0.0401945,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.282,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.277
+}

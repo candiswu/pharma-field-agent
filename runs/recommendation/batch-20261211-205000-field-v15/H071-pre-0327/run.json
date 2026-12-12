@@ -1,0 +1,62 @@
+{
+  "run_id": "H071-pre-0327",
+  "mode": "pre_call",
+  "hcp_id": "H071",
+  "decision_at": "2026-03-27T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a virtual visit with Dr. Baptiste on 2026-02-06, where the NATALEE summary was shown on screen and the adjuvant indication with an aromatase inhibitor for HR+/HER2- early breast cancer at high risk of recurrence was covered. Dr. Baptiste said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib. No requests, questions or follow-up actions were documented, and no records exist after 2026-02-06.",
+    "recap_evidence": [
+      {
+        "record_id": "H071-N01",
+        "excerpt": "Virtual visit with Dr. Baptiste. Put the NATALEE summary up on screen and covered the adjuvant indication with an aromatase inhibitor for HR+/HER2- early breast cancer at high risk of recurrence."
+      },
+      {
+        "record_id": "H071-N01",
+        "excerpt": "He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Baptiste whether he has any questions remaining from the 2026-02-06 virtual NATALEE summary review, and route any in-depth scientific questions to medical information or an MSL.",
+      "Confirm the visit format and the preferred contact for follow-up, since the only documented interaction was virtual."
+    ],
+    "clarification_questions": [
+      "Was anything requested or promised during or after the 2026-02-06 virtual visit that is not in the record, such as materials, a follow-up, or an MSL contact?",
+      "Is the upcoming visit virtual or in person, and are office staff expected to attend?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a virtual visit with Dr. Baptiste on 2026-02-06, where the NATALEE summary was shown on screen and the adjuvant indication with an aromatase inhibitor for HR+/HER2- early breast cancer at high risk of recurrence was covered. Dr. Baptiste said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib. No requests, questions or follow-up actions were documented, and no records exist after 2026-02-06.\",\"recap_evidence\":[{\"record_id\":\"H071-N01\",\"excerpt\":\"Virtual visit with Dr. Baptiste. Put the NATALEE summary up on screen and covered the adjuvant indication with an aromatase inhibitor for HR+/HER2- early breast cancer at high risk of recurrence.\"},{\"record_id\":\"H071-N01\",\"excerpt\":\"He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Baptiste whether he has any questions remaining from the 2026-02-06 virtual NATALEE summary review, and route any in-depth scientific questions to medical information or an MSL.\",\"Confirm the visit format and the preferred contact for follow-up, since the only documented interaction was virtual.\"],\"clarification_questions\":[\"Was anything requested or promised during or after the 2026-02-06 virtual visit that is not in the record, such as materials, a follow-up, or an MSL contact?\",\"Is the upcoming visit virtual or in person, and are office staff expected to attend?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H071-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3588,
+    "output_tokens": 915,
+    "reported_cost_usd": 0.034811100000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.138,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.116
+}

@@ -1,0 +1,84 @@
+{
+  "run_id": "H070-pre-0424",
+  "mode": "pre_call",
+  "hcp_id": "H070",
+  "decision_at": "2026-04-24T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-30 the rep held a virtual visit with Dr. Fairbanks and reviewed the approved visual aid on the adjuvant indication. On 2026-03-03 Dr. Fairbanks's coordinator raised a patient whose first fill was stuck at the specialty pharmacy, and she was unsure whether the hold was on the insurer's side or the pharmacy's. The same day the rep recorded submitting an introduction to the access contact. No later record documents contact by access, the cause of the hold or its resolution.",
+    "recap_evidence": [
+      {
+        "record_id": "H070-N01",
+        "excerpt": "Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer."
+      },
+      {
+        "record_id": "H070-N02",
+        "excerpt": "She brought up a patient whose first fill is stuck at the specialty pharmacy. She isn't sure whether the hold is on the insurer's side or the pharmacy's."
+      },
+      {
+        "record_id": "H070-E01",
+        "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill"
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "A patient's first fill was on hold at the specialty pharmacy, and the coordinator was unsure whether the insurer or the pharmacy caused it. The rep submitted an introduction to the access contact.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether access contacted the coordinator, what caused the hold, or whether the fill was released. The outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H070-N02",
+            "excerpt": "She isn't sure whether the hold is on the insurer's side or the pharmacy's. Offered to have our access contact look into it with her."
+          },
+          {
+            "record_id": "H070-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill that Dr. Fairbanks's coordinator described."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the access contact reached her about the first-fill hold at the specialty pharmacy and whether any further help is still needed, without promising any coverage outcome.",
+      "Ask whether the office needs any materials, following up on the coordinator's 2026-03-03 call."
+    ],
+    "clarification_questions": [
+      "Has the access contact reported back on the first-fill hold since the 2026-03-03 introduction, and if so, what was the status?",
+      "Will the visit be with Dr. Fairbanks, her coordinator, or both? The open access item was raised by the coordinator."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-30 the rep held a virtual visit with Dr. Fairbanks and reviewed the approved visual aid on the adjuvant indication. On 2026-03-03 Dr. Fairbanks's coordinator raised a patient whose first fill was stuck at the specialty pharmacy, and she was unsure whether the hold was on the insurer's side or the pharmacy's. The same day the rep recorded submitting an introduction to the access contact. No later record documents contact by access, the cause of the hold or its resolution.\",\"recap_evidence\":[{\"record_id\":\"H070-N01\",\"excerpt\":\"Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer.\"},{\"record_id\":\"H070-N02\",\"excerpt\":\"She brought up a patient whose first fill is stuck at the specialty pharmacy. She isn't sure whether the hold is on the insurer's side or the pharmacy's.\"},{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill\"}],\"outstanding_items\":[{\"description\":\"A patient's first fill was on hold at the specialty pharmacy, and the coordinator was unsure whether the insurer or the pharmacy caused it. The rep submitted an introduction to the access contact.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether access contacted the coordinator, what caused the hold, or whether the fill was released. The outcome is unknown.\",\"evidence\":[{\"record_id\":\"H070-N02\",\"excerpt\":\"She isn't sure whether the hold is on the insurer's side or the pharmacy's. Offered to have our access contact look into it with her.\"},{\"record_id\":\"H070-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy hold on a patient's first fill that Dr. Fairbanks's coordinator described.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the access contact reached her about the first-fill hold at the specialty pharmacy and whether any further help is still needed, without promising any coverage outcome.\",\"Ask whether the office needs any materials, following up on the coordinator's 2026-03-03 call.\"],\"clarification_questions\":[\"Has the access contact reported back on the first-fill hold since the 2026-03-03 introduction, and if so, what was the status?\",\"Will the visit be with Dr. Fairbanks, her coordinator, or both? The open access item was raised by the coordinator.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N01",
+    "H070-N02",
+    "H070-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3766,
+    "output_tokens": 1005,
+    "reported_cost_usd": 0.0379071,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.148,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.092
+}

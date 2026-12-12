@@ -1,0 +1,82 @@
+{
+  "run_id": "H052-pre-0407",
+  "mode": "pre_call",
+  "hcp_id": "H052",
+  "decision_at": "2026-04-07T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "At the 2026-02-03 visit with Dr. Solberg at Harrow Breast Center, the rep used the visual aid to cover the adjuvant indication for high-risk stage II and III patients. Dr. Solberg asked how Kisqali compares with abemaciclib on side effects. The rep declined to make the comparison and offered to send the question to medical information, and she agreed. A medical information request was submitted on 2026-02-04; no response or delivery is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H052-N01",
+        "excerpt": "Used the visual aid to cover the adjuvant indication, focusing on the high-risk stage II and III patients."
+      },
+      {
+        "record_id": "H052-N01",
+        "excerpt": "asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed."
+      },
+      {
+        "record_id": "H052-E01",
+        "excerpt": "Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Solberg asked how Kisqali's side effects compare with abemaciclib, and the rep submitted a medical information request on 2026-02-04. No record shows a medical information response or that Dr. Solberg received one.",
+        "known_status": "request_submitted",
+        "uncertainty": "Whether medical information has responded, and whether Dr. Solberg received the response, is not documented.",
+        "evidence": [
+          {
+            "record_id": "H052-N01",
+            "excerpt": "asked how Kisqali compares on side effects"
+          },
+          {
+            "record_id": "H052-E01",
+            "excerpt": "Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Solberg whether she has received the medical information response to her side-effect comparison question, and offer to resubmit or follow up through medical information if she has not."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed that it responded to the 2026-02-04 request, and how was the response delivered to Dr. Solberg?",
+      "Has there been any contact with Dr. Solberg or Harrow Breast Center since 2026-02-04 that is not in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"At the 2026-02-03 visit with Dr. Solberg at Harrow Breast Center, the rep used the visual aid to cover the adjuvant indication for high-risk stage II and III patients. Dr. Solberg asked how Kisqali compares with abemaciclib on side effects. The rep declined to make the comparison and offered to send the question to medical information, and she agreed. A medical information request was submitted on 2026-02-04; no response or delivery is documented.\",\"recap_evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"Used the visual aid to cover the adjuvant indication, focusing on the high-risk stage II and III patients.\"},{\"record_id\":\"H052-N01\",\"excerpt\":\"asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed.\"},{\"record_id\":\"H052-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib.\"}],\"outstanding_items\":[{\"description\":\"Dr. Solberg asked how Kisqali's side effects compare with abemaciclib, and the rep submitted a medical information request on 2026-02-04. No record shows a medical information response or that Dr. Solberg received one.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Whether medical information has responded, and whether Dr. Solberg received the response, is not documented.\",\"evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"asked how Kisqali compares on side effects\"},{\"record_id\":\"H052-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib.\"}]}],\"discussion_objectives\":[\"Ask Dr. Solberg whether she has received the medical information response to her side-effect comparison question, and offer to resubmit or follow up through medical information if she has not.\"],\"clarification_questions\":[\"Has medical information confirmed that it responded to the 2026-02-04 request, and how was the response delivered to Dr. Solberg?\",\"Has there been any contact with Dr. Solberg or Harrow Breast Center since 2026-02-04 that is not in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H052-N01",
+    "H052-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3673,
+    "output_tokens": 1015,
+    "reported_cost_usd": 0.03735020000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.985,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.969
+}

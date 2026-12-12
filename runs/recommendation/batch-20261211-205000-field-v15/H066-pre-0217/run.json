@@ -1,0 +1,59 @@
+{
+  "run_id": "H066-pre-0217",
+  "mode": "pre_call",
+  "hcp_id": "H066",
+  "decision_at": "2026-02-17T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a 2026-01-12 note on a visit with Dr. Ellingsworth at Gulfbreeze Oncology. The rep walked her through the NATALEE summary piece and kept to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer. The note is tagged with speaker 'physician', but its first-person wording ('Saw Dr. Ellingsworth') reads as the rep's own account. No questions, requests or follow-ups from the HCP are documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H066-N01",
+        "excerpt": "Saw Dr. Ellingsworth at Gulfbreeze Oncology. Talked her through the NATALEE summary piece, sticking to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Ellingsworth whether she has any questions remaining from the 2026-01-12 NATALEE summary discussion, and route any off-label or in-depth scientific questions to medical information or an MSL.",
+      "Confirm visit logistics and preferred office contacts at Gulfbreeze Oncology, since none are documented."
+    ],
+    "clarification_questions": [
+      "The 2026-01-12 note is tagged speaker 'physician' but reads as the rep's account. Who actually wrote it?",
+      "Did Dr. Ellingsworth or her staff make any requests or ask any questions on 2026-01-12 that were not recorded in the note?",
+      "Have there been any interactions with this practice since 2026-01-12 that are not in the records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a 2026-01-12 note on a visit with Dr. Ellingsworth at Gulfbreeze Oncology. The rep walked her through the NATALEE summary piece and kept to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer. The note is tagged with speaker 'physician', but its first-person wording ('Saw Dr. Ellingsworth') reads as the rep's own account. No questions, requests or follow-ups from the HCP are documented.\",\"recap_evidence\":[{\"record_id\":\"H066-N01\",\"excerpt\":\"Saw Dr. Ellingsworth at Gulfbreeze Oncology. Talked her through the NATALEE summary piece, sticking to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Ellingsworth whether she has any questions remaining from the 2026-01-12 NATALEE summary discussion, and route any off-label or in-depth scientific questions to medical information or an MSL.\",\"Confirm visit logistics and preferred office contacts at Gulfbreeze Oncology, since none are documented.\"],\"clarification_questions\":[\"The 2026-01-12 note is tagged speaker 'physician' but reads as the rep's account. Who actually wrote it?\",\"Did Dr. Ellingsworth or her staff make any requests or ask any questions on 2026-01-12 that were not recorded in the note?\",\"Have there been any interactions with this practice since 2026-01-12 that are not in the records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H066-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3550,
+    "output_tokens": 855,
+    "reported_cost_usd": 0.033157400000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 28.844,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 28.267
+}

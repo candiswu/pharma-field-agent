@@ -1,0 +1,67 @@
+{
+  "run_id": "H076-pre-0610",
+  "mode": "pre_call",
+  "hcp_id": "H076",
+  "decision_at": "2026-06-10T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Both records are linked to HCP H076 at Cedar Bend but name different physicians: Dr. Halvorsen on 2026-01-21 and Dr. Ferraro on 2026-03-11. On 2026-01-21 the rep reviewed the NATALEE results with the approved visual aid, and Dr. Halvorsen asked for patient brochures for her nurses; a supply was left. On 2026-03-11 Dr. Ferraro asked for patient brochures for his nurses, and a stack was left with him. No interactions are documented after 2026-03-11.",
+    "recap_evidence": [
+      {
+        "record_id": "H076-N01",
+        "excerpt": "Visit with Dr. Halvorsen at Cedar Bend. Went through the NATALEE results with the approved visual aid"
+      },
+      {
+        "record_id": "H076-N01",
+        "excerpt": "She asked for patient brochures her nurses can keep on hand for new patients. Left a supply with her for the nursing staff."
+      },
+      {
+        "record_id": "H076-N02",
+        "excerpt": "Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses. Left a stack with him."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Confirm which Cedar Bend physician, Dr. Halvorsen or Dr. Ferraro, is the selected HCP for this visit so the rep can prepare for the right person.",
+      "Ask whether the nursing staff's supply of patient brochures, last left on 2026-03-11, needs restocking."
+    ],
+    "clarification_questions": [
+      "Both notes are linked to HCP H076 but name different physicians (Dr. Halvorsen on 2026-01-21, Dr. Ferraro on 2026-03-11). Which one is the selected HCP, and should the other note be linked to a different HCP record?",
+      "Do Dr. Halvorsen and Dr. Ferraro share one nursing team at Cedar Bend, so that both brochure drop-offs went to the same supply?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Both records are linked to HCP H076 at Cedar Bend but name different physicians: Dr. Halvorsen on 2026-01-21 and Dr. Ferraro on 2026-03-11. On 2026-01-21 the rep reviewed the NATALEE results with the approved visual aid, and Dr. Halvorsen asked for patient brochures for her nurses; a supply was left. On 2026-03-11 Dr. Ferraro asked for patient brochures for his nurses, and a stack was left with him. No interactions are documented after 2026-03-11.\",\"recap_evidence\":[{\"record_id\":\"H076-N01\",\"excerpt\":\"Visit with Dr. Halvorsen at Cedar Bend. Went through the NATALEE results with the approved visual aid\"},{\"record_id\":\"H076-N01\",\"excerpt\":\"She asked for patient brochures her nurses can keep on hand for new patients. Left a supply with her for the nursing staff.\"},{\"record_id\":\"H076-N02\",\"excerpt\":\"Caught Dr. Ferraro between patients at Cedar Bend. He asked for patient brochures for his nurses. Left a stack with him.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Confirm which Cedar Bend physician, Dr. Halvorsen or Dr. Ferraro, is the selected HCP for this visit so the rep can prepare for the right person.\",\"Ask whether the nursing staff's supply of patient brochures, last left on 2026-03-11, needs restocking.\"],\"clarification_questions\":[\"Both notes are linked to HCP H076 but name different physicians (Dr. Halvorsen on 2026-01-21, Dr. Ferraro on 2026-03-11). Which one is the selected HCP, and should the other note be linked to a different HCP record?\",\"Do Dr. Halvorsen and Dr. Ferraro share one nursing team at Cedar Bend, so that both brochure drop-offs went to the same supply?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H076-N01",
+    "H076-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3697,
+    "output_tokens": 982,
+    "reported_cost_usd": 0.036979000000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.891,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.866
+}
