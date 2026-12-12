@@ -6,6 +6,7 @@ import streamlit as st
 from cc_common import footer, glossary, how_it_works, kpi, legend_line, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
+    KNOWN_OPEN_STATUSES,
     OPEN_STATUSES,
     STATUS_LABELS,
     access_issues,
@@ -19,6 +20,7 @@ from cc_data import (
     month_ends,
     quarter_start_before,
     revenue_at_risk,
+    risk_range,
     rx_as_of,
     safety_summary,
     territory_month_rx,
@@ -79,6 +81,7 @@ df["trx_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("trx_3m"))
 df["share_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("share_3m"))
 
 n_open = int(df.open.sum())
+n_known = int(df["status"].isin(KNOWN_OPEN_STATUSES).sum())
 n_resolved = int((df["status"] == "resolved_per_office").sum())
 low = float(d["value_conservative_usd"])
 
@@ -126,9 +129,11 @@ with ui.card("fl-scorecard"):
         revenue_at_risk(n_open, abandon, value),
         revenue_at_risk(n_open_prev, abandon, value),
     )
-    kpi(s[1], "Revenue at risk (estimate)", f"${risk:,.0f}", risk - risk_prev if has_prev else None,
+    kpi(s[1], "Revenue at risk (estimate)", risk_range(n_known, n_open, abandon, value),
+        risk - risk_prev if has_prev else None,
         f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev):,.0f}", better="down", since=since,
-        help=f"{n_open} open access issues ({n_open_prev} on {prev:%b %-d}). Lower is better. Detail below.")  # fmt: skip
+        help=f"{n_known} known open, up to {n_open} open or unknown access issues ({n_open_prev} on {prev:%b %-d}); "
+             "list price, before rebates. Lower is better. Detail below.")  # fmt: skip
     if sk["flags"]:
         rate, rate_prev = sk["on_time"] / sk["flags"], sk_prev["on_time_rate"]
         pts = None if rate_prev is None or not has_prev else round(100 * (rate - rate_prev))
@@ -251,16 +256,20 @@ st.subheader(
 with ui.card("fl-kpis"):
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Access issues raised", len(df))
-    c2.metric("Open or unknown", n_open)
+    c2.metric("Known open · unknown", f"{n_known} · {n_open - n_known}",
+              help="Known open: handed to the access contact, or the office says still open. Unknown: nothing "
+                   "logged since, or an office update whose topic is unclear.")  # fmt: skip
     c3.metric(
-        "Revenue at risk (estimate)",
-        f"${revenue_at_risk(n_open, abandon, value):,.0f}",
-        help=f"${abandon * value:,.0f} per open issue. Conservative case: ${revenue_at_risk(n_open, abandon, low):,.0f}.",
+        "Starts at stake (estimate)",
+        f"${abandon * value:,.0f} each",
+        help=f"Per open issue: {abandon:.0%} never picked up × ${value:,.0f} lifetime value at list price. "
+        f"Conservative case: ${abandon * low:,.0f} each.",
     )
     c4.metric(
-        "Value protected (estimate)",
-        f"${value_protected(n_resolved, abandon, value):,.0f}",
-        help=f"{n_resolved} issue(s) the office reports resolved.",
+        "Access issues resolved",
+        f"{n_resolved} of {len(df)}",
+        help=f"Issues the office reports resolved. Value at stake in them: "
+        f"${value_protected(n_resolved, abandon, value):,.0f} at list price, not proof of cause.",
     )
 
 st.subheader(
@@ -526,13 +535,14 @@ a[2].metric("Next steps done or handed off", ad["marked_done"] + ad["marked_hand
 
 with st.expander("How the dollar estimates work", icon=":material/help:"):
     st.markdown(
-        f"- **Revenue at risk** = open or unknown access issues × {abandon:.0%} (share of approved oral "
-        f"cancer prescriptions never picked up) × ${value:,.0f} lifetime value per patient.\n"
+        f"- **Revenue at risk** = access issues × {abandon:.0%} (share of approved oral cancer "
+        f"prescriptions never picked up) × ${value:,.0f} lifetime value per patient, shown as a range: known "
+        "open issues up to all open or unknown. A sized opportunity for a pilot to test, not a forecast.\n"
         "- **Lifetime value per patient** = $15,280 list price per 28-day cycle × about 25 expected "
         "cycles (most patients finish 3 years of treatment; about 1 in 5 stop early for side effects). "
         "Net revenue after rebates is lower.\n"
-        "- **Value protected** = access issues the office reports resolved × the same rate × the same "
-        "value. Both are estimates of what is at stake, not proof of what the assistant caused.\n"
+        "- **Access issues resolved** is a count; the value at stake in them (same rate × same value) is in "
+        "its help, not a headline: the office, the access team and the payer did the work.\n"
         "- One access issue is treated as one patient start. Prescription volume is not multiplied in "
         "and never decides which issues get access help: every open issue does."
     )
@@ -551,7 +561,7 @@ how_it_works(
         "**Goals** are fictional: the brand forecast split across territories by market potential. Actual = "
         "new-to-brand patients of the doctors aligned to the territory.",
         f"**Dollar estimates:** with the conservative ${low:,.0f} per patient, "
-        f"${revenue_at_risk(n_open, abandon, low):,.0f} is at risk. The share never picked up "
+        f"{risk_range(n_known, n_open, abandon, low)} is at risk. The share never picked up "
         f"ranges {float(d['abandon_rate_low']):.0%}–{float(d['abandon_rate_high']):.0%} with the patient's "
         "out-of-pocket cost. Revenue at risk sits next to the goal gap, not subtracted from it: an open access "
         "issue is a start at stake, not a start lost.",

@@ -35,6 +35,7 @@ from cc_data import (
     month_ends,
     quarter_start_before,
     revenue_at_risk,
+    risk_range,
     safety_demo_as_of,
     safety_worklist,
     screen_notes,
@@ -131,16 +132,23 @@ def _kpis() -> None:
             revenue_at_risk(prev["open"], rate, value),
         )
         if biz:
-            kpi(k[1], "Revenue at risk (estimate)", f"${risk_now:,.0f}", risk_now - risk_prev,
+            # A range, not one number (final review, Dec 11): known open issues only, up to all open or
+            # unknown. The arrow follows the upper end (same rule as the Mar 31 value).
+            rng = risk_range(now["open_known"], now["open"], rate, value)
+            kpi(k[1], "Revenue at risk (estimate)", rng, risk_now - risk_prev,
                 _money(risk_now - risk_prev),
                 better="down", since=since, trend=[h["open"] * per for h in s],
-                help=f"{now['open']} open or unknown access issues × ${per:,.0f} each. Lower is better.")  # fmt: skip
-            prot_now, prot_prev = (value_protected(now["resolved"], rate, value),
-                                   value_protected(prev["resolved"], rate, value))  # fmt: skip
-            kpi(k[2], "Value protected (estimate)", f"${prot_now:,.0f}", prot_now - prot_prev,
-                _money(prot_now - prot_prev),
-                better="up", since=since, trend=[h["resolved"] * per for h in s],
-                help=f"{now['resolved']} access issues the office reports resolved. Higher is better.")  # fmt: skip
+                help=f"{now['open_known']} known open access issues (handed to the access contact, or the office "
+                     f"says still open), up to {now['open']} including {now['open'] - now['open_known']} with no "
+                     f"update or an unclear one; × ${per:,.0f} each at list price, before rebates. Lower is "
+                     "better.")  # fmt: skip
+            # A count, not "value protected" dollars: the office, the access team and the payer did the work.
+            kpi(k[2], "Access issues resolved", f"{now['resolved']} of {now['raised']}",
+                now["resolved"] - prev["resolved"], f"{now['resolved'] - prev['resolved']:+d}",
+                better="up", since=since, trend=[h["resolved"] for h in s],
+                help=f"Issues the office reports resolved, of all raised. Value at stake in them: "
+                     f"${value_protected(now['resolved'], rate, value):,.0f} at list price; not proof that PFNA "
+                     "caused the start.")  # fmt: skip
         if now["on_time_rate"] is not None:
             pts = (
                 None
@@ -161,12 +169,15 @@ def _kpis() -> None:
             "charts show each month end. All data is fictional.",
             "**New patients vs goal** = new-to-brand patients (NBRx) as a share of goal, year to date, "
             "published months only (about two weeks' lag). Goals are fictional forecast splits by territory.",
-            f"**Revenue at risk** = open or unknown access issues × {rate:.0%} × ${value:,.0f}. "
-            f"{rate:.0%} of new oral cancer prescriptions are never filled within 90 days (S066, applied "
-            f"per open issue, A19); ${value:,.0f} = lifetime value of one patient at list price (A10).",
-            "**Value protected** = issues the office reports resolved × the same amount: value at "
-            'stake, not proof that PFNA caused the start. An office note saying "it\'s handled" while '
-            'issues on different topics are open there resolves none of them ("topic unclear", A19).',
+            f"**Revenue at risk** = access issues × {rate:.0%} × ${value:,.0f}, shown as a range: known open "
+            "issues (handed to the access contact, or the office says still open) up to all open or unknown "
+            f"(nothing logged since, or an unclear office update). {rate:.0%} of new oral cancer prescriptions "
+            f"are never filled within 90 days (S066, applied per open issue, A19); ${value:,.0f} = lifetime value "
+            "of one patient at list price, before rebates (A10). A sized opportunity for a pilot to test, not a "
+            "forecast.",
+            "**Access issues resolved** = issues the office reports resolved, of all raised. An office note "
+            'saying "it\'s handled" while issues on different topics are open there resolves none of them '
+            '("topic unclear", A19).',
             "**Safety reports on time** = flags the rep forwarded to drug safety within one business "
             "day (company convention, A4) out of all flags due; a flag never forwarded counts as late.",
             "Back office only: reps cannot sign in, and no page shows note text.",

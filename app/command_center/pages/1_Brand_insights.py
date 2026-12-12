@@ -23,7 +23,9 @@ from cc_data import (
     INSIGHTS_RUNS,
     NOT_CALLED_DAYS,
     analysed_notes_by_quarter,
+    dollar_defaults,
     load_insights,
+    risk_range,
     segment_summary,
     territory_rx,
 )
@@ -390,6 +392,7 @@ else:
     # line, across every segment; the segment lines, chart and table are about call time and approved materials only
     # (no access counts or dollars per segment).
     per_issue = s["per_issue_usd"]
+    dd = dollar_defaults()
     with ui.card("bi-seg-act"):
         ui.eyebrow("Where to act")
         n_all = s["open_issues_total"]
@@ -400,12 +403,19 @@ else:
                 if lt and lt["open_access_issues"]
                 else ""
             )
+            rng = risk_range(
+                s["open_known_total"],
+                n_all,
+                float(dd["abandon_rate"]),
+                float(dd["value_per_patient_usd"]),
+            )
             st.markdown(
-                f"→ **Access team:** {n_all} open access issues, whatever the segment "
-                f"(${n_all * per_issue / 1e6:.1f}M at risk, estimate).",
+                f"→ **Access team:** {n_all} open or unknown access issues, whatever the segment "
+                f"({rng} at risk, estimate).",
                 help=f"Issues with no resolution logged go to the access & reimbursement team whatever the "
                 f"segment: offering help by prescribing volume is the inducement pattern OIG warns about. Revenue at "
-                f"risk ${n_all * per_issue:,.0f} is an estimate at WAC, before gross-to-net, not a forecast.{light}",
+                f"risk {rng} ({s['open_known_total']} known open up to {n_all} open or unknown) is an estimate at "
+                f"list price (WAC), before gross-to-net, not a forecast.{light}",
             )  # fmt: skip
         g = seg_rows.get(sg.GROW)
         if g and g["volume_share"] is not None:

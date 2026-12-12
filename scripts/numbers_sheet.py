@@ -28,15 +28,18 @@ from cc_data import (  # noqa: E402
     BRAND,
     DATA,
     INSIGHTS_RUNS,
+    KNOWN_OPEN_STATUSES,
     OPEN_STATUSES,
     access_issues,
     baseline_comparison,
     dollar_defaults,
+    goal_gap,
     hcp_names,
     latest_case_runs,
     load_insights,
     notes_meta,
     revenue_at_risk,
+    risk_range,
     safety_summary,
     safety_worklist,
     screen_notes,
@@ -116,6 +119,14 @@ def build() -> str:
     issues = access_issues(ins, as_of=END, territories=territory_of(END))
     n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
     n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+    n_known = sum(1 for i in issues if i.status in KNOWN_OPEN_STATUSES)
+    low_v = float(d["value_conservative_usd"])
+
+    def _att(when):
+        g = [r for r in goal_gap(when) if r["actual"] is not None]
+        a, t = sum(r["actual"] for r in g), sum(r["goal"] for r in g)
+        return f"{a / t:.0%} ({a:.1f} of {t:.0f} new patients, published months)"
+
     items = safety_worklist(latest_case_runs(), screen_notes(), END)
     judged = [i for i in items if i.get("rep_forward") in ("on_time", "late", "never")]
     ss = safety_summary(END)
@@ -153,11 +164,13 @@ def build() -> str:
         ("Dollars", "Abandonment applied per open access issue", _pct(rate),
          "S066 (all approved oral cancer Rx, 2014-15); per-issue use is A19"),
         ("Dollars", "At risk per open access issue", f"${rate * value:,.0f}", "18% × LTV"),
-        ("Dollars", "Open or unknown access issues (Jun 30)", f"{n_open}", f"insights run {run_dir.name}"),
-        ("Dollars", "Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}", "Overview"),
-        ("Dollars", "Access issues the office reports resolved", f"{n_res}", f"insights run {run_dir.name}"),
-        ("Dollars", "Value protected (estimate, not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview"),
-        ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
+        ("Goals", "New patients vs goal (NBRx), year to date, Jun 30 (illustrative: goals are fictional, A#T7)", _att(END), "Overview tile 1, cc_data.goal_gap"),
+        ("Goals", "Same, Mar 31 (arrow comparison)", _att(datetime(2026, 3, 31, 23, 59)), "Overview tile 1"),
+        ("Dollars", "Access issues raised · known open · unknown · resolved (Jun 30)", f"{len(issues)} · {n_known} · {n_open - n_known} · {n_res}", f"insights run {run_dir.name}; known open = handed off or office says open"),
+        ("Dollars", "Revenue at risk (range: known open up to open or unknown; list price)", f"{risk_range(n_known, n_open, rate, value)} (${revenue_at_risk(n_known, rate, value):,.0f} to ${revenue_at_risk(n_open, rate, value):,.0f})", "Overview"),
+        ("Dollars", "Access issues resolved (count tile)", f"{n_res} of {len(issues)}", "Overview"),
+        ("Dollars", "Value at stake in resolved issues (help text only; not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview tile help"),
+        ("Dollars", "Same at the $100k conservative value", f"{risk_range(n_known, n_open, rate, low_v)} at risk · ${value_protected(n_res, rate, low_v):,.0f} in resolved issues", "A10"),
         ("Segments", "Segment build in force on Jun 30", f"{seg['build']:%b %d, %Y} from {seg['months'][0]} to {seg['months'][-1]} Rx data", "A38; pfna.segments.BUILD_DATES"),
         ("Segments", "Doctors per segment (with Rx data)", " · ".join(f"{r['segment']} {r['doctors']}" for r in seg["segments"]) + f" ({seg['no_data']} unknown)", "Brand insights, Which doctors"),
         *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients",

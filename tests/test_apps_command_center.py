@@ -63,8 +63,9 @@ def test_goal_gap_is_as_of_and_lagged():
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
     # approved_v5 + brand_v5 incl. plan-only targets, ctx_v3 forecast (projected decimals, S026): May, North
-    assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
-    assert may["T01"]["gap"] == pytest.approx(-11.7)
+    # goals recalibrated Dec 11 (district ~97% of goal year to date)
+    assert may["T01"]["goal"] == 27 and may["T01"]["actual"] == pytest.approx(21.3)
+    assert may["T01"]["gap"] == pytest.approx(-5.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
     assert {r["cycle"] for r in early} == {"2026-Q1"}  # Q2 goals invisible before Mar 16
 
@@ -73,8 +74,8 @@ def test_goals_sum_to_district_forecast():
     by_month: dict[str, int] = {}
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
-    # ctx_v3 forecast (district_forecast_by_set; 9 territories)
-    assert by_month["2026-01"] == 130 and by_month["2026-06"] == 144
+    # ctx_v3 forecast (district_forecast_by_set; 9 territories; recalibrated Dec 11)
+    assert by_month["2026-01"] == 107 and by_month["2026-06"] == 118
 
 
 def test_access_issue_territory_uses_alignment():
@@ -571,7 +572,9 @@ def test_overview_arrows_are_coloured_by_meaning_not_sign():
     risk = tiles["Revenue at risk (estimate)"]
     # a rise in revenue at risk is bad news: red, whichever way the arrow points
     assert (risk.direction, risk.color) in ((UP, RED), (DOWN, GREEN), (NO_ARROW, GRAY))
-    prot = tiles["Value protected (estimate)"]
+    prot = tiles[
+        "Access issues resolved"
+    ]  # a count, not "value protected" dollars (final review, Dec 11)
     assert (prot.direction, prot.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
     nbrx = tiles["New patients vs goal (NBRx)"]
     assert (nbrx.direction, nbrx.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
@@ -678,3 +681,20 @@ def test_drug_safety_sees_no_dollars_or_sales_on_the_overview():
     assert labels == ["Safety reports on time"]
     lead = [m.label for m in _overview("leadership").metric]
     assert "Revenue at risk (estimate)" in lead and "Safety reports on time" in lead
+
+
+def test_revenue_at_risk_is_a_range_from_known_open_to_open_or_unknown():
+    """Final review, Dec 11 (mentor + data scientist): unknown issues widen the range, they are not counted as
+    known losses; resolved issues are a count with the dollars only in the help text."""
+    from pfna.insights import latest_run
+
+    ins = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    h = cc_data.headline_at(ins, END)
+    d = cc_data.dollar_defaults()
+    rate, value = float(d["abandon_rate"]), float(d["value_per_patient_usd"])
+    assert 0 < h["open_known"] <= h["open"] <= h["raised"]
+    rng = cc_data.risk_range(h["open_known"], h["open"], rate, value)
+    tiles = {m.label: m for m in _overview("leadership").metric}
+    assert tiles["Revenue at risk (estimate)"].value == rng
+    assert tiles["Access issues resolved"].value == f"{h['resolved']} of {h['raised']}"
+    assert "Value protected (estimate)" not in tiles
