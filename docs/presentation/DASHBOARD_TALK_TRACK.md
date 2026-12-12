@@ -88,8 +88,7 @@ answers one decision that person makes every week."
   - **Access, whatever the segment**: 30 open or unknown issues go to the access & reimbursement (hub) team
     whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
     is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment chart and table show
-    no access counts or dollars. The help notes that 9 of the 30 sit with Light touch doctors, whom a volume-based
-    call plan sees least.
+    no access counts or dollars, and the segment table lists education needs, objections and competitor mentions only.
   - **Grow**: 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all doctors (Jan–May): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
     days: check the call plan.

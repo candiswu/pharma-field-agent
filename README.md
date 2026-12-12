@@ -25,7 +25,7 @@ Read in this order (about 20 minutes in total):
 
 | # | What | Where |
 |---|---|---|
-| 1 | Executive memo (2–4 pages): the problem, what we built, the results, the business case | [`docs/deliverables/EXEC_MEMO.md`](docs/deliverables/EXEC_MEMO.md) |
+| 1 | Final report (4 pages + references; replaces the executive memo): the problem, the agents, the results, the business case | [`docs/deliverables/PFNA_final_report.pdf`](docs/deliverables/PFNA_final_report.pdf) (editable source: [PFNA final report](https://claude.ai/artifact/B2n7ycqtEKwMc7Efwb8dGQ) in Claude Docs) |
 | 2 | One-slide summary | [`docs/deliverables/one_slider.html`](docs/deliverables/one_slider.html) (open in a browser) |
 | 3 | What the two apps look like | [screenshots below](#what-the-apps-look-like) |
 | 4 | Notebook that re-runs the evidence (free, under a minute) | [`notebooks/PFNA_walkthrough.ipynb`](notebooks/PFNA_walkthrough.ipynb) |
@@ -133,7 +133,7 @@ the cited record; a nurse's or coordinator's words are never attributed to the d
 notebooks/            PFNA_walkthrough.ipynb: free, reproducible tour of the evidence
 docs/                 PROJECT_GUIDE (whole project) · SPEC (decisions) · ASSUMPTIONS (A#) · BUSINESS_CASE ·
                       DOLLAR_MODEL · NUMBERS (generated) · RUNBOOK
-docs/deliverables/    executive memo and one-slide summary
+docs/deliverables/    final report (PDF) and one-slide summary
 docs/presentation/    talk outline, demo script, how the data was made
 docs/screenshots/     the app screens shown above
 docs/worklog/         design and review records: data sign-offs, the reasoning behind assumptions

@@ -403,12 +403,6 @@ else:
         ui.eyebrow("Where to act")
         n_all = s["open_issues_total"]
         if n_all:
-            lt = seg_rows.get(sg.LIGHT)
-            light = (
-                f" {lt['open_access_issues']} sit with Light touch doctors, whom a volume-based call plan sees least."
-                if lt and lt["open_access_issues"]
-                else ""
-            )
             rng = risk_range(
                 s["open_known_total"],
                 n_all,
@@ -421,7 +415,7 @@ else:
                 help=f"Issues with no resolution logged go to the access & reimbursement team whatever the "
                 f"segment: offering help by prescribing volume is the inducement pattern OIG warns about. Revenue at "
                 f"risk {rng} ({s['open_known_total']} known open up to {n_all} open or unknown) is an estimate at "
-                f"list price (WAC), before gross-to-net, not a forecast.{light}",
+                f"list price (WAC), before gross-to-net, not a forecast.",
             )  # fmt: skip
         g = seg_rows.get(sg.GROW)
         if g and g["volume_share"] is not None:
