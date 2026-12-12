@@ -28,6 +28,18 @@ def _page(name, role="admin"):
     return at
 
 
+def _overview(role):
+    """The landing page runs inside Home.py's navigation (it uses page links)."""
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP / "Home.py"), default_timeout=90)
+    at.session_state["cc_role"] = role
+    at.session_state["cc_user"] = "test"
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    return at
+
+
 def _text(at) -> str:
     parts = [m.value for m in at.markdown] + [c.value for c in at.caption]
     parts += [str(e.value) for e in (*at.error, *at.warning, *at.success, *at.info)]
@@ -106,22 +118,8 @@ def test_scores_by_version_one_row_per_split_and_version():
     assert ("heldout", "v9") in keys and ("dev", "v11") in keys
 
 
-def test_quality_page_states_heldout_caveat_and_baseline_gap():
-    at = _page("5_Quality.py")
-    text = _text(at)
-    ho = cc_data.safety_screen_scores()["heldout"]
-    assert f"{ho['expected_flags']} expected safety flags" in text
-    assert "weak evidence" in text
-    assert "Gate PASSED" in text
-
-
 def _refused(at) -> bool:
     return any("isn't part of your view" in i.value for i in at.info)
-
-
-def test_quality_page_refuses_brand_role():
-    at = _page("5_Quality.py", role="brand")
-    assert _refused(at)
 
 
 def test_three_personas_map_old_accounts_and_refuse_reps():
@@ -137,18 +135,23 @@ def test_three_personas_map_old_accounts_and_refuse_reps():
         assert cc_common.persona(blocked) is None
     pr = cc_common.PAGE_ROLES
     leadership = {k for k, v in pr.items() if "leadership" in v}
-    assert leadership == {"brand_insights", "field_leadership", "drug_safety"}
+    assert leadership == {"brand_insights", "field_leadership"}  # segments are a Brand insights tab
     assert {k for k, v in pr.items() if "drug_safety" in v} == {"drug_safety"}
     assert all("admin" in v for v in pr.values())
 
 
-def test_leadership_sees_the_safety_queue_read_only():
-    at = _page("3_Drug_safety_queue.py", role="field_leadership")
-    assert not _refused(at)
-    assert "View only" in _text(at)
-    assert [b.label for b in at.button] == ["Sign out"]  # no actions on the queue for anyone
-    for page in ("4_AI_operations.py", "8_Field_data_review.py", "7_About.py"):
-        assert _refused(_page(page, role="brand")), page
+def test_leadership_never_opens_safety_case_details():
+    """Candis, Dec 11: commercial/drug-safety firewall. Leaders see counts, never the cases."""
+    assert _refused(_page("3_Drug_safety_queue.py", role="field_leadership"))
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    assert "Sign out" in [b.label for b in at.button]
+
+
+def test_platform_pages_are_gone():
+    """Candis, Dec 11: data review, cost, quality, lineage and about are backend or presentation
+    material, not pages in the business app."""
+    pages = {p.name for p in (APP / "pages").glob("*.py")}
+    assert pages == {"1_Brand_insights.py", "2_Field_leadership.py", "3_Drug_safety_queue.py"}
 
 
 # ---------- lineage (C6) ----------
@@ -185,21 +188,6 @@ def test_research_note_citations_resolve():
         for r in cc_data.rules_lineage(path):
             for key in r["research_notes"]:
                 assert key in rn, f"{path.name}:{r['rule']} cites {key}, not in research notes"
-
-
-def test_lineage_page_is_for_the_platform_owner_only():
-    # Mentor, Dec 4: lineage and data quality are not for business users.
-    for role in ("brand", "field_leadership", "drug_safety"):
-        at = _page("6_Lineage.py", role=role)
-        assert _refused(at)
-    for role in ("ai_ops", "data_review"):  # both act as the Admin (platform team) persona
-        at = _page("6_Lineage.py", role=role)
-        assert not at.error and not _refused(at)
-    at = _page("6_Lineage.py")
-    at.selectbox[0].select("Prescription data (brand_v5)").run()
-    text = _text(at)
-    title = cc_data.source_register()["S025"]["title"]
-    assert title in text  # expanders render their content in AppTest
 
 
 # ---------- cc-polish: drug-safety queue shows both independent checks ----------
@@ -268,31 +256,25 @@ def test_screen_notes_never_carry_answer_key_fields():
         assert "expected" not in json.dumps(d)
 
 
-def test_quality_page_shows_both_checks_and_heldout_caveat():
-    """Kira S1: the two-check comparison moved from the safety queue to Quality (AI operations)."""
-    at = _page("5_Quality.py", role="ai_ops")
-    text = _text(at)
-    assert "Two independent checks per note" in [s.value for s in at.subheader]
-    assert "2 cases with an expected safety flag" in text
-    assert any("keyword rules" in str(df.value.columns.tolist()) for df in at.dataframe)
-
-
 # ---------- S1: the safety queue is a worklist sorted by deadline ----------
 
 MAY5 = datetime(2026, 5, 5, 9, 0)
 
 
-def test_safety_worklist_puts_overdue_first_then_review_then_forwarded():
-    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), MAY5)
-    rank = {"overdue": 0, "due": 1, "review": 2, "incomplete": 3, "no_log": 4}
-    rank |= {"forwarded_late": 5, "forwarded_on_time": 6}
+def test_safety_worklist_puts_open_items_first_then_closed():
+    # Without drug safety's intake decisions: the raw queue.
+    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), MAY5, triage={})
+    rank = {"overdue": 0, "due": 1, "asked_rep": 2, "review": 3, "incomplete": 4, "no_log": 5}
+    rank |= {"taken_in": 6, "not_a_report": 7}
     states = [rank[i["state"]] for i in w]
     assert states == sorted(states)
     overdue = [i for i in w if i["state"] == "overdue"]
     assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
     by_key = {i["key"]: i for i in w}
     assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
-    assert by_key["H003-N03"]["state"] == "forwarded_on_time"
+    # A44: the rep's report doesn't close itself; it waits for drug safety's intake decision.
+    assert by_key["H003-N03"]["rep_forward"] == "on_time"
+    assert by_key["H003-N03"]["state"] in cc_data.OPEN_SAFETY_STATES
     assert by_key["H006-N01"]["state"] == "review"  # only the second check flagged it
 
 
@@ -302,7 +284,7 @@ def test_safety_worklist_is_as_of_and_never_calls_missing_logs_missed():
     assert "H006-N03" not in early and "H003-N03" not in early  # not known yet on Mar 1
     for i in cc_data.safety_worklist(runs, screens, MAY5):
         if i["key"] not in cc_data.notes_meta():
-            assert i["state"] in ("no_log", "review", "incomplete")  # unknown, not "overdue"
+            assert i["state"] in ("no_log", "review", "incomplete")  # unknown, never "missed"
 
 
 def test_safety_worklist_deadline_is_next_business_day():
@@ -313,24 +295,37 @@ def test_safety_worklist_deadline_is_next_business_day():
             assert i["due"].weekday() < 5
 
 
-def test_safety_demo_day_is_apr_13_with_reports_a_few_days_late():
-    """Candis, Dec 11: the demo safety example is only a few days past target."""
+def test_safety_demo_day_rep_is_late_but_drug_safety_took_it_in():
+    """Candis, Dec 11: the rep's forward is a few days late on the demo day, but the report reached
+    drug safety within one business day through the assistant's flag (A41 seed)."""
     if cc_data.crm.live_notes():
         pytest.skip("a live note moves the demo clock")
-    day = cc_data.safety_demo_as_of()
-    assert day == datetime(2026, 4, 13, 9, 0)
-    w = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), day)
-    by_key = {i["key"]: i for i in w}
+    day = datetime(2026, 4, 13, 9, 0)  # the old demo day (now Jun 29): the rule still holds there
+    w = {
+        i["key"]: i
+        for i in cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), day)
+    }
     for key in ("H006-N03", "H045-N03"):
-        assert by_key[key]["state"] == "overdue"
-        assert (day.date() - by_key[key]["due"].date()).days == 4  # due Thu Apr 9, now Mon
+        assert w[key]["rep_forward"] == "never"
+        assert (day.date() - w[key]["due"].date()).days == 4  # due Thu Apr 9, now Mon
+        assert w[key]["state"] == "taken_in" and w[key]["reached_at"] <= w[key]["due"]
+
+
+def test_no_report_waits_weeks_for_drug_safety():
+    """Candis, Dec 11: nothing should sit for 47-74 days. Every seeded intake decision falls within
+    one business day of the rep hearing it, and nothing old is open on the demo day."""
+    s = cc_data.safety_summary(cc_data.safety_demo_as_of())
+    assert s["reached_on_time"] == s["reach_judged"]
+    assert not [i for i in s["items"] if i["state"] in ("overdue", "review") and not i.get("live")]
 
 
 def test_safety_page_is_a_worklist_with_missing_elements():
     at = _page("3_Drug_safety_queue.py", role="drug_safety")
     text = _text(at)
-    assert "Past target by 4 days" in text and "Missing:" in text
-    assert "Older reports still without a forward on record" in text  # older items stay listed
+    assert "Nothing waiting" in text  # before a live note, drug safety has taken everything in
+    assert "reached drug safety only through the assistant's flag" in text
+    table = next(df.value for df in at.dataframe if "Why the rep may have missed it" in df.value)
+    assert "the speaker wasn't identified" in " ".join(table["Why the rep may have missed it"])
     assert "eval case" not in text and "Pathway:" not in text
     assert "Two independent checks per note" not in [s.value for s in at.subheader]
     assert not any("TRx" in str(df.value.columns.tolist()) for df in at.dataframe)  # no Rx here
@@ -362,12 +357,6 @@ def test_baseline_comparison_has_both_splits_and_model_adds():
     assert top["heldout"]["cases"] == "61/105 vs 102/105"
 
 
-def test_quality_page_shows_baseline_gap():
-    text = _text(_page("5_Quality.py"))
-    assert "How much does the model add" in text or "rule-based baseline" in text
-    assert "No rule-based baseline has been scored yet" not in text
-
-
 # ---------- cc-polish: RN keys resolve to registered sources ----------
 
 
@@ -380,14 +369,6 @@ def test_every_rn_key_resolves_to_a_registered_source():
             for sid in r["all_sources"]:
                 assert sid in sources, f"{path.name}:{r['rule']} -> {sid}"
     assert keymap["RN1-11"]["sources"] == ["S039"] and "unconfirmed" in keymap["RN1-11"]["note"]
-
-
-def test_lineage_page_shows_rn_as_source():
-    at = _page("6_Lineage.py")
-    at.selectbox[0].select("Payers and PA policies (ctx_v3 formulary)").run()
-    text = _text(at)
-    assert "S039:" in text and "cited as `RN1-11`" in text
-    assert "not yet in the source register" not in text
 
 
 def test_safety_queue_skips_test_bench_runs():
@@ -451,18 +432,95 @@ def test_territory_rx_respects_as_of():
     assert months and months[-1] == "2026-05"
 
 
-def test_safety_on_time_counts_unforwarded_flags_as_late():
-    k = cc_data.safety_kpis([
-        {"kind": "flag", "forwarded_at": "x", "forwarded_within_24h": True},
-        {"kind": "flag", "forwarded_at": None},
-    ])  # fmt: skip
-    assert k["on_time_rate"] == 0.5
+def test_safety_summary_counts_never_forwarded_as_late_and_waits_for_the_deadline():
+    day = cc_data.safety_demo_as_of()
+    s = cc_data.safety_summary(day)
+    assert s["judged"] == s["on_time"] + s["late"] + s["never"]
+    assert s["never"] >= 4  # the look-back flags count against on time, not left out
+    states = {i["state"] for i in s["items"]}
+    assert "no_log" not in states or s["judged"] < len(s["items"])  # unknown is never judged
+
+
+def test_miss_reasons_come_from_the_record():
+    by_key = {i["key"]: i for i in cc_data.safety_summary(cc_data.safety_demo_as_of())["items"]}
+    assert "the speaker wasn't identified" in by_key["H048-N02"]["miss_reasons"]
+    assert (
+        "the rep sent a medical information request instead" in by_key["H022-N02"]["miss_reasons"]
+    )
+    assert by_key["H003-N03"]["miss_reasons"] == []  # forwarded on time: nothing to explain
+
+
+def test_every_page_shows_the_same_safety_numbers():
+    """Overview and Field leadership use one summary on the same day (Candis, Dec 11), live
+    reports included."""
+    if not any(cc_data.INSIGHTS_RUNS.glob("*/manifest.json")):
+        pytest.skip("no insights run saved")
+    s = cc_data.safety_summary(datetime(2026, 6, 30, 23, 59))
+    rate = f"{s['on_time'] / s['judged']:.0%}"
+    ov = {m.label: str(m.value) for m in _overview("leadership").metric}
+    fl = {m.label: str(m.value) for m in _page("2_Field_leadership.py", role="leadership").metric}
+    assert ov["Safety reports on time"] == rate
+    assert fl["Forwarded within one business day"] == rate
 
 
 def test_field_execution_prorates_the_current_month():
     mid = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 15, 23, 59))}
     end = {r["territory_id"]: r for r in cc_data.field_execution(datetime(2026, 6, 30, 23, 59))}
     assert mid["T01"]["planned_calls"] < end["T01"]["planned_calls"]
+
+
+def test_queue_never_shows_a_date_after_today():
+    """Candis, Dec 11: a later date made today's live note look 75 days late."""
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    assert at.date_input[0].max == cc_data.demo_day()
+
+
+def test_rep_report_shows_on_the_drug_safety_card_and_stays_open():
+    """A44 (Candis, Dec 11): the rep's report arrives in the queue with its number, time and what
+    the rep filled in, and stays open until drug safety takes it in."""
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H006", speaker_role="physician", channel="in_person",
+                       text="He said a patient had raised liver enzymes, so he paused the dose.",
+                       occurred_at=datetime(2026, 4, 13, 9, 0))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 4, 13, 9, 5),
+                           details={"event": "raised liver enzymes, dose paused"})  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Report SR-0001 from the rep" in text and "raised liver enzymes, dose paused" in text
+    assert any(b.key == f"take-{nid}" for b in at.button)  # still open: drug safety decides
+
+
+def test_rep_answer_to_drug_safetys_question_shows_on_the_card():
+    """Candis, Dec 11 (demo round trip): drug safety asks the rep for details; once the rep sends more,
+    the card says so instead of "Waiting on the rep", and drug safety can take it in."""
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H012", speaker_role="physician", channel="in_person",
+                       text="He said a patient had a low white blood cell count, so he is holding the dose.",
+                       occurred_at=datetime(2026, 6, 29, 0, 1))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 2))
+    crm.record_triage(
+        item_key=nid, decision="asked_rep", at=datetime(2026, 6, 29, 0, 3), by="safety"
+    )
+    crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 4),
+                           details={"patient": "woman, 50s"})  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Rep sent more details" in text and "woman, 50s" in text
+    assert any(b.key == f"take-{nid}" for b in at.button)
 
 
 # ---------- executive view (Kira, Dec 10): arrows coloured by meaning, comparison with last quarter ----------
@@ -524,7 +582,7 @@ def test_overview_arrows_are_coloured_by_meaning_not_sign():
 
 
 @NO_INSIGHTS
-@pytest.mark.parametrize("role,sees_platform", [("field_leadership", False), ("admin", True)])
+@pytest.mark.parametrize("role,sees_platform", [("field_leadership", False), ("admin", False)])
 def test_overview_keeps_it_pages_out_of_the_business_view(role, sees_platform):
     """Cost per brief, quality and lineage are for the IT / AI operations team (Kira, Dec 10)."""
     from streamlit.testing.v1 import AppTest
@@ -553,3 +611,62 @@ def test_field_leadership_month_selector_changes_the_numbers():
     mar = risk(at)
     assert jun.value != mar.value
     assert jun.delta and not mar.delta
+
+
+def test_live_access_issue_reaches_field_leadership_tagged():
+    """Candis, Dec 11: a note the rep logs and confirms live shows up in leadership's open access
+    issues (Kira's dates, as of Jun 30), tagged so it can be found in the oldest-first list."""
+    from pfna import crm
+    from pfna.insights import latest_run
+
+    run = latest_run(cc_data.INSIGHTS_RUNS)
+    if run is None:
+        pytest.skip("no insights run saved")
+    ins = cc_data.load_insights(run)
+    taken = {i.hcp_id for i in cc_data.access_issues(ins, as_of=datetime(2026, 6, 30, 23, 59))}
+    meta = next(m for m in cc_data.notes_meta().values()
+                if m["hcp_id"] and m["hcp_id"] not in taken and m["speaker_role"] == "physician")  # fmt: skip
+    theme = next(th for r in ins["records"] for th in (r.get("extraction") or {}).get("themes", [])
+                 if th.get("theme_type") == "access_barrier")  # fmt: skip
+    nid = crm.add_note(rep_id=meta["rep_id"], hcp_id=meta["hcp_id"], speaker_role="physician",
+                       channel="in_person", text="The office says the prior authorization is stuck again.",
+                       occurred_at=datetime(2026, 6, 29, 10, 0))  # fmt: skip
+    ext = {"note_id": nid, "access_status_update": None,
+           "themes": [{**theme, "speaker_role": "physician", "mentions_earlier_request": False}]}  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "none_detected",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "none_detected"}}}),
+        "screen_json": json.dumps({"result": "none_detected"}),
+        "tags_json": json.dumps(ext), "tags_status": "complete",
+    })  # fmt: skip
+    crm.confirm_note(nid, at=datetime(2026, 6, 29, 10, 5))
+    at = _page("2_Field_leadership.py", role="leadership")
+    text = _text(at)
+    assert "from live calls in the Rep Assistant" in text
+    # The live call's place is drawn last on the map, so a busier place next to it can't hide it.
+    rows = json.loads(at.get("deck_gl_json_chart")[0].proto.json)["layers"][0]["data"]
+    assert "new from a live call" in rows[-1]["new"]
+
+
+def test_field_leadership_maps_open_access_issues_by_place_in_new_york():
+    """Candis, Dec 11 (A42): a map of open access issues by place, under 'Open access issues', so a
+    district manager can send access support by area. Counts only: no doctor names in the tooltip."""
+    at = _page("2_Field_leadership.py")
+    decks = at.get("deck_gl_json_chart")
+    assert len(decks) == 1
+    spec = json.loads(decks[0].proto.json)
+    view = spec["initialViewState"]
+    assert 40.4 < view["latitude"] < 41.9 and -74.4 < view["longitude"] < -72.8  # New York
+    rows = spec["layers"][0]["data"]
+    assert rows and all("open access issue" in r["count"] for r in rows)
+    assert not any("Dr." in str(v) for r in rows for v in r.values())  # counts, never doctor names
+
+
+def test_live_safety_card_shows_a_repeated_quote_once():
+    """Dec 11 rehearsal: the main safety check and the second check quoted the same sentence, so the
+    live card showed it twice. Same record + one quote inside the other = one quote."""
+    ev = [("LIVE-0001", "one of his patients had a low white blood cell count"),
+          ("LIVE-0001", "He said one of his patients had a low white blood cell count."),
+          ("LIVE-0001", "holding the dose"),
+          ("H012-N01", "one of his patients had a low white blood cell count")]  # fmt: skip
+    assert cc_data.distinct_quotes(ev) == [ev[0], ev[2], ev[3]]

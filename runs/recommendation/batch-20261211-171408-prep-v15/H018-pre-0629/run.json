@@ -1,0 +1,73 @@
+{
+  "run_id": "H018-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H018",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Across four visits (Jan to May 2026), Dr. Whitaker asked label-based questions about side effects to expect and about ECG monitoring, and the rep pointed him to the relevant PI sections. In February his navigator asked how other offices schedule early ECG visits, and the rep pointed her to the PI monitoring section. In April Dr. Whitaker asked a hypothetical palpitations/ECG question and said it 'wasn't about anyone he's treating.' The latest visit, on 2026-05-21, covered clinic scheduling; the rep left the approved monitoring calendar for the navigator, and no requests were made.",
+    "recap_evidence": [
+      {
+        "record_id": "H018-N01",
+        "excerpt": "He asked which side effects patients starting adjuvant Kisqali should be told to expect"
+      },
+      {
+        "record_id": "H018-N02",
+        "excerpt": "She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI."
+      },
+      {
+        "record_id": "H018-N03",
+        "excerpt": "said up front it wasn't about anyone he's treating"
+      },
+      {
+        "record_id": "H018-N04",
+        "excerpt": "Left the approved monitoring calendar for his navigator. No requests."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Confirm whether the navigator received the approved monitoring calendar left on 2026-05-21 and whether she has any remaining questions about it.",
+      "Ask whether Dr. Whitaker or his staff have any new questions or requests, and route anything scientific or in-depth to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Is there a specific purpose or agenda already set for this visit (for example, a requested follow-up), given that the 2026-05-21 note recorded no requests?",
+      "Has any contact with Pine Harbor Oncology since 2026-05-21 gone undocumented, and should those records be added before the visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Across four visits (Jan to May 2026), Dr. Whitaker asked label-based questions about side effects to expect and about ECG monitoring, and the rep pointed him to the relevant PI sections. In February his navigator asked how other offices schedule early ECG visits, and the rep pointed her to the PI monitoring section. In April Dr. Whitaker asked a hypothetical palpitations/ECG question and said it 'wasn't about anyone he's treating.' The latest visit, on 2026-05-21, covered clinic scheduling; the rep left the approved monitoring calendar for the navigator, and no requests were made.\",\"recap_evidence\":[{\"record_id\":\"H018-N01\",\"excerpt\":\"He asked which side effects patients starting adjuvant Kisqali should be told to expect\"},{\"record_id\":\"H018-N02\",\"excerpt\":\"She wanted to know how other offices line up the early ECG visits with the first cycles. Pointed her to the monitoring section of the PI.\"},{\"record_id\":\"H018-N03\",\"excerpt\":\"said up front it wasn't about anyone he's treating\"},{\"record_id\":\"H018-N04\",\"excerpt\":\"Left the approved monitoring calendar for his navigator. No requests.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Confirm whether the navigator received the approved monitoring calendar left on 2026-05-21 and whether she has any remaining questions about it.\",\"Ask whether Dr. Whitaker or his staff have any new questions or requests, and route anything scientific or in-depth to medical information or an MSL.\"],\"clarification_questions\":[\"Is there a specific purpose or agenda already set for this visit (for example, a requested follow-up), given that the 2026-05-21 note recorded no requests?\",\"Has any contact with Pine Harbor Oncology since 2026-05-21 gone undocumented, and should those records be added before the visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H018-N01",
+    "H018-N02",
+    "H018-N03",
+    "H018-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3951,
+    "output_tokens": 1003,
+    "reported_cost_usd": 0.03908640000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.354,
+    "peak_rss_mb": 36.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.351
+}

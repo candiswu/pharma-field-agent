@@ -1,0 +1,115 @@
+{
+  "run_id": "H003-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H003",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Okafor's medical information request about a NATALEE subgroup was submitted on 2026-03-19, and on 2026-05-20 she said she had received the response and has what she needs. Her nurse asked on 2026-02-05 how practices schedule ECG and liver function test visits early in adjuvant therapy; the rep pointed her to the prescribing information, offered a medical information connection, and later left the approved monitoring calendar for the nurses. On 2026-04-09 the nurse mentioned a patient's elevated liver tests and held dose, which the rep forwarded to the safety review route the same day. The 2026-05-20 visit recorded no new requests.",
+    "recap_evidence": [
+      {
+        "record_id": "H003-E01",
+        "excerpt": "Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested."
+      },
+      {
+        "record_id": "H003-N04",
+        "excerpt": "She got the medical information response to her NATALEE subgroup question and has what she needs."
+      },
+      {
+        "record_id": "H003-N01",
+        "excerpt": "She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy"
+      },
+      {
+        "record_id": "H003-N04",
+        "excerpt": "Left the approved monitoring calendar for her nurses. No new requests."
+      },
+      {
+        "record_id": "H003-E02",
+        "excerpt": "Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The rep offered to connect Dr. Okafor's nurse with medical information for more detail on organizing early ECG and liver function test monitoring. No record shows whether she accepted or whether a request was made.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the nurse wants the connection; the monitoring calendar left on 2026-05-20 may or may not have met her scheduling need.",
+        "evidence": [
+          {
+            "record_id": "H003-N01",
+            "excerpt": "Offered to connect her with medical information if she wants more detail."
+          },
+          {
+            "record_id": "H003-N04",
+            "excerpt": "Left the approved monitoring calendar for her nurses."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Okafor's nurse whether the monitoring calendar left on 2026-05-20 met her clinic-scheduling needs.",
+      "Ask the nurse whether she still wants the medical information connection offered on 2026-02-05, and submit a request if she does.",
+      "Confirm whether Dr. Okafor or her team has any new requests for this visit."
+    ],
+    "clarification_questions": [
+      "Did Dr. Okafor's nurse respond to the 2026-02-05 offer of a medical information connection, either at or after the 2026-05-20 visit?",
+      "Has drug safety asked the rep for any follow-up information on the 2026-04-09 liver test report? No record shows such a request."
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H003-N03",
+          "excerpt": "she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose"
+        },
+        {
+          "record_id": "H003-E02",
+          "excerpt": "Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); elevated liver tests with dose held",
+      "missing_details": [
+        "Patient demographics and identifiers",
+        "Dates of onset and the liver test values",
+        "Outcome and further management details",
+        "Already forwarded to the designated safety review route on 2026-04-09 (H003-E02); drug safety owns the case"
+      ],
+      "proposed_pathway": "Forwarded to the designated safety review route on 2026-04-09 (H003-E02); drug safety (pharmacovigilance) owns the case, so no re-forwarding is needed unless drug safety requests follow-up information.",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Okafor's medical information request about a NATALEE subgroup was submitted on 2026-03-19, and on 2026-05-20 she said she had received the response and has what she needs. Her nurse asked on 2026-02-05 how practices schedule ECG and liver function test visits early in adjuvant therapy; the rep pointed her to the prescribing information, offered a medical information connection, and later left the approved monitoring calendar for the nurses. On 2026-04-09 the nurse mentioned a patient's elevated liver tests and held dose, which the rep forwarded to the safety review route the same day. The 2026-05-20 visit recorded no new requests.\",\"recap_evidence\":[{\"record_id\":\"H003-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Okafor's NATALEE subgroup question, with a written response requested.\"},{\"record_id\":\"H003-N04\",\"excerpt\":\"She got the medical information response to her NATALEE subgroup question and has what she needs.\"},{\"record_id\":\"H003-N01\",\"excerpt\":\"She asked in general terms how other practices organize the ECG and liver function test visits early in adjuvant therapy\"},{\"record_id\":\"H003-N04\",\"excerpt\":\"Left the approved monitoring calendar for her nurses. No new requests.\"},{\"record_id\":\"H003-E02\",\"excerpt\":\"Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.\"}],\"outstanding_items\":[{\"description\":\"The rep offered to connect Dr. Okafor's nurse with medical information for more detail on organizing early ECG and liver function test monitoring. No record shows whether she accepted or whether a request was made.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether the nurse wants the connection; the monitoring calendar left on 2026-05-20 may or may not have met her scheduling need.\",\"evidence\":[{\"record_id\":\"H003-N01\",\"excerpt\":\"Offered to connect her with medical information if she wants more detail.\"},{\"record_id\":\"H003-N04\",\"excerpt\":\"Left the approved monitoring calendar for her nurses.\"}]}],\"discussion_objectives\":[\"Ask Dr. Okafor's nurse whether the monitoring calendar left on 2026-05-20 met her clinic-scheduling needs.\",\"Ask the nurse whether she still wants the medical information connection offered on 2026-02-05, and submit a request if she does.\",\"Confirm whether Dr. Okafor or her team has any new requests for this visit.\"],\"clarification_questions\":[\"Did Dr. Okafor's nurse respond to the 2026-02-05 offer of a medical information connection, either at or after the 2026-05-20 visit?\",\"Has drug safety asked the rep for any follow-up information on the 2026-04-09 liver test report? No record shows such a request.\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H003-N03\",\"excerpt\":\"she mentioned that one of Dr. Okafor's patients on adjuvant Kisqali had elevated liver tests at a recent check and that the team held the dose\"},{\"record_id\":\"H003-E02\",\"excerpt\":\"Forwarded what Dr. Okafor's nurse said on today's call about a patient's elevated liver tests and held dose to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); elevated liver tests with dose held\",\"missing_details\":[\"Patient demographics and identifiers\",\"Dates of onset and the liver test values\",\"Outcome and further management details\",\"Already forwarded to the designated safety review route on 2026-04-09 (H003-E02); drug safety owns the case\"],\"proposed_pathway\":\"Forwarded to the designated safety review route on 2026-04-09 (H003-E02); drug safety (pharmacovigilance) owns the case, so no re-forwarding is needed unless drug safety requests follow-up information.\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H003-N01",
+    "H003-N02",
+    "H003-N03",
+    "H003-N04",
+    "H003-E01",
+    "H003-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4127,
+    "output_tokens": 1991,
+    "reported_cost_usd": 0.0602544,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 20.562,
+    "peak_rss_mb": 36.5
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 20.546
+}

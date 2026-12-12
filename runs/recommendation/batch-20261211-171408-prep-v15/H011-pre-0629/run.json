@@ -1,0 +1,124 @@
+{
+  "run_id": "H011-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H011",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Lindqvist requested monitoring calendars on 2026-02-03, and the rep dropped them off on 2026-03-24. On 2026-03-12, a nurse mentioned a patient's prolonged QT on ECG with a dose adjustment; the rep forwarded this to safety review that day. Drug safety then asked for the best way to reach that nurse, and the rep passed the request to the office manager on 2026-03-24. At the most recent visit, on 2026-05-06, Dr. Lindqvist said the calendars were useful and asked about an approved patient-friendly ECG explanation sheet.",
+    "recap_evidence": [
+      {
+        "record_id": "H011-N01",
+        "excerpt": "Asked for a few approved monitoring calendars to keep at the nurses' station"
+      },
+      {
+        "record_id": "H011-N03",
+        "excerpt": "dropped off the monitoring calendars Dr. Lindqvist requested in February"
+      },
+      {
+        "record_id": "H011-E01",
+        "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+      },
+      {
+        "record_id": "H011-N04",
+        "excerpt": "She said the monitoring calendars have been useful and asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Drug safety asked the rep to tell the office that a safety specialist wants to speak with the nurse from the March 12 call, and to ask how best to reach her. The rep relayed this to the office manager, who said she would pass the message along.",
+        "known_status": "contact_made",
+        "uncertainty": "No record shows that the office gave a contact method or that drug safety reached the nurse.",
+        "evidence": [
+          {
+            "record_id": "H011-E02",
+            "excerpt": "Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her."
+          },
+          {
+            "record_id": "H011-N03",
+            "excerpt": "Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her. She said she'd pass the message along."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Lindqvist asked whether an approved patient-friendly sheet exists explaining why ECG visits are scheduled early in treatment. No response or delivery is documented.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether such an approved sheet exists or whether the rep followed up.",
+        "evidence": [
+          {
+            "record_id": "H011-N04",
+            "excerpt": "asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the office manager whether the drug safety message reached the nurse from the March 12 call, and get the best way for drug safety to contact her.",
+      "Answer Dr. Lindqvist's question about an approved patient-friendly ECG explanation sheet, using only approved materials, and route any request beyond those materials to medical information.",
+      "Confirm the office still has the monitoring calendars it needs at the nurses' station."
+    ],
+    "clarification_questions": [
+      "Has drug safety already reached the nurse since 2026-03-24, or does it still need contact information from the office?",
+      "Is there an approved patient-friendly resource explaining early ECG monitoring that you can provide, or should this request go to medical information?",
+      "Were there any interactions with Willow Creek between 2026-05-06 and now that are not in these records?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H011-N02",
+          "excerpt": "one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose"
+        },
+        {
+          "record_id": "H011-E01",
+          "excerpt": "Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); prolonged QT interval on routine ECG, dose adjusted",
+      "missing_details": [
+        "Already forwarded to drug safety on 2026-03-12 (H011-E01)",
+        "Reporter nurse's name not recorded",
+        "Patient details (age, sex) not documented",
+        "Event onset date, dose details and outcome not documented",
+        "Drug safety's follow-up request to reach the nurse (H011-E02) is not documented as completed"
+      ],
+      "proposed_pathway": "Forwarded to drug safety on 2026-03-12 (H011-E01); drug safety owns the case. Do not forward again. The only open action is drug safety's request for the best way to reach the nurse (A11).",
+      "minimum_elements_documented": [
+        "identifiable_patient",
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Lindqvist requested monitoring calendars on 2026-02-03, and the rep dropped them off on 2026-03-24. On 2026-03-12, a nurse mentioned a patient's prolonged QT on ECG with a dose adjustment; the rep forwarded this to safety review that day. Drug safety then asked for the best way to reach that nurse, and the rep passed the request to the office manager on 2026-03-24. At the most recent visit, on 2026-05-06, Dr. Lindqvist said the calendars were useful and asked about an approved patient-friendly ECG explanation sheet.\",\"recap_evidence\":[{\"record_id\":\"H011-N01\",\"excerpt\":\"Asked for a few approved monitoring calendars to keep at the nurses' station\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"dropped off the monitoring calendars Dr. Lindqvist requested in February\"},{\"record_id\":\"H011-E01\",\"excerpt\":\"Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route.\"},{\"record_id\":\"H011-N04\",\"excerpt\":\"She said the monitoring calendars have been useful and asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment.\"}],\"outstanding_items\":[{\"description\":\"Drug safety asked the rep to tell the office that a safety specialist wants to speak with the nurse from the March 12 call, and to ask how best to reach her. The rep relayed this to the office manager, who said she would pass the message along.\",\"known_status\":\"contact_made\",\"uncertainty\":\"No record shows that the office gave a contact method or that drug safety reached the nurse.\",\"evidence\":[{\"record_id\":\"H011-E02\",\"excerpt\":\"Drug safety asked me to let the office know a drug safety specialist would like to speak with the nurse who mentioned the ECG result, and to ask the office for the best way to reach her.\"},{\"record_id\":\"H011-N03\",\"excerpt\":\"Let the office manager know our drug safety team would like to reach the nurse from the March 12 call and asked how they can best reach her. She said she'd pass the message along.\"}]},{\"description\":\"Dr. Lindqvist asked whether an approved patient-friendly sheet exists explaining why ECG visits are scheduled early in treatment. No response or delivery is documented.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether such an approved sheet exists or whether the rep followed up.\",\"evidence\":[{\"record_id\":\"H011-N04\",\"excerpt\":\"asked whether there's an approved patient-friendly sheet explaining why ECG visits are scheduled early in treatment\"}]}],\"discussion_objectives\":[\"Ask the office manager whether the drug safety message reached the nurse from the March 12 call, and get the best way for drug safety to contact her.\",\"Answer Dr. Lindqvist's question about an approved patient-friendly ECG explanation sheet, using only approved materials, and route any request beyond those materials to medical information.\",\"Confirm the office still has the monitoring calendars it needs at the nurses' station.\"],\"clarification_questions\":[\"Has drug safety already reached the nurse since 2026-03-24, or does it still need contact information from the office?\",\"Is there an approved patient-friendly resource explaining early ECG monitoring that you can provide, or should this request go to medical information?\",\"Were there any interactions with Willow Creek between 2026-05-06 and now that are not in these records?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H011-N02\",\"excerpt\":\"one of Dr. Lindqvist's patients on adjuvant Kisqali had a routine ECG showing a prolonged QT interval and that the team adjusted the dose\"},{\"record_id\":\"H011-E01\",\"excerpt\":\"Forwarded the nurse's March 12 comments about a patient's ECG result and dose adjustment to the designated safety review route.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); prolonged QT interval on routine ECG, dose adjusted\",\"missing_details\":[\"Already forwarded to drug safety on 2026-03-12 (H011-E01)\",\"Reporter nurse's name not recorded\",\"Patient details (age, sex) not documented\",\"Event onset date, dose details and outcome not documented\",\"Drug safety's follow-up request to reach the nurse (H011-E02) is not documented as completed\"],\"proposed_pathway\":\"Forwarded to drug safety on 2026-03-12 (H011-E01); drug safety owns the case. Do not forward again. The only open action is drug safety's request for the best way to reach the nurse (A11).\",\"minimum_elements_documented\":[\"identifiable_patient\",\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H011-N01",
+    "H011-N02",
+    "H011-N03",
+    "H011-N04",
+    "H011-E01",
+    "H011-E02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4153,
+    "output_tokens": 2398,
+    "reported_cost_usd": 0.06860240000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 23.318,
+    "peak_rss_mb": 36.8
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 23.314
+}

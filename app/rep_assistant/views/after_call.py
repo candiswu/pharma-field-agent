@@ -6,13 +6,12 @@ before the record moves on. Safety never waits for that click.
 
 Live (Proposed SPEC v1.15): the note is saved in the demo CRM and processed by the AI at once
 (`pfna.live`, on the Claude API by default). The rep's next steps are private to the rep and are not
-reviewed; the rep can rate each one. Safety flags go to drug safety at once. The note's tags wait for
-the Field data reviewer before anything reaches the Field Insights Hub.
+reviewed; the rep can rate each one. Safety flags go to drug safety at once. The note's tags reach
+the Field Insights Hub once the rep confirms them (no review page since Dec 11).
 """
 
 from __future__ import annotations
 
-import json
 from datetime import datetime
 
 import common
@@ -59,16 +58,22 @@ PROBLEMS = [
 ]
 
 
+def _app_time(note: dict) -> datetime:
+    """The app's clock: the demo day with the real time of day, never before the note itself."""
+    at = datetime.combine(now.date(), datetime.now().time().replace(microsecond=0))
+    return max(at, datetime.fromisoformat(note["occurred_at"]))
+
+
 def confirm_block(note: dict, r: dict) -> bool:
     """The rep validates the record. Returns True once it is confirmed."""
     nid = note["note_id"]
     if note.get("review_status") != "awaiting_rep":
-        reasons = json.loads(note.get("review_reasons") or "[]")
         when = (note.get("rep_confirmed_at") or "")[:16].replace("T", " ")
         st.success(
             f"**Record submitted** {when}. "
-            + ("A data reviewer checks the AI's reading before it counts in reports."
-               if reasons else "The AI's reading was certain, so it counts in reports now."),
+            + ("It stays out of reports until it's fixed. Any safety flag already went to drug "
+               "safety." if note.get("review_status") == "pending"
+               else "It counts in reports now."),
             icon=":material/task_alt:",
         )  # fmt: skip
         return True
@@ -91,16 +96,19 @@ def confirm_block(note: dict, r: dict) -> bool:
         elif r.get("tags_status") == "complete":
             st.markdown("**The AI read it as:** a routine call, no topic to report.")
         else:
-            st.markdown("**The AI could not read the topics.** A data reviewer will look at it.")
+            st.markdown(
+                "**The AI could not read the topics.** The record stays out of reports; "
+                "any safety flag still goes to drug safety."
+            )
     c1, c2 = st.columns(2)
     if c1.button("Confirm and submit", key=f"ok-{nid}", type="primary", width="stretch",
                  icon=":material/check:"):  # fmt: skip
-        crm.confirm_note(nid)
+        crm.confirm_note(nid, at=_app_time(note))
         st.rerun()
     with c2.popover("Something's wrong", width="stretch", icon=":material/flag:"):
         why = st.selectbox("What is wrong?", PROBLEMS, key=f"why-{nid}")
-        if st.button("Submit for a person to check", key=f"bad-{nid}"):
-            crm.confirm_note(nid, rep_problem=why)
+        if st.button("Submit, keep out of reports", key=f"bad-{nid}"):
+            crm.confirm_note(nid, rep_problem=why, at=_app_time(note))
             st.rerun()
     return False
 
@@ -120,8 +128,9 @@ def render_result(res: PostInteractionResult, ds, key: str, note_id: str | None)
             )
             st.markdown(common.esc(a.rationale))
             if a.evidence:
-                with st.expander("Why"):
-                    common.show_evidence(common.evidence_views(a.evidence, ds))
+                common.show_evidence(
+                    common.evidence_views(a.evidence, ds), key=f"act-{key}-{n_act}"
+                )
             if note_id:
                 _rate(note_id, n_act, a, rated.get(str(n_act)))
     if res.findings:
@@ -180,22 +189,40 @@ def show_live(note_id: str) -> None:
     )
     flagged = r["safety_result"] in ("potential_safety_information", "unclear_review_needed")
     if flagged or r["safety_result"] is None:
+        rid = next((x["report_id"] for x in common.my_reports() if note_id in x["notes"]), None)
         st.error(
-            "**Drug safety can see this note in their queue now.** Still follow your company's "
-            "drug-safety process (report within 1 business day). This is not a sales to-do.",
+            "**Possible safety information.** The assistant has already flagged this note for drug "
+            "safety. "
+            + (
+                "Your report is in."
+                if rid
+                else "Send your report now: it adds what you know and counts as your report "
+                "(within 1 business day)."
+            )
+            + " This is not a sales to-do.",
             icon=":material/health_and_safety:",
         )
-        fwd = crm.safety_forwarded(note_id)
-        if fwd:
-            st.caption(
-                f"You recorded forwarding it on {common.fmt_day(datetime.fromisoformat(fwd))}."
+        d = common.safety_decisions().get(note_id)  # one system: drug safety's own decision
+        if d:
+            took = datetime.fromisoformat(d["decided_at"])
+            what = {"taken_in": "took it in", "not_a_report": "decided it is not a report",
+                    "asked_rep": "asked you for details"}[d["decision"]]  # fmt: skip
+            day = "today" if took.date() == now.date() else common.fmt_day(took)
+            st.info(f"**Drug safety {what}** at {took:%-I:%M %p} {day}.",
+                    icon=":material/verified_user:")  # fmt: skip
+        if rid:
+            x = next(x for x in common.my_reports() if x["report_id"] == rid)
+            at = datetime.fromisoformat(x["sent_at"])
+            st.success(
+                f"**Report {rid} sent** at {at:%-I:%M %p}.", icon=":material/mark_email_read:"
             )
-        elif st.button("I forwarded it to drug safety", key=f"fwd-{note_id}",
-                       icon=":material/forward_to_inbox:"):  # fmt: skip
-            at = datetime.combine(now.date(), datetime.now().time().replace(microsecond=0))
-            crm.record_safety_forward(note_id=note_id, at=max(at, datetime.fromisoformat(
-                note["occurred_at"])))  # fmt: skip
-            st.rerun()
+            if common.awaiting_details(note_id):  # drug safety asked: the rep answers from here
+                ev, case = common.report_evidence(note_id)
+                common.report_button([note_id], note["hcp_id"], ev, case, key=f"more-{note_id}",
+                                     label="Send more details")  # fmt: skip
+        else:
+            ev, case = common.report_evidence(note_id)
+            common.report_button([note_id], note["hcp_id"], ev, case, key=f"live-{note_id}")
     if not confirm_block(note, r):
         return
     rec = RunRecord.model_validate(r["recommendation_json"]) if r["recommendation_json"] else None
@@ -221,33 +248,35 @@ def show_live(note_id: str) -> None:
     st.caption(f"Ready in {r['latency_s']:.0f} seconds.")
 
 
-# The recorder's mic button, made a big red record button. Streamlit names the box
-# `.st-key-voice` (from its key) and the button by its test id; when recording, the button's label
-# changes to "Stop recording" and it pulses.
+# The recorder's mic button (mentor, Dec 4: a record button). Dec 11 (Candis: "the blaring red
+# button is a bit too much"): a calm round button in the app's green; it turns red and pulses only
+# while recording, so the one moment that matters stands out. Streamlit names the box
+# `.st-key-voice` (from its key); the button's label changes to "Stop recording" while recording.
 _VOICE_CSS = """
 <style>
-.st-key-voice [data-testid="stAudioInput"] > div { min-height: 5.2rem; align-items: center; }
+.st-key-voice [data-testid="stAudioInput"] > div { min-height: 4rem; align-items: center; }
 .st-key-voice [data-testid="stAudioInputActionButton"] {
-  width: 4rem; height: 4rem; min-width: 4rem; border-radius: 50%;
-  background: #C62828; color: #FFFFFF; box-shadow: 0 2px 6px rgba(198, 40, 40, 0.35);
+  width: 3rem; height: 3rem; min-width: 3rem; border-radius: 50%;
+  background: #E7F1EE; color: #1F6B5A; border: 1px solid #C9E0D8;
   transition: transform 0.1s ease, background 0.15s ease;
 }
-.st-key-voice [data-testid="stAudioInputActionButton"]:hover { background: #A61F1F; color: #FFFFFF; }
+.st-key-voice [data-testid="stAudioInputActionButton"]:hover { background: #D6E9E2; color: #17533F; }
 .st-key-voice [data-testid="stAudioInputActionButton"]:active { transform: scale(0.95); }
-.st-key-voice [data-testid="stAudioInputActionButton"] svg { width: 1.9rem; height: 1.9rem; }
+.st-key-voice [data-testid="stAudioInputActionButton"] svg { width: 1.4rem; height: 1.4rem; }
 .st-key-voice [data-testid="stAudioInputActionButton"][aria-label*="Stop"] {
+  background: #C62828; color: #FFFFFF; border-color: #C62828;
   animation: pf-rec 1.4s ease-in-out infinite;
 }
 @keyframes pf-rec {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.45); }
-  50% { box-shadow: 0 0 0 12px rgba(198, 40, 40, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.35); }
+  50% { box-shadow: 0 0 0 10px rgba(198, 40, 40, 0); }
 }
 </style>
 """
 
 
 def voice_recorder(hcp: dict) -> None:
-    """Big red record button (mentor, Dec 4). Speech becomes text in the note box below, on this
+    """Record button (mentor, Dec 4). Speech becomes text in the note box below, on this
     computer; the rep checks it before saving. The recording itself is never stored."""
     with st.container(key="voice", border=True):
         st.markdown("**Record your note**")
@@ -255,7 +284,7 @@ def voice_recorder(hcp: dict) -> None:
             st.caption("Voice notes aren't set up on this computer yet. Type your note below.")
             return
         st.caption(
-            "Tap the red button and talk through the visit. Tap again to stop. Your words appear "
+            "Tap the microphone and talk through the visit. Tap again to stop. Your words appear "
             "in the note box below for you to check. The recording stays on this device and is "
             "not saved."
         )
@@ -346,20 +375,6 @@ if mode == NEW:
             ),
         )
         show_live(picked)
-    common.how_it_works(
-        [
-            "**Record or type your note** right after the visit. Check the text, then tap **Add "
-            "record**. No patient names.",
-            "**In about 15 seconds** the assistant checks for safety information, suggests your "
-            "next steps, and notes what was discussed and by whom.",
-            "**You confirm the record.** Check how it was read, then **Confirm and submit**, or "
-            "tell us what's wrong. Your next steps appear once you confirm.",
-            "**Safety never waits:** a flagged note reaches drug safety right away. Still follow "
-            "your company's drug-safety process.",
-            "**Private to you:** your next steps and ratings. Your manager only sees totals across "
-            "all reps.",
-        ]
-    )
     st.stop()
 
 # ----------------------------------------------------------------- saved calls (pilot history)

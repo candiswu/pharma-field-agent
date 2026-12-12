@@ -116,8 +116,8 @@ def build() -> str:
     n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
     n_res = sum(1 for i in issues if i.status == "resolved_per_office")
     items = safety_worklist(latest_case_runs(), screen_notes(), END)
-    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
-    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
+    judged = [i for i in items if i.get("rep_forward") in ("on_time", "late", "never")]
+    on_time = sum(1 for i in judged if i["rep_forward"] == "on_time")
     meta = notes_meta()
     gate = json.loads(GATE.read_text())
     m, c = gate["metrics"], gate["counts"]
