@@ -187,6 +187,7 @@ def show_live(note_id: str) -> None:
         f"{note_id} · {SPEAKERS.get(note['speaker_role'], note['speaker_role'])} · "
         f"{common.fmt_day(datetime.fromisoformat(note['occurred_at']))} · saved in the CRM"
     )
+    common.show_compliance(note["text"])
     flagged = r["safety_result"] in ("potential_safety_information", "unclear_review_needed")
     if flagged or r["safety_result"] is None:
         rid = next((x["report_id"] for x in common.my_reports() if note_id in x["notes"]), None)
@@ -415,6 +416,8 @@ st.text_area(
     height=150,
     disabled=True,
 )
+if trig is not None:
+    common.show_compliance(trig.text)
 done = st.session_state.setdefault("logged_calls", set())
 if st.button("Show next steps", type="primary", icon=":material/bolt:", width="stretch"):
     done.add(run_id)

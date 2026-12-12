@@ -1,0 +1,78 @@
+{
+  "run_id": "H038-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H038",
+  "decision_at": "2026-06-02T17:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Rep had a brief interaction with Dr. Jensen and reviewed the approved dosing card; no new requests or questions were recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H038-N04",
+            "excerpt": "Walked him through the approved dosing card. Nothing new."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a brief on-label dosing card review with no request, question or logistics issue raised; the earlier PI copies request was already documented as dropped off.",
+        "evidence": [
+          {
+            "record_id": "H038-N04",
+            "excerpt": "Nothing new."
+          },
+          {
+            "record_id": "H038-N03",
+            "excerpt": "Dropped off the printed PI copies for Dr. Jensen."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Rep had a brief interaction with Dr. Jensen and reviewed the approved dosing card; no new requests or questions were recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H038-N04\",\"excerpt\":\"Walked him through the approved dosing card. Nothing new.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records a brief on-label dosing card review with no request, question or logistics issue raised; the earlier PI copies request was already documented as dropped off.\",\"evidence\":[{\"record_id\":\"H038-N04\",\"excerpt\":\"Nothing new.\"},{\"record_id\":\"H038-N03\",\"excerpt\":\"Dropped off the printed PI copies for Dr. Jensen.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H038-N04",
+    "H038-N01",
+    "H038-N02",
+    "H038-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5026,
+    "output_tokens": 361,
+    "reported_cost_usd": 0.0140862,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.085,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.081
+}

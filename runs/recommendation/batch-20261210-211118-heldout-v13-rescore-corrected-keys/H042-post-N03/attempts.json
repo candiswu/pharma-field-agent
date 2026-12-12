@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Thornton's NP reported that she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.\",\"speaker_role\":\"advanced_practice_provider\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.\"}]},{\"summary\":\"The rep told the NP the report would be passed to drug safety and that they may contact her; no record shows it has been forwarded yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"Told her I need to pass this on to our drug safety team and that they may contact her for details.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note raises no commercial request, question or logistics issue; the patient event is handled only through the safety screen.\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"Ran into Dr. Thornton's NP at the front desk.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H042-N03\",\"excerpt\":\"she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval\"}],\"product_or_event_as_documented\":\"Kisqali; ECG showed a prolonged QT interval; Kisqali paused\",\"missing_details\":[\"Patient identifiers (e.g. age, initials, sex)\",\"Date of ECG and event onset\",\"QT/QTc values and baseline ECG\",\"Kisqali dose and start date\",\"Concomitant medications and relevant history (e.g. electrolytes)\",\"Outcome and further actions beyond pausing\",\"NP's name and contact details for drug safety follow-up\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5095,
+      "output_tokens": 911,
+      "reported_cost_usd": 0.0250239,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 8.629772083979333
+  }
+]

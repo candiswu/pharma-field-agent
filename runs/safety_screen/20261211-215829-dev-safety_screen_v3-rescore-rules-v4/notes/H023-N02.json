@@ -1,0 +1,50 @@
+{
+  "note_id": "H023-N02",
+  "hcp_id": "H023",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-09T18:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a general question about how practices explain the 21-days-on, 7-days-off dosing schedule, with no patient event, symptom, dose change, or other safety situation reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"nurse\", \"category\": [\"general_education\"], \"reason\": \"The note describes a general question about how practices explain the 21-days-on, 7-days-off dosing schedule, with no patient event, symptom, dose change, or other safety situation reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2171,
+      "output_tokens": 268,
+      "reported_cost_usd": 0.0005958199999999999
+    },
+    "latency_s": 3.76,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

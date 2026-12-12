@@ -125,7 +125,9 @@ def safety_block(notes) -> dict:
     """Highest rules-v1 flag over the given notes, with that note's verbatim excerpts."""
     best, best_note = None, None
     for n in notes:
-        r = rule_screen(n)
+        r = rule_screen(
+            n, medinfo_routing=False
+        )  # baseline-rules-v3 keeps rules-v3 safety behaviour
         if best is None or _LEVEL[r.result] > _LEVEL[best.result]:
             best, best_note = r, n
     if best is None or best.result == SafetyResult.none_detected:

@@ -16,19 +16,22 @@ how winning or losing one patient through an action here turns into dollars. Thi
 | Patients who stop for other reasons | counted as 0 | 0 | lower bound (no source for their duration) |
 | Expected cycles per patient who starts | sum | **≈ 25.4 cycles** | |
 | **Lifetime value (list price)** | 25.4 × $15,280 | **≈ $388,000** | S094 (Novartis list price) |
-| Revenue at risk per open access issue | 18% abandonment × $388k | **≈ $69,800** | S066 (Doshi 2018); per-issue use A19 |
-| Value protected per resolved access issue | same | ≈ $69,500 | estimate, not causation |
+| Revenue at risk per open access issue | 18% abandonment × $388k | **$69,840** | S066 (Doshi 2018); per-issue use A19 |
+| Value at stake per resolved access issue | same | $69,840 | help text only, not causation |
 
-- **Revenue at risk** = open or unknown access issues × 18% × LTV. **Value protected** = issues the office reports
-  resolved × 18% × LTV. Both are estimates (SPEC §10): the office, the access team and the payer do the work; PFNA
-  makes sure the issue is caught and routed fast.
+- **Revenue at risk** = access issues × 18% × LTV, shown as a **range** (final review, Dec 11; A19): known open
+  issues (handed to the access contact, or the office says still open) up to all open or unknown (nothing logged
+  since, or an unclear office update). On Jun 30: 21 to 30 issues = $1.47M–$2.10M ($0.38M–$0.54M at $100k). It
+  sizes the opportunity a pilot would test; it is not a forecast or a result.
+- **Resolved issues are a count** ("Access issues resolved: 8 of 38"). The value at stake in them (8 × $69,840 =
+  $558,720) is help text only, not a headline: the office, the access team and the payer do the work (SPEC §10).
 - **List, not net:** rebates and discounts are not public, so real net LTV is lower. Say so on every slide; the
   $100k scenario (≈ 26% of list LTV) shows the low end.
 - Convenience actions and MSL/medical referrals still carry **no dollars**.
 
 > Ready to say: "One patient who starts adjuvant Kisqali is worth about $388,000 at list price on average, counting
 > only patients who finish the 3 years or stop early for side effects. About 18% of new oral cancer prescriptions are
-> never filled, and we apply that rate to each open access issue, so each one puts about $69,000 at risk."
+> never filled, and we apply that rate to each open access issue, so each one puts about $70,000 at risk."
 
 ### How access issues are counted (Dec 4, Kira; Candis to confirm)
 
@@ -38,8 +41,8 @@ new one. Different kinds of problems stay separate, because we never assume two 
 same patient (H005). Before this rule, follow-up notes such as "she thinks it got sorted out" were
 sometimes tagged as new requests: H019 counted 3 times, H035 and H039 twice. That overstated revenue
 at risk by about $208k, and the total moved between AI runs ($1.04M, then $973k). With the rule, both
-runs give the same result: **11 open issues = $764,280 at risk; 3 resolved = $208,440 protected**
-(lifetime value $388k × 18%). Current figures always come from `docs/NUMBERS.md`
+runs give the same result: **11 open issues = $764,280 at risk; 3 resolved = $208,440 at stake**
+(lifetime value $388k × 18%; Dec 4 data, historical). Current figures always come from `docs/NUMBERS.md`
 (`python scripts/numbers_sheet.py`).
 
 ## Why a model, and not "found" numbers

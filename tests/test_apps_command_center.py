@@ -3,7 +3,7 @@ Lineage (C6) pages. No model calls; reads only saved files."""
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -63,8 +63,9 @@ def test_goal_gap_is_as_of_and_lagged():
     assert june and all(r["actual"] is None for r in june)  # June Rx not published by Jun 30
     may = {r["territory_id"]: r for r in rows if r["month"] == "2026-05"}
     # approved_v5 + brand_v5 incl. plan-only targets, ctx_v3 forecast (projected decimals, S026): May, North
-    assert may["T01"]["goal"] == 33 and may["T01"]["actual"] == pytest.approx(21.3)
-    assert may["T01"]["gap"] == pytest.approx(-11.7)
+    # goals recalibrated Dec 11 (district ~97% of goal year to date)
+    assert may["T01"]["goal"] == 27 and may["T01"]["actual"] == pytest.approx(21.3)
+    assert may["T01"]["gap"] == pytest.approx(-5.7)
     early = cc_data.goal_gap(datetime(2026, 2, 1))
     assert {r["cycle"] for r in early} == {"2026-Q1"}  # Q2 goals invisible before Mar 16
 
@@ -73,8 +74,8 @@ def test_goals_sum_to_district_forecast():
     by_month: dict[str, int] = {}
     for r in cc_data.goal_gap(END):
         by_month[r["month"]] = by_month.get(r["month"], 0) + r["goal"]
-    # ctx_v3 forecast (district_forecast_by_set; 9 territories)
-    assert by_month["2026-01"] == 130 and by_month["2026-06"] == 144
+    # ctx_v3 forecast (district_forecast_by_set; 9 territories; recalibrated Dec 11)
+    assert by_month["2026-01"] == 107 and by_month["2026-06"] == 118
 
 
 def test_access_issue_territory_uses_alignment():
@@ -269,7 +270,9 @@ def test_safety_worklist_puts_open_items_first_then_closed():
     states = [rank[i["state"]] for i in w]
     assert states == sorted(states)
     overdue = [i for i in w if i["state"] == "overdue"]
-    assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
+    # possible serious outcomes first (mentor review, Dec 11), then the oldest deadline
+    order = [(not i["serious_words"], i["due"]) for i in overdue]
+    assert order == sorted(order)
     by_key = {i["key"]: i for i in w}
     assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
     # A44: the rep's report doesn't close itself; it waits for drug safety's intake decision.
@@ -347,7 +350,7 @@ def test_field_leadership_has_no_sliders_and_readable_columns():
 
 def test_baseline_comparison_has_both_splits_and_model_adds():
     comp = cc_data.baseline_comparison()
-    top = {r["split"]: r for r in comp if r["check"] == "Passed every check"}
+    top = {r["split"]: r for r in comp if r["check"] == "Passed all automatic checks"}
     assert set(top) == {"dev", "heldout"}
     for r in top.values():
         assert r["model"] > r["rule baseline"]
@@ -571,7 +574,9 @@ def test_overview_arrows_are_coloured_by_meaning_not_sign():
     risk = tiles["Revenue at risk (estimate)"]
     # a rise in revenue at risk is bad news: red, whichever way the arrow points
     assert (risk.direction, risk.color) in ((UP, RED), (DOWN, GREEN), (NO_ARROW, GRAY))
-    prot = tiles["Value protected (estimate)"]
+    prot = tiles[
+        "Access issues resolved"
+    ]  # a count, not "value protected" dollars (final review, Dec 11)
     assert (prot.direction, prot.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
     nbrx = tiles["New patients vs goal (NBRx)"]
     assert (nbrx.direction, nbrx.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
@@ -670,3 +675,91 @@ def test_live_safety_card_shows_a_repeated_quote_once():
           ("LIVE-0001", "holding the dose"),
           ("H012-N01", "one of his patients had a low white blood cell count")]  # fmt: skip
     assert cc_data.distinct_quotes(ev) == [ev[0], ev[2], ev[3]]
+
+
+def test_drug_safety_sees_no_dollars_or_sales_on_the_overview():
+    """QA review, Dec 11 (commercial/safety firewall): drug safety's Overview shows the safety tile only."""
+    labels = [m.label for m in _overview("drug_safety").metric]
+    assert labels == ["Safety reports on time"]
+    lead = [m.label for m in _overview("leadership").metric]
+    assert "Revenue at risk (estimate)" in lead and "Safety reports on time" in lead
+
+
+def test_revenue_at_risk_is_a_range_from_known_open_to_open_or_unknown():
+    """Final review, Dec 11 (mentor + data scientist): unknown issues widen the range, they are not counted as
+    known losses; resolved issues are a count with the dollars only in the help text."""
+    from pfna.insights import latest_run
+
+    ins = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    h = cc_data.headline_at(ins, END)
+    d = cc_data.dollar_defaults()
+    rate, value = float(d["abandon_rate"]), float(d["value_per_patient_usd"])
+    assert 0 < h["open_known"] <= h["open"] <= h["raised"]
+    rng = cc_data.risk_range(h["open_known"], h["open"], rate, value)
+    tiles = {m.label: m for m in _overview("leadership").metric}
+    assert tiles["Revenue at risk (estimate)"].value == rng
+    assert tiles["Access issues resolved"].value == f"{h['resolved']} of {h['raised']}"
+    assert "Value protected (estimate)" not in tiles
+
+
+# ---------- mentor review, Dec 11: the queue reads like PV intake ----------
+
+
+def test_queue_items_carry_day_0_and_day_15():
+    """Day 0 = company awareness (the rep heard it); Day 15 = the 21 CFR 314.80 date (S013)."""
+    dated = [i for i in cc_data.safety_summary(END)["items"] if i.get("learned_at")]
+    assert dated
+    for i in dated:
+        assert i["day0"] == i["learned_at"]
+        assert i["day15"] - i["day0"] == timedelta(days=15)
+
+
+def test_possible_serious_outcomes_sort_first_within_a_state():
+    """Words only (the screen's hospital_death rule): the AI never judges seriousness."""
+    items = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), END)
+    for a, b in zip(items, items[1:], strict=False):
+        if a["state"] == b["state"]:
+            assert not (b["serious_words"] and not a["serious_words"]), (a["key"], b["key"])
+    assert cc_data._rule_words("She was admitted to the hospital.", "hospital_death") == [
+        "admitted"
+    ]
+    assert cc_data._rule_words("A carton arrived damaged.", "product_complaint") == ["damaged"]
+    assert cc_data._rule_words("Routine visit.", "hospital_death") == []
+
+
+def test_hub_and_live_path_use_the_current_screen_rules():
+    """rules-v4 (Proposed A46): the queue reads rescored runs for every note, and a live note is
+    screened with the same rules (pfna.live -> screen_note -> rule_screen)."""
+    from pfna.safety_screen import RULES_VERSION, ScreenResult
+
+    assert RULES_VERSION == "rules-v4"
+    assert {d.get("rules_version") for d in cc_data.screen_notes().values()} == {RULES_VERSION}
+    assert ScreenResult.model_fields["rules_version"].default == RULES_VERSION
+
+
+def test_missed_patient_detail_never_implies_a_name_is_needed():
+    """ICH E2D: any patient detail, or the HCP knowing the patient, identifies the patient."""
+    r = cc_data.miss_reasons({"key": "X-N01", "speaker_role": "physician",
+                              "elements_missing": ["identifiable_patient"]})  # fmt: skip
+    assert r and "named" not in " ".join(r) and "age, sex, initials" in r[0]
+
+
+def test_queue_card_shows_day_0_day_15_and_intake_chips():
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H006", speaker_role="nurse", channel="in_person",
+                       text="The nurse said a patient was hospitalized after starting, and one carton "
+                       "arrived damaged.", occurred_at=datetime(2026, 4, 13, 9, 0))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Company aware (Day 0): Apr 13, 2026" in text
+    assert "Day 15 if serious and unexpected: Apr 28, 2026" in text
+    assert "21 CFR 314.80" in text and "convention, A4" in text
+    assert "Possible serious outcome: hospitalized" in text
+    assert "Product complaint → quality complaint intake" in text

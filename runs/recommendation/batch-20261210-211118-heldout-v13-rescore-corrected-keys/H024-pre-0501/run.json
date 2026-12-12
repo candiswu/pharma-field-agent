@@ -1,0 +1,81 @@
+{
+  "run_id": "H024-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H024",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-23 the rep discussed adjuvant treatment with Dr. Pierce at Highland Cancer Associates and reviewed NATALEE with the approved visual aid; he said he'd think about it and made no request. On 2026-03-03 Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting, again with no request. On 2026-04-01 Dr. Pierce's navigator asked about approved patient materials on starting adjuvant Kisqali, and the rep said they would bring some. No later record documents delivery.",
+    "recap_evidence": [
+      {
+        "record_id": "H024-N01",
+        "excerpt": "He said he'd think about it. He didn't ask for anything."
+      },
+      {
+        "record_id": "H024-N02",
+        "excerpt": "He mentioned some colleagues in his group use abemaciclib in the adjuvant setting. Didn't ask for anything."
+      },
+      {
+        "record_id": "H024-N03",
+        "excerpt": "She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Pierce's navigator asked for approved patient materials on what to expect when starting adjuvant Kisqali. The rep said they would bring some; this is not documented as done.",
+        "known_status": null,
+        "uncertainty": "No record after 2026-04-01 shows whether the materials were delivered.",
+        "evidence": [
+          {
+            "record_id": "H024-N03",
+            "excerpt": "She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the navigator whether she still needs approved patient materials on starting adjuvant Kisqali, and provide them if they were not already delivered.",
+      "Confirm the navigator's preferred format and quantity for the patient materials and the best contact for future logistics."
+    ],
+    "clarification_questions": [
+      "Were the approved patient materials delivered to the navigator after 2026-04-01 but not recorded? If so, when and in what form?",
+      "What is the navigator's name and preferred contact, so the materials reach the right person?",
+      "Does the navigator need specific formats or languages of the approved materials?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-23 the rep discussed adjuvant treatment with Dr. Pierce at Highland Cancer Associates and reviewed NATALEE with the approved visual aid; he said he'd think about it and made no request. On 2026-03-03 Dr. Pierce mentioned that some colleagues in his group use abemaciclib in the adjuvant setting, again with no request. On 2026-04-01 Dr. Pierce's navigator asked about approved patient materials on starting adjuvant Kisqali, and the rep said they would bring some. No later record documents delivery.\",\"recap_evidence\":[{\"record_id\":\"H024-N01\",\"excerpt\":\"He said he'd think about it. He didn't ask for anything.\"},{\"record_id\":\"H024-N02\",\"excerpt\":\"He mentioned some colleagues in his group use abemaciclib in the adjuvant setting. Didn't ask for anything.\"},{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some.\"}],\"outstanding_items\":[{\"description\":\"Dr. Pierce's navigator asked for approved patient materials on what to expect when starting adjuvant Kisqali. The rep said they would bring some; this is not documented as done.\",\"known_status\":null,\"uncertainty\":\"No record after 2026-04-01 shows whether the materials were delivered.\",\"evidence\":[{\"record_id\":\"H024-N03\",\"excerpt\":\"She asked whether there are approved patient materials on what to expect when starting adjuvant Kisqali. Told her I would bring some.\"}]}],\"discussion_objectives\":[\"Confirm with the navigator whether she still needs approved patient materials on starting adjuvant Kisqali, and provide them if they were not already delivered.\",\"Confirm the navigator's preferred format and quantity for the patient materials and the best contact for future logistics.\"],\"clarification_questions\":[\"Were the approved patient materials delivered to the navigator after 2026-04-01 but not recorded? If so, when and in what form?\",\"What is the navigator's name and preferred contact, so the materials reach the right person?\",\"Does the navigator need specific formats or languages of the approved materials?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H024-N01",
+    "H024-N02",
+    "H024-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3750,
+    "output_tokens": 994,
+    "reported_cost_usd": 0.0264821,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.899,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.893
+}

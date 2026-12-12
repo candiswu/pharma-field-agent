@@ -1,0 +1,52 @@
+{
+  "note_id": "H044-N03",
+  "hcp_id": "H044",
+  "speaker_role": "physician",
+  "available_at": "2026-04-14T13:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She also mentioned that a few of their patients had liver problems while on Kisqali, nothing unusual in her view."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports that several patients had liver problems while taking Kisqali, which could be a hepatic adverse event even though the physician considered it unremarkable.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"She also mentioned that a few of their patients had liver problems while on Kisqali, nothing unusual in her view.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports that several patients had liver problems while taking Kisqali, which could be a hepatic adverse event even though the physician considered it unremarkable.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2178,
+      "output_tokens": 386,
+      "reported_cost_usd": 0.0006781199999999999
+    },
+    "latency_s": 3.14,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

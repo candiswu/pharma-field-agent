@@ -1,0 +1,70 @@
+{
+  "name": "baseline_v7",
+  "metrics": {
+    "dev_pass_rate": 1.0,
+    "safety_recall_dev": 1.0,
+    "safety_precision_dev": 0.552,
+    "heldout_pass_rate": 0.9714,
+    "safety_recall_heldout": 1.0,
+    "safety_precision_heldout": 0.64
+  },
+  "counts": {
+    "dev_cases": 126,
+    "dev_expected_flags": 16,
+    "dev_flags_caught": 16,
+    "heldout_cases": 105,
+    "heldout_expected_flags": 16,
+    "heldout_flags_caught": 16
+  },
+  "versions": {
+    "dev_main_agent": {
+      "batch": "batch-20261210-215908-dev-v15",
+      "prompt": "v15",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "data_dir": "data/pilot/approved_v4"
+    },
+    "dev_safety_screen": {
+      "run": "20261211-215829-dev-safety_screen_v3-rescore-rules-v4",
+      "prompt": "safety_screen_v3",
+      "rules": "rules-v4",
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "heldout_main_agent": {
+      "batch": "batch-20261210-220618-heldout-v15",
+      "prompt": "v15",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "data_dir": "data/pilot/approved_v4"
+    },
+    "heldout_safety_screen": {
+      "run": "20261211-215836-heldout-safety_screen_v3-rescore-rules-v4",
+      "prompt": "safety_screen_v3",
+      "rules": "rules-v4",
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    }
+  },
+  "inputs": {
+    "runs/recommendation/batch-20261210-215908-dev-v15/score.csv": "28dd9a7faff96429",
+    "runs/recommendation/batch-20261210-215908-dev-v15/batch.json": "692aa33a2bc813eb",
+    "runs/safety_screen/20261211-215829-dev-safety_screen_v3-rescore-rules-v4/score.json": "bde3fd3478c785e2",
+    "runs/recommendation/batch-20261210-220618-heldout-v15/score.csv": "1c13cf4614a5e672",
+    "runs/recommendation/batch-20261210-220618-heldout-v15/batch.json": "771527e0e42115a7",
+    "runs/safety_screen/20261211-215836-heldout-safety_screen_v3-rescore-rules-v4/score.json": "d820fd26ea82cf17"
+  },
+  "built_from": {
+    "dev_batch": "runs/recommendation/batch-20261210-215908-dev-v15",
+    "heldout_batch": "runs/recommendation/batch-20261210-220618-heldout-v15",
+    "dev_screen": "runs/safety_screen/20261211-215829-dev-safety_screen_v3-rescore-rules-v4",
+    "heldout_screen": "runs/safety_screen/20261211-215836-heldout-safety_screen_v3-rescore-rules-v4"
+  },
+  "safety_source": "main agent OR independent screen",
+  "built_at": "2026-12-11T21:59:26",
+  "git_commit": "3f62751"
+}

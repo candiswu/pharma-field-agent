@@ -54,6 +54,8 @@ def kind(i: fu.OpenItem) -> tuple[int, str, str]:
     """(order, label, tone). A patient waiting on access comes first: a delayed start hurts the
     patient and is the documented revenue at risk (A10); nothing here looks at prescribing."""
     if i.urgency == fu.Urgency.awaiting_other_team:
+        if "no record shows" in i.reason.lower():  # nothing submitted yet: it is the rep's to route
+            return 1, "Medical question to route", "gray"
         return 2, "Waiting on Medical Information", "gray"
     if common.is_access(i):
         return 0, "Patient access", "amber"
@@ -195,8 +197,8 @@ for item, d in handled:
 st.subheader("To do")
 if not recent:
     st.caption(
-        f"Nothing opened in the last {RECENT_DAYS} days is still waiting on you. That doesn't prove "
-        "nothing is pending: check the older items below."
+        f"Nothing opened in the last {RECENT_DAYS} days is still waiting on you."
+        + (" That doesn't prove nothing is pending: check the older items below." if older else "")
     )
 else:
     st.caption(

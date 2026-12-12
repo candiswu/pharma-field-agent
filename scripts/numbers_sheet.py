@@ -28,15 +28,19 @@ from cc_data import (  # noqa: E402
     BRAND,
     DATA,
     INSIGHTS_RUNS,
+    KNOWN_OPEN_STATUSES,
     OPEN_STATUSES,
     access_issues,
     baseline_comparison,
     dollar_defaults,
+    goal_gap,
     hcp_names,
     latest_case_runs,
     load_insights,
     notes_meta,
     revenue_at_risk,
+    risk_range,
+    safety_summary,
     safety_worklist,
     screen_notes,
     segment_summary,
@@ -49,12 +53,18 @@ from validate_data import validate  # noqa: E402
 from pfna.insights import Threshold, latest_run  # noqa: E402
 
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
-GATE = ROOT / "runs/eval_gate/baseline_v6.json"
+GATE = (
+    ROOT / "runs/eval_gate/baseline_v7.json"
+)  # v7: safety screen rescored with rules-v4 (Proposed A46)
 OUT = ROOT / "docs/NUMBERS.md"
 # The official held-out score: the FIRST run on approved_v4, with every answer frozen beforehand
 # (tag eval-freeze-20261210). After it, 4 answer keys were corrected (eval/answers/CHANGELOG.md,
 # 2026-12-10), so later held-out scores were measured on keys changed after seeing outputs.
 FIRST_HELDOUT = ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13"
+# The same official run rescored on the corrected keys (final review, Dec 11): compare v13 and v15 on ONE key set.
+FIRST_HELDOUT_RESCORED = (
+    ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13-rescore-corrected-keys"
+)
 
 
 def _rx_tiles() -> list[tuple[str, str]]:
@@ -115,8 +125,17 @@ def build() -> str:
     issues = access_issues(ins, as_of=END, territories=territory_of(END))
     n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
     n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+    n_known = sum(1 for i in issues if i.status in KNOWN_OPEN_STATUSES)
+    low_v = float(d["value_conservative_usd"])
+
+    def _att(when):
+        g = [r for r in goal_gap(when) if r["actual"] is not None]
+        a, t = sum(r["actual"] for r in g), sum(r["goal"] for r in g)
+        return f"{a / t:.0%} ({a:.1f} of {t:.0f} new patients, published months)"
+
     items = safety_worklist(latest_case_runs(), screen_notes(), END)
     judged = [i for i in items if i.get("rep_forward") in ("on_time", "late", "never")]
+    ss = safety_summary(END)
     on_time = sum(1 for i in judged if i["rep_forward"] == "on_time")
     meta = notes_meta()
     gate = json.loads(GATE.read_text())
@@ -126,23 +145,26 @@ def build() -> str:
     lv = ltv["inputs"]
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
     first = _passed(FIRST_HELDOUT / "SCORE.md")
+    first_rescored = _passed(FIRST_HELDOUT_RESCORED / "SCORE.md")
 
     seg = segment_summary(END, ins, Threshold())
     rows = [
         ("Data", "Doctors (approved_v5)", f"{len(hcp_names())}", "data/pilot/approved_v5/hcps.csv"),
         ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v5/notes.csv"),
         ("Data", "Data-check results", f"{sum(rep.checks.values()):,} checks, {len(rep.errors)} errors, {len(rep.warnings)} warnings (explained)", "scripts/validate_data.py"),
-        ("Quality", "Dev cases passing every check", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
+        ("Quality", "Dev cases passing all automatic checks", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
         ("Quality", "Held-out cases passing: **official score** (first run, answers frozen beforehand)", f"{first[0]}/{first[1]} ({_pct(first[0] / first[1])})", str(FIRST_HELDOUT.relative_to(ROOT))),
         ("Quality", "Held-out, current prompt v15 (scored on 4 answer keys corrected after the first run: don't quote as the headline)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),
+        ("Quality", "Held-out, official v13 run rescored on the same corrected keys (v13 vs v15: no measurable difference in pass rate)", f"{first_rescored[0]}/{first_rescored[1]} ({_pct(first_rescored[0] / first_rescored[1])})", str(FIRST_HELDOUT_RESCORED.relative_to(ROOT))),
         ("Quality", "Safety recall, held-out (main agent OR second check)", f"{_pct(m['safety_recall_heldout'])} ({_caught(c, m, 'heldout')} of {c['heldout_expected_flags']})", gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety precision, held-out (system)", _pct(m["safety_precision_heldout"]), gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety recall, dev (system)", f"{_pct(m['safety_recall_dev'])} ({_caught(c, m, 'dev')} of {c['dev_expected_flags']})", gate["built_from"]["dev_screen"]),
         *[("Quality", f"Keyword rules vs AI, {b['split']}: {b['check'].lower()}" + (" (held-out keyword safety rules are post hoc, A24: favours the rules; both on the corrected answer keys)" if b["split"] == "heldout" else ""), b["cases"], f"runs/baseline/{b['baseline batch']}")
-          for b in baseline_comparison() if b["check"] in ("Passed every check", "Open items with right status (pre-call)")],
+          for b in baseline_comparison() if b["check"] in ("Passed all automatic checks", "Open items with right status (pre-call)")],
         ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
-        ("Safety", "Forwarded within 24 hours", f"{on_time} of {len(judged)}", "Overview (target: 24 h, A4)"),
+        ("Safety", "Forwarded by the rep within one business day", f"{on_time} of {len(judged)}", "Overview (target: one business day, A4)"),
+        ("Safety", "Reached drug safety within one business day (rep's forward or the assistant's flag)", f"{ss['reached_on_time']} of {ss['reach_judged']}", "Safety queue, cc_data.safety_summary"),
         ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S094 (Novartis list price (WAC) per 4-week month, 400 mg; cross-check: June 2026 acquisition cost ~$14,570, S093)"),
         ("Dollars", "Expected cycles per starting patient", f"{ltv['expected_cycles']:.1f} = {lv['share_complete_course']:.1%} × {lv['cycles_full_course']} + {lv['share_stop_side_effects']:.1%} × {lv['cycles_before_side_effect_stop']}", "S064, S065"),
         ("Dollars", "Lifetime value per patient (lower bound)", f"${value:,.0f}", "A10 (mentor, Dec 4)"),
@@ -150,16 +172,18 @@ def build() -> str:
         ("Dollars", "Abandonment applied per open access issue", _pct(rate),
          "S066 (all approved oral cancer Rx, 2014-15); per-issue use is A19"),
         ("Dollars", "At risk per open access issue", f"${rate * value:,.0f}", "18% × LTV"),
-        ("Dollars", "Open or unknown access issues (Jun 30)", f"{n_open}", f"insights run {run_dir.name}"),
-        ("Dollars", "Revenue at risk", f"${revenue_at_risk(n_open, rate, value):,.0f}", "Overview"),
-        ("Dollars", "Access issues the office reports resolved", f"{n_res}", f"insights run {run_dir.name}"),
-        ("Dollars", "Value protected (estimate, not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview"),
-        ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
+        ("Goals", "New patients vs goal (NBRx), year to date, Jun 30 (illustrative: goals are fictional, A#T7)", _att(END), "Overview tile 1, cc_data.goal_gap"),
+        ("Goals", "Same, Mar 31 (arrow comparison)", _att(datetime(2026, 3, 31, 23, 59)), "Overview tile 1"),
+        ("Dollars", "Access issues raised · known open · unknown · resolved (Jun 30)", f"{len(issues)} · {n_known} · {n_open - n_known} · {n_res}", f"insights run {run_dir.name}; known open = handed off or office says open"),
+        ("Dollars", "Revenue at risk (range: known open up to open or unknown; list price)", f"{risk_range(n_known, n_open, rate, value)} (${revenue_at_risk(n_known, rate, value):,.0f} to ${revenue_at_risk(n_open, rate, value):,.0f})", "Overview"),
+        ("Dollars", "Access issues resolved (count tile)", f"{n_res} of {len(issues)}", "Overview"),
+        ("Dollars", "Value at stake in resolved issues (help text only; not causation)", f"${value_protected(n_res, rate, value):,.0f}", "Overview tile help"),
+        ("Dollars", "Same at the $100k conservative value", f"{risk_range(n_known, n_open, rate, low_v)} at risk · ${value_protected(n_res, rate, low_v):,.0f} in resolved issues", "A10"),
         ("Segments", "Segment build in force on Jun 30", f"{seg['build']:%b %d, %Y} from {seg['months'][0]} to {seg['months'][-1]} Rx data", "A38; pfna.segments.BUILD_DATES"),
         ("Segments", "Doctors per segment (with Rx data)", " · ".join(f"{r['segment']} {r['doctors']}" for r in seg["segments"]) + f" ({seg['no_data']} unknown)", "Brand insights, Which doctors"),
-        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients · open or unknown access issues · est. at risk",
+        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients",
            ("hidden (small segment)" if r["volume_share"] is None
-            else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%} · {r['open_access_issues']} · ${r['starts_at_risk_usd']:,.0f}"), "Brand insights, Which doctors")
+            else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%}"), "Brand insights, Which doctors")
           for r in seg["segments"]],
         ("Segments", "Kisqali share of new CDK4/6 patients, all doctors (Jan-May)", f"{sum(d['nbrx'] for d in seg['doctor_totals']) / sum(d['class_nbrx'] for d in seg['doctor_totals']):.0%}", "Brand insights, NBRx share tile (year to date, in its help)"),
         *[("Brand", f"{lbl}, Apr–May vs Jan–Feb", val, "Brand insights, Rx tiles (same code)")

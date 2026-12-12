@@ -1,0 +1,70 @@
+{
+  "run_id": "H021-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H021",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Across three visits with Dr. Holloway at Eastbrook Oncology (Jan–Apr 2026), there are no open requests or documented questions. On 2026-01-29, NATALEE results were reviewed with the approved visual aid; she said she is comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. On 2026-03-05, approved patient brochures were left with her nurses, with nothing new noted. On 2026-04-16, she said the clinic has been very busy and that she has what she needs for now.",
+    "recap_evidence": [
+      {
+        "record_id": "H021-N01",
+        "excerpt": "She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions."
+      },
+      {
+        "record_id": "H021-N02",
+        "excerpt": "Left a few approved patient brochures with her nurses on the way out. Nothing new."
+      },
+      {
+        "record_id": "H021-N03",
+        "excerpt": "She mentioned the clinic has been very busy lately and said she has what she needs for now."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Keep the visit brief and respectful of the clinic's schedule, since Dr. Holloway said on 2026-04-16 that the clinic has been very busy.",
+      "Ask whether Dr. Holloway or her staff have any new questions or resource requests since she said she has what she needs for now, routing any in-depth scientific questions to medical information or an MSL.",
+      "Check with the nursing staff whether the approved patient brochures left on 2026-03-05 are still sufficient."
+    ],
+    "clarification_questions": [
+      "Given the clinic's busy schedule, what visit timing or format (for example, a short drop-in versus an appointment) does Dr. Holloway's office prefer?",
+      "Did the nurses ask for the patient brochures left on 2026-03-05, or were they left unrequested? This would tell the rep whether a resupply follow-up is relevant.",
+      "The notes are labeled with speaker 'physician' but read like rep-written call notes. Who authored them, so that statements can be attributed correctly?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Across three visits with Dr. Holloway at Eastbrook Oncology (Jan–Apr 2026), there are no open requests or documented questions. On 2026-01-29, NATALEE results were reviewed with the approved visual aid; she said she is comfortable discussing adjuvant Kisqali with appropriate patients and had no questions. On 2026-03-05, approved patient brochures were left with her nurses, with nothing new noted. On 2026-04-16, she said the clinic has been very busy and that she has what she needs for now.\",\"recap_evidence\":[{\"record_id\":\"H021-N01\",\"excerpt\":\"She said she's comfortable discussing adjuvant Kisqali with appropriate patients. She had no questions.\"},{\"record_id\":\"H021-N02\",\"excerpt\":\"Left a few approved patient brochures with her nurses on the way out. Nothing new.\"},{\"record_id\":\"H021-N03\",\"excerpt\":\"She mentioned the clinic has been very busy lately and said she has what she needs for now.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Keep the visit brief and respectful of the clinic's schedule, since Dr. Holloway said on 2026-04-16 that the clinic has been very busy.\",\"Ask whether Dr. Holloway or her staff have any new questions or resource requests since she said she has what she needs for now, routing any in-depth scientific questions to medical information or an MSL.\",\"Check with the nursing staff whether the approved patient brochures left on 2026-03-05 are still sufficient.\"],\"clarification_questions\":[\"Given the clinic's busy schedule, what visit timing or format (for example, a short drop-in versus an appointment) does Dr. Holloway's office prefer?\",\"Did the nurses ask for the patient brochures left on 2026-03-05, or were they left unrequested? This would tell the rep whether a resupply follow-up is relevant.\",\"The notes are labeled with speaker 'physician' but read like rep-written call notes. Who authored them, so that statements can be attributed correctly?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H021-N01",
+    "H021-N02",
+    "H021-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3657,
+    "output_tokens": 1047,
+    "reported_cost_usd": 0.027504999999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.305,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.292
+}

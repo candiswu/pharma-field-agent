@@ -1,0 +1,50 @@
+{
+  "note_id": "H061-N04",
+  "hcp_id": "H061",
+  "speaker_role": "pharmacist",
+  "available_at": "2026-05-21T17:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a visit to request and leave a dosing guide for pharmacy reference, with no patient, adverse event, dose change due to a problem, or other safety situation reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"pharmacist\", \"category\": [\"general_education\"], \"reason\": \"The note describes a visit to request and leave a dosing guide for pharmacy reference, with no patient, adverse event, dose change due to a problem, or other safety situation reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2202,
+      "output_tokens": 104,
+      "reported_cost_usd": 0.00021157
+    },
+    "latency_s": 1.75,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

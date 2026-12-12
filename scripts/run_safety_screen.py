@@ -405,8 +405,7 @@ def cmd_rescore(args) -> int:
     """
     src = Path(args.run_dir).resolve()
     meta = json.loads((src / "run.json").read_text())
-    if meta["split"] == "field":
-        raise SystemExit("Field runs have no answer key and are never scored.")
+    field = meta["split"] == "field"  # no answer key: re-apply the rules for the apps, never score
     data = ROOT / meta["data_dir"]
     by_id = {n.note_id: n for n in load_notes(data / "notes.csv")}
     run_id = f"{datetime.now():%Y%m%d-%H%M%S}-{meta['split']}-{meta['prompt_version']}-rescore-{RULES_VERSION}"
@@ -427,6 +426,11 @@ def cmd_rescore(args) -> int:
                  "rescore_note": args.reason, "created_at": datetime.now().isoformat(timespec="seconds")})  # fmt: skip
     (out / "run.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     print(f"rescored {src.name} -> {out}")
+    if field:
+        print(
+            "field run: notes rescored for the apps; field runs have no answer key and are never scored"
+        )
+        return 0
     args.run_dir = str(out)
     return cmd_score(args)
 

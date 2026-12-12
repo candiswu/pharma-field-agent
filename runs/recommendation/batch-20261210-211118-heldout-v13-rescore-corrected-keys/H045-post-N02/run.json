@@ -1,0 +1,97 @@
+{
+  "run_id": "H045-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H045",
+  "decision_at": "2026-02-26T17:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep stopped by the office, but the physician was out.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H045-N02",
+            "excerpt": "Stopped by, Nakamora out."
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacy tech, recorded in this note under the pharmacist role, said a new patient got a first fill; it is not documented whether this is the same patient whose specialty pharmacy delay Dr. Nakamura raised.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H045-N02",
+            "excerpt": "Pharmacy tech said the new pt got first fill."
+          },
+          {
+            "record_id": "H045-N01",
+            "excerpt": "a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week"
+          }
+        ]
+      },
+      {
+        "summary": "For context, the rep already submitted an introduction to the access contact for the earlier specialty pharmacy delay, so access help is already underway.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H045-E01",
+            "excerpt": "Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note reports a first fill and contains no new request, question or logistics issue, and access help for the earlier delay is already underway. This does not confirm that the earlier delay is resolved for that patient.",
+        "evidence": [
+          {
+            "record_id": "H045-N02",
+            "excerpt": "Pharmacy tech said the new pt got first fill."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep stopped by the office, but the physician was out.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Stopped by, Nakamora out.\"}]},{\"summary\":\"The pharmacy tech, recorded in this note under the pharmacist role, said a new patient got a first fill; it is not documented whether this is the same patient whose specialty pharmacy delay Dr. Nakamura raised.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"},{\"record_id\":\"H045-N01\",\"excerpt\":\"a new adjuvant patient's prescription has been sitting at the specialty pharmacy for over a week\"}]},{\"summary\":\"For context, the rep already submitted an introduction to the access contact for the earlier specialty pharmacy delay, so access help is already underway.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H045-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the specialty pharmacy delay Dr. Nakamura raised.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note reports a first fill and contains no new request, question or logistics issue, and access help for the earlier delay is already underway. This does not confirm that the earlier delay is resolved for that patient.\",\"evidence\":[{\"record_id\":\"H045-N02\",\"excerpt\":\"Pharmacy tech said the new pt got first fill.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"minimum_elements_documented\":[],\"missing_details\":[],\"product_or_event_as_documented\":null,\"proposed_pathway\":null}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H045-N02",
+    "H045-N01",
+    "H045-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4940,
+    "output_tokens": 1395,
+    "reported_cost_usd": 0.034677799999999995,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.225,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.221
+}

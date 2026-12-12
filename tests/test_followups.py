@@ -874,3 +874,57 @@ def test_rep_answers_drug_safetys_request_about_a_call_logged_today(tmp_crm):
     at.run()
     assert not at.exception
     assert not any(b.label == "Send more details" for b in at.button)
+
+
+def test_visit_prep_folds_a_safety_flag_drug_safety_already_has():
+    """QA review, Dec 11: Dr. Feld's Jan 15 liver report was forwarded the same day, so his Jun 29
+    visit prep says drug safety has it instead of a red 'forward within 1 business day' box."""
+    at = _signed_in_rep1()
+    at.session_state["demo_day"] = date(2026, 6, 29)
+    at.session_state["hcp_id"] = "H012"
+    at.switch_page("views/brief.py")
+    at.run()
+    assert not at.exception
+    assert any("drug safety has it" in i.value for i in at.info)
+    # the separate safety result is still there, folded under the expander, not a red box on top
+    folded = [
+        e.value for x in at.expander if x.label == "What the safety check found" for e in x.error
+    ]
+    top = [e.value for e in at.error if "Safety: potential" in e.value]
+    assert top and len(top) == len(folded)
+
+
+def test_doctor_picker_keeps_every_pick():
+    """QA review, Dec 11: the unkeyed selectbox snapped back on every second pick."""
+    at = _signed_in_rep1()
+    at.switch_page("views/brief.py")
+    at.run()
+    box = next(s for s in at.selectbox if s.label == "Doctor")
+    opts = list(box.options)
+    assert len(opts) >= 4
+    for i in (1, 2, 3):
+        box = next(s for s in at.selectbox if s.label == "Doctor")
+        box.select_index(i).run()
+        assert not at.exception
+        box = next(s for s in at.selectbox if s.label == "Doctor")
+        assert box.index == i, f"pick {i} snapped back to {box.index}"
+
+
+def test_quotes_never_split_after_a_title_and_rep_words_stay_the_reps():
+    from pfna.followups import _SENTENCE
+
+    assert _SENTENCE.split("Saw Dr. Feld today. She asked for a card.") == [
+        "Saw Dr. Feld today.",
+        "She asked for a card.",
+    ]
+    common = _rep_common()
+    from pfna.followups import EvidenceView
+
+    def ev(text):
+        return EvidenceView(record_id="H1-N01", excerpt=text, speaker="coordinator",
+                            record_kind="note", record_date=None, site_level=False)  # fmt: skip
+
+    assert common.who_said(ev("Told her I'd connect her office."), voice=True).startswith("You")
+    assert common.who_said(ev("She asked for the access contact."), voice=True) == "The coordinator"
+    # the safety report's reporter keeps the person the rep spoke to
+    assert common.who_said(ev("Told her I'd connect her office.")) == "The coordinator"

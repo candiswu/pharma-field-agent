@@ -1,0 +1,52 @@
+{
+  "note_id": "H016-N04",
+  "hcp_id": "H016",
+  "speaker_role": "physician",
+  "available_at": "2026-05-07T19:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "He said he hadn't seen a written response to his medical information question yet."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note mentions a pending medical information request but describes no patient event; it is not a clear report of an adverse event, so it is flagged for reviewer confirmation given the ambiguity of the request's subject.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"He said he hadn't seen a written response to his medical information question yet.\"}], \"speaker_role\": \"physician\", \"category\": [\"other\"], \"reason\": \"The note mentions a pending medical information request but describes no patient event; it is not a clear report of an adverse event, so it is flagged for reviewer confirmation given the ambiguity of the request's subject.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2145,
+      "output_tokens": 141,
+      "reported_cost_usd": 0.00042312000000000003
+    },
+    "latency_s": 2.16,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}
