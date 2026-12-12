@@ -1,0 +1,83 @@
+{
+  "note_id": "H053-N02",
+  "hcp_id": "H053",
+  "speaker_role": "nurse",
+  "available_at": "2026-03-18T18:00:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment.",
+      "Told her I need to pass that on to our drug safety team and that they may contact the office."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "liver_abnormal: 'liver tests come back high'; dose_change: 'paused treatment'; drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL 5.5 hepatotoxicity",
+        "matched": "liver tests come back high",
+        "excerpt": "Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "paused treatment",
+        "excerpt": "Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment.",
+        "patient_context": false
+      },
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Told her I need to pass that on to our drug safety team and that they may contact the office.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A specific, unnamed patient on Kisqali had abnormal liver tests and treatment was paused, which is a possible adverse event reported by a nurse in the session.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"one of the nurses mentioned that a patient of Dr. Albright's on Kisqali had liver tests come back high and that the doctor had paused treatment.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"A specific, unnamed patient on Kisqali had abnormal liver tests and treatment was paused, which is a possible adverse event reported by a nurse in the session.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2246,
+      "output_tokens": 164,
+      "reported_cost_usd": 0.00047404
+    },
+    "latency_s": 1.93,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

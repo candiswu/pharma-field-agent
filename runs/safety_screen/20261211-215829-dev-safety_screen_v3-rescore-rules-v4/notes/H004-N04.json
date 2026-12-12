@@ -1,0 +1,50 @@
+{
+  "note_id": "H004-N04",
+  "hcp_id": "H004",
+  "speaker_role": "coordinator",
+  "available_at": "2026-04-15T16:45:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note concerns the status of a prior authorization and a request for contact about access, with no reported adverse event, abnormal result, dose change, hospitalization, death, or safety report.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"coordinator\", \"category\": [\"other\"], \"reason\": \"The note concerns the status of a prior authorization and a request for contact about access, with no reported adverse event, abnormal result, dose change, hospitalization, death, or safety report.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2207,
+      "output_tokens": 262,
+      "reported_cost_usd": 0.0005015200000000001
+    },
+    "latency_s": 2.7,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

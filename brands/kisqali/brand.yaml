@@ -40,7 +40,9 @@ label_safety_rules:
   pattern: \b(?:palpitations?|(?:fast|irregular|abnormal|rapid|pounding)\s+heart\s*(?:beat|rate)?|heart\b[^.;]{0,30}?\b(?:racing|pounding|fluttering)|racing\s+heart|skipped\s+beats?|arrhythmia|fainted|fainting|syncope|passed\s+out)
   basis: LABEL 5.3 QT prolongation patient counselling (lay variants added in rules-v2)
 - rule_id: tamoxifen_combination
-  category: special_situation
+  # rules-v4 (Proposed A45): a question about the combination with no patient event goes to Medical
+  # Information; beside a reported event it still flags (pfna.safety_screen.rule_screen).
+  category: medical_information
   pattern: \b(?:(?:Kisqali|ribociclib)\s+(?:\w+\s+){0,4}(?:with|plus|and|alongside)\s+tamoxifen|tamoxifen\s+(?:\w+\s+){0,4}(?:with|plus|and|alongside)\s+(?:Kisqali|ribociclib))
   basis: LABEL 5.4 increased QT prolongation with concomitant tamoxifen (not indicated together)
 - rule_id: liver_abnormal

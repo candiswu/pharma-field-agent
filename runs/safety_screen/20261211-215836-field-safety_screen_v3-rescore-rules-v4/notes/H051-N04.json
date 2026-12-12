@@ -1,0 +1,50 @@
+{
+  "note_id": "H051-N04",
+  "hcp_id": "H051",
+  "speaker_role": "office_staff",
+  "available_at": "2026-06-17T18:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is an administrative scheduling call to a front desk to book a follow-up visit, with no patient event, special situation, product complaint, or existing safety case mentioned.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"office_staff\", \"category\": [\"other\"], \"reason\": \"The note is an administrative scheduling call to a front desk to book a follow-up visit, with no patient event, special situation, product complaint, or existing safety case mentioned.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2133,
+      "output_tokens": 99,
+      "reported_cost_usd": 0.00034893
+    },
+    "latency_s": 2.33,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

@@ -3,7 +3,7 @@ Lineage (C6) pages. No model calls; reads only saved files."""
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -270,7 +270,9 @@ def test_safety_worklist_puts_open_items_first_then_closed():
     states = [rank[i["state"]] for i in w]
     assert states == sorted(states)
     overdue = [i for i in w if i["state"] == "overdue"]
-    assert [i["due"] for i in overdue] == sorted(i["due"] for i in overdue)  # oldest deadline first
+    # possible serious outcomes first (mentor review, Dec 11), then the oldest deadline
+    order = [(not i["serious_words"], i["due"]) for i in overdue]
+    assert order == sorted(order)
     by_key = {i["key"]: i for i in w}
     assert by_key["H006-N03"]["state"] == "overdue"  # no forward logged by May 5
     # A44: the rep's report doesn't close itself; it waits for drug safety's intake decision.
@@ -698,3 +700,66 @@ def test_revenue_at_risk_is_a_range_from_known_open_to_open_or_unknown():
     assert tiles["Revenue at risk (estimate)"].value == rng
     assert tiles["Access issues resolved"].value == f"{h['resolved']} of {h['raised']}"
     assert "Value protected (estimate)" not in tiles
+
+
+# ---------- mentor review, Dec 11: the queue reads like PV intake ----------
+
+
+def test_queue_items_carry_day_0_and_day_15():
+    """Day 0 = company awareness (the rep heard it); Day 15 = the 21 CFR 314.80 date (S013)."""
+    dated = [i for i in cc_data.safety_summary(END)["items"] if i.get("learned_at")]
+    assert dated
+    for i in dated:
+        assert i["day0"] == i["learned_at"]
+        assert i["day15"] - i["day0"] == timedelta(days=15)
+
+
+def test_possible_serious_outcomes_sort_first_within_a_state():
+    """Words only (the screen's hospital_death rule): the AI never judges seriousness."""
+    items = cc_data.safety_worklist(cc_data.latest_case_runs(), cc_data.screen_notes(), END)
+    for a, b in zip(items, items[1:], strict=False):
+        if a["state"] == b["state"]:
+            assert not (b["serious_words"] and not a["serious_words"]), (a["key"], b["key"])
+    assert cc_data._rule_words("She was admitted to the hospital.", "hospital_death") == [
+        "admitted"
+    ]
+    assert cc_data._rule_words("A carton arrived damaged.", "product_complaint") == ["damaged"]
+    assert cc_data._rule_words("Routine visit.", "hospital_death") == []
+
+
+def test_hub_and_live_path_use_the_current_screen_rules():
+    """rules-v4 (Proposed A45): the queue reads rescored runs for every note, and a live note is
+    screened with the same rules (pfna.live -> screen_note -> rule_screen)."""
+    from pfna.safety_screen import RULES_VERSION, ScreenResult
+
+    assert RULES_VERSION == "rules-v4"
+    assert {d.get("rules_version") for d in cc_data.screen_notes().values()} == {RULES_VERSION}
+    assert ScreenResult.model_fields["rules_version"].default == RULES_VERSION
+
+
+def test_missed_patient_detail_never_implies_a_name_is_needed():
+    """ICH E2D: any patient detail, or the HCP knowing the patient, identifies the patient."""
+    r = cc_data.miss_reasons({"key": "X-N01", "speaker_role": "physician",
+                              "elements_missing": ["identifiable_patient"]})  # fmt: skip
+    assert r and "named" not in " ".join(r) and "age, sex, initials" in r[0]
+
+
+def test_queue_card_shows_day_0_day_15_and_intake_chips():
+    from pfna import crm
+
+    nid = crm.add_note(rep_id="R01", hcp_id="H006", speaker_role="nurse", channel="in_person",
+                       text="The nurse said a patient was hospitalized after starting, and one carton "
+                       "arrived damaged.", occurred_at=datetime(2026, 4, 13, 9, 0))  # fmt: skip
+    crm.save_ai_result(nid, {
+        "status": "complete", "safety_result": "potential_safety_information",
+        "recommendation_json": json.dumps({"result": {"safety": {"result": "potential_safety_information"}}}),
+        "screen_json": json.dumps({"result": "potential_safety_information"}),
+        "tags_json": json.dumps({"note_id": nid}), "tags_status": "complete",
+    })  # fmt: skip
+    at = _page("3_Drug_safety_queue.py", role="drug_safety")
+    text = _text(at)
+    assert "Company aware (Day 0): Apr 13, 2026" in text
+    assert "Day 15 if serious and unexpected: Apr 28, 2026" in text
+    assert "21 CFR 314.80" in text and "convention, A4" in text
+    assert "Possible serious outcome: hospitalized" in text
+    assert "Product complaint → quality complaint intake" in text

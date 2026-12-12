@@ -1,0 +1,50 @@
+{
+  "note_id": "H058-N01",
+  "hcp_id": "H058",
+  "speaker_role": "physician",
+  "available_at": "2026-01-20T14:00:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "general_education"
+    ],
+    "reason": "The note describes a sales visit with a visual aid and a request for dosing cards, and says only that the physician has started a few patients on Kisqali, with no adverse event, held or reduced dose, hospitalization, or other patient problem reported.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"physician\", \"category\": [\"general_education\"], \"reason\": \"The note describes a sales visit with a visual aid and a request for dosing cards, and says only that the physician has started a few patients on Kisqali, with no adverse event, held or reduced dose, hospitalization, or other patient problem reported.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2223,
+      "output_tokens": 121,
+      "reported_cost_usd": 0.00022028
+    },
+    "latency_s": 2.06,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

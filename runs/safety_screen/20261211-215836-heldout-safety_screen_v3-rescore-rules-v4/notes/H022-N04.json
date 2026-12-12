@@ -1,0 +1,50 @@
+{
+  "note_id": "H022-N04",
+  "hcp_id": "H022",
+  "speaker_role": "office_staff",
+  "available_at": "2026-05-19T19:30:00",
+  "status": "complete",
+  "result": "none_detected",
+  "disagreement": false,
+  "needs_review": false,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [
+      "other"
+    ],
+    "reason": "The note is administrative only: front desk staff rescheduled a visit to June, and it describes no patient event, special situation, product complaint, or existing safety case.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"none_detected\", \"evidence\": [], \"speaker_role\": \"office_staff\", \"category\": [\"other\"], \"reason\": \"The note is administrative only: front desk staff rescheduled a visit to June, and it describes no patient event, special situation, product complaint, or existing safety case.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2132,
+      "output_tokens": 95,
+      "reported_cost_usd": 0.00039642
+    },
+    "latency_s": 2.0,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}
