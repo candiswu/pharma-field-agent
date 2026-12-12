@@ -117,8 +117,10 @@ with ui.card("fl-scorecard"):
     if not pub.empty:
         att = pub["actual"].sum() / pub["goal"].sum()
         pts = round((att - 1) * 100)
-        kpi(s[0], "NBRx vs goal", f"{att:.0%}", pts, f"{pts:+d} pts", better="up",
-            since="vs goal", help="New-to-brand patients vs goal, year to date. 100% = on goal. Goals are the "
+        # Gray gap to goal, not a red/green arrow: the Overview's arrow for this number compares with
+        # last quarter, and two opposite arrows on one number confused readers (QA review, Dec 11).
+        kpi(s[0], "New patients vs goal (NBRx)", f"{att:.0%}", pts, f"{pts:+d} pts to goal", better=None,
+            since="", help="New-to-brand patients vs goal, year to date. 100% = on goal. Goals are the "
                                   "brand forecast split across territories, the basis of incentive pay.")  # fmt: skip
     risk, risk_prev = (
         revenue_at_risk(n_open, abandon, value),
@@ -128,11 +130,11 @@ with ui.card("fl-scorecard"):
         f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev):,.0f}", better="down", since=since,
         help=f"{n_open} open access issues ({n_open_prev} on {prev:%b %-d}). Lower is better. Detail below.")  # fmt: skip
     if sk["flags"]:
-        rate, rate_prev = sk["on_time"] / sk["flags"], (sk_prev["on_time_rate"] or 0)
-        pts = round(100 * (rate - rate_prev))
-        kpi(s[2], "Safety on time", f"{rate:.0%}", pts if has_prev else None, f"{pts:+d} pts", better="up",
+        rate, rate_prev = sk["on_time"] / sk["flags"], sk_prev["on_time_rate"]
+        pts = None if rate_prev is None or not has_prev else round(100 * (rate - rate_prev))
+        kpi(s[2], "Safety reports on time", f"{rate:.0%}", pts, None if pts is None else f"{pts:+d} pts", better="up",
             since=since,
-            help=f"{sk['on_time']} of {sk['flags']} forwarded within one business day. Target: all.")  # fmt: skip
+            help=f"{sk['on_time']} of {sk['flags']} forwarded by the rep within one business day (A4). Target: all.")  # fmt: skip
     legend_line()
 
 # ---- 2. Goal attainment: new patients vs goal, district and territory ----
@@ -341,7 +343,8 @@ with st.expander("Goal vs actual by month"):
             ),
             hide_index=True,
             width="stretch",
-        )
+            column_config={c: st.column_config.NumberColumn(format="%.1f") for c in ("Goal", "Actual", "Gap")},
+        )  # fmt: skip
         st.caption("Blank actual = that month's Rx data is not published yet on this date.")
 
 # ---- where to send access support first (L2: names, practice, topic, days open) ----
@@ -530,8 +533,8 @@ with st.expander("How the dollar estimates work", icon=":material/help:"):
         "Net revenue after rebates is lower.\n"
         "- **Value protected** = access issues the office reports resolved × the same rate × the same "
         "value. Both are estimates of what is at stake, not proof of what the assistant caused.\n"
-        "- One access issue is treated as one patient start; prescription volume is shown beside it to "
-        "prioritise, not multiplied in."
+        "- One access issue is treated as one patient start. Prescription volume is not multiplied in "
+        "and never decides which issues get access help: every open issue does."
     )
 st.caption(
     "No note text and no rep names on this page. Missing records stay unknown, never assumed."

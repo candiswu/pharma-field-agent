@@ -75,7 +75,6 @@ Check everything still works (free, no model calls):
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
 | Field Insights Hub | `brand_demo` | `change-me-brand` | Same as `leader_demo` (old role name) |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old role name) |
-| Field Insights Hub | `review_demo` | `change-me-review` | Same as `admin_demo` (old role name) |
 
 These are the example passwords from the repo's `*.example` files. They work only on the laptop.
 Change them before the apps go anywhere public.
@@ -92,7 +91,7 @@ Change them before the apps go anywhere public.
 4. Sign in as `rep1` once at home to see the tour, then **reset again** so it shows fresh in class.
 5. Budget: each live note costs about $0.05 of the $50 live-demo budget. Never raise the limit
    without Candis.
-6. Pull the latest `candis/demo-day` and restart both apps: code changes load only on a fresh start.
+6. Pull the latest `main` and restart both apps: code changes load only on a fresh start.
 7. Rehearse once end to end and screen-record it, then reset again. The recording is the backup if
    the mic, the wifi or the AI step fails on stage.
 8. Live notes use the API by default. If the key or budget is a problem, start the Rep Assistant

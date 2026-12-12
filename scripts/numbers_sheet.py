@@ -37,6 +37,7 @@ from cc_data import (  # noqa: E402
     load_insights,
     notes_meta,
     revenue_at_risk,
+    safety_summary,
     safety_worklist,
     screen_notes,
     segment_summary,
@@ -117,6 +118,7 @@ def build() -> str:
     n_res = sum(1 for i in issues if i.status == "resolved_per_office")
     items = safety_worklist(latest_case_runs(), screen_notes(), END)
     judged = [i for i in items if i.get("rep_forward") in ("on_time", "late", "never")]
+    ss = safety_summary(END)
     on_time = sum(1 for i in judged if i["rep_forward"] == "on_time")
     meta = notes_meta()
     gate = json.loads(GATE.read_text())
@@ -142,7 +144,8 @@ def build() -> str:
           for b in baseline_comparison() if b["check"] in ("Passed every check", "Open items with right status (pre-call)")],
         ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
-        ("Safety", "Forwarded within 24 hours", f"{on_time} of {len(judged)}", "Overview (target: 24 h, A4)"),
+        ("Safety", "Forwarded by the rep within one business day", f"{on_time} of {len(judged)}", "Overview (target: one business day, A4)"),
+        ("Safety", "Reached drug safety within one business day (rep's forward or the assistant's flag)", f"{ss['reached_on_time']} of {ss['reach_judged']}", "Safety queue, cc_data.safety_summary"),
         ("Dollars", "Price per 28-day cycle (list)", f"${lv['price_per_cycle_usd']:,.0f}", "S094 (Novartis list price (WAC) per 4-week month, 400 mg; cross-check: June 2026 acquisition cost ~$14,570, S093)"),
         ("Dollars", "Expected cycles per starting patient", f"{ltv['expected_cycles']:.1f} = {lv['share_complete_course']:.1%} × {lv['cycles_full_course']} + {lv['share_stop_side_effects']:.1%} × {lv['cycles_before_side_effect_stop']}", "S064, S065"),
         ("Dollars", "Lifetime value per patient (lower bound)", f"${value:,.0f}", "A10 (mentor, Dec 4)"),
@@ -157,9 +160,9 @@ def build() -> str:
         ("Dollars", "Same two numbers at the $100k conservative value", f"${revenue_at_risk(n_open, rate, float(d['value_conservative_usd'])):,.0f} at risk · ${value_protected(n_res, rate, float(d['value_conservative_usd'])):,.0f} protected", "A10"),
         ("Segments", "Segment build in force on Jun 30", f"{seg['build']:%b %d, %Y} from {seg['months'][0]} to {seg['months'][-1]} Rx data", "A38; pfna.segments.BUILD_DATES"),
         ("Segments", "Doctors per segment (with Rx data)", " · ".join(f"{r['segment']} {r['doctors']}" for r in seg["segments"]) + f" ({seg['no_data']} unknown)", "Brand insights, Which doctors"),
-        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients · open or unknown access issues · est. at risk",
+        *[("Segments", f"{r['segment']}: share of CDK4/6 Rx · Kisqali share of new patients",
            ("hidden (small segment)" if r["volume_share"] is None
-            else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%} · {r['open_access_issues']} · ${r['starts_at_risk_usd']:,.0f}"), "Brand insights, Which doctors")
+            else f"{r['volume_share']:.0%} · {r['kisqali_new_share']:.0%}"), "Brand insights, Which doctors")
           for r in seg["segments"]],
         ("Segments", "Kisqali share of new CDK4/6 patients, all doctors (Jan-May)", f"{sum(d['nbrx'] for d in seg['doctor_totals']) / sum(d['class_nbrx'] for d in seg['doctor_totals']):.0%}", "Brand insights, NBRx share tile (year to date, in its help)"),
         *[("Brand", f"{lbl}, Apr–May vs Jan–Feb", val, "Brand insights, Rx tiles (same code)")

@@ -22,7 +22,7 @@ none was skipped.
             │
             ├─► brand insights run (every note)          → Field Insights Hub: Brand insights
             ├─► independent safety screen (every note)   → Hub: drug-safety queue
-            └─► recommendation agent (every note)        → Rep Assistant follow-ups, Hub safety + AI ops
+            └─► recommendation agent (every note)        → Rep Assistant follow-ups, Hub safety queue
                                     │
                                     ▼
                         audit_flow.py: 292 / 292 notes pass all 10 stages
@@ -132,9 +132,9 @@ without being in the set (plan-only target doctors excepted).
 **What the audit does not prove** (say it before someone asks):
 - **Insights vary from run to run.** Brand insights is an AI reading. Rerunning it on the same notes changed the
   access themes on 13 notes and the topics on 41 of 292. That moved the open access issues from 21 to 26, and
-  revenue at risk from $1.47M to $1.82M (before the Dec 11 cautious rule for office status notes, A19; now $2,095,200). The apps show the latest run on the final text. This is why the Rep
-  Assistant's field data review step has a person check the AI's theme, topic and access status: the headline is
-  an estimate from an AI reading, not a count.
+  revenue at risk from $1.47M to $1.82M (before the Dec 11 cautious rule for office status notes, A19; now $2,095,200). The apps show the latest run on the final text. The rep confirms
+  the AI's reading of their own note before it is saved (A36), but the headline is still an estimate from an AI
+  reading, not a count.
 - **Note text vs facts.** The audit checks that each fact the plan allows has a dated source. That the note text
   stays within those facts was checked by the independent reviewer, not by the script.
 - **Human review.** For the newest notes, the human review was a batch approval.

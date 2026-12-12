@@ -11,8 +11,8 @@ marked [to source] goes on a slide until it is sourced or reworded.
 
 > Reps forget what they promised and which practices are stuck on access. PFNA turns whatever a rep jots down into a
 > private, evidence-cited plan for the next visit, routes potential safety information to drug safety the same day,
-> and shows field leadership which open access issues sit at their highest-volume prescribers, without anyone
-> reading a rep's notes.
+> and shows field leadership every practice still stuck on access, so each one gets the access team (whatever the
+> doctor prescribes), without anyone reading a rep's notes.
 
 ## 2. What went wrong in the first pitch (professor, Nov 2026)
 
@@ -122,14 +122,14 @@ The last row is the pitch: we complement the other group's approach instead of c
 | Claim | Result |
 |---|---|
 | Call notes are discoverable company records | **Supported** (Bloomberg Law / Tucker Ellis, 2017). "Reps keep notes short" itself: no source; it rests on the professor's feedback |
-| AE forwarding obligation | Regulation supported (21 CFR 314.80); the 24-hour internal rule is unsourced (keep as A4) |
+| AE forwarding obligation | Regulation supported (21 CFR 314.80); the one-business-day internal target is a company convention, unsourced (keep as A4) |
 | AI screening of notes for AEs exists | Supported (IQVIA Vigilance Detect, Veeva Free Text Agent; vendor claims) |
 | Rep admin time | **Weak.** Deloitte: reps spend under a third of their time with customers. No recent pharma call-reporting figure. Don't put a number on a slide |
 | PA delays / abandonment (oral oncology) | Supported but not breast-specific: 72% of new oral anticancer scripts needed PA (ASCO 2021); median 12 days to receipt; abandonment 10% → 49% as out-of-pocket rises (JCO 2018). The 2026 Part D $2,100 cap may date the cost figures |
 | FRMs and hub data walled off from sales | **Partly.** The firewall varies by manufacturer; the Warner Chilcott 2015 case shows the risk |
 | Goals from the forecast | Supported (IQVIA 2023: top-down allocation; fair goal-setting is the top sales-ops challenge) |
 | MLR: approved materials only | Human MLR review is required (Veeva); no authoritative "GenAI can't write claims" source. Keep R6 as our design rule, not a cited law |
-| Kisqali WAC | **Not found.** Keep DOLLAR_MODEL's $100k assumption (A10); ask the mentor for a compendium WAC |
+| Kisqali WAC | **Found (Dec 2026):** $15,280 list price per 28-day cycle (S094; cross-check S093), so about $388k lifetime value per patient (DOLLAR_MODEL). $100k stays as the conservative case (A10); net revenue after rebates is lower |
 | Field insights aggregated for brand strategy | Supported in principle (Bain, medical affairs); competitive-intelligence limits need compliance input |
 | HCP access restrictions | Supported: oncology among the most restricted (Veeva Pulse 1Q24; ZS: 65% of oncologists limit access). "HCPs prefer fewer, relevant visits" is **not** supported, so say "access is scarce, so every visit must count" instead |
 | GenAI value in pharma | McKinsey: $60–110B/yr (industry-wide; not per rep) |

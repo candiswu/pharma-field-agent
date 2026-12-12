@@ -131,7 +131,7 @@ if brief is None:
 else:
     assert isinstance(brief, PreCallBrief)
     # Safety first and separate: a commercial item never replaces it.
-    common.show_safety(brief.safety, ds, where="records up to the brief date")
+    common.show_safety_or_handled(brief.safety, ds, where="records up to the brief date")
 
     # Mentor, Dec 4: three talking points, and the rep can open the evidence behind them.
     n_points = len(brief.discussion_objectives[:3])

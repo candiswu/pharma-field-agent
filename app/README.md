@@ -50,7 +50,6 @@ Run each in its own terminal, from the repo root:
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Overview, Brand insights (with HCP segments), Field leadership |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Overview, Safety queue |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old platform role) |
-| Field Insights Hub | `review_demo` | `change-me-review` | Same as `admin_demo` (old reviewer role) |
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Field Insights Hub page (demo only) |
 
 A rep account cannot sign in to the Field Insights Hub, even if someone adds one with role `rep`.
@@ -69,7 +68,7 @@ when they became available ("no future leakage").
 
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
-| **Today** | The rep | Who to contact first today (click a doctor's name to open their visit prep): a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting, saved in the demo CRM as the rep's follow-up record. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
+| **Today** | The rep | Who to contact first today (click a doctor's name to open their visit prep): a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off (saved in the demo CRM as the rep's follow-up record) or Not needed (closed on the rep's word, no outcome recorded). Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
 | **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **up to 3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
 | **Log a call** | The rep, after a visit | **Add a call record** (saved in the demo CRM, read live on the Claude API in ~15–20 s); the rep checks the AI's reading and **confirms and submits** it (they validate the call), then sees a separate safety check and private next steps they rate 👍/👎; safety reaches drug safety at once, before the confirmation, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |

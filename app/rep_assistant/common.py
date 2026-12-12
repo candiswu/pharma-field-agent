@@ -413,11 +413,23 @@ def fmt_day(d: datetime | None) -> str:
 SPEAKER = {"physician": "The doctor", "unknown": "Speaker not identified"}
 
 
-def who_said(e: fu.EvidenceView) -> str:
-    """Plain 'who said it' for one quote; a staff member's words stay theirs (preserve speaker)."""
+# The rep's own words in their note ("Told her I'd connect...", "Offered to walk through it"): these
+# are not the coordinator's or the doctor's (preserve the speaker; QA review, Dec 11).
+REP_VOICE = re.compile(
+    r"^(I\b|I'|Told\b|Offered\b|Dropped off\b|Left\b|Gave\b|Pointed\b|Sent\b|Promised\b|"
+    r"Explained\b|Shared\b|Walked\b|Will\b|Let (him|her|them)\b|Said I\b|Reminded\b)"
+)
+
+
+def who_said(e: fu.EvidenceView, voice: bool = False) -> str:
+    """Plain 'who said it' for one quote; a staff member's words stay theirs (preserve speaker).
+
+    voice=True: a quote in the rep's own voice is labelled as the rep's, with who they spoke to."""
     if e.record_kind != "note":
         return "Your follow-up log"
     who = SPEAKER.get(e.speaker, f"The {e.speaker.replace('_', ' ')}")
+    if voice and e.speaker != "unknown" and REP_VOICE.match(e.excerpt.strip()):
+        who = f"You, in your note (talking with {who[:1].lower() + who[1:]})"
     return who + (" (practice-level note)" if e.site_level else "")
 
 
@@ -430,7 +442,7 @@ def show_evidence(ev: list[fu.EvidenceView], key: str, show: int = 1) -> None:
         rec = ds.records_by_id.get(e.record_id)
         quotes.append({
             "text": e.excerpt,
-            "who": who_said(e),
+            "who": who_said(e, voice=True),
             "when": fmt_day(e.record_date),
             "full": getattr(rec, "text", None) or getattr(rec, "description", None),
             "ref": f"record {e.record_id}",
@@ -472,6 +484,55 @@ def show_safety(safety, ds, *, where: str) -> None:
     if safety.missing_details:
         st.markdown("**Missing details:** " + "; ".join(esc(m) for m in safety.missing_details))
     show_evidence(evidence_views(safety.evidence, ds), key=f"safety-{where}", show=2)
+
+
+def safety_with_drug_safety(safety, ds) -> str | None:
+    """How a brief's flag already reached drug safety, or None if it may still be on the rep.
+
+    QA review, Dec 11: Visit prep showed a red "forward within 1 business day" box for reports drug
+    safety already had (Today said "Drug safety has it"). Every cited note must be covered, by a
+    forward in the follow-up log, a report the rep sent, or an intake decision other than a request
+    for details; anything less keeps the red box (conservative)."""
+    notes = [
+        e.record_id
+        for e in safety.evidence
+        if isinstance(ds.records_by_id.get(e.record_id), fu.Note)
+    ]
+    if not notes:
+        return None
+    log = safety_decisions()
+    sent = {n for r in my_reports() for n in r["notes"]}
+    how = []
+    for n in notes:
+        d = log.get(n)
+        if d and d["decision"] == "asked_rep":
+            return None  # drug safety is waiting on the rep
+        if n in sent:
+            how.append("you sent a report")
+        elif fu.already_forwarded([n], ds, app_now()):
+            how.append("it was forwarded")
+        elif d:
+            how.append(
+                f"drug safety took it in on {fmt_day(datetime.fromisoformat(d['decided_at']))}"
+            )
+        else:
+            return None
+    return "; ".join(dict.fromkeys(how))
+
+
+def show_safety_or_handled(safety, ds, *, where: str) -> None:
+    """Visit prep: the separate safety result, folded when drug safety already has the report."""
+    how = safety_with_drug_safety(safety, ds) if safety.result.value != "none_detected" else None
+    if how is None:
+        show_safety(safety, ds, where=where)
+        return
+    st.info(
+        f"**Safety: drug safety has it** ({where}): {how}. Drug safety owns the case, so there is "
+        "nothing to forward unless they ask you for details.",
+        icon=":material/verified_user:",
+    )
+    with st.expander("What the safety check found", key=f"safety-done-{where}"):
+        show_safety(safety, ds, where=where)
 
 
 def safety_unavailable(where: str) -> None:
@@ -522,9 +583,25 @@ def pick_hcp(label: str = "Doctor") -> str | None:
     if not options:
         st.info("No doctors with notes are on your call plan.")
         return None
+    # A keyed widget (QA review, Dec 11): with a changing `index` and no key, Streamlit rebuilt the
+    # selectbox each run and every second pick snapped back. "hcp_id" is the doctor chosen anywhere
+    # (Today's Prep button sets it); the widget follows it, and a pick updates it via on_change.
     current = st.session_state.get("hcp_id")
-    idx = options.index(current) if current in options else 0
-    hcp_id = st.selectbox(label, options, index=idx, format_func=lambda h: hcp_label(h, counts))
+    if current not in options:
+        current = options[0]
+    if st.session_state.get("hcp_pick") != current:
+        st.session_state["hcp_pick"] = current
+
+    def _picked() -> None:
+        st.session_state["hcp_id"] = st.session_state["hcp_pick"]
+
+    hcp_id = st.selectbox(
+        label,
+        options,
+        key="hcp_pick",
+        on_change=_picked,
+        format_func=lambda h: hcp_label(h, counts),
+    )
     st.session_state["hcp_id"] = hcp_id
     return hcp_id
 
