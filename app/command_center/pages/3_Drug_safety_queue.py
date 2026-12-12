@@ -167,6 +167,14 @@ def day(d: datetime) -> str:
     return f"{d:%b} {d.day}, {d:%Y}"
 
 
+def stamp(d) -> str:
+    """'Jun 22, 2026 · 2:00 PM' for tables (raw timestamps read as machine output)."""
+    if d is None or d == "" or (isinstance(d, float) and d != d):
+        return "–"
+    d = datetime.fromisoformat(d) if isinstance(d, str) else d
+    return f"{d:%b} {d.day}, {d:%Y} · {d:%-I:%M %p}"
+
+
 def clock_line(i: dict) -> str:
     """Day 0 (company awareness), the Day 15 regulatory date, and the company's own target (A4)."""
     parts = []
@@ -175,8 +183,7 @@ def clock_line(i: dict) -> str:
         parts.append(f"Day 15 if serious and unexpected: {day(i['day15'])} (21 CFR 314.80)")
     if i.get("due"):
         parts.append(
-            f"company target, 1 business day (convention, A4): {i['due']:%b} {i['due'].day}, "
-            f"{i['due']:%H:%M}"
+            f"company target, 1 business day: {i['due']:%b} {i['due'].day}, {i['due']:%H:%M}"
         )
     return " · ".join(parts)
 
@@ -326,8 +333,8 @@ if taken:
                 {
                     "Doctor or practice": who(i)[0],
                     "Record": i["key"],
-                    "Company aware (Day 0)": i["learned_at"],
-                    "Reached drug safety": i["reached_at"],
+                    "Company aware (Day 0)": stamp(i["learned_at"]),
+                    "Reached drug safety": stamp(i["reached_at"]),
                     "Within one business day": "yes"
                     if i.get("reached_at") and i.get("due") and i["reached_at"] <= i["due"]
                     else "no",
@@ -353,7 +360,7 @@ if not_report:
                     {
                         "Doctor or practice": who(i)[0],
                         "Record": i["key"],
-                        "Decided": i["triage"]["decided_at"].replace("T", " ")[:16],
+                        "Decided": stamp(i["triage"]["decided_at"]),
                         "Why": i["triage"].get("reason") or "",
                     }
                     for i in not_report
@@ -376,7 +383,7 @@ if no_log:
                     {
                         "Record": i["key"],
                         "Result": RESULT.get(i["result"], i["result"]),
-                        "Flagged": i["learned_at"],
+                        "Flagged": stamp(i["learned_at"]),
                         "Missing elements": ", ".join(
                             x.replace("_", " ") for x in i["elements_missing"]
                         ),
@@ -423,16 +430,18 @@ if run_dir:
                         decide(item, "not_a_report", why)
 
 st.caption(
-    "Target: the report reaches drug safety within one business day of the rep hearing it (a company "
-    "convention, A4); a weekend deadline moves to Monday. Day 0 is the day the rep heard it (company "
-    "awareness); Day 15 is the regulatory date for a serious and unexpected case (21 CFR 314.80). "
-    "Seriousness is drug safety's judgement: the 'possible serious outcome' chip only shows words such "
-    "as 'hospitalized' in the note, and those cards are listed first. Product complaints also go to "
-    "the separate quality complaint intake (A34). 'Missing' lists the minimum case details (patient, "
-    "reporter, product, event; a patient is identifiable from any detail, no name needed) the note "
-    "does not document; intake collects them. Quotes are word for word from the note. "
-    "Earlier intake decisions in the pilot are synthetic, made by one stated rule. No commercial "
-    "actions or prescription data appear here."
+    ui.plain(
+        "Target: the report reaches drug safety within one business day of the rep hearing it (a company "
+        "convention, A4); a weekend deadline moves to Monday. Day 0 is the day the rep heard it (company "
+        "awareness); Day 15 is the regulatory date for a serious and unexpected case (21 CFR 314.80). "
+        "Seriousness is drug safety's judgement: the 'possible serious outcome' chip only shows words such "
+        "as 'hospitalized' in the note, and those cards are listed first. Product complaints also go to "
+        "the separate quality complaint intake (A34). 'Missing' lists the minimum case details (patient, "
+        "reporter, product, event; a patient is identifiable from any detail, no name needed) the note "
+        "does not document; intake collects them. Quotes are word for word from the note. "
+        "Earlier intake decisions in the pilot follow one stated rule. No commercial "
+        "actions or prescription data appear here."
+    )
 )
 glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()

@@ -16,9 +16,10 @@ seed: 20261124
 #   basis: BUSINESS_CASE R1 "reps see only their own territory" ([to source]);
 #          PROPOSED-A#T1: one rep <-> one territory and a single district for the pilot panel; real
 #          oncology fields also have shared/overlay territories, which we leave out for clarity.
-district: {district_id: D01, district_name: "Pilot district (fictional)"}
+district: {district_id: D01, district_name: "Metro New York"}
 
-# Territory names reuse Kira's dashboard vocabulary (data/dashboard/territories.csv: North/Central/South).
+# ctx_v3 names territories after the places they cover (Dec 11: "North" was both a payer region and a territory).
+# ctx_v1 names reuse Kira's dashboard vocabulary (data/dashboard/territories.csv: North/Central/South).
 # Kira's file assigns H001-H012 to territories in blocks of four, which splits each rep's HCPs across
 # territories and contradicts the notes (e.g. H003 is R02's HCP but sits in "North" with R01's HCPs).
 # We keep her names and realign by rep; the differences are listed in docs/worklog/data-spine.md.
@@ -33,15 +34,15 @@ territories:
 #   basis: S099 (about 9-10 reps per pharma district manager), S100 (8.5 across B2B sales).
 territories_by_set:
   ctx_v3:
-    - {territory_id: T01, territory_name: North, region: North, rep_id: R01}
-    - {territory_id: T02, territory_name: Central, region: Central, rep_id: R02}
-    - {territory_id: T03, territory_name: South, region: South, rep_id: R03}
-    - {territory_id: T04, territory_name: North Ridge, region: North, rep_id: R04}
-    - {territory_id: T05, territory_name: North Valley, region: North, rep_id: R05}
-    - {territory_id: T06, territory_name: Central Plains, region: Central, rep_id: R06}
-    - {territory_id: T07, territory_name: Central Lakes, region: Central, rep_id: R07}
-    - {territory_id: T08, territory_name: South Coast, region: South, rep_id: R08}
-    - {territory_id: T09, territory_name: South Bay, region: South, rep_id: R09}
+    - {territory_id: T01, territory_name: "Westchester", region: North, rep_id: R01}
+    - {territory_id: T02, territory_name: "Manhattan–Bronx–Queens", region: Central, rep_id: R02}
+    - {territory_id: T03, territory_name: "Brooklyn–Staten Island", region: South, rep_id: R03}
+    - {territory_id: T04, territory_name: "Rockland", region: North, rep_id: R04}
+    - {territory_id: T05, territory_name: "Hudson Valley", region: North, rep_id: R05}
+    - {territory_id: T06, territory_name: "Nassau Central", region: Central, rep_id: R06}
+    - {territory_id: T07, territory_name: "Suffolk North", region: Central, rep_id: R07}
+    - {territory_id: T08, territory_name: "Nassau South Shore", region: South, rep_id: R08}
+    - {territory_id: T09, territory_name: "Suffolk South Shore", region: South, rep_id: R09}
 # Doctors aligned to a territory but NOT on its target list (A40, proposed; ctx_v3 only): on the plan with 0 planned
 # calls, so the rep still sees the account and its open issues, and leadership counts the calls but not as calls on
 # target. Target lists are rebuilt about once or twice a year (S098, S103), so the doctor stays off-target in Q2.

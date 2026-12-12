@@ -1774,10 +1774,25 @@ def load_insights(run_dir: Path | None) -> dict | None:
     if run_dir is None:
         return None
     ins = load_run(run_dir)
+    terr = territory_of()
+    # Territory names are looked up again from today's alignment (Dec 11 rename: "North" -> "Westchester"
+    # etc.). A saved run stores the name as text, so without this a live note (current name) and the saved
+    # notes (old name) would show the same territory twice. Same doctor -> same territory, only the label moves.
+    ins = {
+        **ins,
+        "themes": [
+            {
+                **t,
+                "territory": terr.get(
+                    t.get("hcp_id") or "", terr.get(t.get("site_id") or "", t.get("territory"))
+                ),
+            }
+            for t in ins["themes"]
+        ],
+    }
     live = crm.validated_live_tags()
     if not live:
         return ins
-    terr = territory_of()
     records, notes = [], []
     for row, tags in live:
         note = Note.model_validate({k: row[k] or None for k in (

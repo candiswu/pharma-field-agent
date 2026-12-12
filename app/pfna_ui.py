@@ -77,6 +77,28 @@ def clean(text: object) -> str:
     return _CODES.sub("", "" if text is None else str(text))
 
 
+# Source-register codes ("S066", "(S091, S095)") are for the team's docs too. Stripped only from the apps'
+# own explanatory text (`plain`), never from quoted note text, which must stay word for word.
+_SOURCES = re.compile(r"\bS\d{3}\b(?:\s*,\s*)?")
+
+
+def plain(text: object) -> str:
+    """The apps' own explanations for users: no assumption (A#) or source (S###) codes."""
+    s = _SOURCES.sub("", "" if text is None else str(text))
+    s = re.sub(r",\s*\)", ")", re.sub(r"\(\s*,?\s*", "(", s))
+    s = clean(s)
+    return re.sub(r"\s*\(\s*\)", "", s).replace(" ;", ";").replace("; )", ")")
+
+
+# One footer for both apps (Dec 11): a professional demo notice instead of a "student prototype" banner. The
+# trademark line stays: Kisqali is Novartis's brand and the data is synthetic, so the page must not pass for a
+# Novartis tool.
+FOOTER = (
+    "Demo environment with synthetic data. Kisqali® is a registered trademark of Novartis AG; this demo is "
+    "independent of Novartis."
+)
+
+
 def e(text: object) -> str:
     """HTML-escape any value for the helpers below (codes dropped)."""
     return html.escape(clean(text), quote=False)
@@ -257,4 +279,13 @@ def map_points(points: list[dict], *, tooltip: str, key: str, height: int = 360)
             "style": {"fontSize": "13px", "backgroundColor": INK, "color": "#FFFFFF"},
         },  # fmt: skip
     )
-    st.pydeck_chart(deck, height=height, key=key)
+    # Reset view: pydeck keeps the user's pan/zoom while the chart's key stays the same, so the button
+    # bumps a counter in the key and the map redraws at its first view (all dots in frame).
+    n_key = f"{key}-resets"
+    if st.button(
+        "⟲ Reset map view",
+        key=f"{key}-reset-btn",
+        help="Back to the first view, with every dot in frame",
+    ):
+        st.session_state[n_key] = st.session_state.get(n_key, 0) + 1
+    st.pydeck_chart(deck, height=height, key=f"{key}-{st.session_state.get(n_key, 0)}")

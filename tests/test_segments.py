@@ -204,11 +204,11 @@ def test_pages_tell_one_story_without_duplicates():
     assert not fl.exception and not bi.exception
     fl_labels = [m.label for m in fl.metric]
     assert not any("share" in x.lower() or x.startswith("TRx") for x in fl_labels)
-    risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (estimate)"}
+    risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (est., WAC)"}
     bi_text = " ".join(md.value for md in bi.markdown)
     # The exact figure sits in the line's help on Brand insights (Candis, Dec 11)
     bi_help = " ".join(md.proto.help for md in bi.markdown)
     assert len(risk) == 1 and next(iter(risk)) in bi_help  # same $ on both pages
     assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
     subs = [s.value for s in bi.subheader]
-    assert subs[0].startswith("Brand performance") and subs[-1].startswith("Which doctors")
+    assert subs[0].startswith("Brand performance") and subs[-1].startswith("HCP segmentation")
