@@ -119,14 +119,18 @@ by design (sales never sees safety or reviewer data).
 
 ## After deploying: 5-minute check
 
-- Rep Assistant: log in as `rep1` → Today shows Dr. Martin Kowalski with a **red safety banner**; log in as
-  `rep2` → none of rep1's doctors appear.
-- Field Insights Hub: `admin_demo` sees the Overview and all 8 pages; `brand_demo` sees the Overview, Brand insights
-  and About (neither the Safety queue nor Data lineage is listed for that role). Field leadership shows the
-  territory attainment chart; About shows the list price $15,280 per cycle (S094).
-- Numbers on the pages match `docs/NUMBERS.md` (same code). If they differ, `main` has not redeployed yet.
-- Every page ends with the footer "Student prototype. Fictional HCPs, practices and data. Not affiliated with or endorsed
-  by Novartis."
+(Updated Dec 12 to the four-page Hub.)
+
+- Rep Assistant: log in as `rep1` → the welcome tour, then Today says it covers the **18 doctors** on the call plan
+  (Westchester); log in as `rep2` → none of rep1's doctors appear.
+- Field Insights Hub: `admin_demo` sees **Overview, Brand insights, Field leadership and Safety queue**;
+  `leader_demo` sees the first three, never the Safety queue; `safety_demo` sees the Safety queue (its Overview
+  shows the safety tile only). Field leadership shows the red/green territory goal chart.
+- Numbers on the pages match `docs/NUMBERS.md` (same code): Overview 97% NBRx goal attainment, revenue at risk
+  $1.47M–$2.10M, access issues resolved 8 of 38; Safety queue 17 of 17 reached drug safety on time. If they differ,
+  `main` has not redeployed yet.
+- Every page ends with the footer "Demo environment with synthetic data. Kisqali® is a registered trademark of
+  Novartis AG; this demo is independent of Novartis."
 
 If a page errors, copy the message from **Manage app → logs** and send it to Claude.
 
