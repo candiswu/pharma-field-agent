@@ -48,7 +48,7 @@ none was skipped.
 
 | Step | What it does | Latest run | Result |
 |---|---|---|---|
-| Brand insights | Reads each note for topic, theme, speaker and access issue. Topics are shown only when they meet the privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors, A14). | `runs/insights/20261211-160656-claude-code` | 292 of 292 read; **16 of 27 topics** now meet the minimum (6 before scaling) |
+| Brand insights | Reads each note for topic, theme, speaker and access issue. Topics are shown only when they meet the privacy minimum (≥5 notes, ≥3 reps, ≥3 doctors, A14). | `runs/insights/20261211-160656-claude-code` | 292 of 292 read; **16 of 27 topics** now meet the minimum (6 before scaling); on the Brand insights page, which leaves safety topics out, 18 of 23 |
 | Safety screen | A second, independent check for potential safety information (a smaller model). It feeds the drug-safety queue. | `runs/safety_screen/20261211-160553-field-…` | Both real safety notes in the new set were flagged |
 | Recommendation agent | The product itself: findings, follow-up actions and a separate safety field for each note. | eval batches + `runs/recommendation/batch-20261211-160553-field-v15` | 292 of 292 complete |
 
