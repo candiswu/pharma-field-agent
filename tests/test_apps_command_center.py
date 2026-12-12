@@ -52,10 +52,8 @@ def _text(at) -> str:
 
 def test_territory_comes_from_data_spine_alignment():
     t = cc_data.territory_of(END)
-    assert (
-        t["H003"] == "Manhattan–Bronx–Queens"
-    )  # Kira's old file had H003 in North; realigned by rep
-    assert t["S03"] == "Manhattan–Bronx–Queens"  # site-level notes map through their site
+    assert t["H003"] == "Manhattan"  # Kira's old file had H003 in North; realigned by rep
+    assert t["S03"] == "Manhattan"  # site-level notes map through their site
     assert cc_data.territory_of(datetime(2025, 12, 1)) == {}  # alignment not published yet
 
 
@@ -97,7 +95,8 @@ def test_field_leadership_shows_goal_gap_not_rep_ranking():
         pytest.skip("no insights run saved")
     at = _page("2_Field_leadership.py", role="field_leadership")
     text = _text(at)
-    assert "Goal gap" in " ".join(h.value for h in at.subheader)
+    # One territory scorecard carries the quarter's gap to goal (Dec 11: merged tables)
+    assert any("Gap to goal QTD" in df.value.columns for df in at.dataframe)
     assert "not ranked" in text
     assert "R01" not in text and "R02" not in text  # territories, never rep IDs
 
@@ -463,7 +462,7 @@ def test_every_page_shows_the_same_safety_numbers():
     ov = {m.label: str(m.value) for m in _overview("leadership").metric}
     fl = {m.label: str(m.value) for m in _page("2_Field_leadership.py", role="leadership").metric}
     assert ov["AE reports forwarded on time"] == rate
-    assert fl["Forwarded within one business day"] == rate
+    assert fl["AE reports forwarded on time"] == rate
 
 
 def test_field_execution_prorates_the_current_month():
