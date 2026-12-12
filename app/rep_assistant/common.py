@@ -19,10 +19,7 @@ from pfna import followups as fu
 from pfna.brand import load_brand
 from pfna.context import load_context
 
-FOOTER = (
-    "Student prototype. Fictional HCPs, practices and data. "
-    "Not affiliated with or endorsed by Novartis."
-)
+FOOTER = ui.FOOTER  # one demo notice for both apps (pfna_ui)
 # Demo day (Candis, Dec 11): Monday Jun 29, the same day the Field Insights Hub shows (pilot through
 # Jun 30), so a note logged live reaches leadership and drug safety on one clock. Moved from Apr 13.
 DEMO_DEFAULT_DAY = date(2026, 6, 29)

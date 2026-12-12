@@ -24,10 +24,7 @@ for _p in (ROOT / "src", ROOT / "app"):  # the engine, and the shared UI layer (
 
 import pfna_ui as ui  # noqa: E402
 
-FOOTER = (
-    "Student prototype. Fictional HCPs, practices and data. Not affiliated with or endorsed by "
-    "Novartis."
-)
+FOOTER = ui.FOOTER  # one demo notice for both apps (pfna_ui)
 
 ROLES = {
     "leadership": "Commercial leadership (sales and brand)",
@@ -127,7 +124,7 @@ def sidebar_user() -> None:
 
 def page_setup(title: str, who_and_decision: str, section: str | None = None) -> None:
     """Header for every page: small section label, title, and one line on who it is for."""
-    st.set_page_config(page_title=f"{title} · PFNA Field Insights Hub", layout="wide")
+    st.set_page_config(page_title=f"{title} · Field Insights Hub", layout="wide")
     ui.style()
     sidebar_user()
     ui.header(title, who_and_decision, eyebrow=section)
@@ -135,12 +132,12 @@ def page_setup(title: str, who_and_decision: str, section: str | None = None) ->
 
 def note(text: str) -> None:
     """One short muted line under a section (R3: detail goes into 'How this works')."""
-    st.caption(text)
+    st.caption(ui.plain(text))
 
 
 def how_it_works(lines: list[str]) -> None:
     with st.expander("How this works", icon=":material/info:"):
-        st.markdown("\n".join(f"- {line}" for line in lines))
+        st.markdown("\n".join(f"- {ui.plain(line)}" for line in lines))
 
 
 def kpi(
@@ -163,6 +160,7 @@ def kpi(
     only says what it compares with (Kira, Dec 10: no "better"/"worse" words). `trend` draws a small
     sparkline in the same colour.
     """
+    help = ui.plain(help) if help else help  # tile help is for executives: no internal codes
     if change is None:
         col.metric(label, value, help=help, chart_data=trend, chart_type="area")
         return
@@ -183,7 +181,7 @@ def legend_line(note: str = "") -> None:
     """One line under a row of tiles that explains the colours, once per page."""
     st.markdown(
         f'<p class="pf-meta">{ui.chip("▲▼ green = better", "green")} {ui.chip("▲▼ red = worse", "red")} '
-        f"{ui.chip('gray = activity, no judgement', 'gray')} {ui.e(note)}</p>",
+        f"{ui.chip('gray = activity, no judgement', 'gray')} {ui.e(ui.plain(note))}</p>",
         unsafe_allow_html=True,
     )
 
@@ -191,7 +189,7 @@ def legend_line(note: str = "") -> None:
 def details(title: str, lines: list[str]) -> None:
     """Fine print (sources, assumption IDs, method) folded away, so the page reads at a glance."""
     with st.expander(title, icon=":material/info:"):
-        st.markdown("\n".join(f"- {line}" for line in lines))
+        st.markdown("\n".join(f"- {ui.plain(line)}" for line in lines))
 
 
 # Pharma commercial vocabulary, worded after Kira's course glossary ("Applied Data Science and AI in Pharma
@@ -260,7 +258,7 @@ TERMS = {
 def glossary(keys: list[str]) -> None:
     """The industry terms a page uses, defined once, folded away."""
     with st.expander("Industry terms on this page", icon=":material/menu_book:"):
-        st.markdown("\n".join(f"- **{k}**: {TERMS[k]}" for k in keys))
+        st.markdown("\n".join(f"- **{k}**: {ui.plain(TERMS[k])}" for k in keys))
 
 
 def require(page_key: str) -> str:

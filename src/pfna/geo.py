@@ -7,10 +7,10 @@ import csv
 from pathlib import Path
 
 DEFAULT_GEO = Path(__file__).resolve().parents[2] / "data/pilot/geo/site_locations.csv"
+# Dec 11: the footer states the data is synthetic once; the map caption only says how precise a dot is.
 CAPTION = (
-    "Fictional practices placed at real New York places (US Census place points, a small offset so "
-    "practices don't overlap). No real practice or address. Real territories are built from ZIP "
-    "codes; this demo uses whole towns and boroughs."
+    "Dots are placed at town or borough level (US Census place points, slightly offset so practices "
+    "don't overlap), not at street addresses."
 )
 
 

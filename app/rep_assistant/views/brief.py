@@ -264,7 +264,7 @@ if access.policies and open_access:
     title = f"Payer access · {share} of lives need prior authorization"
     with st.expander(title):
         st.markdown(
-            f"In the **{access.region}** region, about **{share}** of covered lives are in plans "
+            f"In the **{access.region}** payer region, about **{share}** of covered lives are in plans "
             f"that require prior authorization (PA) for {common.product()} today."
             + (f" Common criteria: {', '.join(themes)}." if themes else "")
         )

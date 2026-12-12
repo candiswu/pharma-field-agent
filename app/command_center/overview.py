@@ -51,7 +51,7 @@ page_setup(
     "Overview",
     f"Signed in as {ROLES[role]}. Pilot results at a glance, Jan–Jun 2026; arrows compare with "
     "the end of the previous quarter.",
-    section="PFNA Field Insights Hub",
+    section="Field Insights Hub",
 )
 
 START = datetime(2026, 1, 1)
@@ -122,7 +122,7 @@ def _kpis() -> None:
         if biz and att_now is not None:
             # No earlier value -> no arrow (a missing value is unknown, not 0: "+80 pts" would be invented).
             pts = None if att_prev is None else round(100 * (att_now - att_prev))
-            kpi(k[0], "New patients vs goal (NBRx)", f"{att_now:.0%}", pts,
+            kpi(k[0], "NBRx goal attainment (YTD)", f"{att_now:.0%}", pts,
                 None if pts is None else f"{pts:+d} pts", better="up",
                 since=since, trend=[100 * a for a in att_months],
                 help="New-to-brand patients vs goal, year to date; 100% = on goal. The number incentive pay is "
@@ -135,7 +135,7 @@ def _kpis() -> None:
             # A range, not one number (final review, Dec 11): known open issues only, up to all open or
             # unknown. The arrow follows the upper end (same rule as the Mar 31 value).
             rng = risk_range(now["open_known"], now["open"], rate, value)
-            kpi(k[1], "Revenue at risk (estimate)", rng, risk_now - risk_prev,
+            kpi(k[1], "Revenue at risk (est., WAC)", rng, risk_now - risk_prev,
                 _money(risk_now - risk_prev),
                 better="down", since=since, trend=[h["open"] * per for h in s],
                 help=f"{now['open_known']} known open access issues (handed to the access contact, or the office "
@@ -155,7 +155,7 @@ def _kpis() -> None:
                 if prev["on_time_rate"] is None
                 else round(100 * (now["on_time_rate"] - prev["on_time_rate"]))
             )
-            kpi(k[3 if biz else 0], "Safety reports on time", f"{now['on_time_rate']:.0%}", pts,
+            kpi(k[3 if biz else 0], "AE reports forwarded on time", f"{now['on_time_rate']:.0%}", pts,
                 None if pts is None else f"{pts:+d} pts",
                 better="up", since=since, trend=[100 * (h["on_time_rate"] or 0) for h in s],
                 help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded by the rep within one "
@@ -166,9 +166,9 @@ def _kpis() -> None:
         "How these numbers are calculated",
         [
             "Pilot period Jan–Jun 2026, as of Jun 30; arrows compare with Mar 31 (end of Q1). Small "
-            "charts show each month end. All data is fictional.",
+            "charts show each month end.",
             "**New patients vs goal** = new-to-brand patients (NBRx) as a share of goal, year to date, "
-            "published months only (about two weeks' lag). Goals are fictional forecast splits by territory.",
+            "published months only (about two weeks' lag). Goals = the brand forecast split by territory.",
             f"**Revenue at risk** = access issues × {rate:.0%} × ${value:,.0f}, shown as a range: known open "
             "issues (handed to the access contact, or the office says still open) up to all open or unknown "
             f"(nothing logged since, or an unclear office update). {rate:.0%} of new oral cancer prescriptions "
