@@ -1,26 +1,11 @@
 # Mentor meeting, Fri Dec 4, 2026: notes and what we do with them
 
-Kira's notes from the meeting (verbatim, lightly formatted), then our reading of each point and the action. Source
+A summary of the meeting, from Kira's notes: each point the mentor made, our reading of it, and the action. Source
 row: **S060**. All data fictional.
 
 **Headline:** the mentor approved the synthetic data ("good to go once we implement the feedback") and said we do
 **not** need a second check with him. Remaining open questions are closed by the team using research and best
 judgement (SPEC v1.16), not sent back to him.
-
-## Raw notes (Kira)
-
-> ai generated sample — and recommended · 1% safety issue · 35 min presentation · reps have one business day to
-> report safety issue · once passed over no longer to have reps passed over (1 day) · open evidence for why evidence
-> is there · click the doctor that you know whats happening and then talk through it · 3 talking points to implement
-> · log a call → instead of writing add a record button · the admin app → business stakeholder wants to stay: data
-> quality, data lineage are not for business people, they assume the platform owner takes care; user friendly as
-> possible: number of recordings, number of safety, dollar corresponding amount · what specific needs to be
-> implemented · make sure safety issues are 24 hours · $ is one thing, actionable items sections · how to calculate
-> revenue risk and value created dollar amount · lifetime value: each and every brand has how much revenue comes
-> from one patient on average; losing or winning a patient, action taken here, how does this result in the dollar
-> amount · field data review: add note human in the loop; how feasible is it for someone to read everything: create
-> subset, 100% confident it is or safety issue for human in the loop · rep app side: log a call, still rep needs to
-> click something to push to next step: they are the ones to validate the call · note itself
 
 ## What each point means and what we do
 

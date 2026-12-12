@@ -88,6 +88,19 @@ def test_missing_cli_gives_clear_error(monkeypatch):
         ClaudeCodeClient()
 
 
+def test_errors_say_what_to_use_after_the_subscription_ended(fake_claude, monkeypatch):
+    """No one on the team has Claude after Dec 13, 2026: a failing call must point to the API or
+    the free backends and the runbook, not leave a bare `claude -p` message (Candis, Dec 12)."""
+    path, _ = fake_claude
+    monkeypatch.setenv("FAKE_FAIL", "1")
+    with pytest.raises(ClaudeCodeError, match=r"--backend api.*docs/RUNBOOK\.md"):
+        ClaudeCodeClient(claude_bin=str(path)).complete("system", "user")
+    monkeypatch.setenv("PATH", "/nonexistent")
+    monkeypatch.delenv("PFNA_CLAUDE_BIN", raising=False)
+    with pytest.raises(ClaudeCodeError, match="ended for this project"):
+        ClaudeCodeClient()
+
+
 def test_stop_reason_is_passed_through(fake_claude, monkeypatch):
     """Truncation detection (runner) needs the CLI's stop_reason (Kira, Nov 17, B4)."""
     path, _ = fake_claude
