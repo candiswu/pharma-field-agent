@@ -220,6 +220,23 @@ STATUS_LABELS = {
 }
 OPEN_STATUSES = {"no_followup_logged", "handed_off", "still_open_per_office",
                  "office_update_topic_unclear"}  # fmt: skip
+# Known open (final review, Dec 11; mentor + data scientist): raised and handed to the access contact, or the office
+# says it is still open. The other open statuses are unknown (nothing logged, or an office update whose topic is
+# unclear), so revenue at risk is shown as a range: known open only, up to all open or unknown. Missing history
+# stays unknown: neither end is a forecast.
+KNOWN_OPEN_STATUSES = {"handed_off", "still_open_per_office"}
+
+
+def money_m(x: float) -> str:
+    """$1,466,640 -> '$1.47M' (headline tiles)."""
+    return f"${x / 1e6:.2f}M"
+
+
+def risk_range(n_known: int, n_all: int, abandon_rate: float, value_per_patient: float) -> str:
+    """Revenue at risk as one string used on every page: '$1.47M–$2.10M' (or one value if equal)."""
+    lo = revenue_at_risk(n_known, abandon_rate, value_per_patient)
+    hi = revenue_at_risk(n_all, abandon_rate, value_per_patient)
+    return money_m(hi) if lo == hi else f"{money_m(lo)}–{money_m(hi)}"
 
 
 def access_issues(
@@ -611,7 +628,10 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
     total_volume = sum(x["class_trx"] for x in docs.values()) or 1.0
     open_issues: dict[str, int] = {}
+    known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
+        if i.status in KNOWN_OPEN_STATUSES and i.hcp_id in docs:
+            known_total += 1
         if i.status in OPEN_STATUSES and i.hcp_id in docs:
             s = docs[i.hcp_id]["segment"]
             open_issues[s] = open_issues.get(s, 0) + 1
@@ -666,6 +686,7 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "open_issues_total": sum(
             open_issues.values()
         ),  # all segments together (= the headline count)
+        "open_known_total": known_total,
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
         "grid": grid,
@@ -1757,13 +1778,16 @@ def month_ends(start: datetime, end: datetime) -> list[datetime]:
 def headline_at(insights: dict | None, when: datetime) -> dict:
     """Open and resolved access issues and safety forwarding as known at `when`, by the same rules as
     the Overview's headline numbers, so a past value and today's value are always comparable."""
-    n_open = n_res = 0
+    n_open = n_res = n_known = n_raised = 0
     if insights:
         issues = access_issues(insights, as_of=when, territories=territory_of(when))
         n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
+        n_known = sum(1 for i in issues if i.status in KNOWN_OPEN_STATUSES)
         n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+        n_raised = len(issues)
     sf = safety_summary(when)  # the same safety numbers as every other Hub page (rep forwards)
     judged, on_time = sf["judged"], sf["on_time"]
-    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(sf["items"]),
+    return {"as_of": when, "open": n_open, "open_known": n_known, "resolved": n_res, "raised": n_raised,
+            "safety_items": len(sf["items"]),
             "safety_judged": judged, "safety_on_time": on_time,
             "on_time_rate": on_time / judged if judged else None}  # fmt: skip
