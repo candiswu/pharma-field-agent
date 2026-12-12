@@ -1,0 +1,71 @@
+{
+  "run_id": "H049-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "decision_at": "2026-01-26T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep discussed the adjuvant indication's high-risk stage II and III patient population with Dr. Doyle using the approved visual aid; no request, question or logistics issue is recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H049-N01",
+            "excerpt": "Went through the high-risk stage II and III patients covered by the adjuvant indication, using the approved visual aid."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records a promotional discussion only, with no request, question, access issue or follow-up commitment to act on.",
+        "evidence": [
+          {
+            "record_id": "H049-N01",
+            "excerpt": "using the approved visual aid"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep discussed the adjuvant indication's high-risk stage II and III patient population with Dr. Doyle using the approved visual aid; no request, question or logistics issue is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H049-N01\",\"excerpt\":\"Went through the high-risk stage II and III patients covered by the adjuvant indication, using the approved visual aid.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The current note records a promotional discussion only, with no request, question, access issue or follow-up commitment to act on.\",\"evidence\":[{\"record_id\":\"H049-N01\",\"excerpt\":\"using the approved visual aid\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H049-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4752,
+    "output_tokens": 333,
+    "reported_cost_usd": 0.013403700000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 3.659,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 3.654
+}

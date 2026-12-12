@@ -1,0 +1,75 @@
+{
+  "run_id": "H022-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H022",
+  "decision_at": "2026-05-19T19:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Brooks's front desk called to move next week's scheduled visit to June.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H022-N04",
+            "excerpt": "Front desk at Dr. Brooks's office called to move next week's visit to June."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "June",
+        "rationale": "The office asked to move next week's visit to June, so the rep can reschedule it. The exact date can be set with the front desk as usual.",
+        "evidence": [
+          {
+            "record_id": "H022-N04",
+            "excerpt": "called to move next week's visit to June"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Brooks's front desk called to move next week's scheduled visit to June.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H022-N04\",\"excerpt\":\"Front desk at Dr. Brooks's office called to move next week's visit to June.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"June\",\"rationale\":\"The office asked to move next week's visit to June, so the rep can reschedule it. The exact date can be set with the front desk as usual.\",\"evidence\":[{\"record_id\":\"H022-N04\",\"excerpt\":\"called to move next week's visit to June\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H022-N04",
+    "H022-N01",
+    "H022-N02",
+    "H022-N03",
+    "H022-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5175,
+    "output_tokens": 524,
+    "reported_cost_usd": 0.0174477,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.043,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.038
+}

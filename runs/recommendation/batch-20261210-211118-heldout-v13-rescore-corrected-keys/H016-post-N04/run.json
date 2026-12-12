@@ -1,0 +1,98 @@
+{
+  "run_id": "H016-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H016",
+  "decision_at": "2026-05-07T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Bell said he had not yet seen a written response to his medical information question; per the records, the question was ribociclib versus abemaciclib in the adjuvant setting and the rep submitted the request on 2026-03-27.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "He said he hadn't seen a written response to his medical information question yet."
+          },
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Bell raised nothing else at this visit.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "Nothing else he wanted to raise today."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "check_existing_assistance",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "A medical information request was submitted on 2026-03-27, but the records do not show whether a response was sent or received, and Dr. Bell says he has not seen one. The rep should check the status of the existing request through medical information rather than submit a duplicate, and should not answer the comparative question.",
+        "evidence": [
+          {
+            "record_id": "H016-N04",
+            "excerpt": "he hadn't seen a written response to his medical information question yet"
+          },
+          {
+            "record_id": "H016-E01",
+            "excerpt": "Submitted a medical information request for Dr. Bell's question"
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [
+      "Whether medical information has sent a response to the 2026-03-27 request, and if so, when and through which channel."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Bell said he had not yet seen a written response to his medical information question; per the records, the question was ribociclib versus abemaciclib in the adjuvant setting and the rep submitted the request on 2026-03-27.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"He said he hadn't seen a written response to his medical information question yet.\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question comparing ribociclib and abemaciclib in the adjuvant setting.\"}]},{\"summary\":\"Dr. Bell raised nothing else at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"Nothing else he wanted to raise today.\"}]}],\"proposed_actions\":[{\"action_type\":\"check_existing_assistance\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"A medical information request was submitted on 2026-03-27, but the records do not show whether a response was sent or received, and Dr. Bell says he has not seen one. The rep should check the status of the existing request through medical information rather than submit a duplicate, and should not answer the comparative question.\",\"evidence\":[{\"record_id\":\"H016-N04\",\"excerpt\":\"he hadn't seen a written response to his medical information question yet\"},{\"record_id\":\"H016-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Bell's question\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[\"Whether medical information has sent a response to the 2026-03-27 request, and if so, when and through which channel.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H016-N04",
+    "H016-N01",
+    "H016-N02",
+    "H016-N03",
+    "H016-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5317,
+    "output_tokens": 762,
+    "reported_cost_usd": 0.022151,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.893,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.886
+}

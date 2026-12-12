@@ -59,6 +59,10 @@ OUT = ROOT / "docs/NUMBERS.md"
 # (tag eval-freeze-20261210). After it, 4 answer keys were corrected (eval/answers/CHANGELOG.md,
 # 2026-12-10), so later held-out scores were measured on keys changed after seeing outputs.
 FIRST_HELDOUT = ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13"
+# The same official run rescored on the corrected keys (final review, Dec 11): compare v13 and v15 on ONE key set.
+FIRST_HELDOUT_RESCORED = (
+    ROOT / "runs/recommendation/batch-20261210-211118-heldout-v13-rescore-corrected-keys"
+)
 
 
 def _rx_tiles() -> list[tuple[str, str]]:
@@ -139,20 +143,22 @@ def build() -> str:
     lv = ltv["inputs"]
     cost = _cost(ROOT / gate["built_from"]["heldout_batch"] / "SCORE.md")
     first = _passed(FIRST_HELDOUT / "SCORE.md")
+    first_rescored = _passed(FIRST_HELDOUT_RESCORED / "SCORE.md")
 
     seg = segment_summary(END, ins, Threshold())
     rows = [
         ("Data", "Doctors (approved_v5)", f"{len(hcp_names())}", "data/pilot/approved_v5/hcps.csv"),
         ("Data", "Call notes (pilot period)", f"{len(meta)}", "data/pilot/approved_v5/notes.csv"),
         ("Data", "Data-check results", f"{sum(rep.checks.values()):,} checks, {len(rep.errors)} errors, {len(rep.warnings)} warnings (explained)", "scripts/validate_data.py"),
-        ("Quality", "Dev cases passing every check", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
+        ("Quality", "Dev cases passing all automatic checks", f"{round(m['dev_pass_rate'] * c['dev_cases'])}/{c['dev_cases']} ({_pct(m['dev_pass_rate'])})", gate["built_from"]["dev_batch"]),
         ("Quality", "Held-out cases passing: **official score** (first run, answers frozen beforehand)", f"{first[0]}/{first[1]} ({_pct(first[0] / first[1])})", str(FIRST_HELDOUT.relative_to(ROOT))),
         ("Quality", "Held-out, current prompt v15 (scored on 4 answer keys corrected after the first run: don't quote as the headline)", f"{round(m['heldout_pass_rate'] * c['heldout_cases'])}/{c['heldout_cases']} ({_pct(m['heldout_pass_rate'])})", gate["built_from"]["heldout_batch"]),
+        ("Quality", "Held-out, official v13 run rescored on the same corrected keys (v13 vs v15: no measurable difference in pass rate)", f"{first_rescored[0]}/{first_rescored[1]} ({_pct(first_rescored[0] / first_rescored[1])})", str(FIRST_HELDOUT_RESCORED.relative_to(ROOT))),
         ("Quality", "Safety recall, held-out (main agent OR second check)", f"{_pct(m['safety_recall_heldout'])} ({_caught(c, m, 'heldout')} of {c['heldout_expected_flags']})", gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety precision, held-out (system)", _pct(m["safety_precision_heldout"]), gate["built_from"]["heldout_screen"]),
         ("Quality", "Safety recall, dev (system)", f"{_pct(m['safety_recall_dev'])} ({_caught(c, m, 'dev')} of {c['dev_expected_flags']})", gate["built_from"]["dev_screen"]),
         *[("Quality", f"Keyword rules vs AI, {b['split']}: {b['check'].lower()}" + (" (held-out keyword safety rules are post hoc, A24: favours the rules; both on the corrected answer keys)" if b["split"] == "heldout" else ""), b["cases"], f"runs/baseline/{b['baseline batch']}")
-          for b in baseline_comparison() if b["check"] in ("Passed every check", "Open items with right status (pre-call)")],
+          for b in baseline_comparison() if b["check"] in ("Passed all automatic checks", "Open items with right status (pre-call)")],
         ("Cost", "Cost per brief, API-equivalent (held-out run)", f"${cost['per_case']:.3f}; median {cost['median_s']:.1f} s", gate["built_from"]["heldout_batch"]),
         ("Safety", "Safety items in the queue (pilot period)", f"{len(items)}", "Overview, cc_data.safety_worklist"),
         ("Safety", "Forwarded by the rep within one business day", f"{on_time} of {len(judged)}", "Overview (target: one business day, A4)"),

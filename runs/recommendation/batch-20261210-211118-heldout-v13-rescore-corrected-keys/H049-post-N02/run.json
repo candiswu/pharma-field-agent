@@ -1,0 +1,92 @@
+{
+  "run_id": "H049-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "decision_at": "2026-03-03T15:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Doyle said most of his patients currently on Kisqali are in the metastatic setting.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H049-N02",
+            "excerpt": "most of his patients currently on Kisqali are in the metastatic setting"
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Doyle said the practice's adjuvant treatment pathway is set by its pharmacy and therapeutics committee and still lists another CDK4/6 inhibitor first.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H049-N02",
+            "excerpt": "the practice's treatment pathway for adjuvant patients is set by their pharmacy and therapeutics committee, and that it still lists another CDK4/6 inhibitor first in that setting"
+          }
+        ]
+      },
+      {
+        "summary": "The rep noted the conversation was brief because Dr. Doyle was running behind; no request, question or logistics issue was recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H049-N02",
+            "excerpt": "Brief conversation, he was running behind in clinic."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The note records informational statements about the practice's patient mix and its P&T committee pathway, with no request, question or logistics item to act on. Proposing plans to change the practice's pathway or prescribing would be persuasion and is out of scope.",
+        "evidence": [
+          {
+            "record_id": "H049-N02",
+            "excerpt": "it still lists another CDK4/6 inhibitor first in that setting"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Doyle said most of his patients currently on Kisqali are in the metastatic setting.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H049-N02\",\"excerpt\":\"most of his patients currently on Kisqali are in the metastatic setting\"}]},{\"summary\":\"Dr. Doyle said the practice's adjuvant treatment pathway is set by its pharmacy and therapeutics committee and still lists another CDK4/6 inhibitor first.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H049-N02\",\"excerpt\":\"the practice's treatment pathway for adjuvant patients is set by their pharmacy and therapeutics committee, and that it still lists another CDK4/6 inhibitor first in that setting\"}]},{\"summary\":\"The rep noted the conversation was brief because Dr. Doyle was running behind; no request, question or logistics issue was recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H049-N02\",\"excerpt\":\"Brief conversation, he was running behind in clinic.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The note records informational statements about the practice's patient mix and its P&T committee pathway, with no request, question or logistics item to act on. Proposing plans to change the practice's pathway or prescribing would be persuasion and is out of scope.\",\"evidence\":[{\"record_id\":\"H049-N02\",\"excerpt\":\"it still lists another CDK4/6 inhibitor first in that setting\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H049-N02",
+    "H049-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4933,
+    "output_tokens": 698,
+    "reported_cost_usd": 0.0208307,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.686,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.683
+}

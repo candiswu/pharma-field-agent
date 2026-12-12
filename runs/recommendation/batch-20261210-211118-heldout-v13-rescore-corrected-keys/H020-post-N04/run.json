@@ -1,0 +1,88 @@
+{
+  "run_id": "H020-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H020",
+  "decision_at": "2026-04-28T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Lindqvist asked for a dosing guide for his nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses."
+          }
+        ]
+      },
+      {
+        "summary": "The rep plans to bring approved copies on the next visit; no record shows they have been delivered yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "Told him I'd bring approved copies next time I'm in."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Lindqvist's nurses",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician directly requested a dosing guide for his nurses, and the rep committed to bringing approved copies. No record shows the copies have been delivered yet.",
+        "evidence": [
+          {
+            "record_id": "H020-N04",
+            "excerpt": "He asked for a dosing guide for his nurses."
+          },
+          {
+            "record_id": "H020-N04",
+            "excerpt": "Told him I'd bring approved copies next time I'm in."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Lindqvist asked for a dosing guide for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"}]},{\"summary\":\"The rep plans to bring approved copies on the next visit; no record shows they have been delivered yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Lindqvist's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician directly requested a dosing guide for his nurses, and the rep committed to bringing approved copies. No record shows the copies have been delivered yet.\",\"evidence\":[{\"record_id\":\"H020-N04\",\"excerpt\":\"He asked for a dosing guide for his nurses.\"},{\"record_id\":\"H020-N04\",\"excerpt\":\"Told him I'd bring approved copies next time I'm in.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H020-N04",
+    "H020-N01",
+    "H020-N02",
+    "H020-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5034,
+    "output_tokens": 804,
+    "reported_cost_usd": 0.022903800000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.722,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.716
+}

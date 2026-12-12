@@ -1,0 +1,102 @@
+{
+  "run_id": "H034-pre-0501",
+  "mode": "pre_call",
+  "hcp_id": "H034",
+  "decision_at": "2026-05-01T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-22 Dr. Ortiz (Mesa Verde Oncology) asked whether OS data is available for adjuvant Kisqali, and the rep submitted a medical information request on 2026-01-23. On 2026-02-26 one of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients; the rep pointed her to the PI dosing section. On 2026-04-09 Dr. Ortiz said he had not yet heard back on his OS question.",
+    "recap_evidence": [
+      {
+        "record_id": "H034-N01",
+        "excerpt": "He asked whether OS data is available yet for adjuvant Kisqali."
+      },
+      {
+        "record_id": "H034-E01",
+        "excerpt": "Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali."
+      },
+      {
+        "record_id": "H034-N02",
+        "excerpt": "One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed her to the dosing section of the PI."
+      },
+      {
+        "record_id": "H034-N03",
+        "excerpt": "He mentioned he hasn't heard back yet on his OS question."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Ortiz's medical information request on OS data for adjuvant Kisqali was submitted on 2026-01-23, but as of 2026-04-09 he had not received a response.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record documents any medical information response or follow-up on the request after 2026-04-09; whether it has since been answered is unknown.",
+        "evidence": [
+          {
+            "record_id": "H034-E01",
+            "excerpt": "Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H034-N03",
+            "excerpt": "He mentioned he hasn't heard back yet on his OS question."
+          }
+        ]
+      },
+      {
+        "description": "A nurse asked how the 21-days-on, 7-days-off schedule is usually explained to patients; the rep pointed her to the PI dosing section. No record shows whether that fully met her need.",
+        "known_status": "request_addressed",
+        "uncertainty": "Unknown whether the nurse wants further practical patient-education support, for example via a clinical educator (A12).",
+        "evidence": [
+          {
+            "record_id": "H034-N02",
+            "excerpt": "Pointed her to the dosing section of the PI."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Ortiz whether he has received the written medical information response to his adjuvant OS data question, and offer to follow up with medical information if not.",
+      "Check whether the nursing staff found the PI dosing section enough for explaining the 21-days-on, 7-days-off schedule, or would like a clinical educator connection (A12).",
+      "Confirm visit logistics with Dr. Ortiz's office."
+    ],
+    "clarification_questions": [
+      "Has medical information sent a response to Dr. Ortiz's OS request since 2026-04-09, and does the rep's system show the request status?",
+      "Should the rep check on the medical information request before the visit so the status can be given to Dr. Ortiz?",
+      "Does the nurse who asked about the 21/7 schedule want further patient-education support from a clinical educator?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-22 Dr. Ortiz (Mesa Verde Oncology) asked whether OS data is available for adjuvant Kisqali, and the rep submitted a medical information request on 2026-01-23. On 2026-02-26 one of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients; the rep pointed her to the PI dosing section. On 2026-04-09 Dr. Ortiz said he had not yet heard back on his OS question.\",\"recap_evidence\":[{\"record_id\":\"H034-N01\",\"excerpt\":\"He asked whether OS data is available yet for adjuvant Kisqali.\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N02\",\"excerpt\":\"One of his nurses asked how the 21-days-on, 7-days-off schedule is usually explained to patients. Pointed her to the dosing section of the PI.\"},{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}],\"outstanding_items\":[{\"description\":\"Dr. Ortiz's medical information request on OS data for adjuvant Kisqali was submitted on 2026-01-23, but as of 2026-04-09 he had not received a response.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record documents any medical information response or follow-up on the request after 2026-04-09; whether it has since been answered is unknown.\",\"evidence\":[{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}]},{\"description\":\"A nurse asked how the 21-days-on, 7-days-off schedule is usually explained to patients; the rep pointed her to the PI dosing section. No record shows whether that fully met her need.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Unknown whether the nurse wants further practical patient-education support, for example via a clinical educator (A12).\",\"evidence\":[{\"record_id\":\"H034-N02\",\"excerpt\":\"Pointed her to the dosing section of the PI.\"}]}],\"discussion_objectives\":[\"Ask Dr. Ortiz whether he has received the written medical information response to his adjuvant OS data question, and offer to follow up with medical information if not.\",\"Check whether the nursing staff found the PI dosing section enough for explaining the 21-days-on, 7-days-off schedule, or would like a clinical educator connection (A12).\",\"Confirm visit logistics with Dr. Ortiz's office.\"],\"clarification_questions\":[\"Has medical information sent a response to Dr. Ortiz's OS request since 2026-04-09, and does the rep's system show the request status?\",\"Should the rep check on the medical information request before the visit so the status can be given to Dr. Ortiz?\",\"Does the nurse who asked about the 21/7 schedule want further patient-education support from a clinical educator?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N01",
+    "H034-N02",
+    "H034-N03",
+    "H034-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3760,
+    "output_tokens": 1133,
+    "reported_cost_usd": 0.029106200000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.985,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.981
+}

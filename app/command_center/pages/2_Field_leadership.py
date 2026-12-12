@@ -316,8 +316,7 @@ TERR_LABELS = {
     "access_issues": "Access issues",
     "open_or_unknown": "Open / unknown",
     "revenue_at_risk_estimate": "Revenue at risk (est.)",
-    "trx_3_months": "TRx, last 3 months",
-}
+}  # no TRx column beside access issues: volume never steers access help (A2, final review Dec 11)
 cols = [c for c in TERR_LABELS if c in by_t.columns]
 by_t["revenue_at_risk_estimate"] = by_t["revenue_at_risk_estimate"].map(lambda v: f"${v:,.0f}")
 table = by_t.sort_values("territory_id" if "territory_id" in by_t.columns else "territory")[
@@ -342,8 +341,12 @@ st.dataframe(
     hide_index=True,
     width="stretch",
     column_config={c: st.column_config.NumberColumn(format="%.0f")
-                   for c in ("Goal", "Actual", "Access issues", "Open / unknown", "TRx, last 3 months")},
+                   for c in ("Goal", "Actual", "Access issues", "Open / unknown")},
 )  # fmt: skip
+if not with_data.empty:
+    st.caption(f"Goal, Actual and Gap: {cycle} to date ({names}), published months only. Goals are illustrative "
+               "(a fictional forecast split by market potential); each territory here is a sample of its accounts "
+               "(7–26 doctors), not a full alignment.")  # fmt: skip
 with st.expander("Goal vs actual by month"):
     if not gg.empty:
         st.dataframe(
@@ -371,7 +374,9 @@ df["Status"] = df["status_label"]
 df["Status from"] = df["status_source"]
 df["Also raised in"] = df["also_raised_in"].map(lambda ids: ", ".join(ids))
 df["Territory"] = df["territory"]
-df["Raised"] = df["raised_at"].dt.date
+df["Raised"] = df["raised_at"].map(
+    lambda t: f"{t:%b} {t.day}, {t:%Y}"
+)  # "Jan 9, 2026", like every page
 # Access support never follows prescribing volume (Kira, Dec 11, after the compliance review): offering
 # reimbursement help by how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075).
 # Oldest issue first; no Rx columns in this worklist.

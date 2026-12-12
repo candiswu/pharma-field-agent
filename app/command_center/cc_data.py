@@ -172,7 +172,11 @@ def lifetime_value(cfg: dict) -> dict:
 
 
 def dollar_defaults(path: Path = DOLLAR_CONFIG) -> dict:
-    cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    # No silent fallback (data scientist, Dec 11): a missing config used to give $100k / 18% without a word, a 3.9x
+    # swing in every dollar figure. Fail loudly instead; pages already catch errors and say numbers are unavailable.
+    if not path.exists():
+        raise FileNotFoundError(f"dollar config missing: {path}")
+    cfg = json.loads(path.read_text(encoding="utf-8"))
     ltv = lifetime_value(cfg)
     conservative = cfg.get("value_conservative_usd", cfg.get("value_per_patient_usd", 100000))
     return {
@@ -256,8 +260,9 @@ def access_issues(
     No double counting (Kira, Dec 4; Candis to confirm): a later note at the same HCP/site with the
     same topic, raised while an earlier issue there is not yet resolved, is an update to that issue
     (listed in ``also_raised_in``), not a new one. Different topics stay separate, because we never
-    infer that two notes are about the same patient (H005). This keeps the dollar figures a lower
-    bound and stops them from moving when the AI tags a follow-up as a new request.
+    infer that two notes are about the same patient (H005). This stops the dollar figures from moving when the
+    AI tags a follow-up as a new request. Unknown issues (nothing logged, topic unclear) count as open, so revenue
+    at risk is shown as a range from known open only up to open or unknown (final review, Dec 11).
     """
     meta = notes_meta(data_dir)
     evs = [e for e in events(data_dir) if not is_safety_forward(e)]
@@ -347,7 +352,7 @@ def access_issues(
     # Cautious rule (Kira, Dec 11, after the reviewer's finding): an office "resolved" note carries no topic. If
     # one such note would close open issues with DIFFERENT topics at the same HCP/site, we cannot tell which one the
     # office meant, so none counts as resolved: each becomes "office update, topic unclear" and stays open. Same
-    # topic, or only one open issue there: resolved as before. Never inferred, and value protected stays a lower bound.
+    # topic, or only one open issue there: resolved as before. Never inferred, so the resolved count stays conservative.
     closes: dict[
         str, list[tuple[AccessIssue, int]]
     ] = {}  # status source -> issues it would resolve
@@ -1384,7 +1389,7 @@ def rule_baseline(root: Path = BASELINE_RUNS) -> list[dict]:
 
 
 CHECK_LABELS = {
-    "pass": "Passed every check",
+    "pass": "Passed all automatic checks",
     "safety": "Safety result correct",
     "required_actions": "Required actions present (after call)",
     "actions_allowed": "Only acceptable actions (after call)",

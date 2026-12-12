@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"recap\":\"On 2026-01-30 Dr. Jensen at Clearwater Oncology asked about the primary endpoint of NATALEE, and the rep pointed him to the clinical studies section of the PI. On 2026-03-06 he asked for printed copies of the prescribing information to keep in the clinic; the rep said they would bring some by. No record documents delivery.\",\"recap_evidence\":[{\"record_id\":\"H038-N01\",\"excerpt\":\"He asked what the primary endpoint of NATALEE was. Pointed him to the clinical studies section of the PI, where the endpoint and results are laid out.\"},{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by.\"}],\"outstanding_items\":[{\"description\":\"Dr. Jensen requested printed copies of the prescribing information for the clinic; rep said they would bring some by; not documented as done.\",\"known_status\":null,\"uncertainty\":\"No follow-up record documents that the printed PI copies were delivered; quantity requested is not recorded.\",\"evidence\":[{\"record_id\":\"H038-N02\",\"excerpt\":\"He asked for printed copies of the prescribing information to keep in the clinic. Told him I'd bring some by.\"}]}],\"discussion_objectives\":[\"Confirm whether Dr. Jensen still needs printed copies of the prescribing information for the clinic and deliver them if not already provided.\",\"Ask whether Dr. Jensen has any remaining questions after reviewing the NATALEE clinical studies section of the PI, and offer to route in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Were the printed PI copies Dr. Jensen requested on 2026-03-06 already delivered, and if so, when?\",\"How many printed PI copies does the clinic want, and to whom at Clearwater Oncology should they be given?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 3525,
+      "output_tokens": 703,
+      "reported_cost_usd": 0.0205399,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 7.429852708010003
+  }
+]
