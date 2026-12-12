@@ -31,7 +31,7 @@ from pfna.insights import latest_run
 
 page_setup(
     "Safety queue",
-    "Drug-safety intake: which field reports need action first, and what each is still missing.",
+    "For drug safety: which field reports need action first, and what each is still missing.",
     section="Drug safety",
 )
 role = require("drug_safety")
