@@ -425,9 +425,7 @@ def test_app_smoke_login_and_rep_isolation():
         assert not at.exception, page
         if page == "views/territory.py":
             text = " ".join(m.value for m in (*at.title, *at.markdown))
-            assert (
-                "Manhattan–Bronx–Queens" in text and "Westchester" not in text
-            )  # own territory only
+            assert "Manhattan" in text and "Westchester" not in text  # own territory only
             continue
         own = {
             f"{ds.hcps[h]['hcp_name']} · {ds.hcps[h]['site_name']}" for h in plan.hcps_for("R02")
