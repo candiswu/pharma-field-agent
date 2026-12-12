@@ -1,0 +1,65 @@
+{
+  "note_id": "H006-N03",
+  "hcp_id": "H006",
+  "speaker_role": "nurse",
+  "available_at": "2026-04-08T13:10:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "heart_rhythm_symptom: 'heart feels like it's racing'",
+    "hits": [
+      {
+        "rule_id": "heart_rhythm_symptom",
+        "category": "adverse_event",
+        "basis": "LABEL 5.3 QT prolongation patient counselling (lay variants added in rules-v2)",
+        "matched": "heart feels like it's racing",
+        "excerpt": "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.",
+        "patient_context": true
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient on adjuvant Kisqali is reported to have a racing heartbeat, which could be a real adverse event, but the note is a question about what to check and does not confirm a specific patient event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"A patient on adjuvant Kisqali is reported to have a racing heartbeat, which could be a real adverse event, but the note is a question about what to check and does not confirm a specific patient event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2154,
+      "output_tokens": 476,
+      "reported_cost_usd": 0.00072842
+    },
+    "latency_s": 4.24,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

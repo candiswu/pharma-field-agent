@@ -1,0 +1,83 @@
+{
+  "note_id": "H028-N02",
+  "hcp_id": "H028",
+  "speaker_role": "physician",
+  "available_at": "2026-02-26T15:30:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced.",
+      "Told him I'm required to pass that on to our drug safety team and that they may contact him for details."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "qt_prolonged: 'QT prolongation'; dose_change: 'dose was reduced'; drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL 5.3 QT interval prolongation",
+        "matched": "QT prolongation",
+        "excerpt": "During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "dose was reduced",
+        "excerpt": "During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Told him I'm required to pass that on to our drug safety team and that they may contact him for details.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced."
+    ],
+    "speaker_role": "physician",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports a specific patient on adjuvant Kisqali with QT prolongation on ECG and a dose reduction, which is a possible adverse event and abnormal monitoring result.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"During the same conversation, he also mentioned that one of his patients on adjuvant Kisqali had QT prolongation on a recent ECG, and her dose was reduced.\"}], \"speaker_role\": \"physician\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports a specific patient on adjuvant Kisqali with QT prolongation on ECG and a dose reduction, which is a possible adverse event and abnormal monitoring result.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2254,
+      "output_tokens": 430,
+      "reported_cost_usd": 0.00073662
+    },
+    "latency_s": 3.27,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}
