@@ -2,8 +2,11 @@
 
 (The back-office app was called "Command Center" in early docs; on screen it is the Field Insights Hub.)
 
-How to describe each screen out loud. Numbers are approved_v5 (9 reps, 292 notes), as of Jun 30 2026 (same as docs/NUMBERS.md).
-All data is fictional; dollars are labeled estimates (A10).
+How to describe each screen out loud. Numbers are approved_v5 (9 reps, 292 notes), as of Jun 30 2026 (same as docs/NUMBERS.md;
+golden notes only, before the live call). All data is fictional; dollars are labeled estimates (A10); goals are illustrative.
+
+Pre-flight: pull the latest `main`, restart both apps, run `python scripts/reset_demo.py`, then open every page once
+to warm it up (the first render of a page takes about 4 s).
 
 ## Opening line
 "This is the back office. Reps never sign in here. Each page is built for one job in a commercial org, and it
@@ -21,16 +24,21 @@ answers one decision that person makes every week."
 
 ## Overview (everyone, especially leadership)
 "Four numbers a VP reads first, then what to act on this week."
-- **NBRx vs goal 80%, up 3 pts since March.** New patients vs the forecast-based goal that drives incentive
-  pay (S025). Still under goal, but climbing.
-- **Revenue at risk $2,095,200 (red, up $488,880).** 30 open or unknown access issues × 18% of new oral oncology scripts
-  never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $540,000. It is an AI reading
-  of the notes, so it moves between runs (21 → 26 issues on an earlier rerun): say "estimate".
-- **Value protected $558,720.** 8 issues the office reports resolved × the same amount. "An estimate, not
-  proof we caused it." If one office note says "it's handled" while issues on different topics are open there,
-  none counts as resolved (shown as "Office update, topic unclear"): we never guess which one they meant.
-- **Safety on time 65% (11 of 17), down 8 pts.** Forwarded to drug safety within 24 hours / one business day
-  (A4). The target is 100%, so the "Urgent" line below points straight at the 6 late ones.
+- **New patients vs goal (NBRx) 97%, up 4 pts since March (93%).** New patients vs the forecast-based goal that
+  drives incentive pay (S025). Goals are illustrative (fictional, recalibrated Dec 11 so the district sits near goal).
+- **Revenue at risk (estimate) $1.47M–$2.10M (red, top end up $488,880).** A range: 21 known open access issues
+  (handed to the access contact, or the office says still open) up to 30 open or unknown (9 with no update or an
+  unclear one), × 18% of new oral oncology scripts never filled within 90 days (S066) × $388,000 lifetime value per
+  patient at list price, before rebates (A10). Conservative case: $0.38M–$0.54M. Say "a sized opportunity for a
+  pilot to test, not a forecast". It is an AI reading of the notes, so it moves between runs (21 → 26 issues on
+  identical notes in an earlier rerun).
+- **Access issues resolved 8 of 38 (+2).** A count, not dollars: the office, the access team and the payer did the
+  work. The value at stake ($558,720) is only in the help. If one office note says "it's handled" while issues on
+  different topics are open there, none counts as resolved ("Office update, topic unclear"): we never guess.
+- **Safety reports on time 65% (11 of 17), down 8 pts.** Forwarded by the rep within one business day (A4). The
+  target is 100%, so the "Urgent" line below points straight at the 6 late ones. All 17 still reached drug safety
+  on time through the assistant's flag.
+- Drug safety's login sees **only the safety tile** here (commercial/safety firewall).
 - **What to act on**: urgent / review / this-week items, each one click from the page that fixes it.
 - (The platform pages, cost, quality and data review, were removed from the demo app on Dec 11, SPEC v1.26; their
   numbers are on the slides and in `docs/NUMBERS.md`.)
@@ -38,17 +46,23 @@ answers one decision that person makes every week."
 ## Field leadership (district / regional sales director)
 "Are we on goal, where are patient starts at risk, and are safety reports on time?"
 - **Month selector (Jan–Jun)**: rewinds the whole page to what was known at that month end (no future data).
-  Demo move: click **Mar**, then **Jun**: open issues 23 → 30, at risk $1,606,320 → $2,095,200, NBRx 77% → 80%.
+  Demo move: click **Mar**, then **Jun**: open issues 23 → 30, at risk $1.05M–$1.61M → $1.47M–$2.10M, NBRx 93% → 97%.
   In Q1 there are no arrows because there's no earlier quarter in the pilot to compare with.
-- **Scorecard**: three numbers a sales leader owns: NBRx vs goal (IC goals), revenue at risk, safety on time.
+- **Scorecard**: three numbers a sales leader owns: NBRx vs goal (97%, shown in gray as "−3 pts to goal": a gap, not
+  good or bad news), revenue at risk (the same range as the Overview), safety reports on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
-- **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory.
+- **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory. Goal
+  table = this quarter to date (Apr–May): Central 121%, South Bay 115%, Central Plains 114%, North Valley 113%,
+  Central Lakes 96%, South Coast 91%, North 90%, North Ridge 86%, South 78%. The caption says goals are illustrative
+  and each territory is a sample of its accounts (7–26 doctors).
 - **Field execution: reach and calls vs plan** (leading indicators, from the CRM): reach = % of target doctors called
   at least once this cycle. We say "calls vs plan", not "adherence": in pharma, adherence means the patient taking the drug.
 - **Goal gap by territory**: listed by territory, **not ranked**. We never rank reps (out of scope, compliance).
-- **Open access issues**: oldest first, with no prescription volumes in the list. Every open issue gets access
-  support whatever the doctor prescribes: steering reimbursement help by volume is the inducement pattern OIG warns
-  about (A2).
+- **Access card**: *Access issues raised 38*, *Known open · unknown 21 · 9*, *Starts at stake $69,840 each*,
+  *Access issues resolved 8 of 38*.
+- **Open access issues**: oldest first, with no prescription volumes in the list or in the territory table. Every
+  open issue gets access support whatever the doctor prescribes: steering reimbursement help by volume is the
+  inducement pattern OIG warns about (A2).
 - **Safety compliance**: training signal for the manager, not a performance score.
 
 ## Brand insights (brand team / marketing)
@@ -57,7 +71,7 @@ answers one decision that person makes every week."
   new patients grew 21%; Grow doctors write 36% of CDK4/6 prescriptions but give Kisqali 41% of their new patients,
   and reps there mostly hear education needs and access barriers.
   Say "directional, not a cause": notes show where to look, not why share moved.
-- **1. Result: brand performance** (syndicated Rx, ~2-week lag): tiles on one baseline (Apr–May vs Jan–Feb). Say it
+- **1. Result: brand performance** (syndicated Rx, ~2-week lag; adjuvant prescriptions only in this fictional data): tiles on one baseline (Apr–May vs Jan–Feb). Say it
   straight: NBRx is up 16% but the whole CDK4/6 market grew 21%, so NBRx share slipped 2 pts to 54%. TRx share is up
   4 pts and the TRx gap to the competitor narrows (441 → 142 a month) partly by itself (3-year vs 2-year course): TRx
   is a lagging indicator.
@@ -68,10 +82,11 @@ answers one decision that person makes every week."
   Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
 - **4. Where to act: HCP segmentation** (draft rules): how commercial teams already segment, potential (CDK4/6
   volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. PFNA adds *why*: what reps hear.
-  - **Access, every segment**: 30 issues with no resolution logged go to the access & reimbursement (hub) team
-    whatever the segment: revenue at risk $2,095,200, an estimate at WAC list price, not a forecast. Access help is
-    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 9 of the 30 sit with Light touch
-    doctors, whom a volume-based call plan sees least.
+  - **Access, whatever the segment**: 30 open or unknown issues go to the access & reimbursement (hub) team
+    whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
+    is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment chart and table show
+    no access counts or dollars. The help notes that 9 of the 30 sit with Light touch doctors, whom a volume-based
+    call plan sees least.
   - **Grow**: 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all doctors (Jan–May): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
     days: check the call plan.
@@ -91,16 +106,25 @@ answers one decision that person makes every week."
 ## Safety queue (drug safety / PV)
 "Every possible safety mention goes here separately from any sales action. A person decides; the AI never
 closes a case." The day picker is a demo clock: it shows what is due today vs past target on that day.
+- Each card shows **Company aware (Day 0)** (the day the rep heard it) and **Day 15 if serious and unexpected**
+  (21 CFR 314.80, S013), beside the company's one-business-day target (A4).
+- A red **Possible serious outcome** chip (serious-outcome words such as hospital or ER; no AI judgement) sorts a card
+  first; in the pilot only H025-N02 has one. A **Product complaint → quality complaint intake** chip separates
+  complaints (A34).
+- "Identifiable patient" means any patient detail (age, sex, initials, or the doctor knowing the patient): a name is
+  never needed (ICH E2D).
+- Off-label or tamoxifen questions with no patient event go to Medical Information, not this queue (safety rules v4,
+  A46).
 
 ## Likely questions
 - *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient
-  share, rebuilt once or twice a year); we add the field's documented barriers per segment and flag open access issues
-  the volume ranking would deprioritize. Limits we state: real prescriber Rx data has no diagnosis, so class volume mixes adjuvant and metastatic use (our
+  share, rebuilt once or twice a year); we add the field's documented barriers per segment. Access issues are kept out
+  of the segments on purpose: every one goes to the access team whatever the segment (A2). Limits we state: real prescriber Rx data has no diagnosis, so class volume mixes adjuvant and metastatic use (our
   synthetic data is adjuvant-only by design); an adjuvant team would add claims-based eligible-patient estimates; cut
   points are our convention; with few new patients per doctor, one patient can move a doctor between groups.
 - *Why so few words on screen?* Executives scan numbers; definitions are one hover away and the calculation
   panel cites every source.
 - *Are these real dollars?* No, they're labeled estimates from public sources plus a mentor-confirmed lifetime
-  value. We show the conservative case too.
+  value, at list price before rebates, shown as a range. We show the conservative case too.
 - *Is the data in sync?* Every page, the memo and the slides come from the same code
   (`python scripts/numbers_sheet.py`); the data check passes with 0 errors.
