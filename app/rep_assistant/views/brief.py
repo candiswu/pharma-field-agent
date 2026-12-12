@@ -115,8 +115,13 @@ def notes_only_prep() -> None:
                 st.caption(status)
     else:
         st.info(
-            f"**Safety:** the keyword check read all {len(notes)} of your notes about this doctor "
-            "and found no safety words. It's a screening aid, not a clearance: report anything you "
+            (
+                f"**Safety:** the keyword check read all {len(notes)} of your notes about this doctor "
+                if notes
+                else "**Safety:** there are no notes about this doctor yet, so the keyword check had "
+                "nothing to read"
+            )
+            + " and found no safety words. It's a screening aid, not a clearance: report anything you "
             "hear through your company's drug-safety process.",
             icon=":material/health_and_safety:",
         )
@@ -204,7 +209,10 @@ for n_new, item in enumerate(newer):
     with ui.card(f"new-{n_new}"):
         ui.row(
             ui.chip(since, "amber"),
-            ui.chip(fu.URGENCY_LABEL[item.urgency], "gray"),
+            # same label as Today (QA review, Dec 11): a patient waiting on access is "Patient access"
+            ui.chip("Patient access", "amber")
+            if item.urgency != fu.Urgency.awaiting_other_team and common.is_access(item)
+            else ui.chip(fu.URGENCY_LABEL[item.urgency], "gray"),
             ui.meta(f"{item.age_days} days"),
         )
         st.markdown(common.esc(item.reason))
@@ -244,7 +252,14 @@ access = fu.payer_access(user["rep_id"], hcp_id, now, ds, plan, common.context()
 open_access = any(common.is_access(i) for i in followups.items if i.urgency != fu.Urgency.safety)
 if access.policies and open_access:
     pa = [p for p in access.policies if p.pa_required and p.in_effect]
-    themes = sorted({c.replace("_", " ") for p in pa for c in p.criteria})
+    _caps = {"hr": "HR", "her2": "HER2", "ecog": "ECOG", "pa": "PA", "ki67": "Ki-67"}
+    themes = sorted(
+        {
+            " ".join(_caps.get(w, w) for w in c.replace("_", " ").split())
+            for p in pa
+            for c in p.criteria
+        }
+    )
     share = f"{access.pa_lives_share:.0%}" if access.pa_lives_share is not None else "some"
     title = f"Payer access · {share} of lives need prior authorization"
     with st.expander(title):

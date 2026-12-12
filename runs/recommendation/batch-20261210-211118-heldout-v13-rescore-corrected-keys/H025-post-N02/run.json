@@ -1,0 +1,99 @@
+{
+  "run_id": "H025-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H025",
+  "decision_at": "2026-03-09T14:15:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Siddiqui's coordinator called to move next week's visit with Dr. Siddiqui to a different day; the new day is not documented.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H025-N02",
+            "excerpt": "She called to move next week's visit with Dr. Siddiqui to a different day."
+          }
+        ]
+      },
+      {
+        "summary": "The coordinator mentioned that one of Dr. Siddiqui's patients on Kisqali went to the emergency room last week with a racing heart.",
+        "speaker_role": "coordinator",
+        "evidence": [
+          {
+            "record_id": "H025-N02",
+            "excerpt": "one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The coordinator asked to move next week's visit with Dr. Siddiqui to a different day, so the rep can confirm and plan the rescheduled visit. The new day is not stated in the note.",
+        "evidence": [
+          {
+            "record_id": "H025-N02",
+            "excerpt": "She called to move next week's visit with Dr. Siddiqui to a different day."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H025-N02",
+          "excerpt": "one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; patient went to the emergency room last week with a racing heart",
+      "missing_details": [
+        "patient identifier (e.g. age, initials)",
+        "exact onset date and timing relative to Kisqali dosing",
+        "Kisqali dose and treatment start date",
+        "ER findings, treatment given and outcome",
+        "concomitant medications and relevant medical history",
+        "action taken with Kisqali",
+        "coordinator's name and contact details for follow-up"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Siddiqui's coordinator called to move next week's visit with Dr. Siddiqui to a different day; the new day is not documented.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"She called to move next week's visit with Dr. Siddiqui to a different day.\"}]},{\"summary\":\"The coordinator mentioned that one of Dr. Siddiqui's patients on Kisqali went to the emergency room last week with a racing heart.\",\"speaker_role\":\"coordinator\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The coordinator asked to move next week's visit with Dr. Siddiqui to a different day, so the rep can confirm and plan the rescheduled visit. The new day is not stated in the note.\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"She called to move next week's visit with Dr. Siddiqui to a different day.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H025-N02\",\"excerpt\":\"one of the doctor's patients on Kisqali went to the emergency room last week with a racing heart\"}],\"product_or_event_as_documented\":\"Kisqali; patient went to the emergency room last week with a racing heart\",\"missing_details\":[\"patient identifier (e.g. age, initials)\",\"exact onset date and timing relative to Kisqali dosing\",\"Kisqali dose and treatment start date\",\"ER findings, treatment given and outcome\",\"concomitant medications and relevant medical history\",\"action taken with Kisqali\",\"coordinator's name and contact details for follow-up\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H025-N02",
+    "H025-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4941,
+    "output_tokens": 985,
+    "reported_cost_usd": 0.0263806,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.367,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.363
+}

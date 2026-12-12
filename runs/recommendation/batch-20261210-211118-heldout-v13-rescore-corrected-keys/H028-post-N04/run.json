@@ -1,0 +1,85 @@
+{
+  "run_id": "H028-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H028",
+  "decision_at": "2026-05-18T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep briefly met Dr. Alvarez after clinic; the note records no new request or question from him.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N04",
+            "excerpt": "Dr. Alvarez had a minute after clinic. Nothing new"
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed Dr. Alvarez the monitoring calendar his nurses have been using.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H028-N04",
+            "excerpt": "showed him the monitoring calendar his nurses have been using"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no request, question or logistics issue that needs follow-up. The earlier brochure request was fulfilled (H028-N03), and the February QT report was already forwarded to safety review (H028-E01).",
+        "evidence": [
+          {
+            "record_id": "H028-N04",
+            "excerpt": "Nothing new"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep briefly met Dr. Alvarez after clinic; the note records no new request or question from him.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N04\",\"excerpt\":\"Dr. Alvarez had a minute after clinic. Nothing new\"}]},{\"summary\":\"The rep showed Dr. Alvarez the monitoring calendar his nurses have been using.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H028-N04\",\"excerpt\":\"showed him the monitoring calendar his nurses have been using\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"recipient\":null,\"handled_by\":null,\"timing\":null,\"rationale\":\"The current note records no request, question or logistics issue that needs follow-up. The earlier brochure request was fulfilled (H028-N03), and the February QT report was already forwarded to safety review (H028-E01).\",\"evidence\":[{\"record_id\":\"H028-N04\",\"excerpt\":\"Nothing new\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H028-N04",
+    "H028-N01",
+    "H028-N02",
+    "H028-N03",
+    "H028-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5226,
+    "output_tokens": 617,
+    "reported_cost_usd": 0.019225700000000002,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.771,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.768
+}

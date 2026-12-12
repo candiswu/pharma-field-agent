@@ -1,0 +1,82 @@
+{
+  "run_id": "H026-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H026",
+  "decision_at": "2026-03-10T14:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep stopped by Crestview but did not see Dr. Harlow.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H026-N02",
+            "excerpt": "Stopped by Crestview."
+          }
+        ]
+      },
+      {
+        "summary": "Front desk staff said Dr. Harlow is out this week.",
+        "speaker_role": "office_staff",
+        "evidence": [
+          {
+            "record_id": "H026-N02",
+            "excerpt": "Front desk said Dr. Harlow is out this week."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "Dr. Harlow was unavailable this week per front desk, so the rep may plan another visit. The note does not give a return date.",
+        "evidence": [
+          {
+            "record_id": "H026-N02",
+            "excerpt": "Front desk said Dr. Harlow is out this week."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep stopped by Crestview but did not see Dr. Harlow.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Stopped by Crestview.\"}]},{\"summary\":\"Front desk staff said Dr. Harlow is out this week.\",\"speaker_role\":\"office_staff\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Front desk said Dr. Harlow is out this week.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"Dr. Harlow was unavailable this week per front desk, so the rep may plan another visit. The note does not give a return date.\",\"evidence\":[{\"record_id\":\"H026-N02\",\"excerpt\":\"Front desk said Dr. Harlow is out this week.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H026-N02",
+    "H026-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4897,
+    "output_tokens": 584,
+    "reported_cost_usd": 0.018516499999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.876,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.871
+}

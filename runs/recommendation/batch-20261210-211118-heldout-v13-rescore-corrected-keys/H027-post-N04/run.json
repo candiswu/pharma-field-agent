@@ -1,0 +1,89 @@
+{
+  "run_id": "H027-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H027",
+  "decision_at": "2026-05-11T19:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Mitchell said her coordinator told her that coverage came through for the patient whose prior authorization had been stuck; this updates the issue for which the rep submitted an access introduction on 2026-02-17.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "She said her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck."
+          },
+          {
+            "record_id": "H027-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Mitchell raised no other requests at this visit.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "No other requests."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The physician relayed her coordinator's report that coverage came through and made no new requests, so nothing new needs follow-up. This does not confirm any further outcome beyond what she reported.",
+        "evidence": [
+          {
+            "record_id": "H027-N04",
+            "excerpt": "No other requests."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Mitchell said her coordinator told her that coverage came through for the patient whose prior authorization had been stuck; this updates the issue for which the rep submitted an access introduction on 2026-02-17.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"She said her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck.\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"}]},{\"summary\":\"Dr. Mitchell raised no other requests at this visit.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"No other requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The physician relayed her coordinator's report that coverage came through and made no new requests, so nothing new needs follow-up. This does not confirm any further outcome beyond what she reported.\",\"evidence\":[{\"record_id\":\"H027-N04\",\"excerpt\":\"No other requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N04",
+    "H027-N01",
+    "H027-N02",
+    "H027-N03",
+    "H027-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5189,
+    "output_tokens": 697,
+    "reported_cost_usd": 0.0208444,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.611,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.606
+}

@@ -168,7 +168,9 @@ st.subheader(
     "Brand performance: district prescriptions"
     + (f", {_months(list(perf.month))}" if not perf.empty else ""),
     help="Syndicated prescription data is published about two weeks after month end, so on "
-    f"{datetime.fromisoformat(m['as_of']):%b %-d} the latest month is the one before last.",
+    f"{datetime.fromisoformat(m['as_of']):%b %-d} the latest month is the one before last. Adjuvant (early "
+    "breast cancer) prescriptions only, in this fictional data: real pharmacy data cannot separate adjuvant from "
+    "metastatic Kisqali use.",
 )
 if perf.empty:
     st.write("No brand data.")
@@ -437,7 +439,7 @@ else:
             st.markdown(
                 f"→ **Grow doctors ({g['doctors']}):** {g['volume_share']:.0%} of the market, but Kisqali gets "
                 f"{g['kisqali_new_share']:.0%} of their new patients"
-                + (f" ({district:.0%} overall)" if district is not None else "")
+                + (f" ({district:.0%} across all doctors, Jan–May)" if district is not None else "")
                 + ". More calls with approved materials.",
                 help=("; ".join(more).capitalize() + ".") if more else None,
             )  # fmt: skip

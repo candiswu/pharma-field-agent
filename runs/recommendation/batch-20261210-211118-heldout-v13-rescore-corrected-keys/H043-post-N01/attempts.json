@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ashby said he has started a few adjuvant patients and asked for monitoring calendars for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"}]},{\"summary\":\"The rep showed the approved NATALEE summary and said they would bring calendars by, which is a plan and not yet a delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Ashby's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for monitoring calendars for his nurses, and the rep said they would bring some by. No record shows they have been delivered yet.\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"},{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 4774,
+      "output_tokens": 729,
+      "reported_cost_usd": 0.021214000000000004,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 6.818807042000117
+  }
+]

@@ -91,7 +91,7 @@ Start from the Overview screen the demo ended on.
 
 - **Method, in one sentence:** answer keys written and frozen (git tag) **before** the runs; prompt examples and
   tuning use the dev doctors only; the held-out doctors are kept for grading.
-- **Headline (official, first run on the frozen keys, prompt v13):** held-out **100/105** pass every check
+- **Headline (official, first run on the frozen keys, prompt v13):** held-out **100/105** pass all automatic checks
   (95% interval about 89-98%). Dev **126/126**. Show the bar chart.
 - **Against simple rules** (same cases, same corrected key): AI **102/105** (prompt v15) vs keyword rules **61/105**;
   open items before a visit **21/21** vs **11/21**.

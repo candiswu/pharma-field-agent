@@ -160,7 +160,7 @@ def _kpis() -> None:
                 better="up", since=since, trend=[100 * (h["on_time_rate"] or 0) for h in s],
                 help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded by the rep within one "
                      "business day (company convention, A4). Target: all of them.")  # fmt: skip
-        legend_line("Small charts: Jan → Jun.")
+        legend_line("As of Jun 30, 2026 (end of the pilot). Small charts: Jan → Jun.")
 
     details(
         "How these numbers are calculated",

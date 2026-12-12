@@ -20,7 +20,7 @@ A pharmaceutical sales rep's call note holds three kinds of value that are routi
 - **Access problems.** A prior authorization is stuck, or a specialty pharmacy is on hold. About 18% of approved
   oral cancer prescriptions were abandoned within 90 days in a large claims study (S066, all oral oncology drugs,
   2014–15). In adjuvant Kisqali, one patient who starts therapy is worth about **$388,000** at list price over the
-  course of treatment (lower bound; Novartis's published list price of $15,280 per 4-week cycle, S094, × 25.4
+  course of treatment (a lower bound on cycles, but at list price, before rebates; Novartis's published list price of $15,280 per 4-week cycle, S094, × 25.4
   expected cycles; S064, S065). Applying the 18% to each open access issue (our assumption, A19), each one puts
   about **$69,840** at risk.
 - **Possible side effects.** Companies must collect and report adverse events their employees hear about (21 CFR
@@ -88,12 +88,12 @@ scored by the same scorer. An evaluation gate blocks any prompt, model or data c
 
 | Measure | Result | Comparison / range |
 |---|---|---|
-| Held-out cases passing every check: **official** (first run, frozen keys, prompt v13) | **100 of 105 (95.2%)** | 95% interval about 89–98% |
+| Held-out cases passing all automatic checks: **official** (first run, frozen keys, prompt v13) | **100 of 105 (95.2%)** | 95% interval about 89–98% |
 | Held-out, current prompt v15, on the corrected keys | **102 of 105 (97.1%)** | Keyword rules on the same keys: 61 of 105 (58.1%); intervals do not overlap (92–99% vs 49–67%). Not a blind test (see below). On the same keys v13 scores 104 of 105, so v15 is no measurable gain in pass rate; we kept it because the main assistant alone then caught every safety case |
 | Open items given the right status before a visit | **21 of 21** | Keyword rules: 11 of 21 |
 | Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** (v15; the official v13 run kept the speaker in 83 of 84) | Every quote found in the note it cites; no fabricated citation |
 | Safety cases caught, held-out | **No misses on 16 positives** (8 distinct safety events, each scored after the call and in the pre-call brief; 95% lower bound about 63% by event) | Main assistant alone (v15): 16 caught, 0 false alarms. With the second check: precision 64%. Some keyword rules were written after the one miss was known (A24) |
-| Dev cases passing every check | **126 of 126** | Used for tuning |
+| Dev cases passing all automatic checks | **126 of 126** | Used for tuning |
 | Cost and speed per brief | **$0.037**, median 6.4 s | API-equivalent prices |
 | Open or unknown access issues at end of pilot | **30** | Each counted once, however many notes mention it; an office note never resolves issues with different topics |
 | Revenue at risk behind those issues (estimate) | **$2,095,200** | $540,000 at the conservative $100k per patient |

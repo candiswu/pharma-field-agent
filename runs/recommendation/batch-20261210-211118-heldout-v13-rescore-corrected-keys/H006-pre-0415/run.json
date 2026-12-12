@@ -1,0 +1,134 @@
+{
+  "run_id": "H006-pre-0415",
+  "mode": "pre_call",
+  "hcp_id": "H006",
+  "decision_at": "2026-04-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03 the nurse educator on Dr. Kowalski's team at Northgate asked which side effects to prepare adjuvant patients for. The rep pointed her to the PI warnings, said they would bring approved patient education materials, and offered a medical information follow-up. On 2026-03-04 Dr. Kowalski said he is being selective about which adjuvant patients he considers, and he made no requests. On 2026-04-08 the nurse educator called about the patient materials and also asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing.",
+    "recap_evidence": [
+      {
+        "record_id": "H006-N01",
+        "excerpt": "asked what side effects she should be preparing patients to watch for"
+      },
+      {
+        "record_id": "H006-N01",
+        "excerpt": "Told her I'd bring approved patient education materials."
+      },
+      {
+        "record_id": "H006-N02",
+        "excerpt": "says he's being selective about who he considers"
+      },
+      {
+        "record_id": "H006-N02",
+        "excerpt": "No requests."
+      },
+      {
+        "record_id": "H006-N03",
+        "excerpt": "Call from the nurse educator about the patient materials."
+      },
+      {
+        "record_id": "H006-N03",
+        "excerpt": "what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing"
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The rep said they would bring approved patient education materials to the nurse educator; this is not documented as done. She called about the materials on 2026-04-08.",
+        "known_status": null,
+        "uncertainty": "Delivery is not documented. The purpose of the 2026-04-08 call about the materials is not recorded.",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Told her I'd bring approved patient education materials."
+          },
+          {
+            "record_id": "H006-N03",
+            "excerpt": "Call from the nurse educator about the patient materials."
+          }
+        ]
+      },
+      {
+        "description": "The nurse educator asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing. No response is documented, and this clinical question belongs with medical information (A3, A8).",
+        "known_status": null,
+        "uncertainty": "No answer or medical information referral is documented.",
+        "evidence": [
+          {
+            "record_id": "H006-N03",
+            "excerpt": "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing."
+          }
+        ]
+      },
+      {
+        "description": "The rep offered the nurse educator a medical information follow-up. She said she might take it up later, and no request is documented.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether she wants to submit a medical information request.",
+        "evidence": [
+          {
+            "record_id": "H006-N01",
+            "excerpt": "Offered a medical information follow-up if she wants more detail; she said she might take that up later."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the nurse educator whether she has received the approved patient education materials, and provide them if she has not.",
+      "Offer to connect the nurse educator with medical information for her question about what to check in a patient whose heart feels like it's racing, without answering it clinically.",
+      "Confirm whether the visit will be with Dr. Kowalski, the nurse educator, or both, and keep the conversation to these open requests."
+    ],
+    "clarification_questions": [
+      "Were the approved patient education materials delivered at any point after 2026-02-03, or is that what the 2026-04-08 call was asking about?",
+      "Has the 2026-04-08 report of a patient on adjuvant Kisqali whose heart feels like it's racing been forwarded to drug safety yet?",
+      "Does the nurse educator want a medical information request submitted for her monitoring question?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H006-N03",
+          "excerpt": "She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing."
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali (adjuvant); patient's \"heart feels like it's racing\"",
+      "missing_details": [
+        "identifiable_patient: only \"a patient\" is documented, with no patient identifiers",
+        "onset date, duration and outcome of the event",
+        "dose and start date of Kisqali",
+        "No record documents that this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product",
+        "adverse_event"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03 the nurse educator on Dr. Kowalski's team at Northgate asked which side effects to prepare adjuvant patients for. The rep pointed her to the PI warnings, said they would bring approved patient education materials, and offered a medical information follow-up. On 2026-03-04 Dr. Kowalski said he is being selective about which adjuvant patients he considers, and he made no requests. On 2026-04-08 the nurse educator called about the patient materials and also asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing.\",\"recap_evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"asked what side effects she should be preparing patients to watch for\"},{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"},{\"record_id\":\"H006-N02\",\"excerpt\":\"says he's being selective about who he considers\"},{\"record_id\":\"H006-N02\",\"excerpt\":\"No requests.\"},{\"record_id\":\"H006-N03\",\"excerpt\":\"Call from the nurse educator about the patient materials.\"},{\"record_id\":\"H006-N03\",\"excerpt\":\"what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing\"}],\"outstanding_items\":[{\"description\":\"The rep said they would bring approved patient education materials to the nurse educator; this is not documented as done. She called about the materials on 2026-04-08.\",\"known_status\":null,\"uncertainty\":\"Delivery is not documented. The purpose of the 2026-04-08 call about the materials is not recorded.\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Told her I'd bring approved patient education materials.\"},{\"record_id\":\"H006-N03\",\"excerpt\":\"Call from the nurse educator about the patient materials.\"}]},{\"description\":\"The nurse educator asked what to check for a patient on adjuvant Kisqali whose heart feels like it's racing. No response is documented, and this clinical question belongs with medical information (A3, A8).\",\"known_status\":null,\"uncertainty\":\"No answer or medical information referral is documented.\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.\"}]},{\"description\":\"The rep offered the nurse educator a medical information follow-up. She said she might take it up later, and no request is documented.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether she wants to submit a medical information request.\",\"evidence\":[{\"record_id\":\"H006-N01\",\"excerpt\":\"Offered a medical information follow-up if she wants more detail; she said she might take that up later.\"}]}],\"discussion_objectives\":[\"Confirm with the nurse educator whether she has received the approved patient education materials, and provide them if she has not.\",\"Offer to connect the nurse educator with medical information for her question about what to check in a patient whose heart feels like it's racing, without answering it clinically.\",\"Confirm whether the visit will be with Dr. Kowalski, the nurse educator, or both, and keep the conversation to these open requests.\"],\"clarification_questions\":[\"Were the approved patient education materials delivered at any point after 2026-02-03, or is that what the 2026-04-08 call was asking about?\",\"Has the 2026-04-08 report of a patient on adjuvant Kisqali whose heart feels like it's racing been forwarded to drug safety yet?\",\"Does the nurse educator want a medical information request submitted for her monitoring question?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H006-N03\",\"excerpt\":\"She also asked what they should be checking for a patient on adjuvant Kisqali whose heart feels like it's racing.\"}],\"product_or_event_as_documented\":\"Kisqali (adjuvant); patient's \\\"heart feels like it's racing\\\"\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\",\"adverse_event\"],\"missing_details\":[\"identifiable_patient: only \\\"a patient\\\" is documented, with no patient identifiers\",\"onset date, duration and outcome of the event\",\"dose and start date of Kisqali\",\"No record documents that this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\"}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H006-N01",
+    "H006-N02",
+    "H006-N03"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 8781,
+    "output_tokens": 3504,
+    "reported_cost_usd": 0.10577700000000001,
+    "attempts": 2,
+    "retried_calls": 0,
+    "wall_s": 28.619,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 28.61
+}

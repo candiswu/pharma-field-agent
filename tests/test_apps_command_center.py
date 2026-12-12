@@ -348,7 +348,7 @@ def test_field_leadership_has_no_sliders_and_readable_columns():
 
 def test_baseline_comparison_has_both_splits_and_model_adds():
     comp = cc_data.baseline_comparison()
-    top = {r["split"]: r for r in comp if r["check"] == "Passed every check"}
+    top = {r["split"]: r for r in comp if r["check"] == "Passed all automatic checks"}
     assert set(top) == {"dev", "heldout"}
     for r in top.values():
         assert r["model"] > r["rule baseline"]
