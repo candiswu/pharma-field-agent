@@ -30,7 +30,10 @@ from .model_client import ModelClient
 from .schemas import Note, RunStatus, SafetyResult, SpeakerRole
 
 RULES_VERSION = (
-    "rules-v3"  # A24: v2 2026-12-07; v3 2026-12-10 removes four access/trial-talk false alarms
+    # A24: v2 2026-12-07; v3 2026-12-10 removes four access/trial-talk false alarms; v4 2026-12-11
+    # (Proposed A45): an off-label / tamoxifen-combination mention with no patient event is a
+    # Medical Information question, not a safety flag on its own.
+    "rules-v4"
 )
 PROMPT_VERSION = "safety_screen_v3"  # v3 = v2 + pharmacist and NP/PA roles (SPEC v1.18)
 PROMPT_PATH = Path(__file__).resolve().parents[2] / "prompts" / f"{PROMPT_VERSION}.md"
@@ -43,6 +46,10 @@ class Category(StrEnum):
 
     adverse_event = "adverse_event"  # symptom, abnormal test, dose change, hospitalization, death
     special_situation = "special_situation"  # A6: pregnancy, overdose, medication error, ...
+    # rules-v4 (Proposed A45): off-label use or the tamoxifen combination asked about with no
+    # patient event. In the US an unsolicited off-label question goes to Medical Information; it is
+    # not a 21 CFR 314.80 report by itself (EU GVP counts off-label use as a "special situation").
+    medical_information = "medical_information"
     product_complaint = "product_complaint"  # A6: separate intake, flagged for review here
     existing_safety_case = "existing_safety_case"  # A11: note refers to a forwarded report
     general_education = "general_education"  # not a patient event (SPEC §7)
@@ -135,9 +142,9 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
         ),
         Rule(
             "off_label",
-            Category.special_situation,
+            Category.medical_information,  # rules-v4 (Proposed A45); flags only beside a safety hit
             r"\b(?:off[\s-]label|outside\s+(?:of\s+)?(?:the\s+)?label|unapproved\s+use)",
-            "A6 off-label use (special situation)",
+            "A45 (Proposed) off-label question: Medical Information unless a patient event is reported",
         ),
         Rule(
             "product_complaint",
@@ -228,8 +235,12 @@ class ScreenResult(BaseModel):
     prompt_version: str | None = PROMPT_VERSION
 
 
-def rule_screen(note: Note) -> LayerResult:
-    """Rule layer. Deterministic, free, and explainable: each hit names its rule and basis."""
+def rule_screen(note: Note, *, medinfo_routing: bool = True) -> LayerResult:
+    """Rule layer. Deterministic, free, and explainable: each hit names its rule and basis.
+
+    medinfo_routing=False keeps rules-v3 behaviour (a Medical Information term alone gives
+    `unclear_review_needed`): only the saved keyword baseline (baseline-rules-v3) uses it, so its
+    published scores stay reproducible."""
     hits: list[RuleHit] = []
     for m_sent in _SENTENCE.finditer(note.text):
         sentence = m_sent.group(0).strip()
@@ -245,6 +256,21 @@ def rule_screen(note: Note) -> LayerResult:
     if not hits:
         return LayerResult(layer="rules", status=RunStatus.complete,
                            result=SafetyResult.none_detected, reason="no rule matched")  # fmt: skip
+    safety_hits = [h for h in hits if h.category != Category.medical_information]
+    if medinfo_routing and not safety_hits:
+        # rules-v4 (Proposed A45): a Medical Information question only. Not a safety flag on its
+        # own; the hits stay on the record so the app can say where the question goes. The
+        # classifier still reads the note independently (A25: disagreement -> a person decides).
+        return LayerResult(
+            layer="rules",
+            status=RunStatus.complete,
+            result=SafetyResult.none_detected,
+            speaker_role=note.speaker_role,
+            categories=[Category.medical_information],
+            reason="medical information question only, route to Medical Information: "
+            + "; ".join(f"{h.rule_id}: '{h.matched}'" for h in hits),
+            hits=hits,
+        )
     potential = any(h.category == Category.adverse_event and h.patient_context for h in hits)
     result = (SafetyResult.potential_safety_information if potential
               else SafetyResult.unclear_review_needed)  # fmt: skip

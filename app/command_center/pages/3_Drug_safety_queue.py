@@ -153,6 +153,46 @@ def speaker(i: dict) -> str:
     return "unknown speaker" if r == "unknown" else r.replace("_", " ")
 
 
+# Minimum case elements in intake words. "Identifiable patient" follows ICH E2D: any patient detail
+# (age, sex, initials) or the HCP knowing the specific patient; a name is never required.
+ELEMENT = {
+    "identifiable_patient": "patient detail (age, sex, initials, or HCP knows the patient)",
+    "identifiable_reporter": "who reported it",
+    "suspect_product": "our product named",
+    "adverse_event": "what happened",
+}
+
+
+def day(d: datetime) -> str:
+    return f"{d:%b} {d.day}, {d:%Y}"
+
+
+def clock_line(i: dict) -> str:
+    """Day 0 (company awareness), the Day 15 regulatory date, and the company's own target (A4)."""
+    parts = []
+    if i.get("day0"):
+        parts.append(f"Company aware (Day 0): {day(i['day0'])}")
+        parts.append(f"Day 15 if serious and unexpected: {day(i['day15'])} (21 CFR 314.80)")
+    if i.get("due"):
+        parts.append(
+            f"company target, 1 business day (convention, A4): {i['due']:%b} {i['due'].day}, "
+            f"{i['due']:%H:%M}"
+        )
+    return " · ".join(parts)
+
+
+def intake_chips(i: dict) -> list[str]:
+    """Words in the note, never an AI judgement: serious-outcome words and product complaints."""
+    out = []
+    if i.get("serious_words"):
+        out.append(ui.chip("Possible serious outcome: " + ", ".join(i["serious_words"]), "red"))
+    if i.get("complaint_words"):
+        out.append(
+            ui.chip("Product complaint → quality complaint intake (AE cross-check)", "amber")
+        )
+    return out
+
+
 RESULT = {
     "potential_safety_information": "Potential safety information",
     "unclear_review_needed": "Unclear, review needed",
@@ -211,13 +251,12 @@ for n, i in enumerate(todo):
             st.caption(ui.clean("; ".join(i.get("errors") or [])) or "No error details saved.")
         else:
             name, site = who(i)
-            ui.row(state_chip(i), ui.name(name), ui.meta(site))
-            learned = i["learned_at"]
+            ui.row(state_chip(i), *intake_chips(i), ui.name(name), ui.meta(site))
             st.caption(
                 f"{RESULT.get(i.get('result'), i.get('result') or '')} · record {i['key']} · "
-                f"reported by the {speaker(i)} · {learned:%b %d, %Y}"
-                + (f" · target {i['due']:%b %d}, {i['due']:%H:%M}" if i.get("due") else "")
+                f"reported by the {speaker(i)}"
             )
+            st.caption(clock_line(i))
             rep_reports(i)
             if (
                 i.get("kind") == "flag"
@@ -237,7 +276,10 @@ for n, i in enumerate(todo):
             if i.get("elements_missing"):
                 ui.row(
                     ui.meta("Missing:"),
-                    *[ui.chip(x.replace("_", " "), "gray") for x in i["elements_missing"]],
+                    *[
+                        ui.chip(ELEMENT.get(x, x.replace("_", " ")), "gray")
+                        for x in i["elements_missing"]
+                    ],  # fmt: skip
                 )
             # Dec 11 research: the words drug safety acts on sit on the card (NN/g: don't hide
             # crucial content); the full note is one tap away with the words highlighted.
@@ -284,7 +326,7 @@ if taken:
                 {
                     "Doctor or practice": who(i)[0],
                     "Record": i["key"],
-                    "Rep heard it": i["learned_at"],
+                    "Company aware (Day 0)": i["learned_at"],
                     "Reached drug safety": i["reached_at"],
                     "Within one business day": "yes"
                     if i.get("reached_at") and i.get("due") and i["reached_at"] <= i["due"]
@@ -381,9 +423,14 @@ if run_dir:
                         decide(item, "not_a_report", why)
 
 st.caption(
-    "Target: the report reaches drug safety within one business day of the rep hearing it; a weekend "
-    "deadline moves to Monday. 'Missing' lists the minimum case details (patient, reporter, product, "
-    "event) the note does not document; intake collects them. Quotes are word for word from the note. "
+    "Target: the report reaches drug safety within one business day of the rep hearing it (a company "
+    "convention, A4); a weekend deadline moves to Monday. Day 0 is the day the rep heard it (company "
+    "awareness); Day 15 is the regulatory date for a serious and unexpected case (21 CFR 314.80). "
+    "Seriousness is drug safety's judgement: the 'possible serious outcome' chip only shows words such "
+    "as 'hospitalized' in the note, and those cards are listed first. Product complaints also go to "
+    "the separate quality complaint intake (A34). 'Missing' lists the minimum case details (patient, "
+    "reporter, product, event; a patient is identifiable from any detail, no name needed) the note "
+    "does not document; intake collects them. Quotes are word for word from the note. "
     "Earlier intake decisions in the pilot are synthetic, made by one stated rule. No commercial "
     "actions or prescription data appear here."
 )
