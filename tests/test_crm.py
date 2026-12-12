@@ -301,6 +301,34 @@ def test_tests_never_use_the_real_demo_crm():
     assert real not in cc_data.DATA.parents
 
 
+def test_live_note_reaches_drug_safety_even_when_the_ai_client_cannot_start(monkeypatch):
+    """Reviewer finding (Dec 11): a client that fails to start (no `claude` binary, no API key) used
+    to save no result, so the note never reached the safety queue. Now it is saved as incomplete."""
+    from pfna import live
+
+    def broken(kind, run_id):
+        raise RuntimeError("claude binary not found")
+
+    monkeypatch.setattr(live, "make_clients", broken)
+    nid = crm.add_note(rep_id="R01", hcp_id="H002", speaker_role="nurse", channel="in_person",
+                       text="Nurse said a patient on therapy felt faint last week.",
+                       occurred_at=datetime(2026, 6, 20, 10, 0))  # fmt: skip
+    res = live.process_note(nid, "claude-code")
+    assert res["status"] == "incomplete" and res["safety_result"] is None
+    assert "claude binary not found" in res["errors"]
+    assert nid in [f["note_id"] for f in crm.live_safety_flags()]
+
+
+def test_only_notes_needing_a_safety_look_reach_drug_safety(db):
+    """Drug safety gets flagged, unclear and failed notes; a note both checks cleared never goes there."""
+    clean = _live_note(safety="none_detected")
+    flagged = _live_note(safety="potential_safety_information")
+    unclear = _live_note(safety="unclear_review_needed")
+    queued = [f["note_id"] for f in crm.live_safety_flags()]
+    assert clean not in queued
+    assert flagged in queued and unclear in queued
+
+
 def test_confirm_uses_the_apps_clock_not_the_computer_date(db):
     """Candis, Dec 11: the submitted time shows the demo day, like everything else in the demo."""
     nid = crm.add_note(rep_id="R01", hcp_id="H002", speaker_role="physician", channel="in_person",

@@ -245,3 +245,11 @@ def test_unknown_minimum_case_element_is_incomplete():
         bad, mode="post_interaction", selection=sel("2026-05-04T16:00", "N01"), hcp_id="H001"
     )
     assert rec.status == RunStatus.incomplete
+
+
+def test_tests_never_write_live_demo_runs_into_the_repo():
+    """pytest must not leave mock live runs in runs/live/ (a reviewer would read them as demo failures)."""
+    from pfna import live
+
+    real = Path(__file__).resolve().parents[1] / "runs" / "live"
+    assert Path(live.LIVE_RUNS).resolve() != real.resolve()

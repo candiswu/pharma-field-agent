@@ -48,11 +48,13 @@ separate apps with separate logins. One slide, one table; point at the firewall.
 | Rep Assistant | One rep, own call plan only | What to bring and resolve next visit; who handles a request | Open follow-ups |
 | Field Insights Hub: field leadership | District and regional managers | Where to coach and send access support first | NBRx vs goal, access issues at risk |
 | Field Insights Hub: drug-safety queue | Drug safety intake | Is the field report complete and on time | Reports forwarded within 24 h |
-| Field Insights Hub: brand insights, AI ops | Brand team; commercial ops / IT | Which themes need action; whether to scale | Field themes; cost per brief |
+| Field Insights Hub: brand insights | Brand team, insights & analytics | Which themes and doctor segments need action | Field themes; new-patient share by segment |
 
 ## 3. Live demo: one note, end to end (5:30)
 
-Follow `docs/worklog/2026-12-04_demo_walkthrough.md` (reset the demo first). Short path, five stops:
+**The script to present is `docs/worklog/2026-12-11_demo_script.md`** (Candis, SPEC v1.29–v1.30: three acts, the
+rep's Monday on Apr 13, a live call on Jun 29, the Hub the same minute; word-for-word version beside it). The five
+stops below are the earlier short path (`docs/worklog/2026-12-04_demo_walkthrough.md`), kept as a backup:
 
 1. **Rep, Today:** safety banner and to-dos; click the doctor → visit prep with **3 talking points** → "open the
    evidence". (1:00)
@@ -72,30 +74,36 @@ Start from the Overview screen the demo ended on.
 
 | Number | Value | Who acts on it |
 |---|---|---|
-| Open or unknown access issues (Jun 30) | 12 | Field leadership |
-| Revenue at risk | **$838,080** | Send access support to the top territories first |
-| Value protected (7 issues the office reports resolved) | **$488,880** (estimate, not proof of causation) | Leadership, brand |
-| Same two at the conservative $100k per patient | $216,000 at risk · $126,000 protected | Sensitivity |
-| Safety flags forwarded within 24 h | 10 of 15 (the queue shows the 5 not yet forwarded) | Drug safety |
-| Cost per brief (API-equivalent) | **$0.037**, median 6.4 s | AI operations |
+| Open or unknown access issues (Jun 30) | 30 | Field leadership |
+| Revenue at risk | **$2,095,200** | Send access support to the top territories first |
+| Value protected (8 issues the office reports resolved) | **$558,720** (estimate, not proof of causation) | Leadership, brand |
+| Same two at the conservative $100k per patient | $540,000 at risk · $144,000 protected | Sensitivity |
+| Safety flags forwarded within 24 h | 11 of 17 (the queue shows the 6 not forwarded on time) | Drug safety |
+| Cost per brief (API-equivalent) | **$0.037**, median 6.4 s | Platform team (slide; the AI operations page was removed from the demo app) |
 
-- How we counted: each access problem counts **once**. A follow-up about the same problem doesn't add dollars.
+- How we counted: each access problem counts **once**. A follow-up about the same problem doesn't add dollars. An
+  office note saying "it's handled" never resolves issues with different topics: we don't guess which one it meant.
 - The line that lands: about **4 cents** per brief against about **$70,000** at risk per stalled patient.
 - Never claim PFNA raised prescriptions. Synthetic data can't show that (BUSINESS_CASE §7). That is what the pilot
   in section 8 is for.
 
 ## 5. How we know it is right (3:00)
 
-- **Method, in one sentence:** answer keys written **before** the runs; held-out doctors the model was never tuned
-  on, frozen with a git tag, each prompt version run on them **once**; prompt changes are made on dev only.
-- **Headline (prompt v15, approved_v4):** held-out **102/105** pass every check vs keyword rules **61/105** on the
-  same cases and key. Open items before a visit: **21/21** vs **11/21**. Dev **126/126**. Show the bar chart.
-- **How we got there, honestly:** v13 scored 100/105 on the first held-out run. Reviewing its 5 failures, 4 were
-  errors in our own answer key (logged with reasons in `eval/answers/CHANGELOG.md`, re-frozen before the next run);
-  the real errors were fixed in the prompt on dev only (v15), and the eval gate passed it (`runs/eval_gate/`).
-- **Safety:** no misses on 16 positives in either set (main assistant OR second check). The story: H032, "a lot of
-  fatigue with CDK4/6 inhibitors". In the v13 run the main assistant missed it in a pre-call brief; the second check
-  caught it. That's why we have two. v15 now catches it on its own.
+- **Method, in one sentence:** answer keys written and frozen (git tag) **before** the runs; prompt examples and
+  tuning use the dev doctors only; the held-out doctors are kept for grading.
+- **Headline (official, first run on the frozen keys, prompt v13):** held-out **100/105** pass every check
+  (95% interval about 89-98%). Dev **126/126**. Show the bar chart.
+- **Against simple rules** (same cases, same corrected key): AI **102/105** (prompt v15) vs keyword rules **61/105**;
+  open items before a visit **21/21** vs **11/21**.
+- **How we got there, honestly (say this before anyone asks):** reviewing the first run's 5 failures, 4 were errors
+  in our own answer key, corrected with reasons (`eval/answers/CHANGELOG.md`); all 4 corrections went the model's
+  way, which is why 100/105 stays the official number. The fifth was a real safety miss (H032). We fixed that pattern
+  in v15 using dev examples, but the fix was prompted by a held-out miss, so v15's 102/105 is not a blind test. A
+  clean test of v15 needs new held-out cases.
+- **Safety:** no misses on 16 positives in either set (main assistant OR second check); 95% lower bound about 81%.
+  The story: H032, "a lot of fatigue with CDK4/6 inhibitors". In the v13 run the main assistant missed it in a
+  pre-call brief; the second check caught it. That's why we have two. Caveat: some lay-language keyword rules were
+  written after that miss was known (A24).
 - One sentence on the 3 v15 failures: promised materials logged as a general follow-up, one unneeded follow-up,
   and one skipped clarification of a conflicting coverage status. Details in Q&A if asked.
 
@@ -103,8 +111,8 @@ Start from the Overview screen the demo ended on.
 
 - Safety is **separate** from the sales suggestions, double-checked, and never hidden by them. 24-hour target
   (A4, company convention, not regulation).
-- The rep **confirms** each record. A person reviews only what needs it: safety flags, failures, rep-flagged
-  records and a 1-in-10 random audit (A36).
+- The rep **confirms** each record. Every safety flag goes straight to drug safety; a record is held back from
+  reports only when the rep says something is wrong or the AI produced no usable tags (A36).
 - No new marketing messages (approved MLR materials only). Managers never read a rep's notes and never see a rep
   ranking.
 
@@ -133,16 +141,19 @@ Start from the Overview screen the demo ended on.
 
 | Likely question | Short answer |
 |---|---|
-| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (105 sources in the register, 55 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
+| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (106 sources in the register, 56 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
 | How did you get $388k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
 | Did the AI improve outcomes? | We don't claim that. We measure decisions it makes correctly; outcomes need the pilot. |
-| No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect. That's why the pilot gate is no misses on the audit, measured continuously. |
-| Why not have a person review every note? | The mentor said no company can. We use risk-based review plus a 1-in-10 audit that measures what auto-accept misses. |
-| What if the AI is down? | The record is marked incomplete and goes to review and drug safety. It's never treated as "no action". |
+| No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect, and some keyword rules were added after the H032 miss (A24). That's why the pilot gate is no misses on the audit, measured continuously. |
+| Does a real quote prove the finding is right? | No. Code proves the quote is really in the note (ignoring capitals and spacing). Whether it supports the finding is checked by the answer keys in evaluation and by a person in review. |
+| Isn't your held-out set used up? | Partly, and we say so. The official score is the first run on frozen keys (100/105). The v15 fix was prompted by a held-out miss, so v15's 102/105 is not blind; a clean re-test needs new held-out cases. |
+| The same Claude writes the notes, reviews them and takes the test: circular? | Same model family, yes. What breaks the loop: answer keys reviewed by a person, an independent review agent and a human sign-off on the notes, code checks, and a keyword-rule baseline. Only real notes in a pilot settle it. |
+| Why not have a person review every note? | The mentor said no company can. Drug safety sees every flag; records go to a person only when the rep flags a problem or the AI fails. A real pilot would add a 1-in-10 random audit to measure what auto-accept misses. |
+| What if the AI is down? | The record is marked incomplete and goes to review and drug safety. It's never treated as "no action" (tested, including when the AI client cannot even start). |
 | Why two safety checks? | A commercial assistant alone can miss a vague remark (H032). The second check doesn't depend on it. |
 | Could a rep be monitored or ranked? | Ratings are private; managers see territory totals only; no rep ranking. |
 | What were the held-out failures? | v13 (first run): 5, of which 4 turned out to be answer-key errors and 1 a safety miss the second check caught. v15: 3 action choices (promised materials logged as a general follow-up, an unneeded follow-up, a skipped clarification); no safety misses. |
-| Cost at scale? | About $0.037 per brief at API prices; shown live on the AI operations page. |
+| Cost at scale? | About $0.037 per brief at API prices (`docs/NUMBERS.md`); the AI operations page was taken out of the demo app, so show it on a slide. |
 | How is this different from Veeva's agents? | Same need; we show the evaluation method, evidence checking, speaker integrity and open items tracked across months. Vendor-neutral. |
 | Can I re-run it? | Yes: clone, README quick start, run `notebooks/PFNA_walkthrough.ipynb`. Free, under a minute. |
 
@@ -155,8 +166,8 @@ Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, wh
   (S001) on therapy for up to 3 years (S009, S039): new patients level off at ~56% of new CDK4/6 starts (Novartis
   claims above 60% in the US, S084) while TRx keeps rising ~+32% Jan to Jun. Novartis's global sales (all settings,
   direction only) were still growing in early 2026 but more slowly (S083). On the demo screen (Jun 30, Jan-May
-  published) TRx reads +21% (Apr–May vs Jan–Feb) and new-patient share 54%, flat while CDK4/6 new patients grew
-  38% (55% year to date): June data is not out yet. The build
+  published; approved_v5, 9 reps) TRx reads +18% (Apr–May vs Jan–Feb); Kisqali new patients +16% while CDK4/6 new
+  patients grew 21%, so new-patient share slipped 2 pts to 54% (55% year to date): June data is not out yet. The build
   fails if the data leaves these bands. Researched by our researcher agent; US prescription counts are not public,
   so we match direction and size, not exact numbers (A13).
 - **Looks like syndicated data.** Values are projected estimates with decimals (e.g. 3.4 TRx), like IQVIA
@@ -177,9 +188,9 @@ Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, wh
   because incentive pay runs on territory goals (S025). In industry, doctors are ranked into deciles by prescription
   volume and share (S032, S091), segment lists are traditionally rebuilt once or twice a year (S090), and marketing
   builds adopter segments while sales operations builds call plans (S091). We show a simple, explainable version
-  instead of clustering (our judgement: 70 target prescribers, 63 with data, are too few for stable clusters; HCP ranking is out of v1 scope).
+  instead of clustering (our judgement: about 115 prescribers, 105 with data, are too few for stable clusters; HCP ranking is out of v1 scope).
   Competitor: abemaciclib is the only other CDK4/6 inhibitor in adjuvant use; palbociclib has no early-breast-cancer
-  indication (S089). Verzenio dates and duration: check the label before quoting (not yet in the register). Demo line, as of June 30: "Central has 17 of 25 doctors on
-  both drugs or mainly abemaciclib; North is mostly Kisqali-first, so Central is where coaching and medical
-  questions go." Every target doctor now has syndicated-style data (incl. never-noted targets, as in real data);
-  7 prescribers are "not reported" and shown as unknown, not zero.
+  indication (S089). Verzenio dates and duration: check the label before quoting (not yet in the register). Demo line, as of June 30: read the territory with the most
+  "uses both / mainly abemaciclib" doctors off the attainment screen (the old "Central 17 of 25" line was from the
+  3-rep data). Every target doctor now has syndicated-style data (incl. never-noted targets, as in real data);
+  10 prescribers are "not reported" and shown as unknown, not zero.

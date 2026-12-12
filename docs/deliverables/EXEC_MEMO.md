@@ -51,55 +51,63 @@ cancer, US). It has two apps on one engine:
 **How a note becomes a decision.** After a call the rep types or dictates a note. A language model reads that
 doctor's history *as of that moment* and returns findings, routed actions (for example, "access request → access
 and reimbursement team", never a coverage promise) and a separate safety result. The rep confirms the record. A
-person reviews only what needs it: safety flags, failed or uncertain runs, and a 1-in-10 random audit (A36).
+record is held back from reports only when the rep says something is wrong or the AI produced no usable tags;
+every safety flag goes straight to drug safety, and failed runs or disagreeing safety checks are logged for the
+platform team (A36).
 Managers see territory totals, never a rep's note text and never a rep ranking.
 
-**Design rules that make it something compliance can approve** (enforced by automated tests):
+**Design rules that make it something compliance can approve** (rules 1, 2, 4 and 5 are enforced in code and tested):
 
 1. **No future leakage.** The model sees only records logged before the decision time.
-2. **Evidence must be real.** Every quote must appear word for word in the cited note, or the output is rejected.
-3. **The speaker is preserved.** A coordinator's request is never attributed to the physician.
+2. **Evidence must be real.** Every quote must appear in the cited note (ignoring capital letters and spacing), or
+   the output is rejected. This proves the quote exists, not that it supports the finding; that is what the
+   evaluation and the human review check.
+3. **The speaker is preserved.** A coordinator's request is never attributed to the physician. This is checked in
+   evaluation (84 of 84 after-call cases) and confirmed by the rep before a record is saved, not blocked by code.
 4. **Safety is separate and double-checked.** A second, independent screen (keyword rules plus a small model)
    reads every note; a sales suggestion can never replace or hide the safety result.
 5. **Failure is never "no action".** If validation fails, the record is marked *incomplete* and goes to a person
    and to drug safety.
 6. **No new marketing claims.** PFNA only points to approved (MLR) materials by name.
 
-**Data.** Real call notes are confidential, so a separate synthetic-data agent wrote 184 fictional notes about 46
-doctors over January–June 2026, from scenario plans grounded in a register of 91 sources, and revised them after
-the mentor's review. The notes were reviewed by people before approval. Business data sits beside them: territories,
+**Data.** Real call notes are confidential, so a separate synthetic-data agent wrote 292 fictional notes about 74
+doctors from 9 reps over January–June 2026, from scenario plans grounded in a register of 106 sources, and revised
+them after the mentor's review. Every note has a recorded human decision; the newest 108 were approved in one batch
+after an independent review agent's passes. Business data sits beside them: territories,
 call plans, goals and call logs, and syndicated-style prescription data for every target doctor, shaped to Kisqali's
 real direction since its 2024 adjuvant approval (new-patient share levelling off, total prescriptions still rising)
-and shown next to abemaciclib, the other adjuvant CDK4/6 inhibitor. An automated data check (4,387 checks,
+and shown next to abemaciclib, the other adjuvant CDK4/6 inhibitor. An automated data check (7,811 checks,
 0 errors) runs with every test.
 
 **Evaluation.** Reviewed answer keys were written **before** any run. The dev set (126 cases, 25 doctors) was used
-for tuning. The held-out set (105 cases, 21 doctors the model was never tuned on) was frozen with a git tag, and
-each prompt version was run on it **once**. A simple keyword-rule system answered the same cases as a baseline,
+for tuning. The held-out set (105 cases, 21 other doctors) was frozen with a git tag and kept for grading; its first
+run on the frozen keys is the official score. A simple keyword-rule system answered the same cases as a baseline,
 scored by the same scorer. An evaluation gate blocks any prompt, model or data change that lowers a score.
 
 ## 3. Results
 
 | Measure | Result | Comparison / range |
 |---|---|---|
-| Held-out cases passing every check (prompt v15) | **102 of 105 (97.1%)** | Keyword rules: 61 of 105 (58.1%). 95% intervals do not overlap (92–99% vs 49–67%) |
+| Held-out cases passing every check: **official** (first run, frozen keys, prompt v13) | **100 of 105 (95.2%)** | 95% interval about 89–98% |
+| Held-out, current prompt v15, on the corrected keys | **102 of 105 (97.1%)** | Keyword rules on the same keys: 61 of 105 (58.1%); intervals do not overlap (92–99% vs 49–67%). Not a blind test (see below) |
 | Open items given the right status before a visit | **21 of 21** | Keyword rules: 11 of 21 |
-| Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** | Every quote checked word for word; no fabricated citation |
-| Safety cases caught, held-out | **No misses on 16 positives** | Main assistant alone, no unnecessary flags; the second check adds a safety net (system precision 64%) |
+| Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** | Every quote found in the note it cites; no fabricated citation |
+| Safety cases caught, held-out | **No misses on 16 positives** (95% lower bound about 81%) | Main assistant alone (v15): 16 caught, 0 false alarms. With the second check: precision 64%. Some keyword rules were written after the one miss was known (A24) |
 | Dev cases passing every check | **126 of 126** | Used for tuning |
 | Cost and speed per brief | **$0.037**, median 6.4 s | API-equivalent prices |
-| Open or unknown access issues at end of pilot | **12** | Each counted once, however many notes mention it |
-| Revenue at risk behind those issues (estimate) | **$838,080** | $216,000 at the conservative $100k per patient |
-| Value at stake in issues the office reports resolved (estimate) | **$488,880** (7 issues) | Not proof that PFNA caused the resolution |
-| Safety flags forwarded within 24 hours (simulated) | **10 of 15** | The queue shows the 5 not yet forwarded |
+| Open or unknown access issues at end of pilot | **30** | Each counted once, however many notes mention it; an office note never resolves issues with different topics |
+| Revenue at risk behind those issues (estimate) | **$2,095,200** | $540,000 at the conservative $100k per patient |
+| Value at stake in issues the office reports resolved (estimate) | **$558,720** (8 issues) | Not proof that PFNA caused the resolution |
+| Safety flags forwarded within 24 hours (simulated) | **11 of 17** | The queue shows the 6 not forwarded on time |
 
 **How we got there, and what still fails.** The first held-out run (prompt v13) passed 100 of 105. Reviewing the
 five failures showed four were errors in our own answer key (for example, a nurse's statement the model attributed
-correctly); we logged each correction with its reason and re-froze the key before any further held-out run. The
+correctly); we logged each correction with its reason and re-froze the key. All four corrections went the model's
+way, so 100 of 105 stays the official score. The
 fifth was real: in a visit brief the assistant missed a vague remark, "a lot of fatigue with CDK4/6 inhibitors".
 The independent second safety check caught it, which is the case for two checks. We then fixed the assistant's
-real error patterns on the dev set only (v15), the evaluation gate passed the change, and v15 was run on held-out
-once. Its three remaining failures are action choices (promised materials logged as a general follow-up, one
+real error patterns using dev examples (v15) and the evaluation gate passed the change. Because one of those fixes
+was prompted by the held-out miss, v15's 102 of 105 is not a blind test; a clean re-test needs new held-out cases. Its three remaining failures are action choices (promised materials logged as a general follow-up, one
 unneeded follow-up, one skipped clarification of a conflicting coverage status); none is a safety miss.
 
 **What the numbers mean for the business.** At about 4 cents per brief, the tool's cost is negligible next to a
@@ -122,7 +130,7 @@ an agreed company plan):
    - share of field safety reports forwarded within the company's window;
    - rep minutes spent on pre-call planning and call reporting;
    - open requests closed per rep per month.
-3. **Go/no-go gates set before the pilot starts:** no safety misses on the 1-in-10 audit; the held-out pass rate
+3. **Go/no-go gates set before the pilot starts:** a 1-in-10 random audit run during the pilot, with no safety misses allowed; the held-out pass rate
    may not drop beyond the gate's limit (A29); the evaluation gate blocks any prompt, model or data change that
    lowers a score (built: `scripts/eval_gate.py`; it passed the v13 → v15 change).
 4. **Involve compliance, drug safety and medical from day one.** Safety routing, the 24-hour target and the
@@ -136,9 +144,13 @@ CRM and any brand.
 ## 5. Limitations
 
 - **Fictional data.** Notes were written by a model and reviewed by people. Real notes will be messier, shorter
-  and more varied.
+  and more varied. The same model family writes the notes, reviews them and is graded on them; human-reviewed
+  answer keys and the keyword baseline limit that, but only real notes settle it.
+- **Some outcomes are designed in.** Which access issues get resolved and which safety flags get forwarded are part
+  of the scenario plans, so those numbers show the method, not an effect of the tool. Re-running the insights step
+  on the same notes moved revenue at risk by about 25% (21 → 26 open issues, before the cautious rule), which is why every dollar figure is labelled an estimate.
 - **Safety is over-represented on purpose.** About 1% of real field notes carry a safety signal (mentor, A35);
-  our test notes carry 8.7% (16 of 184) so the catch can be measured. And no misses on 16 positives is a small
+  the held-out set has 16 safety cases in 105 (15%) so the catch can be measured. And no misses on 16 positives is a small
   sample: it shows recall is likely above about 80%, not that it is perfect.
 - **Small evaluation.** 105 held-out cases from 21 doctors. The automatic checks cannot judge every bad inference;
   a person reviewed those by hand.

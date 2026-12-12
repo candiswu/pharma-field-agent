@@ -1,0 +1,67 @@
+{
+  "run_id": "H077-pre-0313",
+  "mode": "pre_call",
+  "hcp_id": "H077",
+  "decision_at": "2026-03-13T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a rep-written note from 2026-02-11 at Cedar Bend, where the rep reviewed the approved Kisqali dosing card with Dr. Ferraro. Dr. Ferraro said he has used abemaciclib for most of his adjuvant patients so far. The note documents no requests, and no later interactions are recorded before the 2026-03-13 decision time.",
+    "recap_evidence": [
+      {
+        "record_id": "H077-N01",
+        "excerpt": "Went over the approved dosing card with him."
+      },
+      {
+        "record_id": "H077-N01",
+        "excerpt": "He mentioned he has used abemaciclib for most of his adjuvant patients so far."
+      },
+      {
+        "record_id": "H077-N01",
+        "excerpt": "No requests."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Ferraro whether he has any questions or resource needs following the 2026-02-11 dosing card review, and route any in-depth scientific or off-label questions to medical information or an MSL.",
+      "Confirm visit logistics and the preferred contact for follow-up at Cedar Bend, since the single prior record gives no office or staff details."
+    ],
+    "clarification_questions": [
+      "The record's speaker field says 'physician', but the text reads as a rep's note ('Saw Dr. Ferraro'). Can you confirm who authored it, so statements are attributed correctly?",
+      "Are there any interactions with Dr. Ferraro or Cedar Bend staff since 2026-02-11 that were not recorded, such as requests, questions or reported patient experiences, that should be included before the visit?",
+      "Does the visit include office staff, such as nurses or schedulers, whose practical oral-therapy education needs should be planned for, for example via the hypothetical clinical educator pathway (A12)?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a rep-written note from 2026-02-11 at Cedar Bend, where the rep reviewed the approved Kisqali dosing card with Dr. Ferraro. Dr. Ferraro said he has used abemaciclib for most of his adjuvant patients so far. The note documents no requests, and no later interactions are recorded before the 2026-03-13 decision time.\",\"recap_evidence\":[{\"record_id\":\"H077-N01\",\"excerpt\":\"Went over the approved dosing card with him.\"},{\"record_id\":\"H077-N01\",\"excerpt\":\"He mentioned he has used abemaciclib for most of his adjuvant patients so far.\"},{\"record_id\":\"H077-N01\",\"excerpt\":\"No requests.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Ferraro whether he has any questions or resource needs following the 2026-02-11 dosing card review, and route any in-depth scientific or off-label questions to medical information or an MSL.\",\"Confirm visit logistics and the preferred contact for follow-up at Cedar Bend, since the single prior record gives no office or staff details.\"],\"clarification_questions\":[\"The record's speaker field says 'physician', but the text reads as a rep's note ('Saw Dr. Ferraro'). Can you confirm who authored it, so statements are attributed correctly?\",\"Are there any interactions with Dr. Ferraro or Cedar Bend staff since 2026-02-11 that were not recorded, such as requests, questions or reported patient experiences, that should be included before the visit?\",\"Does the visit include office staff, such as nurses or schedulers, whose practical oral-therapy education needs should be planned for, for example via the hypothetical clinical educator pathway (A12)?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H077-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3536,
+    "output_tokens": 839,
+    "reported_cost_usd": 0.0328819,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.029,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.024
+}

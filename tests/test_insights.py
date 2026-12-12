@@ -291,6 +291,32 @@ def test_same_topic_after_resolution_is_a_new_issue():
     assert [i.note_id for i in cc_data.access_issues(ins)] == ["H035-N01", "H035-N04"]
 
 
+def _resolved_by(note_id: str, speaker: str = "physician") -> dict:
+    return {"note_id": note_id, "status": "complete",
+            "extraction": {"access_status_update": {"status": "resolved_per_office",
+                                                    "speaker_role": speaker}}}  # fmt: skip
+
+
+def test_one_resolved_note_never_closes_issues_with_different_topics():
+    """Cautious rule (Dec 11): H039-N03 "the pharmacy issue got handled, she thinks" carries no topic, and two
+    issues with different topics are open there, so neither counts as resolved: both stay open as unclear."""
+    ins = {"themes": [_theme("H039-N01", "specialty_pharmacy"), _theme("H039-N02", "other_access")],
+           "records": [_resolved_by("H039-N03")]}  # fmt: skip
+    issues = cc_data.access_issues(ins)
+    assert [i.status for i in issues] == ["office_update_topic_unclear"] * 2
+    assert all(i.status in cc_data.OPEN_STATUSES for i in issues)
+    assert issues[0].status_source == "H039-N03 (physician)"
+
+
+def test_one_resolved_note_still_closes_a_single_open_issue():
+    ins = {
+        "themes": [_theme("H035-N01", "coverage_process")],
+        "records": [_resolved_by("H035-N03")],
+    }
+    (issue,) = cc_data.access_issues(ins)
+    assert issue.status == "resolved_per_office"
+
+
 # ---- isolation and app smoke ----
 
 

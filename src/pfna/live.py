@@ -33,7 +33,9 @@ from .safety_screen import screen_note
 from .schemas import Note, RunStatus, SafetyResult
 
 ROOT = Path(__file__).resolve().parents[2]
-LIVE_RUNS = ROOT / "runs/live"
+LIVE_RUNS = Path(
+    os.environ.get("PFNA_LIVE_RUNS_DIR") or ROOT / "runs/live"
+)  # tests: a throwaway dir
 PHASE = "live_demo"
 _LEVEL = {
     SafetyResult.none_detected.value: 0,
@@ -121,10 +123,11 @@ def _tags(note: Note, client, attempts: int = 2) -> tuple[dict | None, str, list
 
 def process_note(
     note_id: str, kind: str | None = None, *, clients: dict | None = None,
-    crm_dir: Path | None = None, runs_dir: Path | None = LIVE_RUNS,
+    crm_dir: Path | None = None, runs_dir: Path | None = None,
 ) -> dict:  # fmt: skip
     """Run all steps for one saved live note, store the result in the CRM and return it."""
     kind = kind or backend()
+    runs_dir = runs_dir or LIVE_RUNS  # looked up at call time, so tests can redirect it
     row = crm.get_note(note_id, crm_dir)
     if row is None:
         raise KeyError(note_id)
@@ -133,14 +136,17 @@ def process_note(
     events = load_events(data / "followup_events.csv")
     note = next(n for n in notes if n.note_id == note_id)
     run_id = f"{datetime.now():%Y%m%d-%H%M%S}-live-{note_id}-{uuid.uuid4().hex[:4]}"
-    pricing = Pricing.load()
-    raw = clients or make_clients(kind, run_id)
-    c = {k: _Metered(v, pricing) for k, v in raw.items()}
+    c: dict[str, _Metered] = {}
     errors: list[str] = []
     start = time.perf_counter()
 
     out: dict = {"backend": kind}
     try:
+        # Inside the try: a client that cannot start (e.g. no `claude` binary, no API key) must
+        # still save an incomplete result, so the note reaches drug safety (A26), never vanishes.
+        pricing = Pricing.load()
+        raw = clients or make_clients(kind, run_id)
+        c = {k: _Metered(v, pricing) for k, v in raw.items()}
         # 1. independent second safety check
         screen = screen_note(note, c["screen"])
         out["screen_json"] = screen.model_dump_json()

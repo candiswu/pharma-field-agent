@@ -1,6 +1,8 @@
-# Command Center talk track (demo, ~3 minutes)
+# Field Insights Hub talk track (demo, ~3 minutes)
 
-How to describe each screen out loud. Numbers are approved_v4, as of Jun 30 2026 (same as docs/NUMBERS.md).
+(The back-office app was called "Command Center" in early docs; on screen it is the Field Insights Hub.)
+
+How to describe each screen out loud. Numbers are approved_v5 (9 reps, 292 notes), as of Jun 30 2026 (same as docs/NUMBERS.md).
 All data is fictional; dollars are labeled estimates (A10).
 
 ## Opening line
@@ -19,22 +21,24 @@ answers one decision that person makes every week."
 
 ## Overview (everyone, especially leadership)
 "Four numbers a VP reads first, then what to act on this week."
-- **NBRx vs goal 77%, up 10 pts since March.** New patients vs the forecast-based goal that drives incentive
+- **NBRx vs goal 80%, up 3 pts since March.** New patients vs the forecast-based goal that drives incentive
   pay (S025). Still under goal, but climbing.
-- **Revenue at risk $838,080 (red, up $139,680).** 12 open access issues × 18% of new oral oncology scripts
-  never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $216,000.
-- **Value protected $488,880.** 7 issues the office reports resolved × the same amount. "An estimate, not
-  proof we caused it."
-- **Safety on time 67% (10 of 15), down 3 pts.** Forwarded to drug safety within 24 hours / one business day
-  (A4). The target is 100%, so the "Urgent" line below points straight at the 5 late ones.
+- **Revenue at risk $2,095,200 (red, up $488,880).** 30 open or unknown access issues × 18% of new oral oncology scripts
+  never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $540,000. It is an AI reading
+  of the notes, so it moves between runs (21 → 26 issues on an earlier rerun): say "estimate".
+- **Value protected $558,720.** 8 issues the office reports resolved × the same amount. "An estimate, not
+  proof we caused it." If one office note says "it's handled" while issues on different topics are open there,
+  none counts as resolved (shown as "Office update, topic unclear"): we never guess which one they meant.
+- **Safety on time 65% (11 of 17), down 8 pts.** Forwarded to drug safety within 24 hours / one business day
+  (A4). The target is 100%, so the "Urgent" line below points straight at the 6 late ones.
 - **What to act on**: urgent / review / this-week items, each one click from the page that fixes it.
-- **Platform team** (collapsed): cost per brief, quality and data review are for IT / AI ops, not for business
-  users, so they sit out of the way.
+- (The platform pages, cost, quality and data review, were removed from the demo app on Dec 11, SPEC v1.26; their
+  numbers are on the slides and in `docs/NUMBERS.md`.)
 
 ## Field leadership (district / regional sales director)
 "Are we on goal, where are patient starts at risk, and are safety reports on time?"
 - **Month selector (Jan–Jun)**: rewinds the whole page to what was known at that month end (no future data).
-  Demo move: click **Mar**, then **Jun**: open issues 10 → 12, at risk $698,400 → $838,080, NBRx 67% → 77%.
+  Demo move: click **Mar**, then **Jun**: open issues 23 → 30, at risk $1,606,320 → $2,095,200, NBRx 77% → 80%.
   In Q1 there are no arrows because there's no earlier quarter in the pilot to compare with.
 - **Scorecard**: three numbers a sales leader owns: NBRx vs goal (IC goals), revenue at risk, safety on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
@@ -49,30 +53,35 @@ answers one decision that person makes every week."
 
 ## Brand insights (brand team / marketing)
 "Are we winning the market, and why?" Read top to bottom: **result → why → where to act**.
-- **Top line** (bold, built from the data): Kisqali's NBRx share is flat at ~54% while CDK4/6 new patients grew 38%;
-  Grow doctors give Kisqali 45% of new patients and reps there mostly hear education needs and access barriers.
+- **Top line** (bold, built from the data): Kisqali's new-patient share is down at about 54% (Apr–May) while CDK4/6
+  new patients grew 21%; Grow doctors write 36% of CDK4/6 prescriptions but give Kisqali 41% of their new patients,
+  and reps there mostly hear education needs and access barriers.
   Say "directional, not a cause": notes show where to look, not why share moved.
 - **1. Result: brand performance** (syndicated Rx, ~2-week lag): tiles on one baseline (Apr–May vs Jan–Feb). Say it
-  straight: NBRx is up 38% because the whole CDK4/6 market grew; NBRx share is flat. TRx share is up 5 pts and the
-  TRx gap narrows partly by itself (3-year vs 2-year course): TRx is a lagging indicator.
+  straight: NBRx is up 16% but the whole CDK4/6 market grew 21%, so NBRx share slipped 2 pts to 54%. TRx share is up
+  4 pts and the TRx gap to the competitor narrows (441 → 142 a month) partly by itself (3-year vs 2-year course): TRx
+  is a lagging indicator.
 - **2. Why: what the field is hearing**: notes by theme. The change compares each theme's **share of notes** in Q2
-  with Q1 (Q2 has 72 notes vs 112), e.g. education needs 34% → 24%. "Hidden" = under the privacy minimum (5 notes from
+  with Q1 (Q2 has 121 notes vs 171), e.g. education needs 39% → 37%, access barriers 22% → 13%. "Hidden" = under the privacy minimum (5 notes from
   3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no good/bad colour.
 - **3. Most common topics**: one colour, bars labelled "notes · theme". What to build MLR-approved materials for next.
   Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
 - **4. Where to act: HCP segmentation** (draft rules): how commercial teams already segment, potential (CDK4/6
   volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. PFNA adds *why*: what reps hear.
-  - **Access, every segment**: 12 issues with no resolution logged go to the access & reimbursement (hub) team
-    whatever the segment: revenue at risk $838,080, an estimate at WAC list price, not a forecast. Access help is
-    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 4 of the 12 sit with Light touch
+  - **Access, every segment**: 30 issues with no resolution logged go to the access & reimbursement (hub) team
+    whatever the segment: revenue at risk $2,095,200, an estimate at WAC list price, not a forecast. Access help is
+    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 9 of the 30 sit with Light touch
     doctors, whom a volume-based call plan sees least.
-  - **Grow**: 15 doctors, 44% of volume, Kisqali 45% of new patients vs 55% across all doctors (Jan–May): more call
+  - **Grow**: 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all doctors (Jan–May): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
     days: check the call plan.
-  - **Why is Defend "numbers hidden"?** Only 2 doctors fall in it. Under 3, its shares would be those two doctors'
-    own prescribing, so we show the size only. More doctors in the data (a full district) make it appear.
+  - **Why is Defend "numbers hidden" with 9 doctors?** "Too early to tell" has only 1 doctor, so its numbers are
+    hidden (they would be that doctor's own prescribing). Shares add up to 100%, so if only that one were hidden it
+    could be worked out by subtraction; the next smallest segment, Defend, is hidden too (A18's rule). We show sizes
+    only for both.
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
-  2 · 2 · 2 (A17), which shows what a full district would look like (15 of 24 topics instead of 5). Demo numbers are
+  2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
+  why we scaled the pilot; the demo rule shows 22. Demo numbers are
   for illustration, not decisions. Segments keep their 3-doctor rule in both.
 - **Industry terms on this page** (expander on every page): worded after our course glossary (Week 1 handout, S106):
   NBRx vs NRx vs TRx, share, Rx panel / syndicated data, decile, writer, targeting / segmentation, reach and frequency,

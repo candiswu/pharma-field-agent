@@ -1,0 +1,85 @@
+{
+  "run_id": "H062-pre-0429",
+  "mode": "pre_call",
+  "hcp_id": "H062",
+  "decision_at": "2026-04-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 the rep showed Dr. Ostrander the NATALEE summary, and he asked for patient brochures for the office. On 2026-02-18 his coordinator asked for help checking a new adjuvant Kisqali patient's insurance benefits; the rep gave her the access contact's details and sent an introduction on 2026-02-19. On 2026-03-25 the coordinator said the patient's coverage came through and the patient is set to start. No records exist after 2026-03-25.",
+    "recap_evidence": [
+      {
+        "record_id": "H062-N01",
+        "excerpt": "He asked for patient brochures for the office."
+      },
+      {
+        "record_id": "H062-N02",
+        "excerpt": "asked for help checking the patient's insurance benefits before the first fill"
+      },
+      {
+        "record_id": "H062-E01",
+        "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+      },
+      {
+        "record_id": "H062-N03",
+        "excerpt": "She said the patient's coverage came through and the patient is set to start."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Ostrander asked for patient brochures for the office; no record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "No follow-up event or later note mentions the brochures. Delivery status, quantity and which brochures are all unknown.",
+        "evidence": [
+          {
+            "record_id": "H062-N01",
+            "excerpt": "He asked for patient brochures for the office."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Ostrander or his office whether the patient brochures he requested on 2026-01-14 were ever received, and provide approved brochures if they were not.",
+      "Ask the coordinator whether the office has any further access or benefits-verification needs, and route any to the access & reimbursement contact."
+    ],
+    "clarification_questions": [
+      "Did you deliver the patient brochures Dr. Ostrander asked for in January, even though no record documents it?",
+      "Which brochures, and how many, does the office want, so you can bring the right approved materials?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 the rep showed Dr. Ostrander the NATALEE summary, and he asked for patient brochures for the office. On 2026-02-18 his coordinator asked for help checking a new adjuvant Kisqali patient's insurance benefits; the rep gave her the access contact's details and sent an introduction on 2026-02-19. On 2026-03-25 the coordinator said the patient's coverage came through and the patient is set to start. No records exist after 2026-03-25.\",\"recap_evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"},{\"record_id\":\"H062-N02\",\"excerpt\":\"asked for help checking the patient's insurance benefits before the first fill\"},{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"},{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"}],\"outstanding_items\":[{\"description\":\"Dr. Ostrander asked for patient brochures for the office; no record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"No follow-up event or later note mentions the brochures. Delivery status, quantity and which brochures are all unknown.\",\"evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Ostrander or his office whether the patient brochures he requested on 2026-01-14 were ever received, and provide approved brochures if they were not.\",\"Ask the coordinator whether the office has any further access or benefits-verification needs, and route any to the access & reimbursement contact.\"],\"clarification_questions\":[\"Did you deliver the patient brochures Dr. Ostrander asked for in January, even though no record documents it?\",\"Which brochures, and how many, does the office want, so you can bring the right approved materials?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N01",
+    "H062-N02",
+    "H062-N03",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3852,
+    "output_tokens": 964,
+    "reported_cost_usd": 0.0379021,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.661,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.646
+}

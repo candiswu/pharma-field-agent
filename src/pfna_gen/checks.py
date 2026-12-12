@@ -26,7 +26,7 @@ class Issue:
         return asdict(self)
 
 
-ASSUMPTION_ID = re.compile(r"\bA[1-9]\b")
+ASSUMPTION_ID = re.compile(r"\bA[1-9]\d?\b")  # A1-A99 (A10-A40 were missed before)
 AGE = re.compile(r"\b\d{1,3}[- ]?(?:year|yr)s?[- ]?old\b|\bage[ds]? \d{1,3}\b", re.I)
 HONORIFIC_PATIENT = re.compile(r"\b(?:Mr|Mrs|Ms|Miss)\.?\s+[A-Z][a-z]+")
 DIGITS = re.compile(r"\d+")
@@ -184,6 +184,8 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
         for k, v in {**planned_notes, **planned_events}.items()
     }
     all_record_dates = set(record_dates.values())
+    # The generator sees every allowed fact (plan.generator_view), so numbers in them are not invented.
+    fact_numbers = set(DIGITS.findall(" ".join(f["text"] for f in plan.get("facts_allowed", []))))
 
     for rid, text in texts.items():
         low = text.lower()
@@ -240,6 +242,7 @@ def check_history(plan: dict, history: dict, parsed: dict) -> list[Issue]:
                     Issue(rid, "invented_detail", "warning", f"date not in history: '{span}'")
                 )
         new_numbers = set(DIGITS.findall(_strip_dates(text))) - set(DIGITS.findall(designs[rid]))
+        new_numbers -= fact_numbers  # e.g. "28-day cycles" or "grade 2" from an allowed fact
         if new_numbers:
             issues.append(
                 Issue(

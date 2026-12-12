@@ -1,0 +1,86 @@
+{
+  "run_id": "H055-pre-0326",
+  "mode": "pre_call",
+  "hcp_id": "H055",
+  "decision_at": "2026-03-26T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-05 the rep met Dr. Oyelaran at Northvale Cancer Institute and reviewed the adjuvant indication using the approved visual aid. Dr. Oyelaran asked whether one of his patients with high-risk node-negative disease would have qualified for NATALEE. The rep declined to discuss a specific patient, pointed to the clinical studies section of the PI, and offered a medical information request, which he accepted. The rep recorded submitting that request the same day; no response is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H055-N01",
+        "excerpt": "Went through the adjuvant indication with him using the approved visual aid."
+      },
+      {
+        "record_id": "H055-N01",
+        "excerpt": "He asked whether a patient of his with high-risk node-negative disease would have qualified for NATALEE."
+      },
+      {
+        "record_id": "H055-N01",
+        "excerpt": "Told him I can't speak to a specific patient and showed him where the clinical studies section of the PI describes who was enrolled."
+      },
+      {
+        "record_id": "H055-E01",
+        "excerpt": "Submitted a medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease. It was submitted, but no response from medical information is documented.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether medical information has contacted Dr. Oyelaran or answered the question.",
+        "evidence": [
+          {
+            "record_id": "H055-N01",
+            "excerpt": "Offered a medical information request for anything beyond that, and he agreed."
+          },
+          {
+            "record_id": "H055-E01",
+            "excerpt": "Submitted a medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Oyelaran whether he has received a response to the medical information request on NATALEE eligibility for high-risk node-negative disease that was submitted on 2026-02-05.",
+      "If he has not received a response or has further questions, offer to follow up through medical information or connect him with an MSL rather than discussing the substance yourself."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed that it responded to Dr. Oyelaran's 2026-02-05 request, so you know whether to check on its status before the visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-05 the rep met Dr. Oyelaran at Northvale Cancer Institute and reviewed the adjuvant indication using the approved visual aid. Dr. Oyelaran asked whether one of his patients with high-risk node-negative disease would have qualified for NATALEE. The rep declined to discuss a specific patient, pointed to the clinical studies section of the PI, and offered a medical information request, which he accepted. The rep recorded submitting that request the same day; no response is documented.\",\"recap_evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Went through the adjuvant indication with him using the approved visual aid.\"},{\"record_id\":\"H055-N01\",\"excerpt\":\"He asked whether a patient of his with high-risk node-negative disease would have qualified for NATALEE.\"},{\"record_id\":\"H055-N01\",\"excerpt\":\"Told him I can't speak to a specific patient and showed him where the clinical studies section of the PI describes who was enrolled.\"},{\"record_id\":\"H055-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease.\"}],\"outstanding_items\":[{\"description\":\"Medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease. It was submitted, but no response from medical information is documented.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether medical information has contacted Dr. Oyelaran or answered the question.\",\"evidence\":[{\"record_id\":\"H055-N01\",\"excerpt\":\"Offered a medical information request for anything beyond that, and he agreed.\"},{\"record_id\":\"H055-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Oyelaran's question on NATALEE eligibility for high-risk node-negative disease.\"}]}],\"discussion_objectives\":[\"Ask Dr. Oyelaran whether he has received a response to the medical information request on NATALEE eligibility for high-risk node-negative disease that was submitted on 2026-02-05.\",\"If he has not received a response or has further questions, offer to follow up through medical information or connect him with an MSL rather than discussing the substance yourself.\"],\"clarification_questions\":[\"Has medical information confirmed that it responded to Dr. Oyelaran's 2026-02-05 request, so you know whether to check on its status before the visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H055-N01",
+    "H055-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3703,
+    "output_tokens": 1125,
+    "reported_cost_usd": 0.039790200000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.761,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.755
+}

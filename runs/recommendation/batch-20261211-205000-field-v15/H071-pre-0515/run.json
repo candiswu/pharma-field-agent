@@ -1,0 +1,79 @@
+{
+  "run_id": "H071-pre-0515",
+  "mode": "pre_call",
+  "hcp_id": "H071",
+  "decision_at": "2026-05-15T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-06, during a virtual visit, the rep reviewed the NATALEE summary and the adjuvant indication; Dr. Baptiste said he uses Kisqali for metastatic patients and has mostly used abemaciclib in early breast cancer. On 2026-03-27, at an in-person meeting at Seagrass, his nurse asked that future visits be virtual because the office is short-staffed. At that meeting Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now. No questions, resource requests or safety information are documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H071-N01",
+        "excerpt": "He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib."
+      },
+      {
+        "record_id": "H071-N02",
+        "excerpt": "The nurse asked that future visits be virtual, since the office is short-staffed."
+      },
+      {
+        "record_id": "H071-N02",
+        "excerpt": "Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Baptiste's nurse asked that future visits be virtual because the office is short-staffed. No record shows whether the upcoming visit has been set up as virtual.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether the request was acknowledged or whether the office still prefers virtual visits.",
+        "evidence": [
+          {
+            "record_id": "H071-N02",
+            "excerpt": "The nurse asked that future visits be virtual, since the office is short-staffed."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm that the upcoming visit is set up as virtual, as the nurse requested on 2026-03-27, and check whether that is still the office's preference.",
+      "Ask whether Dr. Baptiste or his staff have any questions or resource needs about the adjuvant indication, and route anything off-label or in-depth scientific to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has the upcoming visit already been scheduled as virtual, in line with the nurse's 2026-03-27 request?",
+      "Should the nurse be included in the virtual visit, or is it with Dr. Baptiste only?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-06, during a virtual visit, the rep reviewed the NATALEE summary and the adjuvant indication; Dr. Baptiste said he uses Kisqali for metastatic patients and has mostly used abemaciclib in early breast cancer. On 2026-03-27, at an in-person meeting at Seagrass, his nurse asked that future visits be virtual because the office is short-staffed. At that meeting Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now. No questions, resource requests or safety information are documented.\",\"recap_evidence\":[{\"record_id\":\"H071-N01\",\"excerpt\":\"He said he uses Kisqali for his metastatic patients, but in early breast cancer he has mostly used abemaciclib.\"},{\"record_id\":\"H071-N02\",\"excerpt\":\"The nurse asked that future visits be virtual, since the office is short-staffed.\"},{\"record_id\":\"H071-N02\",\"excerpt\":\"Dr. Baptiste said he is staying with abemaciclib in the adjuvant setting for now.\"}],\"outstanding_items\":[{\"description\":\"Dr. Baptiste's nurse asked that future visits be virtual because the office is short-staffed. No record shows whether the upcoming visit has been set up as virtual.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether the request was acknowledged or whether the office still prefers virtual visits.\",\"evidence\":[{\"record_id\":\"H071-N02\",\"excerpt\":\"The nurse asked that future visits be virtual, since the office is short-staffed.\"}]}],\"discussion_objectives\":[\"Confirm that the upcoming visit is set up as virtual, as the nurse requested on 2026-03-27, and check whether that is still the office's preference.\",\"Ask whether Dr. Baptiste or his staff have any questions or resource needs about the adjuvant indication, and route anything off-label or in-depth scientific to medical information or an MSL.\"],\"clarification_questions\":[\"Has the upcoming visit already been scheduled as virtual, in line with the nurse's 2026-03-27 request?\",\"Should the nurse be included in the virtual visit, or is it with Dr. Baptiste only?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H071-N01",
+    "H071-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3717,
+    "output_tokens": 984,
+    "reported_cost_usd": 0.0372885,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.826,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.815
+}

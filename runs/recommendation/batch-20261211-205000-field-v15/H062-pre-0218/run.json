@@ -1,0 +1,74 @@
+{
+  "run_id": "H062-pre-0218",
+  "mode": "pre_call",
+  "hcp_id": "H062",
+  "decision_at": "2026-02-18T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 the rep had a short visit with Dr. Ostrander at Lakemont Oncology and showed him the NATALEE summary. Dr. Ostrander asked for patient brochures for the office. No later records document any follow-up.",
+    "recap_evidence": [
+      {
+        "record_id": "H062-N01",
+        "excerpt": "Saw Dr. Ostrander at Lakemont Oncology. Short visit; showed him the NATALEE summary."
+      },
+      {
+        "record_id": "H062-N01",
+        "excerpt": "He asked for patient brochures for the office."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Ostrander asked for patient brochures for the office. No record shows they were delivered.",
+        "known_status": null,
+        "uncertainty": "No follow-up record exists, so it is unknown whether brochures were provided, which brochures were meant, or how many.",
+        "evidence": [
+          {
+            "record_id": "H062-N01",
+            "excerpt": "He asked for patient brochures for the office."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Ostrander or his office whether the patient brochures he requested on 2026-01-14 were received, and provide approved brochures if they are still needed."
+    ],
+    "clarification_questions": [
+      "Were the patient brochures Dr. Ostrander requested on 2026-01-14 delivered at any point since that visit, and if so, when?",
+      "Did Dr. Ostrander say which brochures he wanted (for example, Kisqali patient education materials) and how many the office needs?",
+      "Record H062-N01 is labeled speaker 'physician' but reads as a rep-written note; who actually authored it?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 the rep had a short visit with Dr. Ostrander at Lakemont Oncology and showed him the NATALEE summary. Dr. Ostrander asked for patient brochures for the office. No later records document any follow-up.\",\"recap_evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"Saw Dr. Ostrander at Lakemont Oncology. Short visit; showed him the NATALEE summary.\"},{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"}],\"outstanding_items\":[{\"description\":\"Dr. Ostrander asked for patient brochures for the office. No record shows they were delivered.\",\"known_status\":null,\"uncertainty\":\"No follow-up record exists, so it is unknown whether brochures were provided, which brochures were meant, or how many.\",\"evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Ostrander or his office whether the patient brochures he requested on 2026-01-14 were received, and provide approved brochures if they are still needed.\"],\"clarification_questions\":[\"Were the patient brochures Dr. Ostrander requested on 2026-01-14 delivered at any point since that visit, and if so, when?\",\"Did Dr. Ostrander say which brochures he wanted (for example, Kisqali patient education materials) and how many the office needs?\",\"Record H062-N01 is labeled speaker 'physician' but reads as a rep-written note; who actually authored it?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3524,
+    "output_tokens": 793,
+    "reported_cost_usd": 0.0317006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.177,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.174
+}

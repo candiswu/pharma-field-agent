@@ -1,0 +1,74 @@
+{
+  "run_id": "H064-pre-0319",
+  "mode": "pre_call",
+  "hcp_id": "H064",
+  "decision_at": "2026-03-19T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a 2026-02-09 visit note at Grand Lake Oncology, in which the dosing card was reviewed with Dr. Kessler. The note records that Dr. Kessler asked for a meeting with her nurse practitioner, who sees many of her adjuvant patients. No later record documents that this meeting took place.",
+    "recap_evidence": [
+      {
+        "record_id": "H064-N01",
+        "excerpt": "Reviewed the dosing card with her."
+      },
+      {
+        "record_id": "H064-N01",
+        "excerpt": "She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Kessler asked that the rep also meet her nurse practitioner, who sees many of her adjuvant patients. No record documents that the meeting was scheduled or held.",
+        "known_status": null,
+        "uncertainty": "No follow-up is recorded after 2026-02-09. The NP's name and availability are not documented.",
+        "evidence": [
+          {
+            "record_id": "H064-N01",
+            "excerpt": "She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the meeting Dr. Kessler requested with her nurse practitioner has happened, and if not, arrange it at a time that suits the practice."
+    ],
+    "clarification_questions": [
+      "Has the requested meeting with Dr. Kessler's nurse practitioner already happened outside the documented records?",
+      "What is the nurse practitioner's name, and what is the best way to schedule time with them at Grand Lake Oncology?",
+      "Did Dr. Kessler or the nurse practitioner want any specific material or topic covered, beyond the dosing card already reviewed?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a 2026-02-09 visit note at Grand Lake Oncology, in which the dosing card was reviewed with Dr. Kessler. The note records that Dr. Kessler asked for a meeting with her nurse practitioner, who sees many of her adjuvant patients. No later record documents that this meeting took place.\",\"recap_evidence\":[{\"record_id\":\"H064-N01\",\"excerpt\":\"Reviewed the dosing card with her.\"},{\"record_id\":\"H064-N01\",\"excerpt\":\"She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients.\"}],\"outstanding_items\":[{\"description\":\"Dr. Kessler asked that the rep also meet her nurse practitioner, who sees many of her adjuvant patients. No record documents that the meeting was scheduled or held.\",\"known_status\":null,\"uncertainty\":\"No follow-up is recorded after 2026-02-09. The NP's name and availability are not documented.\",\"evidence\":[{\"record_id\":\"H064-N01\",\"excerpt\":\"She asked that I also meet her nurse practitioner, who sees many of her adjuvant patients.\"}]}],\"discussion_objectives\":[\"Confirm whether the meeting Dr. Kessler requested with her nurse practitioner has happened, and if not, arrange it at a time that suits the practice.\"],\"clarification_questions\":[\"Has the requested meeting with Dr. Kessler's nurse practitioner already happened outside the documented records?\",\"What is the nurse practitioner's name, and what is the best way to schedule time with them at Grand Lake Oncology?\",\"Did Dr. Kessler or the nurse practitioner want any specific material or topic covered, beyond the dosing card already reviewed?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H064-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3537,
+    "output_tokens": 812,
+    "reported_cost_usd": 0.0323386,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.425,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.154
+}
