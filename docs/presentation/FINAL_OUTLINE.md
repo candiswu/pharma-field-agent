@@ -4,7 +4,7 @@ Draft by Kira, Dec 4; cut from 35 to 20 minutes on Dec 10; **re-timed to exactly
 review** (the professor timed the old plan at 22–25 minutes: the demo script alone ran 8½–10½ minutes plus a second
 close). The instructor and the mentor will both be in the room. Every number comes from `docs/NUMBERS.md`
 (`python scripts/numbers_sheet.py`): re-run it before building slides and again the night before. All data is
-fictional; every dollar is a labeled estimate (A10). The same story in writing: `docs/deliverables/EXEC_MEMO.md`; on
+fictional; every dollar is a labeled estimate (A10). The same story in writing: the final report (https://claude.ai/artifact/B2n7ycqtEKwMc7Efwb8dGQ); on
 one slide: `docs/deliverables/one_slider.html`.
 
 Rule from `docs/BUSINESS_CASE.md`: each section answers **who** uses it, **what decision** changes and **which metric

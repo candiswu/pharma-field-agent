@@ -23,7 +23,7 @@ list price, S094; a sized opportunity for a pilot to test, not a result).
 
 | Deliverable | Where |
 |---|---|
-| Executive memo (2–4 pages) | [`docs/deliverables/EXEC_MEMO.md`](docs/deliverables/EXEC_MEMO.md) |
+| Final report (4 pages + references; replaces the executive memo) | [`docs/deliverables/PFNA_final_report.pdf`](docs/deliverables/PFNA_final_report.pdf) (editable source: [PFNA final report](https://claude.ai/artifact/B2n7ycqtEKwMc7Efwb8dGQ) in Claude Docs) |
 | One-slide summary | [`docs/deliverables/one_slider.html`](docs/deliverables/one_slider.html) (open in a browser) |
 | 20-minute presentation outline and Q&A prep | [`docs/presentation/FINAL_OUTLINE.md`](docs/presentation/FINAL_OUTLINE.md) |
 | Notebook that re-runs the evidence | [`notebooks/PFNA_walkthrough.ipynb`](notebooks/PFNA_walkthrough.ipynb) |
