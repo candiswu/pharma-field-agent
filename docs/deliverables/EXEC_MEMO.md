@@ -45,7 +45,7 @@ cancer, US). It has two apps on one engine:
 |---|---|---|---|
 | Rep Assistant | One rep, own call plan only | What to bring and resolve on the next visit; who should handle a request | Open follow-ups |
 | Field Insights Hub: field leadership | District and regional managers | Where to coach and send access support first | NBRx attainment vs goal, share of new CDK4/6 patients, access issues at risk |
-| Field Insights Hub: drug-safety queue | Drug safety intake | Is a field report complete and on time | Reports forwarded within 24 h |
+| Field Insights Hub: drug-safety queue | Drug safety intake | Is a field report complete and on time | Reports forwarded within one business day (A4) |
 | Field Insights Hub: brand insights, AI operations | Brand team; commercial ops / IT | Which themes need action; whether to scale | Field themes by region; cost per brief |
 
 **How a note becomes a decision.** After a call the rep types or dictates a note. A language model reads that
@@ -71,7 +71,7 @@ Managers see territory totals, never a rep's note text and never a rep ranking.
 6. **No new marketing claims.** PFNA only points to approved (MLR) materials by name.
 
 **Data.** Real call notes are confidential, so a separate synthetic-data agent wrote 292 fictional notes about 74
-doctors from 9 reps over January–June 2026, from scenario plans grounded in a register of 106 sources, and revised
+doctors from 9 reps over January–June 2026, from scenario plans grounded in a register of 125 sources, and revised
 them after the mentor's review. Every note has a recorded human decision; the newest 108 were approved in one batch
 after an independent review agent's passes. Business data sits beside them: territories,
 call plans, goals and call logs, and syndicated-style prescription data for every target doctor, shaped to Kisqali's
@@ -89,16 +89,16 @@ scored by the same scorer. An evaluation gate blocks any prompt, model or data c
 | Measure | Result | Comparison / range |
 |---|---|---|
 | Held-out cases passing every check: **official** (first run, frozen keys, prompt v13) | **100 of 105 (95.2%)** | 95% interval about 89–98% |
-| Held-out, current prompt v15, on the corrected keys | **102 of 105 (97.1%)** | Keyword rules on the same keys: 61 of 105 (58.1%); intervals do not overlap (92–99% vs 49–67%). Not a blind test (see below) |
+| Held-out, current prompt v15, on the corrected keys | **102 of 105 (97.1%)** | Keyword rules on the same keys: 61 of 105 (58.1%); intervals do not overlap (92–99% vs 49–67%). Not a blind test (see below). On the same keys v13 scores 104 of 105, so v15 is no measurable gain in pass rate; we kept it because the main assistant alone then caught every safety case |
 | Open items given the right status before a visit | **21 of 21** | Keyword rules: 11 of 21 |
-| Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** | Every quote found in the note it cites; no fabricated citation |
-| Safety cases caught, held-out | **No misses on 16 positives** (95% lower bound about 81%) | Main assistant alone (v15): 16 caught, 0 false alarms. With the second check: precision 64%. Some keyword rules were written after the one miss was known (A24) |
+| Speaker kept (after-call cases); required evidence cited (all) | **84 of 84; 105 of 105** (v15; the official v13 run kept the speaker in 83 of 84) | Every quote found in the note it cites; no fabricated citation |
+| Safety cases caught, held-out | **No misses on 16 positives** (8 distinct safety events, each scored after the call and in the pre-call brief; 95% lower bound about 63% by event) | Main assistant alone (v15): 16 caught, 0 false alarms. With the second check: precision 64%. Some keyword rules were written after the one miss was known (A24) |
 | Dev cases passing every check | **126 of 126** | Used for tuning |
 | Cost and speed per brief | **$0.037**, median 6.4 s | API-equivalent prices |
 | Open or unknown access issues at end of pilot | **30** | Each counted once, however many notes mention it; an office note never resolves issues with different topics |
 | Revenue at risk behind those issues (estimate) | **$2,095,200** | $540,000 at the conservative $100k per patient |
 | Value at stake in issues the office reports resolved (estimate) | **$558,720** (8 issues) | Not proof that PFNA caused the resolution |
-| Safety flags forwarded within 24 hours (simulated) | **11 of 17** | The queue shows the 6 not forwarded on time |
+| Safety flags forwarded by the rep within one business day (simulated) | **11 of 17** | The queue shows the 6 not forwarded on time |
 
 **How we got there, and what still fails.** The first held-out run (prompt v13) passed 100 of 105. Reviewing the
 five failures showed four were errors in our own answer key (for example, a nurse's statement the model attributed
@@ -133,7 +133,7 @@ an agreed company plan):
 3. **Go/no-go gates set before the pilot starts:** a 1-in-10 random audit run during the pilot, with no safety misses allowed; the held-out pass rate
    may not drop beyond the gate's limit (A29); the evaluation gate blocks any prompt, model or data change that
    lowers a score (built: `scripts/eval_gate.py`; it passed the v13 → v15 change).
-4. **Involve compliance, drug safety and medical from day one.** Safety routing, the 24-hour target and the
+4. **Involve compliance, drug safety and medical from day one.** Safety routing, the one-business-day target and the
    manager-view rules are company policy decisions. They should be approved by those teams, not set by the tool.
 
 **Positioning.** PFNA does not compete with targeting models that decide *which* doctor to call. It plugs in after
@@ -151,7 +151,7 @@ CRM and any brand.
   on the same notes moved revenue at risk by about 25% (21 → 26 open issues, before the cautious rule), which is why every dollar figure is labelled an estimate.
 - **Safety is over-represented on purpose.** About 1% of real field notes carry a safety signal (mentor, A35);
   the held-out set has 16 safety cases in 105 (15%) so the catch can be measured. And no misses on 16 positives is a small
-  sample: it shows recall is likely above about 80%, not that it is perfect.
+  sample: the 16 cases are 8 distinct events, so it shows recall is likely above about two in three, not that it is perfect.
 - **Small evaluation.** 105 held-out cases from 21 doctors. The automatic checks cannot judge every bad inference;
   a person reviewed those by hand.
 - **Dollars are estimates.** They use Novartis's published list price (S094; net price after
@@ -159,7 +159,7 @@ CRM and any brand.
   count value at stake, not value created.
 - **Prescription data is synthetic.** It follows Kisqali's real direction (sourced), not real counts; it leaves out
   metastatic use, which real pharmacy data cannot separate.
-- **One brand, one indication, one rep workflow,** and a SQLite demo instead of a company CRM. The 24-hour
+- **One brand, one indication, one rep workflow,** and a SQLite demo instead of a company CRM. The one-business-day
   safety forwarding target is a company convention (A4), not a regulation.
 - **Out of scope by design:** sending emails or referrals, patient treatment advice, ranking doctors or reps, and
   model fine-tuning.

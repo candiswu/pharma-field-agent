@@ -64,9 +64,10 @@ ins = load_insights(run_dir) if run_dir else None
 
 
 @st.cache_data(show_spinner=False)
-def _series(run_key: str, n_live: int, n_reviewed: int) -> list[dict]:
-    """Headline numbers at each month end. Cached until the saved run or the live notes change
-    (updates only when data is saved, never on a timer)."""
+def _series(run_key: str, n_live: int, n_reviewed: int, crm_v: int = 0) -> list[dict]:
+    """Headline numbers at each month end. Cached until the saved run or anything in the CRM changes
+    (crm_v also covers safety reports and intake decisions; updates only when data is saved, never on
+    a timer)."""
     return [headline_at(ins, w) for w in month_ends(START, END)]
 
 
@@ -101,11 +102,15 @@ def _kpis() -> None:
     value, rate = float(d["value_per_patient_usd"]), float(d["abandon_rate"])
     per = rate * value
     rs = crm.review_summary()
-    s = _series(str(run_dir), len(crm.live_notes()), sum(rs.get("decisions", {}).values()))
+    s = _series(
+        str(run_dir), len(crm.live_notes()), sum(rs.get("decisions", {}).values()), crm.version()
+    )
     now = s[-1]
     prev = next(h for h in s if h["as_of"] == PREV)
     since = "vs Mar 31"
 
+    # Firewall (QA review, Dec 11): drug safety sees the safety tile only, no dollars or sales.
+    biz = role != "drug_safety"
     with ui.card("ov-kpis"):
         k = st.columns(4)
         att_now, att_prev, att_months = (
@@ -113,9 +118,11 @@ def _kpis() -> None:
             _attainment(PREV),
             _attainment_by_month(END),
         )
-        if att_now is not None:
-            pts = round(100 * (att_now - (att_prev or 0)))
-            kpi(k[0], "New patients vs goal (NBRx)", f"{att_now:.0%}", pts, f"{pts:+d} pts", better="up",
+        if biz and att_now is not None:
+            # No earlier value -> no arrow (a missing value is unknown, not 0: "+80 pts" would be invented).
+            pts = None if att_prev is None else round(100 * (att_now - att_prev))
+            kpi(k[0], "New patients vs goal (NBRx)", f"{att_now:.0%}", pts,
+                None if pts is None else f"{pts:+d} pts", better="up",
                 since=since, trend=[100 * a for a in att_months],
                 help="New-to-brand patients vs goal, year to date; 100% = on goal. The number incentive pay is "
                      "tied to. Small chart: each month's attainment.")  # fmt: skip
@@ -123,22 +130,28 @@ def _kpis() -> None:
             revenue_at_risk(now["open"], rate, value),
             revenue_at_risk(prev["open"], rate, value),
         )
-        kpi(k[1], "Revenue at risk (estimate)", f"${risk_now:,.0f}", risk_now - risk_prev,
-            _money(risk_now - risk_prev),
-            better="down", since=since, trend=[h["open"] * per for h in s],
-            help=f"{now['open']} open or unknown access issues × ${per:,.0f} each. Lower is better.")  # fmt: skip
-        prot_now, prot_prev = (value_protected(now["resolved"], rate, value),
-                               value_protected(prev["resolved"], rate, value))  # fmt: skip
-        kpi(k[2], "Value protected (estimate)", f"${prot_now:,.0f}", prot_now - prot_prev,
-            _money(prot_now - prot_prev),
-            better="up", since=since, trend=[h["resolved"] * per for h in s],
-            help=f"{now['resolved']} access issues the office reports resolved. Higher is better.")  # fmt: skip
+        if biz:
+            kpi(k[1], "Revenue at risk (estimate)", f"${risk_now:,.0f}", risk_now - risk_prev,
+                _money(risk_now - risk_prev),
+                better="down", since=since, trend=[h["open"] * per for h in s],
+                help=f"{now['open']} open or unknown access issues × ${per:,.0f} each. Lower is better.")  # fmt: skip
+            prot_now, prot_prev = (value_protected(now["resolved"], rate, value),
+                                   value_protected(prev["resolved"], rate, value))  # fmt: skip
+            kpi(k[2], "Value protected (estimate)", f"${prot_now:,.0f}", prot_now - prot_prev,
+                _money(prot_now - prot_prev),
+                better="up", since=since, trend=[h["resolved"] * per for h in s],
+                help=f"{now['resolved']} access issues the office reports resolved. Higher is better.")  # fmt: skip
         if now["on_time_rate"] is not None:
-            pts = round(100 * (now["on_time_rate"] - (prev["on_time_rate"] or 0)))
-            kpi(k[3], "Safety reports on time", f"{now['on_time_rate']:.0%}", pts, f"{pts:+d} pts",
+            pts = (
+                None
+                if prev["on_time_rate"] is None
+                else round(100 * (now["on_time_rate"] - prev["on_time_rate"]))
+            )
+            kpi(k[3 if biz else 0], "Safety reports on time", f"{now['on_time_rate']:.0%}", pts,
+                None if pts is None else f"{pts:+d} pts",
                 better="up", since=since, trend=[100 * (h["on_time_rate"] or 0) for h in s],
-                help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded to drug safety within "
-                     "24 hours (one business day). Target: all of them.")  # fmt: skip
+                help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded by the rep within one "
+                     "business day (company convention, A4). Target: all of them.")  # fmt: skip
         legend_line("Small charts: Jan → Jun.")
 
     details(
@@ -154,11 +167,18 @@ def _kpis() -> None:
             "**Value protected** = issues the office reports resolved × the same amount: value at "
             'stake, not proof that PFNA caused the start. An office note saying "it\'s handled" while '
             'issues on different topics are open there resolves none of them ("topic unclear", A19).',
-            "**Safety reports on time** = flags forwarded to drug safety within 24 hours (company "
-            "convention, A4) out of all flags due; a flag never forwarded counts as late.",
+            "**Safety reports on time** = flags the rep forwarded to drug safety within one business "
+            "day (company convention, A4) out of all flags due; a flag never forwarded counts as late.",
             "Back office only: reps cannot sign in, and no page shows note text.",
             "Test notes carry more safety cases than real ones on purpose; in real field notes about "
             "1% carry a safety signal (mentor, A35).",
+        ]
+        if biz
+        else [
+            "Pilot period Jan–Jun 2026, as of Jun 30; the arrow compares with Mar 31 (end of Q1).",
+            "**Safety reports on time** = flags the rep forwarded to drug safety within one business "
+            "day (company convention, A4) out of all flags due; a flag never forwarded counts as late.",
+            "Sales and dollar figures are not shown to drug safety (commercial/safety firewall).",
         ],
     )
 

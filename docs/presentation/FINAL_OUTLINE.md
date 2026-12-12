@@ -1,4 +1,4 @@
-# Final presentation outline (20 minutes + 5 minutes Q&A, Dec 15)
+# Final presentation outline (20 minutes + 5 minutes Q&A): class Mon Dec 14, Johnson & Johnson Tue Dec 15
 
 Draft by Kira, Dec 4; cut from 35 to 20 minutes on Dec 10 to match the course deliverable. The instructor and the
 mentor will both be in the room. Every number comes from `docs/NUMBERS.md` (`python scripts/numbers_sheet.py`):
@@ -100,7 +100,7 @@ Start from the Overview screen the demo ended on.
   way, which is why 100/105 stays the official number. The fifth was a real safety miss (H032). We fixed that pattern
   in v15 using dev examples, but the fix was prompted by a held-out miss, so v15's 102/105 is not a blind test. A
   clean test of v15 needs new held-out cases.
-- **Safety:** no misses on 16 positives in either set (main assistant OR second check); 95% lower bound about 81%.
+- **Safety:** no misses on 16 positives in either set (main assistant OR second check); these are 8 distinct events (each scored after the call and pre-call), so the 95% lower bound is about 63%.
   The story: H032, "a lot of fatigue with CDK4/6 inhibitors". In the v13 run the main assistant missed it in a
   pre-call brief; the second check caught it. That's why we have two. Caveat: some lay-language keyword rules were
   written after that miss was known (A24).
@@ -141,11 +141,12 @@ Start from the Overview screen the demo ended on.
 
 | Likely question | Short answer |
 |---|---|
-| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (106 sources in the register, 56 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
+| Is the data real? | No, it's fictional by design. The mentor approved it. The scenarios follow sourced industry practice (125 sources in the register, 59 with a publication date). How every note was made and checked: `HOW_THE_DATA_WAS_MADE.md`. |
 | How did you get $388k? | List price × expected cycles: 62.8% finish 39 cycles, 19.7% stop early after about 4.5. Anyone who stops for another reason counts as 0, so it's a lower bound. $100k is the conservative scenario. |
 | Did the AI improve outcomes? | We don't claim that. We measure decisions it makes correctly; outcomes need the pilot. |
-| No safety misses: is it perfect? | No. No misses on 16 positives shows recall is likely above about 80%, not that it is perfect, and some keyword rules were added after the H032 miss (A24). That's why the pilot gate is no misses on the audit, measured continuously. |
+| No safety misses: is it perfect? | No. No misses on 16 positives (8 distinct events) shows recall is likely above about two in three, not that it is perfect, and some keyword rules were added after the H032 miss (A24). That's why the pilot gate is no misses on the audit, measured continuously. |
 | Does a real quote prove the finding is right? | No. Code proves the quote is really in the note (ignoring capitals and spacing). Whether it supports the finding is checked by the answer keys in evaluation and by a person in review. |
+| Is v15 better than v13? | Not measurably on pass rate: on the same corrected keys v13 scores 104/105 and v15 102/105. We kept v15 because the main assistant alone then caught every safety case (v13 needed the second check for one). |
 | Isn't your held-out set used up? | Partly, and we say so. The official score is the first run on frozen keys (100/105). The v15 fix was prompted by a held-out miss, so v15's 102/105 is not blind; a clean re-test needs new held-out cases. |
 | The same Claude writes the notes, reviews them and takes the test: circular? | Same model family, yes. What breaks the loop: answer keys reviewed by a person, an independent review agent and a human sign-off on the notes, code checks, and a keyword-rule baseline. Only real notes in a pilot settle it. |
 | Why not have a person review every note? | The mentor said no company can. Drug safety sees every flag; records go to a person only when the rep flags a problem or the AI fails. A real pilot would add a 1-in-10 random audit to measure what auto-accept misses. |
@@ -161,10 +162,10 @@ Start from the Overview screen the demo ended on.
 Use in section 2 (apps), 4 (impact) or Q&A. Each point: what was unrealistic, what we changed, the source.
 
 - **App name.** The back office app is now **Field Insights Hub** (was "Command Center"; professor's feedback).
-- **Brand data follows Kisqali's real direction** (brand_v4). Before: TRx went up 2.6x in five months while new
+- **Brand data follows Kisqali's real direction** (designed in brand_v4; current set brand_v5). Before: TRx went up 2.6x in five months while new
   patients fell, which no real brand does. Now each doctor's patients build up from the Sept 2024 adjuvant approval
   (S001) on therapy for up to 3 years (S009, S039): new patients level off at ~56% of new CDK4/6 starts (Novartis
-  claims above 60% in the US, S084) while TRx keeps rising ~+32% Jan to Jun. Novartis's global sales (all settings,
+  claims above 60% in the US, S084) while TRx keeps rising ~+32% Jan to Jun (design targets on the build's true counts; quote the screen numbers below). Novartis's global sales (all settings,
   direction only) were still growing in early 2026 but more slowly (S083). On the demo screen (Jun 30, Jan-May
   published; approved_v5, 9 reps) TRx reads +18% (Apr–May vs Jan–Feb); Kisqali new patients +16% while CDK4/6 new
   patients grew 21%, so new-patient share slipped 2 pts to 54% (55% year to date): June data is not out yet. The build

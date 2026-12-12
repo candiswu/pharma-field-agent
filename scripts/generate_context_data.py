@@ -4,7 +4,7 @@ Free and deterministic: no model calls. Rules live in config/{calls,territory,fo
 
   python scripts/generate_context_data.py                 # build data/pilot/context/ctx_v1/
   python scripts/generate_context_data.py --set ctx_v2    # another output folder
-  python scripts/generate_context_data.py --check         # rebuild in memory, compare with saved files
+  python scripts/generate_context_data.py --set ctx_v3 --notes data/pilot/approved_v5 --check   # rebuild the current set in memory, compare
   python scripts/generate_context_data.py --set ctx_v2 --notes data/pilot/approved_v4 data/pilot/generated/smoke-1
 """
 

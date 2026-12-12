@@ -746,7 +746,7 @@ def revenue_at_risk(open_issues: int, abandon_rate: float, value_per_patient: fl
     """A10 estimate: open access issues × chance the patient never starts × value per patient.
 
     One access issue ≈ one patient start at stake. Rx volume is NOT multiplied in (that would
-    double count); it is shown beside the estimate to prioritize where to send access support.
+    double count) and never decides who gets access support: every open issue does (A2, OIG).
     """
     return open_issues * abandon_rate * value_per_patient
 

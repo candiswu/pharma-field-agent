@@ -670,3 +670,11 @@ def test_live_safety_card_shows_a_repeated_quote_once():
           ("LIVE-0001", "holding the dose"),
           ("H012-N01", "one of his patients had a low white blood cell count")]  # fmt: skip
     assert cc_data.distinct_quotes(ev) == [ev[0], ev[2], ev[3]]
+
+
+def test_drug_safety_sees_no_dollars_or_sales_on_the_overview():
+    """QA review, Dec 11 (commercial/safety firewall): drug safety's Overview shows the safety tile only."""
+    labels = [m.label for m in _overview("drug_safety").metric]
+    assert labels == ["Safety reports on time"]
+    lead = [m.label for m in _overview("leadership").metric]
+    assert "Revenue at risk (estimate)" in lead and "Safety reports on time" in lead

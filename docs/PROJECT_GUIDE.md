@@ -21,7 +21,7 @@ the links to the specification and Kira's synthetic-data guide.
 | **What it gives the rep** | (1) After an interaction: findings, evidence, proposed actions, missing information, and a separate safety result. (2) Before a visit: a recap, outstanding items, up to three discussion objectives, clarification questions |
 | **How** | Two separate agents: a **synthetic-data agent** that builds fictional field histories offline, and a **recommendation agent** that reads those histories when the rep asks and produces recommendations |
 | **Proof** | An evaluation that compares the recommendation agent's output with reviewed reference answers the agent never sees |
-| **Deadline** | Presentation Tuesday December 15, noon: both modes plus held-out evaluation (`docs/PLAN.md`) |
+| **Deadline** | Class presentation Monday December 14 (instructor + mentor); presentation to Johnson & Johnson Tuesday December 15: both modes plus held-out evaluation (`docs/PLAN.md`) |
 
 ---
 

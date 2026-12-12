@@ -690,7 +690,9 @@ _REQUEST = re.compile(
 _DONE = re.compile(
     r"\b(dropped off|delivered|handed|brought|sent|gave|submitted|forwarded|emailed)\b", re.I
 )
-_SENTENCE = re.compile(r"(?<=[.!?])\s+")
+# Split after . ! ? but not after a title ("Saw Dr. Feld" stays one sentence; QA review, Dec 11).
+_SENTENCE = re.compile(r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)(?<!\bSt\.)(?<=[.!?])\s+")
+_WORD = re.compile(r"[a-z]{4,}")
 _PROGRESS = {StatusLevel.contact_made, StatusLevel.request_addressed, StatusLevel.ultimate_outcome}
 
 
@@ -725,8 +727,16 @@ def rule_based_items(
         n = visible.get(e.originating_record_id or "")
         if n is None:
             return []
-        hits = [s for s in _SENTENCE.split(n.text) if _REQUEST.search(s)]
-        return [(n, (hits[0] if hits else _SENTENCE.split(n.text)[0]).strip())]
+        sents = [s for s in _SENTENCE.split(n.text) if s.strip()]
+        # The sentence this event answers: most words shared with the event, then a request sentence,
+        # then note order (QA, Dec 11: a medical information event quoted the brochure request in the
+        # same note, because "He asked how the label..." is not worded like a request).
+        want = set(_WORD.findall(e.description.lower()))
+        best = max(
+            sents,
+            key=lambda s: (len(want & set(_WORD.findall(s.lower()))), bool(_REQUEST.search(s))),
+        )
+        return [(n, best.strip())]
 
     def add(urg, reason, rec, excerpt, extra=()):
         pairs = [*extra, (rec, excerpt)]

@@ -387,7 +387,8 @@ else:
 
     # Access support is never assigned by segment (reviewer, Dec 11): offering reimbursement help according to
     # how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075). So access gets its own
-    # line, across every segment; the segment lines are about call time and approved materials only.
+    # line, across every segment; the segment lines, chart and table are about call time and approved materials only
+    # (no access counts or dollars per segment).
     per_issue = s["per_issue_usd"]
     with ui.card("bi-seg-act"):
         ui.eyebrow("Where to act")
@@ -400,7 +401,7 @@ else:
                 else ""
             )
             st.markdown(
-                f"→ **Access team:** {n_all} open access issues, in every segment "
+                f"→ **Access team:** {n_all} open access issues, whatever the segment "
                 f"(${n_all * per_issue / 1e6:.1f}M at risk, estimate).",
                 help=f"Issues with no resolution logged go to the access & reimbursement team whatever the "
                 f"segment: offering help by prescribing volume is the inducement pattern OIG warns about. Revenue at "
@@ -439,12 +440,6 @@ else:
         for r in sdf.itertuples()
     ]  # fmt: skip
     sdf["bar"] = sdf["volume_share"].fillna(0) * 100
-    sdf["Revenue at risk (estimate)"] = [
-        "hidden" if v is None or pd.isna(v) else f"${v:,.0f}" for v in sdf["starts_at_risk_usd"]
-    ]
-    sdf["Open or unknown access issues"] = [
-        "hidden" if v is None or pd.isna(v) else f"{v:.0f}" for v in sdf["open_access_issues"]
-    ]
     base = alt.Chart(sdf).encode(
         y=alt.Y("segment:N", sort=list(sg.SEGMENTS), title=None, axis=alt.Axis(labelLimit=200)),
     )
@@ -453,9 +448,7 @@ else:
         color=alt.Color("segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
                         legend=None),
         tooltip=[alt.Tooltip("segment:N", title="Segment"), alt.Tooltip("doctors:Q", title="Doctors"),
-                 alt.Tooltip("label:N", title="Detail"),
-                 alt.Tooltip("Open or unknown access issues:N"),
-                 alt.Tooltip("Revenue at risk (estimate):N")],
+                 alt.Tooltip("label:N", title="Detail")],
     )  # fmt: skip
     text = base.mark_text(align="left", dx=6, color="#4A4E54").encode(x="bar:Q", text="label:N")
     st.altair_chart((bars + text).properties(height={"step": 34}), width="stretch")
@@ -467,7 +460,6 @@ else:
                 "Share of CDK4/6 prescriptions": r["volume_share"],
                 "Kisqali share of new patients": r["kisqali_new_share"],
                 f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
-                "Open or unknown access issues": r["open_access_issues"], "Revenue at risk (estimate)": r["starts_at_risk_usd"],
                 "What reps hear": _heard(r["segment"]) or "too few notes to show",
                 "Typical support": sg.TYPICAL_SUPPORT[r["segment"]],
             } for r in s["segments"]]),
@@ -475,7 +467,6 @@ else:
             column_config={
                 "Share of CDK4/6 prescriptions": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
                 "Kisqali share of new patients": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
-                "Revenue at risk (estimate)": st.column_config.NumberColumn(format="dollar"),
             },
         )  # fmt: skip
         grid = pd.DataFrame([
