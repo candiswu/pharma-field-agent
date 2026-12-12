@@ -46,3 +46,28 @@ fixes on branch `kira/final-review`. Class presentation Mon Dec 14; Johnson & Jo
 
 Checks after the fixes: pytest 465 passed · ruff clean · validate_data 7,811 checks, 0 errors · audit_flow 292/292 ·
 notebook 0 errors · brand_v5 and ctx_v3 rebuild identically.
+
+## Round 2: bring every grade to an A (Kira chose all recommended options; SPEC v1.32)
+- **Goals recalibrated** (A#T7 single factor ×0.82, labelled illustrative): district 97% YTD (93% Mar 31), territories
+  76–127%, 4 of 9 above goal.
+- **Revenue at risk is a range** $1.47M–$2.10M (21 known open up to 30 open or unknown; list price, before rebates);
+  "Value protected" retired as a headline → "Access issues resolved 8 of 38" (A19 revised).
+- **Compliance check** in Log a call (A45): coaching prompts only; fires on 10 of 292 notes, all patient-level access
+  status (answers the mentor's PA-chasing point without rewriting eval data).
+- **Safety rules v4** (A46): off-label/tamoxifen questions with no patient event → Medical Information; system recall
+  16/16 both splits, precision unchanged. **Safety queue**: Day 0, Day 15 (21 CFR 314.80, S013), serious-outcome chip
+  first, product-complaint chip, ICH E2D identifiable-patient wording.
+- **Realism**: company call plan in Visit prep (not AI ranking); territories labelled samples; adjuvant-only Rx note; no
+  TRx beside access issues.
+- **Evaluation honesty**: "passed all automatic checks"; v13 rescored on corrected keys 104/105 (no measurable
+  difference vs v15); missing dollar config fails loudly.
+- **Writing**: memo 1,804 → 1,578 words outside tables, with break-even (cost ÷ $388k per start kept, no invented cost)
+  and pilot sizing; outline re-timed to 20:00 with one close, hand-off lines and a Speaker column (sections 5–7 marked
+  confirm); talk track and demo scripts match the new screens; one-slider republished.
+
+Checks: pytest 491 passed · ruff clean · validate_data 7,810 checks, 0 errors · audit_flow 10 stages 292/292 · notebook
+0 errors · both apps boot healthy.
+
+Still open by choice: rewriting the ~10 patient-level notes (eval risk), net price / 12-month view (needs a sourced
+gross-to-net), planted compliance-drift notes, separate brand vs field-leadership roles, blind human review of a
+sample of answer keys.
