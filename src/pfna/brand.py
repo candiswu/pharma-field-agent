@@ -40,6 +40,7 @@ class Brand:
     indication: str
     sources: tuple[str, ...]
     label_safety_rules: tuple[LabelRule, ...]
+    competitors: tuple[str, ...] = ()  # names a comparative claim would mention (compliance check)
 
 
 @cache
@@ -62,6 +63,7 @@ def load_brand(brand_id: str = DEFAULT_BRAND, brands_dir: Path = BRANDS_DIR) -> 
         indication=d["indication"],
         sources=tuple(d.get("sources") or ()),
         label_safety_rules=rules,
+        competitors=tuple(d.get("competitors") or ()),
     )
 
 
