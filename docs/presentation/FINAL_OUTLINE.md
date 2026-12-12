@@ -31,13 +31,13 @@ Speakers follow the demo script (Candis: opening and Acts 1–3; Kira: the quart
 What was cut to fit: demo scenes 3 (*Where that flag came from*) and 4 (*My territory*) are now **optional, off by
 default** (0:35 saved; show them only if a rehearsal comes in under time); the demo's own close (moved into section
 8); the separate dollar walkthrough in section 1 (the Overview scene in Act 3 already explains $388k and 18%); the
-backup five-stop demo path (kept in `docs/worklog/2026-12-04_demo_walkthrough.md`).
+backup path (the recording; see `docs/RUNBOOK.md`).
 
 ---
 
 ## 1. The problem (1:30) · Candis
 
-Say the opening from `docs/worklog/2026-12-11_demo_script_word_for_word.md` (on the problem slide): reps don't want
+Say the opening from `docs/presentation/DEMO_SCRIPT_WORD_FOR_WORD.md` (on the problem slide): reps don't want
 to write notes and compliance reads them, so the notes are thin; yet the call note is often the only place the
 company hears about a side effect, a patient stuck on insurance or a promise. IQVIA found 109 adverse events in
 23,000 call notes (S068, vendor claim). One-line pitch: *PFNA turns a rep's note into a private, evidence-cited plan,
@@ -58,7 +58,7 @@ separate apps with separate logins. One slide, one table; point at the firewall.
 
 ## 3–4. Live demo (7:30) · Candis, then Kira
 
-**Present `docs/worklog/2026-12-11_demo_script.md`** (word-for-word version beside it). Timing with clicks:
+**Present `docs/presentation/DEMO_SCRIPT.md`** (word-for-word version beside it). Timing with clicks:
 Act 1 1:45 (scenes 3–4 off) · Act 2 2:05 · Act 3 2:35 · Kira's quarter 1:00 (6:25 + 1:00, inside the 7:30 slot). What the room sees that is new since
 Dec 11: Visit prep folds Dr. Feld's January report ("drug safety has it") and shows the company's call plan; the call
 record shows a calm "Compliance check: nothing to flag" line under the live note; drug safety's Overview shows only
