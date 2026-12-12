@@ -51,13 +51,16 @@ answers one decision that person makes every week."
 - **Scorecard**: three numbers a sales leader owns: NBRx vs goal (97%, shown in gray as "−3 pts to goal": a gap, not
   good or bad news), revenue at risk (the same range as the Overview), safety reports on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
-- **Goal attainment (IC goals)**: new patients vs goal (bars vs dashed goal line), then attainment by territory. Goal
-  table = this quarter to date (Apr–May): Manhattan–Bronx–Queens 121%, Suffolk South Shore 115%, Nassau Central 114%, Hudson Valley 113%,
-  Suffolk North 96%, Nassau South Shore 91%, Westchester 90%, Rockland 86%, Brooklyn–Staten Island 78%. The caption says goals are illustrative
-  and each territory is a sample of its accounts (7–26 doctors).
-- **Field execution: reach and calls vs plan** (leading indicators, from the CRM): reach = % of target doctors called
+- **Goal attainment: are we on goal?** District NBRx vs goal by month (bars vs dashed goal line) beside YTD attainment
+  by territory (green on or above goal, red below). This quarter to date (Apr–May): Manhattan 121%, South Suffolk 115%,
+  Central Nassau 114%, Hudson Valley 113%, North Suffolk 96%, South Nassau 91%, Westchester 90%, Rockland 86%, Brooklyn
+  78%; the scorecard's "Gap to goal QTD" shows the same in patients (e.g. Manhattan +10, Westchester -5). Goals split
+  the brand forecast across territories by market potential; each territory is a sample of its accounts (7–26 doctors).
+- **Territory scorecard** (one table): NBRx YTD, goal attainment, gap to goal this quarter, NBRx share, then the
+  leading indicators from the CRM, reach and calls vs plan: reach = % of target HCPs called
   at least once this cycle. We say "calls vs plan", not "adherence": in pharma, adherence means the patient taking the drug.
-- **Goal gap by territory**: listed by territory, **not ranked**. We never rank reps (out of scope, compliance).
+- Territories are listed by ID, **not ranked**. We never rank reps (out of scope, compliance). Access by territory
+  is its own table in the access section, with no prescription volume beside it.
 - **Access card**: *Access issues raised 38*, *Known open · unknown 21 · 9*, *Starts at stake $69,840 each*,
   *Access issues resolved 8 of 38*.
 - **Open access issues**: oldest first, with no prescription volumes in the list or in the territory table. Every
@@ -76,7 +79,7 @@ answers one decision that person makes every week."
   4 pts and the TRx gap to the competitor narrows (441 → 142 a month) partly by itself (3-year vs 2-year course): TRx
   is a lagging indicator.
 - **2. Why: what the field is hearing**: notes by theme. The change compares each theme's **share of notes** in Q2
-  with Q1 (Q2 has 121 notes vs 171), e.g. education needs 39% → 37%, access barriers 22% → 13%. "Hidden" = under the privacy minimum (5 notes from
+  with Q1 (Q2 has 121 notes vs 171), e.g. education needs 39% → 37%, access barriers 22% → 13%. "Suppressed" = under the reporting minimum (5 notes from
   3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no good/bad colour.
 - **3. Most common topics**: one colour, bars labelled "notes · theme". What to build MLR-approved materials for next.
   Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.

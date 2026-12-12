@@ -13,7 +13,6 @@ from datetime import datetime
 import streamlit as st
 from cc_common import (
     PAGE_ROLES,
-    ROLES,
     current_role,
     details,
     footer,
@@ -49,8 +48,8 @@ from pfna.insights import latest_run
 role = current_role()
 page_setup(
     "Overview",
-    f"Signed in as {ROLES[role]}. Pilot results at a glance, Jan–Jun 2026; arrows compare with "
-    "the end of the previous quarter.",
+    "The pilot at a glance, Jan–Jun 2026: the headline numbers, what needs action this week, and the page that "
+    "owns each. Arrows compare with the end of the previous quarter.",
     section="Field Insights Hub",
 )
 
@@ -267,11 +266,11 @@ def _brand() -> str:
 
 BUSINESS = [
     ("field_leadership", "pages/2_Field_leadership.py", "Field leadership",
-     "Are we on goal, and where should access support go?", _access),
+     "District sales leaders: are territories on goal, and where are patient starts at risk?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
-     "What is the field hearing from doctors?", _brand),
+     "Brand team: how is Kisqali performing, what do HCPs tell the field, which segments to focus on?", _brand),
     ("drug_safety", "pages/3_Drug_safety_queue.py", "Safety queue",
-     "Are field safety reports complete and on time?", _safety),
+     "Drug safety: which field reports need action first, and what is each still missing?", _safety),
 ]  # fmt: skip
 # For the IT / AI operations team (platform owner), not for business users.
 PLATFORM: list = []  # platform pages removed for the demo (Candis, SPEC v1.26)
@@ -303,7 +302,8 @@ def _cards(cards: list, n_cols: int) -> None:
             cols, cards[start : start + n_cols], strict=False
         ):
             with col, ui.card(f"ov-{key}"):
-                st.markdown(f"**{title}**", help=question)
+                st.markdown(f"**{title}**")
+                st.caption(question)
                 if headline:
                     try:
                         st.markdown(ui.chip(headline(), "gray"), unsafe_allow_html=True)

@@ -69,8 +69,8 @@ Check everything still works (free, no model calls):
 | App | Username | Password | What it shows |
 |---|---|---|---|
 | Rep Assistant | `rep1` | `demo-r01` | Rep R01, Westchester territory (18 doctors). **Use this one in the demo.** |
-| Rep Assistant | `rep2` | `demo-r02` | Rep R02, Manhattan–Bronx–Queens territory (17 doctors) |
-| Rep Assistant | `rep3` | `demo-r03` | Rep R03, Brooklyn–Staten Island territory (11 doctors) |
+| Rep Assistant | `rep2` | `demo-r02` | Rep R02, Manhattan territory (17 doctors) |
+| Rep Assistant | `rep3` | `demo-r03` | Rep R03, Brooklyn territory (11 doctors) |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Drug safety: Overview, Safety queue |
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Leadership: Overview, Brand insights (with HCP segments), Field leadership |
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
@@ -338,7 +338,7 @@ goals split from a forecast, recalibrated Dec 11 so the district sits near goal,
 ### 9. Field leadership (1:00)
 
 **Say:** "This is the district manager's Monday. Are we on goal? The district is close, at 97%. This
-quarter Manhattan–Bronx–Queens, Nassau Central, Hudson Valley and Suffolk South Shore are over goal; Brooklyn–Staten Island is lowest, at 78%. Are reps reaching their doctors? Then the question that changes this week's
+quarter Manhattan, Central Nassau, Hudson Valley and South Suffolk are over goal; Brooklyn is lowest, at 78%. Are reps reaching their doctors? Then the question that changes this week's
 plan: where are patients stuck on insurance? Here's Mount Vernon, a new blue dot. That's Dr. Feld's
 coordinator, a few minutes ago, and it's where the access team goes this week. Territories are
 listed, not ranked, and there are no prescription numbers next to access issues: offering help
@@ -347,18 +347,19 @@ based on how much a doctor writes is what regulators call an inducement.
 Last: is anyone using this? One call logged, one suggestion rated helpful, one to-do done. That's
 this demo. Leaders see whether reps use it, never who."
 
-**Click:** month picker **Mar** then **Jun** → **Scorecard** → **Goal attainment** (by month, then by
-territory) → *short:* **Field execution** → **Open access issues**: the live-call chip, the map
-(hover Mount Vernon), the **New · live call** row → *short:* **Follow-through time**, **Safety
-reporting compliance** → **Assistant adoption**.
+**Click:** month picker **Mar** then **Jun** → **Scorecard** → **Goal attainment** (district by month
+beside the red/green territory chart, then the **Territory scorecard**: gap to goal, reach, calls vs plan)
+→ **Access**: the live-call chip, the map (hover Mount Vernon), **Access by territory** (incl. median
+hand-off hours), the **New · live call** row in **Open access issues** → *short:* **AE reporting
+compliance** → **Assistant adoption**.
 
 **Say (handoff):** "That's this week. Kira, what about the quarter?"
 
 **Numbers:** scorecard: NBRx vs goal **97%, −3 pts to goal** (gray: a gap, not good or bad news),
 revenue at risk **$1.47M–$2.10M** before the call (Mar → Jun: $1.05M–$1.61M → $1.47M–$2.10M; open
-issues 23 → 30; NBRx 93% → 97%). Goal table = Q2 to date (Apr–May): Manhattan–Bronx–Queens 121%, Nassau Central
-114%, Suffolk South Shore 115%, Hudson Valley 113%, Suffolk North 96%, Nassau South Shore 91%, Westchester 90%, Rockland
-86%, Brooklyn–Staten Island 78%. The access card reads *Known open · unknown*, *Starts at stake $69,840 each* and
+issues 23 → 30; NBRx 93% → 97%). Goal table = Q2 to date (Apr–May): Manhattan 121%, Central Nassau
+114%, South Suffolk 115%, Hudson Valley 113%, North Suffolk 96%, South Nassau 91%, Westchester 90%, Rockland
+86%, Brooklyn 78%. The access card reads *Known open · unknown*, *Starts at stake $69,840 each* and
 *Access issues resolved 8 of 38*. Goal attainment, field execution and access counts all come from the same fictional
 district: 9 reps, 74 doctors, 292 notes (`approved_v5`, `ctx_v3`). The map uses real Census place
 points (S107, S124, S125); the practices on them are fictional. Adoption counts come straight from
@@ -424,9 +425,9 @@ asked.
 | Safety queue as-of date; Second look; Forwarding unknown | Q&A | Q&A |
 | Overview: four tiles vs last quarter (revenue at risk as a range, resolved as a count), dollar explainer, what to act on | 8 | shown |
 | Industry terms on every Hub page | 8 | said |
-| Field leadership: month picker, scorecard, IC goal attainment, field execution | 9 | shown / said |
+| Field leadership: month picker, scorecard, IC goal attainment, territory scorecard | 9 | shown / said |
 | Access issues, New York map, live-call tag, all issues | 9 | shown |
-| Follow-through time, safety compliance, assistant adoption | 9 | shown / said |
+| Access by territory (hand-off hours), AE reporting compliance, assistant adoption | 9 | shown / said |
 | Brand insights: headline, new patients and share, all prescriptions | Kira | shown / said |
 | What the field is hearing: theme tiles, top topics, privacy minimum | Kira | shown |
 | HCP segments, where to act | Kira | shown |
