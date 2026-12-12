@@ -111,7 +111,12 @@ def test_access_support_is_never_assigned_by_segment():
     text = _text(at)
     # Candis, Dec 11: one line on screen, the reasoning in its help (the app stays clean for a room)
     helps = " ".join(md.proto.help for md in at.markdown)
-    assert ("Access team:" in text and "in every segment" in text) == bool(s["open_issues_total"])
+    assert ("Access team:" in text and "whatever the segment" in text) == bool(
+        s["open_issues_total"]
+    )
+    # QA review, Dec 11: no access counts or dollars per segment on the chart or in the table
+    cols = {c for df in at.dataframe for c in df.value.columns}
+    assert not any("access" in c.lower() or "at risk" in c.lower() for c in cols)
     assert "whatever the segment" in helps and "not a forecast" in helps
     assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
     grow = next(m for m in at.markdown if "**Grow doctors" in m.value)

@@ -1,0 +1,17 @@
+[
+  {
+    "attempt": 1,
+    "stop_reason": "end_turn",
+    "raw_output": "{\"findings\":[{\"summary\":\"Dr. Pierce said his view has not changed and he is still weighing it patient by patient.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"Dr. Pierce said his view hasn't changed. Still weighing it patient by patient.\"}]},{\"summary\":\"The note records no requests from Dr. Pierce at this visit.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"No requests.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note raises no request, question or logistics item; the earlier navigator materials request is not mentioned here and belongs to the pre-call brief. This does not mean any open item is resolved.\",\"evidence\":[{\"record_id\":\"H024-N04\",\"excerpt\":\"No requests.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+    "validation_errors": [],
+    "usage": {
+      "input_tokens": 5175,
+      "output_tokens": 391,
+      "reported_cost_usd": 0.0147435,
+      "helper_models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    "latency_s": 4.46523179099313
+  }
+]

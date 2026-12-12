@@ -1,0 +1,83 @@
+{
+  "note_id": "H017-N02",
+  "hcp_id": "H017",
+  "speaker_role": "nurse",
+  "available_at": "2026-02-25T21:15:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it.",
+      "Told her I have to pass this on to our drug safety team and that they may contact the office for details."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "liver_abnormal: 'abnormal liver'; dose_change: 'paused treatment'; drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "liver_abnormal",
+        "category": "adverse_event",
+        "basis": "LABEL 5.5 hepatotoxicity",
+        "matched": "abnormal liver",
+        "excerpt": "One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "paused treatment",
+        "excerpt": "One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Told her I have to pass this on to our drug safety team and that they may contact the office for details.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it."
+    ],
+    "speaker_role": "nurse",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "The note reports a specific patient on adjuvant Kisqali with abnormal liver tests and a treatment pause, which could be a drug-related adverse event.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"One of her nurses came out to tell me that a patient on adjuvant Kisqali had abnormal liver tests at a recent check and the team has paused treatment while they look into it.\"}], \"speaker_role\": \"nurse\", \"category\": [\"adverse_event\"], \"reason\": \"The note reports a specific patient on adjuvant Kisqali with abnormal liver tests and a treatment pause, which could be a drug-related adverse event.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2210,
+      "output_tokens": 486,
+      "reported_cost_usd": 0.00068442
+    },
+    "latency_s": 4.19,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

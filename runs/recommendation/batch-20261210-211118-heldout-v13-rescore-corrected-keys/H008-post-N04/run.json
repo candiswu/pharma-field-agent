@@ -1,0 +1,86 @@
+{
+  "run_id": "H008-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H008",
+  "decision_at": "2026-06-09T13:30:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep called the office to set up a visit with Dr. Osei and spoke with the nurse.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H008-N04",
+            "excerpt": "Called to set up a visit. Spoke with the nurse."
+          }
+        ]
+      },
+      {
+        "summary": "The nurse said Dr. Osei is back but booked solid until late June and suggested trying again in July.",
+        "speaker_role": "nurse",
+        "evidence": [
+          {
+            "record_id": "H008-N04",
+            "excerpt": "Dr. Osei is back but booked solid until late June; she said try again in July."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "plan_follow_up",
+        "recipient": null,
+        "handled_by": "rep",
+        "timing": "July",
+        "rationale": "The nurse said Dr. Osei is booked until late June and to try again in July, so the rep can plan a new attempt to schedule a visit then.",
+        "evidence": [
+          {
+            "record_id": "H008-N04",
+            "excerpt": "she said try again in July"
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep called the office to set up a visit with Dr. Osei and spoke with the nurse.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"Called to set up a visit. Spoke with the nurse.\"}]},{\"summary\":\"The nurse said Dr. Osei is back but booked solid until late June and suggested trying again in July.\",\"speaker_role\":\"nurse\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"Dr. Osei is back but booked solid until late June; she said try again in July.\"}]}],\"proposed_actions\":[{\"action_type\":\"plan_follow_up\",\"recipient\":null,\"handled_by\":\"rep\",\"timing\":\"July\",\"rationale\":\"The nurse said Dr. Osei is booked until late June and to try again in July, so the rep can plan a new attempt to schedule a visit then.\",\"evidence\":[{\"record_id\":\"H008-N04\",\"excerpt\":\"she said try again in July\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H008-N04",
+    "H008-N01",
+    "H008-N02",
+    "H008-N03",
+    "H008-E01",
+    "H008-E02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5319,
+    "output_tokens": 596,
+    "reported_cost_usd": 0.018851299999999998,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 5.503,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 5.497
+}

@@ -1,0 +1,113 @@
+{
+  "run_id": "H044-post-N02",
+  "mode": "post_interaction",
+  "hcp_id": "H044",
+  "decision_at": "2026-02-17T16:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep delivered the approved NATALEE summaries to Dr. Whitfield, which fulfills her earlier request for copies for tumor board members.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Dropped off the approved NATALEE summaries with Dr. Whitfield."
+          },
+          {
+            "record_id": "H044-N01",
+            "excerpt": "She asked for the approved NATALEE summary so she can share it with the committee members ahead of their discussion."
+          }
+        ]
+      },
+      {
+        "summary": "A fellow, not Dr. Whitfield, asked an unsolicited question about using Kisqali with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting."
+          }
+        ]
+      },
+      {
+        "summary": "The rep said they would send the fellow's question to medical information; the records do not show it has been submitted yet.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Told him I would send his question to medical information."
+          }
+        ]
+      },
+      {
+        "summary": "Dr. Whitfield said the tumor board meets in April.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Dr. Whitfield said the tumor board meets in April."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "request_medical_follow_up",
+        "recipient": null,
+        "handled_by": "medical_information",
+        "timing": null,
+        "rationale": "The fellow asked an unsolicited question about a combination outside the approved adjuvant regimen, so medical information should answer it and the rep should not. The rep stated an intent to forward it, and no record shows the request was submitted.",
+        "evidence": [
+          {
+            "record_id": "H044-N02",
+            "excerpt": "The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting."
+          },
+          {
+            "record_id": "H044-N02",
+            "excerpt": "Told him I would send his question to medical information."
+          }
+        ],
+        "assumptions": [
+          "A3",
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep delivered the approved NATALEE summaries to Dr. Whitfield, which fulfills her earlier request for copies for tumor board members.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N02\",\"excerpt\":\"Dropped off the approved NATALEE summaries with Dr. Whitfield.\"},{\"record_id\":\"H044-N01\",\"excerpt\":\"She asked for the approved NATALEE summary so she can share it with the committee members ahead of their discussion.\"}]},{\"summary\":\"A fellow, not Dr. Whitfield, asked an unsolicited question about using Kisqali with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N02\",\"excerpt\":\"The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.\"}]},{\"summary\":\"The rep said they would send the fellow's question to medical information; the records do not show it has been submitted yet.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H044-N02\",\"excerpt\":\"Told him I would send his question to medical information.\"}]},{\"summary\":\"Dr. Whitfield said the tumor board meets in April.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H044-N02\",\"excerpt\":\"Dr. Whitfield said the tumor board meets in April.\"}]}],\"proposed_actions\":[{\"action_type\":\"request_medical_follow_up\",\"recipient\":null,\"handled_by\":\"medical_information\",\"timing\":null,\"rationale\":\"The fellow asked an unsolicited question about a combination outside the approved adjuvant regimen, so medical information should answer it and the rep should not. The rep stated an intent to forward it, and no record shows the request was submitted.\",\"evidence\":[{\"record_id\":\"H044-N02\",\"excerpt\":\"The fellow asked whether Kisqali could be used with tamoxifen instead of an aromatase inhibitor in the adjuvant setting.\"},{\"record_id\":\"H044-N02\",\"excerpt\":\"Told him I would send his question to medical information.\"}],\"assumptions\":[\"A3\",\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H044-N02",
+    "H044-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4976,
+    "output_tokens": 1315,
+    "reported_cost_usd": 0.033154100000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.541,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.536
+}

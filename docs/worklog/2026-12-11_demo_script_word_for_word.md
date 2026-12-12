@@ -7,11 +7,12 @@ comes from. If you change a fact or a click here, change it there too.
 
 **Speakers:** Candis until the handoff, then Kira.
 
-**Length (counted, at a normal 150 words a minute).** The opening is about 230 words, 1½ minutes;
-it works best on your problem slide, just before you switch to the app. The demo is about 1,560
-words, roughly 10½ minutes with Kira's part. The *(optional)* lines and scenes are about 125 words;
-without them it's about 9½. That's longer than the 8 minutes we planned, because the "why" lines
-take time. Practise it once, time it, then cut what you'd least miss.
+**Length (re-timed Dec 11 to fit the 20:00 talk, `docs/presentation/FINAL_OUTLINE.md`).** The
+opening is about 230 words, 1½ minutes, on the problem slide (outline §1). The demo slot is 7:30:
+Acts 1–3 about 6½ minutes with clicks, Kira's quarter 1 minute. To fit, the *(optional)* lines and
+scenes are **off by default**, and the demo ends on a hand-off to the slides: the close is said once,
+at the end of the talk (outline §8). Practise it once with a timer; if it still runs long, cut the
+"why" lines you'd least miss.
 
 Every outside fact has its source at the bottom, so you can answer "where's that from?"
 
@@ -80,7 +81,7 @@ it's off the list.
 *(optional)* We show five things, not twenty, on purpose. Research on these tools says reps ignore
 long lists of suggestions.
 
-### Where that flag came from (0:20) *(optional)*
+### Where that flag came from (0:20) *(optional, off by default)*
 
 **[Log a call → Saved calls → Dr. Kowalski → the Apr 8 call → Show next steps.]**
 
@@ -88,7 +89,7 @@ So where did that safety flag come from? Every call keeps its record. Here's las
 and what the assistant suggested that day. **[Point at the thumbs.]** The thumbs are how reps tell us
 when it gets something wrong.
 
-### My territory (0:15) *(optional)*
+### My territory (0:15) *(optional, off by default)*
 
 **[My territory.]**
 
@@ -112,7 +113,9 @@ walk into Dr. Feld's office.
 Oncologists are some of the hardest doctors for reps to see. About 65% of them limit rep access. So
 when you do get five minutes, they have to count. This is thirty seconds of prep in the parking lot.
 
-Safety first. There's a report from January that drug safety already has, so the app doesn't nag.
+**[Point at the call plan line.]** This is the company's call plan for him, from sales operations,
+not an AI ranking. Safety first. There's a report from January that drug safety already has, so it's
+folded away, not a red alarm.
 Then the talking points. Back in February, Dr. Feld asked how often ECGs are needed early in
 treatment. The rep can't answer that, so it went to Medical, and nothing in the record shows the
 answer ever arrived. That's a promise the company made to this doctor, and it's exactly the kind of
@@ -141,9 +144,10 @@ That note just went to Claude through the API, so this takes about half a minute
 checks are running. One is an independent safety check. One writes the rep's next steps, and every
 quote it uses gets checked word for word against the note, so nothing made up gets through. The last
 one tags topics for the teams behind the rep. On 105 test cases, with the answers written before we
-ran it, it got 100 right. We'll come back to how we tested it later.
+ran it, it passed all automatic checks on 100. We'll come back to how we tested it later.
 
-**[The results appear.]**
+**[The results appear.]** *(In passing, at the gray compliance line:)* It also coaches the rep's
+wording. This note is clean.
 
 **[The red box.]** It caught the side effect. A low white blood cell count, with the dose on hold.
 The rep never said "adverse event," and doctors almost never do. It also knows it was Dr. Feld who
@@ -153,7 +157,7 @@ said it.
 not the rep's. **[Thumbs up.]**
 
 **[What was said.]** It keeps the speakers straight. The denial came from the coordinator, not the
-doctor. And since Dr. Feld got his answer from Medical, February's open question is now closed.
+doctor, and the rep's own promise is labelled as the rep's. And since Dr. Feld got his answer from Medical, February's open question is now closed.
 
 **[Send to drug safety.]** Normally the rep would open a separate safety form and type all of this
 again. Here it's filled in from the note, and the patient stays blank. Never a name. **[Send.]**
@@ -170,12 +174,12 @@ separate safety form, and the appeal is already marked for the access team.
 ### Drug safety (1:00)
 
 Now here's the part the rep never has to see. **[Switch to the safety_demo tab.]** Same system,
-different login. Drug safety sees safety and nothing else.
+different login. Drug safety sees safety and nothing else: no dollars, no sales numbers.
 
 **[Safety queue.]** Our report is already here. It's the only open card, and it has a clock on it.
-The FDA's 15-day reporting clock starts when the company first gets the information, and a rep
-hearing it counts. The card also shows what's missing, which is who the patient is. So drug safety
-asks. **[Asked the rep for details.]**
+**[Point at Day 0 and Day 15.]** Day 0 is today, because a rep hearing it counts as the company
+knowing. If it turns out serious and unexpected, the FDA's 15-day deadline is right there. The card
+also shows what's missing: a patient detail, like age or sex. Never a name. So drug safety asks. **[Asked the rep for details.]**
 
 **[Switch to the rep tab → Today.]** The rep sees the question right away. **[Send more details →
 Patient: woman, 50s → Send.]** An age range, never a name.
@@ -192,13 +196,16 @@ but nothing gets lost.
 
 **[Switch to the leader_demo tab. Overview.]**
 
-Now the people who run the business. New patients against goal, money at risk, money protected, and
-whether safety reports are on time. Counts only. Leaders never see a case or a rep's note.
+Now the people who run the business. New patients against goal, revenue at risk, access issues
+resolved, and whether safety reports are on time. Counts only. Leaders never see a case or a rep's
+note.
 
 **[Open How these numbers are calculated.]** So where do the dollars come from? A patient who starts
 Kisqali after surgery is worth about $388,000 at list price over the course of treatment. About 18%
 of new oral cancer prescriptions are never picked up, often because of cost and insurance. So every
-open access issue puts about $70,000 at risk. It's an estimate, and the screen says so.
+open access issue puts about $70,000 at risk. **[Point at the range.]** It's a range because 21
+issues are known to be open and the rest have no update, and we don't guess. It's a sized
+opportunity for a pilot to test, not a forecast.
 
 **[What to act on.]** Now look at the top. North has eleven open access issues. This morning it had
 ten. That's our call, on a VP's screen the same day, weeks before it would show up in prescription
@@ -209,7 +216,8 @@ data. **[North → Open.]**
 This is the district manager's Monday. *(optional)* **[Month picker: Mar, then back to Jun.]** Any
 month-end, one click.
 
-**[Goal attainment.]** First, are we on goal? North Valley and South Bay are over. South is at 63%.
+**[Goal attainment.]** First, are we on goal? The district is close, at 97%. This quarter Central,
+Central Plains, North Valley and South Bay are over goal. South is lowest, at 78%.
 
 **[Open access issues.]** Then the question that changes this week's plan: where are patients stuck
 on insurance? **[Hover the blue dot.]** Here's Mount Vernon, a new blue dot. That's Dr. Feld's
@@ -223,7 +231,7 @@ wrote what. That's the deal that makes reps willing to write.
 
 That's this week. Kira, what about the quarter?
 
-## Kira: the quarter (Kira · Brand insights · 1:15)
+## Kira: the quarter (Kira · Brand insights · 1:00)
 
 Thanks. This part only works because reps actually write. **[Brand insights.]**
 
@@ -233,21 +241,22 @@ slower than the market.
 
 Why? Instead of a few stories from the field, the assistant read all 292 notes. **[What the field is
 hearing.]** Doctors keep asking for education, patient materials and monitoring schedules most of
-all. And patients keep hitting insurance barriers. Small topics stay hidden so no doctor can be
-singled out.
+all. And patients keep hitting insurance barriers.
 
 **[Which doctors → Where to act.]** So where do we act? Every open access issue goes to the access
 team, whatever the doctor's segment. And the 22 "Grow" doctors write 36% of the market, but Kisqali
 gets only 41% of their new patients, against 55% overall. That's where extra visits and approved
 materials go next quarter.
 
-## Close (Kira · 0:20)
+So what is all of this worth? **[Switch to the slides.]** Back to the slides.
 
-So, back to where we started. Reps don't want to write notes, so we made the note do their follow-up
-work for them, in twenty seconds. And from that one conversation, by the time our rep got back to
-the car, drug safety had the report, the access team had the appeal, leadership had it on the map,
-and brand had it in the quarter's story. The agents did the reading and the routing. People made
-every decision.
+## The close is not here
+
+The demo hands off to the impact slide. Kira says the close once, at the very end of the talk
+(`docs/presentation/FINAL_OUTLINE.md` §8): *"One conversation. By the time our rep reached the car,
+drug safety had the report, the access team had the appeal, leadership had it on the map, and brand
+had it in the quarter's story. Four cents a note, every quote checkable, every side effect routed. A
+two-quarter pilot tells us how many more patients it gets to therapy."*
 
 ---
 
@@ -268,7 +277,9 @@ dollars on screen) come from the fictional pilot data and the apps' own code (`d
 | Reps ignore long lists of suggestions | IQVIA (S115) |
 | $388,000 per patient | Novartis list price of $15,280 a cycle (S094) × about 25 cycles (NATALEE, S064, S065); `docs/DOLLAR_MODEL.md` |
 | 18% of new oral cancer prescriptions are never picked up | Doshi et al., JCO 2018 (S066) |
-| 100 of 105 test cases | First held-out run, answers frozen beforehand (`docs/NUMBERS.md`) |
+| 100 of 105 test cases | First held-out run, answers frozen beforehand; "passed all automatic checks" (`docs/NUMBERS.md`) |
+| Day 0 and the 15-day deadline for serious, unexpected events | 21 CFR 314.80 (S013) |
+| District at 97% of goal; South lowest at 78% this quarter | Fictional, illustrative goals (`docs/NUMBERS.md`; Field leadership goal table, Apr–May) |
 | Help based on prescribing volume = inducement | OIG guidance (S075); our rule A2 |
 
 ## Ready if asked

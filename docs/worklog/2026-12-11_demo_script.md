@@ -4,8 +4,9 @@
 read every note and get each part to the person who acts on it: the rep (what to do next), drug
 safety (a possible side effect, on a one-business-day clock), field leadership and the access team
 (a patient stuck on insurance, in dollars), and brand (what doctors are saying). People still make
-every decision. Each login shows only what that job needs. About 8 minutes, in three acts, Candis
-then Kira.
+every decision. Each login shows only what that job needs. About 7½ minutes, in three acts, Candis
+then Kira (Acts 1–3 6:25, Kira's quarter 1:00; the talk's only close comes later, on the slides,
+`docs/presentation/FINAL_OUTLINE.md` §8).
 
 Opening line: *"Reps write thousands of free-text notes a year. Nobody reads them all, so side
 effects, insurance problems and promises sit in them. Our agents read every note and route each
@@ -75,7 +76,6 @@ Check everything still works (free, no model calls):
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
 | Field Insights Hub | `brand_demo` | `change-me-brand` | Same as `leader_demo` (old role name) |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old role name) |
-| Field Insights Hub | `review_demo` | `change-me-review` | Same as `admin_demo` (old role name) |
 
 These are the example passwords from the repo's `*.example` files. They work only on the laptop.
 Change them before the apps go anywhere public.
@@ -92,7 +92,9 @@ Change them before the apps go anywhere public.
 4. Sign in as `rep1` once at home to see the tour, then **reset again** so it shows fresh in class.
 5. Budget: each live note costs about $0.05 of the $50 live-demo budget. Never raise the limit
    without Candis.
-6. Pull the latest `candis/demo-day` and restart both apps: code changes load only on a fresh start.
+6. **Pre-flight:** pull the latest `main`, restart both apps (code loads only on a fresh start), run
+   `python scripts/reset_demo.py`, then open every page once to warm it up (the first render of a page
+   takes about 4 s).
 7. Rehearse once end to end and screen-record it, then reset again. The recording is the backup if
    the mic, the wifi or the AI step fails on stage.
 8. Live notes use the API by default. If the key or budget is a problem, start the Rep Assistant
@@ -114,7 +116,7 @@ can say which is which:
 1. **The people, notes and prescriptions are fictional, on purpose.** Real call notes and
    prescriber data are confidential and can hold patient information, so a student project can't
    use them. 74 doctors, 9 reps and 292 call notes were written by an AI generator from scenario
-   plans, checked by a script (7,811 checks, 0 errors) and approved by Kira. Prescription numbers
+   plans, checked by a script (7,810 checks, 0 errors) and approved by Kira. Prescription numbers
    were generated too.
 2. **The rules that shaped them are real.** Every generation rule cites a public source:
    prescriptions arrive about two weeks late like real syndicated data, Kisqali's share of new
@@ -125,7 +127,7 @@ can say which is which:
    The result is an estimate, and the screen says so.
 4. **The AI output is real.** The safety flags, next steps and topic tags are actual model runs on
    those notes, every quote checked word for word. On 105 held-out test cases with answers written
-   before the run, it passed **100** (`docs/NUMBERS.md`).
+   before the run, it passed all automatic checks on **100** (`docs/NUMBERS.md`).
 
 Every number on screen is computed by code from those layers, the same code as `docs/NUMBERS.md`.
 Nothing is typed into a slide by hand. One line for the room: *"The data is fictional because real
@@ -137,12 +139,13 @@ we move the date forward once to **Mon Jun 29**, "today", the last week of the q
 call and the back office. Never log a call on Apr 13: it would carry that date and the Hub (always
 on Jun 29) would show it 77 days late.
 
-**Timing, about 8½ minutes with clicks:** Act 1 2:20 · Act 2 2:05 · Act 3 2:35 · Kira 1:30 with the
-close. The spoken words alone take about 7½ minutes, mostly said while clicking; the rest is clicking and the 30-second AI wait
-(talk over it). If a rehearsal runs long, shrink the scenes marked *short* to one sentence each
-(saves about 45 s); don't drop them.
+**Timing, about 7½ minutes with clicks (re-timed Dec 11 to fit the 20:00 talk):** Act 1 1:45 ·
+Act 2 2:05 · Act 3 2:35 · Kira 1:00, ending on the hand-off to the slides (no close here). Scenes 3
+and 4 are **optional, off by default**: add them back only if a rehearsal comes in under time. The rest
+is clicking and the 30-second AI wait (talk over it). If a rehearsal still runs long, shrink the parts
+marked *short* to one sentence each (saves about 45 s).
 
-## Act 1: Monday morning (Candis · Rep Assistant · `rep1` · Apr 13 · 2:20)
+## Act 1: Monday morning (Candis · Rep Assistant · `rep1` · Apr 13 · 1:45)
 
 ### 1. Sign in (0:35)
 
@@ -182,7 +185,7 @@ Apr 13 and re-checked: every quote must appear word for word in the note, or the
 "Next morning" is drug safety's intake rule in the pilot (synthetic, A41). Five at a time and 30 days
 because reps ignore long lists (S115, A43).
 
-### 3. Where that flag came from (0:20, short)
+### 3. Where that flag came from (0:20, optional, off by default)
 
 **Say:** "Where did that safety flag come from? Every call keeps its record. Here's Wednesday's note,
 and what the assistant proposed that day. The thumbs are how reps tell us when it's wrong."
@@ -191,7 +194,7 @@ and what the assistant proposed that day. The thumbs are how reps tell us when i
 
 **Numbers:** a saved AI run on the Apr 8 note (fictional), shown as it was produced.
 
-### 4. My territory (0:15, short)
+### 4. My territory (0:15, optional, off by default)
 
 **Say:** "And the rep's own scorecard: the doctors on a map to plan visits by town, and the goal the
 rep's bonus is set against. Nobody else's territory, no league table."
@@ -214,12 +217,13 @@ about to walk into Dr. Feld's office."
 ### 5. Visit prep: Dr. Marcus Feld (0:30)
 
 **Say:** "Thirty seconds in the parking lot. Safety first: there's an old report from January, and
-drug safety already has it, so the app doesn't nag. Then two things to cover. In February Dr. Feld
+drug safety already has it, so it's folded away, not a red alarm. Then two things to cover. In February Dr. Feld
 asked how often ECGs are needed early on. The rep isn't allowed to answer that, so it went to
 Medical, and there's no record the answer ever arrived. So: ask if it did. And it reminds the rep to
 stick to approved materials."
 
-**Click:** **Visit prep** → Dr. Marcus Feld → Safety → **2 talking points** (open the words behind
+**Click:** **Visit prep** → Dr. Marcus Feld → point at the call plan line in the doctor card
+(*"the company's plan, not an AI ranking"*) → the blue **Safety: drug safety has it** box → **2 talking points** (open the words behind
 them) → **Open items** → **Before you go** (recap, questions to clarify). *Short:* open
 **Prescriptions, for your planning**: "about 44% of his CDK4/6 prescriptions are Kisqali, data to
 May. It's for planning, never for the conversation."
@@ -240,7 +244,9 @@ say, at a normal pace (about 20 s):
 > so he's holding the dose. His coordinator said a prior authorization for a new patient was
 > denied, and asked for help with the appeal. I said I'd connect her with our access contact.
 
-→ tap to stop → fix any word → **Add record**.
+→ tap to stop → fix any word → **Add record**. Under the note a gray line appears: *Compliance
+check (keyword aid, not a review): nothing to flag in your wording.* Point at it in passing: "it
+also coaches the rep's wording; this note is clean." (This exact note triggers nothing; checked Dec 11.)
 
 **Say (while it runs, about 30 s):** "Three checks are running. An independent safety check. The
 rep's next steps, where every quote gets checked word for word against what was just said. And
@@ -251,8 +257,9 @@ topic tags for leadership. Watch what comes back."
 - The red box: "It caught the side effect, a low white count with the dose on hold, and it knows
   the doctor said it."
 - **Next steps**: "The appeal goes to the access and reimbursement team." Give it a **thumbs up**.
-- **What was said**: "The denial is the coordinator's words, not the doctor's. And Dr. Feld got his
-  answer from Medical, so February's open question is closed."
+- **What was said**: "The denial is the coordinator's words, not the doctor's, and the rep's own
+  promise is labelled as the rep's. And Dr. Feld got his answer from Medical, so February's open
+  question is closed."
 - **Send to drug safety**: "The report is already filled in from the note. Patient stays blank:
   never a name." Send. "SR-0001, with a time stamp. That's the report itself, not a box saying 'I
   did it'."
@@ -272,12 +279,15 @@ is still saved; play the rehearsal recording.
 
 ### 7. Drug safety (`safety_demo` tab) (0:55)
 
-**Say:** "Same system, different login. Drug safety sees safety and nothing else: no dollars, no
-sales numbers. Our report is already here, the only open card, with a clock on it. And it tells
-intake what's missing: who the patient is. So drug safety asks."
+**Say:** "Same system, different login. Drug safety sees safety and nothing else: its Overview has
+one tile, no dollars, no sales numbers. Our report is already here, the only open card, with a clock
+on it. Day 0 is today, when our rep heard it; if it turns out serious and unexpected, the FDA's
+15-day deadline is on the card too. And it tells intake what's missing: a patient detail, like age
+or sex, not a name. So drug safety asks."
 
-**Click:** **Safety queue** → the card (*Due in … h*, *Report SR-0001 from the rep*, *Missing:
-identifiable patient*) → **Asked the rep for details**.
+**Click:** **Safety queue** → the card (*Due in … h*, *Company aware (Day 0)*, *Day 15 if serious and
+unexpected*, *Report SR-0001 from the rep*, *Missing: identifiable patient*) → **Asked the rep for
+details**.
 
 **Say:** "On the rep's phone, Today now says drug safety has a question."
 
@@ -293,20 +303,24 @@ record honestly: twelve of eighteen on time. The safety net doesn't excuse the r
 rep's report within one business day (A4). 18 of 18 reached drug safety on time = the rep's report
 or the assistant's flag, whichever came first. Earlier intake decisions in the pilot are synthetic,
 one stated rule (A41). The pilot has more safety mentions than real notes on purpose (about 1% in
-real notes, A35). Why a day matters: the FDA's 15-day clock starts when the company first knows
-(S013).
+real notes, A35). Why a day matters: the FDA's 15-day clock for serious, unexpected events starts
+when the company first knows (21 CFR 314.80, S013): that is the Day 0 / Day 15 on the card. A red
+"Possible serious outcome" chip (words like hospital or ER, no AI judgement) sorts a card first; in
+the pilot only H025-N02 has one.
 
 ### 8. Overview (`leader_demo` tab) (0:40)
 
-**Say:** "Now the people who run the business. One page: new patients against goal, money at risk,
-money protected, safety reports on time. Counts only; leaders never see a case.
+**Say:** "Now the people who run the business. One page: new patients against goal, revenue at risk
+as a range, access issues resolved, safety reports on time. Counts only; leaders never see a case.
 
 Where do the dollars come from? A patient who starts Kisqali after surgery is worth about $388,000
 at list price over the course. About 18% of new oral cancer prescriptions are never picked up. So
 each open access issue puts about $70,000 at risk.
 
-And North now has eleven open access issues. This morning it had ten. That's our call, on a VP's
-screen the same day, weeks before it would show up in prescription data."
+Why a range? Twenty-one issues are known to be open; the rest have no update, and we don't guess. It's
+a sized opportunity for a pilot to test, not a forecast. And North now has eleven open access issues.
+This morning it had ten. That's our call, on a VP's screen the same day, weeks before it would show
+up in prescription data."
 
 **Click:** the four tiles → **How these numbers are calculated** (open it for the dollar) → **What to
 act on** → **North → Open**.
@@ -314,14 +328,17 @@ act on** → **North → Open**.
 **Numbers:** $15,280 per 28-day cycle = Novartis's published list price (S094) × about 25.4 expected
 cycles (most patients finish 3 years, about 1 in 5 stop early for side effects: S065, S064) ≈
 $388,000. × 18% never picked up (S066) ≈ $69,840 per open access issue. Estimates at list price,
-before rebates, not a forecast (A10, `docs/DOLLAR_MODEL.md`). The count of issues comes from the
-notes. New patients vs goal: fictional prescription data against fictional incentive goals set from
-a forecast, like real ones.
+before rebates, not a forecast (A10, `docs/DOLLAR_MODEL.md`). Tiles before the live call: **New
+patients vs goal (NBRx) 97%** (+4 pts vs Mar 31's 93%), **Revenue at risk $1.47M–$2.10M** (21 known
+open up to 30 open or unknown; the call adds one open issue, so the top moves to about $2.17M),
+**Access issues resolved 8 of 38** (the value at stake, $558,720, is only in its help: not proof we
+caused it), **Safety reports on time 65%** (11 of 17). Goals are illustrative: fictional incentive
+goals split from a forecast, recalibrated Dec 11 so the district sits near goal, like a working plan.
 
 ### 9. Field leadership (1:00)
 
-**Say:** "This is the district manager's Monday. Are we on goal? North Valley and South Bay are
-over; South is at 63%. Are reps reaching their doctors? Then the question that changes this week's
+**Say:** "This is the district manager's Monday. Are we on goal? The district is close, at 97%. This
+quarter Central, Central Plains, North Valley and South Bay are over goal; South is lowest, at 78%. Are reps reaching their doctors? Then the question that changes this week's
 plan: where are patients stuck on insurance? Here's Mount Vernon, a new blue dot. That's Dr. Feld's
 coordinator, a few minutes ago, and it's where the access team goes this week. Territories are
 listed, not ranked, and there are no prescription numbers next to access issues: offering help
@@ -337,24 +354,30 @@ reporting compliance** → **Assistant adoption**.
 
 **Say (handoff):** "That's this week. Kira, what about the quarter?"
 
-**Numbers:** goal attainment, field execution and access counts all come from the same fictional
+**Numbers:** scorecard: NBRx vs goal **97%, −3 pts to goal** (gray: a gap, not good or bad news),
+revenue at risk **$1.47M–$2.10M** before the call (Mar → Jun: $1.05M–$1.61M → $1.47M–$2.10M; open
+issues 23 → 30; NBRx 93% → 97%). Goal table = Q2 to date (Apr–May): Central 121%, Central Plains
+114%, South Bay 115%, North Valley 113%, Central Lakes 96%, South Coast 91%, North 90%, North Ridge
+86%, South 78%. The access card reads *Known open · unknown*, *Starts at stake $69,840 each* and
+*Access issues resolved 8 of 38*. Goal attainment, field execution and access counts all come from the same fictional
 district: 9 reps, 74 doctors, 292 notes (`approved_v5`, `ctx_v3`). The map uses real Census place
 points (S107, S124, S125); the practices on them are fictional. Adoption counts come straight from
 the demo CRM: what we just clicked.
 
-## Kira: the quarter (Brand insights · 1:15)
+## Kira: the quarter (Brand insights · 1:00)
 
 **Say:** "Every quarter the brand team asks one question: are we winning new patients? One line
 answers it. Kisqali's share of new patients slipped to 54%, while the market grew 21%.
 
 Why? Listen to the field. Doctors keep asking for education, patient materials and monitoring
 schedules most of all, and patients keep hitting insurance barriers. That's all 292 notes, read by
-the assistant. Small topics stay hidden so no doctor can be singled out, and safety never shows up
-here; it goes to drug safety.
+the assistant; small topics stay hidden so no doctor can be singled out.
 
 So where do we act? Every open access issue goes to the access team, whatever the doctor's segment.
 And the 22 Grow doctors write 36% of the market, but Kisqali gets only 41% of their new patients,
-against 55% overall. That's where call time and approved materials go next quarter."
+against 55% overall. That's where call time and approved materials go next quarter.
+
+So what is all of this worth? Back to the slides."
 
 **Click:** the headline → the two tiles (*short:* open **All prescriptions** only if asked) → **What
 the field is hearing** (the four themes vs last quarter, the top topics, the privacy chip) → **Which
@@ -366,11 +389,11 @@ privacy minimum (5 notes, 3 reps, 3 doctors, A14). Share and growth = fictional 
 above 60% (S084), so the district was allowed 50–70%; courses of 3 vs 2 years (S009, S010). Segments
 = draft rules on Jan–May prescriptions (A38): counts only, never shown to reps.
 
-## Close (Kira · 0:15)
+## No close here
 
-**Say:** "One conversation. By the time our rep reached the car, drug safety had the report, the
-access team had the appeal, leadership had it on the map, and brand had it in the quarter's story.
-The agents did the reading and the routing. People made every decision."
+The demo hands off to the impact slide. The close ("One conversation. By the time our rep reached
+the car…") is said once, at the end of the talk (`docs/presentation/FINAL_OUTLINE.md` §8), so the
+room doesn't hear two endings.
 
 ## Everything we built, and where it is in the story
 
@@ -387,17 +410,19 @@ asked.
 | Done / Handed off / Not needed; Older; Closed | 2 | shown / said |
 | Saved calls, thumbs feedback | 3, 6 | shown |
 | My territory: map, own goal, month by month | 4 | shown |
-| Visit prep: safety, talking points, open items, before you go | 5 | shown |
+| Visit prep: safety (folded when drug safety has it), call plan line, talking points, open items, before you go | 5 | shown |
 | Visit prep: Rx for planning; payer access (shows when an access item is open) | 5 / Q&A | said / Q&A |
 | Visit prep without an AI prep (free keyword check, last visit) | Q&A | Q&A |
 | Record button, speech to text, Add record, three AI checks | 6 | shown |
+| Compliance check on the rep's wording (A45; this note: nothing to flag) | 6 | said |
 | Call record: safety, next steps by team, speakers, still unknown | 6 | shown |
 | Send to drug safety (report SR-####), Confirm and submit, Something's wrong | 6 | shown / said |
-| Safety queue: due timer, rep's report, missing details, two on-time numbers | 7 | shown |
+| Safety queue: due timer, Day 0 / Day 15, rep's report, missing details, two on-time numbers | 7 | shown |
+| Serious-outcome chip, product-complaint chip | Q&A | Q&A |
 | Asked the rep → Send more details → Taken in; Not a report | 7 | shown / said |
 | Taken in by drug safety, why each was missed | 7 | shown |
 | Safety queue as-of date; Second look; Forwarding unknown | Q&A | Q&A |
-| Overview: four tiles vs last quarter, dollar explainer, what to act on | 8 | shown |
+| Overview: four tiles vs last quarter (revenue at risk as a range, resolved as a count), dollar explainer, what to act on | 8 | shown |
 | Industry terms on every Hub page | 8 | said |
 | Field leadership: month picker, scorecard, IC goal attainment, field execution | 9 | shown / said |
 | Access issues, New York map, live-call tag, all issues | 9 | shown |
@@ -484,7 +509,8 @@ asked.
 - *Is the data real?* See "Is any of this real?" at the top: fictional people and notes, sourced
   rules and dollar inputs, real AI runs.
 - *Is the 102/105 real?* Quote **100/105** from the first held-out run, scored with keys frozen
-  beforehand. The later 102 used keys changed after we saw the outputs.
+  beforehand. The later 102 used keys changed after we saw the outputs; on those same keys the first
+  run scores 104, so v13 and v15 are not measurably different.
 - *How many reps?* Nine in one district (Kira's scale-up, A39): enough for the privacy minimum to
   work at district level. The evaluation unit is still a case (held-out score above).
 - *Would a report sit open for weeks?* No. Drug safety takes each flag in by the next business

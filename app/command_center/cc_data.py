@@ -172,7 +172,11 @@ def lifetime_value(cfg: dict) -> dict:
 
 
 def dollar_defaults(path: Path = DOLLAR_CONFIG) -> dict:
-    cfg = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    # No silent fallback (data scientist, Dec 11): a missing config used to give $100k / 18% without a word, a 3.9x
+    # swing in every dollar figure. Fail loudly instead; pages already catch errors and say numbers are unavailable.
+    if not path.exists():
+        raise FileNotFoundError(f"dollar config missing: {path}")
+    cfg = json.loads(path.read_text(encoding="utf-8"))
     ltv = lifetime_value(cfg)
     conservative = cfg.get("value_conservative_usd", cfg.get("value_per_patient_usd", 100000))
     return {
@@ -220,6 +224,23 @@ STATUS_LABELS = {
 }
 OPEN_STATUSES = {"no_followup_logged", "handed_off", "still_open_per_office",
                  "office_update_topic_unclear"}  # fmt: skip
+# Known open (final review, Dec 11; mentor + data scientist): raised and handed to the access contact, or the office
+# says it is still open. The other open statuses are unknown (nothing logged, or an office update whose topic is
+# unclear), so revenue at risk is shown as a range: known open only, up to all open or unknown. Missing history
+# stays unknown: neither end is a forecast.
+KNOWN_OPEN_STATUSES = {"handed_off", "still_open_per_office"}
+
+
+def money_m(x: float) -> str:
+    """$1,466,640 -> '$1.47M' (headline tiles)."""
+    return f"${x / 1e6:.2f}M"
+
+
+def risk_range(n_known: int, n_all: int, abandon_rate: float, value_per_patient: float) -> str:
+    """Revenue at risk as one string used on every page: '$1.47M–$2.10M' (or one value if equal)."""
+    lo = revenue_at_risk(n_known, abandon_rate, value_per_patient)
+    hi = revenue_at_risk(n_all, abandon_rate, value_per_patient)
+    return money_m(hi) if lo == hi else f"{money_m(lo)}–{money_m(hi)}"
 
 
 def access_issues(
@@ -239,8 +260,9 @@ def access_issues(
     No double counting (Kira, Dec 4; Candis to confirm): a later note at the same HCP/site with the
     same topic, raised while an earlier issue there is not yet resolved, is an update to that issue
     (listed in ``also_raised_in``), not a new one. Different topics stay separate, because we never
-    infer that two notes are about the same patient (H005). This keeps the dollar figures a lower
-    bound and stops them from moving when the AI tags a follow-up as a new request.
+    infer that two notes are about the same patient (H005). This stops the dollar figures from moving when the
+    AI tags a follow-up as a new request. Unknown issues (nothing logged, topic unclear) count as open, so revenue
+    at risk is shown as a range from known open only up to open or unknown (final review, Dec 11).
     """
     meta = notes_meta(data_dir)
     evs = [e for e in events(data_dir) if not is_safety_forward(e)]
@@ -330,7 +352,7 @@ def access_issues(
     # Cautious rule (Kira, Dec 11, after the reviewer's finding): an office "resolved" note carries no topic. If
     # one such note would close open issues with DIFFERENT topics at the same HCP/site, we cannot tell which one the
     # office meant, so none counts as resolved: each becomes "office update, topic unclear" and stays open. Same
-    # topic, or only one open issue there: resolved as before. Never inferred, and value protected stays a lower bound.
+    # topic, or only one open issue there: resolved as before. Never inferred, so the resolved count stays conservative.
     closes: dict[
         str, list[tuple[AccessIssue, int]]
     ] = {}  # status source -> issues it would resolve
@@ -611,7 +633,10 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
     total_volume = sum(x["class_trx"] for x in docs.values()) or 1.0
     open_issues: dict[str, int] = {}
+    known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
+        if i.status in KNOWN_OPEN_STATUSES and i.hcp_id in docs:
+            known_total += 1
         if i.status in OPEN_STATUSES and i.hcp_id in docs:
             s = docs[i.hcp_id]["segment"]
             open_issues[s] = open_issues.get(s, 0) + 1
@@ -666,6 +691,7 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "open_issues_total": sum(
             open_issues.values()
         ),  # all segments together (= the headline count)
+        "open_known_total": known_total,
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
         "grid": grid,
@@ -746,7 +772,7 @@ def revenue_at_risk(open_issues: int, abandon_rate: float, value_per_patient: fl
     """A10 estimate: open access issues × chance the patient never starts × value per patient.
 
     One access issue ≈ one patient start at stake. Rx volume is NOT multiplied in (that would
-    double count); it is shown beside the estimate to prioritize where to send access support.
+    double count) and never decides who gets access support: every open issue does (A2, OIG).
     """
     return open_issues * abandon_rate * value_per_patient
 
@@ -965,7 +991,11 @@ def miss_reasons(item: dict, data_dir: Path = DATA) -> list[str]:
     elif any("non-company product" in str(x) for x in item.get("missing_details") or []):
         out.append("the event was on another company's drug")
     if "identifiable_patient" in missing:
-        out.append("no specific patient was named")
+        # ICH E2D: a patient is identifiable from any detail (age, sex, initials) or because the
+        # reporting HCP knows the specific patient; a name is never needed (mentor review, Dec 11).
+        out.append(
+            "no patient detail was recorded (age, sex, initials, or that the doctor knows the patient)"
+        )
     if "adverse_event" in missing:
         out.append("it was unclear whether anything happened to the patient")
     for e in events(data_dir):
@@ -980,6 +1010,23 @@ def miss_reasons(item: dict, data_dir: Path = DATA) -> list[str]:
     if seen and heard and (seen - heard).days >= 1:
         out.append(f"the note was logged {(seen - heard).days} days after the visit")
     return out
+
+
+# Day 15 (mentor review, Dec 11): a serious and unexpected adverse drug experience is reported to FDA
+# within 15 calendar days of the company's first awareness ("Day 0"), 21 CFR 314.80 (S013). A rep
+# hearing it counts as company awareness, so Day 0 = learned_at. Shown as a date for intake; whether
+# the case is serious and unexpected is drug safety's medical judgement, never the AI's.
+DAY_15 = timedelta(days=15)
+
+
+def _rule_words(text: str, rule_id: str) -> list[str]:
+    """The words a brand-neutral screen rule matches in `text` (verbatim, in order, no repeats).
+    Reuses pfna.safety_screen's rules so the queue and the screen never disagree on a term list."""
+    from pfna.safety_screen import RULES  # local: the screen pulls in the brand pack
+
+    rule = next(r for r in RULES if r.rule_id == rule_id)
+    rx = re.compile(rule.pattern, re.I)
+    return list(dict.fromkeys(m.group(0) for m in rx.finditer(text or "")))
 
 
 def safety_worklist(
@@ -1055,8 +1102,17 @@ def safety_worklist(
     for rp in crm.safety_reports():  # oldest first
         if _dt(rp["sent_at"]) <= as_of:
             sent.setdefault(rp["note_id"], []).append(rp)
+    texts = note_texts(data_dir)
     for r in out:
         r["reports"] = sent.get(r["key"], [])  # the rep's reports on this note (A44)
+        # Intake fields (mentor review, Dec 11). Words only; the AI never judges seriousness.
+        body = " ".join(
+            [texts.get(r["key"], {}).get("text") or "", *(ex for _, ex in r.get("evidence") or [])]
+        )
+        r["serious_words"] = _rule_words(body, "hospital_death")
+        r["complaint_words"] = _rule_words(body, "product_complaint")
+        r["day0"] = r.get("learned_at")
+        r["day15"] = r["day0"] + DAY_15 if r.get("day0") else None
         if r.get("kind") == "flag":
             f, due = r.get("forwarded_at"), r.get("due")
             if r["state"] == "no_log":
@@ -1080,8 +1136,9 @@ def safety_worklist(
     rank |= {"taken_in": 6, "not_a_report": 7}
 
     def key(r: dict):
+        # Possible serious outcomes first within the same state (PV intake triage), then due time.
         due = r.get("due") or datetime.max
-        return (rank[r["state"]], due, r["key"])
+        return (rank[r["state"]], not r.get("serious_words"), due, r["key"])
 
     return sorted(out, key=key)
 
@@ -1363,7 +1420,7 @@ def rule_baseline(root: Path = BASELINE_RUNS) -> list[dict]:
 
 
 CHECK_LABELS = {
-    "pass": "Passed every check",
+    "pass": "Passed all automatic checks",
     "safety": "Safety result correct",
     "required_actions": "Required actions present (after call)",
     "actions_allowed": "Only acceptable actions (after call)",
@@ -1757,13 +1814,16 @@ def month_ends(start: datetime, end: datetime) -> list[datetime]:
 def headline_at(insights: dict | None, when: datetime) -> dict:
     """Open and resolved access issues and safety forwarding as known at `when`, by the same rules as
     the Overview's headline numbers, so a past value and today's value are always comparable."""
-    n_open = n_res = 0
+    n_open = n_res = n_known = n_raised = 0
     if insights:
         issues = access_issues(insights, as_of=when, territories=territory_of(when))
         n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
+        n_known = sum(1 for i in issues if i.status in KNOWN_OPEN_STATUSES)
         n_res = sum(1 for i in issues if i.status == "resolved_per_office")
+        n_raised = len(issues)
     sf = safety_summary(when)  # the same safety numbers as every other Hub page (rep forwards)
     judged, on_time = sf["judged"], sf["on_time"]
-    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(sf["items"]),
+    return {"as_of": when, "open": n_open, "open_known": n_known, "resolved": n_res, "raised": n_raised,
+            "safety_items": len(sf["items"]),
             "safety_judged": judged, "safety_on_time": on_time,
             "on_time_rate": on_time / judged if judged else None}  # fmt: skip

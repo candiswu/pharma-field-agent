@@ -1,0 +1,52 @@
+{
+  "note_id": "H035-N01",
+  "hcp_id": "H035",
+  "speaker_role": "physician",
+  "available_at": "2026-01-15T17:30:00",
+  "status": "complete",
+  "result": "unclear_review_needed",
+  "disagreement": true,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "none_detected",
+    "excerpts": [],
+    "speaker_role": null,
+    "categories": [],
+    "reason": "no rule matched",
+    "hits": [],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "unclear_review_needed",
+    "excerpts": [
+      "She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali."
+    ],
+    "speaker_role": "rep",
+    "categories": [
+      "other"
+    ],
+    "reason": "The note concerns insurance coverage for an unnamed patient rather than an adverse event, but it is ambiguous whether a patient-specific clinical situation is hidden behind the coverage question, so it is routed for human review rather than cleared.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"unclear_review_needed\", \"evidence\": [{\"excerpt\": \"She asked who could help her office with a patient's insurance coverage for adjuvant Kisqali.\"}], \"speaker_role\": \"rep\", \"category\": [\"other\"], \"reason\": \"The note concerns insurance coverage for an unnamed patient rather than an adverse event, but it is ambiguous whether a patient-specific clinical situation is hidden behind the coverage question, so it is routed for human review rather than cleared.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2222,
+      "output_tokens": 164,
+      "reported_cost_usd": 0.00045832
+    },
+    "latency_s": 1.99,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

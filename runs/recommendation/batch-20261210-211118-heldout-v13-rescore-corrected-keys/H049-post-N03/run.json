@@ -1,0 +1,93 @@
+{
+  "run_id": "H049-post-N03",
+  "mode": "post_interaction",
+  "hcp_id": "H049",
+  "decision_at": "2026-04-20T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The Glenwood pharmacist said the P&T committee plans to review adjuvant CDK4/6 options but has not set a date.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H049-N03",
+            "excerpt": "the P&T committee plans to review the adjuvant CDK4/6 options but hasn't set a date yet"
+          }
+        ]
+      },
+      {
+        "summary": "The pharmacist offered to tell the rep when the review is on the agenda.",
+        "speaker_role": "pharmacist",
+        "evidence": [
+          {
+            "record_id": "H049-N03",
+            "excerpt": "She'll let me know when it's on the agenda."
+          }
+        ]
+      },
+      {
+        "summary": "For context, Dr. Doyle earlier said the P&T committee sets the adjuvant pathway, and that the pathway still lists another CDK4/6 inhibitor first.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H049-N02",
+            "excerpt": "the practice's treatment pathway for adjuvant patients is set by their pharmacy and therapeutics committee"
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The pharmacist said she will tell the rep when the review is scheduled, and the note contains no request, question or logistics issue for the rep to act on. This does not mean the matter is resolved.",
+        "evidence": [
+          {
+            "record_id": "H049-N03",
+            "excerpt": "She'll let me know when it's on the agenda."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The Glenwood pharmacist said the P&T committee plans to review adjuvant CDK4/6 options but has not set a date.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H049-N03\",\"excerpt\":\"the P&T committee plans to review the adjuvant CDK4/6 options but hasn't set a date yet\"}]},{\"summary\":\"The pharmacist offered to tell the rep when the review is on the agenda.\",\"speaker_role\":\"pharmacist\",\"evidence\":[{\"record_id\":\"H049-N03\",\"excerpt\":\"She'll let me know when it's on the agenda.\"}]},{\"summary\":\"For context, Dr. Doyle earlier said the P&T committee sets the adjuvant pathway, and that the pathway still lists another CDK4/6 inhibitor first.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H049-N02\",\"excerpt\":\"the practice's treatment pathway for adjuvant patients is set by their pharmacy and therapeutics committee\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"rationale\":\"The pharmacist said she will tell the rep when the review is scheduled, and the note contains no request, question or logistics issue for the rep to act on. This does not mean the matter is resolved.\",\"evidence\":[{\"record_id\":\"H049-N03\",\"excerpt\":\"She'll let me know when it's on the agenda.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H049-N03",
+    "H049-N01",
+    "H049-N02"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5061,
+    "output_tokens": 777,
+    "reported_cost_usd": 0.0224194,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 7.245,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 7.241
+}

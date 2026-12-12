@@ -120,13 +120,18 @@ district_forecast_by_set:
   # ctx_v3 (pilot_v7, 9 territories; 2026-12-11): same single-factor method (A#T7). brand_v5's district NBRx Jan-Jun is
   # 1.7545x brand_v4's without the unreviewed smoke-1 doctors H013/H014 (658.1 / 375.1; final review 2026-12-11 took
   # smoke-1 out of ctx_v3 and brand_v5), so ctx_v2's forecast x 1.7545, rounded.
+  # Recalibrated 2026-12-11 (Kira, final review; mentor + data scientist): with x1.7545 the district sat at ~80% of
+  # goal and no territory made goal, which a sales leader reads as "the goals are wrong", not "access is the
+  # problem". Real IC plans centre attainment near 100% with spread. Same single-factor method (A#T7): x0.82, rounded,
+  # so the district is ~97% of goal year to date and territories fall on both sides of 100%. Still fictional and
+  # illustrative: the attainment level is a design choice, not a result.
   ctx_v3:
-    "2026-01": 130
-    "2026-02": 130
-    "2026-03": 137
-    "2026-04": 137
-    "2026-05": 144
-    "2026-06": 144
+    "2026-01": 107
+    "2026-02": 107
+    "2026-03": 112
+    "2026-04": 112
+    "2026-05": 118
+    "2026-06": 118
 # Allocation driver: territory market-potential index (in reality: claims-based eligible-patient
 # estimates bought from a data vendor). Territory level only, never per HCP (no HCP ranking).
 #   PROPOSED-A#T8: fictional indices; South is smaller (fewer prescribers in the panel).

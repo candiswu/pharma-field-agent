@@ -1,0 +1,87 @@
+{
+  "run_id": "H043-post-N01",
+  "mode": "post_interaction",
+  "hcp_id": "H043",
+  "decision_at": "2026-01-12T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "Dr. Ashby said he has started a few adjuvant patients and asked for monitoring calendars for his nurses.",
+        "speaker_role": "physician",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "asked for monitoring calendars for his nurses"
+          }
+        ]
+      },
+      {
+        "summary": "The rep showed the approved NATALEE summary and said they would bring calendars by, which is a plan and not yet a delivery.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "provide_requested_resource",
+        "recipient": "Dr. Ashby's nurses",
+        "handled_by": "rep",
+        "timing": null,
+        "rationale": "The physician asked for monitoring calendars for his nurses, and the rep said they would bring some by. No record shows they have been delivered yet.",
+        "evidence": [
+          {
+            "record_id": "H043-N01",
+            "excerpt": "asked for monitoring calendars for his nurses"
+          },
+          {
+            "record_id": "H043-N01",
+            "excerpt": "Told him I'd bring some by."
+          }
+        ],
+        "assumptions": [
+          "A8"
+        ]
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"Dr. Ashby said he has started a few adjuvant patients and asked for monitoring calendars for his nurses.\",\"speaker_role\":\"physician\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"}]},{\"summary\":\"The rep showed the approved NATALEE summary and said they would bring calendars by, which is a plan and not yet a delivery.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}]}],\"proposed_actions\":[{\"action_type\":\"provide_requested_resource\",\"recipient\":\"Dr. Ashby's nurses\",\"handled_by\":\"rep\",\"timing\":null,\"rationale\":\"The physician asked for monitoring calendars for his nurses, and the rep said they would bring some by. No record shows they have been delivered yet.\",\"evidence\":[{\"record_id\":\"H043-N01\",\"excerpt\":\"asked for monitoring calendars for his nurses\"},{\"record_id\":\"H043-N01\",\"excerpt\":\"Told him I'd bring some by.\"}],\"assumptions\":[\"A8\"]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H043-N01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4774,
+    "output_tokens": 729,
+    "reported_cost_usd": 0.021214000000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 6.825,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 6.819
+}

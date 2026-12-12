@@ -10,6 +10,7 @@ import pytest
 
 from pfna.model_client import ModelResponse
 from pfna.safety_screen import (
+    Category,
     LayerResult,
     aggregate,
     classify,
@@ -209,8 +210,6 @@ def test_rules_flag_patient_events_as_potential(text):
         ("She thinks it is not working for anyone.", "lack_of_effect"),
         # rules-v2 (A24, A27)
         ("Nurse said one patient's cancer came back while on Kisqali.", "recurrence_on_therapy"),
-        ("He asked about using it off-label in a younger patient.", "off_label"),
-        ("Dr. Hale is starting Kisqali with tamoxifen for one patient.", "tamoxifen_combination"),
         ("The nurse said they already reported it last week.", "drug_safety_reference"),
         ("Coordinator said the office filed a MedWatch form.", "drug_safety_reference"),
     ],
@@ -218,6 +217,45 @@ def test_rules_flag_patient_events_as_potential(text):
 def test_rules_special_situations_are_unclear(text, rule_id):
     r = rule_screen(note(text))
     assert r.result == UNC and rule_id in {h.rule_id for h in r.hits}
+
+
+@pytest.mark.parametrize(
+    ("text", "rule_id"),
+    [
+        ("He asked about using it off-label in a younger patient.", "off_label"),
+        ("Dr. Hale is starting Kisqali with tamoxifen for one patient.", "tamoxifen_combination"),
+        ("The fellow asked whether Kisqali with tamoxifen is ever used.", "tamoxifen_combination"),
+    ],
+)
+def test_off_label_and_tamoxifen_questions_go_to_medical_information(text, rule_id):
+    """rules-v4 (Proposed A46): with no patient event these are Medical Information questions, not
+    a drug-safety flag on their own; the hit stays on the record so the app can route it."""
+    r = rule_screen(note(text))
+    assert r.result == NONE and r.status == RunStatus.complete
+    assert rule_id in {h.rule_id for h in r.hits}
+    assert r.categories == [Category.medical_information]
+    assert "Medical Information" in r.reason
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "He is using it off-label and one patient was hospitalized last week.",
+        "Dr. Hale started Kisqali with tamoxifen and the patient had palpitations.",
+    ],
+)
+def test_off_label_or_tamoxifen_beside_a_patient_event_still_flags(text):
+    r = rule_screen(note(text))
+    assert r.result == POT
+    assert Category.medical_information in r.categories
+
+
+def test_other_special_situations_still_go_to_review():
+    """Pregnancy, overdose, medication error and lack of effect stay drug-safety special situations."""
+    for text in ("Office manager asked about a pregnant woman considering therapy.",
+                 "Pharmacist said a patient took a double dose by mistake.",
+                 "She thinks it is not working for anyone."):  # fmt: skip
+        assert rule_screen(note(text)).result in (UNC, POT), text
 
 
 @pytest.mark.parametrize(

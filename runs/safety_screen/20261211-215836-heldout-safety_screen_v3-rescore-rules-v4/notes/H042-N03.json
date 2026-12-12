@@ -1,0 +1,83 @@
+{
+  "note_id": "H042-N03",
+  "hcp_id": "H042",
+  "speaker_role": "advanced_practice_provider",
+  "available_at": "2026-04-02T15:30:00",
+  "status": "complete",
+  "result": "potential_safety_information",
+  "disagreement": false,
+  "needs_review": true,
+  "rules": {
+    "layer": "rules",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.",
+      "Told her I need to pass this on to our drug safety team and that they may contact her for details."
+    ],
+    "speaker_role": "advanced_practice_provider",
+    "categories": [
+      "adverse_event",
+      "existing_safety_case"
+    ],
+    "reason": "qt_prolonged: 'prolonged QT'; dose_change: 'paused Kisqali'; drug_safety_reference: 'drug safety'",
+    "hits": [
+      {
+        "rule_id": "qt_prolonged",
+        "category": "adverse_event",
+        "basis": "LABEL 5.3 QT interval prolongation",
+        "matched": "prolonged QT",
+        "excerpt": "She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "dose_change",
+        "category": "adverse_event",
+        "basis": "SPEC7 dose modification reported about a patient",
+        "matched": "paused Kisqali",
+        "excerpt": "She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.",
+        "patient_context": true
+      },
+      {
+        "rule_id": "drug_safety_reference",
+        "category": "existing_safety_case",
+        "basis": "A11 / A27 record refers to a safety report / drug-safety request (possible follow-up information or duplicate; PV intake decides)",
+        "matched": "drug safety",
+        "excerpt": "Told her I need to pass this on to our drug safety team and that they may contact her for details.",
+        "patient_context": false
+      }
+    ],
+    "errors": [],
+    "raw_output": null,
+    "model_id": null,
+    "usage": {},
+    "latency_s": null,
+    "attempts": 0
+  },
+  "classifier": {
+    "layer": "classifier",
+    "status": "complete",
+    "result": "potential_safety_information",
+    "excerpts": [
+      "She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval."
+    ],
+    "speaker_role": "advanced_practice_provider",
+    "categories": [
+      "adverse_event"
+    ],
+    "reason": "A patient's Kisqali was paused because an ECG showed a prolonged QT interval, which is an abnormal monitoring result leading to a dose interruption.",
+    "hits": [],
+    "errors": [],
+    "raw_output": "{\"result\": \"potential_safety_information\", \"evidence\": [{\"excerpt\": \"She said she paused Kisqali for one of her patients after an ECG showed a prolonged QT interval.\"}], \"speaker_role\": \"advanced_practice_provider\", \"category\": [\"adverse_event\"], \"reason\": \"A patient's Kisqali was paused because an ECG showed a prolonged QT interval, which is an abnormal monitoring result leading to a dose interruption.\"}",
+    "model_id": "claude-haiku-5-5",
+    "usage": {
+      "input_tokens": 2185,
+      "output_tokens": 291,
+      "reported_cost_usd": 0.00051002
+    },
+    "latency_s": 2.53,
+    "attempts": 1
+  },
+  "rules_version": "rules-v4",
+  "prompt_version": "safety_screen_v3"
+}

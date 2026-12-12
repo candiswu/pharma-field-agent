@@ -7,10 +7,10 @@ Two steps, run together by default:
               config/brand_rules.yaml (research-based), check that nothing contradicts a stated anchor,
               and write data/pilot/brand/<set>/brand_metrics.csv + MANIFEST.md
 
-  python scripts/generate_brand.py --set brand_v3 --backend claude-code     # anchors by model (subscription)
-  python scripts/generate_brand.py --set brand_v3 --backend rules           # free rule-based anchors
-  python scripts/generate_brand.py --set brand_v3 --stage build             # reuse saved anchors
-  python scripts/generate_brand.py --set brand_v3 --check                   # rebuild in memory, compare
+  python scripts/generate_brand.py --set brand_v5 --backend claude-code     # anchors by model (subscription)
+  python scripts/generate_brand.py --set brand_v5 --backend rules           # free rule-based anchors
+  python scripts/generate_brand.py --set brand_v5 --stage build             # reuse saved anchors
+  python scripts/generate_brand.py --set brand_v5 --check                   # rebuild in memory, compare
 
 `--backend api` is budget-controlled (phase `generation`, stage `brand_anchors`, docs/BUDGET.md).
 scripts/generate_notes.py runs this automatically after a note run unless given --no-brand.
@@ -28,11 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-DEFAULT_NOTE_SETS = [
-    "data/pilot/approved_v2",
-    "data/pilot/generated/smoke-1",
-    "data/pilot/generated/gen-v5-1",
-]
+DEFAULT_NOTE_SETS = ["data/pilot/approved_v5"]  # the approved set brand_v5 builds on (APPROVED.md)
 
 
 def anchor_client(backend: str, run_id: str, phase: str):
@@ -88,7 +84,7 @@ def run_anchors(note_sets, set_dir: Path, raw_dir: Path, backend: str, run_id: s
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--set", default="brand_v3", help="brand set name (output folder)")
+    ap.add_argument("--set", default="brand_v5", help="brand set name (output folder)")
     ap.add_argument(
         "--notes", action="append", help="note set folder(s); default: the approved/generated sets"
     )

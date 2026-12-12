@@ -1,0 +1,93 @@
+{
+  "run_id": "H034-post-N04",
+  "mode": "post_interaction",
+  "hcp_id": "H034",
+  "decision_at": "2026-05-21T18:00:00",
+  "status": "complete",
+  "result": {
+    "findings": [
+      {
+        "summary": "The rep reviewed the label's liver test monitoring with Dr. Ortiz using the approved monitoring calendar; this is the rep's own action, and no question or request from the physician is recorded.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N04",
+            "excerpt": "Reviewed the liver test monitoring in the label with him using the approved monitoring calendar."
+          }
+        ]
+      },
+      {
+        "summary": "The rep notes that Dr. Ortiz did not raise his OS question at this visit; this does not show the earlier request was answered or resolved.",
+        "speaker_role": "rep",
+        "evidence": [
+          {
+            "record_id": "H034-N04",
+            "excerpt": "He didn't bring up his OS question."
+          },
+          {
+            "record_id": "H034-E01",
+            "excerpt": "Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali."
+          },
+          {
+            "record_id": "H034-N03",
+            "excerpt": "He mentioned he hasn't heard back yet on his OS question."
+          }
+        ]
+      }
+    ],
+    "proposed_actions": [
+      {
+        "action_type": "no_additional_action",
+        "recipient": null,
+        "handled_by": null,
+        "timing": null,
+        "rationale": "The current note records no new request or question, and the OS medical information request was already submitted (H034-E01), so no new submission is needed. This does not mean the OS question is resolved; the pre-call brief covers its open status.",
+        "evidence": [
+          {
+            "record_id": "H034-N04",
+            "excerpt": "He didn't bring up his OS question."
+          }
+        ],
+        "assumptions": []
+      }
+    ],
+    "missing_information": [],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"findings\":[{\"summary\":\"The rep reviewed the label's liver test monitoring with Dr. Ortiz using the approved monitoring calendar; this is the rep's own action, and no question or request from the physician is recorded.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"Reviewed the liver test monitoring in the label with him using the approved monitoring calendar.\"}]},{\"summary\":\"The rep notes that Dr. Ortiz did not raise his OS question at this visit; this does not show the earlier request was answered or resolved.\",\"speaker_role\":\"rep\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"He didn't bring up his OS question.\"},{\"record_id\":\"H034-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Ortiz's question on OS data for adjuvant Kisqali.\"},{\"record_id\":\"H034-N03\",\"excerpt\":\"He mentioned he hasn't heard back yet on his OS question.\"}]}],\"proposed_actions\":[{\"action_type\":\"no_additional_action\",\"handled_by\":null,\"rationale\":\"The current note records no new request or question, and the OS medical information request was already submitted (H034-E01), so no new submission is needed. This does not mean the OS question is resolved; the pre-call brief covers its open status.\",\"evidence\":[{\"record_id\":\"H034-N04\",\"excerpt\":\"He didn't bring up his OS question.\"}],\"assumptions\":[]}],\"missing_information\":[],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H034-N04",
+    "H034-N01",
+    "H034-N02",
+    "H034-N03",
+    "H034-E01"
+  ],
+  "prompt_version": "v13",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 5214,
+    "output_tokens": 1047,
+    "reported_cost_usd": 0.0278617,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 9.344,
+    "peak_rss_mb": 38.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 9.339
+}
