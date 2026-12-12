@@ -15,19 +15,18 @@ from cc_data import (
     followthrough,
     goal_gap,
     hcp_names,
-    latest_case_runs,
     load_insights,  # noqa: E402
     month_ends,
     quarter_start_before,
     revenue_at_risk,
     rx_as_of,
-    safety_kpis,
-    safety_queue,
+    safety_summary,
     territory_month_rx,
     territory_of,
     value_protected,
 )
 
+from pfna import geo
 from pfna.insights import latest_run
 
 page_setup(
@@ -82,11 +81,22 @@ df["share_3m"] = df["hcp_id"].map(lambda h: rx.get(h, {}).get("share_3m"))
 n_open = int(df.open.sum())
 n_resolved = int((df["status"] == "resolved_per_office").sum())
 low = float(d["value_conservative_usd"])
+
+
+def _safety(when):
+    """Leadership's safety numbers from the same summary as the Overview and Safety queue (live
+    reports included), in this page's shape (Candis, Dec 11: one set of numbers on every page)."""
+    s = safety_summary(when)
+    fwd = s["on_time"] + s["late"]
+    return {"flags": s["judged"], "forwarded": fwd, "on_time": s["on_time"],
+            "on_time_rate": s["on_time"] / s["judged"] if s["judged"] else None,
+            "not_forwarded": s["never"], "incomplete": s["decide"]}  # fmt: skip
+
+
 # ---- 1. Scorecard: the numbers a sales leader opens first (NBRx goals are used in incentive plans, S025) ----
 trm = pd.DataFrame(territory_month_rx(as_of))
 gg_all = pd.DataFrame(goal_gap(as_of))
-sk = safety_kpis([i for i in safety_queue(latest_case_runs())
-                  if i.get("occurred_at") is None or i["occurred_at"] <= as_of])  # fmt: skip
+sk = _safety(as_of)
 # Comparison point for the arrows: end of the previous quarter (Jun 30 -> Mar 31), same rules as today.
 prev = quarter_start_before(as_of)
 since = f"vs {prev:%b %-d}"
@@ -97,8 +107,7 @@ n_open_prev = sum(
     for i in access_issues(run, as_of=prev, territories=territory_of(prev))
     if i.status in OPEN_STATUSES
 )
-sk_prev = safety_kpis([i for i in safety_queue(latest_case_runs())
-                       if i.get("occurred_at") is None or i["occurred_at"] <= prev])  # fmt: skip
+sk_prev = _safety(prev)
 st.subheader("Scorecard")
 with ui.card("fl-scorecard"):
     # Three numbers a sales leader owns (Kira, Dec 11: one question per page). Market share and TRx vs the
@@ -354,7 +363,77 @@ df["Raised"] = df["raised_at"].dt.date
 # Access support never follows prescribing volume (Kira, Dec 11, after the compliance review): offering
 # reimbursement help by how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075).
 # Oldest issue first; no Rx columns in this worklist.
-open_cols = ["Doctor", "Practice", "Territory", "Topic", "Days open", "Status", "Status from"]
+# Issues from notes a rep logged live in the Rep Assistant get a tag, so a new one is easy to find
+# in the oldest-first list (Candis, Dec 11; no note text or rep names here).
+df["New"] = (
+    df["note_id"].astype(str).str.startswith("LIVE-").map({True: "New · live call", False: ""})
+)
+n_live = int((df.open & (df["New"] != "")).sum())
+if n_live:
+    st.markdown(
+        ui.chip(
+            f"{n_live} open issue{'s' if n_live != 1 else ''} from live calls in the Rep Assistant",
+            "green",
+        ),
+        unsafe_allow_html=True,
+    )
+
+# Where the open issues are (Candis, Dec 11; A42): a district manager sends access and reimbursement
+# support by area. One dot per place, sized by open issues; counts only, no doctor names on the map.
+locs = geo.site_locations()
+open_df = df[df.open & df["site_id"].isin(locs)]
+if not open_df.empty:
+    LIVE_C, OPEN_C = "#3B5BA9", "#f47230"
+    open_df = open_df.assign(
+        city=open_df["site_id"].map(lambda s: locs[s]["city"]),
+        lat=open_df["site_id"].map(lambda s: locs[s]["lat"]),
+        lon=open_df["site_id"].map(lambda s: locs[s]["lon"]),
+        live=open_df["New"] != "",
+    )
+    by_place = (
+        open_df.groupby("city")
+        .agg(
+            lat=("lat", "mean"),
+            lon=("lon", "mean"),
+            n=("note_id", "count"),
+            live=("live", "sum"),
+            territory=("Territory", lambda t: ", ".join(sorted(set(t)))),
+        )
+        .reset_index()
+        # Biggest dots first and live-call places last: deck.gl draws in order, so a small new dot
+        # next to a busy place (Mount Vernon beside New Rochelle) stays visible on top.
+        .sort_values(["live", "n"], ascending=[True, False])
+    )
+    pts = [
+        {
+            "lat": r.lat, "lon": r.lon, "radius": min(6 + 3 * r.n, 18),
+            "color": LIVE_C if r.live else OPEN_C, "city": r.city, "territory": r.territory,
+            "count": f"{r.n} open access issue{'s' if r.n != 1 else ''}",
+            "new": f"{int(r.live)} new from a live call" if r.live else "",
+        }
+        for r in by_place.itertuples()
+    ]  # fmt: skip
+    ui.legend({"Open access issues": OPEN_C, "Includes a new one from a live call": LIVE_C})
+    ui.map_points(
+        pts,
+        tooltip="<b>{city}, NY</b><br/>{territory}<br/>{count}<br/>{new}",
+        key="fl-access-map",
+        height=340,
+    )
+    st.caption(
+        "Bigger dot = more open issues at practices in that place. Use it to send access and "
+        "reimbursement support by area. " + geo.CAPTION
+    )
+open_cols = [
+    "New",
+    "Doctor",
+    "Practice",
+    "Territory",
+    "Topic",
+    "Days open",
+    "Status",
+    "Status from",
+]
 st.dataframe(
     df[df.open].sort_values(["raised_at", "note_id"])[open_cols],
     hide_index=True,

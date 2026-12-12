@@ -1,0 +1,98 @@
+{
+  "run_id": "H074-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H074",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-10 the rep presented the approved NATALEE deck at Harborline's staff meeting, where Dr. Kanwar asked about node-negative patients and Dr. Oduya asked about treatment duration; both questions were answered from the slides. The nurse educator asked for patient materials, and brochures and monitoring calendars were dropped off on 2026-03-04, when she then asked for more calendars. On 2026-06-09 the rep called her to check on her calendar supply; the records do not document the outcome of that check. On the same call she asked where the label covers medicines patients should avoid, and the rep pointed her to the drug interactions section of the PI.",
+    "recap_evidence": [
+      {
+        "record_id": "H074-N01",
+        "excerpt": "Dr. Kanwar asked whether patients without nodal involvement were in the trial."
+      },
+      {
+        "record_id": "H074-N01",
+        "excerpt": "Dr. Oduya asked how long treatment lasts."
+      },
+      {
+        "record_id": "H074-N02",
+        "excerpt": "Dropped off brochures and monitoring calendars for Harborline's nurse educator, per her request at the staff meeting."
+      },
+      {
+        "record_id": "H074-N02",
+        "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+      },
+      {
+        "record_id": "H074-N03",
+        "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+      },
+      {
+        "record_id": "H074-N03",
+        "excerpt": "Pointed her to the drug interactions section of the PI."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse educator asked for more monitoring calendars on 2026-03-04. No record documents that additional calendars were delivered, and the outcome of the 2026-06-09 supply check is not recorded.",
+        "known_status": null,
+        "uncertainty": "It is unknown whether more calendars were delivered or are still needed, and what her current supply is.",
+        "evidence": [
+          {
+            "record_id": "H074-N02",
+            "excerpt": "She asked for more calendars to have on hand for future teaching visits."
+          },
+          {
+            "record_id": "H074-N03",
+            "excerpt": "Called the nurse educator at Harborline to check on her calendar supply."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm the nurse educator's current monitoring calendar supply and whether the additional calendars she asked for on 2026-03-04 are still needed.",
+      "Ask whether the nurse educator has any remaining label questions after being pointed to the PI drug interactions section, and route anything in-depth to medical information.",
+      "Confirm visit logistics, including whether Dr. Kanwar, Dr. Oduya, the nurse educator or a combination will be present."
+    ],
+    "clarification_questions": [
+      "What was the outcome of the 2026-06-09 calendar supply check, and were additional calendars ever delivered?",
+      "Who is the upcoming visit with: Dr. Kanwar, the nurse educator, or both?",
+      "Did the nurse educator indicate she needed more than the PI reference on drug interactions, which would call for a medical information referral?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-10 the rep presented the approved NATALEE deck at Harborline's staff meeting, where Dr. Kanwar asked about node-negative patients and Dr. Oduya asked about treatment duration; both questions were answered from the slides. The nurse educator asked for patient materials, and brochures and monitoring calendars were dropped off on 2026-03-04, when she then asked for more calendars. On 2026-06-09 the rep called her to check on her calendar supply; the records do not document the outcome of that check. On the same call she asked where the label covers medicines patients should avoid, and the rep pointed her to the drug interactions section of the PI.\",\"recap_evidence\":[{\"record_id\":\"H074-N01\",\"excerpt\":\"Dr. Kanwar asked whether patients without nodal involvement were in the trial.\"},{\"record_id\":\"H074-N01\",\"excerpt\":\"Dr. Oduya asked how long treatment lasts.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"Dropped off brochures and monitoring calendars for Harborline's nurse educator, per her request at the staff meeting.\"},{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"},{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"},{\"record_id\":\"H074-N03\",\"excerpt\":\"Pointed her to the drug interactions section of the PI.\"}],\"outstanding_items\":[{\"description\":\"The nurse educator asked for more monitoring calendars on 2026-03-04. No record documents that additional calendars were delivered, and the outcome of the 2026-06-09 supply check is not recorded.\",\"known_status\":null,\"uncertainty\":\"It is unknown whether more calendars were delivered or are still needed, and what her current supply is.\",\"evidence\":[{\"record_id\":\"H074-N02\",\"excerpt\":\"She asked for more calendars to have on hand for future teaching visits.\"},{\"record_id\":\"H074-N03\",\"excerpt\":\"Called the nurse educator at Harborline to check on her calendar supply.\"}]}],\"discussion_objectives\":[\"Confirm the nurse educator's current monitoring calendar supply and whether the additional calendars she asked for on 2026-03-04 are still needed.\",\"Ask whether the nurse educator has any remaining label questions after being pointed to the PI drug interactions section, and route anything in-depth to medical information.\",\"Confirm visit logistics, including whether Dr. Kanwar, Dr. Oduya, the nurse educator or a combination will be present.\"],\"clarification_questions\":[\"What was the outcome of the 2026-06-09 calendar supply check, and were additional calendars ever delivered?\",\"Who is the upcoming visit with: Dr. Kanwar, the nurse educator, or both?\",\"Did the nurse educator indicate she needed more than the PI reference on drug interactions, which would call for a medical information referral?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H074-N01",
+    "H074-N02",
+    "H074-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3978,
+    "output_tokens": 1611,
+    "reported_cost_usd": 0.051462400000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.263,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.26
+}

@@ -22,7 +22,7 @@ import json
 import re
 import statistics
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -63,6 +63,18 @@ def notes_meta(data_dir: Path = DATA) -> dict[str, dict]:
         r["note_id"]: {k: v for k, v in r.items() if k != "text"}
         for r in _csv(data_dir / "notes.csv")
     }
+
+
+def note_texts(data_dir: Path = DATA) -> dict[str, dict]:
+    """note_id -> {text, speaker_role, occurred_at} for the drug safety queue only (drug safety may
+    read the note; commercial pages never call this). Live notes included."""
+    out = {
+        r["note_id"]: {k: r[k] for k in ("text", "speaker_role", "occurred_at")}
+        for r in _csv(data_dir / "notes.csv")
+    }
+    for n in crm.live_notes():
+        out[n["note_id"]] = {k: n[k] for k in ("text", "speaker_role", "occurred_at")}
+    return out
 
 
 def events(data_dir: Path = DATA) -> list[dict]:
@@ -644,20 +656,40 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     }
 
 
-def safety_kpis(items: list[dict]) -> dict:
-    """Compliance view of field-reported potential safety information (A4: forward within one business day).
-    Counts and timeliness only; case content stays in the drug safety queue."""
+def safety_summary(as_of: datetime) -> dict:
+    """The one set of safety numbers every Hub page shows (Overview, Field leadership, Safety
+    queue), from the same worklist on the same day, so the pages always agree.
+
+    Two questions, kept apart:
+    - Did the **rep** forward it within one business day? (on time / late / never; leadership's
+      compliance number). Judged once a deadline has passed or a forward is logged.
+    - Did the report **reach drug safety** within one business day, by the rep's forward or by
+      drug safety taking it in from the flag? (drug safety's number).
+    Flags with no follow-up log (eval-only histories) are unknown and left out."""
+    items = safety_worklist(latest_case_runs(), screen_notes(), as_of)
+    n = lambda *states: sum(1 for i in items if i["state"] in states)  # noqa: E731
     flags = [i for i in items if i.get("kind") == "flag"]
-    fwd = [i for i in flags if i.get("forwarded_at")]
-    on_time = [i for i in fwd if i.get("forwarded_within_24h")]
-    hours = [i["hours_to_flag"] for i in flags if i.get("hours_to_flag") is not None]
-    # On-time rate is over ALL flags: a flag never forwarded is late, not left out (same basis as the
-    # Overview and the numbers sheet; counting only forwarded flags would overstate compliance).
-    return {"flags": len(flags), "forwarded": len(fwd), "on_time": len(on_time),
-            "not_forwarded": len(flags) - len(fwd),
-            "incomplete": sum(1 for i in items if i.get("kind") == "incomplete"),
-            "on_time_rate": len(on_time) / len(flags) if flags else None,
-            "median_hours_to_flag": statistics.median(hours) if hours else None}  # fmt: skip
+    rf = lambda v: sum(1 for i in flags if i.get("rep_forward") == v)  # noqa: E731
+    reach = [i for i in flags if i.get("rep_forward") not in ("unknown", None)
+             and (i.get("reached_at") or (i.get("due") and as_of > i["due"]))]  # fmt: skip
+    return {
+        "as_of": as_of,
+        "items": items,
+        "judged": rf("on_time") + rf("late") + rf("never"),
+        "on_time": rf("on_time"),
+        "late": rf("late"),
+        "never": rf("never"),
+        "caught": sum(1 for i in flags if i.get("rep_forward") == "never" and i.get("triage")),
+        "reach_judged": len(reach),
+        "reached_on_time": sum(
+            1 for i in reach if i.get("reached_at") and i["reached_at"] <= i["due"]
+        ),
+        "in_window": n("due"),
+        "past_target": n("overdue"),
+        "decide": n("review", "incomplete"),
+        "waiting_on_rep": n("asked_rep"),
+        "open": n(*OPEN_SAFETY_STATES),
+    }
 
 
 def adoption(crm_dir: Path | None = None) -> dict:
@@ -760,6 +792,22 @@ def latest_case_runs(root: Path = REC_RUNS, data_dir: Path = DATA) -> dict[str, 
     return out
 
 
+def distinct_quotes(evidence: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Drop a quote that repeats an earlier one from the same record: the two safety checks often
+    quote the same sentence, one with a word or two more ("He said ..."). The first is kept."""
+
+    def norm(s: str) -> str:
+        return " ".join(re.sub(r"[^\w\s]", " ", s.lower()).split())
+
+    out: list[tuple[str, str]] = []
+    for rid, ex in evidence:
+        n = norm(ex)
+        if any(r == rid and (n in norm(e) or norm(e) in n) for r, e in out):
+            continue
+        out.append((rid, ex))
+    return out
+
+
 def safety_due(learned: datetime) -> datetime:
     """Drug-safety target (A4, confirmed by the mentor Dec 4): within 24 hours of the rep learning
     it, i.e. one business day. A deadline that lands on a weekend moves to Monday at the same time.
@@ -854,17 +902,59 @@ def hcp_names(data_dir: Path = DATA) -> dict[str, dict]:
     }
 
 
-# Safety demo day (Candis, Dec 11): Monday Apr 13, when two reports learned Apr 8 are a few days
-# past target. A note a rep logs live moves the clock to its day, so it shows at once.
-SAFETY_DEMO_DAY = date(2026, 4, 13)
+# Demo day (Candis, Dec 11): Monday Jun 29 is "today" in both apps (moved from Apr 13 to match the
+# Hub's Jun 30 view). A note a rep logs live moves the clock to its day, so it shows at once.
+SAFETY_DEMO_DAY = date(2026, 6, 29)  # moved from Apr 13 (Candis, Dec 11): one clock with the Hub
+# Queue states. Open: drug safety still has to act, also on a report the rep sent (A44, Dec 11: the
+# rep's report arrives for intake; it doesn't close itself). Closed only by drug safety's intake
+# decision (A41). "asked_rep" stays open: drug safety is waiting on the rep's details.
+OPEN_SAFETY_STATES = ("overdue", "due", "asked_rep", "review", "incomplete")
+TRIAGE_STATES = ("taken_in", "not_a_report", "asked_rep")
 
 
 def safety_demo_as_of() -> datetime:
-    """Default clock for the safety queue and the Overview: Apr 13 at 9:00, or the end of the
-    newest live note's day if later (newest live note's day wins)."""
-    live = [datetime.fromisoformat(n["occurred_at"]).date() for n in crm.live_notes()]
-    day = max([SAFETY_DEMO_DAY, *live])
-    return datetime.combine(day, time(23, 59) if day in live else time(9, 0))
+    """The demo's "now" for every Hub page, the same day as the Rep Assistant: Monday Jun 29 (or the
+    newest live note's day) at the real time of day, so a note logged or an intake decision made a
+    moment ago is included, and "due in N hours" counts from now."""
+    live = [datetime.fromisoformat(n["occurred_at"]) for n in crm.live_notes()]
+    day = max([SAFETY_DEMO_DAY, *(t.date() for t in live)])
+    now = datetime.combine(day, datetime.now().time().replace(microsecond=0))
+    return max([now, *(t for t in live if t.date() == day)])
+
+
+def demo_day() -> date:
+    """The Hub's default "Data as of" day: the demo day, or the newest live note's day."""
+    return safety_demo_as_of().date()
+
+
+def miss_reasons(item: dict, data_dir: Path = DATA) -> list[str]:
+    """Why a rep could have missed forwarding this flag, read from the record itself (speaker,
+    the AI's missing case elements, what the rep logged instead). Never a guess about the rep:
+    an empty list means the record shows no reason."""
+    out = []
+    if (item.get("speaker_role") or "unknown") == "unknown":
+        out.append("the speaker wasn't identified")
+    missing = set(item.get("elements_missing") or [])
+    if "suspect_product" in missing:
+        out.append("no specific drug was named")
+    elif any("non-company product" in str(x) for x in item.get("missing_details") or []):
+        out.append("the event was on another company's drug")
+    if "identifiable_patient" in missing:
+        out.append("no specific patient was named")
+    if "adverse_event" in missing:
+        out.append("it was unclear whether anything happened to the patient")
+    for e in events(data_dir):
+        if (
+            e["originating_record_id"] == item["key"]
+            and "medical information" in e["description"].lower()
+        ):
+            out.append("the rep sent a medical information request instead")
+            break
+    m = notes_meta(data_dir).get(item["key"], {})
+    seen, heard = _dt(m.get("available_at")), _dt(m.get("occurred_at"))
+    if seen and heard and (seen - heard).days >= 1:
+        out.append(f"the note was logged {(seen - heard).days} days after the visit")
+    return out
 
 
 def safety_worklist(
@@ -872,6 +962,7 @@ def safety_worklist(
     screens: dict[str, dict] | None,
     as_of: datetime,
     data_dir: Path = DATA,
+    triage: dict[str, dict] | None = None,
 ) -> list[dict]:
     """S1: the drug-safety intake worklist as of a date, most urgent first.
 
@@ -883,6 +974,8 @@ def safety_worklist(
     A flag on an eval-only history (no follow-up log in the pilot data) is `no_log`: forwarding
     unknown, never counted as missed.
     Only records known by `as_of` are listed. Forwarding counts only if logged by `as_of`.
+    Drug safety's intake decisions (`triage`, default: the demo CRM's log by `as_of`) close or park
+    an open item; `rep_forward` keeps the rep's own record (on_time, late, never, pending, unknown).
     """
     meta = notes_meta(data_dir)
     queue = safety_queue(runs, data_dir)
@@ -899,9 +992,7 @@ def safety_worklist(
             continue
         due = safety_due(learned)
         fwd = i["forwarded_at"] if i["forwarded_at"] and i["forwarded_at"] <= as_of else None
-        if fwd:
-            state = "forwarded_on_time" if fwd <= due else "forwarded_late"
-        elif i["key"] not in meta:
+        if not fwd and i["key"] not in meta:
             # Eval-only history with no follow-up log in this data set: forwarding is unknown,
             # not "missed" (missing history stays unknown).
             state = "no_log"
@@ -934,8 +1025,34 @@ def safety_worklist(
             }
         )
     out.extend(live_safety_items(as_of))
-    rank = {"overdue": 0, "due": 1, "review": 2, "incomplete": 3, "no_log": 4}
-    rank |= {"forwarded_late": 5, "forwarded_on_time": 6}
+    log = crm.triage_log(as_of) if triage is None else triage
+    sent: dict[str, list[dict]] = {}
+    for rp in crm.safety_reports():  # oldest first
+        if _dt(rp["sent_at"]) <= as_of:
+            sent.setdefault(rp["note_id"], []).append(rp)
+    for r in out:
+        r["reports"] = sent.get(r["key"], [])  # the rep's reports on this note (A44)
+        if r.get("kind") == "flag":
+            f, due = r.get("forwarded_at"), r.get("due")
+            if r["state"] == "no_log":
+                r["rep_forward"] = "unknown"
+            elif f:
+                r["rep_forward"] = "on_time" if f <= due else "late"
+            else:
+                r["rep_forward"] = "never" if due and as_of > due else "pending"
+        t = log.get(r["key"])
+        r["triage"] = t
+        if t and r["state"] in OPEN_SAFETY_STATES:
+            r["state"] = t["decision"]  # drug safety's decision closes it (or parks it: asked_rep)
+        times = [x for x in (r.get("forwarded_at"), _dt(t["decided_at"]) if t else None) if x]
+        r["reached_at"] = min(times) if times else None  # first time drug safety had it
+        r["miss_reasons"] = (
+            miss_reasons(r, data_dir)
+            if r.get("rep_forward") == "never" and not r.get("live")
+            else []
+        )
+    rank = {"overdue": 0, "due": 1, "asked_rep": 2, "review": 3, "incomplete": 4, "no_log": 5}
+    rank |= {"taken_in": 6, "not_a_report": 7}
 
     def key(r: dict):
         due = r.get("due") or datetime.max
@@ -1485,7 +1602,7 @@ def rules_lineage(
 
 def live_safety_items(as_of: datetime) -> list[dict]:
     """Safety flags on notes reps wrote live, in the worklist's shape. They reach drug safety at
-    once, before (and regardless of) the Field data review. A failed check is listed as
+    once, before (and regardless of) the rep's confirmation. A failed check is listed as
     `incomplete`, never dropped."""
     out = []
     for f in crm.live_safety_flags():
@@ -1508,15 +1625,12 @@ def live_safety_items(as_of: datetime) -> list[dict]:
         due = safety_due(learned)
         fwd = _dt(f["forwarded_at"]) if f.get("forwarded_at") else None
         fwd = fwd if fwd and fwd <= as_of else None
-        state = (
-            ("forwarded_on_time" if fwd <= due else "forwarded_late")
-            if fwd
-            else ("overdue" if as_of > due else "due")
-        )
+        state = "overdue" if as_of > due else "due"  # open until drug safety decides (A44)
         evidence = [(e["record_id"], e["excerpt"]) for e in res.get("evidence") or []]
         for layer in ("rules", "classifier"):
             for ex in (scr.get(layer) or {}).get("excerpts") or []:
                 evidence.append((f["note_id"], ex))
+        evidence = distinct_quotes(evidence)
         documented = set(res.get("minimum_elements_documented") or [])
         out.append(
             {
@@ -1568,7 +1682,7 @@ def analysed_notes_by_quarter(ins: dict) -> dict[str, int]:
 
 
 def load_insights(run_dir: Path | None) -> dict | None:
-    """The saved insights run plus every live note a Field data reviewer approved or corrected.
+    """The saved insights run plus every live note the rep confirmed (held-out ones excluded).
 
     Live notes join only after review (validated layer). Their final, reviewed tags are used, in
     the same row shape as the batch run, so every page counts them the same way."""
@@ -1623,9 +1737,8 @@ def headline_at(insights: dict | None, when: datetime) -> dict:
         issues = access_issues(insights, as_of=when, territories=territory_of(when))
         n_open = sum(1 for i in issues if i.status in OPEN_STATUSES)
         n_res = sum(1 for i in issues if i.status == "resolved_per_office")
-    items = safety_worklist(latest_case_runs(), screen_notes(), when)
-    judged = [i for i in items if i["state"] in ("forwarded_on_time", "forwarded_late", "overdue")]
-    on_time = sum(1 for i in judged if i["state"] == "forwarded_on_time")
-    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(items),
-            "safety_judged": len(judged), "safety_on_time": on_time,
-            "on_time_rate": on_time / len(judged) if judged else None}  # fmt: skip
+    sf = safety_summary(when)  # the same safety numbers as every other Hub page (rep forwards)
+    judged, on_time = sf["judged"], sf["on_time"]
+    return {"as_of": when, "open": n_open, "resolved": n_res, "safety_items": len(sf["items"]),
+            "safety_judged": judged, "safety_on_time": on_time,
+            "on_time_rate": on_time / judged if judged else None}  # fmt: skip

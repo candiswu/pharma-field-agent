@@ -1,0 +1,105 @@
+{
+  "run_id": "H051-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H051",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Since January, Dr. Adeyemi's interactions have centered on monitoring logistics. On 2026-01-21 he said early ECG and liver-test visits are a lot to ask of patients who drive a long way, and on 2026-03-11 his nurse asked for monitoring calendars and the rep left a dozen. On 2026-05-13 he said his nurses use the calendars to line up ECG and lab visits, and he asked where the label covers dose changes, so the rep showed the PI dosage section. On 2026-06-17 the next visit was booked through the front desk, but its date and time are not documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H051-N01",
+        "excerpt": "the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center"
+      },
+      {
+        "record_id": "H051-N02",
+        "excerpt": "Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits. Left her a dozen."
+      },
+      {
+        "record_id": "H051-N03",
+        "excerpt": "his nurses have been using the monitoring calendars to line up ECG and lab visits with patients' other appointments"
+      },
+      {
+        "record_id": "H051-N03",
+        "excerpt": "Asked where the label covers dose changes, so I showed him the dosage section of the PI."
+      },
+      {
+        "record_id": "H051-N04",
+        "excerpt": "Called the Ridgeline front desk to book next visit with Dr. Adeyemi. Booked."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse's request for monitoring calendars was fulfilled with a dozen copies, and the nurses are using them. Whether the office needs more copies is not documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "The current supply and any need for more calendars are unknown.",
+        "evidence": [
+          {
+            "record_id": "H051-N02",
+            "excerpt": "Left her a dozen."
+          },
+          {
+            "record_id": "H051-N03",
+            "excerpt": "his nurses have been using the monitoring calendars"
+          }
+        ]
+      },
+      {
+        "description": "Dr. Adeyemi asked where the label covers dose changes, and the rep showed him the PI dosage section. No follow-up question is documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "It is unknown whether he has further questions; anything beyond the label would go to medical information or an MSL.",
+        "evidence": [
+          {
+            "record_id": "H051-N03",
+            "excerpt": "Asked where the label covers dose changes, so I showed him the dosage section of the PI."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm the date, time and attendees of the visit booked through the Ridgeline front desk.",
+      "Ask the nurses whether they need more monitoring calendars.",
+      "Ask whether Dr. Adeyemi has any remaining questions about the PI dosage section, and offer a medical information or MSL referral for anything beyond the label."
+    ],
+    "clarification_questions": [
+      "What date and time was the visit booked for on 2026-06-17, and is it with Dr. Adeyemi alone or with his nursing staff too?",
+      "Has the office said how many of the dozen monitoring calendars remain?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Since January, Dr. Adeyemi's interactions have centered on monitoring logistics. On 2026-01-21 he said early ECG and liver-test visits are a lot to ask of patients who drive a long way, and on 2026-03-11 his nurse asked for monitoring calendars and the rep left a dozen. On 2026-05-13 he said his nurses use the calendars to line up ECG and lab visits, and he asked where the label covers dose changes, so the rep showed the PI dosage section. On 2026-06-17 the next visit was booked through the front desk, but its date and time are not documented.\",\"recap_evidence\":[{\"record_id\":\"H051-N01\",\"excerpt\":\"the ECG and liver test visits early in treatment are a lot to ask of his patients, since many of them drive a long way to get to the center\"},{\"record_id\":\"H051-N02\",\"excerpt\":\"Dr. Adeyemi's nurse asked for monitoring calendars to help plan patients' ECG and lab visits. Left her a dozen.\"},{\"record_id\":\"H051-N03\",\"excerpt\":\"his nurses have been using the monitoring calendars to line up ECG and lab visits with patients' other appointments\"},{\"record_id\":\"H051-N03\",\"excerpt\":\"Asked where the label covers dose changes, so I showed him the dosage section of the PI.\"},{\"record_id\":\"H051-N04\",\"excerpt\":\"Called the Ridgeline front desk to book next visit with Dr. Adeyemi. Booked.\"}],\"outstanding_items\":[{\"description\":\"The nurse's request for monitoring calendars was fulfilled with a dozen copies, and the nurses are using them. Whether the office needs more copies is not documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"The current supply and any need for more calendars are unknown.\",\"evidence\":[{\"record_id\":\"H051-N02\",\"excerpt\":\"Left her a dozen.\"},{\"record_id\":\"H051-N03\",\"excerpt\":\"his nurses have been using the monitoring calendars\"}]},{\"description\":\"Dr. Adeyemi asked where the label covers dose changes, and the rep showed him the PI dosage section. No follow-up question is documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"It is unknown whether he has further questions; anything beyond the label would go to medical information or an MSL.\",\"evidence\":[{\"record_id\":\"H051-N03\",\"excerpt\":\"Asked where the label covers dose changes, so I showed him the dosage section of the PI.\"}]}],\"discussion_objectives\":[\"Confirm the date, time and attendees of the visit booked through the Ridgeline front desk.\",\"Ask the nurses whether they need more monitoring calendars.\",\"Ask whether Dr. Adeyemi has any remaining questions about the PI dosage section, and offer a medical information or MSL referral for anything beyond the label.\"],\"clarification_questions\":[\"What date and time was the visit booked for on 2026-06-17, and is it with Dr. Adeyemi alone or with his nursing staff too?\",\"Has the office said how many of the dozen monitoring calendars remain?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H051-N01",
+    "H051-N02",
+    "H051-N03",
+    "H051-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3852,
+    "output_tokens": 1607,
+    "reported_cost_usd": 0.0503744,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.925,
+    "peak_rss_mb": 37.7
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.921
+}

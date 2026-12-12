@@ -1,0 +1,98 @@
+{
+  "run_id": "H027-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H027",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-16 Dr. Mitchell asked who could help her staff with a stuck prior authorization for adjuvant Kisqali, and the rep submitted an introduction to the access contact on 2026-02-17. On 2026-03-30 the rep reviewed NATALEE enrollment using the clinical studies section of the PI, and she had no questions. On 2026-05-11 she said her coordinator reported that coverage came through for that patient, with no other requests. Earlier, on 2026-01-12, front desk staff said a new staff member had taken over prior authorizations.",
+    "recap_evidence": [
+      {
+        "record_id": "H027-N02",
+        "excerpt": "She said one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving."
+      },
+      {
+        "record_id": "H027-E01",
+        "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+      },
+      {
+        "record_id": "H027-N03",
+        "excerpt": "Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions."
+      },
+      {
+        "record_id": "H027-N04",
+        "excerpt": "She said her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck. No other requests."
+      },
+      {
+        "record_id": "H027-N01",
+        "excerpt": "a new staff member has taken over prior authorizations for the practice"
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Mitchell's request for help with a stuck prior authorization: the introduction to the access contact was submitted, and she later reported that coverage came through. It appears resolved, and no new task is indicated.",
+        "known_status": "ultimate_outcome",
+        "uncertainty": "The coverage outcome was relayed secondhand by Dr. Mitchell from her coordinator. The records do not document whether the access contact connected with the office.",
+        "evidence": [
+          {
+            "record_id": "H027-N02",
+            "excerpt": "She asked who on our side could help her staff with it."
+          },
+          {
+            "record_id": "H027-E01",
+            "excerpt": "Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question."
+          },
+          {
+            "record_id": "H027-N04",
+            "excerpt": "her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Mitchell whether her office has any further access or prior authorization questions that should be directed to the access contact, now that coverage came through for the patient.",
+      "Confirm who currently handles prior authorizations at Sunnyside, given the staff change noted in January, so that any future access questions reach the right person."
+    ],
+    "clarification_questions": [
+      "Did the access contact actually connect with Dr. Mitchell's office (and the new prior authorization staff member) after the 2026-02-17 introduction, or did the office resolve the authorization on its own?",
+      "Who is the current prior authorization contact at Sunnyside Cancer Institute, and is that person still in the role?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-16 Dr. Mitchell asked who could help her staff with a stuck prior authorization for adjuvant Kisqali, and the rep submitted an introduction to the access contact on 2026-02-17. On 2026-03-30 the rep reviewed NATALEE enrollment using the clinical studies section of the PI, and she had no questions. On 2026-05-11 she said her coordinator reported that coverage came through for that patient, with no other requests. Earlier, on 2026-01-12, front desk staff said a new staff member had taken over prior authorizations.\",\"recap_evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She said one of her patients is stuck on a prior authorization for adjuvant Kisqali and the office hasn't been able to get it moving.\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"},{\"record_id\":\"H027-N03\",\"excerpt\":\"Walked her through who was enrolled in NATALEE, using the clinical studies section of the PI. No questions.\"},{\"record_id\":\"H027-N04\",\"excerpt\":\"She said her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck. No other requests.\"},{\"record_id\":\"H027-N01\",\"excerpt\":\"a new staff member has taken over prior authorizations for the practice\"}],\"outstanding_items\":[{\"description\":\"Dr. Mitchell's request for help with a stuck prior authorization: the introduction to the access contact was submitted, and she later reported that coverage came through. It appears resolved, and no new task is indicated.\",\"known_status\":\"ultimate_outcome\",\"uncertainty\":\"The coverage outcome was relayed secondhand by Dr. Mitchell from her coordinator. The records do not document whether the access contact connected with the office.\",\"evidence\":[{\"record_id\":\"H027-N02\",\"excerpt\":\"She asked who on our side could help her staff with it.\"},{\"record_id\":\"H027-E01\",\"excerpt\":\"Submitted an introduction to the access contact for Dr. Mitchell's office regarding her prior authorization question.\"},{\"record_id\":\"H027-N04\",\"excerpt\":\"her coordinator let her know the coverage came through for the patient whose prior authorization had been stuck\"}]}],\"discussion_objectives\":[\"Ask Dr. Mitchell whether her office has any further access or prior authorization questions that should be directed to the access contact, now that coverage came through for the patient.\",\"Confirm who currently handles prior authorizations at Sunnyside, given the staff change noted in January, so that any future access questions reach the right person.\"],\"clarification_questions\":[\"Did the access contact actually connect with Dr. Mitchell's office (and the new prior authorization staff member) after the 2026-02-17 introduction, or did the office resolve the authorization on its own?\",\"Who is the current prior authorization contact at Sunnyside Cancer Institute, and is that person still in the role?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H027-N01",
+    "H027-N02",
+    "H027-N03",
+    "H027-N04",
+    "H027-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3882,
+    "output_tokens": 1391,
+    "reported_cost_usd": 0.0462944,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 15.621,
+    "peak_rss_mb": 37.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 15.617
+}
