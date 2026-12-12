@@ -566,7 +566,8 @@ with st.expander("Privacy minimum: why some numbers say Hidden", icon=":material
     st.markdown(
         f"A topic or theme is shown only when at least **{A14_MIN_NOTES} notes** from **{A14_MIN_REPS} reps** about "
         f"**{A14_MIN_HCPS} doctors** are behind it, so one rep's notes never become a trend and no rep or doctor "
-        "can be picked out. That is the **real-world rule** (A14). The pilot has only 3 reps, so many topics stay "
+        "can be picked out. That is the **real-world rule** (A14). The pilot has "
+        f"{len({r['rep_id'] for r in rows})} reps and a few hundred notes, so thin topics and quiet months stay "
         f"hidden; the **demo rule** lowers the bar to {DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS} (A17) to "
         "show what a full district would look like. Demo numbers are for illustration, not decisions.\n\n"
         f"Segments follow their own rule in both views: a segment with fewer than {sg.MIN_SEGMENT_DOCTORS} doctors "

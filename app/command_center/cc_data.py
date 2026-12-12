@@ -216,8 +216,10 @@ STATUS_LABELS = {
     "handed_off": "Handed to access contact, outcome unknown",
     "still_open_per_office": "Office says still open",
     "resolved_per_office": "Office says resolved",
+    "office_update_topic_unclear": "Office update, topic unclear",
 }
-OPEN_STATUSES = {"no_followup_logged", "handed_off", "still_open_per_office"}
+OPEN_STATUSES = {"no_followup_logged", "handed_off", "still_open_per_office",
+                 "office_update_topic_unclear"}  # fmt: skip
 
 
 def access_issues(
@@ -266,6 +268,7 @@ def access_issues(
             )
 
     out = []
+    hists: dict[str, list] = {}  # issue note_id -> its status history (for the topic check below)
     open_by: dict[
         tuple[str, str], tuple[AccessIssue, list]
     ] = {}  # (hcp/site, topic) -> issue, hist
@@ -322,7 +325,29 @@ def access_issues(
             )
         )
         open_by[(key, t["topic"])] = (out[-1], hist)
-    # Issues with different topics at one HCP may share one later status note; reported, not merged.
+        hists[note_id] = hist
+
+    # Cautious rule (Kira, Dec 11, after the reviewer's finding): an office "resolved" note carries no topic. If
+    # one such note would close open issues with DIFFERENT topics at the same HCP/site, we cannot tell which one the
+    # office meant, so none counts as resolved: each becomes "office update, topic unclear" and stays open. Same
+    # topic, or only one open issue there: resolved as before. Never inferred, and value protected stays a lower bound.
+    closes: dict[
+        str, list[tuple[AccessIssue, int]]
+    ] = {}  # status source -> issues it would resolve
+    for issue in out:
+        hist = hists[issue.note_id]
+        for k, (_, status, src) in enumerate(hist):
+            was_open = k == 0 or hist[k - 1][1] != "resolved_per_office"
+            if status == "resolved_per_office" and was_open:
+                closes.setdefault(src, []).append((issue, k))
+    for hits in closes.values():
+        if len({issue.topic for issue, _ in hits}) > 1:
+            for issue, k in hits:
+                at, _, s = hists[issue.note_id][k]
+                hists[issue.note_id][k] = (at, "office_update_topic_unclear", s)
+    for issue in out:
+        if hists[issue.note_id]:
+            issue.status_at, issue.status, issue.status_source = hists[issue.note_id][-1]
     return sorted(out, key=lambda i: i.raised_at)
 
 

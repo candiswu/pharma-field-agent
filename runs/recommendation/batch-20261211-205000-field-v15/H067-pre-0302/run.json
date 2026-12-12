@@ -1,0 +1,87 @@
+{
+  "run_id": "H067-pre-0302",
+  "mode": "pre_call",
+  "hcp_id": "H067",
+  "decision_at": "2026-03-02T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-20 the rep met Dr. Quintero at Saltmarsh Cancer Center and opened with NATALEE results on the approved visual aid. Dr. Quintero raised a commercially insured patient worried about out-of-pocket cost and asked what help exists; the rep said the access contact handles those questions and would call his office. On 2026-01-21 the rep recorded submitting an introduction to the access contact. No later record documents whether the access contact reached the office or what came of it.",
+    "recap_evidence": [
+      {
+        "record_id": "H067-N01",
+        "excerpt": "Opened with the NATALEE results on the approved visual aid."
+      },
+      {
+        "record_id": "H067-N01",
+        "excerpt": "He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that."
+      },
+      {
+        "record_id": "H067-N01",
+        "excerpt": "Told him our access contact handles those questions and would call his office."
+      },
+      {
+        "record_id": "H067-E01",
+        "excerpt": "Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised about a patient at Saltmarsh Cancer Center."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Quintero's question about out-of-pocket cost help for a commercially insured patient was referred to the access contact. The introduction was submitted on 2026-01-21, but no record shows the access contact called the office or what the outcome was.",
+        "known_status": "request_submitted",
+        "uncertainty": "Whether the access contact reached the office, and whether the patient's cost question was addressed, is not documented.",
+        "evidence": [
+          {
+            "record_id": "H067-N01",
+            "excerpt": "Told him our access contact handles those questions and would call his office."
+          },
+          {
+            "record_id": "H067-E01",
+            "excerpt": "Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised about a patient at Saltmarsh Cancer Center."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Quintero's office whether the access contact has called them about the patient's out-of-pocket cost question, without discussing coverage outcomes.",
+      "If no contact has occurred, offer to re-route the out-of-pocket cost question to access & reimbursement rather than addressing affordability directly."
+    ],
+    "clarification_questions": [
+      "Has the access contact reported back on whether they reached Saltmarsh Cancer Center about the 2026-01-21 introduction, and should the rep check with them before the visit?",
+      "Who at Saltmarsh Cancer Center (e.g., Dr. Quintero or a staff member) is the right person to confirm whether the access contact's call happened?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-20 the rep met Dr. Quintero at Saltmarsh Cancer Center and opened with NATALEE results on the approved visual aid. Dr. Quintero raised a commercially insured patient worried about out-of-pocket cost and asked what help exists; the rep said the access contact handles those questions and would call his office. On 2026-01-21 the rep recorded submitting an introduction to the access contact. No later record documents whether the access contact reached the office or what came of it.\",\"recap_evidence\":[{\"record_id\":\"H067-N01\",\"excerpt\":\"Opened with the NATALEE results on the approved visual aid.\"},{\"record_id\":\"H067-N01\",\"excerpt\":\"He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that.\"},{\"record_id\":\"H067-N01\",\"excerpt\":\"Told him our access contact handles those questions and would call his office.\"},{\"record_id\":\"H067-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised about a patient at Saltmarsh Cancer Center.\"}],\"outstanding_items\":[{\"description\":\"Dr. Quintero's question about out-of-pocket cost help for a commercially insured patient was referred to the access contact. The introduction was submitted on 2026-01-21, but no record shows the access contact called the office or what the outcome was.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Whether the access contact reached the office, and whether the patient's cost question was addressed, is not documented.\",\"evidence\":[{\"record_id\":\"H067-N01\",\"excerpt\":\"Told him our access contact handles those questions and would call his office.\"},{\"record_id\":\"H067-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised about a patient at Saltmarsh Cancer Center.\"}]}],\"discussion_objectives\":[\"Ask Dr. Quintero's office whether the access contact has called them about the patient's out-of-pocket cost question, without discussing coverage outcomes.\",\"If no contact has occurred, offer to re-route the out-of-pocket cost question to access & reimbursement rather than addressing affordability directly.\"],\"clarification_questions\":[\"Has the access contact reported back on whether they reached Saltmarsh Cancer Center about the 2026-01-21 introduction, and should the rep check with them before the visit?\",\"Who at Saltmarsh Cancer Center (e.g., Dr. Quintero or a staff member) is the right person to confirm whether the access contact's call happened?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H067-N01",
+    "H067-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3681,
+    "output_tokens": 1129,
+    "reported_cost_usd": 0.0396986,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 34.488,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 34.069
+}

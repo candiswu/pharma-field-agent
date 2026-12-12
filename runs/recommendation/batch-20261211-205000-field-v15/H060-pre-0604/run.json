@@ -1,0 +1,93 @@
+{
+  "run_id": "H060-pre-0604",
+  "mode": "pre_call",
+  "hcp_id": "H060",
+  "decision_at": "2026-06-04T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Over three visits (Jan–Apr 2026) the rep discussed NATALEE results with Dr. Delacroix at Meadowlark and left the approved NATALEE summary she requested. In March she asked about longer-term NATALEE results, and the rep submitted a medical information request the next day. In April the NP and a nurse requested monitoring calendars and patient brochures, which were left, and the rep reviewed the approved dosing card (21 days on, 7 days off; 28-day cycle) with the group at Dr. Delacroix's request.",
+    "recap_evidence": [
+      {
+        "record_id": "H060-N01",
+        "excerpt": "Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her."
+      },
+      {
+        "record_id": "H060-N02",
+        "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE. Offered to send her question to medical information and she was fine with that."
+      },
+      {
+        "record_id": "H060-E01",
+        "excerpt": "Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results."
+      },
+      {
+        "record_id": "H060-N03",
+        "excerpt": "The NP asked for monitoring calendars, and the nurse asked for patient brochures. Left both."
+      },
+      {
+        "record_id": "H060-N03",
+        "excerpt": "I went through the approved dosing card with the group, including the 28-day cycle."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Delacroix's question on NATALEE longer-term results was submitted to medical information; no record documents that medical information responded or that she received an answer.",
+        "known_status": "request_submitted",
+        "uncertainty": "Whether medical information has responded to Dr. Delacroix is not documented.",
+        "evidence": [
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE."
+          },
+          {
+            "record_id": "H060-E01",
+            "excerpt": "Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Delacroix whether she received the medical information response to her question on NATALEE longer-term results, and route any follow-up questions back to medical information.",
+      "Ask the NP and nursing staff whether the monitoring calendars, patient brochures and dosing card review from the April visit met their needs or whether they need additional approved materials."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed a response to Dr. Delacroix's March 2026 request on NATALEE longer-term results, and if so, when?",
+      "Will the NP and nurse who requested materials in April be available at this visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Over three visits (Jan–Apr 2026) the rep discussed NATALEE results with Dr. Delacroix at Meadowlark and left the approved NATALEE summary she requested. In March she asked about longer-term NATALEE results, and the rep submitted a medical information request the next day. In April the NP and a nurse requested monitoring calendars and patient brochures, which were left, and the rep reviewed the approved dosing card (21 days on, 7 days off; 28-day cycle) with the group at Dr. Delacroix's request.\",\"recap_evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE. Offered to send her question to medical information and she was fine with that.\"},{\"record_id\":\"H060-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results.\"},{\"record_id\":\"H060-N03\",\"excerpt\":\"The NP asked for monitoring calendars, and the nurse asked for patient brochures. Left both.\"},{\"record_id\":\"H060-N03\",\"excerpt\":\"I went through the approved dosing card with the group, including the 28-day cycle.\"}],\"outstanding_items\":[{\"description\":\"Dr. Delacroix's question on NATALEE longer-term results was submitted to medical information; no record documents that medical information responded or that she received an answer.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Whether medical information has responded to Dr. Delacroix is not documented.\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Delacroix whether she received the medical information response to her question on NATALEE longer-term results, and route any follow-up questions back to medical information.\",\"Ask the NP and nursing staff whether the monitoring calendars, patient brochures and dosing card review from the April visit met their needs or whether they need additional approved materials.\"],\"clarification_questions\":[\"Has medical information confirmed a response to Dr. Delacroix's March 2026 request on NATALEE longer-term results, and if so, when?\",\"Will the NP and nurse who requested materials in April be available at this visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N01",
+    "H060-N02",
+    "H060-N03",
+    "H060-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3925,
+    "output_tokens": 1128,
+    "reported_cost_usd": 0.04165150000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.203,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.199
+}

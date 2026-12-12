@@ -185,6 +185,9 @@ def model_line(rows: list[dict], meta: dict) -> str:
 
 
 def main() -> int:
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+        print(__doc__)
+        return 0 if sys.argv[1:] in (["-h"], ["--help"]) else 2
     batch = Path(sys.argv[1])
     meta = json.loads((batch / "batch.json").read_text())
     if meta.get("split") == "field":

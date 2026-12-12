@@ -555,7 +555,9 @@ how_it_works(
         "**Field execution** comes from the CRM call log; calls show engagement, not outcomes. Call content is "
         "never shown here.",
         "**Access issue status** comes only from records (follow-up events, or a later note where the office "
-        "states the status). Notes with no follow-up event appear as 'No follow-up logged (unknown)'.",
+        "states the status). Notes with no follow-up event appear as 'No follow-up logged (unknown)'. If one office "
+        "note says it's handled while issues on different topics are open, none counts as resolved: 'Office update, "
+        "topic unclear' (A19).",
         "**Safety target:** one business day, a company convention; the regulatory clock is separate.",
         "**Assistant adoption** is usage measured directly; time saved is not measured yet (one vendor reports "
         f"27% less call preparation and follow-up time with a field assistant). {ad['reviews']} AI tag reviews "

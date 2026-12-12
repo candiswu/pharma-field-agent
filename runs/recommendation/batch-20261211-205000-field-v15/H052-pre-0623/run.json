@@ -1,0 +1,77 @@
+{
+  "run_id": "H052-pre-0623",
+  "mode": "pre_call",
+  "hcp_id": "H052",
+  "decision_at": "2026-06-23T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-02-03 Dr. Solberg asked how Kisqali's side effects compare with abemaciclib; the rep did not compare and submitted a medical information request on 2026-02-04. On 2026-04-07 she said the medical information letter had arrived, and the rep left patient brochures she requested. On 2026-05-19 she asked whether NATALEE included patients without nodal involvement; the rep showed the study population on the approved visual aid and pointed her to the clinical studies section of the PI.",
+    "recap_evidence": [
+      {
+        "record_id": "H052-N01",
+        "excerpt": "asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed."
+      },
+      {
+        "record_id": "H052-E01",
+        "excerpt": "Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib."
+      },
+      {
+        "record_id": "H052-N02",
+        "excerpt": "She mentioned the medical information letter came through. Asked for patient brochures, left a handful with her."
+      },
+      {
+        "record_id": "H052-N03",
+        "excerpt": "Dr. Solberg asked if NATALEE included any patients without nodal involvement. Showed her the study population on the approved visual aid"
+      },
+      {
+        "record_id": "H052-N03",
+        "excerpt": "Pointed her to the clinical studies section of the PI for the full criteria."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Solberg whether the PI clinical studies section answered her 2026-05-19 question on NATALEE eligibility, and offer a medical information request if she wants more depth.",
+      "Check whether the practice needs more of the patient brochures she asked for on 2026-04-07."
+    ],
+    "clarification_questions": [
+      "Did Dr. Solberg raise any follow-up questions after the 2026-05-19 visit that were not recorded?",
+      "Does the practice have any office-staff or patient-support needs (for example, oral-therapy education or access support) that the rep should route to the right team?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-02-03 Dr. Solberg asked how Kisqali's side effects compare with abemaciclib; the rep did not compare and submitted a medical information request on 2026-02-04. On 2026-04-07 she said the medical information letter had arrived, and the rep left patient brochures she requested. On 2026-05-19 she asked whether NATALEE included patients without nodal involvement; the rep showed the study population on the approved visual aid and pointed her to the clinical studies section of the PI.\",\"recap_evidence\":[{\"record_id\":\"H052-N01\",\"excerpt\":\"asked how Kisqali compares on side effects. Told her that isn't a comparison I can make and offered to send the question to medical information. She agreed.\"},{\"record_id\":\"H052-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Solberg's question on how Kisqali's side effects compare with abemaciclib.\"},{\"record_id\":\"H052-N02\",\"excerpt\":\"She mentioned the medical information letter came through. Asked for patient brochures, left a handful with her.\"},{\"record_id\":\"H052-N03\",\"excerpt\":\"Dr. Solberg asked if NATALEE included any patients without nodal involvement. Showed her the study population on the approved visual aid\"},{\"record_id\":\"H052-N03\",\"excerpt\":\"Pointed her to the clinical studies section of the PI for the full criteria.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Solberg whether the PI clinical studies section answered her 2026-05-19 question on NATALEE eligibility, and offer a medical information request if she wants more depth.\",\"Check whether the practice needs more of the patient brochures she asked for on 2026-04-07.\"],\"clarification_questions\":[\"Did Dr. Solberg raise any follow-up questions after the 2026-05-19 visit that were not recorded?\",\"Does the practice have any office-staff or patient-support needs (for example, oral-therapy education or access support) that the rep should route to the right team?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H052-N01",
+    "H052-N02",
+    "H052-N03",
+    "H052-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3946,
+    "output_tokens": 1151,
+    "reported_cost_usd": 0.0422801,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.831,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.821
+}

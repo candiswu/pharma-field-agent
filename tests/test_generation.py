@@ -338,3 +338,25 @@ def test_staff_referring_back_to_physician_is_not_flagged(tmp_path):
     gen = MockGenerator(responses=[with_text("H002", "H002-N03", text)])
     out = run(tmp_path, gen=gen, history_ids=["H002"])
     assert not any(i.check == "speaker" for i in out["results"][0].issues)
+
+
+def test_numbers_from_an_allowed_fact_are_not_invented_but_others_are():
+    """The generator sees every allowed fact, so '28-day cycles' from a fact is not an invented detail."""
+    plan = {
+        **PLAN,
+        "facts_allowed": [*PLAN["facts_allowed"], {"id": "FX", "text": "28-day cycles"}],
+    }
+    ok = json.loads(with_text("H003", "H003-N02", "Went through the 28-day cycle with the nurse."))
+    assert not any(
+        i.message.startswith("numbers not in plan") for i in check_history(plan, HIST["H003"], ok)
+    )
+    bad = json.loads(with_text("H003", "H003-N02", "Went through the 17 patients with the nurse."))
+    issues = check_history(plan, HIST["H003"], bad)
+    assert any(i.message == "numbers not in plan: ['17']" for i in issues)
+
+
+def test_two_digit_assumption_ids_are_leakage():
+    bad = json.loads(with_text("H003", "H003-N02", "Per A14 we stayed within the minimum."))
+    assert any(
+        i.message == "mentions an assumption ID" for i in check_history(PLAN, HIST["H003"], bad)
+    )

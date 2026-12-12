@@ -1,7 +1,8 @@
 # Approved synthetic-data runs
 
-These seven run folders hold the **human-approved** pilot data (H002–H009, H011–H012, H015–H039). Everything in `archive/`
-is an earlier or superseded iteration kept only as a record; do not use it as data.
+These ten run folders hold the **human-approved** pilot data (H002–H009, H011–H012, H015–H077). Everything in `archive/`
+is an earlier or superseded iteration kept only as a record; do not use it as data. `smoke-1` and `stress-v1-1` are
+test runs, never approved (smoke-1 was taken out of ctx_v3/brand_v5 in the Dec 11 final review).
 
 | Run | Histories | Scenario file at the time | Generator / reviewer prompt | Approved by |
 |---|---|---|---|---|
@@ -11,6 +12,7 @@ is an earlier or superseded iteration kept only as a record; do not use it as da
 | `20261115-170751` | H005–H009 | `data/scenarios/pilot_v2_draft.yaml` (now `pilot_v2.yaml`) | v3 / v2 | KJ, 2026-11-15 |
 | `20261118-091800` | H011–H012 | `data/scenarios/pilot_v3.yaml` | v5 / v3 | KJ, 2026-11-18 |
 | `gen-v5-1` | H015–H039 | `data/scenarios/pilot_v5.yaml` | see `runs/generation/gen-v5-1/` | KJ, 2026-12-03 |
+| `gen-v6-1` | H040–H049 | `data/scenarios/pilot_v6.yaml` | v8 / v5 | KJ, 2026-12-10 (`docs/worklog/gen-v6-1-signoff.md`) |
 | `gen-v7-1` | H050–H062 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |
 | `gen-v7-2` | H063–H073 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |
 | `gen-v7-3` | H074–H077 | `data/scenarios/pilot_v7.yaml` | v8 / v5 | KJ, 2026-12-11 |

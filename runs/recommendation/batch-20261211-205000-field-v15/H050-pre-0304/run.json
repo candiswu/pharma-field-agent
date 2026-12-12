@@ -1,0 +1,97 @@
+{
+  "run_id": "H050-pre-0304",
+  "mode": "pre_call",
+  "hcp_id": "H050",
+  "decision_at": "2026-03-04T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-13 the rep covered the NATALEE summary with Dr. Moreno at Pinecrest, focused on her high-risk stage II and III patients, and she asked for monitoring calendars for her nurses; the rep dropped these off on 2026-02-10. On that visit her coordinator raised a new patient's adjuvant Kisqali prior authorization that had been pending with the insurer for more than a week, and the rep submitted an introduction to the access contact on 2026-02-11. On 2026-02-12 the coordinator reported that the access contact had reached her and that the insurer had asked for the pathology report, which the office was sending; no later record documents the outcome.",
+    "recap_evidence": [
+      {
+        "record_id": "H050-N01",
+        "excerpt": "She asked for monitoring calendars for her nurses."
+      },
+      {
+        "record_id": "H050-N02",
+        "excerpt": "Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff."
+      },
+      {
+        "record_id": "H050-N02",
+        "excerpt": "a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week"
+      },
+      {
+        "record_id": "H050-E01",
+        "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+      },
+      {
+        "record_id": "H050-N03",
+        "excerpt": "The access contact reached her. Insurer has asked for the pathology report and the office is sending it over."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The coordinator asked for help with a new patient's pending adjuvant Kisqali prior authorization. The access contact reached her, and the office was sending the pathology report the insurer requested; the PA outcome is not documented.",
+        "known_status": "contact_made",
+        "uncertainty": "No record confirms that the pathology report was sent or what the insurer decided; the coverage outcome is unknown.",
+        "evidence": [
+          {
+            "record_id": "H050-N02",
+            "excerpt": "She asked whether anyone could help the office with it."
+          },
+          {
+            "record_id": "H050-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised."
+          },
+          {
+            "record_id": "H050-N03",
+            "excerpt": "Insurer has asked for the pathology report and the office is sending it over."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the prior authorization question still needs support, and route any remaining access needs back to the access contact without commenting on the coverage outcome.",
+      "Confirm the monitoring calendars dropped off on 2026-02-10 reached the nursing staff, and ask whether the nurses need anything else."
+    ],
+    "clarification_questions": [
+      "Has the office confirmed that the pathology report reached the insurer, and has the prior authorization been decided?",
+      "Is the access contact still working with the coordinator, or should the rep re-introduce the office if the issue is unresolved?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-13 the rep covered the NATALEE summary with Dr. Moreno at Pinecrest, focused on her high-risk stage II and III patients, and she asked for monitoring calendars for her nurses; the rep dropped these off on 2026-02-10. On that visit her coordinator raised a new patient's adjuvant Kisqali prior authorization that had been pending with the insurer for more than a week, and the rep submitted an introduction to the access contact on 2026-02-11. On 2026-02-12 the coordinator reported that the access contact had reached her and that the insurer had asked for the pathology report, which the office was sending; no later record documents the outcome.\",\"recap_evidence\":[{\"record_id\":\"H050-N01\",\"excerpt\":\"She asked for monitoring calendars for her nurses.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"Dropped off the monitoring calendars I'd promised Dr. Moreno for the nursing staff.\"},{\"record_id\":\"H050-N02\",\"excerpt\":\"a new patient's adjuvant Kisqali prescription has been sitting on the insurer's prior authorization for more than a week\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"},{\"record_id\":\"H050-N03\",\"excerpt\":\"The access contact reached her. Insurer has asked for the pathology report and the office is sending it over.\"}],\"outstanding_items\":[{\"description\":\"The coordinator asked for help with a new patient's pending adjuvant Kisqali prior authorization. The access contact reached her, and the office was sending the pathology report the insurer requested; the PA outcome is not documented.\",\"known_status\":\"contact_made\",\"uncertainty\":\"No record confirms that the pathology report was sent or what the insurer decided; the coverage outcome is unknown.\",\"evidence\":[{\"record_id\":\"H050-N02\",\"excerpt\":\"She asked whether anyone could help the office with it.\"},{\"record_id\":\"H050-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorization question Dr. Moreno's coordinator raised.\"},{\"record_id\":\"H050-N03\",\"excerpt\":\"Insurer has asked for the pathology report and the office is sending it over.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the prior authorization question still needs support, and route any remaining access needs back to the access contact without commenting on the coverage outcome.\",\"Confirm the monitoring calendars dropped off on 2026-02-10 reached the nursing staff, and ask whether the nurses need anything else.\"],\"clarification_questions\":[\"Has the office confirmed that the pathology report reached the insurer, and has the prior authorization been decided?\",\"Is the access contact still working with the coordinator, or should the rep re-introduce the office if the issue is unresolved?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H050-N01",
+    "H050-N02",
+    "H050-N03",
+    "H050-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3894,
+    "output_tokens": 1391,
+    "reported_cost_usd": 0.0594003,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.305,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.289
+}

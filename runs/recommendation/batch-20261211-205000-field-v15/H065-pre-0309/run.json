@@ -1,0 +1,58 @@
+{
+  "run_id": "H065-pre-0309",
+  "mode": "pre_call",
+  "hcp_id": "H065",
+  "decision_at": "2026-03-09T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only available record is a 2026-01-16 visit with Dr. Achterberg at Clearbrook, where the approved dosing card (400 mg once daily with an aromatase inhibitor, 21 days on and 7 days off in 28-day cycles) was reviewed and a card was left with him. The record is labeled with speaker \"physician\", but its wording reads like a rep's note, so who wrote it is unclear. No requests, questions or follow-ups are documented, and there are no records from the roughly seven weeks before the 2026-03-09 decision time.",
+    "recap_evidence": [
+      {
+        "record_id": "H065-N01",
+        "excerpt": "Walked him through the approved dosing card: 400 mg once daily with an aromatase inhibitor, 21 days on and 7 days off in 28-day cycles. Left a card with him."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Achterberg whether he or his staff have any questions about the approved dosing card left at the 2026-01-16 visit, and route any in-depth scientific questions to medical information or an MSL.",
+      "Confirm visit logistics and the preferred point of contact at Clearbrook, since no contact details or follow-up plans are recorded."
+    ],
+    "clarification_questions": [
+      "H065-N01 is labeled speaker \"physician\" but reads like a rep's note; who wrote it, and did Dr. Achterberg raise any questions or requests that day that were not captured?",
+      "Have there been any interactions with Dr. Achterberg or Clearbrook staff since 2026-01-16 that are not in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only available record is a 2026-01-16 visit with Dr. Achterberg at Clearbrook, where the approved dosing card (400 mg once daily with an aromatase inhibitor, 21 days on and 7 days off in 28-day cycles) was reviewed and a card was left with him. The record is labeled with speaker \\\"physician\\\", but its wording reads like a rep's note, so who wrote it is unclear. No requests, questions or follow-ups are documented, and there are no records from the roughly seven weeks before the 2026-03-09 decision time.\",\"recap_evidence\":[{\"record_id\":\"H065-N01\",\"excerpt\":\"Walked him through the approved dosing card: 400 mg once daily with an aromatase inhibitor, 21 days on and 7 days off in 28-day cycles. Left a card with him.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Achterberg whether he or his staff have any questions about the approved dosing card left at the 2026-01-16 visit, and route any in-depth scientific questions to medical information or an MSL.\",\"Confirm visit logistics and the preferred point of contact at Clearbrook, since no contact details or follow-up plans are recorded.\"],\"clarification_questions\":[\"H065-N01 is labeled speaker \\\"physician\\\" but reads like a rep's note; who wrote it, and did Dr. Achterberg raise any questions or requests that day that were not captured?\",\"Have there been any interactions with Dr. Achterberg or Clearbrook staff since 2026-01-16 that are not in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H065-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3547,
+    "output_tokens": 782,
+    "reported_cost_usd": 0.031769900000000004,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 30.622,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 30.08
+}

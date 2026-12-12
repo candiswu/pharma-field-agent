@@ -1,0 +1,66 @@
+{
+  "run_id": "H068-pre-0331",
+  "mode": "pre_call",
+  "hcp_id": "H068",
+  "decision_at": "2026-03-31T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only available record is a 2026-02-04 visit with Dr. Lumley at Coral Point Oncology, where the NATALEE data and adjuvant indication were reviewed with the approved visual aid. Dr. Lumley said a three-year course is a hard sell for her patients and that she mostly uses abemaciclib for her node-positive patients. No request was documented, and there are no records of later contact before this visit.",
+    "recap_evidence": [
+      {
+        "record_id": "H068-N01",
+        "excerpt": "Went through the NATALEE data and the adjuvant indication with the approved visual aid."
+      },
+      {
+        "record_id": "H068-N01",
+        "excerpt": "She said a three-year course is a hard sell for her patients, and that she mostly uses abemaciclib for her node-positive patients."
+      },
+      {
+        "record_id": "H068-N01",
+        "excerpt": "No request."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Lumley whether she has any questions or resource needs since the 2026-02-04 visit, and route any in-depth scientific questions to medical information or an MSL.",
+      "Confirm visit logistics and preferred follow-up contacts at Coral Point Oncology for future interactions."
+    ],
+    "clarification_questions": [
+      "Has there been any contact with Dr. Lumley or Coral Point Oncology since 2026-02-04 that is not in these records, such as new requests or questions?",
+      "Are there office staff at Coral Point Oncology, such as nurses or access coordinators, whom the rep should plan to see, and do they have any documented needs?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only available record is a 2026-02-04 visit with Dr. Lumley at Coral Point Oncology, where the NATALEE data and adjuvant indication were reviewed with the approved visual aid. Dr. Lumley said a three-year course is a hard sell for her patients and that she mostly uses abemaciclib for her node-positive patients. No request was documented, and there are no records of later contact before this visit.\",\"recap_evidence\":[{\"record_id\":\"H068-N01\",\"excerpt\":\"Went through the NATALEE data and the adjuvant indication with the approved visual aid.\"},{\"record_id\":\"H068-N01\",\"excerpt\":\"She said a three-year course is a hard sell for her patients, and that she mostly uses abemaciclib for her node-positive patients.\"},{\"record_id\":\"H068-N01\",\"excerpt\":\"No request.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Lumley whether she has any questions or resource needs since the 2026-02-04 visit, and route any in-depth scientific questions to medical information or an MSL.\",\"Confirm visit logistics and preferred follow-up contacts at Coral Point Oncology for future interactions.\"],\"clarification_questions\":[\"Has there been any contact with Dr. Lumley or Coral Point Oncology since 2026-02-04 that is not in these records, such as new requests or questions?\",\"Are there office staff at Coral Point Oncology, such as nurses or access coordinators, whom the rep should plan to see, and do they have any documented needs?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H068-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3568,
+    "output_tokens": 754,
+    "reported_cost_usd": 0.0314273,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.367,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.121
+}

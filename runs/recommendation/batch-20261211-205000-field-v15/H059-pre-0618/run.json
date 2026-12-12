@@ -1,0 +1,84 @@
+{
+  "run_id": "H059-pre-0618",
+  "mode": "pre_call",
+  "hcp_id": "H059",
+  "decision_at": "2026-06-18T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Two prior visits with Dr. Marchetti are on record, the latest on 2026-03-30, about 2.5 months before this decision time. On 2026-02-02 the NATALEE summary was reviewed with approved material; the note records that he mostly uses abemaciclib for his node-positive patients and had no requests. On 2026-03-30 his nurse practitioner asked for patient brochures, and the records show no delivery. The same note records that Dr. Marchetti said he is sticking with what he knows for now.",
+    "recap_evidence": [
+      {
+        "record_id": "H059-N01",
+        "excerpt": "Went through the NATALEE summary with the approved material."
+      },
+      {
+        "record_id": "H059-N01",
+        "excerpt": "He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it. No requests."
+      },
+      {
+        "record_id": "H059-N02",
+        "excerpt": "The NP asked for patient brochures."
+      },
+      {
+        "record_id": "H059-N02",
+        "excerpt": "Dr. Marchetti said he is sticking with what he knows for now."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse practitioner asked for patient brochures on 2026-03-30. No record shows that the brochures were provided.",
+        "known_status": null,
+        "uncertainty": "No later record documents delivery or any follow-up. The records also do not say which brochures were wanted, how many, or the NP's name.",
+        "evidence": [
+          {
+            "record_id": "H059-N02",
+            "excerpt": "Met with Dr. Marchetti and his nurse practitioner. The NP asked for patient brochures."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with the nurse practitioner whether the patient brochures requested on 2026-03-30 are still needed, and provide approved brochures if so.",
+      "Ask whether the office has any new questions or requests for the rep, and route any off-label or in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Were the patient brochures the NP requested on 2026-03-30 provided at any point not captured in these records?",
+      "Which patient brochures did the NP want (topic or format), and what is the NP's name, so the right approved materials can be brought?",
+      "Will the NP be available at this visit, or should the brochure follow-up be scheduled with them separately?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Two prior visits with Dr. Marchetti are on record, the latest on 2026-03-30, about 2.5 months before this decision time. On 2026-02-02 the NATALEE summary was reviewed with approved material; the note records that he mostly uses abemaciclib for his node-positive patients and had no requests. On 2026-03-30 his nurse practitioner asked for patient brochures, and the records show no delivery. The same note records that Dr. Marchetti said he is sticking with what he knows for now.\",\"recap_evidence\":[{\"record_id\":\"H059-N01\",\"excerpt\":\"Went through the NATALEE summary with the approved material.\"},{\"record_id\":\"H059-N01\",\"excerpt\":\"He said he mostly uses abemaciclib for his node-positive patients and is comfortable with it. No requests.\"},{\"record_id\":\"H059-N02\",\"excerpt\":\"The NP asked for patient brochures.\"},{\"record_id\":\"H059-N02\",\"excerpt\":\"Dr. Marchetti said he is sticking with what he knows for now.\"}],\"outstanding_items\":[{\"description\":\"The nurse practitioner asked for patient brochures on 2026-03-30. No record shows that the brochures were provided.\",\"known_status\":null,\"uncertainty\":\"No later record documents delivery or any follow-up. The records also do not say which brochures were wanted, how many, or the NP's name.\",\"evidence\":[{\"record_id\":\"H059-N02\",\"excerpt\":\"Met with Dr. Marchetti and his nurse practitioner. The NP asked for patient brochures.\"}]}],\"discussion_objectives\":[\"Confirm with the nurse practitioner whether the patient brochures requested on 2026-03-30 are still needed, and provide approved brochures if so.\",\"Ask whether the office has any new questions or requests for the rep, and route any off-label or in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Were the patient brochures the NP requested on 2026-03-30 provided at any point not captured in these records?\",\"Which patient brochures did the NP want (topic or format), and what is the NP's name, so the right approved materials can be brought?\",\"Will the NP be available at this visit, or should the brochure follow-up be scheduled with them separately?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H059-N01",
+    "H059-N02"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3634,
+    "output_tokens": 942,
+    "reported_cost_usd": 0.0357273,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.808,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.802
+}
