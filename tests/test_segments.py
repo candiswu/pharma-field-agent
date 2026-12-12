@@ -75,6 +75,7 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
         assert sum(shown) < 1
     for b in s["barriers"]:
         assert b["theme_type"] in cc_data.BARRIER_TYPES  # never safety themes
+        assert b["theme_type"] != "access_barrier"  # never access by segment (OIG, A2)
         if not b["suppressed"]:
             assert b["notes"] >= 5 and b["reps"] >= 3 and b["hcps"] >= 3
         else:
@@ -212,3 +213,16 @@ def test_pages_tell_one_story_without_duplicates():
     assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
     subs = [s.value for s in bi.subheader]
     assert subs[0].startswith("Brand performance") and subs[-1].startswith("HCP segmentation")
+
+
+def test_access_is_never_reported_by_segment():
+    """OIG inducement concern (A2, SPEC v1.32): no access counts or dollars per prescriber segment."""
+    from pathlib import Path
+
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    s = cc_data.segment_summary(END, run, Threshold(2, 2, 2))
+    assert all(b["theme_type"] != "access_barrier" for b in s["barriers"])
+    page = (Path(cc_data.__file__).parent / "pages" / "1_Brand_insights.py").read_text()
+    assert "open_access_issues" not in page  # no per-segment access count on the page

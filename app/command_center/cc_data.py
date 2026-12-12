@@ -615,9 +615,12 @@ def segment_build(as_of: datetime, brand: Path = BRAND) -> dict:
     return {"build": build, "months": months, "next": hcp_seg.next_build(as_of)}
 
 
-# Theme types that describe a barrier to treatment or a need the field can act on. Safety themes go
-# to drug safety, never into commercial views; "other" is not actionable.
-BARRIER_TYPES = ("access_barrier", "education_need", "objection", "competitor_mention")
+# Theme types shown per HCP segment: needs the field meets with call time and approved materials. Safety
+# themes go to drug safety, never into commercial views; "other" is not actionable. Access barriers are left
+# out on purpose: showing access counts by prescriber segment invites steering reimbursement help by
+# prescribing volume, the inducement pattern OIG warns about (A2, S075; SPEC v1.32). Access is shown once,
+# across all segments.
+BARRIER_TYPES = ("education_need", "objection", "competitor_mention")
 
 
 def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
