@@ -728,7 +728,7 @@ def test_possible_serious_outcomes_sort_first_within_a_state():
 
 
 def test_hub_and_live_path_use_the_current_screen_rules():
-    """rules-v4 (Proposed A45): the queue reads rescored runs for every note, and a live note is
+    """rules-v4 (Proposed A46): the queue reads rescored runs for every note, and a live note is
     screened with the same rules (pfna.live -> screen_note -> rule_screen)."""
     from pfna.safety_screen import RULES_VERSION, ScreenResult
 
