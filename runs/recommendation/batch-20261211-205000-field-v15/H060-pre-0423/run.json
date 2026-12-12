@@ -1,0 +1,88 @@
+{
+  "run_id": "H060-pre-0423",
+  "mode": "pre_call",
+  "hcp_id": "H060",
+  "decision_at": "2026-04-23T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-22 the rep discussed NATALEE results with Dr. Delacroix at Meadowlark; she said that for many of her stage II patients she is satisfied with endocrine therapy alone and keeps added therapy for her highest-risk patients, and she asked for the approved NATALEE summary, which was left with her. On 2026-03-12 she asked about longer-term NATALEE results and agreed to have the question sent to medical information. A medical information request was submitted on 2026-03-13. No response or later contact is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H060-N01",
+        "excerpt": "for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients"
+      },
+      {
+        "record_id": "H060-N01",
+        "excerpt": "Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her."
+      },
+      {
+        "record_id": "H060-N02",
+        "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE. Offered to send her question to medical information and she was fine with that."
+      },
+      {
+        "record_id": "H060-E01",
+        "excerpt": "Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Delacroix's question on longer-term NATALEE results was submitted to medical information; no record documents that medical information responded or that she received an answer.",
+        "known_status": "request_submitted",
+        "uncertainty": "Whether medical information has contacted Dr. Delacroix or answered the request is not documented.",
+        "evidence": [
+          {
+            "record_id": "H060-N02",
+            "excerpt": "Dr. Delacroix asked about longer-term results from NATALEE."
+          },
+          {
+            "record_id": "H060-E01",
+            "excerpt": "Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Delacroix whether she has received a response from medical information to her 2026-03-12 question on longer-term NATALEE results, and if not, offer to follow up with medical information.",
+      "Ask whether she needs anything further related to the approved NATALEE summary left on 2026-01-22, routing any in-depth scientific questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Has medical information confirmed a response or contact with Dr. Delacroix for the 2026-03-13 request on longer-term NATALEE results?",
+      "Has there been any contact with Dr. Delacroix or Meadowlark since 2026-03-13 that is not in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-22 the rep discussed NATALEE results with Dr. Delacroix at Meadowlark; she said that for many of her stage II patients she is satisfied with endocrine therapy alone and keeps added therapy for her highest-risk patients, and she asked for the approved NATALEE summary, which was left with her. On 2026-03-12 she asked about longer-term NATALEE results and agreed to have the question sent to medical information. A medical information request was submitted on 2026-03-13. No response or later contact is documented.\",\"recap_evidence\":[{\"record_id\":\"H060-N01\",\"excerpt\":\"for many of her stage II patients she's satisfied with endocrine therapy alone, and she keeps added therapy for her highest-risk patients\"},{\"record_id\":\"H060-N01\",\"excerpt\":\"Asked for a copy of the approved NATALEE summary to keep on hand. Left one with her.\"},{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE. Offered to send her question to medical information and she was fine with that.\"},{\"record_id\":\"H060-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results.\"}],\"outstanding_items\":[{\"description\":\"Dr. Delacroix's question on longer-term NATALEE results was submitted to medical information; no record documents that medical information responded or that she received an answer.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Whether medical information has contacted Dr. Delacroix or answered the request is not documented.\",\"evidence\":[{\"record_id\":\"H060-N02\",\"excerpt\":\"Dr. Delacroix asked about longer-term results from NATALEE.\"},{\"record_id\":\"H060-E01\",\"excerpt\":\"Submitted a medical information request for Dr. Delacroix's question on NATALEE longer-term results.\"}]}],\"discussion_objectives\":[\"Ask Dr. Delacroix whether she has received a response from medical information to her 2026-03-12 question on longer-term NATALEE results, and if not, offer to follow up with medical information.\",\"Ask whether she needs anything further related to the approved NATALEE summary left on 2026-01-22, routing any in-depth scientific questions to medical information or an MSL.\"],\"clarification_questions\":[\"Has medical information confirmed a response or contact with Dr. Delacroix for the 2026-03-13 request on longer-term NATALEE results?\",\"Has there been any contact with Dr. Delacroix or Meadowlark since 2026-03-13 that is not in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H060-N01",
+    "H060-N02",
+    "H060-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3758,
+    "output_tokens": 1089,
+    "reported_cost_usd": 0.039520900000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.133,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.126
+}

@@ -1,0 +1,94 @@
+{
+  "run_id": "H066-pre-0528",
+  "mode": "pre_call",
+  "hcp_id": "H066",
+  "decision_at": "2026-05-28T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-12 the rep reviewed the NATALEE summary piece with Dr. Ellingsworth, limited to the adjuvant indication. On 2026-02-17 her coordinator said two new adjuvant Kisqali prescriptions were waiting on prior authorizations and asked for help moving them along. The rep submitted an introduction to the access contact with the coordinator's direct line on 2026-02-18. A 2026-03-23 call to the coordinator reached only the front desk, and the rep left a message; no later contact or prior authorization outcome is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H066-N01",
+        "excerpt": "Talked her through the NATALEE summary piece, sticking to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer."
+      },
+      {
+        "record_id": "H066-N02",
+        "excerpt": "the office has two new adjuvant Kisqali prescriptions that are still waiting on prior authorizations from the insurers"
+      },
+      {
+        "record_id": "H066-E01",
+        "excerpt": "Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line."
+      },
+      {
+        "record_id": "H066-N03",
+        "excerpt": "Front desk said she was with a patient. Left a message."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The coordinator asked for help moving two pending adjuvant Kisqali prior authorizations along. An introduction to the access contact was submitted, but there is no record that the access contact reached her or of any prior authorization outcome.",
+        "known_status": "request_submitted",
+        "uncertainty": "Unknown whether the access contact connected with the coordinator, and the status of both prior authorizations is unknown. The rep's 2026-03-23 follow-up call ended with a left message and no documented reply.",
+        "evidence": [
+          {
+            "record_id": "H066-N02",
+            "excerpt": "She asked if there was anyone who could help the office move them along."
+          },
+          {
+            "record_id": "H066-E01",
+            "excerpt": "Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line."
+          },
+          {
+            "record_id": "H066-N03",
+            "excerpt": "Called Gulfbreeze for the coordinator. Front desk said she was with a patient. Left a message."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the coordinator whether the access contact reached her about the two pending prior authorizations, and route any remaining access needs back to access & reimbursement without promising any coverage outcome.",
+      "Follow up on the unreturned 2026-03-23 message and confirm the coordinator's preferred way and time to be reached."
+    ],
+    "clarification_questions": [
+      "Has the access contact told you whether they reached the coordinator after the 2026-02-18 introduction, and what the outcome was?",
+      "Did the coordinator ever return the message you left on 2026-03-23?",
+      "Is the coordinator's direct line from 2026-02-17 still correct, or should the access contact use a different contact at Gulfbreeze?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-12 the rep reviewed the NATALEE summary piece with Dr. Ellingsworth, limited to the adjuvant indication. On 2026-02-17 her coordinator said two new adjuvant Kisqali prescriptions were waiting on prior authorizations and asked for help moving them along. The rep submitted an introduction to the access contact with the coordinator's direct line on 2026-02-18. A 2026-03-23 call to the coordinator reached only the front desk, and the rep left a message; no later contact or prior authorization outcome is documented.\",\"recap_evidence\":[{\"record_id\":\"H066-N01\",\"excerpt\":\"Talked her through the NATALEE summary piece, sticking to the adjuvant indication in high-risk stage II and III HR+/HER2- early breast cancer.\"},{\"record_id\":\"H066-N02\",\"excerpt\":\"the office has two new adjuvant Kisqali prescriptions that are still waiting on prior authorizations from the insurers\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line.\"},{\"record_id\":\"H066-N03\",\"excerpt\":\"Front desk said she was with a patient. Left a message.\"}],\"outstanding_items\":[{\"description\":\"The coordinator asked for help moving two pending adjuvant Kisqali prior authorizations along. An introduction to the access contact was submitted, but there is no record that the access contact reached her or of any prior authorization outcome.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"Unknown whether the access contact connected with the coordinator, and the status of both prior authorizations is unknown. The rep's 2026-03-23 follow-up call ended with a left message and no documented reply.\",\"evidence\":[{\"record_id\":\"H066-N02\",\"excerpt\":\"She asked if there was anyone who could help the office move them along.\"},{\"record_id\":\"H066-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the prior authorizations raised by Dr. Ellingsworth's coordinator, with her direct line.\"},{\"record_id\":\"H066-N03\",\"excerpt\":\"Called Gulfbreeze for the coordinator. Front desk said she was with a patient. Left a message.\"}]}],\"discussion_objectives\":[\"Ask the coordinator whether the access contact reached her about the two pending prior authorizations, and route any remaining access needs back to access & reimbursement without promising any coverage outcome.\",\"Follow up on the unreturned 2026-03-23 message and confirm the coordinator's preferred way and time to be reached.\"],\"clarification_questions\":[\"Has the access contact told you whether they reached the coordinator after the 2026-02-18 introduction, and what the outcome was?\",\"Did the coordinator ever return the message you left on 2026-03-23?\",\"Is the coordinator's direct line from 2026-02-17 still correct, or should the access contact use a different contact at Gulfbreeze?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H066-N01",
+    "H066-N02",
+    "H066-N03",
+    "H066-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3887,
+    "output_tokens": 1251,
+    "reported_cost_usd": 0.0438045,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 34.456,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 34.078
+}

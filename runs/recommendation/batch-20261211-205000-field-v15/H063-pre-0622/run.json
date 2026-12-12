@@ -1,0 +1,112 @@
+{
+  "run_id": "H063-pre-0622",
+  "mode": "pre_call",
+  "hcp_id": "H063",
+  "decision_at": "2026-06-22T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Over three contacts (Jan–May 2026), Dr. Banerjee at Willowmere Cancer Center and her nurse focused on the logistics of fitting ECG and liver test visits into clinic schedules, and the rep reviewed the approved monitoring calendar with them. In March, Dr. Banerjee asked for materials to help patients manage side effects at home, and the rep left the patient brochure. On 2026-05-05 the nurse said the monitoring calendars are helping the team plan visits and asked for more copies; no delivery is documented.",
+    "recap_evidence": [
+      {
+        "record_id": "H063-N01",
+        "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+      },
+      {
+        "record_id": "H063-N02",
+        "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules."
+      },
+      {
+        "record_id": "H063-N02",
+        "excerpt": "Left the patient brochure with Dr. Banerjee."
+      },
+      {
+        "record_id": "H063-N03",
+        "excerpt": "She said the monitoring calendars are helping the team plan visits and asked for more copies."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Banerjee's nurse asked for more copies of the monitoring calendar. No record documents that the copies were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery status is unknown, and the quantity requested is not stated.",
+        "evidence": [
+          {
+            "record_id": "H063-N03",
+            "excerpt": "the monitoring calendars are helping the team plan visits and asked for more copies"
+          }
+        ]
+      },
+      {
+        "description": "Dr. Banerjee asked for materials to help patients manage side effects at home, and the rep left the patient brochure. Whether it fully meets her need is not documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "There is no documented feedback on whether the brochure was sufficient or whether more materials are wanted.",
+        "evidence": [
+          {
+            "record_id": "H063-N02",
+            "excerpt": "Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee."
+          }
+        ]
+      },
+      {
+        "description": "The clinic reported difficulty scheduling the ECG and liver test visits early in treatment. The nurse later said the calendars help with planning, but it is not documented whether the scheduling difficulty is resolved.",
+        "known_status": null,
+        "uncertainty": "The current state of the scheduling challenge is unknown.",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          },
+          {
+            "record_id": "H063-N02",
+            "excerpt": "The nurse asked how other offices fit the ECG and liver test visits into their schedules."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the additional monitoring calendar copies the nurse requested on 2026-05-05 are still needed, and provide them if so.",
+      "Ask whether the patient brochure left on 2026-03-16 meets Dr. Banerjee's request for at-home side-effect materials or whether other approved resources are wanted.",
+      "Check whether the office staff still have practical questions about scheduling ECG and liver test visits, and note that oral-therapy education for staff could go to a clinical educator (A12)."
+    ],
+    "clarification_questions": [
+      "Were the extra monitoring calendar copies delivered at any point after 2026-05-05 but not recorded, and if not, how many copies does the nurse need?",
+      "Has Dr. Banerjee or her nurse given any feedback on the patient brochure, or asked for other patient materials?",
+      "Will the nurse who coordinates scheduling be available at this visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Over three contacts (Jan–May 2026), Dr. Banerjee at Willowmere Cancer Center and her nurse focused on the logistics of fitting ECG and liver test visits into clinic schedules, and the rep reviewed the approved monitoring calendar with them. In March, Dr. Banerjee asked for materials to help patients manage side effects at home, and the rep left the patient brochure. On 2026-05-05 the nurse said the monitoring calendars are helping the team plan visits and asked for more copies; no delivery is documented.\",\"recap_evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules.\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"Left the patient brochure with Dr. Banerjee.\"},{\"record_id\":\"H063-N03\",\"excerpt\":\"She said the monitoring calendars are helping the team plan visits and asked for more copies.\"}],\"outstanding_items\":[{\"description\":\"Dr. Banerjee's nurse asked for more copies of the monitoring calendar. No record documents that the copies were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery status is unknown, and the quantity requested is not stated.\",\"evidence\":[{\"record_id\":\"H063-N03\",\"excerpt\":\"the monitoring calendars are helping the team plan visits and asked for more copies\"}]},{\"description\":\"Dr. Banerjee asked for materials to help patients manage side effects at home, and the rep left the patient brochure. Whether it fully meets her need is not documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"There is no documented feedback on whether the brochure was sufficient or whether more materials are wanted.\",\"evidence\":[{\"record_id\":\"H063-N02\",\"excerpt\":\"Dr. Banerjee asked for materials that help patients manage side effects at home. Left the patient brochure with Dr. Banerjee.\"}]},{\"description\":\"The clinic reported difficulty scheduling the ECG and liver test visits early in treatment. The nurse later said the calendars help with planning, but it is not documented whether the scheduling difficulty is resolved.\",\"known_status\":null,\"uncertainty\":\"The current state of the scheduling challenge is unknown.\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"},{\"record_id\":\"H063-N02\",\"excerpt\":\"The nurse asked how other offices fit the ECG and liver test visits into their schedules.\"}]}],\"discussion_objectives\":[\"Confirm whether the additional monitoring calendar copies the nurse requested on 2026-05-05 are still needed, and provide them if so.\",\"Ask whether the patient brochure left on 2026-03-16 meets Dr. Banerjee's request for at-home side-effect materials or whether other approved resources are wanted.\",\"Check whether the office staff still have practical questions about scheduling ECG and liver test visits, and note that oral-therapy education for staff could go to a clinical educator (A12).\"],\"clarification_questions\":[\"Were the extra monitoring calendar copies delivered at any point after 2026-05-05 but not recorded, and if not, how many copies does the nurse need?\",\"Has Dr. Banerjee or her nurse given any feedback on the patient brochure, or asked for other patient materials?\",\"Will the nurse who coordinates scheduling be available at this visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N01",
+    "H063-N02",
+    "H063-N03"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3849,
+    "output_tokens": 1633,
+    "reported_cost_usd": 0.051277899999999994,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 19.436,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 19.227
+}

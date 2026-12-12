@@ -1,0 +1,59 @@
+{
+  "run_id": "H070-pre-0303",
+  "mode": "pre_call",
+  "hcp_id": "H070",
+  "decision_at": "2026-03-03T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a virtual visit with Dr. Fairbanks on 2026-01-30, where the approved visual aid on the adjuvant indication for high-risk early breast cancer was reviewed. The note is labeled with speaker 'physician' but is written from the rep's perspective. It documents no HCP questions, requests or follow-ups.",
+    "recap_evidence": [
+      {
+        "record_id": "H070-N01",
+        "excerpt": "Virtual visit with Dr. Fairbanks. Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask Dr. Fairbanks whether she has any questions or resource needs following the 2026-01-30 virtual review of the approved visual aid, and route any off-label or in-depth scientific questions to medical information or an MSL.",
+      "Confirm the visit format and who should be included, since the only prior contact was virtual."
+    ],
+    "clarification_questions": [
+      "Did Dr. Fairbanks ask any questions or request any resources during the 2026-01-30 virtual visit that were not recorded in the note?",
+      "Will the upcoming visit be in person or virtual, and should office staff be included?",
+      "Who wrote note H070-N01? It is attributed to the physician but reads as the rep's account."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a virtual visit with Dr. Fairbanks on 2026-01-30, where the approved visual aid on the adjuvant indication for high-risk early breast cancer was reviewed. The note is labeled with speaker 'physician' but is written from the rep's perspective. It documents no HCP questions, requests or follow-ups.\",\"recap_evidence\":[{\"record_id\":\"H070-N01\",\"excerpt\":\"Virtual visit with Dr. Fairbanks. Walked her through the approved visual aid on the adjuvant indication for high-risk early breast cancer.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask Dr. Fairbanks whether she has any questions or resource needs following the 2026-01-30 virtual review of the approved visual aid, and route any off-label or in-depth scientific questions to medical information or an MSL.\",\"Confirm the visit format and who should be included, since the only prior contact was virtual.\"],\"clarification_questions\":[\"Did Dr. Fairbanks ask any questions or request any resources during the 2026-01-30 virtual visit that were not recorded in the note?\",\"Will the upcoming visit be in person or virtual, and should office staff be included?\",\"Who wrote note H070-N01? It is attributed to the physician but reads as the rep's account.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H070-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3522,
+    "output_tokens": 652,
+    "reported_cost_usd": 0.0290039,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 11.663,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 11.606
+}

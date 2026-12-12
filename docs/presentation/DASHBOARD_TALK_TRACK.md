@@ -1,4 +1,6 @@
-# Command Center talk track (demo, ~3 minutes)
+# Field Insights Hub talk track (demo, ~3 minutes)
+
+(The back-office app was called "Command Center" in early docs; on screen it is the Field Insights Hub.)
 
 How to describe each screen out loud. Numbers are approved_v5 (9 reps, 292 notes), as of Jun 30 2026 (same as docs/NUMBERS.md).
 All data is fictional; dollars are labeled estimates (A10).
@@ -21,11 +23,12 @@ answers one decision that person makes every week."
 "Four numbers a VP reads first, then what to act on this week."
 - **NBRx vs goal 80%, up 3 pts since March.** New patients vs the forecast-based goal that drives incentive
   pay (S025). Still under goal, but climbing.
-- **Revenue at risk $1,815,840 (red, up $488,880).** 26 open access issues × 18% of new oral oncology scripts
-  never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $468,000. It is an AI reading
-  of the notes, so it moves between runs (21 → 26 issues on a rerun): say "estimate".
-- **Value protected $838,080.** 12 issues the office reports resolved × the same amount. "An estimate, not
-  proof we caused it."
+- **Revenue at risk $2,095,200 (red, up $488,880).** 30 open or unknown access issues × 18% of new oral oncology scripts
+  never filled (S066) × $388,000 lifetime value per patient (A10). Conservative case: $540,000. It is an AI reading
+  of the notes, so it moves between runs (21 → 26 issues on an earlier rerun): say "estimate".
+- **Value protected $558,720.** 8 issues the office reports resolved × the same amount. "An estimate, not
+  proof we caused it." If one office note says "it's handled" while issues on different topics are open there,
+  none counts as resolved (shown as "Office update, topic unclear"): we never guess which one they meant.
 - **Safety on time 65% (11 of 17), down 8 pts.** Forwarded to drug safety within 24 hours / one business day
   (A4). The target is 100%, so the "Urgent" line below points straight at the 6 late ones.
 - **What to act on**: urgent / review / this-week items, each one click from the page that fixes it.
@@ -35,7 +38,7 @@ answers one decision that person makes every week."
 ## Field leadership (district / regional sales director)
 "Are we on goal, where are patient starts at risk, and are safety reports on time?"
 - **Month selector (Jan–Jun)**: rewinds the whole page to what was known at that month end (no future data).
-  Demo move: click **Mar**, then **Jun**: open issues 19 → 26, at risk $1,326,960 → $1,815,840, NBRx 77% → 80%.
+  Demo move: click **Mar**, then **Jun**: open issues 23 → 30, at risk $1,606,320 → $2,095,200, NBRx 77% → 80%.
   In Q1 there are no arrows because there's no earlier quarter in the pilot to compare with.
 - **Scorecard**: three numbers a sales leader owns: NBRx vs goal (IC goals), revenue at risk, safety on time.
   Market share and the competitor chart are on Brand insights only, so no number appears twice in two windows.
@@ -65,9 +68,9 @@ answers one decision that person makes every week."
   Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
 - **4. Where to act: HCP segmentation** (draft rules): how commercial teams already segment, potential (CDK4/6
   volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. PFNA adds *why*: what reps hear.
-  - **Access, every segment**: 26 issues with no resolution logged go to the access & reimbursement (hub) team
-    whatever the segment: revenue at risk $1,815,840, an estimate at WAC list price, not a forecast. Access help is
-    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 9 of the 26 sit with Light touch
+  - **Access, every segment**: 30 issues with no resolution logged go to the access & reimbursement (hub) team
+    whatever the segment: revenue at risk $2,095,200, an estimate at WAC list price, not a forecast. Access help is
+    never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2). 9 of the 30 sit with Light touch
     doctors, whom a volume-based call plan sees least.
   - **Grow**: 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all doctors (Jan–May): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+

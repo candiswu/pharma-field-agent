@@ -1,0 +1,88 @@
+{
+  "run_id": "H067-pre-0427",
+  "mode": "pre_call",
+  "hcp_id": "H067",
+  "decision_at": "2026-04-27T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-20 Dr. Quintero at Saltmarsh Cancer Center asked what help exists for a commercially insured patient worried about out-of-pocket cost, and the rep said the access contact would call his office. The rep recorded submitting an introduction to the access contact on 2026-01-21. On 2026-03-02 Dr. Quintero's coordinator said that patient got help with her cost and has started treatment.",
+    "recap_evidence": [
+      {
+        "record_id": "H067-N01",
+        "excerpt": "He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that."
+      },
+      {
+        "record_id": "H067-E01",
+        "excerpt": "Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised"
+      },
+      {
+        "record_id": "H067-N02",
+        "excerpt": "Dr. Quintero's coordinator mentioned that the patient he'd brought up in January got help with her cost and has started treatment."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Quintero's out-of-pocket cost question for a commercially insured patient was referred to the access contact. The coordinator later reported the patient got help and started treatment, so no further action appears needed.",
+        "known_status": "ultimate_outcome",
+        "uncertainty": "The outcome is reported secondhand by the coordinator. No record documents the access contact's call to the office or what assistance was provided.",
+        "evidence": [
+          {
+            "record_id": "H067-N01",
+            "excerpt": "Told him our access contact handles those questions and would call his office."
+          },
+          {
+            "record_id": "H067-E01",
+            "excerpt": "Submitted an introduction to the access contact for the out-of-pocket cost question"
+          },
+          {
+            "record_id": "H067-N02",
+            "excerpt": "got help with her cost and has started treatment."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Quintero or his coordinator whether the office has any new access or affordability questions to route to the access & reimbursement contact.",
+      "Confirm the office's preferred visit logistics and point of contact, given that the coordinator relayed the last update."
+    ],
+    "clarification_questions": [
+      "Did the access contact confirm reaching Dr. Quintero's office, or should the rep check with the access team that the January referral was closed out?",
+      "Has there been any interaction with Saltmarsh Cancer Center since 2026-03-02 that is not in these records?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-20 Dr. Quintero at Saltmarsh Cancer Center asked what help exists for a commercially insured patient worried about out-of-pocket cost, and the rep said the access contact would call his office. The rep recorded submitting an introduction to the access contact on 2026-01-21. On 2026-03-02 Dr. Quintero's coordinator said that patient got help with her cost and has started treatment.\",\"recap_evidence\":[{\"record_id\":\"H067-N01\",\"excerpt\":\"He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that.\"},{\"record_id\":\"H067-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised\"},{\"record_id\":\"H067-N02\",\"excerpt\":\"Dr. Quintero's coordinator mentioned that the patient he'd brought up in January got help with her cost and has started treatment.\"}],\"outstanding_items\":[{\"description\":\"Dr. Quintero's out-of-pocket cost question for a commercially insured patient was referred to the access contact. The coordinator later reported the patient got help and started treatment, so no further action appears needed.\",\"known_status\":\"ultimate_outcome\",\"uncertainty\":\"The outcome is reported secondhand by the coordinator. No record documents the access contact's call to the office or what assistance was provided.\",\"evidence\":[{\"record_id\":\"H067-N01\",\"excerpt\":\"Told him our access contact handles those questions and would call his office.\"},{\"record_id\":\"H067-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the out-of-pocket cost question\"},{\"record_id\":\"H067-N02\",\"excerpt\":\"got help with her cost and has started treatment.\"}]}],\"discussion_objectives\":[\"Ask Dr. Quintero or his coordinator whether the office has any new access or affordability questions to route to the access & reimbursement contact.\",\"Confirm the office's preferred visit logistics and point of contact, given that the coordinator relayed the last update.\"],\"clarification_questions\":[\"Did the access contact confirm reaching Dr. Quintero's office, or should the rep check with the access team that the January referral was closed out?\",\"Has there been any interaction with Saltmarsh Cancer Center since 2026-03-02 that is not in these records?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H067-N01",
+    "H067-N02",
+    "H067-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3780,
+    "output_tokens": 1154,
+    "reported_cost_usd": 0.04112550000000001,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 31.349,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 31.063
+}

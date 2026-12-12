@@ -1,0 +1,68 @@
+{
+  "run_id": "H056-pre-0303",
+  "mode": "pre_call",
+  "hcp_id": "H056",
+  "decision_at": "2026-03-03T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only record is a 2026-01-27 visit note on Dr. Hargrove at Elmstead Oncology. It is labeled speaker 'physician' but reads as the rep's account. The rep reviewed the approved dosing card, and Dr. Hargrove said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients. The rep left the approved monitoring calendar, and no follow-up is documented since then.",
+    "recap_evidence": [
+      {
+        "record_id": "H056-N01",
+        "excerpt": "Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off."
+      },
+      {
+        "record_id": "H056-N01",
+        "excerpt": "She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients."
+      },
+      {
+        "record_id": "H056-N01",
+        "excerpt": "Left her the approved monitoring calendar, which puts the ECG and lab visits on one page."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Briefly confirm that Dr. Hargrove received the approved monitoring calendar left on 2026-01-27, and ask whether she or her staff have any questions about it.",
+      "If Dr. Hargrove raises scientific or in-depth questions about ECG or liver monitoring, offer to route them to medical information or an MSL rather than answering them directly.",
+      "Confirm visit logistics and who at Elmstead Oncology should be the contact for any requested resources."
+    ],
+    "clarification_questions": [
+      "Did Dr. Hargrove or her staff ask for any further resources or contacts after the 2026-01-27 visit that were not recorded?",
+      "Would Dr. Hargrove's office staff want practical oral-therapy education, for example on scheduling ECG and lab visits, that could be routed to a clinical educator (A12)? Only offer this if they request it.",
+      "Was the 2026-01-27 note written by the rep, even though it is labeled speaker 'physician'? Please confirm so the speaker is attributed correctly."
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only record is a 2026-01-27 visit note on Dr. Hargrove at Elmstead Oncology. It is labeled speaker 'physician' but reads as the rep's account. The rep reviewed the approved dosing card, and Dr. Hargrove said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients. The rep left the approved monitoring calendar, and no follow-up is documented since then.\",\"recap_evidence\":[{\"record_id\":\"H056-N01\",\"excerpt\":\"Went over the approved dosing card: 400 mg once daily with an AI, 28-day cycles, 21 days on and 7 off.\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"She said the ECG and liver test schedule is the main reason she hasn't used it much, since she wants to keep things simple for her patients.\"},{\"record_id\":\"H056-N01\",\"excerpt\":\"Left her the approved monitoring calendar, which puts the ECG and lab visits on one page.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Briefly confirm that Dr. Hargrove received the approved monitoring calendar left on 2026-01-27, and ask whether she or her staff have any questions about it.\",\"If Dr. Hargrove raises scientific or in-depth questions about ECG or liver monitoring, offer to route them to medical information or an MSL rather than answering them directly.\",\"Confirm visit logistics and who at Elmstead Oncology should be the contact for any requested resources.\"],\"clarification_questions\":[\"Did Dr. Hargrove or her staff ask for any further resources or contacts after the 2026-01-27 visit that were not recorded?\",\"Would Dr. Hargrove's office staff want practical oral-therapy education, for example on scheduling ECG and lab visits, that could be routed to a clinical educator (A12)? Only offer this if they request it.\",\"Was the 2026-01-27 note written by the rep, even though it is labeled speaker 'physician'? Please confirm so the speaker is attributed correctly.\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H056-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3610,
+    "output_tokens": 1130,
+    "reported_cost_usd": 0.0393552,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 10.872,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 10.867
+}

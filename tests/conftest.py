@@ -17,10 +17,13 @@ import pytest
 
 _THROWAWAY = Path(tempfile.mkdtemp(prefix="pfna-test-crm-"))
 os.environ["PFNA_CRM_DIR"] = str(_THROWAWAY)  # read when pfna.crm is imported (and by subprocesses)
+# Live-demo runs too: before this, every pytest left a failed mock run in the real runs/live/.
+os.environ["PFNA_LIVE_RUNS_DIR"] = str(_THROWAWAY / "live_runs")
 
-from pfna import crm  # noqa: E402
+from pfna import crm, live  # noqa: E402
 
 crm.CRM_DIR = _THROWAWAY  # in case pfna.crm was imported before this file
+live.LIVE_RUNS = _THROWAWAY / "live_runs"
 
 
 @pytest.fixture(scope="session", autouse=True)

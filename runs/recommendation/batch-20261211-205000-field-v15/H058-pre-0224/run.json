@@ -1,0 +1,79 @@
+{
+  "run_id": "H058-pre-0224",
+  "mode": "pre_call",
+  "hcp_id": "H058",
+  "decision_at": "2026-02-24T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-20 the rep visited Dr. Whitcombe and her nurse at Prairie Gate Oncology and reviewed the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence. Dr. Whitcombe said she has started a few patients on Kisqali. Her nurse asked for dosing cards to hand out to those patients. No later records are available.",
+    "recap_evidence": [
+      {
+        "record_id": "H058-N01",
+        "excerpt": "Started with the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence."
+      },
+      {
+        "record_id": "H058-N01",
+        "excerpt": "Dr. Whitcombe said she has started a few patients on Kisqali."
+      },
+      {
+        "record_id": "H058-N01",
+        "excerpt": "Her nurse asked for dosing cards to hand out to those patients."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Whitcombe's nurse asked for Kisqali dosing cards to hand out to patients. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery status is unknown. No follow-up record exists after 2026-01-20, so the cards may or may not have been provided.",
+        "evidence": [
+          {
+            "record_id": "H058-N01",
+            "excerpt": "Her nurse asked for dosing cards to hand out to those patients."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Whitcombe's nurse whether she still needs the Kisqali dosing cards she requested on 2026-01-20, and provide approved cards if they were not delivered.",
+      "Ask whether the office staff have other questions about practical resources for the patients Dr. Whitcombe has started on Kisqali, and route any clinical or in-depth questions to medical information or an MSL."
+    ],
+    "clarification_questions": [
+      "Were the dosing cards the nurse requested on 2026-01-20 delivered at any point, even though no record documents it?",
+      "What is the nurse's name, and is she the right contact for receiving patient materials at Prairie Gate Oncology?",
+      "How many dosing cards does the office need, and in what format?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-20 the rep visited Dr. Whitcombe and her nurse at Prairie Gate Oncology and reviewed the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence. Dr. Whitcombe said she has started a few patients on Kisqali. Her nurse asked for dosing cards to hand out to those patients. No later records are available.\",\"recap_evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Started with the visual aid on the adjuvant indication for HR+/HER2- early breast cancer at high risk of recurrence.\"},{\"record_id\":\"H058-N01\",\"excerpt\":\"Dr. Whitcombe said she has started a few patients on Kisqali.\"},{\"record_id\":\"H058-N01\",\"excerpt\":\"Her nurse asked for dosing cards to hand out to those patients.\"}],\"outstanding_items\":[{\"description\":\"Dr. Whitcombe's nurse asked for Kisqali dosing cards to hand out to patients. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery status is unknown. No follow-up record exists after 2026-01-20, so the cards may or may not have been provided.\",\"evidence\":[{\"record_id\":\"H058-N01\",\"excerpt\":\"Her nurse asked for dosing cards to hand out to those patients.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Whitcombe's nurse whether she still needs the Kisqali dosing cards she requested on 2026-01-20, and provide approved cards if they were not delivered.\",\"Ask whether the office staff have other questions about practical resources for the patients Dr. Whitcombe has started on Kisqali, and route any clinical or in-depth questions to medical information or an MSL.\"],\"clarification_questions\":[\"Were the dosing cards the nurse requested on 2026-01-20 delivered at any point, even though no record documents it?\",\"What is the nurse's name, and is she the right contact for receiving patient materials at Prairie Gate Oncology?\",\"How many dosing cards does the office need, and in what format?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H058-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3592,
+    "output_tokens": 945,
+    "reported_cost_usd": 0.0354123,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 8.659,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 8.652
+}

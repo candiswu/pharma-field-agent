@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from pfna.schemas import SpeakerRole, StatusLevel  # noqa: E402
-from pfna_gen.checks import MEAL  # noqa: E402
+from pfna_gen.checks import AGE, ASSUMPTION_ID, HONORIFIC_PATIENT, INFUSION, MEAL  # noqa: E402
 
 PERIOD = (datetime(2026, 1, 1), datetime(2026, 7, 1))
 CHANNELS = {"in_person", "phone", "virtual", "email"}
@@ -37,6 +37,19 @@ PLANNED_MISSPELLINGS = {"H055-N02": "Oyelarin"}  # Dr. Oyelaran (pilot_v7)
 DR = re.compile(
     r"\bDr\.\s+([A-Z][a-zA-Z'\-]+(?:\s+[A-Z][a-zA-Z'\-]+)?)"
 )  # "Dr. Ruiz" or "Dr. Claire Donovan"
+
+
+def _hidden_terms() -> dict[str, set[str]]:
+    """History id -> the hidden plan labels a note must never contain (scenario plans, all versions)."""
+    import yaml
+
+    out: dict[str, set[str]] = defaultdict(set)
+    for path in sorted((ROOT / "data/scenarios").glob("pilot_v*.yaml")):
+        plan = yaml.safe_load(path.read_text(encoding="utf-8"))
+        glob = [t.lower() for t in plan.get("global_hidden_terms", [])]
+        for h in plan.get("histories", []):
+            out[h["history_id"]] |= {*glob, *(t.lower() for t in h.get("hidden_terms", []))}
+    return out
 
 
 def _dt(s: str) -> datetime | None:
@@ -213,6 +226,24 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
         r.check(
             "event no placeholder", not PLACEHOLDER.search(e["description"]), f"{i}: placeholder"
         )
+
+    # ---- generation's blocking content rules, re-run on the final set (reviewer, Dec 11): an edit
+    # made during human review must not bring back what the generator was blocked from writing.
+    hidden = _hidden_terms()
+    records = [(n["note_id"], n["text"]) for n in notes]
+    records += [(e["event_id"], e["description"]) for e in events]
+    for rid, text in records:
+        for name, pat in (
+            ("no infusion wording (oral drug)", INFUSION),
+            ("no patient identifier", AGE),
+            ("no patient identifier", HONORIFIC_PATIENT),
+            ("no assumption ID", ASSUMPTION_ID),
+        ):
+            m = pat.search(text)
+            r.check(name, not m, f"{rid}: '{m.group(0) if m else ''}'")
+        low = text.lower()
+        hit = next((t for t in sorted(hidden.get(rid.split("-")[0], ())) if t in low), None)
+        r.check("no hidden plan label", hit is None, f"{rid}: '{hit}'")
 
     # ---- A28 guard (2026-12-07): follow-up entries are not screened, so any follow-up whose text
     # matches a safety rule must point to a note the rule layer itself flags (the case was

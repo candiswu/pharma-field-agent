@@ -1,0 +1,84 @@
+{
+  "run_id": "H063-pre-0316",
+  "mode": "pre_call",
+  "hcp_id": "H063",
+  "decision_at": "2026-03-16T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-26 the rep met Dr. Banerjee at Willowmere Cancer Center and reviewed NATALEE results using the approved visual aid. Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits and that this makes her hesitant to start patients. The rep showed the approved monitoring calendar and walked through the ECG check layout across the first cycles. No later records document any follow-up.",
+    "recap_evidence": [
+      {
+        "record_id": "H063-N01",
+        "excerpt": "Went through the NATALEE results with her using the approved visual aid."
+      },
+      {
+        "record_id": "H063-N01",
+        "excerpt": "She said her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients."
+      },
+      {
+        "record_id": "H063-N01",
+        "excerpt": "Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Banerjee raised a clinic logistics issue: trouble scheduling the extra early-treatment ECG visits. The rep reviewed the approved monitoring calendar, but no record shows whether this resolved the scheduling difficulty.",
+        "known_status": null,
+        "uncertainty": "No documented request or follow-up; unknown whether the scheduling issue persists or whether the clinic wants any further resource or staff support.",
+        "evidence": [
+          {
+            "record_id": "H063-N01",
+            "excerpt": "her clinic has trouble scheduling the extra ECG visits early in treatment"
+          },
+          {
+            "record_id": "H063-N01",
+            "excerpt": "Showed her the approved monitoring calendar"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask Dr. Banerjee whether the ECG scheduling difficulty she raised on 2026-01-26 is still an issue for her clinic.",
+      "If it is, ask whether her office staff would find a copy of the approved monitoring calendar or practical oral-therapy education from a clinical educator (A12) helpful.",
+      "Confirm who on her team handles monitoring-visit scheduling so any requested resources reach the right person."
+    ],
+    "clarification_questions": [
+      "Did Dr. Banerjee or her staff ask for a copy of the monitoring calendar or any other resource during the 2026-01-26 visit, and was anything left behind?",
+      "Has there been any contact with Willowmere Cancer Center since 2026-01-26 that isn't in these records?",
+      "Who at the clinic coordinates ECG and monitoring-visit scheduling, and should they be included in the upcoming visit?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-26 the rep met Dr. Banerjee at Willowmere Cancer Center and reviewed NATALEE results using the approved visual aid. Dr. Banerjee said her clinic has trouble scheduling the extra early-treatment ECG visits and that this makes her hesitant to start patients. The rep showed the approved monitoring calendar and walked through the ECG check layout across the first cycles. No later records document any follow-up.\",\"recap_evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"Went through the NATALEE results with her using the approved visual aid.\"},{\"record_id\":\"H063-N01\",\"excerpt\":\"She said her clinic has trouble scheduling the extra ECG visits early in treatment and that this makes her hesitant to start patients.\"},{\"record_id\":\"H063-N01\",\"excerpt\":\"Showed her the approved monitoring calendar and walked through how the ECG checks are laid out across the first cycles.\"}],\"outstanding_items\":[{\"description\":\"Dr. Banerjee raised a clinic logistics issue: trouble scheduling the extra early-treatment ECG visits. The rep reviewed the approved monitoring calendar, but no record shows whether this resolved the scheduling difficulty.\",\"known_status\":null,\"uncertainty\":\"No documented request or follow-up; unknown whether the scheduling issue persists or whether the clinic wants any further resource or staff support.\",\"evidence\":[{\"record_id\":\"H063-N01\",\"excerpt\":\"her clinic has trouble scheduling the extra ECG visits early in treatment\"},{\"record_id\":\"H063-N01\",\"excerpt\":\"Showed her the approved monitoring calendar\"}]}],\"discussion_objectives\":[\"Ask Dr. Banerjee whether the ECG scheduling difficulty she raised on 2026-01-26 is still an issue for her clinic.\",\"If it is, ask whether her office staff would find a copy of the approved monitoring calendar or practical oral-therapy education from a clinical educator (A12) helpful.\",\"Confirm who on her team handles monitoring-visit scheduling so any requested resources reach the right person.\"],\"clarification_questions\":[\"Did Dr. Banerjee or her staff ask for a copy of the monitoring calendar or any other resource during the 2026-01-26 visit, and was anything left behind?\",\"Has there been any contact with Willowmere Cancer Center since 2026-01-26 that isn't in these records?\",\"Who at the clinic coordinates ECG and monitoring-visit scheduling, and should they be included in the upcoming visit?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H063-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3596,
+    "output_tokens": 1304,
+    "reported_cost_usd": 0.04262389999999999,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 13.746,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 13.639
+}

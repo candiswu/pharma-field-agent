@@ -1,0 +1,58 @@
+{
+  "run_id": "H073-pre-0225",
+  "mode": "pre_call",
+  "hcp_id": "H073",
+  "decision_at": "2026-02-25T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "The only available record is a brief in-person stop with Dr. Mosley between patients on 2026-01-13; the note documents no new requests, questions or issues from him.",
+    "recap_evidence": [
+      {
+        "record_id": "H073-N01",
+        "excerpt": "Quick in-person stop with Dr. Mosley between patients. Nothing new from him."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Confirm visit logistics with Dr. Mosley's office (timing and format), given the last contact was a quick stop between patients.",
+      "Ask Dr. Mosley whether he or his staff have any open questions or resource requests the rep can route appropriately."
+    ],
+    "clarification_questions": [
+      "Were there any interactions with Dr. Mosley or his office between 2026-01-13 and now that are not in these records?",
+      "Does the practice have a preferred time or format for the upcoming visit, given the last stop was brief and between patients?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"The only available record is a brief in-person stop with Dr. Mosley between patients on 2026-01-13; the note documents no new requests, questions or issues from him.\",\"recap_evidence\":[{\"record_id\":\"H073-N01\",\"excerpt\":\"Quick in-person stop with Dr. Mosley between patients. Nothing new from him.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Confirm visit logistics with Dr. Mosley's office (timing and format), given the last contact was a quick stop between patients.\",\"Ask Dr. Mosley whether he or his staff have any open questions or resource requests the rep can route appropriately.\"],\"clarification_questions\":[\"Were there any interactions with Dr. Mosley or his office between 2026-01-13 and now that are not in these records?\",\"Does the practice have a preferred time or format for the upcoming visit, given the last stop was brief and between patients?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H073-N01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3498,
+    "output_tokens": 371,
+    "reported_cost_usd": 0.0230497,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 4.956,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 4.948
+}

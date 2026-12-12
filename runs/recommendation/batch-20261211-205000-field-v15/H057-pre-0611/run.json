@@ -1,0 +1,102 @@
+{
+  "run_id": "H057-pre-0611",
+  "mode": "pre_call",
+  "hcp_id": "H057",
+  "decision_at": "2026-06-11T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Fernhill Cancer Care now sees reps by scheduled appointment only, and front desk staff offered a virtual visit with Dr. Chu instead (2026-02-11). An unnamed caller from Dr. Chu's office left a voicemail asking for more patient brochures (2026-03-24). During a scheduled virtual visit on 2026-04-15, the rep shared the approved NATALEE summary piece, and Dr. Chu said prior authorizations for oral cancer drugs are holding up his patients' starts; he asked that the access contact call his authorization staff directly. On 2026-04-16 the rep submitted an introduction to the access contact with that request.",
+    "recap_evidence": [
+      {
+        "record_id": "H057-N01",
+        "excerpt": "Front desk said the practice now sees reps by scheduled appointment only. They offered to set up a virtual visit with Dr. Chu instead."
+      },
+      {
+        "record_id": "H057-N02",
+        "excerpt": "Voicemail from someone at Dr. Chu's office asking for more patient brochures."
+      },
+      {
+        "record_id": "H057-N03",
+        "excerpt": "He said prior authorizations for oral cancer drugs are holding up his patients' starts."
+      },
+      {
+        "record_id": "H057-E01",
+        "excerpt": "Submitted an introduction to the access contact regarding the prior authorization delays Dr. Chu raised, with his request that they call his authorization staff."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "An unnamed caller from Dr. Chu's office asked for more patient brochures. No record documents that brochures were delivered or that anyone responded.",
+        "known_status": null,
+        "uncertainty": "The records do not show delivery or any response. The caller and the specific brochures requested are unknown.",
+        "evidence": [
+          {
+            "record_id": "H057-N02",
+            "excerpt": "Voicemail from someone at Dr. Chu's office asking for more patient brochures. Caller didn't leave a name."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Chu raised prior authorization delays for oral cancer drugs, and the rep submitted an introduction to the access contact, asking them to call his authorization staff directly.",
+        "known_status": "request_submitted",
+        "uncertainty": "No record shows whether the access contact reached the authorization staff or what the outcome was.",
+        "evidence": [
+          {
+            "record_id": "H057-N03",
+            "excerpt": "he asked that they call his authorization staff directly"
+          },
+          {
+            "record_id": "H057-E01",
+            "excerpt": "Submitted an introduction to the access contact regarding the prior authorization delays Dr. Chu raised"
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm the visit is scheduled through the practice's appointment-only process, either in person or virtually as the office has offered.",
+      "Ask whether the office still needs the patient brochures requested in the March voicemail, and if so, which ones and who should receive them.",
+      "Ask whether the access contact has reached Dr. Chu's authorization staff about the prior authorization delays, and refer any remaining access needs back to access & reimbursement."
+    ],
+    "clarification_questions": [
+      "Has the access contact confirmed that they spoke with Dr. Chu's authorization staff since the 2026-04-16 introduction?",
+      "Were the patient brochures requested in the 2026-03-24 voicemail ever delivered, and does anyone know who called?",
+      "Is the upcoming visit scheduled, and is it in person or virtual?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Fernhill Cancer Care now sees reps by scheduled appointment only, and front desk staff offered a virtual visit with Dr. Chu instead (2026-02-11). An unnamed caller from Dr. Chu's office left a voicemail asking for more patient brochures (2026-03-24). During a scheduled virtual visit on 2026-04-15, the rep shared the approved NATALEE summary piece, and Dr. Chu said prior authorizations for oral cancer drugs are holding up his patients' starts; he asked that the access contact call his authorization staff directly. On 2026-04-16 the rep submitted an introduction to the access contact with that request.\",\"recap_evidence\":[{\"record_id\":\"H057-N01\",\"excerpt\":\"Front desk said the practice now sees reps by scheduled appointment only. They offered to set up a virtual visit with Dr. Chu instead.\"},{\"record_id\":\"H057-N02\",\"excerpt\":\"Voicemail from someone at Dr. Chu's office asking for more patient brochures.\"},{\"record_id\":\"H057-N03\",\"excerpt\":\"He said prior authorizations for oral cancer drugs are holding up his patients' starts.\"},{\"record_id\":\"H057-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the prior authorization delays Dr. Chu raised, with his request that they call his authorization staff.\"}],\"outstanding_items\":[{\"description\":\"An unnamed caller from Dr. Chu's office asked for more patient brochures. No record documents that brochures were delivered or that anyone responded.\",\"known_status\":null,\"uncertainty\":\"The records do not show delivery or any response. The caller and the specific brochures requested are unknown.\",\"evidence\":[{\"record_id\":\"H057-N02\",\"excerpt\":\"Voicemail from someone at Dr. Chu's office asking for more patient brochures. Caller didn't leave a name.\"}]},{\"description\":\"Dr. Chu raised prior authorization delays for oral cancer drugs, and the rep submitted an introduction to the access contact, asking them to call his authorization staff directly.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"No record shows whether the access contact reached the authorization staff or what the outcome was.\",\"evidence\":[{\"record_id\":\"H057-N03\",\"excerpt\":\"he asked that they call his authorization staff directly\"},{\"record_id\":\"H057-E01\",\"excerpt\":\"Submitted an introduction to the access contact regarding the prior authorization delays Dr. Chu raised\"}]}],\"discussion_objectives\":[\"Confirm the visit is scheduled through the practice's appointment-only process, either in person or virtually as the office has offered.\",\"Ask whether the office still needs the patient brochures requested in the March voicemail, and if so, which ones and who should receive them.\",\"Ask whether the access contact has reached Dr. Chu's authorization staff about the prior authorization delays, and refer any remaining access needs back to access & reimbursement.\"],\"clarification_questions\":[\"Has the access contact confirmed that they spoke with Dr. Chu's authorization staff since the 2026-04-16 introduction?\",\"Were the patient brochures requested in the 2026-03-24 voicemail ever delivered, and does anyone know who called?\",\"Is the upcoming visit scheduled, and is it in person or virtual?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H057-N01",
+    "H057-N02",
+    "H057-N03",
+    "H057-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3855,
+    "output_tokens": 1288,
+    "reported_cost_usd": 0.0442822,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.43,
+    "peak_rss_mb": 41.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.387
+}
