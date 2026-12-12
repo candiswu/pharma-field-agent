@@ -250,11 +250,14 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
     # already screened and forwarded there). Otherwise safety words would hide in an unscreened
     # record.
     from pfna.retrieval import load_notes
-    from pfna.safety_screen import FLAGS, RULES, rule_screen
+    from pfna.safety_screen import FLAGS, RULES, Category, rule_screen
 
     screened = {n.note_id: n for n in load_notes(data / "notes.csv")}
+    # rules-v4 (Proposed A45): Medical Information-only terms (off-label, tamoxifen combination) are
+    # not safety words on their own, so they need no flagged note behind them.
+    safety_rules = [x for x in RULES if x.category != Category.medical_information]
     for e in events:
-        hits = [x.rule_id for x in RULES if re.search(x.pattern, e["description"], re.I)]
+        hits = [x.rule_id for x in safety_rules if re.search(x.pattern, e["description"], re.I)]
         if not hits:
             continue
         o = screened.get(root_note(e["originating_record_id"]) or "")
