@@ -421,11 +421,14 @@ REP_VOICE = re.compile(
 def who_said(e: fu.EvidenceView, voice: bool = False) -> str:
     """Plain 'who said it' for one quote; a staff member's words stay theirs (preserve speaker).
 
-    voice=True: a quote in the rep's own voice is labelled as the rep's, with who they spoke to."""
+    voice=True: a quote in the rep's own voice is labelled as the rep's, with who they spoke to.
+    A note the rep logged in the app (LIVE-…) is the rep's own words throughout: "His coordinator
+    said a prior authorization was denied" must never read as the doctor's (Dec 12 stage run)."""
     if e.record_kind != "note":
         return "Your follow-up log"
     who = SPEAKER.get(e.speaker, f"The {e.speaker.replace('_', ' ')}")
-    if voice and e.speaker != "unknown" and REP_VOICE.match(e.excerpt.strip()):
+    own = e.record_id.startswith("LIVE-") or REP_VOICE.match(e.excerpt.strip())
+    if voice and e.speaker != "unknown" and own:
         who = f"You, in your note (talking with {who[:1].lower() + who[1:]})"
     return who + (" (practice-level note)" if e.site_level else "")
 

@@ -85,11 +85,13 @@ when they became available ("no future leakage").
 Removed Dec 11 (SPEC v1.26): Field data review (the rep's confirmation is final, A36), Cost and scale, Quality,
 Data lineage and About. Their numbers (cost per note, held-out score, baseline gap, sources) are presentation
 material; the functions stay in `cc_data`. Reset the demo CRM from the command line:
-`PYTHONPATH=src python -c "from pfna import crm; crm.reset()"`.
+`PYTHONPATH=src python -c "from pfna import crm; crm.reset()"`. The demo CRM is gitignored, so a
+pull never updates it; instead both apps compare it with the golden data when they start
+(`crm.ensure`) and rebuild it silently if the data changed. Only the terminal says so.
 
 ## 5. Suggested demo paths
 
-Live end-to-end loop (SPEC v1.15, about 6 minutes): `docs/worklog/2026-12-04_demo_walkthrough.md`.
+Live end-to-end loop, click by click (about 7 minutes): `docs/presentation/DEMO_SCRIPT.md`.
 
 Short tour (4 minutes):
 
@@ -100,7 +102,7 @@ Short tour (4 minutes):
 3. Field Insights Hub as `safety_demo` → **Safety queue** (click *Taken in*), then as `leader_demo` → **Overview** →
    **Field leadership** (goal gap, revenue at risk, map of open access issues by city) → **Brand insights** →
    *HCP segments*.
-   Full script: `docs/worklog/2026-12-11_demo_script.md`.
+   Full script: `docs/presentation/DEMO_SCRIPT.md`.
 
 ## 6. Checks
 

@@ -928,3 +928,11 @@ def test_quotes_never_split_after_a_title_and_rep_words_stay_the_reps():
     assert common.who_said(ev("She asked for the access contact."), voice=True) == "The coordinator"
     # the safety report's reporter keeps the person the rep spoke to
     assert common.who_said(ev("Told her I'd connect her office.")) == "The coordinator"
+
+    # A note logged live is the rep's write-up: the coordinator's words quoted from a call with the
+    # doctor must not be labelled "The doctor" (Dec 12 stage run of the Dr. Feld call).
+    live = EvidenceView(record_id="LIVE-0001", speaker="physician", record_kind="note",
+                        excerpt="a prior authorization for a new patient was denied",
+                        record_date=None, site_level=False)  # fmt: skip
+    assert common.who_said(live, voice=True) == "You, in your note (talking with the doctor)"
+    assert common.who_said(live) == "The doctor"  # report form: who told the rep
