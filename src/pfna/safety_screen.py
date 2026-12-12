@@ -31,7 +31,7 @@ from .schemas import Note, RunStatus, SafetyResult, SpeakerRole
 
 RULES_VERSION = (
     # A24: v2 2026-12-07; v3 2026-12-10 removes four access/trial-talk false alarms; v4 2026-12-11
-    # (Proposed A45): an off-label / tamoxifen-combination mention with no patient event is a
+    # (Proposed A46): an off-label / tamoxifen-combination mention with no patient event is a
     # Medical Information question, not a safety flag on its own.
     "rules-v4"
 )
@@ -46,7 +46,7 @@ class Category(StrEnum):
 
     adverse_event = "adverse_event"  # symptom, abnormal test, dose change, hospitalization, death
     special_situation = "special_situation"  # A6: pregnancy, overdose, medication error, ...
-    # rules-v4 (Proposed A45): off-label use or the tamoxifen combination asked about with no
+    # rules-v4 (Proposed A46): off-label use or the tamoxifen combination asked about with no
     # patient event. In the US an unsolicited off-label question goes to Medical Information; it is
     # not a 21 CFR 314.80 report by itself (EU GVP counts off-label use as a "special situation").
     medical_information = "medical_information"
@@ -142,9 +142,9 @@ def _generic_rules(brand: Brand) -> tuple[Rule, ...]:
         ),
         Rule(
             "off_label",
-            Category.medical_information,  # rules-v4 (Proposed A45); flags only beside a safety hit
+            Category.medical_information,  # rules-v4 (Proposed A46); flags only beside a safety hit
             r"\b(?:off[\s-]label|outside\s+(?:of\s+)?(?:the\s+)?label|unapproved\s+use)",
-            "A45 (Proposed) off-label question: Medical Information unless a patient event is reported",
+            "A46 (Proposed) off-label question: Medical Information unless a patient event is reported",
         ),
         Rule(
             "product_complaint",
@@ -258,7 +258,7 @@ def rule_screen(note: Note, *, medinfo_routing: bool = True) -> LayerResult:
                            result=SafetyResult.none_detected, reason="no rule matched")  # fmt: skip
     safety_hits = [h for h in hits if h.category != Category.medical_information]
     if medinfo_routing and not safety_hits:
-        # rules-v4 (Proposed A45): a Medical Information question only. Not a safety flag on its
+        # rules-v4 (Proposed A46): a Medical Information question only. Not a safety flag on its
         # own; the hits stay on the record so the app can say where the question goes. The
         # classifier still reads the note independently (A25: disagreement -> a person decides).
         return LayerResult(

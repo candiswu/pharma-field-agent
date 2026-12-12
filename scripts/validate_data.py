@@ -253,7 +253,7 @@ def validate(data: Path, ctx: Path | None, brand: Path | None, answers: Path | N
     from pfna.safety_screen import FLAGS, RULES, Category, rule_screen
 
     screened = {n.note_id: n for n in load_notes(data / "notes.csv")}
-    # rules-v4 (Proposed A45): Medical Information-only terms (off-label, tamoxifen combination) are
+    # rules-v4 (Proposed A46): Medical Information-only terms (off-label, tamoxifen combination) are
     # not safety words on their own, so they need no flagged note behind them.
     safety_rules = [x for x in RULES if x.category != Category.medical_information]
     for e in events:

@@ -55,7 +55,7 @@ from pfna.insights import Threshold, latest_run  # noqa: E402
 END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period (same as the Overview)
 GATE = (
     ROOT / "runs/eval_gate/baseline_v7.json"
-)  # v7: safety screen rescored with rules-v4 (Proposed A45)
+)  # v7: safety screen rescored with rules-v4 (Proposed A46)
 OUT = ROOT / "docs/NUMBERS.md"
 # The official held-out score: the FIRST run on approved_v4, with every answer frozen beforehand
 # (tag eval-freeze-20261210). After it, 4 answer keys were corrected (eval/answers/CHANGELOG.md,

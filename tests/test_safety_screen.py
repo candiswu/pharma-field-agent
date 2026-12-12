@@ -228,7 +228,7 @@ def test_rules_special_situations_are_unclear(text, rule_id):
     ],
 )
 def test_off_label_and_tamoxifen_questions_go_to_medical_information(text, rule_id):
-    """rules-v4 (Proposed A45): with no patient event these are Medical Information questions, not
+    """rules-v4 (Proposed A46): with no patient event these are Medical Information questions, not
     a drug-safety flag on their own; the hit stays on the record so the app can route it."""
     r = rule_screen(note(text))
     assert r.result == NONE and r.status == RunStatus.complete
