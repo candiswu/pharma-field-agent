@@ -1,0 +1,131 @@
+{
+  "run_id": "H062-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H062",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-01-14 Dr. Ostrander at Lakemont Oncology was shown the NATALEE summary and asked for patient brochures. In February his coordinator asked for help with a benefits check for a new adjuvant Kisqali patient, and the rep sent an introduction to the access contact on 2026-02-19. The coverage status is conflicting: on 2026-03-25 the coordinator said coverage came through, but on 2026-04-29 a nurse said the patient was still waiting on insurer approval. On 2026-06-08 the nurses asked for monitoring calendars, and Dr. Ostrander had no questions.",
+    "recap_evidence": [
+      {
+        "record_id": "H062-N01",
+        "excerpt": "He asked for patient brochures for the office."
+      },
+      {
+        "record_id": "H062-N02",
+        "excerpt": "asked for help checking the patient's insurance benefits before the first fill"
+      },
+      {
+        "record_id": "H062-E01",
+        "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+      },
+      {
+        "record_id": "H062-N03",
+        "excerpt": "She said the patient's coverage came through and the patient is set to start."
+      },
+      {
+        "record_id": "H062-N04",
+        "excerpt": "that patient is still waiting on approval from the insurer and hasn't started yet."
+      },
+      {
+        "record_id": "H062-N05",
+        "excerpt": "The nurses asked for monitoring calendars to keep at the office. Dr. Ostrander had no questions."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Ostrander asked for patient brochures for the office. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery is not documented in any later record.",
+        "evidence": [
+          {
+            "record_id": "H062-N01",
+            "excerpt": "He asked for patient brochures for the office."
+          }
+        ]
+      },
+      {
+        "description": "The coordinator asked for help checking a new patient's insurance benefits, and the rep introduced the access contact. Later reports of the coverage outcome conflict.",
+        "known_status": "request_submitted",
+        "uncertainty": "The coordinator (2026-03-25) said coverage came through, but the nurse (2026-04-29) said the patient was still waiting on insurer approval. The current coverage status and whether the access contact connected with the coordinator are unknown.",
+        "evidence": [
+          {
+            "record_id": "H062-N02",
+            "excerpt": "asked for help checking the patient's insurance benefits before the first fill"
+          },
+          {
+            "record_id": "H062-E01",
+            "excerpt": "Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about."
+          },
+          {
+            "record_id": "H062-N03",
+            "excerpt": "She said the patient's coverage came through and the patient is set to start."
+          },
+          {
+            "record_id": "H062-N04",
+            "excerpt": "that patient is still waiting on approval from the insurer and hasn't started yet."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Ostrander's nurses asked for monitoring calendars to keep at the office. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery is not documented; the quantity needed is not stated.",
+        "evidence": [
+          {
+            "record_id": "H062-N05",
+            "excerpt": "The nurses asked for monitoring calendars to keep at the office."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the office still needs the patient brochures Dr. Ostrander requested, and arrange delivery if so.",
+      "Confirm whether the nurses still need the monitoring calendars they requested, and arrange delivery if so.",
+      "Ask the coordinator whether the benefits question is still open, and if so reconnect her with the access contact without commenting on coverage."
+    ],
+    "clarification_questions": [
+      "Were the patient brochures or the monitoring calendars delivered at any point without being recorded?",
+      "Did the access contact actually reach the coordinator after the 2026-02-19 introduction, and does the coordinator still need access support given the conflicting reports?",
+      "How many monitoring calendars do the nurses want, and to whom should they be delivered?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-01-14 Dr. Ostrander at Lakemont Oncology was shown the NATALEE summary and asked for patient brochures. In February his coordinator asked for help with a benefits check for a new adjuvant Kisqali patient, and the rep sent an introduction to the access contact on 2026-02-19. The coverage status is conflicting: on 2026-03-25 the coordinator said coverage came through, but on 2026-04-29 a nurse said the patient was still waiting on insurer approval. On 2026-06-08 the nurses asked for monitoring calendars, and Dr. Ostrander had no questions.\",\"recap_evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"},{\"record_id\":\"H062-N02\",\"excerpt\":\"asked for help checking the patient's insurance benefits before the first fill\"},{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"},{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"},{\"record_id\":\"H062-N04\",\"excerpt\":\"that patient is still waiting on approval from the insurer and hasn't started yet.\"},{\"record_id\":\"H062-N05\",\"excerpt\":\"The nurses asked for monitoring calendars to keep at the office. Dr. Ostrander had no questions.\"}],\"outstanding_items\":[{\"description\":\"Dr. Ostrander asked for patient brochures for the office. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery is not documented in any later record.\",\"evidence\":[{\"record_id\":\"H062-N01\",\"excerpt\":\"He asked for patient brochures for the office.\"}]},{\"description\":\"The coordinator asked for help checking a new patient's insurance benefits, and the rep introduced the access contact. Later reports of the coverage outcome conflict.\",\"known_status\":\"request_submitted\",\"uncertainty\":\"The coordinator (2026-03-25) said coverage came through, but the nurse (2026-04-29) said the patient was still waiting on insurer approval. The current coverage status and whether the access contact connected with the coordinator are unknown.\",\"evidence\":[{\"record_id\":\"H062-N02\",\"excerpt\":\"asked for help checking the patient's insurance benefits before the first fill\"},{\"record_id\":\"H062-E01\",\"excerpt\":\"Sent an introduction to the access contact for the benefits check Dr. Ostrander's coordinator asked about.\"},{\"record_id\":\"H062-N03\",\"excerpt\":\"She said the patient's coverage came through and the patient is set to start.\"},{\"record_id\":\"H062-N04\",\"excerpt\":\"that patient is still waiting on approval from the insurer and hasn't started yet.\"}]},{\"description\":\"Dr. Ostrander's nurses asked for monitoring calendars to keep at the office. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery is not documented; the quantity needed is not stated.\",\"evidence\":[{\"record_id\":\"H062-N05\",\"excerpt\":\"The nurses asked for monitoring calendars to keep at the office.\"}]}],\"discussion_objectives\":[\"Confirm whether the office still needs the patient brochures Dr. Ostrander requested, and arrange delivery if so.\",\"Confirm whether the nurses still need the monitoring calendars they requested, and arrange delivery if so.\",\"Ask the coordinator whether the benefits question is still open, and if so reconnect her with the access contact without commenting on coverage.\"],\"clarification_questions\":[\"Were the patient brochures or the monitoring calendars delivered at any point without being recorded?\",\"Did the access contact actually reach the coordinator after the 2026-02-19 introduction, and does the coordinator still need access support given the conflicting reports?\",\"How many monitoring calendars do the nurses want, and to whom should they be delivered?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H062-N01",
+    "H062-N02",
+    "H062-N03",
+    "H062-N04",
+    "H062-N05",
+    "H062-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3987,
+    "output_tokens": 1747,
+    "reported_cost_usd": 0.0542544,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.947,
+    "peak_rss_mb": 37.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.943
+}

@@ -131,25 +131,32 @@ if not perf.empty and "class_nbrx" in perf:
     _s0 = _f.nbrx.sum() / _f.class_nbrx.sum()
     _s1 = _l.nbrx.sum() / _l.class_nbrx.sum()
     _cg = _l.class_nbrx.sum() / _f.class_nbrx.sum() - 1
-    _trend = "flat" if abs(_s1 - _s0) < 0.02 else ("up" if _s1 > _s0 else "down")
+    _move = "held at about" if abs(_s1 - _s0) < 0.02 else ("rose to" if _s1 > _s0 else "slipped to")
     line = (
-        f"Kisqali's new-patient share is {_trend} at about {_s1:.0%} "
-        f"({_mon(_l.month.iloc[0])}–{_mon(_l.month.iloc[-1])}) while CDK4/6 new patients "
-        f"{'grew' if _cg >= 0 else 'fell'} {abs(_cg):.0%}."
+        f"Kisqali's share of new patients {_move} {_s1:.0%} while the CDK4/6 market "
+        f"{'grew' if _cg >= 0 else 'shrank'} {abs(_cg):.0%}."
     )
-    _g = seg_rows.get(sg.GROW)
-    if _g and _g["volume_share"] is not None and _g["kisqali_new_share"] is not None:
-        _top = [label for label, _ in _barriers(sg.GROW)[:2]]
-        line += (
-            f" Grow doctors write {_g['volume_share']:.0%} of CDK4/6 prescriptions but give Kisqali "
-            f"{_g['kisqali_new_share']:.0%} of their new patients"
-            + (f"; reps there mostly hear {' and '.join(_top)}" if _top else "")
-            + "."
-        )
+    # What the field says most, in plain words (Candis, Dec 11: one sentence the room reads in 5 s).
+    _said = {
+        ThemeType.education_need.value: "doctors ask for education",
+        ThemeType.access_barrier.value: "patients hit insurance and cost barriers",
+        ThemeType.objection.value: "doctors raise objections",
+        ThemeType.competitor_mention.value: "the competitor comes up",
+    }
+    _top = [
+        a["theme_type"]
+        for a in sorted(aggregate(rows, ["theme_type"], th), key=lambda a: -a["notes"])
+        if a["theme_type"] in _said and not a["suppressed"]
+    ][:2]
+    if _top:
+        line += " In the field, " + " and ".join(_said[x] for x in _top) + "."
     st.markdown(
         f"**{line}**",
-        help="Directional: it shows where to look, not what caused it. Field notes and prescription data are "
-        "read side by side; neither proves the other.",
+        help=f"Share of new patients = Kisqali's share of new CDK4/6 patients (NBRx share), "
+        f"{_mon(_l.month.iloc[0])}–{_mon(_l.month.iloc[-1])} vs {_mon(_f.month.iloc[0])}–"
+        f"{_mon(_f.month.iloc[-1])}; the market = all new CDK4/6 patients in the district. Directional: "
+        "it shows where to look, not what caused it. Field notes and prescription data are read side "
+        "by side; neither proves the other.",
     )
 
 
@@ -170,74 +177,85 @@ else:
     w_last = f"{_mon(last.month.iloc[0])}–{_mon(last.month.iloc[-1])}"
     w_first = f"{_mon(first.month.iloc[0])}–{_mon(first.month.iloc[-1])}"
     since = f"vs {w_first}"
+    has_class = "class_trx" in perf
+    # Candis, Dec 11: two tiles the room can follow (new patients and their share: the adoption signal);
+    # total prescriptions, their share and the competitor chart fold away for questions.
     with ui.card("bi-rx"):
-        k = st.columns(4)
+        k = st.columns(2)
+        g = last.nbrx.sum() / max(1, first.nbrx.sum()) - 1
+        kpi(k[0], f"New patients / month (NBRx) · {w_last}", f"{last.nbrx.mean():,.0f}", g, f"{g:+.0%}",
+            better="up", since=since, trend=list(perf.nbrx),
+            help="New-to-brand prescriptions: patients starting Kisqali (includes switches and restarts), monthly "
+            "average. Compare with the share: if the whole CDK4/6 market grows, new patients grow without any share gain.")  # fmt: skip
+        if has_class:
+            s0 = first.nbrx.sum() / first.class_nbrx.sum()
+            s1 = last.nbrx.sum() / last.class_nbrx.sum()
+            pts = round((s1 - s0) * 100)
+            kpi(k[1], f"Share of new patients (NBRx share) · {w_last}", f"{s1:.0%}", pts, f"{pts:+d} pts",
+                better="up", since=since,
+                trend=[100 * n / cn for n, cn in zip(perf.nbrx, perf.class_nbrx, strict=True)],
+                help="Kisqali's share of new-to-brand CDK4/6 prescriptions (Kisqali + abemaciclib) in the two months. "
+                f"Year to date: {perf.nbrx.sum() / perf.class_nbrx.sum():.0%}.")  # fmt: skip
+    with st.expander(
+        "All prescriptions: total fills and the competitor", icon=":material/show_chart:"
+    ):
+        k = st.columns(2)
         g = last.trx.sum() / first.trx.sum() - 1
         kpi(k[0], f"TRx / month · {w_last}", f"{last.trx.mean():,.0f}", g, f"{g:+.0%}",
             better="up", since=since, trend=list(perf.trx),
             help="Total Kisqali prescriptions a month in the district (monthly average of the last two published "
             "months). TRx rises partly by itself: patients stay on therapy up to 3 years.")  # fmt: skip
-        g = last.nbrx.sum() / max(1, first.nbrx.sum()) - 1
-        kpi(k[1], f"NBRx / month · {w_last}", f"{last.nbrx.mean():,.0f}", g, f"{g:+.0%}",
-            better="up", since=since, trend=list(perf.nbrx),
-            help="New-to-brand prescriptions: patients starting Kisqali (includes switches and restarts), monthly "
-            "average. Compare with NBRx share: if the whole CDK4/6 market grows, NBRx grows without any share gain.")  # fmt: skip
-        has_class = "class_trx" in perf
         if has_class:
-            s0 = first.nbrx.sum() / first.class_nbrx.sum()
-            s1 = last.nbrx.sum() / last.class_nbrx.sum()
-            pts = round((s1 - s0) * 100)
-            kpi(k[2], f"NBRx share · {w_last}", f"{s1:.0%}", pts, f"{pts:+d} pts", better="up", since=since,
-                trend=[100 * n / cn for n, cn in zip(perf.nbrx, perf.class_nbrx, strict=True)],
-                help="Kisqali's share of new-to-brand CDK4/6 prescriptions (Kisqali + abemaciclib) in the two months. "
-                f"Year to date: {perf.nbrx.sum() / perf.class_nbrx.sum():.0%}.")  # fmt: skip
             t0 = first.trx.sum() / first.class_trx.sum()
             t1 = last.trx.sum() / last.class_trx.sum()
             pts = round((t1 - t0) * 100)
-            kpi(k[3], f"TRx share · {w_last}", f"{t1:.0%}", pts, f"{pts:+d} pts", better="up", since=since,
+            kpi(k[1], f"TRx share · {w_last}", f"{t1:.0%}", pts, f"{pts:+d} pts", better="up", since=since,
                 trend=[100 * v for v in perf.trx_share],
                 help="Kisqali's share of CDK4/6 prescriptions (Kisqali + abemaciclib) in the two months.")  # fmt: skip
-    long = perf.melt(
-        "month", [c for c in ("trx", "abemaciclib_trx") if c in perf], "measure", "value"
-    )
-    long["measure"] = long["measure"].map(
-        {"trx": "Kisqali", "abemaciclib_trx": "Abemaciclib (competitor)"}
-    )
-    long["Month"] = long["month"].map(_mon)
-    st.altair_chart(
-        alt.Chart(long)
-        .mark_line(point=True, strokeWidth=2.5)
-        .encode(
-            x=alt.X("Month:N", title=None, sort=[_mon(x) for x in perf.month], axis=alt.Axis(labelAngle=0)),
-            y=alt.Y("value:Q", title="Prescriptions (TRx)"),
-            color=alt.Color("measure:N", title=None, legend=alt.Legend(orient="top"),
-                            scale=alt.Scale(domain=["Kisqali", "Abemaciclib (competitor)"],
-                                            range=["#1F6B5A", "#A89F91"])),
-            tooltip=["Month", "measure", alt.Tooltip("value:Q", format=",.0f")],
+        long = perf.melt(
+            "month", [c for c in ("trx", "abemaciclib_trx") if c in perf], "measure", "value"
         )
-        .properties(height=240),
-        width="stretch",
-    )  # fmt: skip
-    # Said from the data, so the sentence can't go stale when the brand set changes.
-    if "abemaciclib_trx" in perf:
-        gap0 = perf.abemaciclib_trx.iloc[0] - perf.trx.iloc[0]
-        gap1 = perf.abemaciclib_trx.iloc[-1] - perf.trx.iloc[-1]
-        if gap1 <= 0:
-            msg = "Kisqali now leads the competitor in total prescriptions."
-        elif gap1 < gap0:
-            msg = f"The TRx gap to the competitor is narrowing ({gap0:,.0f} → {gap1:,.0f} a month), partly because Kisqali's course is longer (3 vs 2 years)."
-        else:
-            msg = f"The TRx gap to the competitor is widening: {gap0:,.0f} → {gap1:,.0f} prescriptions a month."
-        if has_class:  # TRx moves with the longer course; new-patient share is the adoption signal
-            s0 = first.nbrx.sum() / first.class_nbrx.sum()
-            s1 = last.nbrx.sum() / last.class_nbrx.sum()
-            trend = "flat" if abs(s1 - s0) < 0.02 else ("up" if s1 > s0 else "down")
-            msg += f" New-patient share is {trend} at about {s1:.0%}."
-        st.markdown(
-            f"**{msg}**",
-            help="TRx counts every fill, so it grows as patients stay on a 3-year course; NBRx share shows whether "
-            "Kisqali is winning new patients. Syndicated Rx data arrives about two weeks after month end.",
+        long["measure"] = long["measure"].map(
+            {"trx": "Kisqali", "abemaciclib_trx": "Abemaciclib (competitor)"}
         )
+        long["Month"] = long["month"].map(_mon)
+        st.altair_chart(
+            alt.Chart(long)
+            .mark_line(point=True, strokeWidth=2.5)
+            .encode(
+                x=alt.X("Month:N", title=None, sort=[_mon(x) for x in perf.month], axis=alt.Axis(labelAngle=0)),
+                y=alt.Y("value:Q", title="Prescriptions (TRx)"),
+                color=alt.Color("measure:N", title=None, legend=alt.Legend(orient="top"),
+                                scale=alt.Scale(domain=["Kisqali", "Abemaciclib (competitor)"],
+                                                range=["#1F6B5A", "#A89F91"])),
+                tooltip=["Month", "measure", alt.Tooltip("value:Q", format=",.0f")],
+            )
+            .properties(height=240),
+            width="stretch",
+        )  # fmt: skip
+        # Said from the data, so the sentence can't go stale when the brand set changes.
+        if "abemaciclib_trx" in perf:
+            gap0 = perf.abemaciclib_trx.iloc[0] - perf.trx.iloc[0]
+            gap1 = perf.abemaciclib_trx.iloc[-1] - perf.trx.iloc[-1]
+            if gap1 <= 0:
+                msg = "Kisqali now leads the competitor in total prescriptions."
+            elif gap1 < gap0:
+                msg = f"The TRx gap to the competitor is narrowing ({gap0:,.0f} → {gap1:,.0f} a month), partly because Kisqali's course is longer (3 vs 2 years)."
+            else:
+                msg = f"The TRx gap to the competitor is widening: {gap0:,.0f} → {gap1:,.0f} prescriptions a month."
+            if (
+                has_class
+            ):  # TRx moves with the longer course; new-patient share is the adoption signal
+                s0 = first.nbrx.sum() / first.class_nbrx.sum()
+                s1 = last.nbrx.sum() / last.class_nbrx.sum()
+                trend = "flat" if abs(s1 - s0) < 0.02 else ("up" if s1 > s0 else "down")
+                msg += f" New-patient share is {trend} at about {s1:.0%}."
+            st.markdown(
+                f"**{msg}**",
+                help="TRx counts every fill, so it grows as patients stay on a 3-year course; NBRx share shows whether "
+                "Kisqali is winning new patients. Syndicated Rx data arrives about two weeks after month end.",
+            )
+
 
 # ---- 2. Why: what the field is hearing, one tile per theme type, Q2 vs Q1 ----
 st.subheader("What the field is hearing")
@@ -382,9 +400,11 @@ else:
                 else ""
             )
             st.markdown(
-                f"**Access, every segment:** {n_all} issues with no resolution logged → access & reimbursement team, "
-                f"whatever the segment (revenue at risk ${n_all * per_issue:,.0f}, estimate at WAC, before gross-to-net, not a forecast)."
-                f"{light}"
+                f"→ **Access team:** {n_all} open access issues, in every segment "
+                f"(${n_all * per_issue / 1e6:.1f}M at risk, estimate).",
+                help=f"Issues with no resolution logged go to the access & reimbursement team whatever the "
+                f"segment: offering help by prescribing volume is the inducement pattern OIG warns about. Revenue at "
+                f"risk ${n_all * per_issue:,.0f} is an estimate at WAC, before gross-to-net, not a forecast.{light}",
             )  # fmt: skip
         g = seg_rows.get(sg.GROW)
         if g and g["volume_share"] is not None:
@@ -394,18 +414,21 @@ else:
                 if s.get("doctor_totals") and sum(d["class_nbrx"] for d in s["doctor_totals"])
                 else None
             )
-            steps = ["more call time with approved materials"]
+            more = []
             if "education needs" in dict(_barriers(sg.GROW)):
-                steps.append("unsolicited questions beyond them to Medical Information")
+                more.append(
+                    "unsolicited questions beyond approved materials go to Medical Information"
+                )
             if g["not_called"]:
-                steps.append(
+                more.append(
                     f"{g['not_called']} with no call in {NOT_CALLED_DAYS}+ days: check the call plan"
                 )
             st.markdown(
-                f"**Grow** ({g['doctors']} doctors, {g['volume_share']:.0%} of volume, Kisqali {g['kisqali_new_share']:.0%} "
-                "of new patients"
-                + (f" vs {district:.0%} across all doctors" if district is not None else "")
-                + "). Next: " + "; ".join(steps) + "."
+                f"→ **Grow doctors ({g['doctors']}):** {g['volume_share']:.0%} of the market, but Kisqali gets "
+                f"{g['kisqali_new_share']:.0%} of their new patients"
+                + (f" ({district:.0%} overall)" if district is not None else "")
+                + ". More calls with approved materials.",
+                help=("; ".join(more).capitalize() + ".") if more else None,
             )  # fmt: skip
 
     sdf = pd.DataFrame(s["segments"])

@@ -109,11 +109,13 @@ def test_access_support_is_never_assigned_by_segment():
     s = cc_data.segment_summary(END, run, Threshold())
     at = _page("1_Brand_insights.py", role="field_leadership")
     text = _text(at)
-    assert ("Access, every segment" in text) == bool(s["open_issues_total"])
-    assert "whatever the segment" in text and "not a forecast" in text
+    # Candis, Dec 11: one line on screen, the reasoning in its help (the app stays clean for a room)
+    helps = " ".join(md.proto.help for md in at.markdown)
+    assert ("Access team:" in text and "in every segment" in text) == bool(s["open_issues_total"])
+    assert "whatever the segment" in helps and "not a forecast" in helps
     assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
-    grow = next(m.value for m in at.markdown if m.value.startswith("**Grow**"))
-    assert "access" not in grow.split("Next:")[1].lower()
+    grow = next(m for m in at.markdown if "**Grow doctors" in m.value)
+    assert "access" not in (grow.value.split(":**")[1] + grow.proto.help).lower()
 
 
 def test_no_safety_themes_on_the_commercial_page():
@@ -199,7 +201,9 @@ def test_pages_tell_one_story_without_duplicates():
     assert not any("share" in x.lower() or x.startswith("TRx") for x in fl_labels)
     risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (estimate)"}
     bi_text = " ".join(md.value for md in bi.markdown)
-    assert len(risk) == 1 and next(iter(risk)) in bi_text  # same $ on both pages
+    # The exact figure sits in the line's help on Brand insights (Candis, Dec 11)
+    bi_help = " ".join(md.proto.help for md in bi.markdown)
+    assert len(risk) == 1 and next(iter(risk)) in bi_help  # same $ on both pages
     assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
     subs = [s.value for s in bi.subheader]
     assert subs[0].startswith("Brand performance") and subs[-1].startswith("Which doctors")

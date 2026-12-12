@@ -1,0 +1,103 @@
+{
+  "run_id": "H067-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H067",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Over January to June 2026, Dr. Quintero and his Saltmarsh Cancer Center team raised patient-cost, coverage-contact and staff-resource needs. A January out-of-pocket cost question was routed to the access contact on 2026-01-21, and in March the coordinator said the patient got cost help and started treatment. In April Dr. Quintero asked for nurse dosing cards. On 2026-06-15 the financial counselor was given the access contact's details for future coverage questions, and the NP asked for monitoring calendars.",
+    "recap_evidence": [
+      {
+        "record_id": "H067-N01",
+        "excerpt": "He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that."
+      },
+      {
+        "record_id": "H067-E01",
+        "excerpt": "Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised"
+      },
+      {
+        "record_id": "H067-N02",
+        "excerpt": "the patient he'd brought up in January got help with her cost and has started treatment."
+      },
+      {
+        "record_id": "H067-N03",
+        "excerpt": "He asked for dosing cards for his nurses."
+      },
+      {
+        "record_id": "H067-N04",
+        "excerpt": "The financial counselor asked who she should call with coverage questions for new patients going forward; gave her the access contact's details. His NP asked for monitoring calendars for the clinic."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Quintero asked for dosing cards for his nurses. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "No follow-up event or later note records delivery, so it is unknown whether the cards were provided.",
+        "evidence": [
+          {
+            "record_id": "H067-N03",
+            "excerpt": "He asked for dosing cards for his nurses."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Quintero's NP asked for monitoring calendars for the clinic. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "The request was made on 2026-06-15 and no delivery is recorded, so its status is unknown.",
+        "evidence": [
+          {
+            "record_id": "H067-N04",
+            "excerpt": "His NP asked for monitoring calendars for the clinic."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm whether the nurses received the dosing cards Dr. Quintero requested in April, and provide approved materials if they have not.",
+      "Confirm whether the NP still needs the monitoring calendars she requested on 2026-06-15, and arrange delivery of approved materials.",
+      "Check whether the financial counselor has what she needs to reach the access contact for new-patient coverage questions, without discussing coverage outcomes."
+    ],
+    "clarification_questions": [
+      "Were the dosing cards requested on 2026-04-27 delivered at any point, even though no delivery was recorded?",
+      "Were the monitoring calendars requested on 2026-06-15 delivered, and if not, how many does the clinic need and in what format?",
+      "Does the nursing staff want practical oral-therapy education beyond printed materials that could be referred to a clinical educator (A12)?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Over January to June 2026, Dr. Quintero and his Saltmarsh Cancer Center team raised patient-cost, coverage-contact and staff-resource needs. A January out-of-pocket cost question was routed to the access contact on 2026-01-21, and in March the coordinator said the patient got cost help and started treatment. In April Dr. Quintero asked for nurse dosing cards. On 2026-06-15 the financial counselor was given the access contact's details for future coverage questions, and the NP asked for monitoring calendars.\",\"recap_evidence\":[{\"record_id\":\"H067-N01\",\"excerpt\":\"He brought up a patient with commercial insurance who is worried about her out-of-pocket cost and asked what kind of help exists for that.\"},{\"record_id\":\"H067-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the out-of-pocket cost question Dr. Quintero raised\"},{\"record_id\":\"H067-N02\",\"excerpt\":\"the patient he'd brought up in January got help with her cost and has started treatment.\"},{\"record_id\":\"H067-N03\",\"excerpt\":\"He asked for dosing cards for his nurses.\"},{\"record_id\":\"H067-N04\",\"excerpt\":\"The financial counselor asked who she should call with coverage questions for new patients going forward; gave her the access contact's details. His NP asked for monitoring calendars for the clinic.\"}],\"outstanding_items\":[{\"description\":\"Dr. Quintero asked for dosing cards for his nurses. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"No follow-up event or later note records delivery, so it is unknown whether the cards were provided.\",\"evidence\":[{\"record_id\":\"H067-N03\",\"excerpt\":\"He asked for dosing cards for his nurses.\"}]},{\"description\":\"Dr. Quintero's NP asked for monitoring calendars for the clinic. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"The request was made on 2026-06-15 and no delivery is recorded, so its status is unknown.\",\"evidence\":[{\"record_id\":\"H067-N04\",\"excerpt\":\"His NP asked for monitoring calendars for the clinic.\"}]}],\"discussion_objectives\":[\"Confirm whether the nurses received the dosing cards Dr. Quintero requested in April, and provide approved materials if they have not.\",\"Confirm whether the NP still needs the monitoring calendars she requested on 2026-06-15, and arrange delivery of approved materials.\",\"Check whether the financial counselor has what she needs to reach the access contact for new-patient coverage questions, without discussing coverage outcomes.\"],\"clarification_questions\":[\"Were the dosing cards requested on 2026-04-27 delivered at any point, even though no delivery was recorded?\",\"Were the monitoring calendars requested on 2026-06-15 delivered, and if not, how many does the clinic need and in what format?\",\"Does the nursing staff want practical oral-therapy education beyond printed materials that could be referred to a clinical educator (A12)?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H067-N01",
+    "H067-N02",
+    "H067-N03",
+    "H067-N04",
+    "H067-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3952,
+    "output_tokens": 1562,
+    "reported_cost_usd": 0.0502744,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 16.589,
+    "peak_rss_mb": 38.1
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 16.584
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "H061-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H061",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "On 2026-06-25 the rep briefly saw Dr. Fenwick between patients and handed him patient brochures. On 2026-05-21 the Cottonwood pharmacist asked for the approved dosing guide on dose changes for counter reference, and the rep left two copies. An earlier pharmacy access request (2026-03-05) was routed to the access contact on 2026-03-06, and on 2026-04-14 the pharmacist reported the benefits check came back and the patient had the first fill. Dr. Fenwick noted on 2026-01-29 that oral cancer prescriptions are filled through the practice's in-house pharmacy.",
+    "recap_evidence": [
+      {
+        "record_id": "H061-N05",
+        "excerpt": "Caught Dr. Fenwick for a minute between patients. Handed him a stack of patient brochures."
+      },
+      {
+        "record_id": "H061-N04",
+        "excerpt": "She asked for the approved dosing guide that shows how dose changes are handled, so she and the pharmacy staff can keep it at the counter for reference when Kisqali prescriptions come through. Left two copies of the guide with her."
+      },
+      {
+        "record_id": "H061-E01",
+        "excerpt": "Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription."
+      },
+      {
+        "record_id": "H061-N03",
+        "excerpt": "She said the benefits check came back and the patient has the first fill."
+      },
+      {
+        "record_id": "H061-N01",
+        "excerpt": "He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there."
+      }
+    ],
+    "outstanding_items": [],
+    "discussion_objectives": [
+      "Ask the Cottonwood pharmacist whether the two dosing guide copies left on 2026-05-21 meet the pharmacy staff's reference needs or whether anything else is needed.",
+      "Ask Dr. Fenwick whether he or his staff have any questions or requests related to the patient brochures handed over on 2026-06-25.",
+      "Confirm whether the practice or its in-house pharmacy has any new access-related needs to route to the access contact."
+    ],
+    "clarification_questions": [
+      "Is the upcoming visit with Dr. Fenwick, the in-house pharmacist, or both, so the rep can plan which follow-ups to raise?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"On 2026-06-25 the rep briefly saw Dr. Fenwick between patients and handed him patient brochures. On 2026-05-21 the Cottonwood pharmacist asked for the approved dosing guide on dose changes for counter reference, and the rep left two copies. An earlier pharmacy access request (2026-03-05) was routed to the access contact on 2026-03-06, and on 2026-04-14 the pharmacist reported the benefits check came back and the patient had the first fill. Dr. Fenwick noted on 2026-01-29 that oral cancer prescriptions are filled through the practice's in-house pharmacy.\",\"recap_evidence\":[{\"record_id\":\"H061-N05\",\"excerpt\":\"Caught Dr. Fenwick for a minute between patients. Handed him a stack of patient brochures.\"},{\"record_id\":\"H061-N04\",\"excerpt\":\"She asked for the approved dosing guide that shows how dose changes are handled, so she and the pharmacy staff can keep it at the counter for reference when Kisqali prescriptions come through. Left two copies of the guide with her.\"},{\"record_id\":\"H061-E01\",\"excerpt\":\"Submitted an introduction to the access contact for the benefits check the Cottonwood pharmacist asked for help with on a pending Kisqali prescription.\"},{\"record_id\":\"H061-N03\",\"excerpt\":\"She said the benefits check came back and the patient has the first fill.\"},{\"record_id\":\"H061-N01\",\"excerpt\":\"He said the practice fills oral cancer prescriptions through its own in-house pharmacy and asked me to stop by there.\"}],\"outstanding_items\":[],\"discussion_objectives\":[\"Ask the Cottonwood pharmacist whether the two dosing guide copies left on 2026-05-21 meet the pharmacy staff's reference needs or whether anything else is needed.\",\"Ask Dr. Fenwick whether he or his staff have any questions or requests related to the patient brochures handed over on 2026-06-25.\",\"Confirm whether the practice or its in-house pharmacy has any new access-related needs to route to the access contact.\"],\"clarification_questions\":[\"Is the upcoming visit with Dr. Fenwick, the in-house pharmacist, or both, so the rep can plan which follow-ups to raise?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H061-N01",
+    "H061-N02",
+    "H061-N03",
+    "H061-N04",
+    "H061-N05",
+    "H061-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 4061,
+    "output_tokens": 1190,
+    "reported_cost_usd": 0.043706400000000006,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.276,
+    "peak_rss_mb": 37.9
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.272
+}

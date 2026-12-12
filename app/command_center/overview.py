@@ -27,7 +27,6 @@ from cc_data import (
     INSIGHTS_RUNS,
     OPEN_STATUSES,
     access_issues,
-    batch_stats,
     dollar_defaults,
     goal_gap,
     headline_at,
@@ -59,7 +58,7 @@ END = datetime(2026, 6, 30, 23, 59)  # end of the fictional pilot period
 PREV = quarter_start_before(END)  # Mar 31: "vs last quarter"
 SAFETY_DAY = (
     safety_demo_as_of()
-)  # the safety queue's default clock: Apr 13, or a newer live note's day
+)  # the safety queue's default clock: Jun 29, or a newer live note's day
 run_dir = latest_run(INSIGHTS_RUNS)
 ins = load_insights(run_dir) if run_dir else None
 
@@ -214,11 +213,6 @@ def _actions() -> list[tuple[str, str, str, str, str]]:
                         f"Grow segment: {g['doctors']} doctors write {g['volume_share']:.0%} of CDK4/6 prescriptions; "
                         f"Kisqali has {g['kisqali_new_share']:.0%} of their new patients",
                         "pages/1_Brand_insights.py"))  # fmt: skip
-    rs = crm.review_summary()
-    if rs.get("pending"):
-        out.append(("data_review", "Review", "amber",
-                    f"{_n(rs['pending'], 'new note')} need a person's check (the AI was unsure)",
-                    "pages/8_Field_data_review.py"))  # fmt: skip
     return [a for a in out if role in PAGE_ROLES[a[0]]]
 
 
@@ -240,15 +234,6 @@ def _brand() -> str:
     return f"{ins['usage']['notes']} notes analysed" if ins else "Field insights not ready yet"
 
 
-def _review() -> str:
-    return f"{crm.review_summary()['pending']} notes need a person"
-
-
-def _ops() -> str:
-    stats = [b for b in batch_stats() if b.get("mean_cost_usd") is not None]
-    return f"${stats[-1]['mean_cost_usd']:.3f} per brief" if stats else "No runs yet"
-
-
 BUSINESS = [
     ("field_leadership", "pages/2_Field_leadership.py", "Field leadership",
      "Are we on goal, and where should access support go?", _access),
@@ -258,16 +243,7 @@ BUSINESS = [
      "Are field safety reports complete and on time?", _safety),
 ]  # fmt: skip
 # For the IT / AI operations team (platform owner), not for business users.
-PLATFORM = [
-    ("data_review", "pages/8_Field_data_review.py", "Field data review",
-     "Is the AI right on the notes it was unsure about?", _review),
-    ("ai_ops", "pages/4_AI_operations.py", "Cost and scale",
-     "What would PFNA cost at scale?", _ops),
-    ("quality", "pages/5_Quality.py", "Quality",
-     "May a new AI version go live?", None),
-    ("lineage", "pages/6_Lineage.py", "Data lineage",
-     "Which rule and source sit behind a number?", None),
-]  # fmt: skip
+PLATFORM: list = []  # platform pages removed for the demo (Candis, SPEC v1.26)
 
 try:
     _kpis()

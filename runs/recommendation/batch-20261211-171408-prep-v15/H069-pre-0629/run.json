@@ -1,0 +1,105 @@
+{
+  "run_id": "H069-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H069",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Across visits from January to June 2026, Dr. Penrose said the Tidewater breast tumor board was discussing adjuvant CDK4/6 candidates and had not settled anything. The rep left approved dosing cards with him on 2026-03-10 and with the practice pharmacist on 2026-04-16. The pharmacist asked for more monitoring calendars on 2026-04-16 and again on 2026-06-05, and no record documents that they were delivered. On 2026-04-16 the pharmacist said a few patients on Kisqali needed dose changes after their ECGs; see the safety section.",
+    "recap_evidence": [
+      {
+        "record_id": "H069-N01",
+        "excerpt": "the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy"
+      },
+      {
+        "record_id": "H069-N02",
+        "excerpt": "He asked for the approved dosing card, so I left some with him."
+      },
+      {
+        "record_id": "H069-N03",
+        "excerpt": "left approved dosing cards with the pharmacist"
+      },
+      {
+        "record_id": "H069-N04",
+        "excerpt": "The pharmacist asked for more monitoring calendars. Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The practice pharmacist asked for more monitoring calendars on 2026-04-16 and asked again on 2026-06-05. No record documents that they were delivered.",
+        "known_status": null,
+        "uncertainty": "Delivery status and the quantity needed are unknown. The repeat request suggests the first request may not have been fulfilled.",
+        "evidence": [
+          {
+            "record_id": "H069-N03",
+            "excerpt": "She asked for more monitoring calendars for the pharmacy."
+          },
+          {
+            "record_id": "H069-N04",
+            "excerpt": "The pharmacist asked for more monitoring calendars."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Deliver the approved monitoring calendars the practice pharmacist requested on 2026-04-16 and 2026-06-05, and confirm the quantity the pharmacy needs.",
+      "Confirm the pharmacist's preferred contact and drop-off logistics for future approved-material requests."
+    ],
+    "clarification_questions": [
+      "Were the monitoring calendars delivered to the Tidewater pharmacy after the 2026-06-05 visit, and if so, when and how many?",
+      "Was the pharmacist's 2026-04-16 comment about Kisqali patients needing dose changes after ECGs forwarded to drug safety, and if so, on what date?",
+      "What are the pharmacist's name and contact details, so drug safety can reach the reporter if needed?"
+    ],
+    "safety": {
+      "result": "potential_safety_information",
+      "evidence": [
+        {
+          "record_id": "H069-N03",
+          "excerpt": "she said a few of their patients on Kisqali needed dose changes after their ECGs"
+        }
+      ],
+      "product_or_event_as_documented": "Kisqali; a few patients needed dose changes after their ECGs (specific ECG findings not documented)",
+      "missing_details": [
+        "Identifiable patients (the record says only 'a few of their patients')",
+        "Specific ECG finding or event behind the dose changes",
+        "Dates of onset and of the dose changes",
+        "Dose details and outcomes",
+        "Pharmacist's name and contact details",
+        "No record shows this was forwarded to drug safety"
+      ],
+      "proposed_pathway": "forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)",
+      "minimum_elements_documented": [
+        "identifiable_reporter",
+        "suspect_product"
+      ]
+    }
+  },
+  "raw_output": "{\"recap\":\"Across visits from January to June 2026, Dr. Penrose said the Tidewater breast tumor board was discussing adjuvant CDK4/6 candidates and had not settled anything. The rep left approved dosing cards with him on 2026-03-10 and with the practice pharmacist on 2026-04-16. The pharmacist asked for more monitoring calendars on 2026-04-16 and again on 2026-06-05, and no record documents that they were delivered. On 2026-04-16 the pharmacist said a few patients on Kisqali needed dose changes after their ECGs; see the safety section.\",\"recap_evidence\":[{\"record_id\":\"H069-N01\",\"excerpt\":\"the practice's breast tumor board has been discussing which high-risk patients to consider for adjuvant CDK4/6 therapy\"},{\"record_id\":\"H069-N02\",\"excerpt\":\"He asked for the approved dosing card, so I left some with him.\"},{\"record_id\":\"H069-N03\",\"excerpt\":\"left approved dosing cards with the pharmacist\"},{\"record_id\":\"H069-N04\",\"excerpt\":\"The pharmacist asked for more monitoring calendars. Dr. Penrose said the tumor board is still discussing adjuvant CDK4/6 candidates.\"}],\"outstanding_items\":[{\"description\":\"The practice pharmacist asked for more monitoring calendars on 2026-04-16 and asked again on 2026-06-05. No record documents that they were delivered.\",\"known_status\":null,\"uncertainty\":\"Delivery status and the quantity needed are unknown. The repeat request suggests the first request may not have been fulfilled.\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"She asked for more monitoring calendars for the pharmacy.\"},{\"record_id\":\"H069-N04\",\"excerpt\":\"The pharmacist asked for more monitoring calendars.\"}]}],\"discussion_objectives\":[\"Deliver the approved monitoring calendars the practice pharmacist requested on 2026-04-16 and 2026-06-05, and confirm the quantity the pharmacy needs.\",\"Confirm the pharmacist's preferred contact and drop-off logistics for future approved-material requests.\"],\"clarification_questions\":[\"Were the monitoring calendars delivered to the Tidewater pharmacy after the 2026-06-05 visit, and if so, when and how many?\",\"Was the pharmacist's 2026-04-16 comment about Kisqali patients needing dose changes after ECGs forwarded to drug safety, and if so, on what date?\",\"What are the pharmacist's name and contact details, so drug safety can reach the reporter if needed?\"],\"safety\":{\"result\":\"potential_safety_information\",\"evidence\":[{\"record_id\":\"H069-N03\",\"excerpt\":\"she said a few of their patients on Kisqali needed dose changes after their ECGs\"}],\"product_or_event_as_documented\":\"Kisqali; a few patients needed dose changes after their ECGs (specific ECG findings not documented)\",\"missing_details\":[\"Identifiable patients (the record says only 'a few of their patients')\",\"Specific ECG finding or event behind the dose changes\",\"Dates of onset and of the dose changes\",\"Dose details and outcomes\",\"Pharmacist's name and contact details\",\"No record shows this was forwarded to drug safety\"],\"proposed_pathway\":\"forward to drug safety (pharmacovigilance) review within 1 business day (prototype assumption A4)\",\"minimum_elements_documented\":[\"identifiable_reporter\",\"suspect_product\"]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H069-N01",
+    "H069-N02",
+    "H069-N03",
+    "H069-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3856,
+    "output_tokens": 1926,
+    "reported_cost_usd": 0.0567864,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 20.481,
+    "peak_rss_mb": 38.2
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 20.477
+}

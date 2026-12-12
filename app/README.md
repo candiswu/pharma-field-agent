@@ -46,11 +46,11 @@ Run each in its own terminal, from the repo root:
 | Rep Assistant | `rep1` | `demo-r01` | Rep R01, North territory, own call plan only |
 | Rep Assistant | `rep2` | `demo-r02` | Rep R02, Central territory, own call plan only |
 | Rep Assistant | `rep3` | `demo-r03` | Rep R03, South territory |
-| Field Insights Hub | `brand_demo` | `change-me-brand` | Overview, Brand insights, About |
-| Field Insights Hub | `leader_demo` | `change-me-leader` | Overview, Field leadership, About |
-| Field Insights Hub | `safety_demo` | `change-me-safety` | Overview, Safety queue, About |
-| Field Insights Hub | `ops_demo` | `change-me-ops` | Overview, AI operations, Quality, Data lineage, About |
-| Field Insights Hub | `review_demo` | `change-me-review` | Overview, Field data review, About |
+| Field Insights Hub | `brand_demo` | `change-me-brand` | Same as `leader_demo` (old brand role) |
+| Field Insights Hub | `leader_demo` | `change-me-leader` | Overview, Brand insights (with HCP segments), Field leadership |
+| Field Insights Hub | `safety_demo` | `change-me-safety` | Overview, Safety queue |
+| Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old platform role) |
+| Field Insights Hub | `review_demo` | `change-me-review` | Same as `admin_demo` (old reviewer role) |
 | Field Insights Hub | `admin_demo` | `change-me-admin` | Every Field Insights Hub page (demo only) |
 
 A rep account cannot sign in to the Field Insights Hub, even if someone adds one with role `rep`.
@@ -70,7 +70,7 @@ when they became available ("no future leakage").
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
 | **Today** | The rep | Who to contact first today (click a doctor's name to open their visit prep): a red safety banner (never a to-do), then unanswered office requests or own promises, then items waiting on another team. Each to-do can be marked Done / Handed off / Waiting, saved in the demo CRM as the rep's follow-up record. Only HCPs on the rep's own call plan; never ordered by prescribing value | Open requests left without follow-up; field AE report timeliness |
-| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
+| **Visit prep** | The rep, before a visit | What to do in this visit, in reading order: safety, **up to 3 talking points** (open the evidence behind them), open items (including anything newer than the saved brief), then recap, questions, payer access (one-line summary, plan-level only) and Rx trend collapsed. The doctor picker lists doctors with open items first, with counts | Rep time on pre-call planning; open requests left without follow-up |
 | **Log a call** | The rep, after a visit | **Add a call record** (saved in the demo CRM, read live on the Claude API in ~15–20 s); the rep checks the AI's reading and **confirms and submits** it (they validate the call), then sees a separate safety check and private next steps they rate 👍/👎; safety reaches drug safety at once, before the confirmation, and the rep can record forwarding a safety item. **Saved calls** shows pilot-history notes and their saved results | Time to resolve access issues (days from note to routed action); field AE report completeness |
 | **My territory** | The rep | Where they stand against their **own** NBRx goal (goal vs actual per month, published months only). No other rep's numbers, no comparison | NBRx vs goal (what incentive pay is based on) |
 
@@ -79,14 +79,14 @@ when they became available ("no future leakage").
 | Page | Who | Decision it changes | Metric it moves |
 |---|---|---|---|
 | **Overview** | Every business user (mentor, Dec 4) | Where to act first: call records, safety items and the % forwarded within 24 h, **revenue at risk** and **value protected** (lifetime value, A10), and a short **What to act on** list for the role | The headline numbers each team already tracks |
-| **Brand insights** | Brand team, insights & analytics | Which access problems, education needs and objections to act on. Theme counts only, shown only when a group has ≥ 5 notes from ≥ 3 reps (A14); a labeled demo threshold exists because the pilot has 2 reps | Brand decisions informed by field voice (time from field theme to brand action) |
-| **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk and value protected (ESTIMATES, A10: lifetime value per patient)**. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
-| **Safety queue** | Drug safety intake (simulated) | What to work first: a worklist sorted by the **24-hour** target (A4: one business day, confirmed by the mentor), with a countdown and the missing case elements per report. Lists everything either independent check sends to review, and incomplete runs for manual review | Field AE report completeness and timeliness |
-| **Field data review** | Insights analyst / data steward | Only really uncertain records (A36): the AI run failed, the two safety checks disagree, the speaker is unclear, or the rep flagged a problem; the rest is auto-accepted (safety flags still reach drug safety). Approve, correct or reject before anything reaches Brand insights or Field leadership. Sees territory, never the rep; safety is drug safety's | Accuracy of every Field Insights Hub number (correction rate) |
-| **Cost and scale** (AI operations) | Commercial ops, IT, data science | Whether to scale, to how many reps, at what cost | Cost to serve the field with AI |
-| **Quality** | AI operations, compliance | Whether a prompt or model version may become the default: dev and held-out pass rates per prompt version, rule-based baseline (not scored yet), safety-screen recall/precision, and the eval-gate result; the per-note comparison of the two safety checks | Field AE report completeness (safety recall on held-out, zero misses is the bar); open-item recall vs a rule-based baseline |
-| **Lineage** | Platform owner (AI operations), auditors; not business users (mentor, Dec 4) | Whether to trust a number: dataset → rule → cited source (title, date, limitations), with rules that rest on **PROPOSED** or still-open assumptions flagged | None of its own: it makes every other number auditable |
-| **About** | Everyone internal | Who may see what, and why | — |
+| **Brand insights** | Brand team, insights & analytics | Two tabs. *What the field hears*: which access problems, education needs and objections to act on (theme counts only, shown only when a group has ≥ 5 notes from ≥ 3 reps, A14; a labeled pilot threshold exists). *HCP segments*: which groups of target doctors hold the opportunity (prescription volume × Kisqali use, A38) and what support each group needs. Counts only; no doctor listed or ranked; reps never see segments | Brand decisions informed by field voice; new-patient share by segment |
+| **Field leadership** | District / regional managers | Where to send access support (field reimbursement managers) first: **goal gap per territory** next to open access issues and **revenue at risk and value protected (ESTIMATES, A10: lifetime value per patient)**. Safety timeliness as counts only. Listed by territory, never a rep ranking | NBRx vs goal at affected prescribers; time to resolve access issues |
+| **Safety queue** | Drug safety intake (simulated); drug safety and admin only (firewall) | What to work first: open reports sorted by the **one-business-day** target (A4), with the missing case elements, why the rep may have missed it, and three actions: *Taken in*, *Not a report* (with a reason), *Asked the rep for details* (A41). Earlier pilot decisions are a synthetic seed | Field AE report timeliness (rep forwarded on time; reached drug safety on time) and completeness |
+
+Removed Dec 11 (SPEC v1.26): Field data review (the rep's confirmation is final, A36), Cost and scale, Quality,
+Data lineage and About. Their numbers (cost per note, held-out score, baseline gap, sources) are presentation
+material; the functions stay in `cc_data`. Reset the demo CRM from the command line:
+`PYTHONPATH=src python -c "from pfna import crm; crm.reset()"`.
 
 ## 5. Suggested demo paths
 
@@ -94,11 +94,14 @@ Live end-to-end loop (SPEC v1.15, about 6 minutes): `docs/worklog/2026-12-04_dem
 
 Short tour (4 minutes):
 
-1. Rep Assistant as `rep1` → **Today** (red safety banner for Dr. Kowalski; mark a to-do Done) → **Visit prep**
-   (safety first, 3 objectives, open items) → **Log a call** (pick a note, Get next steps) → **My territory**.
+1. Rep Assistant as `rep1` → first sign-in tour (3 steps; reopens from *App tour*) → **Today** (Dr. Kowalski's
+   report: "Drug safety has it"; mark a to-do Done) → **Visit prep** (up to 3 talking points with the rep's own words) →
+   **Log a call** → **My territory** (map of the rep's own doctors).
 2. Sign out, sign in as `rep2`: a completely different list; rep 1's HCPs are not selectable anywhere.
-3. Field Insights Hub as `admin_demo` → **Overview** → **Safety queue** → **Field leadership** (goal gap and revenue at risk by
-   territory) → **Quality** (held-out caveat, eval gate) → **Lineage** (open a rule, see its dated source).
+3. Field Insights Hub as `safety_demo` → **Safety queue** (click *Taken in*), then as `leader_demo` → **Overview** →
+   **Field leadership** (goal gap, revenue at risk, map of open access issues by city) → **Brand insights** →
+   *HCP segments*.
+   Full script: `docs/worklog/2026-12-11_demo_script.md`.
 
 ## 6. Checks
 

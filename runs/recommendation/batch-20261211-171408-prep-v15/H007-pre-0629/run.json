@@ -1,0 +1,91 @@
+{
+  "run_id": "H007-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H007",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Vasquez at Riverside was unavailable on 2026-01-13. On 2026-02-11 she said she is comfortable with her current adjuvant approach, and approved patient brochures were left with her nurses. On 2026-03-17 she asked about the NATALEE trial design (a high-level overview was given) and requested approved dosing guides for her nurses. On 2026-04-28 she thanked the rep for the dosing guides and said nothing was needed.",
+    "recap_evidence": [
+      {
+        "record_id": "H007-N01",
+        "excerpt": "Dr. Vasquez in clinic all day, not available."
+      },
+      {
+        "record_id": "H007-N02",
+        "excerpt": "Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later."
+      },
+      {
+        "record_id": "H007-N03",
+        "excerpt": "she asked for approved dosing guides her nurses can use when they start patients."
+      },
+      {
+        "record_id": "H007-N04",
+        "excerpt": "She thanked me for the dosing guides. Nothing needed today."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "Dr. Vasquez asked for approved dosing guides for her nurses. On 2026-04-28 she thanked the rep for them, which suggests the request was addressed.",
+        "known_status": "request_addressed",
+        "uncertainty": "No record explicitly documents when or to whom the guides were delivered. Whether the nurses found them sufficient is unknown.",
+        "evidence": [
+          {
+            "record_id": "H007-N03",
+            "excerpt": "Toward the end she asked for approved dosing guides her nurses can use when they start patients."
+          },
+          {
+            "record_id": "H007-N04",
+            "excerpt": "She thanked me for the dosing guides."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm the approved dosing guides reached the nurses and ask whether they need any other approved materials.",
+      "Ask whether Dr. Vasquez has any follow-up questions on NATALEE study design, and offer to route anything in-depth to medical information or an MSL.",
+      "Confirm a convenient time and format for future visits, given her limited availability between patients."
+    ],
+    "clarification_questions": [
+      "Were the dosing guides handed to Dr. Vasquez or to specific nurses, and should the rep follow up with those nurses?",
+      "Did Dr. Vasquez raise any further NATALEE or scientific questions after 2026-03-17 that should be routed to medical information or an MSL?",
+      "There are no records after 2026-04-28. Were there any interactions with Riverside since then that are not documented?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Vasquez at Riverside was unavailable on 2026-01-13. On 2026-02-11 she said she is comfortable with her current adjuvant approach, and approved patient brochures were left with her nurses. On 2026-03-17 she asked about the NATALEE trial design (a high-level overview was given) and requested approved dosing guides for her nurses. On 2026-04-28 she thanked the rep for the dosing guides and said nothing was needed.\",\"recap_evidence\":[{\"record_id\":\"H007-N01\",\"excerpt\":\"Dr. Vasquez in clinic all day, not available.\"},{\"record_id\":\"H007-N02\",\"excerpt\":\"Said she's comfortable with her current approach for most adjuvant patients for now, open to revisiting later.\"},{\"record_id\":\"H007-N03\",\"excerpt\":\"she asked for approved dosing guides her nurses can use when they start patients.\"},{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the dosing guides. Nothing needed today.\"}],\"outstanding_items\":[{\"description\":\"Dr. Vasquez asked for approved dosing guides for her nurses. On 2026-04-28 she thanked the rep for them, which suggests the request was addressed.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"No record explicitly documents when or to whom the guides were delivered. Whether the nurses found them sufficient is unknown.\",\"evidence\":[{\"record_id\":\"H007-N03\",\"excerpt\":\"Toward the end she asked for approved dosing guides her nurses can use when they start patients.\"},{\"record_id\":\"H007-N04\",\"excerpt\":\"She thanked me for the dosing guides.\"}]}],\"discussion_objectives\":[\"Confirm the approved dosing guides reached the nurses and ask whether they need any other approved materials.\",\"Ask whether Dr. Vasquez has any follow-up questions on NATALEE study design, and offer to route anything in-depth to medical information or an MSL.\",\"Confirm a convenient time and format for future visits, given her limited availability between patients.\"],\"clarification_questions\":[\"Were the dosing guides handed to Dr. Vasquez or to specific nurses, and should the rep follow up with those nurses?\",\"Did Dr. Vasquez raise any further NATALEE or scientific questions after 2026-03-17 that should be routed to medical information or an MSL?\",\"There are no records after 2026-04-28. Were there any interactions with Riverside since then that are not documented?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H007-N01",
+    "H007-N02",
+    "H007-N03",
+    "H007-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3829,
+    "output_tokens": 1125,
+    "reported_cost_usd": 0.0405504,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 12.657,
+    "peak_rss_mb": 36.6
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 12.653
+}
