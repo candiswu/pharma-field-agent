@@ -422,7 +422,7 @@ def test_insights_territory_map_uses_ctx_v1_as_of():
     data = ROOT / "data/pilot/approved_v2"
     ctx = mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2026, 6, 30, 23, 59))
     assert ctx == cc_data.territory_of(datetime(2026, 6, 30, 23, 59))
-    assert ctx["H003"] == "Manhattan–Bronx–Queens"  # Kira's older file put H003 in North
+    assert ctx["H003"] == "Manhattan"  # Kira's older file put H003 in North
     assert mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2025, 12, 1)) == {}
 
 

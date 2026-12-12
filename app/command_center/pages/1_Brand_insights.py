@@ -48,8 +48,8 @@ from pfna.insights import (
 
 page_setup(
     "Brand insights",
-    "For the brand team: how Kisqali is doing in the market, what doctors and their offices tell the field "
-    "(Jan–Jun 2026), and which doctors to act on.",
+    "For the brand team: how Kisqali is performing (NBRx, TRx), what HCPs and their offices tell the field, and "
+    "which HCP segments to focus on.",
     section="Commercial",
 )
 require("brand_insights")
@@ -289,9 +289,9 @@ with ui.card("bi-tiles"):
         if not a or a["suppressed"]:
             col.metric(
                 label,
-                "Hidden",
-                help="Under the privacy minimum (5 notes from 3 reps about 3 doctors), so not shown. "
-                "It does not mean there are few.",
+                "Suppressed",
+                help="Below the reporting minimum (5 notes from 3 reps about 3 HCPs), so not shown; standard "
+                "small-cell suppression. It does not mean the count is low.",
             )
             continue
         q1, q2 = by_q.get((tt.value, "Q1")), by_q.get((tt.value, "Q2"))
@@ -318,14 +318,14 @@ with ui.card("bi-tiles"):
                 f"({r1:.0%}); Q2: {q2['notes']} of {per_q['Q2']} ({r2:.0%}). Directional: pilot counts are small.")  # fmt: skip
         else:
             col.metric(label, f"{a['notes']} notes",
-                       help=f"Distinct notes, Jan–Jun ({hint}). Quarter change hidden: too few notes in a quarter.")  # fmt: skip
+                       help=f"Distinct notes, Jan–Jun ({hint}). No quarter change: one quarter is below the reporting minimum.")  # fmt: skip
     legend_line()
 
 # ---- 3. The most common topics, ranked ----
 n_hidden = sum(1 for t in aggregate(rows, ["theme_type", "topic"], th) if t["suppressed"])
 st.subheader(
     "Most common topics",
-    help=f"Number of notes per topic, Jan–Jun. {n_hidden} smaller topics are hidden: a topic shows only "
+    help=f"Number of notes per topic, Jan–Jun. {n_hidden} smaller topics are suppressed: a topic shows only "
     "when enough reps and doctors are behind it, so one rep's notes never become a trend and no rep or "
     "doctor can be singled out. More reps in the field means more topics.",
 )
@@ -350,13 +350,13 @@ else:
     st.info("Every topic is too small to show under the privacy rule.")
 st.markdown(
     ui.chip(
-        f"{len(topics)} of {len(topics) + n_hidden} topics shown (privacy minimum: {th.min_notes} notes, "
-        f"{th.min_reps} reps, {th.min_hcps} doctors)"
-        + ("" if th.is_a14 else ": demo rule, not for decisions"),
-        "green" if th.is_a14 else "amber",
+        f"Topics with at least {th.min_notes} notes from {th.min_reps} reps about {th.min_hcps} HCPs; smaller "
+        "groups are left out so no rep or HCP can be identified"
+        + ("" if th.is_a14 else " (demo rule, not for decisions)"),
+        "gray" if th.is_a14 else "amber",
     )
     + " "
-    + ui.chip("Safety mentions are not shown here: each goes to drug safety", "gray"),
+    + ui.chip("Safety mentions go to drug safety, not this page", "gray"),
     unsafe_allow_html=True,
 )
 
@@ -451,7 +451,7 @@ else:
     sdf = pd.DataFrame(s["segments"])
     sdf["label"] = [
         f"{r.doctors} doctor{'' if r.doctors == 1 else 's'} · "
-        + ("numbers hidden (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
+        + ("shares suppressed (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
            else f"{r.volume_share:.0%} of CDK4/6 TRx · Kisqali NBRx share {r.kisqali_new_share:.0%}")
         for r in sdf.itertuples()
     ]  # fmt: skip
@@ -476,7 +476,7 @@ else:
                 "Share of CDK4/6 TRx": r["volume_share"],
                 "Kisqali NBRx share": r["kisqali_new_share"],
                 f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
-                "What reps hear": _heard(r["segment"]) or "too few notes to show",
+                "What reps hear": _heard(r["segment"]) or "below reporting minimum",
                 "Typical support": sg.TYPICAL_SUPPORT[r["segment"]],
             } for r in s["segments"]]),
             hide_index=True, width="stretch",
@@ -560,27 +560,25 @@ with st.expander("Tables: every theme and month", icon=":material/table:"):
             t["topic"] = t["topic"].str.replace("_", " ").str.capitalize()
         if "month" in t:  # "2026-03" -> "Mar 2026"
             t["month"] = t["month"].map(lambda ym: datetime.strptime(ym, "%Y-%m").strftime("%b %Y"))
-        for c in ("notes", "reps", "hcps"):
-            t[c] = [
-                ("too few yet" if s else f"{int(v)}")
-                for v, s in zip(t[c], t.suppressed, strict=True)
-            ]
+        t = t[~t.suppressed]  # small groups are left out (reporting minimum), not shown as blanks
         st.markdown(f"**{title}**")
         st.dataframe(
             t.drop(columns=["suppressed", "secondary"]).rename(
                 columns={"theme_type": "Theme", "topic": "Topic", "month": "Month", "notes": "Notes",
-                         "reps": "Reps", "hcps": "Doctors"}),
+                         "reps": "Reps", "hcps": "HCPs"}),
             hide_index=True, width="stretch",
+            column_config={c: st.column_config.NumberColumn(format="%d") for c in ("Notes", "Reps", "HCPs")},
         )  # fmt: skip
 
-with st.expander("Privacy minimum: why some numbers say Hidden", icon=":material/lock:"):
+with st.expander("Reporting minimum: why some groups are suppressed", icon=":material/lock:"):
     st.markdown(
         f"A topic or theme is shown only when at least **{A14_MIN_NOTES} notes** from **{A14_MIN_REPS} reps** about "
         f"**{A14_MIN_HCPS} doctors** are behind it, so one rep's notes never become a trend and no rep or doctor "
         "can be picked out. That is the **real-world rule**. The pilot has "
         f"{len({r['rep_id'] for r in rows})} reps and a few hundred notes, so thin topics and quiet months stay "
         f"hidden; the **demo rule** lowers the bar to {DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS} to "
-        "show what a full district would look like. Demo numbers are for illustration, not decisions.\n\n"
+        "show what a full district would look like. Demo numbers are for illustration, not decisions. This is "
+        "standard small-cell suppression, as in syndicated data and HR reporting.\n\n"
         f"Segments follow their own rule in both views: a segment with fewer than {sg.MIN_SEGMENT_DOCTORS} doctors "
         "shows its size but hides its shares and dollars, because those would be one or two doctors' own "
         "prescribing. More doctors in the data make these appear."
