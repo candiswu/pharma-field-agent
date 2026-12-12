@@ -17,15 +17,23 @@ Rules it keeps:
 
 The CSV exports (``rep_view/`` and ``validated/``) have the same columns as the approved data, so the
 existing loaders work unchanged.
+
+The database is gitignored, so a ``git pull`` never updates it. ``ensure()`` (called by both apps)
+compares a fingerprint of the golden data with the one stored at the last reset and rebuilds
+silently when they differ: after a pull that changes the data, every copy runs the current data.
 """
 
 from __future__ import annotations
 
 import csv
+import fcntl  # file lock for the rebuild; the apps already need it (pfna.budget), Mac/Linux only
+import functools
+import hashlib
 import json
 import os
 import shutil
 import sqlite3
+import sys
 import time
 from contextlib import contextmanager
 from datetime import datetime
@@ -197,6 +205,38 @@ def exists(crm_dir: Path | None = None) -> bool:
     return db_path(crm_dir).exists()
 
 
+def _source_files(source_dir: Path) -> list[Path]:
+    """Everything reset() copies in: the three golden CSVs and drug safety's intake seed."""
+    golden = ("hcps.csv", "notes.csv", "followup_events.csv")
+    return [source_dir / n for n in golden] + [TRIAGE_SEED]
+
+
+@functools.lru_cache(maxsize=8)
+def _hash_files(stamp: tuple) -> str:
+    """Content hash; ``stamp`` (path, size, modified time per file) is only the cache key."""
+    h = hashlib.sha256()
+    for path, size, _ in stamp:
+        p = Path(path)
+        h.update(p.name.encode() + b"\0")
+        h.update(p.read_bytes() if size is not None else b"<missing>")
+        h.update(b"\0")
+    return h.hexdigest()
+
+
+def source_fingerprint(source_dir: Path | None = None) -> str:
+    """Fingerprint of the golden data a reset would load. Content only, never file dates, so a fresh
+    checkout of the same data matches. Files are re-read only when a size or modified time changes:
+    the Rep Assistant calls ensure() on every click."""
+    stamp = []
+    for p in _source_files(Path(source_dir or SOURCE_DIR)):
+        try:
+            st = p.stat()
+            stamp.append((str(p), st.st_size, st.st_mtime_ns))
+        except FileNotFoundError:
+            stamp.append((str(p), None, None))
+    return _hash_files(tuple(stamp))
+
+
 def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
     """Rebuild the demo database from the golden data (read only). Erases every live note."""
     d = Path(crm_dir or CRM_DIR)
@@ -227,7 +267,12 @@ def reset(source_dir: Path = SOURCE_DIR, crm_dir: Path | None = None) -> None:
             src = str(source_dir)
         con.executemany(
             "INSERT INTO meta VALUES (?,?)",
-            [("source_dir", src), ("reset_at", _now()), ("version", str(time.time_ns()))],
+            [
+                ("source_dir", src),
+                ("source_fingerprint", source_fingerprint(source_dir)),
+                ("reset_at", _now()),
+                ("version", str(time.time_ns())),
+            ],
         )
         _load_triage_seed(con)
     export(d)
@@ -244,9 +289,49 @@ def _max_live_number(con, table: str, col: str, prefix: str) -> int:
     return best
 
 
-def ensure(crm_dir: Path | None = None) -> None:
-    if not exists(crm_dir):
-        reset(crm_dir=crm_dir)
+def _built_from(source_dir: Path, crm_dir: Path | None) -> bool:
+    return meta(crm_dir).get("source_fingerprint") == source_fingerprint(source_dir)
+
+
+@contextmanager
+def _rebuild_lock(crm_dir: Path | None):
+    """One rebuild at a time when both apps start together. The lock file sits beside the CRM
+    folder, because reset() deletes the folder."""
+    d = Path(crm_dir or CRM_DIR)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    with (d.parent / f".{d.name}.lock").open("w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def ensure(crm_dir: Path | None = None, source_dir: Path | None = None) -> None:
+    """Make sure the demo CRM exists and holds the golden data on this branch.
+
+    Builds it when missing. Rebuilds it when the golden data changed since the last reset (a pull
+    brought new data) or when it predates this check (no fingerprint stored). A rebuild is a reset:
+    live notes, marks, forwards and drug safety's clicks are erased, the same as the documented
+    reset before a rehearsal. Nothing is shown in the apps; one line goes to the server's terminal.
+    """
+    src = Path(source_dir or SOURCE_DIR)
+    if exists(crm_dir) and _built_from(src, crm_dir):
+        return
+    with _rebuild_lock(crm_dir):
+        if not exists(crm_dir):
+            reset(source_dir=src, crm_dir=crm_dir)
+            return
+        if _built_from(src, crm_dir):
+            return  # the other app rebuilt it while this one waited for the lock
+        old = meta(crm_dir)
+        reset(source_dir=src, crm_dir=crm_dir)
+        print(
+            f"[pfna.crm] Demo CRM rebuilt from {meta(crm_dir)['source_dir']}: the copy from "
+            f"{old.get('reset_at', 'an earlier start')} ({old.get('source_dir', 'unknown data')}) "
+            "did not match the data on this branch. Live demo notes, marks and forwards were cleared.",
+            file=sys.stderr,
+        )
 
 
 def meta(crm_dir: Path | None = None) -> dict[str, str]:

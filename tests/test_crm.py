@@ -356,3 +356,88 @@ def test_reset_loads_the_synthetic_intake_seed(db):
     log = crm.triage_log()
     seeded = [r for r in log.values() if r["origin"] == "seed"]
     assert seeded and all(r["decision"] == "taken_in" for r in seeded)
+
+
+# ---------------------------------------------------------------- pull brings new data (Candis, Dec 12)
+# demo_crm/ is gitignored, so a pull never updated it: on Dec 12 a copy built from approved_v4
+# crashed three Field Insights Hub pages after main moved to approved_v5. ensure() now rebuilds a
+# copy whose golden data no longer matches, silently (nothing shown to reps or leadership).
+
+
+@pytest.fixture
+def golden(tmp_path):
+    """A private copy of the golden CSVs, so a test can change the data without touching the repo."""
+    src = tmp_path / "golden"
+    src.mkdir()
+    for name in ("hcps.csv", "notes.csv", "followup_events.csv"):
+        (src / name).write_bytes((crm.SOURCE_DIR / name).read_bytes())
+    return src
+
+
+def _edit_one_doctor_name(src):
+    import csv
+
+    path = src / "hcps.csv"
+    with path.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    rows[0]["hcp_name"] += " Jr."
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def test_ensure_keeps_a_copy_built_from_the_current_data(tmp_path, golden, capsys):
+    d = tmp_path / "crm"
+    crm.reset(source_dir=golden, crm_dir=d)
+    crm.mark_onboarded("R01", d)  # stands in for anything done live in the apps
+    before = crm.version(d)
+    crm.ensure(d, source_dir=golden)
+    assert crm.onboarded("R01", d) and crm.version(d) == before
+    assert capsys.readouterr().err == ""
+
+
+def test_ensure_rebuilds_silently_when_a_pull_changes_the_data(tmp_path, golden, capsys):
+    d = tmp_path / "crm"
+    crm.reset(source_dir=golden, crm_dir=d)
+    crm.mark_onboarded("R01", d)
+    _edit_one_doctor_name(golden)
+    crm.ensure(d, source_dir=golden)
+    assert not crm.onboarded("R01", d)  # rebuilt: same as a reset
+    assert crm.meta(d)["source_fingerprint"] == crm.source_fingerprint(golden)
+    names = (crm.rep_dir(d) / "hcps.csv").read_text(encoding="utf-8")
+    assert " Jr." in names  # the apps read the new data
+    out = capsys.readouterr()
+    assert out.out == "" and "Demo CRM rebuilt" in out.err  # server terminal only
+
+
+def test_ensure_rebuilds_a_copy_made_before_the_check_once(tmp_path, golden):
+    """Copies built before Dec 12 carry no fingerprint: rebuilt once, then left alone."""
+    d = tmp_path / "crm"
+    crm.reset(source_dir=golden, crm_dir=d)
+    with crm.connect(d) as con:
+        con.execute("DELETE FROM meta WHERE key = 'source_fingerprint'")
+    crm.mark_onboarded("R01", d)
+    crm.ensure(d, source_dir=golden)
+    assert not crm.onboarded("R01", d)
+    crm.mark_onboarded("R01", d)
+    crm.ensure(d, source_dir=golden)
+    assert crm.onboarded("R01", d)
+
+
+def test_fingerprint_follows_content_not_file_dates(golden):
+    """A fresh checkout rewrites every file date; only a real data change may trigger a rebuild."""
+    import os
+
+    before = crm.source_fingerprint(golden)
+    for p in golden.iterdir():
+        os.utime(p, ns=(1, 1))
+    assert crm.source_fingerprint(golden) == before
+    _edit_one_doctor_name(golden)
+    assert crm.source_fingerprint(golden) != before
+
+
+def test_ensure_builds_a_missing_copy(tmp_path, golden):
+    d = tmp_path / "crm"
+    crm.ensure(d, source_dir=golden)
+    assert crm.exists(d) and crm.meta(d)["source_fingerprint"] == crm.source_fingerprint(golden)

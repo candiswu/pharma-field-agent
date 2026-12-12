@@ -52,6 +52,10 @@ PYTHONPATH=src .venv/bin/python -c "from pfna import crm; crm.reset()"
 
 Stop an app: press `Ctrl-C` in its terminal. After a reset, reload both browser tabs.
 
+After a pull that changes the data, the apps rebuild the demo CRM by themselves when they start
+(Dec 12): nothing shows on screen, the terminal prints one "Demo CRM rebuilt" line, and live notes
+are cleared as in a reset. The reset above is still how you clear live notes before a rehearsal.
+
 Only if the doctor list changes, rebuild the fictional map points:
 
 ```bash
