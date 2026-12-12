@@ -34,7 +34,8 @@ The team is learning agent development — explain unfamiliar concepts briefly a
   (`app/command_center`, back office: Brand insights with HCP segments, Field leadership, drug safety's Safety queue).
   Cost, quality and lineage are backend/presentation material, not Hub pages (Dec 11). Never put the two apps in one
   (professor, Nov 2026). Dollar view required (A10).
-- Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (real, Claude subscription via `claude -p`) · `--backend api` (needs API credits) · `--dry-run --history H003`
+- **The team's Claude subscriptions ended Dec 13, 2026**: `--backend claude-code` no longer works; use `--backend api` (budget-controlled) or the free backends. Operating guide: `docs/RUNBOOK.md`.
+- Synthetic data: `python scripts/generate_notes.py --backend mock` (free) · `--backend claude-code` (ended Dec 13) · `--backend api` (needs API credits) · `--dry-run --history H003`
 - Data check (run after any data change): `python scripts/validate_data.py` (0 errors required; warnings explained in the output)
 - Numbers for slides/Q&A: `python scripts/numbers_sheet.py` → `docs/NUMBERS.md` (same code as the apps; re-run after any data or run change)
 - Brand data (built on top of notes; runs automatically after `generate_notes.py`): `python scripts/generate_brand.py --set brand_v3 --stage build` (current set; `--backend claude-code` re-extracts anchors) · rules in `config/brand_rules.yaml`, research in `research/brand_data/`

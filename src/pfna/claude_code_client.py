@@ -55,6 +55,16 @@ def answer_model(
     return main, sorted(n for n in names if n != main)
 
 
+# The team's Claude subscriptions ended on Dec 13, 2026 (Candis, Dec 12). Every error from this
+# backend ends with what to do instead, so nobody has to debug a `claude -p` message.
+SUBSCRIPTION_ENDED = (
+    " | The Claude subscription backend (--backend claude-code) ended for this project on Dec 13, "
+    "2026. The apps do not need it: every saved AI result is already in runs/. For new model output "
+    "use --backend api where the script offers it (ANTHROPIC_API_KEY in .env, budget-controlled), or "
+    "--backend mock / rules for free output. See docs/RUNBOOK.md."
+)
+
+
 class ClaudeCodeClient:
     def __init__(
         self, model: str | None = None, claude_bin: str | None = None, timeout_s: int = 300
@@ -64,7 +74,7 @@ class ClaudeCodeClient:
         if not self.claude_bin:
             raise ClaudeCodeError(
                 "Claude Code CLI not found. Install it (or set PFNA_CLAUDE_BIN) and run `claude` "
-                "once to log in with your subscription."
+                "once to log in with your subscription." + SUBSCRIPTION_ENDED
             )
         self.timeout_s = timeout_s
         self.settings = {
@@ -108,12 +118,12 @@ class ClaudeCodeClient:
         except json.JSONDecodeError as e:
             raise ClaudeCodeError(
                 f"claude -p exit {proc.returncode}; non-JSON output: "
-                f"{(proc.stdout or proc.stderr)[:500]}"
+                f"{(proc.stdout or proc.stderr)[:500]}" + SUBSCRIPTION_ENDED
             ) from e
         if envelope.get("is_error") or proc.returncode != 0:
             raise ClaudeCodeError(
                 f"claude -p reported an error ({envelope.get('subtype')}): "
-                f"{str(envelope.get('result'))[:500]}"
+                f"{str(envelope.get('result'))[:500]}" + SUBSCRIPTION_ENDED
             )
 
         usage_raw = envelope.get("usage") or {}
