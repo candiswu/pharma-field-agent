@@ -25,7 +25,7 @@ had $49.48 left after it.
 
 ## 2. Start and stop the apps
 
-One-time setup is already done on Candis's laptop (`docs/worklog/2026-12-11_demo_script.md`, "Commands").
+One-time setup is already done on Candis's laptop (`docs/presentation/DEMO_SCRIPT.md`, "Commands").
 
 Terminal 1, Rep Assistant (http://localhost:8511):
 
@@ -63,7 +63,7 @@ Logins (local demo only): `app/README.md`. The demo uses `rep1`, `safety_demo` a
 4. **Record the rehearsal with your voice:** press `Cmd-Shift-5` → *Record Entire Screen* (or *Record Selected
    Portion* around Chrome) → *Options* → Microphone: *MacBook Microphone* → *Record*. Stop with the stop button in
    the menu bar. The video is saved on the Desktop (`.mov`).
-5. Follow `docs/worklog/2026-12-11_demo_script.md` end to end. One live call costs about $0.07.
+5. Follow `docs/presentation/DEMO_SCRIPT.md` end to end. One live call costs about $0.07.
 6. Keep the video in two places (laptop Desktop and Google Drive or a USB stick). Watch it once: sound, readable
    text, the live call's result visible.
 7. Reset again so class starts clean.
@@ -155,7 +155,7 @@ would spend the API budget.
 
 | What | Where |
 |---|---|
-| Stage script, click by click | `docs/worklog/2026-12-11_demo_script.md` |
+| Stage script, click by click | `docs/presentation/DEMO_SCRIPT.md` |
 | Every number quoted anywhere | `docs/NUMBERS.md` |
 | Logins and app pages | `app/README.md` |
 | Budget rules | `docs/BUDGET.md`, `config/budget.yaml` |
