@@ -114,7 +114,7 @@ can say which is which:
 1. **The people, notes and prescriptions are fictional, on purpose.** Real call notes and
    prescriber data are confidential and can hold patient information, so a student project can't
    use them. 74 doctors, 9 reps and 292 call notes were written by an AI generator from scenario
-   plans, checked by a script (6,056 checks, 0 errors) and approved by Kira. Prescription numbers
+   plans, checked by a script (7,811 checks, 0 errors) and approved by Kira. Prescription numbers
    were generated too.
 2. **The rules that shaped them are real.** Every generation rule cites a public source:
    prescriptions arrive about two weeks late like real syndicated data, Kisqali's share of new
@@ -305,7 +305,7 @@ Where do the dollars come from? A patient who starts Kisqali after surgery is wo
 at list price over the course. About 18% of new oral cancer prescriptions are never picked up. So
 each open access issue puts about $70,000 at risk.
 
-And North now has nine open access issues. This morning it had eight. That's our call, on a VP's
+And North now has eleven open access issues. This morning it had ten. That's our call, on a VP's
 screen the same day, weeks before it would show up in prescription data."
 
 **Click:** the four tiles → **How these numbers are calculated** (open it for the dollar) → **What to
