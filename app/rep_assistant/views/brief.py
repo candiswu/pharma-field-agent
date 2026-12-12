@@ -20,6 +20,7 @@ import pfna_ui as ui
 import streamlit as st
 
 from pfna import followups as fu
+from pfna.context import context_for_hcp
 from pfna.safety_screen import rule_screen
 from pfna.schemas import PreCallBrief
 
@@ -52,6 +53,20 @@ with ui.card("hcp"):
     elif checked is None:
         st.caption(
             "Prepared from your notes and follow-up log (no AI visit prep for this doctor yet)"
+        )
+    # The company's own call plan (mentor review, Dec 11: reps expect their target and frequency from
+    # sales operations). A CRM attribute, as published by the decision date: never an AI ranking and
+    # never used to order the rep's list (R7).
+    hc = context_for_hcp(common.context(), hcp_id=hcp_id, site_id=hcp["site_id"], decision_at=now)
+    if hc.plan is not None:
+        month = now.strftime("%Y-%m")
+        done = sum(
+            1 for c in hc.calls if c.hcp_id == hcp_id and c.occurred_at.strftime("%Y-%m") == month
+        )
+        n = hc.plan.planned_calls_per_month
+        st.caption(
+            f"Call plan from sales operations ({hc.plan.cycle}): {n} call{'s' if n != 1 else ''} a "
+            f"month; {done} logged so far in {now:%B}. The company's plan, not an AI ranking."
         )
 
 notes = sorted(

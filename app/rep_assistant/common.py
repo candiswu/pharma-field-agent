@@ -14,7 +14,7 @@ from datetime import date, datetime, time
 import pfna_ui as ui
 import streamlit as st
 
-from pfna import crm
+from pfna import compliance, crm
 from pfna import followups as fu
 from pfna.brand import load_brand
 from pfna.context import load_context
@@ -533,6 +533,20 @@ def show_safety_or_handled(safety, ds, *, where: str) -> None:
     )
     with st.expander("What the safety check found", key=f"safety-done-{where}"):
         show_safety(safety, ds, where=where)
+
+
+def show_compliance(text: str) -> None:
+    """Coaching prompts on the rep's own wording (pfna.compliance, Proposed A45). Separate from the
+    safety result, never blocks saving, nothing is sent: a keyword aid, not a compliance review."""
+    found = compliance.check(text)
+    if not found:
+        st.caption("Compliance check (keyword aid, not a review): nothing to flag in your wording.")
+        return
+    lines = "  \n".join(f"**{p.label}** (“{esc(p.matched)}”): {esc(p.suggestion)}" for p in found)
+    st.warning(
+        f"**Compliance check** (keyword aid, not a review). Next time, word it like this:  \n{lines}",
+        icon=":material/policy:",
+    )
 
 
 def safety_unavailable(where: str) -> None:
