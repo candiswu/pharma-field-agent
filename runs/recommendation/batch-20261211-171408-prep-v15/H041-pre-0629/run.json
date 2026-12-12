@@ -1,0 +1,96 @@
+{
+  "run_id": "H041-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H041",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Over four visits since January 2026, the rep met with Dr. Lam at Harborview; on 2026-01-22 his NP asked a node-negative-by-tumor-size question and the nurse asked for patient brochures. The brochures were left that day, and the medical information request was submitted the same day. On 2026-04-07 Dr. Lam said his NP had received the written medical information response and shared it with the group. The most recent visit (2026-06-02) was a quick hello where the rep left the approved dosing card for his nurses.",
+    "recap_evidence": [
+      {
+        "record_id": "H041-N01",
+        "excerpt": "His NP asked whether there are published results for node-negative patients broken out by tumor size."
+      },
+      {
+        "record_id": "H041-N01",
+        "excerpt": "Left a supply of the brochures with her at the nurses' station."
+      },
+      {
+        "record_id": "H041-E01",
+        "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+      },
+      {
+        "record_id": "H041-N03",
+        "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+      },
+      {
+        "record_id": "H041-N04",
+        "excerpt": "Quick hello with Dr. Lam. Left the approved dosing card for his nurses."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The NP's medical information question on published node-negative results by tumor size was submitted, and the written response was reported as received and shared with the group. No follow-up questions are documented.",
+        "known_status": "request_addressed",
+        "uncertainty": "Receipt is reported secondhand by Dr. Lam. Whether the NP has any follow-up questions is unknown.",
+        "evidence": [
+          {
+            "record_id": "H041-E01",
+            "excerpt": "Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size."
+          },
+          {
+            "record_id": "H041-N03",
+            "excerpt": "He mentioned his NP received the written response from medical information and shared it with the group."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Ask the NP whether the medical information response on node-negative results by tumor size fully answered her question, and route any follow-up to medical information.",
+      "Check whether the nurses need more approved patient brochures or have questions about the dosing card left on 2026-06-02.",
+      "Confirm visit logistics, including who from Dr. Lam's team (NP, nurses) will be available."
+    ],
+    "clarification_questions": [
+      "Has the NP raised any follow-up question since receiving the medical information response, which would need a new medical information request?",
+      "Did the nurses ask for anything further, such as more brochures, when the dosing card was left on 2026-06-02?",
+      "Who is expected at this visit (Dr. Lam, NP, nurses), so the rep can plan which open questions to cover?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Over four visits since January 2026, the rep met with Dr. Lam at Harborview; on 2026-01-22 his NP asked a node-negative-by-tumor-size question and the nurse asked for patient brochures. The brochures were left that day, and the medical information request was submitted the same day. On 2026-04-07 Dr. Lam said his NP had received the written medical information response and shared it with the group. The most recent visit (2026-06-02) was a quick hello where the rep left the approved dosing card for his nurses.\",\"recap_evidence\":[{\"record_id\":\"H041-N01\",\"excerpt\":\"His NP asked whether there are published results for node-negative patients broken out by tumor size.\"},{\"record_id\":\"H041-N01\",\"excerpt\":\"Left a supply of the brochures with her at the nurses' station.\"},{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"},{\"record_id\":\"H041-N04\",\"excerpt\":\"Quick hello with Dr. Lam. Left the approved dosing card for his nurses.\"}],\"outstanding_items\":[{\"description\":\"The NP's medical information question on published node-negative results by tumor size was submitted, and the written response was reported as received and shared with the group. No follow-up questions are documented.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Receipt is reported secondhand by Dr. Lam. Whether the NP has any follow-up questions is unknown.\",\"evidence\":[{\"record_id\":\"H041-E01\",\"excerpt\":\"Submitted a medical information request for the question Dr. Lam's nurse practitioner asked about published node-negative results by tumor size.\"},{\"record_id\":\"H041-N03\",\"excerpt\":\"He mentioned his NP received the written response from medical information and shared it with the group.\"}]}],\"discussion_objectives\":[\"Ask the NP whether the medical information response on node-negative results by tumor size fully answered her question, and route any follow-up to medical information.\",\"Check whether the nurses need more approved patient brochures or have questions about the dosing card left on 2026-06-02.\",\"Confirm visit logistics, including who from Dr. Lam's team (NP, nurses) will be available.\"],\"clarification_questions\":[\"Has the NP raised any follow-up question since receiving the medical information response, which would need a new medical information request?\",\"Did the nurses ask for anything further, such as more brochures, when the dosing card was left on 2026-06-02?\",\"Who is expected at this visit (Dr. Lam, NP, nurses), so the rep can plan which open questions to cover?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H041-N01",
+    "H041-N02",
+    "H041-N03",
+    "H041-N04",
+    "H041-E01"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3938,
+    "output_tokens": 1329,
+    "reported_cost_usd": 0.045502400000000005,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.336,
+    "peak_rss_mb": 37.4
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.332
+}

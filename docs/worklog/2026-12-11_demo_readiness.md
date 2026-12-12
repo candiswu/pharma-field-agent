@@ -42,7 +42,7 @@ independent reviewer agent (no context on the work) checked every presentation c
    H013/H014 from the removed smoke-1 run), stale text cells updated, re-executed: 0 errors.
 
 ## Second round (Kira: "i want everything done")
-9. **Cautious rule for office status notes (Kira chose it over an AI rerun; A19 revised, SPEC v1.26, Candis to
+9. **Cautious rule for office status notes (Kira chose it over an AI rerun; A19 revised, SPEC v1.31 (renumbered at merge, was v1.26), Candis to
    confirm).** An office "resolved" note never resolves open issues with different topics at the same HCP/site; they
    show "Office update, topic unclear" and stay open. Exactly 4 issues moved (H039-N01/N02 via H039-N03, H050-N02/N03
    via H050-N04). Headline: **30 open, 8 resolved, revenue at risk $2,095,200, value protected $558,720** ($540,000 /

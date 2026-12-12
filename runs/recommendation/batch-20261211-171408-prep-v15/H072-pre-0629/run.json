@@ -1,0 +1,106 @@
+{
+  "run_id": "H072-pre-0629",
+  "mode": "pre_call",
+  "hcp_id": "H072",
+  "decision_at": "2026-06-29T08:00:00",
+  "status": "complete",
+  "result": {
+    "recap": "Dr. Torvik at Driftwood Oncology raised concern on 2026-01-21 that early liver function monitoring would strain her already stretched staff, and the rep reviewed the dosing card, the monitoring calendar and the PI hepatobiliary toxicity warning. On 2026-03-17 her nurse asked for a desk reference on the label's dose-reduction steps, and the rep mailed the approved dosing guide. Calendars were left on 2026-04-21. At a 2026-06-02 virtual check-in she said the monitoring calendars helped her staff plan visits and that she remains cautious.",
+    "recap_evidence": [
+      {
+        "record_id": "H072-N01",
+        "excerpt": "She said the liver function monitoring early in treatment worries her because her staff is already stretched thin."
+      },
+      {
+        "record_id": "H072-N02",
+        "excerpt": "Mailed her the approved dosing guide."
+      },
+      {
+        "record_id": "H072-N03",
+        "excerpt": "Saw Dr. Torvik briefly. Left calendars."
+      },
+      {
+        "record_id": "H072-N04",
+        "excerpt": "She said the monitoring calendars helped her staff plan the visits. Still cautious on her end."
+      }
+    ],
+    "outstanding_items": [
+      {
+        "description": "The nurse asked for a desk reference showing the label's dose-reduction steps. The rep documented mailing the approved dosing guide, but no record confirms she received it or that it met her need.",
+        "known_status": "request_addressed",
+        "uncertainty": "Receipt and usefulness of the mailed dosing guide are not documented.",
+        "evidence": [
+          {
+            "record_id": "H072-N02",
+            "excerpt": "Dr. Torvik's nurse called asking for something to keep at her desk showing how the label's dose-reduction steps are laid out."
+          },
+          {
+            "record_id": "H072-N02",
+            "excerpt": "Mailed her the approved dosing guide."
+          }
+        ]
+      },
+      {
+        "description": "Dr. Torvik raised a staff-workload concern about early liver function monitoring. She later reported that the calendars helped, but no record shows whether the workload concern is fully resolved.",
+        "known_status": "request_addressed",
+        "uncertainty": "No record says whether staff need any further practical support beyond the calendars.",
+        "evidence": [
+          {
+            "record_id": "H072-N01",
+            "excerpt": "her staff is already stretched thin"
+          },
+          {
+            "record_id": "H072-N04",
+            "excerpt": "She said the monitoring calendars helped her staff plan the visits."
+          }
+        ]
+      }
+    ],
+    "discussion_objectives": [
+      "Confirm with Dr. Torvik's nurse that the approved dosing guide mailed on 2026-03-17 arrived and meets her desk-reference need.",
+      "Ask whether office staff need more monitoring calendars or practical oral-therapy education, which could be routed to a clinical educator (prototype pathway A12).",
+      "Confirm the visit format and which staff members should attend, given the documented staff workload."
+    ],
+    "clarification_questions": [
+      "Has the nurse confirmed receipt of the dosing guide mailed on 2026-03-17, or does she need a replacement?",
+      "Does Dr. Torvik's staff want clinical educator support for scheduling and monitoring visits, or are the calendars enough?",
+      "Will the upcoming visit be in person or virtual, and should the nurse be included?"
+    ],
+    "safety": {
+      "result": "none_detected",
+      "evidence": [],
+      "product_or_event_as_documented": null,
+      "missing_details": [],
+      "proposed_pathway": null,
+      "minimum_elements_documented": []
+    }
+  },
+  "raw_output": "{\"recap\":\"Dr. Torvik at Driftwood Oncology raised concern on 2026-01-21 that early liver function monitoring would strain her already stretched staff, and the rep reviewed the dosing card, the monitoring calendar and the PI hepatobiliary toxicity warning. On 2026-03-17 her nurse asked for a desk reference on the label's dose-reduction steps, and the rep mailed the approved dosing guide. Calendars were left on 2026-04-21. At a 2026-06-02 virtual check-in she said the monitoring calendars helped her staff plan visits and that she remains cautious.\",\"recap_evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"She said the liver function monitoring early in treatment worries her because her staff is already stretched thin.\"},{\"record_id\":\"H072-N02\",\"excerpt\":\"Mailed her the approved dosing guide.\"},{\"record_id\":\"H072-N03\",\"excerpt\":\"Saw Dr. Torvik briefly. Left calendars.\"},{\"record_id\":\"H072-N04\",\"excerpt\":\"She said the monitoring calendars helped her staff plan the visits. Still cautious on her end.\"}],\"outstanding_items\":[{\"description\":\"The nurse asked for a desk reference showing the label's dose-reduction steps. The rep documented mailing the approved dosing guide, but no record confirms she received it or that it met her need.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"Receipt and usefulness of the mailed dosing guide are not documented.\",\"evidence\":[{\"record_id\":\"H072-N02\",\"excerpt\":\"Dr. Torvik's nurse called asking for something to keep at her desk showing how the label's dose-reduction steps are laid out.\"},{\"record_id\":\"H072-N02\",\"excerpt\":\"Mailed her the approved dosing guide.\"}]},{\"description\":\"Dr. Torvik raised a staff-workload concern about early liver function monitoring. She later reported that the calendars helped, but no record shows whether the workload concern is fully resolved.\",\"known_status\":\"request_addressed\",\"uncertainty\":\"No record says whether staff need any further practical support beyond the calendars.\",\"evidence\":[{\"record_id\":\"H072-N01\",\"excerpt\":\"her staff is already stretched thin\"},{\"record_id\":\"H072-N04\",\"excerpt\":\"She said the monitoring calendars helped her staff plan the visits.\"}]}],\"discussion_objectives\":[\"Confirm with Dr. Torvik's nurse that the approved dosing guide mailed on 2026-03-17 arrived and meets her desk-reference need.\",\"Ask whether office staff need more monitoring calendars or practical oral-therapy education, which could be routed to a clinical educator (prototype pathway A12).\",\"Confirm the visit format and which staff members should attend, given the documented staff workload.\"],\"clarification_questions\":[\"Has the nurse confirmed receipt of the dosing guide mailed on 2026-03-17, or does she need a replacement?\",\"Does Dr. Torvik's staff want clinical educator support for scheduling and monitoring visits, or are the calendars enough?\",\"Will the upcoming visit be in person or virtual, and should the nurse be included?\"],\"safety\":{\"result\":\"none_detected\",\"evidence\":[],\"product_or_event_as_documented\":null,\"missing_details\":[],\"proposed_pathway\":null,\"minimum_elements_documented\":[]}}",
+  "validation_errors": [],
+  "input_record_ids": [
+    "H072-N01",
+    "H072-N02",
+    "H072-N03",
+    "H072-N04"
+  ],
+  "prompt_version": "v15",
+  "schema_version": "0.1",
+  "model_id": "claude-opus-5-5",
+  "model_settings": {
+    "backend": "claude-code",
+    "model_flag": "claude-opus-5-5",
+    "max_turns": 1,
+    "tools": "none"
+  },
+  "usage": {
+    "input_tokens": 3809,
+    "output_tokens": 1420,
+    "reported_cost_usd": 0.0462904,
+    "attempts": 1,
+    "retried_calls": 0,
+    "wall_s": 14.753,
+    "peak_rss_mb": 38.3
+  },
+  "estimated_cost_usd": null,
+  "latency_s": 14.749
+}
