@@ -85,7 +85,9 @@ when they became available ("no future leakage").
 Removed Dec 11 (SPEC v1.26): Field data review (the rep's confirmation is final, A36), Cost and scale, Quality,
 Data lineage and About. Their numbers (cost per note, held-out score, baseline gap, sources) are presentation
 material; the functions stay in `cc_data`. Reset the demo CRM from the command line:
-`PYTHONPATH=src python -c "from pfna import crm; crm.reset()"`.
+`PYTHONPATH=src python -c "from pfna import crm; crm.reset()"`. The demo CRM is gitignored, so a
+pull never updates it; instead both apps compare it with the golden data when they start
+(`crm.ensure`) and rebuild it silently if the data changed. Only the terminal says so.
 
 ## 5. Suggested demo paths
 
