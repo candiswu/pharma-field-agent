@@ -28,6 +28,7 @@ list price, S094; a sized opportunity for a pilot to test, not a result).
 | 20-minute presentation outline and Q&A prep | [`docs/presentation/FINAL_OUTLINE.md`](docs/presentation/FINAL_OUTLINE.md) |
 | Notebook that re-runs the evidence | [`notebooks/PFNA_walkthrough.ipynb`](notebooks/PFNA_walkthrough.ipynb) |
 | Every number quoted anywhere | [`docs/NUMBERS.md`](docs/NUMBERS.md) (`python scripts/numbers_sheet.py`) |
+| Running it after the course (no Claude subscription) | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) |
 
 ## Quick start: clone and re-run (about 10 minutes, free)
 
@@ -47,7 +48,7 @@ The notebook walks through the data, the no-future-leakage rule, one recommendat
 safety check, the held-out evaluation against a keyword baseline, cost per brief, and the dollar estimate with
 its sensitivity range. It reads the saved, scored runs in `runs/`, so it gives the same numbers on any machine.
 
-### Run the two apps (free to browse; only **Log a call** calls the AI, about $0.05 a note, or free with `PFNA_LIVE_BACKEND=mock`)
+### Run the two apps (free to browse; only **Log a call** calls the AI, about $0.05–0.07 a note through the API key in `.env`)
 
 The stage walkthrough is in `docs/worklog/2026-12-11_demo_script.md`.
 
@@ -61,24 +62,32 @@ streamlit run app/command_center/Home.py --server.port 8502    # Field Insights 
 The two apps are separate on purpose (reps must never see each other's work or the management view). Logins
 and the demo script: [`app/README.md`](app/README.md), [`docs/worklog/2026-12-04_demo_walkthrough.md`](docs/worklog/2026-12-04_demo_walkthrough.md).
 
-### Re-run the AI itself (optional, uses your Claude subscription)
+### Re-run the AI itself (optional, needs your own Anthropic API key and costs money)
 
-1. Install the `claude` CLI and log in once (`claude --version` should work).
-2. `cp .env.example .env`. **Don't** `export ANTHROPIC_API_KEY` in your shell: Claude Code would bill that key
-   instead of your subscription.
+The saved runs in `runs/` were made through the team's Claude subscription (`--backend claude-code`, the
+`claude -p` CLI), which ended on Dec 13, 2026. Nothing above needs it: the notebook, the tests and both apps read
+the saved runs. To make new model output, use the paid API instead
+([`docs/RUNBOOK.md`](docs/RUNBOOK.md) has the full guide):
+
+1. `cp .env.example .env` and put your key in it (`ANTHROPIC_API_KEY=...`). Never put the key in code or slides.
+2. Every paid call goes through a budget guard ([`docs/BUDGET.md`](docs/BUDGET.md)). It fails closed: a phase
+   with no limit in `config/budget.yaml` is refused until the project owner sets one. The two commands below use
+   the `recommendation_eval` phase, which is **off** (no limit) as the project ends.
 
 ```bash
-python scripts/run_recommendation.py --backend claude-code --mode post_interaction --hcp H001 \
-    --decision-at 2026-05-04T16:00 --trigger N01           # one recommendation (about 15 s)
-python scripts/run_eval_cases.py --split dev --backend claude-code --workers 4   # all dev cases
+python scripts/budget.py status                            # what is left, per phase (free)
+python scripts/run_recommendation.py --backend api --mode post_interaction --hcp H001 \
+    --decision-at 2026-05-04T16:00 --trigger N01           # one recommendation (about 15 s, ~$0.05)
+python scripts/run_eval_cases.py --split dev --backend api --workers 4   # all dev cases
 python scripts/score_eval.py runs/recommendation/<new batch id>
 python scripts/numbers_sheet.py                            # refresh docs/NUMBERS.md
 ```
 
+`--backend mock` (and `rules` / `rules-only` where offered) runs free with no model, for checking the pipeline.
+Without a key, **Log a call** still saves the note, marks its result *Incomplete* and sends the safety check to
+drug safety as "needs a person" (never "no safety concern").
 Model output varies slightly between runs, so a re-run may differ by a case or two. The **held-out** split is
 run once, after tuning stops; it is refused unless its answers are frozen with an `eval-freeze-*` git tag.
-Paid API runs (`--backend api`) are budget-controlled and need the project owner's approval
-([`docs/BUDGET.md`](docs/BUDGET.md)).
 
 ## How it works
 

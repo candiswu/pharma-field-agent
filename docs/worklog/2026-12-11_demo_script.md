@@ -101,9 +101,11 @@ Change them before the apps go anywhere public.
    takes about 4 s).
 7. Rehearse once end to end and screen-record it, then reset again. The recording is the backup if
    the mic, the wifi or the AI step fails on stage.
-8. Live notes use the API by default. If the key or budget is a problem, start the Rep Assistant
-   with `PFNA_LIVE_BACKEND=claude-code` in front of the command: same three checks through the
-   Claude subscription (the Dec 11 rehearsal ran this way, about 30 s).
+8. Live notes use the API (key in `.env`, valid through Dec 16; the Dec 12 run of this exact call
+   took 23 s and $0.07). There is **no other live fallback**: the Claude subscription ended Dec 13.
+   If the call fails on stage (no wifi, key or budget problem), the note is still saved as
+   *Incomplete* and reaches drug safety; say so, then play the backup recording of this scene.
+   Full troubleshooting: `docs/RUNBOOK.md`.
 
 **Who presents what.** Candis tells the rep's story and follows the call into the back office:
 Acts 1–3, through Field leadership. Kira takes the last scene, the brand's quarter, and closes. One
@@ -256,19 +258,23 @@ also coaches the rep's wording; this note is clean." (This exact note triggers n
 rep's next steps, where every quote gets checked word for word against what was just said. And
 topic tags for leadership. Watch what comes back."
 
-**Click and say, top to bottom on Check your call record:**
+**Click and say, in the order the screen shows them** (checked on the API run of Dec 12: *Next
+steps* and *What was said* appear only after **Confirm and submit**):
 
 - The red box: "It caught the side effect, a low white count with the dose on hold, and it knows
   the doctor said it."
-- **Next steps**: "The appeal goes to the access and reimbursement team." Give it a **thumbs up**.
-- **What was said**: "The denial is the coordinator's words, not the doctor's, and the rep's own
-  promise is labelled as the rep's. And Dr. Feld got his answer from Medical, so February's open
-  question is closed."
 - **Send to drug safety**: "The report is already filled in from the note. Patient stays blank:
-  never a name." Send. "SR-0001, with a time stamp. That's the report itself, not a box saying 'I
-  did it'."
+  never a name." Scroll down in the form and click **Send to drug safety**. "SR-0001, with a time
+  stamp. That's the report itself, not a box saying 'I did it'."
+- **Check your call record**, *The AI read it as*: "The denial is the coordinator's words, not the
+  doctor's."
 - **Confirm and submit**: "No reviewer in between. The rep confirms, and owns it. If the AI got it
   wrong, 'Something's wrong' keeps it out of every report."
+- **Next steps** (now on screen): "The appeal goes to the access and reimbursement team." Give it a
+  **thumbs up**. Its quote is labelled *You, in your note (talking with the doctor)*: the rep's own
+  write-up.
+- **What was said**: "The rep's own promise is labelled as the rep's. And Dr. Feld got his answer
+  from Medical, so February's open question is closed."
 - **Today**: the receipt says the report is waiting for drug safety's intake. (The appeal to-do
   joins Today tomorrow morning: Today covers notes up to 8:00.)
 
