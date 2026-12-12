@@ -32,8 +32,8 @@ answers one decision that person makes every week."
 - **Safety on time 65% (11 of 17), down 8 pts.** Forwarded to drug safety within 24 hours / one business day
   (A4). The target is 100%, so the "Urgent" line below points straight at the 6 late ones.
 - **What to act on**: urgent / review / this-week items, each one click from the page that fixes it.
-- **Platform team** (collapsed): cost per brief, quality and data review are for IT / AI ops, not for business
-  users, so they sit out of the way.
+- (The platform pages, cost, quality and data review, were removed from the demo app on Dec 11, SPEC v1.26; their
+  numbers are on the slides and in `docs/NUMBERS.md`.)
 
 ## Field leadership (district / regional sales director)
 "Are we on goal, where are patient starts at risk, and are safety reports on time?"

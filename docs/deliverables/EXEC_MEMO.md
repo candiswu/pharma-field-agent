@@ -51,7 +51,9 @@ cancer, US). It has two apps on one engine:
 **How a note becomes a decision.** After a call the rep types or dictates a note. A language model reads that
 doctor's history *as of that moment* and returns findings, routed actions (for example, "access request → access
 and reimbursement team", never a coverage promise) and a separate safety result. The rep confirms the record. A
-person reviews only what needs it: safety flags, failed or uncertain runs, and a 1-in-10 random audit (A36).
+record is held back from reports only when the rep says something is wrong or the AI produced no usable tags;
+every safety flag goes straight to drug safety, and failed runs or disagreeing safety checks are logged for the
+platform team (A36).
 Managers see territory totals, never a rep's note text and never a rep ranking.
 
 **Design rules that make it something compliance can approve** (rules 1, 2, 4 and 5 are enforced in code and tested):
@@ -128,7 +130,7 @@ an agreed company plan):
    - share of field safety reports forwarded within the company's window;
    - rep minutes spent on pre-call planning and call reporting;
    - open requests closed per rep per month.
-3. **Go/no-go gates set before the pilot starts:** no safety misses on the 1-in-10 audit; the held-out pass rate
+3. **Go/no-go gates set before the pilot starts:** a 1-in-10 random audit run during the pilot, with no safety misses allowed; the held-out pass rate
    may not drop beyond the gate's limit (A29); the evaluation gate blocks any prompt, model or data change that
    lowers a score (built: `scripts/eval_gate.py`; it passed the v13 → v15 change).
 4. **Involve compliance, drug safety and medical from day one.** Safety routing, the 24-hour target and the
@@ -146,7 +148,7 @@ CRM and any brand.
   answer keys and the keyword baseline limit that, but only real notes settle it.
 - **Some outcomes are designed in.** Which access issues get resolved and which safety flags get forwarded are part
   of the scenario plans, so those numbers show the method, not an effect of the tool. Re-running the insights step
-  on the same notes moved revenue at risk by about 25% (21 → 26 open issues, before the cautious rule); a person reviews the tags for this reason.
+  on the same notes moved revenue at risk by about 25% (21 → 26 open issues, before the cautious rule), which is why every dollar figure is labelled an estimate.
 - **Safety is over-represented on purpose.** About 1% of real field notes carry a safety signal (mentor, A35);
   the held-out set has 16 safety cases in 105 (15%) so the catch can be measured. And no misses on 16 positives is a small
   sample: it shows recall is likely above about 80%, not that it is perfect.

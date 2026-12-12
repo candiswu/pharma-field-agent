@@ -200,8 +200,8 @@ Kisqali after surgery is worth about $388,000 at list price over the course of t
 of new oral cancer prescriptions are never picked up, often because of cost and insurance. So every
 open access issue puts about $70,000 at risk. It's an estimate, and the screen says so.
 
-**[What to act on.]** Now look at the top. North has nine open access issues. This morning it had
-eight. That's our call, on a VP's screen the same day, weeks before it would show up in prescription
+**[What to act on.]** Now look at the top. North has eleven open access issues. This morning it had
+ten. That's our call, on a VP's screen the same day, weeks before it would show up in prescription
 data. **[North → Open.]**
 
 ### Field leadership (1:00)

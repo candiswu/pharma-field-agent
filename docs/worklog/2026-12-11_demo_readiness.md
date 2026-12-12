@@ -68,6 +68,25 @@ independent reviewer agent (no context on the work) checked every presentation c
 
 Final state: 449 tests pass, ruff clean, data check 7,811 / 0 errors, audit 292/292, notebook 0 errors.
 
+## Third round: merged main (Candis's PR #25, demo-day) and a full pass
+- Conflicts: conftest (kept both env lines), test_crm (kept both test sets), SPEC (mine renumbered v1.31, above
+  Candis's v1.26-v1.30).
+- Candis removed Field data review, Cost and scale, Quality, Lineage and About (A36: the rep's confirmation is final;
+  no 1-in-10 audit). Fixed claims that contradicted that: memo (review routing, "a person reviews the tags"), outline
+  (compliance section, Q&A, cost "on the AI operations page"), talk track (platform section). Outline now points to
+  Candis's script `docs/worklog/2026-12-11_demo_script.md` as the one to present.
+- Her script: "North had eight, now nine" -> **ten, now eleven** (H039 is in North; the cautious rule keeps its two
+  issues open), both script files; data-check count 6,056 -> 7,811.
+- **Rehearsal of her live call on the merged code** (claude-code, throwaway CRM): complete in 24 s; low white count
+  flagged as potential safety information, attributed to the physician, in the drug-safety queue; appeal ->
+  access & reimbursement; denial attributed to the coordinator; the Medical Information question recognised as
+  answered; after the rep confirms, North 10 -> 11 open (31 in all).
+- Both apps start on fresh ports with no errors; 461 tests pass; ruff clean; data check 7,811 / 0 errors; audit
+  292/292; notebook 0 errors; NUMBERS.md unchanged except its timestamp.
+- Candis's demo-morning prep (all 74 doctors, Jun 29) and my per-visit field briefs (H050-H077) coexist: the app shows
+  the newest brief on or before the demo date.
+
 ## Still open
+- Restart any app already running (e.g. port 8502) and reset the demo CRM (`python scripts/reset_demo.py`) before
+  rehearsing, so the screens use the merged code and a clean start.
 - Published one-slider artifact (claude.ai) shows the old KPIs until republished.
-- Nothing committed or pushed yet.
