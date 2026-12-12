@@ -365,7 +365,7 @@ def test_pages_render_without_errors(page):
     at.session_state["cc_user"] = "test"
     at.run()
     assert not at.exception, [e.value for e in at.exception]
-    assert any("Not affiliated with or endorsed by Novartis" in c.value for c in at.caption)
+    assert any("independent of Novartis" in c.value for c in at.caption)
 
 
 @NO_RUN
@@ -422,7 +422,7 @@ def test_insights_territory_map_uses_ctx_v1_as_of():
     data = ROOT / "data/pilot/approved_v2"
     ctx = mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2026, 6, 30, 23, 59))
     assert ctx == cc_data.territory_of(datetime(2026, 6, 30, 23, 59))
-    assert ctx["H003"] == "Central"  # Kira's older file put H003 in North
+    assert ctx["H003"] == "Manhattan–Bronx–Queens"  # Kira's older file put H003 in North
     assert mod.territory_map(data, mod.DEFAULT_TERRITORIES, datetime(2025, 12, 1)) == {}
 
 
@@ -433,7 +433,15 @@ def test_default_insights_run_agrees_with_field_leadership_regions():
     m = run["manifest"]
     assert m["territories_source"].startswith(cc_data.CONTEXT_SET.name)
     terr = cc_data.territory_of(datetime.fromisoformat(m["as_of"]))
+    # Territories were renamed after the run (Dec 11: "North" was both a payer region and a territory), and the
+    # run stores the name as text, so pages look names up again. What must hold is the alignment: each saved name
+    # maps to exactly one current territory, and no two saved names to the same one.
+    seen: dict[str, set] = {}
     for t in run["themes"]:
-        assert t["territory"] == terr.get(t["hcp_id"] or "", terr.get(t["site_id"])), t["note_id"]
+        now = terr.get(t["hcp_id"] or "", terr.get(t["site_id"]))
+        assert now, t["note_id"]
+        seen.setdefault(t["territory"], set()).add(now)
+    assert all(len(v) == 1 for v in seen.values()), seen
+    assert len({next(iter(v)) for v in seen.values()}) == len(seen)
     # the previous run (older mapping) is kept for comparison, not deleted
     assert (cc_data.INSIGHTS_RUNS / "20261124-051344-claude-code/manifest.json").exists()

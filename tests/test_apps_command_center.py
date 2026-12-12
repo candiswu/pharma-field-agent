@@ -52,8 +52,10 @@ def _text(at) -> str:
 
 def test_territory_comes_from_data_spine_alignment():
     t = cc_data.territory_of(END)
-    assert t["H003"] == "Central"  # Kira's old file had H003 in North; ctx_v1 realigns by rep
-    assert t["S03"] == "Central"  # site-level notes map through their site
+    assert (
+        t["H003"] == "Manhattan–Bronx–Queens"
+    )  # Kira's old file had H003 in North; realigned by rep
+    assert t["S03"] == "Manhattan–Bronx–Queens"  # site-level notes map through their site
     assert cc_data.territory_of(datetime(2025, 12, 1)) == {}  # alignment not published yet
 
 
@@ -388,11 +390,9 @@ def test_safety_queue_skips_test_bench_runs():
 # ---------- brand performance panel (brand insights): territory Rx trend and CDK4/6 class share ----------
 def test_brand_performance_panel_renders():
     at = _page("1_Brand_insights.py")
-    assert "Brand performance: district prescriptions, Jan–May 2026" in [
-        s.value for s in at.subheader
-    ]
+    assert "Brand performance: NBRx and TRx, Jan–May 2026" in [s.value for s in at.subheader]
     # tiles use the last two PUBLISHED months: Apr–May at the run date (June is out on 07-14, A13)
-    assert any(m.label == "TRx / month · Apr–May" for m in at.metric)
+    assert any(m.label == "TRx (total prescriptions / month)" for m in at.metric)
 
 
 def test_territory_rx_has_class_share_on_brand_v4():
@@ -462,7 +462,7 @@ def test_every_page_shows_the_same_safety_numbers():
     rate = f"{s['on_time'] / s['judged']:.0%}"
     ov = {m.label: str(m.value) for m in _overview("leadership").metric}
     fl = {m.label: str(m.value) for m in _page("2_Field_leadership.py", role="leadership").metric}
-    assert ov["Safety reports on time"] == rate
+    assert ov["AE reports forwarded on time"] == rate
     assert fl["Forwarded within one business day"] == rate
 
 
@@ -571,18 +571,18 @@ def test_overview_arrows_are_coloured_by_meaning_not_sign():
     at.run()
     assert not at.exception, [e.value for e in at.exception]
     tiles = {m.label: m.proto for m in at.metric}
-    risk = tiles["Revenue at risk (estimate)"]
+    risk = tiles["Revenue at risk (est., WAC)"]
     # a rise in revenue at risk is bad news: red, whichever way the arrow points
     assert (risk.direction, risk.color) in ((UP, RED), (DOWN, GREEN), (NO_ARROW, GRAY))
     prot = tiles[
         "Access issues resolved"
     ]  # a count, not "value protected" dollars (final review, Dec 11)
     assert (prot.direction, prot.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
-    nbrx = tiles["New patients vs goal (NBRx)"]
+    nbrx = tiles["NBRx goal attainment (YTD)"]
     assert (nbrx.direction, nbrx.color) in ((UP, GREEN), (DOWN, RED), (NO_ARROW, GRAY))
     assert "Call records" not in tiles  # activity, not a business result
     # the gray text says only what the arrow compares with (no "better"/"worse" words, Kira, Dec 10)
-    for p in (risk, prot, tiles["Safety reports on time"]):
+    for p in (risk, prot, tiles["AE reports forwarded on time"]):
         assert p.delta_description == "vs Mar 31", p.delta_description
 
 
@@ -609,7 +609,7 @@ def test_field_leadership_month_selector_changes_the_numbers():
     """The as-of control must move the data (Kira, Dec 10): Jun and Mar differ, and Q1 shows no arrow
     because its comparison point (Dec 31) is before the pilot."""
     at = _page("2_Field_leadership.py", "field_leadership")
-    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk (estimate)")  # noqa: E731
+    risk = lambda a: next(m for m in a.metric if m.label == "Revenue at risk (est., WAC)")  # noqa: E731
     jun = risk(at)
     at.segmented_control[0].set_value("Mar").run()
     assert not at.exception
@@ -680,9 +680,9 @@ def test_live_safety_card_shows_a_repeated_quote_once():
 def test_drug_safety_sees_no_dollars_or_sales_on_the_overview():
     """QA review, Dec 11 (commercial/safety firewall): drug safety's Overview shows the safety tile only."""
     labels = [m.label for m in _overview("drug_safety").metric]
-    assert labels == ["Safety reports on time"]
+    assert labels == ["AE reports forwarded on time"]
     lead = [m.label for m in _overview("leadership").metric]
-    assert "Revenue at risk (estimate)" in lead and "Safety reports on time" in lead
+    assert "Revenue at risk (est., WAC)" in lead and "AE reports forwarded on time" in lead
 
 
 def test_revenue_at_risk_is_a_range_from_known_open_to_open_or_unknown():
@@ -697,7 +697,7 @@ def test_revenue_at_risk_is_a_range_from_known_open_to_open_or_unknown():
     assert 0 < h["open_known"] <= h["open"] <= h["raised"]
     rng = cc_data.risk_range(h["open_known"], h["open"], rate, value)
     tiles = {m.label: m for m in _overview("leadership").metric}
-    assert tiles["Revenue at risk (estimate)"].value == rng
+    assert tiles["Revenue at risk (est., WAC)"].value == rng
     assert tiles["Access issues resolved"].value == f"{h['resolved']} of {h['raised']}"
     assert "Value protected (estimate)" not in tiles
 
@@ -760,6 +760,6 @@ def test_queue_card_shows_day_0_day_15_and_intake_chips():
     text = _text(at)
     assert "Company aware (Day 0): Apr 13, 2026" in text
     assert "Day 15 if serious and unexpected: Apr 28, 2026" in text
-    assert "21 CFR 314.80" in text and "convention, A4" in text
+    assert "21 CFR 314.80" in text and "company target, 1 business day" in text
     assert "Possible serious outcome: hospitalized" in text
     assert "Product complaint → quality complaint intake" in text

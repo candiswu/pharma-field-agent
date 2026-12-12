@@ -27,6 +27,7 @@ from cc_data import (
     load_insights,
     risk_range,
     segment_summary,
+    territory_of,
     territory_rx,
 )
 
@@ -71,8 +72,13 @@ rows = [
     for t in run["themes"]
     if t["theme_type"] != "safety_theme"
 ]
+_tmap = territory_of(datetime.fromisoformat(m["as_of"]))
 for r in rows:
     r["quarter"] = f"Q{(int(r['month'][5:7]) - 1) // 3 + 1}"
+    # Current territory names (Dec 11 rename): saved runs carry the name as text, so look it up again.
+    r["territory"] = _tmap.get(
+        r.get("hcp_id") or "", _tmap.get(r.get("site_id") or "", r.get("territory"))
+    )
 
 # The privacy control sits at the bottom of the page (an expert setting); its value is read here.
 STANDARD = f"Real-world rule ({A14_MIN_NOTES} · {A14_MIN_REPS} · {A14_MIN_HCPS})"
@@ -121,9 +127,9 @@ from pfna.context import load_context  # noqa: E402
 _terr = _visible(load_context(CONTEXT_SET).territories, as_of)
 st.markdown(
     ui.chip(
-        f"Fictional pilot data: {len({x.district_id for x in _terr})} district, "
-        f"{len({x.rep_id for x in _terr})} reps, {u['notes']} field notes, {s['doctors']} target doctors "
-        "with prescription data",
+        f"Pilot scope: {_terr[0].district_name if _terr else 'one district'} district, "
+        f"{len({x.territory_id for x in _terr})} territories, {u['notes']} field notes, {s['doctors']} target "
+        "HCPs with Rx data",
         "gray",
     ),
     unsafe_allow_html=True,
@@ -154,7 +160,7 @@ if not perf.empty and "class_nbrx" in perf:
         line += " In the field, " + " and ".join(_said[x] for x in _top) + "."
     st.markdown(
         f"**{line}**",
-        help=f"Share of new patients = Kisqali's share of new CDK4/6 patients (NBRx share), "
+        help=f"NBRx share = Kisqali's share of new CDK4/6 patients, "
         f"{_mon(_l.month.iloc[0])}–{_mon(_l.month.iloc[-1])} vs {_mon(_f.month.iloc[0])}–"
         f"{_mon(_f.month.iloc[-1])}; the market = all new CDK4/6 patients in the district. Directional: "
         "it shows where to look, not what caused it. Field notes and prescription data are read side "
@@ -165,11 +171,11 @@ if not perf.empty and "class_nbrx" in perf:
 # ---- 1. The result: brand performance from prescription data (Kira, Dec 11: result -> why -> where to act) ----
 # Only Rx months published by the insights run's date: the notes and the Rx data share one as-of date.
 st.subheader(
-    "Brand performance: district prescriptions"
+    "Brand performance: NBRx and TRx"
     + (f", {_months(list(perf.month))}" if not perf.empty else ""),
-    help="Syndicated prescription data is published about two weeks after month end, so on "
+    help="Syndicated Rx data (NBRx, TRx) is published about two weeks after month end, so on "
     f"{datetime.fromisoformat(m['as_of']):%b %-d} the latest month is the one before last. Adjuvant (early "
-    "breast cancer) prescriptions only, in this fictional data: real pharmacy data cannot separate adjuvant from "
+    "breast cancer) prescriptions only in this pilot data; real pharmacy data cannot separate adjuvant from "
     "metastatic Kisqali use.",
 )
 if perf.empty:
@@ -180,14 +186,14 @@ else:
     first, last = perf.iloc[:2], perf.iloc[-2:]
     w_last = f"{_mon(last.month.iloc[0])}–{_mon(last.month.iloc[-1])}"
     w_first = f"{_mon(first.month.iloc[0])}–{_mon(first.month.iloc[-1])}"
-    since = f"vs {w_first}"
+    since = f"{w_last} avg vs {w_first}"
     has_class = "class_trx" in perf
     # Candis, Dec 11: two tiles the room can follow (new patients and their share: the adoption signal);
     # total prescriptions, their share and the competitor chart fold away for questions.
     with ui.card("bi-rx"):
         k = st.columns(2)
         g = last.nbrx.sum() / max(1, first.nbrx.sum()) - 1
-        kpi(k[0], f"New patients / month (NBRx) · {w_last}", f"{last.nbrx.mean():,.0f}", g, f"{g:+.0%}",
+        kpi(k[0], "NBRx (new patients / month)", f"{last.nbrx.mean():,.0f}", g, f"{g:+.0%}",
             better="up", since=since, trend=list(perf.nbrx),
             help="New-to-brand prescriptions: patients starting Kisqali (includes switches and restarts), monthly "
             "average. Compare with the share: if the whole CDK4/6 market grows, new patients grow without any share gain.")  # fmt: skip
@@ -195,17 +201,15 @@ else:
             s0 = first.nbrx.sum() / first.class_nbrx.sum()
             s1 = last.nbrx.sum() / last.class_nbrx.sum()
             pts = round((s1 - s0) * 100)
-            kpi(k[1], f"Share of new patients (NBRx share) · {w_last}", f"{s1:.0%}", pts, f"{pts:+d} pts",
+            kpi(k[1], "NBRx share (of new CDK4/6 patients)", f"{s1:.0%}", pts, f"{pts:+d} pts",
                 better="up", since=since,
                 trend=[100 * n / cn for n, cn in zip(perf.nbrx, perf.class_nbrx, strict=True)],
                 help="Kisqali's share of new-to-brand CDK4/6 prescriptions (Kisqali + abemaciclib) in the two months. "
                 f"Year to date: {perf.nbrx.sum() / perf.class_nbrx.sum():.0%}.")  # fmt: skip
-    with st.expander(
-        "All prescriptions: total fills and the competitor", icon=":material/show_chart:"
-    ):
+    with st.expander("TRx: total prescriptions and the competitor", icon=":material/show_chart:"):
         k = st.columns(2)
         g = last.trx.sum() / first.trx.sum() - 1
-        kpi(k[0], f"TRx / month · {w_last}", f"{last.trx.mean():,.0f}", g, f"{g:+.0%}",
+        kpi(k[0], "TRx (total prescriptions / month)", f"{last.trx.mean():,.0f}", g, f"{g:+.0%}",
             better="up", since=since, trend=list(perf.trx),
             help="Total Kisqali prescriptions a month in the district (monthly average of the last two published "
             "months). TRx rises partly by itself: patients stay on therapy up to 3 years.")  # fmt: skip
@@ -213,7 +217,7 @@ else:
             t0 = first.trx.sum() / first.class_trx.sum()
             t1 = last.trx.sum() / last.class_trx.sum()
             pts = round((t1 - t0) * 100)
-            kpi(k[1], f"TRx share · {w_last}", f"{t1:.0%}", pts, f"{pts:+d} pts", better="up", since=since,
+            kpi(k[1], "TRx share (of CDK4/6 prescriptions)", f"{t1:.0%}", pts, f"{pts:+d} pts", better="up", since=since,
                 trend=[100 * v for v in perf.trx_share],
                 help="Kisqali's share of CDK4/6 prescriptions (Kisqali + abemaciclib) in the two months.")  # fmt: skip
         long = perf.melt(
@@ -228,7 +232,7 @@ else:
             .mark_line(point=True, strokeWidth=2.5)
             .encode(
                 x=alt.X("Month:N", title=None, sort=[_mon(x) for x in perf.month], axis=alt.Axis(labelAngle=0)),
-                y=alt.Y("value:Q", title="Prescriptions (TRx)"),
+                y=alt.Y("value:Q", title="TRx (prescriptions / month)"),
                 color=alt.Color("measure:N", title=None, legend=alt.Legend(orient="top"),
                                 scale=alt.Scale(domain=["Kisqali", "Abemaciclib (competitor)"],
                                                 range=["#1F6B5A", "#A89F91"])),
@@ -370,7 +374,7 @@ SEG_COLOURS = {  # meaning: green = Kisqali-first, amber = opportunity, gray = l
 
 
 st.subheader(
-    "Which doctors: HCP segmentation",
+    "HCP segmentation: where to focus",
     help="Segments the way commercial teams build them: potential = the doctor's share of all CDK4/6 "
     "prescriptions (top half of volume = high, next 30% = medium, rest = low); adoption = Kisqali's "
     f"share of the doctor's new CDK4/6 patients (60%+ = Kisqali-first; under {sg.MIN_CLASS_STARTS} new "
@@ -448,7 +452,7 @@ else:
     sdf["label"] = [
         f"{r.doctors} doctor{'' if r.doctors == 1 else 's'} · "
         + ("numbers hidden (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
-           else f"{r.volume_share:.0%} of volume · Kisqali {r.kisqali_new_share:.0%} of new patients")
+           else f"{r.volume_share:.0%} of CDK4/6 TRx · Kisqali NBRx share {r.kisqali_new_share:.0%}")
         for r in sdf.itertuples()
     ]  # fmt: skip
     sdf["bar"] = sdf["volume_share"].fillna(0) * 100
@@ -456,7 +460,7 @@ else:
         y=alt.Y("segment:N", sort=list(sg.SEGMENTS), title=None, axis=alt.Axis(labelLimit=200)),
     )
     bars = base.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
-        x=alt.X("bar:Q", title="Share of CDK4/6 prescriptions (%)", scale=alt.Scale(domain=[0, 100])),
+        x=alt.X("bar:Q", title="Share of CDK4/6 TRx (%)", scale=alt.Scale(domain=[0, 100])),
         color=alt.Color("segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
                         legend=None),
         tooltip=[alt.Tooltip("segment:N", title="Segment"), alt.Tooltip("doctors:Q", title="Doctors"),
@@ -468,55 +472,57 @@ else:
     with st.expander("Segment table and how segments are built", icon=":material/table:"):
         st.dataframe(
             pd.DataFrame([{
-                "Segment": r["segment"], "Who": sg.DESCRIPTION[r["segment"]], "Doctors": r["doctors"],
-                "Share of CDK4/6 prescriptions": r["volume_share"],
-                "Kisqali share of new patients": r["kisqali_new_share"],
+                "Segment": r["segment"], "Who": sg.DESCRIPTION[r["segment"]], "HCPs": r["doctors"],
+                "Share of CDK4/6 TRx": r["volume_share"],
+                "Kisqali NBRx share": r["kisqali_new_share"],
                 f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
                 "What reps hear": _heard(r["segment"]) or "too few notes to show",
                 "Typical support": sg.TYPICAL_SUPPORT[r["segment"]],
             } for r in s["segments"]]),
             hide_index=True, width="stretch",
             column_config={
-                "Share of CDK4/6 prescriptions": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
-                "Kisqali share of new patients": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+                "Share of CDK4/6 TRx": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+                "Kisqali NBRx share": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
             },
         )  # fmt: skip
         grid = pd.DataFrame([
-            {"Potential": tier, "Kisqali use": ad, "Doctors": n, "Segment": sg.segment_of(tier, ad)}
+            {"Potential": tier, "Kisqali use": ad, "HCPs": n, "Segment": sg.segment_of(tier, ad)}
             for (tier, ad), n in s["grid"].items()
         ])  # fmt: skip
         gb = alt.Chart(grid).encode(
             x=alt.X("Kisqali use:N", sort=list(sg.ADOPTION), title=None,
                     axis=alt.Axis(labelAngle=0, labelLimit=150, orient="top")),
             y=alt.Y("Potential:N", sort=list(sg.POTENTIAL), title="Potential"),
-            tooltip=["Potential", "Kisqali use", "Segment", "Doctors"],
+            tooltip=["Potential", "Kisqali use", "Segment", "HCPs"],
         )  # fmt: skip
-        st.markdown("**How doctors fall into segments** (doctors per cell)")
+        st.markdown("**How HCPs fall into segments** (HCPs per cell)")
         st.altair_chart(
             (gb.mark_rect(cornerRadius=4, stroke="#FFFFFF", strokeWidth=2).encode(
                 color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
                                 legend=alt.Legend(orient="bottom", title=None)))
-             + gb.mark_text(fontSize=13, fontWeight=600, color="#FFFFFF").encode(text="Doctors:Q")
+             + gb.mark_text(fontSize=13, fontWeight=600, color="#FFFFFF").encode(text="HCPs:Q")
             ).properties(height={"step": 44}),
             width="stretch",
         )  # fmt: skip
+        _tid = {x.territory_name: x.territory_id for x in _terr}
         terr = pd.DataFrame(
             [
-                {"Territory": tt, "Segment": sgm, "Doctors": n}
+                {"Territory": f"{_tid.get(tt, '')} {tt}".strip(), "Segment": sgm, "HCPs": n}
                 for (tt, sgm), n in s["by_territory"].items()
             ]
         )
         st.markdown(
-            "**Segments by territory** (target doctors; territories in fixed order, not ranked)"
+            "**Segments by territory** (target HCPs per territory, in territory ID order, not ranked)"
         )
         st.altair_chart(
             alt.Chart(terr).mark_bar(stroke="#FFFFFF", strokeWidth=2).encode(
-                y=alt.Y("Territory:N", title=None),
-                x=alt.X("Doctors:Q", title="Target doctors", stack="zero"),
+                y=alt.Y("Territory:N", title=None, sort=sorted(set(terr["Territory"])),
+                        axis=alt.Axis(labelLimit=260)),
+                x=alt.X("HCPs:Q", title="Target HCPs", stack="zero"),
                 color=alt.Color("Segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
                                 legend=alt.Legend(orient="bottom", title=None)),
                 order=alt.Order("o:Q"),
-                tooltip=["Territory", "Segment", "Doctors"],
+                tooltip=["Territory", "Segment", "HCPs"],
             ).transform_calculate(o=f"indexof({list(SEG_COLOURS)}, datum.Segment)").properties(height={"step": 34}),
             width="stretch",
         )  # fmt: skip
@@ -551,7 +557,9 @@ with st.expander("Tables: every theme and month", icon=":material/table:"):
         t = pd.DataFrame(aggregate(rows, key, th))
         t["theme_type"] = t["theme_type"].map(lambda x: THEME_TYPE_LABELS[ThemeType(x)])
         if "topic" in t:
-            t["topic"] = t["topic"].str.replace("_", " ")
+            t["topic"] = t["topic"].str.replace("_", " ").str.capitalize()
+        if "month" in t:  # "2026-03" -> "Mar 2026"
+            t["month"] = t["month"].map(lambda ym: datetime.strptime(ym, "%Y-%m").strftime("%b %Y"))
         for c in ("notes", "reps", "hcps"):
             t[c] = [
                 ("too few yet" if s else f"{int(v)}")
@@ -569,9 +577,9 @@ with st.expander("Privacy minimum: why some numbers say Hidden", icon=":material
     st.markdown(
         f"A topic or theme is shown only when at least **{A14_MIN_NOTES} notes** from **{A14_MIN_REPS} reps** about "
         f"**{A14_MIN_HCPS} doctors** are behind it, so one rep's notes never become a trend and no rep or doctor "
-        "can be picked out. That is the **real-world rule** (A14). The pilot has "
+        "can be picked out. That is the **real-world rule**. The pilot has "
         f"{len({r['rep_id'] for r in rows})} reps and a few hundred notes, so thin topics and quiet months stay "
-        f"hidden; the **demo rule** lowers the bar to {DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS} (A17) to "
+        f"hidden; the **demo rule** lowers the bar to {DEMO_MIN_NOTES} · {DEMO_MIN_REPS} · {DEMO_MIN_HCPS} to "
         "show what a full district would look like. Demo numbers are for illustration, not decisions.\n\n"
         f"Segments follow their own rule in both views: a segment with fewer than {sg.MIN_SEGMENT_DOCTORS} doctors "
         "shows its size but hides its shares and dollars, because those would be one or two doctors' own "
@@ -591,7 +599,7 @@ details(
         "volunteered; tiles give them no good/bad colour.",
         "Note text, rep names and doctor names never reach this page. A few extra groups are held back so a "
         "hidden count can't be worked out by subtraction.",
-        "Brand data is fictional, shaped to Kisqali's real direction since the Sept 2024 adjuvant approval: "
+        "Brand data is modelled on Kisqali's real direction since the Sept 2024 adjuvant approval: "
         "Kisqali's share of new patients holds steady while total prescriptions keep rising, because patients stay "
         "on therapy for up to 3 years. Novartis reports a US new-patient share above 60% (company claim). "
         "Volumes are not calibrated to real per-doctor numbers: read trends and shares, not absolute size.",
@@ -603,7 +611,7 @@ details(
         "because later quarters have fewer published notes; the change shows only when both quarters pass the "
         "privacy minimum.",
         "Segments (A38) follow common industry practice (volume tiers on CDK4/6 prescriptions plus Kisqali's share of "
-        "new patients; S091, S095, S097), rebuilt twice a year and held in between (S090, S098). Limits: the synthetic "
+        "new patients; S091, S095, S097), rebuilt twice a year and held in between (S090, S098). Limits: the pilot "
         "Rx data is adjuvant-only by design; real prescriber Rx data has no diagnosis, so it mixes adjuvant and "
         "metastatic use (and includes palbociclib), and an adjuvant team would add claims-based estimates of eligible "
         "early breast cancer patients. Potential uses class TRx (including Kisqali's own); new-patient flow is an "
