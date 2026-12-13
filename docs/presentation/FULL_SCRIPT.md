@@ -352,6 +352,43 @@ quarter's story. A two-quarter pilot tells us how many more patients it gets to 
 
 ---
 
+## Hard questions to expect, and how to answer (professor and mentor view)
+
+Said as you'd say them. Sources: the final report (§4–6) and `docs/NUMBERS.md`.
+
+1. **"Did the AI find these brand patterns, or did you put them in the data?"** Partly put in, on
+   purpose: fictional data can only show the pipeline works, that it reads, counts and protects privacy
+   correctly. North's access rate and the Grow trend were built into the scenarios. Whether real notes
+   show them is what the pilot tests. The blind 40-note check (94%) shows the counting is accurate, not
+   that the findings are real.
+2. **"How much of the $2.1 million does PFNA actually recover?"** We don't know, and we don't claim it.
+   It sizes the problem at list price. The patient hub and reimbursement team already fix many cases.
+   The pilot measures our effect: time from access issue to first fill, against matched territories.
+   Break-even: extra patient starts × net revenue per start × margin must exceed program cost.
+3. **"105 cases written by your own team: is that a real test?"** It's a controlled test, not
+   production accuracy. Answers were frozen before the first run, and that run is the official score,
+   100/105 (interval 89–98%, wider because cases cluster by doctor). 16 of the 21 test doctors had been
+   in earlier test runs, and safety cases were enriched. The pilot gates are there for exactly this.
+4. **"At 64% precision, who reviews all the false alarms?"** At the real rate of about 1% of notes,
+   expect roughly 10 real and 80–100 false flags per 1,000 notes. That's deliberate: a false alarm costs
+   minutes, a missed side effect can't be undone. Drug safety must staff for it, and a real system needs
+   formal validation under the company's safety procedures.
+5. **"Why not just buy Veeva's agent?"** You might. Our contribution is the way of proving it works:
+   answers written first, word-for-word quote checks, open items tracked across months, and one note
+   routed to four teams with privacy rules. A company could require this testing from any vendor.
+6. **"Will reps actually use it?"** Untested with real reps. The rep's side is built to save their
+   time (twenty seconds of talking replaces a write-up and a safety form), and adoption is a pilot
+   measure on Field leadership. If reps don't use it, nothing else works.
+7. **"Isn't a territory table just a rep's scorecard?"** Each territory has one rep, so yes, as it is
+   today in every pharma company: goal attainment by territory drives incentive pay. What's new, the
+   notes, managers never see.
+8. **"Real prescription data has no diagnosis."** Right: early and advanced breast cancer would mix.
+   A real adjuvant team adds claims-based estimates. And real access outcomes live in the patient hub
+   behind HIPAA, so the pilot would use hub-reported time to first fill, totaled by territory, never
+   linked to a note.
+
+---
+
 ## Backup for Q&A: how PFNA differs from what exists today (the short version is said on slide 10)
 
 **Say it first, before someone else does:** the big vendors already sell parts of this, which proves the
