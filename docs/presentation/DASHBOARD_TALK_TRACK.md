@@ -130,6 +130,13 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
   A46).
 
 ## Likely questions
+- *How accurate is the theme agent?* (Brief 9 asks for extractor precision/recall.) 40 of 292 notes drawn at random
+  (fixed seed, all 9 reps), labeled blind from the note text by a separate reviewer agent and committed before
+  scoring (`eval/answers/themes/theme_labels_v1.json`, **draft**: team review pending). On the 28 clear-cut notes:
+  precision 94% (17 of 18), recall 94% (17 of 18); with the 12 arguable notes: 87% and 93%. Errors: one access tag
+  on a note saying a prior authorization was resolved (flagged as resolved, so not in the 30 unresolved) and one
+  missed education question. Per theme the counts are small (2-11 positives), so quote the overall figure.
+  `python scripts/score_themes.py --run runs/insights/20261211-160656-claude-code`.
 - *Why are calls per doctor the same in every segment?* Our synthetic call plan is about one call a month for every
   doctor, by design of the generator. That is the Week 4 opening problem (one call plan for everyone). We left calls
   off the brand page: it's a sales-operations number, and here it carries no signal.

@@ -429,7 +429,9 @@ win by size). Play and exit trigger are the Week 4 persona; triggers come straig
 - *What about calls per doctor?* "Our fictional call plan is about one call a month for every doctor, so
   calls don't vary by segment. That's the Week 4 problem segmentation fixes; we left calls off the page
   because they're a sales-operations number, not the brand team's."
-- *How accurate is the theme agent?* See the theme-agent check in `docs/NUMBERS.md`.
+- *How accurate is the theme agent?* "On 40 randomly drawn notes labeled blind, it scored 94% precision and
+  94% recall on the 28 clear-cut notes (87% and 93% counting the 12 arguable ones). The labels are a draft
+  the team still reviews." (`python scripts/score_themes.py`; labels in `eval/answers/themes/`.)
 
 **Numbers:** themes and topics = the theme agent's tags on all 292 fictional notes, counted only above a
 privacy minimum (5 notes, 3 reps, 3 doctors, A14). Share and growth = fictional prescription data

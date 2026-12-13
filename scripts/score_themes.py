@@ -75,7 +75,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", type=Path, default=None)
     a = ap.parse_args()
-    run_dir = a.run or max((ROOT / "runs" / "insights").glob("2*"), key=lambda p: p.name)
+    run_dir = (
+        (ROOT / a.run).resolve()
+        if a.run
+        else max((ROOT / "runs" / "insights").glob("2*"), key=lambda p: p.name)
+    )
     doc = json.loads(LABELS.read_text())
     tags = run_tags(run_dir)
     sure = [x for x in doc["notes"] if not x.get("uncertain")]
