@@ -69,10 +69,8 @@ def test_summary_counts_add_up_and_barriers_respect_the_privacy_minimum():
     s = cc_data.segment_summary(END, run, Threshold())
     assert sum(r["doctors"] for r in s["segments"]) == s["doctors"] == sum(s["grid"].values())
     shown = [r["volume_share"] for r in s["segments"] if r["volume_share"] is not None]
-    if len(shown) == len(s["segments"]):
-        assert abs(sum(shown) - 1) < 1e-9
-    else:
-        assert sum(shown) < 1
+    # SPEC v1.35: shares are of the segments shown, so they always add up to 100%
+    assert not shown or abs(sum(shown) - 1) < 1e-9
     for b in s["barriers"]:
         assert b["theme_type"] in cc_data.BARRIER_TYPES  # never safety themes
         assert b["theme_type"] != "access_barrier"  # never access by segment (OIG, A2)
@@ -94,9 +92,21 @@ def test_small_segments_never_show_one_doctors_numbers():
             if r["doctors"] < sg.MIN_SEGMENT_DOCTORS:
                 assert r["small"] and r["volume_share"] is None and r["kisqali_new_share"] is None
                 assert r["open_access_issues"] is None and r["starts_at_risk_usd"] is None
-        # hidden segments together hold at least 3 doctors, so the headline total can't single one out
-        hidden = sum(r["doctors"] for r in rows if r["small"])
-        assert hidden == 0 or hidden >= sg.MIN_SEGMENT_DOCTORS
+        # SPEC v1.35: small segments are left out of the denominators, so the shown shares add up to 100%
+        # by themselves and a hidden share can't be recovered by subtraction; no other segment is hidden
+        shown = [r for r in rows if not r["small"]]
+        assert all(r["doctors"] >= sg.MIN_SEGMENT_DOCTORS for r in shown)
+        if shown:
+            assert abs(sum(r["volume_share"] for r in shown) - 1) < 1e-9
+            assert abs(sum(r["call_share"] for r in shown) - 1) < 1e-9
+
+
+def test_call_allocation_counts_only_calls_up_to_as_of():
+    """Call shares (Kira, Dec 13) use CRM calls from Jan 1 to the as-of date, never later ones."""
+    early = cc_data.calls_by_hcp(datetime(2026, 3, 31, 23, 59), datetime(2026, 1, 1))
+    late = cc_data.calls_by_hcp(END, datetime(2026, 1, 1))
+    assert sum(early.values()) < sum(late.values())
+    assert all(late.get(h, 0) >= n for h, n in early.items())
 
 
 def test_access_support_is_never_assigned_by_segment():

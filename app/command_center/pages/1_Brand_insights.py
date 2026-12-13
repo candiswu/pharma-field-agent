@@ -270,6 +270,9 @@ st.subheader("What the field is hearing")
 by_type = {a["theme_type"]: a for a in aggregate(rows, ["theme_type"], th)}
 by_q = {(a["theme_type"], a["quarter"]): a for a in aggregate(rows, ["theme_type", "quarter"], th)}
 topics = [t for t in aggregate(rows, ["theme_type", "topic"], th) if not t["suppressed"]]
+# Catch-all buckets ("Other topic", "Other education", ...) tell the brand team nothing to act on (Kira, Dec 13):
+# they stay in the tables, not in the tiles' top topic or the ranked chart.
+topics = [t for t in topics if t["theme_type"] != "other" and not t["topic"].startswith("other_")]
 top_topic = {}
 for t in sorted(topics, key=lambda t: -t["notes"]):
     top_topic.setdefault(t["theme_type"], t)
@@ -327,7 +330,8 @@ st.subheader(
     "Most common topics",
     help=f"Number of notes per topic, Jan–Jun. {n_hidden} smaller topics are suppressed: a topic shows only "
     "when enough reps and doctors are behind it, so one rep's notes never become a trend and no rep or "
-    "doctor can be singled out. More reps in the field means more topics.",
+    "doctor can be singled out. More reps in the field means more topics. Catch-all 'other' topics are "
+    "left out here (they are in the tables at the bottom).",
 )
 if topics:
     tdf = pd.DataFrame(sorted(topics, key=lambda t: -t["notes"])[:10])
@@ -388,8 +392,8 @@ if not seg_rows:
     )
 else:
     st.markdown(
-        ui.chip(f"Draft segment rules (cut points to confirm) · built {s['build']:%b %-d, %Y} from {_months(s['months'])} "
-                "prescription data · counts only, never used to order a rep's list", "amber"),
+        ui.chip(f"Illustrative cut points (brand analytics sets the real ones) · built {s['build']:%b %-d, %Y} from "
+                f"{_months(s['months'])} prescription data · counts only, never used to order a rep's list", "gray"),
         unsafe_allow_html=True,
     )  # fmt: skip
 
@@ -442,32 +446,66 @@ else:
                 help=("; ".join(more).capitalize() + ".") if more else None,
             )  # fmt: skip
 
-    sdf = pd.DataFrame(s["segments"])
-    sdf["label"] = [
-        f"{r.doctors} doctor{'' if r.doctors == 1 else 's'} · "
-        + ("shares suppressed (small segment)" if r.volume_share is None or pd.isna(r.volume_share)
-           else f"{r.volume_share:.0%} of CDK4/6 TRx · Kisqali NBRx share {r.kisqali_new_share:.0%}")
-        for r in sdf.itertuples()
-    ]  # fmt: skip
-    sdf["bar"] = sdf["volume_share"].fillna(0) * 100
-    base = alt.Chart(sdf).encode(
-        y=alt.Y("segment:N", sort=list(sg.SEGMENTS), title=None, axis=alt.Axis(labelLimit=200)),
+    # Call allocation (Kira, Dec 13): each segment's share of the market next to its share of rep calls, the
+    # standard targeting check. The row label carries the segment's size and Kisqali's share of its new patients.
+    st.markdown(
+        "**Where the market is vs where the calls go** (share of CDK4/6 prescriptions vs share of rep calls, Jan–Jun)",
+        help="Market = the segment's share of CDK4/6 prescriptions (TRx) in the segment build. Calls = its share "
+        "of rep calls on target doctors since Jan 1 (CRM). A segment under 3 doctors shows its size only and is "
+        "left out of both shares, so no doctor's own numbers can be worked out. In this fictional pilot the "
+        "company call plan is almost flat (about one call a month per doctor), so calls follow headcount; a real "
+        "plan is tiered by decile. The chart is the check a brand team runs; the call plan stays the sales "
+        "operations team's decision.",
     )
-    bars = base.mark_bar(cornerRadiusEnd=4, height={"band": 0.7}).encode(
-        x=alt.X("bar:Q", title="Share of CDK4/6 TRx (%)", scale=alt.Scale(domain=[0, 100])),
-        color=alt.Color("segment:N", scale=alt.Scale(domain=list(SEG_COLOURS), range=list(SEG_COLOURS.values())),
-                        legend=None),
-        tooltip=[alt.Tooltip("segment:N", title="Segment"), alt.Tooltip("doctors:Q", title="Doctors"),
-                 alt.Tooltip("label:N", title="Detail")],
+    seg_lbl = {
+        r["segment"]: f"{r['segment']} · {r['doctors']} HCP{'' if r['doctors'] == 1 else 's'}"
+        + (
+            " · size only"
+            if r["volume_share"] is None
+            else f" · Kisqali {r['kisqali_new_share']:.0%} of new pts"
+        )
+        for r in s["segments"]
+    }
+    alloc = pd.DataFrame(
+        [{"Segment": seg_lbl[r["segment"]], "seg": r["segment"], "Measure": m, "Share": v * 100}
+         for r in s["segments"] if r["volume_share"] is not None
+         for m, v in (("Share of market", r["volume_share"]), ("Share of rep calls", r["call_share"]))]
     )  # fmt: skip
-    text = base.mark_text(align="left", dx=6, color="#4A4E54").encode(x="bar:Q", text="label:N")
-    st.altair_chart((bars + text).properties(height={"step": 34}), width="stretch")
+    order = [seg_lbl[x] for x in sg.SEGMENTS if x in seg_lbl]
+    base = alt.Chart(alloc).encode(
+        y=alt.Y(
+            "Segment:N",
+            sort=order,
+            title=None,
+            axis=alt.Axis(labelLimit=320, ticks=False, domain=False),
+        ),
+        yOffset=alt.YOffset("Measure:N", sort=["Share of market", "Share of rep calls"]),
+    )
+    bars = base.mark_bar(cornerRadiusEnd=3, height={"band": 0.8}).encode(
+        x=alt.X("Share:Q", title=None, axis=None, scale=alt.Scale(domain=[0, 60])),
+        color=alt.Color("Measure:N", title=None, legend=alt.Legend(orient="top"),
+                        scale=alt.Scale(domain=["Share of market", "Share of rep calls"], range=["#1F6B5A", "#C9C5BC"])),
+        tooltip=["Segment", "Measure", alt.Tooltip("Share:Q", format=".0f", title="%")],
+    )  # fmt: skip
+    text = base.mark_text(align="left", dx=4, color="#4A4E54", fontSize=12).encode(
+        x="Share:Q", text=alt.Text("Share:Q", format=".0f")
+    )
+    st.altair_chart(
+        (bars + text).properties(height={"step": 18}).configure_view(stroke=None), width="stretch"
+    )
+    small = [r for r in s["segments"] if r["volume_share"] is None]
+    if small:
+        st.caption(
+            " · ".join(f"{seg_lbl[r['segment']]}" for r in small)
+            + ": under 3 doctors, shown as a count only and left out of the shares."
+        )
 
     with st.expander("Segment table and how segments are built", icon=":material/table:"):
         st.dataframe(
             pd.DataFrame([{
                 "Segment": r["segment"], "Who": sg.DESCRIPTION[r["segment"]], "HCPs": r["doctors"],
                 "Share of CDK4/6 TRx": r["volume_share"],
+                "Share of rep calls": r["call_share"],
                 "Kisqali NBRx share": r["kisqali_new_share"],
                 f"Not called {NOT_CALLED_DAYS}+ days": r["not_called"],
                 "What reps hear": _heard(r["segment"]) or "below reporting minimum",
@@ -476,6 +514,7 @@ else:
             hide_index=True, width="stretch",
             column_config={
                 "Share of CDK4/6 TRx": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
+                "Share of rep calls": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
                 "Kisqali NBRx share": st.column_config.ProgressColumn(format="percent", min_value=0, max_value=1),
             },
         )  # fmt: skip
@@ -574,8 +613,8 @@ with st.expander("Reporting minimum: why some groups are suppressed", icon=":mat
         "show what a full district would look like. Demo numbers are for illustration, not decisions. This is "
         "standard small-cell suppression, as in syndicated data and HR reporting.\n\n"
         f"Segments follow their own rule in both views: a segment with fewer than {sg.MIN_SEGMENT_DOCTORS} doctors "
-        "shows its size but hides its shares and dollars, because those would be one or two doctors' own "
-        "prescribing. More doctors in the data make these appear."
+        "shows its size only and is left out of every share, because its numbers would be one or two doctors' "
+        "own prescribing and could otherwise be worked out from the others. More doctors in the data make it appear."
     )
     st.segmented_control("Rule", [STANDARD, PILOT], default=STANDARD, key="bi_privacy")
 
@@ -610,9 +649,11 @@ details(
         "alternative. With few new patients per doctor, one patient can move a doctor between adoption groups. The "
         "cut points (50/80% of volume, 60/30% share, 5 new patients) and build dates "
         "are our convention, not company policy; the pilot has no 2025 prescription data.",
-        "Segment barriers use the same privacy minimum as topics, so few show with 3 reps. A segment under 3 "
-        "doctors hides its shares, access issues and dollars (pooled with the next smallest if needed), so no "
-        "doctor's own numbers appear.",
+        "Segment barriers use the same privacy minimum as topics. A segment under 3 doctors shows its size only "
+        "and is left out of every share's denominator, so no doctor's own numbers appear or can be worked out.",
+        "Call allocation: each segment's share of rep calls on target doctors (CRM, Jan 1 to today) next to its "
+        "share of CDK4/6 prescriptions. A gap shows where call time and the market disagree; the call plan stays "
+        "the sales operations team's decision.",
     ],
 )
 glossary(["Brand team", "NBRx", "TRx", "Share", "Rx panel / syndicated data", "NLP topic extraction",

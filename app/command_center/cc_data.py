@@ -542,6 +542,19 @@ def _targets(
     return names, hcp_terr, rx, last_call
 
 
+def calls_by_hcp(as_of: datetime, since: datetime, set_dir: Path = CONTEXT_SET) -> dict[str, int]:
+    """Rep calls per doctor from ``since`` up to ``as_of`` (CRM records visible by then). Internal: pages
+    show totals per segment only, never a doctor's own count."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    out: dict[str, int] = {}
+    for c in visible(load_context(set_dir).calls, as_of):
+        if since <= c.occurred_at <= as_of:
+            out[c.hcp_id] = out.get(c.hcp_id, 0) + 1
+    return out
+
+
 def adoption_segments(
     as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
 ) -> tuple[list[dict], dict[str, int]]:
@@ -634,7 +647,19 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     d = dollar_defaults()
     per_issue = float(d["abandon_rate"]) * float(d["value_per_patient_usd"])
     cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
-    total_volume = sum(x["class_trx"] for x in docs.values()) or 1.0
+    # A segment under 3 doctors shows its doctor count only (A14 doctor minimum). Its doctors are left out of
+    # every share's denominator, so no hidden number can be worked out by subtracting the others from 100%
+    # (A18's aim), and no other segment has to be hidden with it (Kira, Dec 13: Defend, 9 doctors, was hidden
+    # only because 'Too early to tell' had 1 doctor; SPEC v1.35).
+    sizes: dict[str, int] = {}
+    for x in docs.values():
+        sizes[x["segment"]] = sizes.get(x["segment"], 0) + 1
+    shown = {h for h, x in docs.items() if sizes[x["segment"]] >= hcp_seg.MIN_SEGMENT_DOCTORS}
+    total_volume = sum(docs[h]["class_trx"] for h in shown) or 1.0
+    # Call allocation (Kira, Dec 13): each segment's share of rep calls on target doctors next to its share of
+    # class volume, the standard targeting check. Calls from Jan 1 to the as-of date; totals per segment only.
+    calls = calls_by_hcp(as_of, datetime(as_of.year, 1, 1))
+    total_calls = sum(calls.get(h, 0) for h in shown) or 1
     open_issues: dict[str, int] = {}
     known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
@@ -653,29 +678,20 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
             "segment": s,
             "doctors": len(members),
             "volume_share": sum(x["class_trx"] for x in members) / total_volume,
+            "call_share": sum(calls.get(h, 0) for h, x in docs.items() if x["segment"] == s) / total_calls,
             "kisqali_new_share": (sum(x["nbrx"] for x in members) / class_n) if class_n else None,
             "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
             "open_access_issues": open_issues.get(s, 0),
             "starts_at_risk_usd": open_issues.get(s, 0) * per_issue,
             "small": len(members) < hcp_seg.MIN_SEGMENT_DOCTORS,
         })  # fmt: skip
-    # A segment of one or two doctors would show those doctors' own prescription numbers, so its rates
-    # are hidden (counts and actions stay). Volume shares add up to 100%, so if exactly one share is
-    # hidden, the next smallest is hidden too and the hidden one can't be worked out (A18's rule).
-    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden as
-    # well. Totals are known (the headline), so the hidden segments together must hold at least 3 doctors;
-    # if not, the next smallest segment is hidden too. Shares are hidden by the same rule.
+    # A segment of one or two doctors would show those doctors' own numbers: count only. Its doctors are
+    # already outside the share denominators above, so nothing hidden can be recovered by subtraction.
+    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden.
     for r in rows:
         if r["small"]:
-            r["volume_share"] = r["kisqali_new_share"] = None
+            r["volume_share"] = r["kisqali_new_share"] = r["call_share"] = None
             r["open_access_issues"] = r["starts_at_risk_usd"] = r["not_called"] = None
-    while 0 < sum(
-        r["doctors"] for r in rows if r["small"]
-    ) < hcp_seg.MIN_SEGMENT_DOCTORS and not all(r["small"] for r in rows):
-        nxt = min((r for r in rows if not r["small"]), key=lambda r: r["doctors"])
-        nxt["small"] = True
-        nxt["volume_share"] = nxt["kisqali_new_share"] = None
-        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = nxt["not_called"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]
