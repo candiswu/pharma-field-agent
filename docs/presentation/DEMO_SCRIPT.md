@@ -379,44 +379,48 @@ the demo CRM: what we just clicked.
 
 **The point of this minute:** Candis showed the *same* agents working on one call. Kira shows them
 working on *all* 292 notes at once, for a different person (the brand team) and a different decision
-(where to put effort next quarter). One engine, two apps, every number traceable.
+(where to put effort next quarter). One engine, two apps, every number traceable. The page reads top
+to bottom in the order the course taught: **result → why → where to act** (Week 1 metrics, Week 7
+"what the field hears", Week 4 segment card).
 
 **Say** (about 150 words; pause on each click):
 
 "Candis showed you one call, for one rep, this week. Same notes, same agents, but now I'm the brand
 team, and my question is quarterly: are we winning new patients, and where do we put our effort?
 
-*[headline]* Kisqali's share of new patients slipped two points to 54%, while the market grew 21%.
-Total prescriptions still rise, but that's the three-year course; new-patient share is the number
-that leads.
+*[headline and tiles]* Kisqali's share of new patients slipped two points to 54%, while the market grew
+21%. New-patient share is the number that leads; total prescriptions lag.
 
-*[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Doctors ask for
-education most: patient materials and the monitoring schedule. You never see a note, a rep or a
-doctor here, and small groups stay hidden.
+*[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Education needs lead,
+mostly patient materials and the monitoring schedule. No note, rep or doctor is ever shown here.
 
-*[segment chart]* So where do we act? This is standard segmentation: potential times share. Grow
-doctors write 36% of the market but give us 41% of their new patients, and what reps hear there is
-education. So call time and MLR-approved materials go there. Access issues are different: they go to
-the access team for every doctor, never by segment. That's the OIG rule.
+*[segment table]* So where do we act? This is the segment card from Week 4: potential times share. Grow
+doctors write 36% of the market but give us 41% of their new patients, and half of their notes ask for
+education, more than any other segment. So: more calls with approved education materials. Access
+issues go to the access team for every doctor, never by segment. That's the OIG rule.
 
 So what is all of this worth? Back to the slides."
 
-**Click:** the headline → **What the field is hearing** (tiles, then the topic bars) → **HCP
-segmentation: where to focus** (the *Where to act* card, then the market-vs-calls chart). Open
-**TRx** only if asked.
+**Click:** headline → **What the field is hearing** (tiles, then topic bars) → **HCP segmentation**
+(access line, then the Grow row of the table, then the Grow line). Open **TRx** only if asked.
 
-**If someone asks about the grey bars (share of rep calls):** "In our fictional CRM the call plan is
-almost flat, about one call a month for every doctor, so calls follow headcount, not the market. A
-real plan is tiered by decile. This chart is how a brand team checks whether execution matches the
-market; here it shows Grow at 36% of the market but 22% of calls." Never present the gap as a finding.
+**Read the table left to right, like the Week 4 card:** play → size (HCPs) → worth (share of market) →
+loyalty (Kisqali share of new patients) → what reps hear (share of the segment's notes asking for
+education: a rate, so the 45-doctor Light touch segment doesn't win by size) → calls per doctor.
+
+**If someone asks about Calls / HCP:** "They're 4 to 7 per doctor in every segment, because our fictional
+call plan is about one call a month for everyone. That's exactly the problem Week 4 opens with: one call
+plan for every doctor. The segmentation is how a brand team would fix it; we don't claim the gap as a
+finding." 
 
 **Numbers:** themes and topics = the theme agent's tags on all 292 fictional notes, counted only above a
 privacy minimum (5 notes, 3 reps, 3 doctors, A14). Share and growth = fictional prescription data
 (`brand_v5`) generated within sourced limits: Kisqali's US share of new adjuvant CDK4/6 patients is
 above 60% (S084), so the district was allowed 50–70%; courses of 3 vs 2 years (S009, S010). Segments
-= illustrative cut points on Jan–May prescriptions (A38): counts only, never shown to reps. Calls =
-CRM calls on target doctors, Jan 1–Jun 30. A segment under 3 doctors (Too early to tell, 1) is a
-count only and is left out of every share.
+= illustrative cut points on Jan–May prescriptions (A38): counts only, never shown to reps. Education
+rate = segment's notes with an education theme ÷ segment's notes read (Grow 30 of 59). Calls = CRM
+calls on target doctors, Jan 1–Jun 30. Too early to tell (1 doctor) is a count only, left out of
+every share.
 
 ## No close here
 
@@ -458,7 +462,7 @@ asked.
 | Access by territory (hand-off hours), AE reporting compliance, assistant adoption | 9 | shown / said |
 | Brand insights: headline, new patients and share, all prescriptions | Kira | shown / said |
 | What the field is hearing: theme tiles, top topics, privacy minimum | Kira | shown |
-| HCP segments, where to act, market vs calls | Kira | shown (calls: said only if asked) |
+| HCP segment card table (play, size, worth, education rate, calls), where to act | Kira | shown |
 
 ## Backup for Q&A (ready, not on stage)
 

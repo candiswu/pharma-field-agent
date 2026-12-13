@@ -660,6 +660,17 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     # class volume, the standard targeting check. Calls from Jan 1 to the as-of date; totals per segment only.
     calls = calls_by_hcp(as_of, datetime(as_of.year, 1, 1))
     total_calls = sum(calls.get(h, 0) for h in shown) or 1
+    # Notes the AI read per segment: the denominator for "what reps hear" as a rate (Week 4: rates over counts,
+    # so the 45-doctor Light touch segment doesn't win every theme by size). Same notes as the theme counts.
+    hcp_of = {
+        nid: m["hcp_id"] for nid, m in notes_meta(ROOT / insights["manifest"]["data_dir"]).items()
+    }
+    hcp_of.update({row["note_id"]: row.get("hcp_id") for row, _ in crm.validated_live_tags()})
+    seg_notes: dict[str, int] = {}
+    for rec in insights["records"]:
+        h = hcp_of.get(rec["note_id"])
+        if rec.get("status") == "complete" and h in docs:
+            seg_notes[docs[h]["segment"]] = seg_notes.get(docs[h]["segment"], 0) + 1
     open_issues: dict[str, int] = {}
     known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
@@ -679,6 +690,8 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
             "doctors": len(members),
             "volume_share": sum(x["class_trx"] for x in members) / total_volume,
             "call_share": sum(calls.get(h, 0) for h, x in docs.items() if x["segment"] == s) / total_calls,
+            "calls_per_hcp": sum(calls.get(h, 0) for h, x in docs.items() if x["segment"] == s) / len(members),
+            "notes": seg_notes.get(s, 0),
             "kisqali_new_share": (sum(x["nbrx"] for x in members) / class_n) if class_n else None,
             "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
             "open_access_issues": open_issues.get(s, 0),
@@ -691,6 +704,7 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     for r in rows:
         if r["small"]:
             r["volume_share"] = r["kisqali_new_share"] = r["call_share"] = None
+            r["calls_per_hcp"] = r["notes"] = None
             r["open_access_issues"] = r["starts_at_risk_usd"] = r["not_called"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}

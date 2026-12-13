@@ -91,8 +91,8 @@ answers one decision that person makes every week."
   PFNA adds *why*: what reps hear from each segment, from their own notes.
   - **Access, whatever the segment**: 30 open or unknown issues go to the access & reimbursement (hub) team
     whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
-    is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment chart and table show
-    no access counts or dollars, and the segment table lists education needs, objections and competitor mentions only.
+    is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment table shows
+    no access counts or dollars; its only note-based column is the education rate.
   - **Grow** (the "Where to act" line): 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all
     doctors (Jan–May; the headline's 54% is Apr–May, both correct): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
@@ -100,10 +100,12 @@ answers one decision that person makes every week."
   - **Defend** (9 doctors, 14% of volume, Kisqali 74% of new patients): the loyal high-volume doctors; regular
     service calls, keep them. "Too early to tell" has 1 doctor, so it is a count only and is left out of every share
     (no doctor's own numbers, nothing recoverable by subtraction; SPEC v1.35).
-  - **Market vs calls chart** (green = share of CDK4/6 prescriptions, gray = share of rep calls, Jan–Jun): the
-    standard targeting check. Grow 36% of the market vs 22% of calls; Light touch 20% vs 43%. **Say it honestly if
-    asked:** our fictional call plan is almost flat (about one call a month per doctor), so calls follow headcount; a
-    real plan is tiered by decile. The chart shows the method, not a discovered problem.
+  - **Segment card table** (course Week 4, slides 21 and 28; Brief 9 "themes by segment"): one row per segment,
+    read left to right: play → HCPs → share of CDK4/6 market → Kisqali share of new patients → share of the
+    segment's notes asking for education (a rate: Grow 51%, others 29–39%) → calls per HCP Jan–Jun. Each segment
+    has a different play (Week 4: same play → merge). **Calls per HCP are flat (4–7)** because our fictional call plan
+    is about one call a month for every doctor: say so if asked; it is the Week 4 opening problem ("one call plan"),
+    not a finding.
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
   2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
   why we scaled the pilot; the demo rule shows 22. Demo numbers are
@@ -127,9 +129,9 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
   A46).
 
 ## Likely questions
-- *Is the call gap real?* Not in this data: the synthetic call plan is flat by design of our generator. The chart is
-  how a brand team checks allocation; with a real, decile-tiered plan the gap would be smaller and the check still
-  useful (execution vs plan).
+- *Why are calls per doctor the same in every segment?* Our synthetic call plan is about one call a month for every
+  doctor, by design of the generator. That is the Week 4 opening problem (one call plan for everyone); the Calls / HCP
+  column is how a brand team would check the fix (execution vs plan). We don't claim it as a finding.
 - *Why 105 doctors in the segments but 74 in the notes?* 105 target doctors have prescription data; 74 of them have
   notes in the six months. Segments come from prescription data, so they cover every target.
 - *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient
