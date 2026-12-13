@@ -10,14 +10,14 @@ are in `DEMO_SCRIPT.md`. If you change a fact here, change it in the deck notes 
 
 | Part | What | Time | Ends at | Speaker |
 |---|---|---|---|---|
-| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 7:10 | 7:10 | *(team to fill in)* |
-| 2 | Slide 10: what vendors do, what we add, hand-off to the demo | 0:35 | 7:45 | *(team to fill in)* |
-| 2 | Demo Acts 1–3: the rep's Monday, one call, drug safety | 4:35 | 12:20 | Candis |
-| 2 | Field and brand insights: Overview, Field leadership, Brand insights | 3:50 | 16:10 | Kira |
-| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 3:35 | 19:45 | *(team to fill in)*; the close is Kira's |
+| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 6:45 | 6:45 | *(team to fill in)* |
+| 2 | Slide 10: what vendors do, what we add, hand-off to the demo | 0:35 | 7:20 | *(team to fill in)* |
+| 2 | Demo Acts 1–3: the rep's Monday, one call, drug safety | 4:15 | 11:35 | Candis |
+| 2 | Field and brand insights: Overview, Field leadership, Brand insights, with where to point | 4:50 | 16:25 | Kira |
+| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 3:20 | 19:45 | *(team to fill in)*; the close is Kira's |
 
 **Changed Dec 13 (proposed, check with Candis):** Kira now presents Overview and Field leadership as
-well as Brand insights, and the slides after the demo are shorter (5:30 → 3:35). Every slide now says
+well as Brand insights, and the slides after the demo are shorter (5:30 → 3:20). Every slide now says
 the problem, the business impact and the math in plain words as you go; the sections after the talk
 are backup for Q&A only. How the agents were
 improved (v13 → v15, the corrected answer keys, the fatigue miss) moved into "If asked" on slides 12
@@ -29,7 +29,7 @@ so the Hub starts at the slide numbers. Have three browser tabs ready: `rep1` (R
 
 ---
 
-## Part 1: slides 1–9 (7:10)
+## Part 1: slides 1–9 (6:45)
 
 ### Slide 1: Title (0:25 · ends 0:25)
 
@@ -81,45 +81,45 @@ Why does a stuck insurance approval matter so much? Start with one patient. Kisq
 
 *Transition:* Now we'll show what sits behind those decisions.
 
-### Slide 9: How the agents work (1:25 · ends 7:10)
+### Slide 9: How the agents work (1:00 · ends 6:45)
 
-**[Click 1]** Real call notes are confidential, so we built fictional ones, starting from researched field scenarios.
+**[Click 1]** Real call notes are confidential, so we built fictional ones from researched field scenarios.
 
-**[Click 2]** Claude writes the note text; our code sets every ID and date, so the timeline is exact.
+**[Click 2]** Claude writes the note text; our code sets every ID and date.
 
-**[Click 3]** 7,810 automatic checks, plus an AI reviewer and our own review: zero errors.
+**[Click 3]** 7,810 automatic checks plus human review: zero errors.
 
-**[Click 4]** The result: 292 notes about 74 doctors from 9 reps over six months. Built once, offline.
+**[Click 4]** 292 notes, 74 doctors, 9 reps, six months. Built once, offline.
 
-**[Click 5]** Before a visit, the large model, Opus, reads the doctor's history, but only what was known on that date. For the data scientists: a hard time cutoff, so nothing from the future leaks in.
+**[Click 5]** Before a visit, Opus reads the doctor's history, but only what was known on that date: for the data scientists, no future leakage.
 
-**[Click 6]** The brief is saved, and its quotes are checked again when the rep opens it.
+**[Click 6]** The brief is saved; its quotes are rechecked when the rep opens it.
 
-**[Click 7]** The rep sees a private recap and the open items.
+**[Click 7]** The rep sees a private recap.
 
-**[Click 8]** After a visit, three AI calls run in order. First, a small, fast model, Haiku, plus keyword rules screens for safety on its own.
+**[Click 8]** After a visit, three AI calls run in order. First, Haiku plus keyword rules screens for safety on its own.
 
-**[Click 9]** Second, Opus writes next steps and its own safety result. Every quote must appear word for word in the note; if not, it's marked incomplete, never "nothing to do".
+**[Click 9]** Second, Opus writes next steps. Every quote must appear word for word in the note, or it's marked incomplete, never "nothing to do".
 
-**[Click 10]** Third, Sonnet tags topics for the teams behind the rep.
+**[Click 10]** Third, Sonnet tags topics.
 
-**[Click 11]** Any safety flag goes to drug safety straight away, before the rep even confirms.
+**[Click 11]** Any safety flag goes to drug safety at once, before the rep confirms.
 
-**[Click 12]** The rep confirms the record and gets a private follow-up plan.
+**[Click 12]** The rep confirms the record.
 
-**[Click 13]** Then the tags reach the Field Insights Hub, as totals only. The answers we test against never reach any agent.
+**[Click 13]** Then the tags reach the Hub, as totals only. The answers we test against never reach any agent.
 
 > **If asked — deeper technical detail:** The recommendation agent has pre-call and post-call modes; the synthetic-data agent is separate. Python rejects fabricated evidence quotes and preserves who spoke. Records logged after the decision time are excluded. Human review is risk-based. The prototype uses Streamlit and SQLite, not a production CRM. The system does not train itself on rep notes. Sources: docs/ARCHITECTURE.md; src/pfna/live.py, crm.py; app/rep_assistant/views/brief.py; docs/NUMBERS.md.
 
-## Part 2: slide 10 and the live demo (9:00)
+## Part 2: slide 10 and the live demo (9:40)
 
-### Slide 10: Introducing Pharma Field Note Assistant, demo (0:35 · ends 7:45)
+### Slide 10: Introducing Pharma Field Note Assistant, demo (0:35 · ends 7:20)
 
 Before the demo, one thing you should know: Veeva and IQVIA already sell AI that drafts call notes and flags side effects. That tells you the industry wants this. What they don't publish is how you know it's right, or how one note reaches every team that needs it. That's the part we built. Two apps: the Rep Assistant is private to the rep. The Field Insights Hub gives drug safety, leadership and the brand team what their roles need, and never a rep's notes. Let's follow one rep through a Monday.
 
 **[Switch to the browser: Rep Assistant tab.]**
 
-### Act 1: Monday morning (Candis · Rep Assistant · 1:20)
+### Act 1: Monday morning (Candis · Rep Assistant · 1:00)
 
 **[Sign in as rep1. The tour opens.]**
 
@@ -135,10 +135,8 @@ and the assistant has already read every note and pulled out five things.
 "feels like it's racing." The rep never sent a report. The assistant flagged it the moment the note was
 saved, and drug safety took it in the next morning.
 
-**[Point at To do.]** Then the to-dos. A patient waiting on insurance always goes first, then the rep's
-promises to offices, oldest first. A medical question waits on Medical Information, because reps
-aren't allowed to answer it. Nothing here is ranked by how much a doctor prescribes, and every item
-shows the exact words it came from.
+**[Point at To do.]** Then the to-dos: a patient waiting on insurance first, then the rep's promises.
+Nothing is ranked by how much a doctor prescribes, and every item shows the exact words it came from.
 
 **[Sidebar → Demo date → Jun 29, 2026.]** Now fast-forward to Monday, June 29, the last week of the
 quarter. Our rep is about to walk into Dr. Feld's office.
@@ -177,7 +175,7 @@ the doctor. February's open question is now closed.
 **[Send to drug safety.]** The safety form is filled in from the note, and the patient stays blank.
 Never a name. **[Send.]** **[Confirm and submit.]** The rep confirms it and owns it.
 
-### Act 3: the same minute, behind the rep (Candis · Safety queue · 1:05 · ends 12:20)
+### Act 3: the same minute, behind the rep (Candis · Safety queue · 1:05 · ends 11:35)
 
 **[Switch to the safety_demo tab → Safety queue.]** Same system, different login. Drug safety sees
 safety and nothing else. Our report is already here, with a clock on it. **[Point at Day 0 and Day
@@ -190,78 +188,120 @@ every step has a time stamp.
 
 That's the rep and drug safety. Kira, what does this give the people who run the business?
 
-## Field and brand insights (Kira · 3:50 · ends 16:10)
+## Field and brand insights (Kira · 4:50 · ends 16:25)
 
-### Overview (0:25)
+How to read this section: **[POINT: …]** tells you exactly where on the screen to point, *what it shows*
+says which data the number comes from, and the plain text is what you say. Numbers in the text are the
+ones on screen after Candis's call; if her call didn't go through, read the screen instead (fallbacks in
+brackets).
 
-**[Switch to the leader_demo tab → Overview → What to act on.]** Leaders see counts, never a rep's
-note. Look at the top: Westchester has eleven open access issues. This morning
-it had ten. That's Candis's call, on a VP's screen the same day, weeks before it would show up in
-prescription data.
+### Overview: what a sales VP reads first (0:35)
 
-### Field leadership: the district manager's Monday (1:00)
+**[CLICK: switch to the leader_demo tab. Left menu → Overview.]**
 
-**[Field leadership.]** Two questions a district manager asks every week: are we on goal, and where are
-patients stuck?
+**[POINT: the row of four numbers at the top.]** This is the back office, and these are the four
+numbers a sales VP reads first. *What it shows: the notes and prescription data up to June 30; the small
+line under each number is its value at each month end, and the arrow compares with March 31.*
 
-**[Month picker → Mar.]** The whole page rewinds to any month end. At the end of March, 23 insurance
-problems were unresolved. **[Month picker → Jun.]** By June, 30, and 31 with today's call. That's why
-revenue at risk went up: about $70,000 for each one.
+**[POINT: "What to act on", the first row.]** Underneath is what to act on this week. Top row:
+Westchester, eleven open access issues, up to about $768,000 at risk. Eleven times $69,840. This
+morning it said ten. That's Candis's call, on a VP's screen within minutes, weeks before it would show
+up in prescription data. *[If it still says 10 and $698,400, the call wasn't confirmed: say "ten" and
+skip "this morning".]*
 
-**[Goal attainment.]** On goal? So far this year the district has 539 new patients against a goal of
-556: 97%. This quarter
-Manhattan, Central Nassau, Hudson Valley and South Suffolk are over goal. Brooklyn is lowest, at 78%.
-Territories are listed, never ranked: reps are paid on these goals, so a league table would kill trust.
+### Field leadership: the district manager's Monday (1:35)
 
-**[Open access issues → hover the blue dot.]** Where are patients stuck? Here's Mount Vernon, a new
-blue dot: Dr. Feld's coordinator, a few minutes ago. That's where the access team goes this week. You
-won't see prescription numbers next to access issues: offering help based on how much a doctor
+**[CLICK: left menu → Field leadership.]** This is the district sales manager's page: are we on goal,
+and where are patients stuck?
+
+**[POINT: the left chart, "District NBRx vs goal by month".]** Are we on goal? *What it shows: each
+green bar is the number of new Kisqali patients in the whole district in one month, from the
+prescription data; the dotted line is the monthly goal.* February dipped to 88 against a goal of 107;
+April and May are back at goal. June isn't there yet, because prescription data arrives a few weeks
+late, like the real thing. Add up January to May: 539 new patients against a goal of 556. 539 divided
+by 556 is 97%. **[POINT: the 97% in the Scorecard above.]** That's this number.
+
+**[POINT: the right chart, "NBRx goal attainment by territory, YTD".]** *What it shows: the same
+calculation, new patients divided by goal, for each of the nine territories, year to date. The dotted
+line is 100% of goal; green bars are at or above it, red bars below.* South Suffolk is highest, at 127%.
+Brooklyn is lowest, at 76%.
+
+**[POINT: the Territory scorecard table, column "Gap to goal QTD".]** This column is this quarter only,
+in new patients: Manhattan is 10 above goal, Brooklyn 8 below. **[POINT: "Reach" and "Calls vs
+plan".]** These two the manager can change this week; they move before prescriptions do. Territories
+are listed, never ranked.
+
+**[SCROLL to "Access: where are patient starts at risk?" POINT: the four numbers.]** Where are patients
+stuck? 38 access issues raised: 21 known open, 9 with no update, 8 resolved, and $69,840 at risk on each.
+
+**[POINT: the map. HOVER: the blue dot.]** *What it shows: one dot per town with open access issues;
+the bigger the dot, the more issues.* The orange dots are the last six months. This blue one is new:
+Mount Vernon, Dr. Feld's coordinator, a few minutes ago. That's where the access team goes this week.
+
+**[POINT: the "Access by territory" table, the Westchester row.]** Westchester: 14 issues raised, 11
+open or unknown, 11 times $69,840 is up to $768,240 at risk. *[Before the call: 10 and $698,400.]* And
+notice what's missing from this table: prescription numbers. Offering help based on how much a doctor
 prescribes is what regulators call an inducement.
 
-### Brand insights: the brand team's quarter (2:25)
+### Brand insights: the brand team's quarter (2:35)
 
-**[Brand insights.]** Now I'm the brand team. Every quarter we ask four things: are we winning new
-patients, what education do we build, where do we fix access, and which doctors do we focus on?
+**[CLICK: left menu → Brand insights.]** Now I'm the brand team, with four questions: are we winning
+new patients, what education do we build, where do we fix access, and which doctors? The page answers
+them top to bottom.
 
-**[Top line and tiles.]** Are we winning? Kisqali's new patients grew 16%, but the CDK4/6 market grew
-21%, so our share of new patients slipped two points, to 54%. We're growing, just slower than the
-market. Prescription data tells us that. It can't tell us why.
+**[POINT: the left tile, "NBRx (new patients / month)", 116.]** *What it shows: the prescription data.*
+Kisqali averaged 116 new patients a month in April and May, up 16% on January and February.
+**[POINT: the right tile, "NBRx share", 54%.]** Share means Kisqali's new patients divided by all new
+CDK4/6 patients. It's down two points, to 54%, because we grew 16% and the market grew 21%.
+Prescription data tells us what happened. It can't tell us why.
 
-**[What the field is hearing.]** The notes can. The assistant read all 292 pilot notes, plus Candis's
-call. Of all notes in the first quarter, 22% raised an access problem;
-in the second quarter, 13%. Education requests stayed high, about four in ten notes. **[Most common topics.]** And they're specific: patient
-materials, then the monitoring schedule, the ECG and liver tests, then prior authorizations. So the
-first thing to build, through medical-legal-regulatory review, is a monitoring-schedule guide.
+**[POINT: the four tiles under "What the field is hearing".]** The notes can. *What it shows: every
+note the topic agent read, 292 plus Candis's call, counted by what it raises.* **[POINT: "Access
+barriers", 53 notes.]** In the first quarter, 37 of 171 notes raised an access problem, 22%. In the
+second quarter, 16 of 121, 13%. That's the "down 8 points", and it's green because fewer is better.
+**[POINT: "Education needs", 112 notes.]** Education stayed high: about four in ten notes in both
+quarters.
 
-**[Access and education by payer region.]** Where do we fix access? Thirty-one insurance problems have
-no fix logged, counting Candis's call, up to about 2.2 million dollars at risk. **[Read the tile first:
-31 and $1.54M–$2.17M after the confirmed call; 30 and $1.47M–$2.10M if it didn't go through.]** The
-North region has the most access notes, 23% against 15 to 16% elsewhere, so that's where the access
-team starts. Where a region has too few notes, like competitor mentions, we hide the number, so
-nothing can be traced back to one rep or one doctor.
+**[POINT: the bar chart "Most common topics".]** *What it shows: each bar is the number of notes on one
+topic, January to June.* The top two are education: patient materials, 39 notes, and the monitoring
+schedule, 29, that's the ECG and liver tests. Third is prior authorization, 21. So the first thing to
+build, through medical-legal-regulatory review, is a monitoring-schedule guide.
 
-**[HCP segmentation.]** And which doctors? This is the segment card from class, built from two
-numbers. Potential: how many CDK4/6 prescriptions a doctor writes; the doctors writing the top half of
-all of them are high potential. And adoption: Kisqali's share of that doctor's new patients, where 60%
-or more is Kisqali-first. Each segment has its own play, and the "Moves
-when" column says what moves a doctor to a different segment. The 9 Defend doctors already give
-Kisqali 74% of their new patients: protect that. The 45 light-touch doctors are 20% of the market:
-materials, not visits. **[Point at the Grow line.]** And the 22 Grow doctors write 36% of the market,
-but Kisqali gets only 41% of their new patients. Here's what the notes add: across all doctors,
-education requests stayed flat, but in Grow they went from 44% to 61% of notes this quarter. So the
-education we build goes to the Grow doctors first.
+**[POINT: "Access and education by payer region", the two numbers on the left.]** Where do we fix
+access? Thirty-one insurance problems unresolved, up to about $2.2 million at risk. Same math as the
+dollar slide. *[Before the call: 30 and $2.10 million.]* **[POINT: the bar chart on the right.]** *What
+it shows: the district's three payer regions, three reps each. The orange bar is the share of that
+region's notes raising an access problem; the green bar, education.* North: 23% of notes raise access,
+against 16% and 15% in the other two. So access help starts in the North. Education is high everywhere,
+36 to 41%. **[POINT: the grey line under the chart.]** Competitor mentions aren't drawn by region:
+fewer than 5 notes from 3 reps about 3 doctors, so we hide them. Nothing on this page can point to one
+rep or one doctor.
 
-Three decisions for the brand team: build the monitoring guide, start access help in the North, and
+**[POINT: the "HCP segmentation" table.]** And which doctors? This is the segment card from class. Each
+doctor gets two numbers from the prescription data. Potential: the doctors writing the top half of all
+CDK4/6 prescriptions are high potential. And Kisqali's share of that doctor's new patients: 60% or more
+is Kisqali-first. **[POINT: across the column headings.]** Each row: the segment's play, what moves a
+doctor out of it, how many doctors, their share of all CDK4/6 prescriptions, Kisqali's share of their
+new patients, and how often their notes ask for education. **[POINT: the Grow row.]** Grow: 22 doctors writing
+36% of the market, but Kisqali gets only 41% of their new patients.
+
+**[POINT: the arrow line under the table, "Grow doctors (22)".]** And here's what the notes add. In the
+first quarter, 16 of the Grow doctors' 36 notes asked for education, 44%. In the second, 14 of 23, 61%.
+Across all doctors it stayed flat. Small numbers, so it's directional, but it says where the education
+goes first.
+
+So, three decisions for the brand team: build the monitoring guide, start access help in the North, and
 point education at the Grow doctors. All from notes reps were already writing. Is it worth running?
-**[Switch to the slides: slide 11.]**
+**[CLICK: switch to the slides, slide 11.]**
+
 
 ---
 
-## Part 3: back to the slides, 11–14 (3:35)
+## Part 3: back to the slides, 11–14 (3:20)
 
-### Slide 11: What would it cost to run? (0:30 · ends 16:40)
+### Slide 11: What would it cost to run? (0:15 · ends 16:40)
 
-What would it cost? About four cents for a visit brief and four to eight cents to process a note, so 8 to 12 cents a visit. A hundred reps making five visits a day is 10,000 visits a month: under $1,200 in AI costs. The real costs are CRM integration, security and human review, not the model.
+Cost: 8 to 12 cents a visit in AI calls, so under $1,200 a month for 10,000 visits. The real costs are CRM integration, security and human review.
 
 > **If asked:** $0.037 per brief (held-out run, API-equivalent; median 6.4 s); $0.04–0.08 measured per
 > live note (docs/BUDGET.md). 100 reps × 5 visits × 20 days = 10,000 visits; × ($0.037 + $0.04–0.08) =
@@ -365,7 +405,10 @@ and listed in `docs/NUMBERS.md`. All data is fictional. Dollars are estimates at
 - **Goal attainment** = actual new patients ÷ goal, summed over months whose data is published (Rx data
   arrives about 2 weeks late). District year to date: 539.4 ÷ 556 = **97%**. At Mar 31: 199.8 ÷ 214 =
   **93%**, so the arrow says +4 points. Goals are fictional.
-- **Territory this quarter (Apr–May)**: same formula per territory: Manhattan 121%, Brooklyn 78%.
+- **Territory, year to date** (the red and green bar chart on Field leadership): same formula per
+  territory, Jan–May. South Suffolk 127% highest, Brooklyn 76% lowest, Manhattan 97% (red, just below).
+- **Territory, this quarter** (the "Gap to goal QTD" column, in new patients): Manhattan +10 (121%),
+  Brooklyn −8 (78%). Don't mix the two: the chart is year to date, the column is this quarter.
 - **NBRx growth**: average per month in Apr–May vs Jan–Feb. Kisqali 116 a month, **+16%**. All CDK4/6
   new patients **+21%**.
 - **Share of new patients** = Kisqali new patients ÷ all CDK4/6 new patients: **54%** in Apr–May, 2 points
@@ -377,7 +420,8 @@ and listed in `docs/NUMBERS.md`. All data is fictional. Dollars are estimates at
 ### 3. What the field is hearing (Brand insights)
 
 - **Theme share** = notes with that theme ÷ all notes read that quarter. Q1 has 171 notes, Q2 has 121.
-  Access barriers **22% → 13%**, education **39% → 37%**. The arrow is the change in points.
+  Access barriers 37 of 171 = **22%** → 16 of 121 = **13%** (the tile's "−8 pts": 21.6 − 13.2,
+  rounded). Education 67 of 171 = **39%** → 45 of 121 = **37%**. The arrow is the change in points.
 - **Topics** = notes per topic, Jan–Jun: patient materials 39, monitoring schedule 29, prior
   authorization 21. Catch-all "other" topics and every safety mention are left out.
 - **By payer region** = theme notes ÷ the region's notes. North access **23%** vs 15–16% elsewhere
@@ -444,6 +488,8 @@ Say these only if you are ahead of time. All are in `DEMO_SCRIPT_WORD_FOR_WORD.m
 - Act 3: the "six of seventeen" safety-net line (slide 13 covers it); the dollars explanation on the
   Overview (slide 8 already did it); assistant adoption on Field leadership.
 - Slides 11–14 were shortened on Dec 13; the full earlier wording is in the deck's speaker notes.
+- Slide 9's clicks were shortened, and Act 1's to-do details (Dr. Castellano's pharmacist, Dr. Osei's
+  medical question) cut, to make room for the Field Insights Hub walkthrough.
 
 ## If the numbers on screen differ from the slides
 
