@@ -207,17 +207,17 @@ open access issue puts about $70,000 at risk. **[Point at the range.]** It's a r
 issues are known to be open and the rest have no update, and we don't guess. It's a sized
 opportunity for a pilot to test, not a forecast.
 
-**[What to act on.]** Now look at the top. North has eleven open access issues. This morning it had
-ten. That's our call, on a VP's screen the same day, weeks before it would show up in prescription
-data. **[North → Open.]**
+**[What to act on.]** Now look at the top. Westchester has eleven open access issues. This morning it
+had ten. That's our call, on a VP's screen the same day, weeks before it would show up in prescription
+data. **[Westchester → Open.]**
 
 ### Field leadership (1:00)
 
 This is the district manager's Monday. *(optional)* **[Month picker: Mar, then back to Jun.]** Any
 month-end, one click.
 
-**[Goal attainment.]** First, are we on goal? The district is close, at 97%. This quarter Central,
-Central Plains, North Valley and South Bay are over goal. South is lowest, at 78%.
+**[Goal attainment.]** First, are we on goal? The district is close, at 97%. This quarter Manhattan,
+Central Nassau, Hudson Valley and South Suffolk are over goal. Brooklyn is lowest, at 78%.
 
 **[Open access issues.]** Then the question that changes this week's plan: where are patients stuck
 on insurance? **[Hover the blue dot.]** Here's Mount Vernon, a new blue dot. That's Dr. Feld's
@@ -233,20 +233,24 @@ That's this week. Kira, what about the quarter?
 
 ## Kira: the quarter (Kira · Brand insights · 1:00)
 
-Thanks. This part only works because reps actually write. **[Brand insights.]**
+Thanks. This part only works because reps actually write. **[Brand insights.]** I'm the brand team now,
+and every quarter we ask: are we winning new patients, and what do we fix?
 
-Every quarter, the brand team asks one question: are we winning new patients? One line answers it.
-Kisqali's share of new patients slipped to 54%, while the market grew 21%. We're growing, just
-slower than the market.
+One line answers the first question. Kisqali's share of new patients slipped to 54%, while the market
+grew 21%. We're growing, just slower than the market.
 
 Why? Instead of a few stories from the field, the assistant read all 292 notes. **[What the field is
-hearing.]** Doctors keep asking for education, patient materials and monitoring schedules most of
-all. And patients keep hitting insurance barriers.
+hearing.]** Doctors keep asking for education: patient materials and the monitoring schedule most of
+all. That tells us what education to build.
 
-**[Which doctors → Where to act.]** So where do we act? Every open access issue goes to the access
-team, whatever the doctor's segment. And the 22 "Grow" doctors write 36% of the market, but Kisqali
-gets only 41% of their new patients, against 55% overall. That's where extra visits and approved
-materials go next quarter.
+**[Access and education by payer region.]** Where do we fix access? Thirty insurance problems have no
+fix logged, up to 2.1 million dollars at risk, and the North region has the most. These go to the
+access team for every doctor, never by segment. That's the law.
+
+**[HCP segmentation.]** And where do we focus? This is the segment card we learned in class. The 22
+Grow doctors write 36% of the market, but Kisqali gets only 41% of their new patients, and their
+requests for education went from 44% to 61% of their notes this quarter. That's where the approved
+materials go next.
 
 So what is all of this worth? **[Switch to the slides.]** Back to the slides.
 
@@ -279,8 +283,12 @@ dollars on screen) come from the fictional pilot data and the apps' own code (`d
 | 18% of new oral cancer prescriptions are never picked up | Doshi et al., JCO 2018 (S066) |
 | 100 of 105 test cases | First held-out run, answers frozen beforehand; "passed all automatic checks" (`docs/NUMBERS.md`) |
 | Day 0 and the 15-day deadline for serious, unexpected events | 21 CFR 314.80 (S013) |
-| District at 97% of goal; South lowest at 78% this quarter | Fictional, illustrative goals (`docs/NUMBERS.md`; Field leadership goal table, Apr–May) |
+| District at 97% of goal; Brooklyn lowest at 78% this quarter | Fictional, illustrative goals (`docs/NUMBERS.md`; Field leadership goal table, Apr–May) |
 | Help based on prescribing volume = inducement | OIG guidance (S075); our rule A2 |
+| Share of new patients 54%, market +21%; 292 notes; education leads | Fictional Rx data `brand_v5` and the theme agent's tags (`docs/NUMBERS.md`) |
+| 30 insurance problems, up to $2.1M; North region most (23% of notes) | Brand insights access tiles and payer-region chart; regions = A39; North's lead is built into the fictional payer rules |
+| Grow: 22 doctors, 36% of market, Kisqali 41%; education asks 44% → 61% | Brand insights segment table (course Week 4 card); A38 cut points; 36 and 23 notes, directional |
+| Theme agent 94% precision and recall (if asked) | 40 random notes labeled blind, 28 clear-cut (`scripts/score_themes.py`; draft labels) |
 
 ## Ready if asked
 
