@@ -137,10 +137,21 @@ DESCRIPTION = {
 TYPICAL_SUPPORT = {
     GROW: "Invest: more calls",
     DEFEND: "Protect: keep calls",
-    DEVELOP: "Educate: targeted materials",
+    DEVELOP: "Educate: materials",
     MAINTAIN: "Sustain: remote + email",
     LIGHT: "Digital first",
     EARLY: "Revisit next build",
+}
+# Exit trigger per segment (Week 4, slide 28: every persona has one). Not new data or policy: each is the
+# cut point in segment_of() that moves a doctor to another segment at the next build.
+_KF = f"{SHARE_CUTS[0]:.0%}"
+EXIT_TRIGGER = {
+    GROW: f"Kisqali ≥{_KF} → Defend",
+    DEFEND: f"Kisqali <{_KF} → Grow",
+    DEVELOP: f"Kisqali ≥{_KF} → Maintain",
+    MAINTAIN: f"Kisqali <{_KF} → Develop",
+    LIGHT: f"Leaves bottom {1 - POTENTIAL_CUTS[1]:.0%} → up",
+    EARLY: f"{MIN_CLASS_STARTS}+ new patients → assigned",
 }
 
 

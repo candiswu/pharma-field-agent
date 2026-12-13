@@ -396,7 +396,8 @@ mostly patient materials and the monitoring schedule. No note, rep or doctor is 
 
 *[segment table]* So where do we act? This is the segment card from Week 4: potential times share. Grow
 doctors write 36% of the market but give us 41% of their new patients, and half of their notes ask for
-education, more than any other segment. So: more calls with approved education materials. Access
+education, more than any other segment, and rising: 44% last quarter, 61% this quarter. So: more calls
+with approved education materials. When Kisqali passes 60% of their new patients, they move to Defend. Access
 issues go to the access team for every doctor, never by segment. That's the OIG rule.
 
 So what is all of this worth? Back to the slides."
@@ -407,6 +408,12 @@ So what is all of this worth? Back to the slides."
 **Read the table left to right, like the Week 4 card:** play → size (HCPs) → worth (share of market) →
 loyalty (Kisqali share of new patients) → what reps hear (share of the segment's notes asking for
 education: a rate, so the 45-doctor Light touch segment doesn't win by size) → calls per doctor.
+Columns 2 and 3 are the Week 4 persona: the **play** and the **exit trigger** ("Moves when"), straight from
+our cut points (60% Kisqali share; bottom 20% of volume), not new data.
+
+**If someone asks about the 44% → 61% trend:** "It's on 36 and 23 notes, so directional. It's shown only because
+both quarters pass the privacy minimum." **If asked about regions:** "Each territory has about one rep, so
+no region passes the 3-rep minimum. We'd need more reps per region, not a rule change."
 
 **If someone asks about Calls / HCP:** "They're 4 to 7 per doctor in every segment, because our fictional
 call plan is about one call a month for everyone. That's exactly the problem Week 4 opens with: one call
