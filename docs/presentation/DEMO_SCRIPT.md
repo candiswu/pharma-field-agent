@@ -392,11 +392,13 @@ question is quarterly: are we winning new patients, and what do we fix?
 *[headline and tiles]* Kisqali's share of new patients slipped two points to 54%, while the market grew
 21%.
 
-*[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Education needs lead:
+*[What the field is hearing]* Why? This is all 292 pilot notes plus the call Candis just logged, read by the theme agent. Education needs lead:
 patient materials and the monitoring schedule. That tells us what education to build.
 
-*[Access and education by payer region]* Where to fix access: 30 insurance problems have no fix logged,
-up to $2.1 million at risk, highest in the North region. These go to the access team for every doctor.
+*[Access and education by payer region]* Where to fix access: 31 insurance problems have no fix logged,
+counting the one Candis just logged, up to about $2.2 million at risk, highest in the North region.
+(Read the tile first: 31 and $1.54M–$2.17M expected after the confirmed live call; if the call didn't
+go through it shows 30 and $1.47M–$2.10M, so say "30… up to $2.1 million".) These go to the access team for every doctor.
 
 *[segment table]* And where to focus: the Week 4 segment card. Grow doctors write 36% of the market,
 give Kisqali only 41% of their new patients, and their education asks are rising, 44% to 61%. That's
