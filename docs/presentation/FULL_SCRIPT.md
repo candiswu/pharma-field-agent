@@ -6,18 +6,20 @@ are the speaker notes from the Google Slides deck "PFNA Final Presentation (v3)"
 `DEMO_SCRIPT_WORD_FOR_WORD.md`, cut to fit (cut lines listed at the end). Clicks, logins and the reset
 are in `DEMO_SCRIPT.md`. If you change a fact here, change it in the deck notes too.
 
-## Timeline (19:30, leaves 30 s spare)
+## Timeline (19:45, leaves 15 s spare)
 
 | Part | What | Time | Ends at | Speaker |
 |---|---|---|---|---|
-| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 7:30 | 7:30 | *(team to fill in)* |
-| 2 | Slide 10 hand-off to the demo | 0:20 | 7:50 | *(team to fill in)* |
-| 2 | Demo Acts 1–3: the rep's Monday, one call, drug safety | 4:35 | 12:25 | Candis |
-| 2 | Field and brand insights: Overview, Field leadership, Brand insights | 3:50 | 16:15 | Kira |
-| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 3:15 | 19:30 | *(team to fill in)*; the close is Kira's |
+| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 7:10 | 7:10 | *(team to fill in)* |
+| 2 | Slide 10: what vendors do, what we add, hand-off to the demo | 0:35 | 7:45 | *(team to fill in)* |
+| 2 | Demo Acts 1–3: the rep's Monday, one call, drug safety | 4:35 | 12:20 | Candis |
+| 2 | Field and brand insights: Overview, Field leadership, Brand insights | 3:50 | 16:10 | Kira |
+| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 3:35 | 19:45 | *(team to fill in)*; the close is Kira's |
 
 **Changed Dec 13 (proposed, check with Candis):** Kira now presents Overview and Field leadership as
-well as Brand insights, and the slides after the demo are shorter (5:30 → 3:15). How the agents were
+well as Brand insights, and the slides after the demo are shorter (5:30 → 3:35). Every slide now says
+the problem, the business impact and the math in plain words as you go; the sections after the talk
+are backup for Q&A only. How the agents were
 improved (v13 → v15, the corrected answer keys, the fatigue miss) moved into "If asked" on slides 12
 and 13.
 
@@ -27,95 +29,93 @@ so the Hub starts at the slide numbers. Have three browser tabs ready: `rep1` (R
 
 ---
 
-## Part 1: slides 1–9 (7:30)
+## Part 1: slides 1–9 (7:10)
 
-### Slide 1: Title (0:15 · ends 0:15)
+### Slide 1: Title (0:25 · ends 0:25)
 
-Hi everyone. We're Mualla, Kira, Candis and Umnia. Our project is the Pharma Field Note Assistant, or PFNA. We wanted to see whether AI could help pharma field teams make better use of the notes they already write, without adding unnecessary work or compromising safety.
+Hi everyone. We're Mualla, Kira, Candis and Umnia, and this is the Pharma Field Note Assistant, PFNA. In one sentence: after every doctor visit, a pharma sales rep writes a short note, and hidden in those notes are patients stuck on insurance, possible side effects and doctors' questions. PFNA makes sure each one reaches the team that owns it, and turns all the notes together into decisions for sales leadership and the brand team.
 
 *Transition:* Let's start with what happens after a field visit.
 
-### Slide 2: Challenges in pharmaceutical field operations (0:40 · ends 0:55)
+### Slide 2: Challenges in pharmaceutical field operations (0:45 · ends 1:10)
 
-A sales rep visits a healthcare professional, discusses approved product information and then documents the conversation in the company's CRM. The note might mention a request for trial data, a patient waiting on insurance approval, or a possible side effect. The problem is that all three can be buried in the same free-text paragraph. The rep has to remember what was promised, determine who should handle each request and keep track of what changed at the next visit. Notes are often short because they're company records, so we didn't want our solution to depend on reps writing longer notes. We wanted to make their existing documentation more useful.
+A sales rep visits a doctor, talks only about approved product information, and then writes a note in the company's CRM. That note might mention a request for trial data, a patient waiting on insurance approval, or a possible side effect, all in the same free-text paragraph. When IQVIA scanned 23,000 rep call notes, it found 109 possible adverse events sitting in them. Today the rep has to remember what was promised, work out who should handle each request, and track what changed by the next visit. Notes are short, because reps know they're company records, so we didn't want a solution that depends on reps writing more. We wanted the notes they already write to do more.
 
 > **If asked:** The project addresses follow-up after a rep knows which doctor to visit; it is not a targeting or HCP-ranking model. Source: docs/BUSINESS_CASE.md; final report.
 
-### Slide 3: Why this matters in pharma (0:40 · ends 1:35)
+### Slide 3: Why this matters in pharma (0:30 · ends 1:40)
 
-In pharma, missing a follow-up is more than an administrative inconvenience. On the access side, unresolved insurance or reimbursement issues can delay a patient's treatment. On the safety side, a possible adverse event needs to reach the appropriate team quickly, even if the note is vague. Clinical or off-label questions should be handled by medical affairs rather than answered by a sales assistant. And if similar problems keep coming up across a territory, leadership and brand teams need to know where to focus their support. These are different responsibilities, so we designed the system to keep them separate.
+Each of those things has a different owner and a different cost. A patient stuck on insurance may never start treatment: that's the access team's job. A possible side effect has to reach drug safety fast, by law and by company policy. A clinical question must go to medical affairs, because reps aren't allowed to answer it. So the core job is routing: the right item to the right team, kept separate.
 
 *Transition:* That distinction also determines what each stakeholder should see.
 
-### Slide 4: Business impact across stakeholders (0:40 · ends 2:15)
+### Slide 4: Business impact across stakeholders (0:45 · ends 2:25)
 
-We looked at four groups and asked what decision each group actually needs to make. For the rep, it's what to prepare and what still needs to be followed up. For field leadership, it's which territories need more access support. For drug safety, it's whether potential reports are complete and forwarded on time. For the brand team, it's what education to build, where to fix access by payer region, and which doctor segments to focus on. Access is never shown by doctor segment. Importantly, the rep's individual notes and ratings are not a management dashboard. Managers see territory-level information. These are the decisions we want to improve, not outcomes we've already proven.
+We started from four groups, and for each one asked: what decision changes, and which number they already track moves? The rep: what to fix at the next visit, measured as open follow-ups closed. Field leadership: where to send the access team, measured as time to resolve an access issue and new patients against goal. Drug safety: is every possible side effect reported within one business day. The brand team: what education to build, where to fix access and which doctors to focus on, measured as share of new patients. And managers never see a rep's individual notes: reps are paid on these goals, so trust matters.
 
 > **If asked:** Separate rep and back-office apps were introduced after feedback about incentive pay and rep trust. Source: docs/presentation/FINAL_OUTLINE.md; docs/deliverables/PFNA_final_report.pdf.
 
-### Slide 5: Kisqali: launch and competitive landscape (0:55 · ends 3:10)
+### Slide 5: Kisqali: launch and competitive landscape (0:50 · ends 3:15)
 
-We chose Kisqali, Novartis's oral CDK4/6 inhibitor. It was originally launched for advanced breast cancer in 2017, and the indication expanded to high-risk HR-positive, HER2-negative early breast cancer in 2024. Our fictional field data is set in the first half of 2026, so we're looking at the continued execution of that indication expansion rather than simulating the initial launch day. In the adjuvant setting, the treatment can last up to three years alongside endocrine therapy. That makes access and continuity especially important. There are also heart and liver monitoring requirements, new clinical education needs and competition from Verzenio, or abemaciclib. Together, these make Kisqali a useful setting for testing whether a field-note assistant can support the different teams involved.
+We chose Kisqali, a Novartis breast cancer pill. Since 2024 it's approved for early breast cancer: patients take it for up to three years after surgery, with hormone therapy, to lower the chance the cancer comes back. Doctors call this adjuvant treatment; the drug class is CDK4/6 inhibitors. Three things make it a hard product in the field. It's a long, expensive course, so insurance approval matters. It needs heart and liver monitoring, so doctors need education. And there's a competitor already used in this setting, Lilly's Verzenio. The brand is real; every doctor, note and prescription in our project is fictional, set in the first half of 2026.
 
 > **If asked:** The brand and indication are real; all doctor, call-note and prescription data in the prototype are fictional. We do not make comparative efficacy or treatment recommendations. Project sources S001, S092; docs/BUSINESS_CASE.md.
 
-### Slide 6: Supporting Kisqali’s early breast cancer uptake (0:55 · ends 4:05)
+### Slide 6: Supporting Kisqali’s early breast cancer uptake (0:45 · ends 4:00)
 
-Kisqali was approved for early breast cancer in September 2024, so by 2026 the job is winning uptake, and our data shows it isn't won yet: Kisqali's share of new patients slipped to 54% while the market grew 21%. We see three ways PFNA could help. First, patient access: if a prior authorization remains unresolved, the rep can identify it and hand it off to the reimbursement team, while leadership can prioritize support by territory. Second, field execution: the rep comes to the next visit with the previous conversation and outstanding requests already organized. Clinical questions go to medical affairs. Third, brand feedback: recurring barriers, education needs and competitor mentions can be surfaced in aggregate. The point is to give the right team useful information earlier, not to push reps to prescribe more. We'd eventually measure new-patient prescriptions, access resolution time and whether reps actually adopt the tool. We haven't demonstrated a prescribing lift.
+Kisqali was approved for early breast cancer in September 2024, so by 2026 the job is winning uptake, and in our data it isn't won yet: Kisqali's share of new patients slipped to 54% while the market grew 21%. PFNA helps in three ways. Access: a stalled prior authorization, the insurer's pre-approval, gets to the reimbursement team instead of sitting in a note. Field execution: the rep walks into the next visit knowing what was promised, and clinical questions go to medical affairs. Brand feedback: education needs, access barriers and competitor mentions are counted across every note, not picked from a few anecdotes. The goal is getting the right team the information sooner, not pushing reps to sell harder, and we haven't shown a prescribing lift.
 
 *Transition:* Here are a few examples of the requests we handle.
 
-### Slide 7: Use cases: before and after a field visit (0:35 · ends 4:40)
+### Slide 7: Use cases: before and after a field visit (0:30 · ends 4:30)
 
-Before a visit, PFNA helps the rep prepare using previous notes. After a visit, it helps identify what needs to happen next. A pending prior authorization belongs with access and reimbursement; a rash is a potential safety signal for drug safety, not a diagnosis; a request for trial evidence belongs with medical affairs. Competitor mentions can contribute to aggregated brand insights. These are suggested actions and simulated workflows, not automatic emails, referrals or new medical advice. We'll show how this works with one note in the demo.
+Here's what that looks like. Before a visit, the assistant prepares the rep from past notes. After a visit, it routes each item: a pending prior authorization to the reimbursement team, a patient's rash to drug safety, as a possible signal, not a diagnosis, a request for trial data to medical affairs, and competitor comments into the brand team's totals. It suggests; people decide and send.
 
 > **If asked:** The system only points to approved medical/legal/regulatory materials by name; it does not generate new promotional claims.
 
-### Slide 8: Quantifying the financial opportunity (1:15 · ends 5:55)
+### Slide 8: Quantifying the financial opportunity (1:15 · ends 5:45)
 
-To put the access problem into financial terms, our team estimated the list-price value of an adjuvant Kisqali treatment course at about $388,000 per starting patient. We then applied an 18% historical abandonment assumption for oral oncology prescriptions. That gives us about $69,840 in modeled value at risk per unresolved access issue. In the approved fictional data, reps raised 38 access issues by the end of June: 21 are known to be still open and 9 have no update, giving $1.47 million to $2.10 million at risk. Eight issues the offices report as resolved represent about $559,000 in modeled value at stake. We count each issue once, even when it comes up in multiple visits. If we use a much more conservative treatment value of $100,000, the open issues still represent $0.38 million to $0.54 million at risk. This is a way for leadership to prioritize access support, not revenue PFNA has generated or recovered.
+Why does a stuck insurance approval matter so much? Start with one patient. Kisqali's list price is $15,280 for each four-week cycle. In the main trial, most patients finished the full course and some stopped early, which works out to about 25 cycles on average. So one patient who starts is worth about $388,000 at list price. About 18% of new prescriptions for oral cancer drugs are never picked up, often because of cost or insurance. So each unresolved access issue puts 18% of $388,000, about $69,840, at risk. In our fictional district of nine reps, reps raised 38 access issues by the end of June. 21 are known to be still open and 9 have no update. 21 times $69,840 is $1.47 million; 30 times is $2.10 million. It's a range because we don't guess what happened to the 9. Even at a conservative $100,000 per patient, it's $0.38 to $0.54 million. This tells leadership where to send access help first. It is not revenue PFNA created.
 
 > **If asked — calculation:** $15,280 list price per 28-day cycle × 25.4 expected cycles ≈ $388k. Expected cycles use 62.8% × 39 plus 19.7% × 4.5; other discontinuation reasons count as zero in this lower-bound model. $388k × 18% = $69,840; ×21 = $1,466,640; ×30 = $2,095,200; ×8 = $558,720. Conservative $100k × 18% × 8 = $144,000 modeled protected. The 18% is from all approved oral cancer prescriptions in 2014–15, not a measured Kisqali-specific rate. No rebates, net-price estimates or causal effects are modeled. Sources: docs/NUMBERS.md (Dec 13), DOLLAR_MODEL.md, ASSUMPTIONS.md A10/A19; S064–S066/S094.
 
 *Transition:* Now we'll show what sits behind those decisions.
 
-### Slide 9: How the agents work (1:35 · ends 7:30)
+### Slide 9: How the agents work (1:25 · ends 7:10)
 
-**[Click 1]** Scenario design: Because real CRM notes are confidential, we first built fictional field scenarios based on the team's research.
+**[Click 1]** Real call notes are confidential, so we built fictional ones, starting from researched field scenarios.
 
-**[Click 2]** Data generation: Python sets the structured fields, including IDs and dates. Claude writes the note prose.
+**[Click 2]** Claude writes the note text; our code sets every ID and date, so the timeline is exact.
 
-**[Click 3]** Data checks: Automated checks, an AI reviewer and human review check the data. The approved dataset passed 7,810 automated checks with zero errors and two documented warnings.
+**[Click 3]** 7,810 automatic checks, plus an AI reviewer and our own review: zero errors.
 
-**[Click 4]** Approved dataset: That gives us 292 fictional notes across 74 doctors and 9 reps. This is an offline development step, not something that runs every time a rep uses the app.
+**[Click 4]** The result: 292 notes about 74 doctors from 9 reps over six months. Built once, offline.
 
-**[Click 5]** Pre-call: At runtime, Python orchestrates the system with a SQLite demo CRM. Opus uses only the doctor's history available at the decision time.
+**[Click 5]** Before a visit, the large model, Opus, reads the doctor's history, but only what was known on that date. For the data scientists: a hard time cutoff, so nothing from the future leaks in.
 
-**[Click 6]** Saved brief: The current Visit Prep interface loads a previously generated brief and rechecks its evidence.
+**[Click 6]** The brief is saved, and its quotes are checked again when the rep opens it.
 
-**[Click 7]** Rep Assistant: The rep sees a private recap, open items and talking points.
+**[Click 7]** The rep sees a private recap and the open items.
 
-**[Click 8]** Haiku + rules: When a new note is submitted, a separate safety screen checks it using label-based keywords and Haiku.
+**[Click 8]** After a visit, three AI calls run in order. First, a small, fast model, Haiku, plus keyword rules screens for safety on its own.
 
-**[Click 9]** Opus: The recommendation agent extracts evidence, suggests next steps and produces its own safety result.
+**[Click 9]** Second, Opus writes next steps and its own safety result. Every quote must appear word for word in the note; if not, it's marked incomplete, never "nothing to do".
 
-**[Click 10]** Sonnet: The third call suggests structured field tags.
+**[Click 10]** Third, Sonnet tags topics for the teams behind the rep.
 
-**[Click 11]** Drug safety: The combined safety result sends possible signals or incomplete processing to our simulated queue before rep confirmation.
+**[Click 11]** Any safety flag goes to drug safety straight away, before the rep even confirms.
 
-**[Click 12]** Rep Assistant: The rep confirms the record and gets private next steps.
+**[Click 12]** The rep confirms the record and gets a private follow-up plan.
 
-**[Click 13]** Field Insights Hub: After confirmation, tags are accepted or sent for review. Leadership sees aggregates. Both workflows check source evidence; the answer keys are kept separate from the agents.
+**[Click 13]** Then the tags reach the Field Insights Hub, as totals only. The answers we test against never reach any agent.
 
 > **If asked — deeper technical detail:** The recommendation agent has pre-call and post-call modes; the synthetic-data agent is separate. Python rejects fabricated evidence quotes and preserves who spoke. Records logged after the decision time are excluded. Human review is risk-based. The prototype uses Streamlit and SQLite, not a production CRM. The system does not train itself on rep notes. Sources: docs/ARCHITECTURE.md; src/pfna/live.py, crm.py; app/rep_assistant/views/brief.py; docs/NUMBERS.md.
 
-## Part 2: slide 10 and the live demo (8:45)
+## Part 2: slide 10 and the live demo (9:00)
 
-### Slide 10: Introducing Pharma Field Note Assistant (demo) (0:20 · ends 7:50)
+### Slide 10: Introducing Pharma Field Note Assistant, demo (0:35 · ends 7:45)
 
-We built two separate applications, because reps and management need different information. The Rep
-Assistant is private to the rep. The Field Insights Hub gives leadership, drug safety and the brand
-team what their roles need, and never a rep's notes. Let's follow one rep through a Monday.
+Before the demo, one thing you should know: Veeva and IQVIA already sell AI that drafts call notes and flags side effects. That tells you the industry wants this. What they don't publish is how you know it's right, or how one note reaches every team that needs it. That's the part we built. Two apps: the Rep Assistant is private to the rep. The Field Insights Hub gives drug safety, leadership and the brand team what their roles need, and never a rep's notes. Let's follow one rep through a Monday.
 
 **[Switch to the browser: Rep Assistant tab.]**
 
@@ -177,7 +177,7 @@ the doctor. February's open question is now closed.
 **[Send to drug safety.]** The safety form is filled in from the note, and the patient stays blank.
 Never a name. **[Send.]** **[Confirm and submit.]** The rep confirms it and owns it.
 
-### Act 3: the same minute, behind the rep (Candis · Safety queue · 1:05 · ends 12:25)
+### Act 3: the same minute, behind the rep (Candis · Safety queue · 1:05 · ends 12:20)
 
 **[Switch to the safety_demo tab → Safety queue.]** Same system, different login. Drug safety sees
 safety and nothing else. Our report is already here, with a clock on it. **[Point at Day 0 and Day
@@ -190,12 +190,12 @@ every step has a time stamp.
 
 That's the rep and drug safety. Kira, what does this give the people who run the business?
 
-## Field and brand insights (Kira · 3:50 · ends 16:15)
+## Field and brand insights (Kira · 3:50 · ends 16:10)
 
 ### Overview (0:25)
 
-**[Switch to the leader_demo tab → Overview → What to act on.]** This is the back office. Leaders see
-counts, never a rep's note. Look at the top: Westchester has eleven open access issues. This morning
+**[Switch to the leader_demo tab → Overview → What to act on.]** Leaders see counts, never a rep's
+note. Look at the top: Westchester has eleven open access issues. This morning
 it had ten. That's Candis's call, on a VP's screen the same day, weeks before it would show up in
 prescription data.
 
@@ -208,9 +208,9 @@ patients stuck?
 problems were unresolved. **[Month picker → Jun.]** By June, 30, and 31 with today's call. That's why
 revenue at risk went up: about $70,000 for each one.
 
-**[Goal attainment.]** On goal? New patients are at 97% of goal for the district. This quarter
+**[Goal attainment.]** On goal? So far this year the district has 539 new patients against a goal of
+556: 97%. This quarter
 Manhattan, Central Nassau, Hudson Valley and South Suffolk are over goal. Brooklyn is lowest, at 78%.
-Next to it are the leading indicators managers already track, reach and calls against the call plan.
 Territories are listed, never ranked: reps are paid on these goals, so a league table would kill trust.
 
 **[Open access issues → hover the blue dot.]** Where are patients stuck? Here's Mount Vernon, a new
@@ -228,8 +228,8 @@ patients, what education do we build, where do we fix access, and which doctors 
 market. Prescription data tells us that. It can't tell us why.
 
 **[What the field is hearing.]** The notes can. The assistant read all 292 pilot notes, plus Candis's
-call. Access complaints fell from 22% of notes in the first quarter to 13% in the second. Education
-requests stayed high, about four in ten notes. **[Most common topics.]** And they're specific: patient
+call. Of all notes in the first quarter, 22% raised an access problem;
+in the second quarter, 13%. Education requests stayed high, about four in ten notes. **[Most common topics.]** And they're specific: patient
 materials, then the monitoring schedule, the ECG and liver tests, then prior authorizations. So the
 first thing to build, through medical-legal-regulatory review, is a monitoring-schedule guide.
 
@@ -240,8 +240,10 @@ North region has the most access notes, 23% against 15 to 16% elsewhere, so that
 team starts. Where a region has too few notes, like competitor mentions, we hide the number, so
 nothing can be traced back to one rep or one doctor.
 
-**[HCP segmentation.]** And which doctors? This is the segment card from class: prescribing potential
-against Kisqali's share of each doctor's new patients. Each segment has its own play, and the "Moves
+**[HCP segmentation.]** And which doctors? This is the segment card from class, built from two
+numbers. Potential: how many CDK4/6 prescriptions a doctor writes; the doctors writing the top half of
+all of them are high potential. And adoption: Kisqali's share of that doctor's new patients, where 60%
+or more is Kisqali-first. Each segment has its own play, and the "Moves
 when" column says what moves a doctor to a different segment. The 9 Defend doctors already give
 Kisqali 74% of their new patients: protect that. The 45 light-touch doctors are 20% of the market:
 materials, not visits. **[Point at the Grow line.]** And the 22 Grow doctors write 36% of the market,
@@ -255,23 +257,19 @@ point education at the Grow doctors. All from notes reps were already writing. I
 
 ---
 
-## Part 3: back to the slides, 11–14 (3:15)
+## Part 3: back to the slides, 11–14 (3:35)
 
-### Slide 11: What would it cost to run? (0:30 · ends 16:45)
+### Slide 11: What would it cost to run? (0:30 · ends 16:40)
 
-About four cents for a visit brief and four to eight cents for a live note. At 10,000 visits a month,
-that's under $1,200 in model calls. The real costs are CRM integration, security and human review,
-not the model.
+What would it cost? About four cents for a visit brief and four to eight cents to process a note, so 8 to 12 cents a visit. A hundred reps making five visits a day is 10,000 visits a month: under $1,200 in AI costs. The real costs are CRM integration, security and human review, not the model.
 
 > **If asked:** $0.037 per brief (held-out run, API-equivalent; median 6.4 s); $0.04–0.08 measured per
 > live note (docs/BUDGET.md). 100 reps × 5 visits × 20 days = 10,000 visits; × ($0.037 + $0.04–0.08) =
 > $770–1,170 a month. Excludes hosting, integration, security, reviewer labor and support.
 
-### Slide 12: Does the AI improve on keyword rules? (0:45 · ends 17:30)
+### Slide 12: Does the AI improve on keyword rules? (0:55 · ends 17:35)
 
-Is it right? We wrote the answers before running anything, and tested on doctors the prompt never saw.
-Our official first run passed 100 of 105 cases. Keyword rules passed 61. The gap is biggest on open
-items: whether a problem is still open at the next visit. The AI got all 21 right, keyword rules 11.
+Is it right? For the data scientists: we wrote the expected answers before running anything and froze them. We split by doctor, not by note, so no test doctor's history was seen during tuning: 25 doctors for development, 21 held out. A case passes only if every check passes: the right action, the right team, real quotes, the right speaker and the right safety call. On the held-out set, our official first run passed 100 of 105 cases, 95%, with a confidence interval of 89 to 98%. Keyword rules passed 61. The gap is biggest on open items, whether a problem is still open at the next visit: 21 of 21 against 11. And the topic tagger behind the brand page scored 94% precision and recall on a blind sample we labeled.
 
 > **If asked — how we got there:** the first held-out run (v13) passed 100/105. Four failures were
 > mistakes in our own answer key: corrected, logged in eval/answers/CHANGELOG.md, frozen again. The
@@ -282,13 +280,9 @@ items: whether a problem is still open at the next visit. The AI got all 21 righ
 > clear-cut notes labeled blind (draft labels). Small synthetic test, not proof of production
 > performance.
 
-### Slide 13: What happens when the AI misses something? (0:45 · ends 18:15)
+### Slide 13: What happens when the AI misses something? (0:50 · ends 18:25)
 
-And safety? On the held-out tests, the system caught all 16 safety cases. It over-flags on purpose,
-64% precision, because a false alarm costs a reviewer a minute and a missed side effect can't be
-undone. In the pilot, reps themselves sent 11 of 17 possible side effects on time. Through the
-assistant's flag, all 17 reached drug safety on time. If processing fails, the note goes to drug
-safety marked incomplete, never as "no concern".
+And safety? On the held-out tests, the system caught all 16 safety cases. With only 8 distinct events behind them, the true catch rate could be as low as 63%, which is why there are two independent checks. It over-flags on purpose, 64% precision, because a false alarm costs a reviewer a minute and a missed side effect can't be undone. In the pilot, reps themselves sent 11 of 17 possible side effects on time. Through the assistant's flag, all 17 reached drug safety on time. And if processing fails, the note goes to drug safety marked incomplete, never as "no concern".
 
 > **If asked — the miss we found:** in v13 the pre-call brief missed a vague "a lot of fatigue with
 > CDK4/6 inhibitors"; the independent screen caught it, and v15 now catches it itself. That's why
@@ -298,14 +292,9 @@ safety marked incomplete, never as "no concern".
 > flags it (A36, narrowed Dec 11); every safety flag goes to drug safety regardless. One business day
 > is our company-policy assumption A4.
 
-### Slide 14: Recommendation: test PFNA in the field (1:15 · ends 19:30)
+### Slide 14: Recommendation: test PFNA in the field (1:20 · ends 19:45)
 
-We don't recommend rolling this out yet. We recommend a two-quarter pilot: PFNA territories against
-matched territories that keep today's workflow. We'd measure the time from an access issue to therapy
-start, new-patient prescriptions in both groups, safety reports on time, and whether reps use it.
-Before expanding: no missed safety signal in the audit, no drop in tested accuracy, and sign-off from
-compliance, drug safety and medical. Our limits: fictional data, one brand, 105 test cases, and
-list-price estimates.
+We don't recommend rolling this out yet. We recommend a two-quarter pilot: PFNA territories against matched territories that keep today's workflow. The main measure is time from an access issue to the patient's first fill; new-patient prescriptions in both groups come second, along with safety reports on time and whether reps use it. Before expanding: no missed safety signal in the audit, no drop in tested accuracy, and sign-off from compliance, drug safety and medical. Our limits: fictional data, one brand, 105 test cases, list-price estimates, and the data is partly circular, since one model family wrote the notes and is graded on them. Only real notes remove that.
 
 **(Kira, the close.)** One conversation. By the time our rep reached the car, drug safety had the
 report, the access team had the appeal, leadership had it on the map, and brand had it in the
@@ -322,7 +311,7 @@ quarter's story. A two-quarter pilot tells us how many more patients it gets to 
 
 ---
 
-## How PFNA differs from what exists today (for Q&A)
+## Backup for Q&A: how PFNA differs from what exists today (the short version is said on slide 10)
 
 **Say it first, before someone else does:** the big vendors already sell parts of this, which proves the
 need. Veeva's Vault CRM agents (from Dec 2025) turn dictation into a draft call report and flag
@@ -348,7 +337,7 @@ claim they lack these features, only that they don't show them.
 
 ---
 
-## The math behind every number (for practice and Q&A)
+## Backup for Q&A: the math behind every number (the key steps are said on the slides and in the demo)
 
 Every number is computed by the apps' own code (`app/command_center/cc_data.py`, `src/pfna/segments.py`)
 and listed in `docs/NUMBERS.md`. All data is fictional. Dollars are estimates at list price.
