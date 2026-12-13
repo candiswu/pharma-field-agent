@@ -46,7 +46,7 @@ def tour() -> None:
     if step == 0:
         n = len(plan.hcps_for(user["rep_id"]))
         st.markdown(
-            f"**Hi {common.first_name()}, you're already set up.**\n\n"
+            f"**{common.greet('Hi')}, you're already set up.**\n\n"
             f"- Your territory and your **{n} doctors** come from your company's call plan, so "
             "there's nothing to type in.\n"
             "- The app reads only **your own** notes and follow-up log.\n"

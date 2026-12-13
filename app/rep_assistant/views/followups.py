@@ -71,7 +71,7 @@ older = sorted((i for i in open_items if i.age_days > RECENT_DAYS), key=lambda i
 
 ui.header(
     "Today",
-    f"Good morning, {common.first_name()}. Here's what needs you, from your own notes.",
+    f"{common.greet('Good morning')}. Here's what needs you, from your own notes.",
     eyebrow=f"{now:%A}, {common.fmt_day(now)}",
 )
 parts = []
