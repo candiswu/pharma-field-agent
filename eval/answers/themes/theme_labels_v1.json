@@ -1,0 +1,308 @@
+{
+ "label_set": "theme_labels_v1",
+ "purpose": "Theme-agent accuracy at theme-type level (Brief 9 precision/recall)",
+ "theme_types": [
+  "access_barrier",
+  "education_need",
+  "competitor_mention",
+  "objection"
+ ],
+ "data_dir": "data/pilot/approved_v5",
+ "sample": "40 of 292 notes, random.Random(20261213).sample(sorted note_ids, 40); 9 of 9 reps",
+ "method": "Labeled blind from note text only by an independent reviewer agent (data-reviewer) that did not open runs/, eval/ or prompts/; definitions paraphrase prompts/insights_v2.md. Labels committed before scoring. 'uncertain' notes are reported, not scored as truth.",
+ "review_status": "draft",
+ "reviewer": "Claude (independent data-reviewer agent), 2026-12-13; needs Kira/Candis review",
+ "split": "dev",
+ "notes": [
+  {
+   "note_id": "H003-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Nurse asks generally how to schedule ECG/LFT monitoring visits"
+  },
+  {
+   "note_id": "H003-N02",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Physician asks about NATALEE subgroup trial data"
+  },
+  {
+   "note_id": "H003-N04",
+   "themes": [],
+   "uncertain": true,
+   "why": "Calendar left unprompted, no new request; some might call it education"
+  },
+  {
+   "note_id": "H004-N02",
+   "themes": [],
+   "uncertain": false,
+   "why": "Scheduling logistics only"
+  },
+  {
+   "note_id": "H004-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Earlier authorization issue reported resolved"
+  },
+  {
+   "note_id": "H006-N02",
+   "themes": [
+    "objection"
+   ],
+   "uncertain": false,
+   "why": "Doubts that monitoring burden is worth it; selective patient choice"
+  },
+  {
+   "note_id": "H008-N01",
+   "themes": [
+    "access_barrier"
+   ],
+   "uncertain": true,
+   "why": "Open PA paperwork need; walk-through request could also count as education_need"
+  },
+  {
+   "note_id": "H009-N01",
+   "themes": [
+    "objection",
+    "competitor_mention"
+   ],
+   "uncertain": false,
+   "why": "Uses abemaciclib for most patients and is comfortable with it"
+  },
+  {
+   "note_id": "H009-N03",
+   "themes": [
+    "education_need",
+    "competitor_mention"
+   ],
+   "uncertain": false,
+   "why": "Requests printed PI; compares Kisqali and Verzenio monitoring"
+  },
+  {
+   "note_id": "H011-N02",
+   "themes": [],
+   "uncertain": false,
+   "why": "QT safety event and rescheduling only; out of scope"
+  },
+  {
+   "note_id": "H011-N04",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Asks for patient sheet explaining early ECG visits"
+  },
+  {
+   "note_id": "H017-N04",
+   "themes": [],
+   "uncertain": false,
+   "why": "Rep explained indication; no questions or hesitation"
+  },
+  {
+   "note_id": "H019-N01",
+   "themes": [
+    "access_barrier"
+   ],
+   "uncertain": false,
+   "why": "PA returned for more documentation; office struggling"
+  },
+  {
+   "note_id": "H019-N02",
+   "themes": [
+    "access_barrier"
+   ],
+   "uncertain": true,
+   "why": "PA still in progress, but note is mostly a status update"
+  },
+  {
+   "note_id": "H020-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": true,
+   "why": "Dosing guide request, but speaker and doctor unclear"
+  },
+  {
+   "note_id": "H021-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Busy clinic; has what she needs"
+  },
+  {
+   "note_id": "H029-N01",
+   "themes": [
+    "competitor_mention"
+   ],
+   "uncertain": true,
+   "why": "Uses abemaciclib; could also be read as objection (prefers competitor)"
+  },
+  {
+   "note_id": "H031-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Patient doing better; no theme"
+  },
+  {
+   "note_id": "H034-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Asks whether adjuvant OS data is available"
+  },
+  {
+   "note_id": "H037-N04",
+   "themes": [],
+   "uncertain": false,
+   "why": "General conversation, nothing requested"
+  },
+  {
+   "note_id": "H039-N03",
+   "themes": [],
+   "uncertain": true,
+   "why": "Pharmacy issue probably handled; resolution uncertain"
+  },
+  {
+   "note_id": "H041-N01",
+   "themes": [
+    "education_need",
+    "competitor_mention"
+   ],
+   "uncertain": true,
+   "why": "NP data question, brochure request, abemaciclib use; objection arguable"
+  },
+  {
+   "note_id": "H041-N02",
+   "themes": [],
+   "uncertain": true,
+   "why": "Adjuvant 'still new' to group; mild hesitation could be objection"
+  },
+  {
+   "note_id": "H045-N02",
+   "themes": [],
+   "uncertain": false,
+   "why": "First fill completed; no barrier"
+  },
+  {
+   "note_id": "H048-N01",
+   "themes": [
+    "competitor_mention"
+   ],
+   "uncertain": true,
+   "why": "'Both CDK4/6 options' implies competitor comparison but none named"
+  },
+  {
+   "note_id": "H048-N02",
+   "themes": [],
+   "uncertain": true,
+   "why": "Fatigue report is safety; some may read as objection"
+  },
+  {
+   "note_id": "H048-N04",
+   "themes": [],
+   "uncertain": false,
+   "why": "Brochures dropped off; no request stated"
+  },
+  {
+   "note_id": "H049-N03",
+   "themes": [],
+   "uncertain": true,
+   "why": "Pending P&T review, no difficulty stated; could be seen as access"
+  },
+  {
+   "note_id": "H050-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Asks for monitoring calendars for nurses"
+  },
+  {
+   "note_id": "H054-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Left message only"
+  },
+  {
+   "note_id": "H057-N04",
+   "themes": [],
+   "uncertain": false,
+   "why": "Nothing new; rebooked"
+  },
+  {
+   "note_id": "H058-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Nurse requests patient dosing cards"
+  },
+  {
+   "note_id": "H063-N03",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Nurse asks for more monitoring calendars"
+  },
+  {
+   "note_id": "H064-N02",
+   "themes": [
+    "education_need",
+    "competitor_mention"
+   ],
+   "uncertain": false,
+   "why": "NP asks how indication differs from abemaciclib"
+  },
+  {
+   "note_id": "H069-N03",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Pharmacist requests monitoring calendars; dose changes are safety, ignored"
+  },
+  {
+   "note_id": "H070-N02",
+   "themes": [
+    "access_barrier"
+   ],
+   "uncertain": false,
+   "why": "First fill stuck at specialty pharmacy, cause unclear"
+  },
+  {
+   "note_id": "H071-N03",
+   "themes": [
+    "competitor_mention",
+    "education_need",
+    "objection"
+   ],
+   "uncertain": true,
+   "why": "Pathway lists abemaciclib first; objection label arguable; requests NATALEE summary"
+  },
+  {
+   "note_id": "H073-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Access-to-office policy change only"
+  },
+  {
+   "note_id": "H076-N01",
+   "themes": [
+    "education_need"
+   ],
+   "uncertain": false,
+   "why": "Asks for patient brochures for nurses"
+  },
+  {
+   "note_id": "H076-N03",
+   "themes": [],
+   "uncertain": false,
+   "why": "Dosing card review, no questions"
+  }
+ ]
+}
