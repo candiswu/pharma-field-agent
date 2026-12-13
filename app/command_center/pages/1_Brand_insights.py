@@ -21,9 +21,11 @@ from cc_data import (
     BRAND,
     CONTEXT_SET,
     INSIGHTS_RUNS,
+    REGION_THEMES,
     analysed_notes_by_quarter,
     dollar_defaults,
     load_insights,
+    region_theme_rates,
     risk_range,
     segment_summary,
     territory_of,
@@ -326,6 +328,44 @@ if topics:
 else:
     st.info("Every topic is too small to show under the privacy rule.")
 
+# By payer region (Brief 9: themes by segment and region). A territory is one rep, so it can never pass the
+# privacy minimum; a payer region has three reps (A39), so most cells can. Access by region is allowed (OIG A2 is
+# about prescriber value, not geography).
+rr = region_theme_rates(run, as_of, th)
+if any(r["rate"] is not None for r in rr):
+    st.subheader(
+        "By payer region",
+        help="Share of each region's field notes with each theme, Jan–Jun. Region = the payer region the rep's "
+        "territory sits in (three reps each). Blank = under the privacy minimum (with a second cell hidden so it "
+        "can't be worked out by subtraction). A single territory is one rep, so it is never shown.",
+    )
+    rdf = pd.DataFrame(rr)
+    reg_df = (
+        rdf.assign(Theme=rdf.theme_type.map(lambda x: THEME_TYPE_LABELS[ThemeType(x)]))
+        .pivot(index="region", columns="Theme", values="rate")
+        .reindex(
+            index=[g for g in ("North", "Central", "South") if g in set(rdf.region)],
+            columns=[THEME_TYPE_LABELS[ThemeType(t)] for t in REGION_THEMES],
+        )
+        .mul(100)
+    )
+    reg_df.insert(
+        0, "Notes read", rdf.groupby("region")["notes_read"].first().reindex(reg_df.index)
+    )
+    reg_df = reg_df.reset_index().rename(columns={"region": "Region"})
+    st.dataframe(
+        reg_df, hide_index=True, width="stretch",
+        column_config={
+            "Region": st.column_config.TextColumn(width=90),
+            "Notes read": st.column_config.NumberColumn(width=90),
+            **{c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
+               for c in reg_df.columns if c not in ("Region", "Notes read")},
+        },
+    )  # fmt: skip
+    st.caption(
+        "Blank = too few notes, reps or doctors to show (privacy minimum). Region = payer region, 3 reps each."
+    )
+
 # ---- 4. Where to act: HCP segments from prescription data, with what reps hear from each ----
 # Moved here from the separate HCP segments page (Candis, Dec 11; Kira's review): segmentation is the
 # brand and commercial analytics team's tool, so it sits with the brand's view of the field.
@@ -371,11 +411,17 @@ else:
             float(dd["value_per_patient_usd"]),
         )
         st.markdown(
-            f"→ **Access team:** {n_all} open or unknown access issues, whatever the segment ({rng} at risk, est.)",
-            help=f"Issues with no resolution logged go to the access & reimbursement team whatever the segment: "
-            f"offering help by prescribing volume is the inducement pattern OIG warns about. Revenue at risk {rng} "
-            f"({s['open_known_total']} known open up to {n_all} open or unknown, × 18% abandonment × lifetime "
-            "value) is an estimate at list price (WAC), before gross-to-net, not a forecast.",
+            f"→ **Access team:** {n_all} insurance problems reps logged (prior authorization, coverage) have no fix "
+            f"recorded yet: about {rng} in revenue at risk (est.). The access team helps every doctor, whatever the "
+            "segment.",
+            help=f"{n_all} = {s['open_known_total']} still open (sent to the hub, or the office says still open) + "
+            f"{n_all - s['open_known_total']} with no follow-up logged. Revenue at risk {rng} = problems × "
+            f"{float(dd['abandon_rate']):.0%} of patients who abandon therapy when access fails × "
+            f"${float(dd['value_per_patient_usd']) / 1e3:,.0f}K lifetime value per patient: low end counts the "
+            f"{s['open_known_total']} still open, high end all {n_all}. At list price (WAC), before discounts "
+            "(gross-to-net): an estimate, not a forecast. Why 'whatever the segment': offering access help "
+            "according to how much a doctor prescribes is the inducement pattern OIG warns about, so access is "
+            "never split by segment.",
         )
 
     # The segment card table (Week 4, slides 21 and 28): who they are, what they are worth, what reps hear (a rate,
@@ -507,25 +553,6 @@ else:
             st.caption(
                 f"{s['no_data']} target doctors have no prescription data in this build: unknown, not zero."
             )
-
-# ---- 5. By territory (shown only if the privacy minimum lets anything through) ----
-reg = pd.DataFrame(aggregate(rows, ["theme_type", "territory"], th))
-vis = reg[~reg.suppressed]
-if not vis.empty:  # in this small pilot every region is under the privacy floor, so it stays hidden
-    st.subheader("By territory")
-    vis = vis.assign(Theme=vis.theme_type.map(lambda x: THEME_TYPE_LABELS[ThemeType(x)]))
-    st.altair_chart(
-        alt.Chart(vis)
-        .mark_bar(cornerRadiusEnd=4)
-        .encode(
-            y=alt.Y("territory:N", title=None),
-            x=alt.X("notes:Q", title="Notes", stack=True),
-            color=alt.Color("Theme:N", title=None, legend=alt.Legend(orient="top")),
-            tooltip=["territory", "Theme", "notes"],
-        )
-        .properties(height=160),
-        width="stretch",
-    )
 
 # ---- fine print: tables, privacy setting, method ----
 with st.expander("Tables: every theme and month", icon=":material/table:"):

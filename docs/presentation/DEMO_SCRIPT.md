@@ -392,7 +392,7 @@ team, and my question is quarterly: are we winning new patients, and where do we
 21%. New-patient share is the number that leads; total prescriptions lag.
 
 *[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Education needs lead,
-mostly patient materials and the monitoring schedule. No note, rep or doctor is ever shown here.
+mostly patient materials and the monitoring schedule, in every payer region. No note, rep or doctor is ever shown here.
 
 *[segment table]* So where do we act? This is the segment card from Week 4: potential times share. Grow
 doctors write 36% of the market but give us 41% of their new patients, and half of their notes ask for
@@ -412,8 +412,13 @@ Columns 2 and 3 are the Week 4 persona: the **play** and the **exit trigger** ("
 our cut points (60% Kisqali share; bottom 20% of volume), not new data.
 
 **If someone asks about the 44% → 61% trend:** "It's on 36 and 23 notes, so directional. It's shown only because
-both quarters pass the privacy minimum." **If asked about regions:** "Each territory has about one rep, so
-no region passes the 3-rep minimum. We'd need more reps per region, not a rule change."
+both quarters pass the privacy minimum." **If asked about regions:** "The By payer region table groups three
+reps per region, so it passes the privacy minimum; a single territory is one rep, so we never show it."
+
+**If asked about the access line:** "30 insurance problems, mostly prior authorization, have no fix logged:
+21 confirmed still open, 9 with nothing logged. If about 18% of those patients give up, that's $1.47M to $2.10M
+at list price. The access team helps every doctor the same way; by law you can't offer that help by how much
+a doctor prescribes."
 
 **If someone asks about Calls / HCP:** "They're 4 to 7 per doctor in every segment, because our fictional
 call plan is about one call a month for everyone. That's exactly the problem Week 4 opens with: one call
