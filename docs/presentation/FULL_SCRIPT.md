@@ -204,7 +204,8 @@ numbers a sales VP reads first. *What it shows: the notes and prescription data 
 line under each number is its value at each month end, and the arrow compares with March 31.*
 
 **[POINT: "What to act on", the first row.]** Underneath is what to act on this week. Top row:
-Westchester, eleven open access issues, up to about $768,000 at risk. Eleven times $69,840. This
+Westchester, eleven open access issues, up to about $768,000 at risk. Eleven times $69,840, the
+number from our dollar slide: 18% of a $388,000 patient. This
 morning it said ten. That's Candis's call, on a VP's screen within minutes, weeks before it would show
 up in prescription data. *[If it still says 10 and $698,400, the call wasn't confirmed: say "ten" and
 skip "this morning".]*
