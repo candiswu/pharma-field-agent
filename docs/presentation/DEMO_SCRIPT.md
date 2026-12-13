@@ -377,28 +377,70 @@ the demo CRM: what we just clicked.
 
 ## Kira: the quarter (Brand insights · 1:00)
 
-**Say:** "Every quarter the brand team asks one question: are we winning new patients? One line
-answers it. Kisqali's share of new patients slipped to 54%, while the market grew 21%.
+**The point of this minute:** Candis showed the *same* agents working on one call. Kira shows them
+working on *all* 292 notes at once, for a different person, **the brand team** (brand manager, brand
+insights), and a different decision: what to fix and where to focus next quarter. One engine, two apps,
+every number traceable. The page answers the brand team's three questions in order (BUSINESS_CASE §3):
+**are we winning → what is the field hearing (what education to build, where to fix access) → where to
+focus** (Week 1 metrics, Week 7 "what the field hears", Week 4 segment card).
 
-Why? Listen to the field. Doctors keep asking for education, patient materials and monitoring
-schedules most of all, and patients keep hitting insurance barriers. That's all 292 notes, read by
-the assistant; small topics stay hidden so no doctor can be singled out.
+**Say** (about 150 words; pause on each click):
 
-So where do we act? Every open access issue goes to the access team, whatever the doctor's segment.
-And the 22 Grow doctors write 36% of the market, but Kisqali gets only 41% of their new patients,
-against 55% overall. That's where call time and approved materials go next quarter.
+"Candis showed you one call, for one rep. Same notes, same agents, but now I'm the brand team, and my
+question is quarterly: are we winning new patients, and what do we fix?
+
+*[headline and tiles]* Kisqali's share of new patients slipped two points to 54%, while the market grew
+21%.
+
+*[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Education needs lead:
+patient materials and the monitoring schedule. That tells us what education to build.
+
+*[Access and education by payer region]* Where to fix access: 30 insurance problems have no fix logged,
+up to $2.1 million at risk, highest in the North region. These go to the access team for every doctor.
+
+*[segment table]* And where to focus: the Week 4 segment card. Grow doctors write 36% of the market,
+give Kisqali only 41% of their new patients, and their education asks are rising, 44% to 61%. That's
+where the materials go.
 
 So what is all of this worth? Back to the slides."
 
-**Click:** the headline → the two tiles (*short:* open **All prescriptions** only if asked) → **What
-the field is hearing** (the four themes vs last quarter, the top topics, the privacy chip) → **Which
-doctors** → **Where to act**.
+**Click:** headline → **What the field is hearing** (tiles, then topic bars) → **Access and education by
+payer region** (the two tiles, then the North bar) → **HCP segmentation** (the Grow row, then the Grow
+line). Open **TRx** only if asked.
 
-**Numbers:** themes and topics = the AI's tags on all 292 fictional notes, counted only above a
+**Read the segment table left to right, like the Week 4 card:** segment → play → exit trigger ("Moves
+when") → size (HCPs) → worth (% of market) → loyalty (Kisqali share of new patients) → what reps hear
+(% of the segment's notes asking for education: a rate, so the 45-doctor Light touch segment doesn't
+win by size). Play and exit trigger are the Week 4 persona; triggers come straight from our cut points
+(60% Kisqali share; bottom 20% of volume), not new data.
+
+**Q&A answers:**
+- *Why is access by region and not by segment?* "By law (OIG) you can't offer access help based on how much
+  a doctor prescribes, so access never appears by segment. By region is fine: it points the brand team at
+  payers." The 30 = 21 confirmed still open + 9 with nothing logged; $1.47M–$2.10M = problems × 18% who give
+  up × lifetime value, at list price. An estimate, not a forecast.
+- *Why is North highest on access (23% vs 15–16%)?* "Consistent with our fictional payer rules, which require
+  prior authorization more often there. The generator builds that in, so it's a demonstration, not a discovery."
+- *Where are competitors and objections by region?* "Too few notes per region to pass the privacy minimum
+  (for example 3 competitor notes in North). We name them under the chart instead of showing empty bars."
+- *Why not by territory?* "Each territory is one rep. The minimum is three reps, so a territory is never shown."
+- *Is the 44% → 61% real?* "It's on 36 and 23 notes, so directional; shown only because both quarters pass the
+  privacy minimum."
+- *What about calls per doctor?* "Our fictional call plan is about one call a month for every doctor, so
+  calls don't vary by segment. That's the Week 4 problem segmentation fixes; we left calls off the page
+  because they're a sales-operations number, not the brand team's."
+- *How accurate is the theme agent?* "On 40 randomly drawn notes labeled blind, it scored 94% precision and
+  94% recall on the 28 clear-cut notes (87% and 93% counting the 12 arguable ones). The labels are a draft
+  the team still reviews." (`python scripts/score_themes.py`; labels in `eval/answers/themes/`.)
+
+**Numbers:** themes and topics = the theme agent's tags on all 292 fictional notes, counted only above a
 privacy minimum (5 notes, 3 reps, 3 doctors, A14). Share and growth = fictional prescription data
 (`brand_v5`) generated within sourced limits: Kisqali's US share of new adjuvant CDK4/6 patients is
-above 60% (S084), so the district was allowed 50–70%; courses of 3 vs 2 years (S009, S010). Segments
-= draft rules on Jan–May prescriptions (A38): counts only, never shown to reps.
+above 60% (S084), so the district was allowed 50–70%; courses of 3 vs 2 years (S009, S010). Payer regions
+= A39 (North, Central, South; three reps each). Segments = illustrative cut points on Jan–May
+prescriptions (A38): counts only, never shown to reps. Education rate = segment's notes with an
+education theme ÷ segment's notes read (Grow 30 of 59). Too early to tell (1 doctor) is a count only,
+left out of every share.
 
 ## No close here
 
@@ -440,7 +482,7 @@ asked.
 | Access by territory (hand-off hours), AE reporting compliance, assistant adoption | 9 | shown / said |
 | Brand insights: headline, new patients and share, all prescriptions | Kira | shown / said |
 | What the field is hearing: theme tiles, top topics, privacy minimum | Kira | shown |
-| HCP segments, where to act | Kira | shown |
+| Access and education by payer region; HCP segment card table (play, exit trigger, size, worth, education rate) | Kira | shown |
 
 ## Backup for Q&A (ready, not on stage)
 

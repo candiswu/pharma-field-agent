@@ -64,7 +64,7 @@ with top[1]:
     m[0].metric("Open", summary["open"], help="Waiting for a drug safety decision.")
     m[1].metric("Due soon", summary["in_window"], help="Inside the one-business-day window.")
     m[2].metric(
-        "Reached drug safety on time",
+        "On time to drug safety",
         f"{summary['reached_on_time']} of {summary['reach_judged']}"
         if summary["reach_judged"]
         else "–",
@@ -320,12 +320,17 @@ for n, i in enumerate(todo):
 taken = by_state.get("taken_in", [])
 if taken:
     caught = [i for i in taken if i.get("rep_forward") == "never"]
-    st.markdown(f"**Taken in by drug safety ({len(taken)})**")
+    n_flag = sum(1 for i in taken if i.get("kind") == "flag")
+    st.markdown(
+        f"**Taken in by drug safety ({len(taken)})**: {n_flag} possible adverse events and "
+        f"{len(taken) - n_flag} unclear notes sent for review",
+        help="Reps report anything that might be safety information; drug safety decides whether it is a case. "
+        "Unclear notes are ones the checks could not call either way, so a person read them.",
+    )
     if caught:
-        st.caption(
-            f"{len(caught)} of these reached drug safety only through the assistant's flag: the rep never "
-            "sent a report. Each row says why it may have been missed. Reps report anything that might "
-            "be safety information; drug safety decides whether it is a case."
+        st.markdown(
+            f"{len(caught)} of the {n_flag} possible adverse events reached drug safety only through the "
+            "assistant's flag: the rep never sent a report. The last column says why it may have been missed."
         )
     st.dataframe(
         pd.DataFrame(
@@ -333,12 +338,15 @@ if taken:
                 {
                     "Doctor or practice": who(i)[0],
                     "Record": i["key"],
+                    "Type": "Possible AE" if i.get("kind") == "flag" else "Unclear, reviewed",
                     "Company aware (Day 0)": stamp(i["learned_at"]),
                     "Reached drug safety": stamp(i["reached_at"]),
                     "Within one business day": "yes"
                     if i.get("reached_at") and i.get("due") and i["reached_at"] <= i["due"]
                     else "no",
-                    "Rep's report": REP_FORWARD.get(i.get("rep_forward"), "–"),
+                    "Rep's report": REP_FORWARD.get(i.get("rep_forward"), "–")
+                    if i.get("kind") == "flag"
+                    else "n/a (unclear note)",
                     "Report no.": ", ".join(
                         dict.fromkeys(r["report_id"] for r in i.get("reports") or [])
                     ),
@@ -429,19 +437,20 @@ if run_dir:
                     if st.button("Confirm", key=f"sl-nar-{nid}"):
                         decide(item, "not_a_report", why)
 
-st.caption(
-    ui.plain(
-        "Target: the report reaches drug safety within one business day of the rep hearing it (a company "
-        "convention, A4); a weekend deadline moves to Monday. Day 0 is the day the rep heard it (company "
-        "awareness); Day 15 is the regulatory date for a serious and unexpected case (21 CFR 314.80). "
-        "Seriousness is drug safety's judgement: the 'possible serious outcome' chip only shows words such "
-        "as 'hospitalized' in the note, and those cards are listed first. Product complaints also go to "
-        "the separate quality complaint intake (A34). 'Missing' lists the minimum case details (patient, "
-        "reporter, product, event; a patient is identifiable from any detail, no name needed) the note "
-        "does not document; intake collects them. Quotes are word for word from the note. "
-        "Earlier intake decisions in the pilot follow one stated rule. No commercial "
-        "actions or prescription data appear here."
+with st.expander("How this works", icon=":material/info:"):
+    st.markdown(
+        ui.plain(
+            "Target: the report reaches drug safety within one business day of the rep hearing it (a company "
+            "convention, A4); a weekend deadline moves to Monday. Day 0 is the day the rep heard it (company "
+            "awareness); Day 15 is the regulatory date for a serious and unexpected case (21 CFR 314.80). "
+            "Seriousness is drug safety's judgement: the 'possible serious outcome' chip only shows words such "
+            "as 'hospitalized' in the note, and those cards are listed first. Product complaints also go to "
+            "the separate quality complaint intake (A34). 'Missing' lists the minimum case details (patient, "
+            "reporter, product, event; a patient is identifiable from any detail, no name needed) the note "
+            "does not document; intake collects them. Quotes are word for word from the note. "
+            "Earlier intake decisions in the pilot follow one stated rule. No commercial "
+            "actions or prescription data appear here."
+        )
     )
-)
 glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()

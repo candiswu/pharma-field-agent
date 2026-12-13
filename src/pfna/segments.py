@@ -133,13 +133,25 @@ DESCRIPTION = {
     LIGHT: "Few CDK4/6 patients",
     EARLY: "Enough patients, but too few new ones this year to read a share",
 }
+# One distinct play per segment (Week 4 course rule: if two segments get the same play, merge them; Kira, Dec 13).
 TYPICAL_SUPPORT = {
-    GROW: "Most of the class volume: more call time with approved materials.",
-    DEFEND: "Regular service calls; fast answers through approved channels; note competitor mentions.",
-    DEVELOP: "Targeted education with approved materials; close open questions.",
-    MAINTAIN: "Regular service calls.",
-    LIGHT: "Fewer in-person calls; approved materials and remote contact.",
-    EARLY: "Revisit when more new-patient data is published.",
+    GROW: "Invest: more calls",
+    DEFEND: "Protect: keep calls",
+    DEVELOP: "Educate: materials",
+    MAINTAIN: "Sustain: remote + email",
+    LIGHT: "Digital first",
+    EARLY: "Revisit next build",
+}
+# Exit trigger per segment (Week 4, slide 28: every persona has one). Not new data or policy: each is the
+# cut point in segment_of() that moves a doctor to another segment at the next build.
+_KF = f"{SHARE_CUTS[0]:.0%}"
+EXIT_TRIGGER = {
+    GROW: f"Kisqali ≥{_KF} → Defend",
+    DEFEND: f"Kisqali <{_KF} → Grow",
+    DEVELOP: f"Kisqali ≥{_KF} → Maintain",
+    MAINTAIN: f"Kisqali <{_KF} → Develop",
+    LIGHT: f"Leaves bottom {1 - POTENTIAL_CUTS[1]:.0%} → up",
+    EARLY: f"{MIN_CLASS_STARTS}+ new patients → assigned",
 }
 
 

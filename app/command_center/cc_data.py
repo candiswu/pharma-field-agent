@@ -542,6 +542,19 @@ def _targets(
     return names, hcp_terr, rx, last_call
 
 
+def calls_by_hcp(as_of: datetime, since: datetime, set_dir: Path = CONTEXT_SET) -> dict[str, int]:
+    """Rep calls per doctor from ``since`` up to ``as_of`` (CRM records visible by then). Internal: pages
+    show totals per segment only, never a doctor's own count."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+
+    out: dict[str, int] = {}
+    for c in visible(load_context(set_dir).calls, as_of):
+        if since <= c.occurred_at <= as_of:
+            out[c.hcp_id] = out.get(c.hcp_id, 0) + 1
+    return out
+
+
 def adoption_segments(
     as_of: datetime, set_dir: Path = CONTEXT_SET, brand: Path = BRAND
 ) -> tuple[list[dict], dict[str, int]]:
@@ -623,6 +636,11 @@ def segment_build(as_of: datetime, brand: Path = BRAND) -> dict:
 BARRIER_TYPES = ("education_need", "objection", "competitor_mention")
 
 
+def _quarter(date_or_month: str) -> str:
+    """'2026-04-02T..' or '2026-04' -> 'Q2'; '' for a missing date."""
+    return f"Q{(int(date_or_month[5:7]) - 1) // 3 + 1}" if len(date_or_month) >= 7 else ""
+
+
 def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     """Leadership view of the segments: one row per segment with doctors, share of class volume,
     Kisqali share of new patients, doctors not called in 60+ days, open access issues and starts at
@@ -634,7 +652,38 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     d = dollar_defaults()
     per_issue = float(d["abandon_rate"]) * float(d["value_per_patient_usd"])
     cutoff = as_of - timedelta(days=NOT_CALLED_DAYS)
-    total_volume = sum(x["class_trx"] for x in docs.values()) or 1.0
+    # A segment under 3 doctors shows its doctor count only (A14 doctor minimum). Its doctors are left out of
+    # every share's denominator, so no hidden number can be worked out by subtracting the others from 100%
+    # (A18's aim), and no other segment has to be hidden with it (Kira, Dec 13: Defend, 9 doctors, was hidden
+    # only because 'Too early to tell' had 1 doctor; SPEC v1.35).
+    sizes: dict[str, int] = {}
+    for x in docs.values():
+        sizes[x["segment"]] = sizes.get(x["segment"], 0) + 1
+    shown = {h for h, x in docs.items() if sizes[x["segment"]] >= hcp_seg.MIN_SEGMENT_DOCTORS}
+    total_volume = sum(docs[h]["class_trx"] for h in shown) or 1.0
+    # Call allocation (Kira, Dec 13): each segment's share of rep calls on target doctors next to its share of
+    # class volume, the standard targeting check. Calls from Jan 1 to the as-of date; totals per segment only.
+    calls = calls_by_hcp(as_of, datetime(as_of.year, 1, 1))
+    total_calls = sum(calls.get(h, 0) for h in shown) or 1
+    # Notes the AI read per segment: the denominator for "what reps hear" as a rate (Week 4: rates over counts,
+    # so the 45-doctor Light touch segment doesn't win every theme by size). Same notes as the theme counts.
+    meta = notes_meta(ROOT / insights["manifest"]["data_dir"])
+    live = [row for row, _ in crm.validated_live_tags()]
+    hcp_of = {nid: m["hcp_id"] for nid, m in meta.items()}
+    hcp_of.update({row["note_id"]: row.get("hcp_id") for row in live})
+    # Quarter of each note from its visit date, the same date the theme's month comes from.
+    when = {nid: m.get("occurred_at") or "" for nid, m in meta.items()}
+    when.update({row["note_id"]: row.get("occurred_at") or "" for row in live})
+    seg_notes: dict[str, int] = {}
+    seg_notes_q: dict[tuple[str, str], int] = {}
+    for rec in insights["records"]:
+        h = hcp_of.get(rec["note_id"])
+        if rec.get("status") == "complete" and h in docs:
+            sgm = docs[h]["segment"]
+            seg_notes[sgm] = seg_notes.get(sgm, 0) + 1
+            q = _quarter(when.get(rec["note_id"], ""))
+            if q:
+                seg_notes_q[(sgm, q)] = seg_notes_q.get((sgm, q), 0) + 1
     open_issues: dict[str, int] = {}
     known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
@@ -653,35 +702,51 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
             "segment": s,
             "doctors": len(members),
             "volume_share": sum(x["class_trx"] for x in members) / total_volume,
+            "call_share": sum(calls.get(h, 0) for h, x in docs.items() if x["segment"] == s) / total_calls,
+            "calls_per_hcp": sum(calls.get(h, 0) for h, x in docs.items() if x["segment"] == s) / len(members),
+            "notes": seg_notes.get(s, 0),
             "kisqali_new_share": (sum(x["nbrx"] for x in members) / class_n) if class_n else None,
             "not_called": sum(1 for x in members if (x["last_call"] or datetime.min) < cutoff),
             "open_access_issues": open_issues.get(s, 0),
             "starts_at_risk_usd": open_issues.get(s, 0) * per_issue,
             "small": len(members) < hcp_seg.MIN_SEGMENT_DOCTORS,
         })  # fmt: skip
-    # A segment of one or two doctors would show those doctors' own prescription numbers, so its rates
-    # are hidden (counts and actions stay). Volume shares add up to 100%, so if exactly one share is
-    # hidden, the next smallest is hidden too and the hidden one can't be worked out (A18's rule).
-    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden as
-    # well. Totals are known (the headline), so the hidden segments together must hold at least 3 doctors;
-    # if not, the next smallest segment is hidden too. Shares are hidden by the same rule.
+    # A segment of one or two doctors would show those doctors' own numbers: count only. Its doctors are
+    # already outside the share denominators above, so nothing hidden can be recovered by subtraction.
+    # Access issues and dollars of a small segment are one or two doctors' too (reviewer, Dec 11): hidden.
     for r in rows:
         if r["small"]:
-            r["volume_share"] = r["kisqali_new_share"] = None
+            r["volume_share"] = r["kisqali_new_share"] = r["call_share"] = None
+            r["calls_per_hcp"] = r["notes"] = None
             r["open_access_issues"] = r["starts_at_risk_usd"] = r["not_called"] = None
-    while 0 < sum(
-        r["doctors"] for r in rows if r["small"]
-    ) < hcp_seg.MIN_SEGMENT_DOCTORS and not all(r["small"] for r in rows):
-        nxt = min((r for r in rows if not r["small"]), key=lambda r: r["doctors"])
-        nxt["small"] = True
-        nxt["volume_share"] = nxt["kisqali_new_share"] = None
-        nxt["open_access_issues"] = nxt["starts_at_risk_usd"] = nxt["not_called"] = None
     themes = [
         {**t, "segment": docs[t["hcp_id"]]["segment"]}
         for t in insights["themes"]
         if t["theme_type"] in BARRIER_TYPES
         and t.get("hcp_id") in docs
         and _dt(t["available_at"]) <= as_of
+    ]
+    # Education rate per segment per quarter (Brief 9: "how is it trending"): theme counts keep the privacy
+    # minimum; a hidden cell gives no rate. Small segments get none (their rows are counts only).
+    edu_q = aggregate(
+        [
+            {**t, "quarter": _quarter(t["month"])}
+            for t in themes
+            if t["theme_type"] == "education_need"
+        ],
+        ["segment", "quarter"],
+        threshold,
+    )
+    small = {r["segment"] for r in rows if r["small"]}
+    edu_trend = [
+        {
+            "segment": e["segment"],
+            "quarter": e["quarter"],
+            "edu_notes": None if e["suppressed"] else e["notes"],
+            "notes": seg_notes_q.get((e["segment"], e["quarter"]), 0),
+        }
+        for e in edu_q
+        if e["segment"] not in small
     ]
     grid: dict[tuple[str, str], int] = {}
     by_territory: dict[tuple[str, str], int] = {}
@@ -697,6 +762,7 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "open_known_total": known_total,
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
+        "edu_trend": edu_trend,
         "grid": grid,
         "by_territory": by_territory,
         "doctors": len(docs),
@@ -1763,6 +1829,53 @@ def analysed_notes_by_quarter(ins: dict) -> dict[str, int]:
         if r.get("status") == "complete" and r["note_id"] in when:
             q = f"Q{(int(when[r['note_id']][5:7]) - 1) // 3 + 1}"
             out[q] = out.get(q, 0) + 1
+    return out
+
+
+REGION_THEMES = ("access_barrier", "education_need", "competitor_mention", "objection")
+
+
+def region_theme_rates(ins: dict, as_of: datetime, threshold) -> list[dict]:
+    """Brief 9 "by region": share of each payer region's notes with each theme, Jan to the as-of date.
+
+    Region = the payer region the rep's territory sits in (A39: North, Central, South; three reps each), so a
+    cell can pass the A14 minimum (5 notes, 3 reps, 3 doctors); a single territory is one rep and never can.
+    Theme counts come from ``aggregate`` (A14 + A18 complementary suppression); a hidden cell has no rate.
+    Access by region is allowed: the OIG rule (A2) is about prescriber value, not geography."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+    from pfna.insights import aggregate
+
+    tmap = territory_of(as_of)
+    region = {
+        t.territory_name: t.region for t in visible(load_context(CONTEXT_SET).territories, as_of)
+    }
+    meta = notes_meta(ROOT / ins["manifest"]["data_dir"])
+    live = [row for row, _ in crm.validated_live_tags()]
+    place = {nid: (m.get("hcp_id"), m.get("site_id")) for nid, m in meta.items()}
+    place.update({row["note_id"]: (row.get("hcp_id"), row.get("site_id")) for row in live})
+
+    def _region(hcp: str | None, site: str | None) -> str | None:
+        return region.get(tmap.get(hcp or "", tmap.get(site or "", "")))
+
+    notes: dict[str, int] = {}
+    for r in ins["records"]:
+        if r.get("status") == "complete" and r["note_id"] in place:
+            g = _region(*place[r["note_id"]])
+            if g:
+                notes[g] = notes.get(g, 0) + 1
+    rows = []
+    for t in ins["themes"]:
+        if t["theme_type"] in REGION_THEMES and _dt(t["available_at"]) <= as_of:
+            g = _region(t.get("hcp_id"), t.get("site_id"))
+            if g:
+                rows.append({**t, "region": g})
+    out = []
+    for c in aggregate(rows, ["region", "theme_type"], threshold):
+        n = notes.get(c["region"], 0)
+        hidden = c["suppressed"] or not n
+        out.append({"region": c["region"], "theme_type": c["theme_type"], "notes_read": n,
+                    "rate": None if hidden else c["notes"] / n})  # fmt: skip
     return out
 
 

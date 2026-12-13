@@ -3,7 +3,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, glossary, how_it_works, kpi, legend_line, page_setup, require, ui
+from cc_common import footer, glossary, how_it_works, kpi, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     KNOWN_OPEN_STATUSES,
@@ -131,7 +131,7 @@ with ui.card("fl-scorecard"):
     )
     kpi(s[1], "Revenue at risk (est., WAC)", risk_range(n_known, n_open, abandon, value),
         risk - risk_prev if has_prev else None,
-        f"{'+' if risk >= risk_prev else '-'}${abs(risk - risk_prev):,.0f}", better="down", since=since,
+        f"{n_open - n_open_prev:+d} open issues", better="down", since=since,
         help=f"{n_known} known open, up to {n_open} open or unknown access issues ({n_open_prev} on {prev:%b %-d}); "
              "list price, before rebates. Lower is better. Detail below.")  # fmt: skip
     if sk["flags"]:
@@ -140,7 +140,6 @@ with ui.card("fl-scorecard"):
         kpi(s[2], "AE reports forwarded on time", f"{rate:.0%}", pts, None if pts is None else f"{pts:+d} pts", better="up",
             since=since,
             help=f"{sk['on_time']} of {sk['flags']} forwarded by the rep within one business day. Target: all.")  # fmt: skip
-    legend_line()
 
 # ---- 2. Are we on goal? District by month, then one territory scorecard (goal + leading indicators) ----
 # Dec 11 (Kira): one cohesive page, one table per question. The territory scorecard merges what used to be
@@ -257,15 +256,25 @@ else:
     st.markdown(
         "**Territory scorecard** · goal results, then the leading indicators that move before prescriptions",
         help="Reach = share of target HCPs called at least once this quarter. Calls vs plan = calls made on "
-        "target HCPs vs planned so far. Listed by territory ID, not ranked.",
+        "target HCPs vs planned so far. Gap to goal QTD = NBRx minus goal this quarter, published months only. "
+        "Goals split the brand forecast across territories by market potential. Rx data arrives about two "
+        "weeks after month end. Listed in territory order, not ranked.",
     )
-    view = pd.DataFrame({"ID": sc["territory_id"], "Territory": sc["territory"]})
+    view = pd.DataFrame({"Territory": sc["territory"]})
     view["NBRx YTD"] = sc["nbrx_ytd"]
     if "attain" in sc:
         view["Goal attainment YTD"] = sc["attain"] * 100
     if "qgap" in sc:
         view["Gap to goal QTD"] = sc["qgap"].map(
-            lambda g: "" if pd.isna(g) else f"{g:+.0f} · {'below' if g < 0 else 'on or above'}"
+            lambda g: (
+                ""
+                if pd.isna(g)
+                else (
+                    "0 · on goal"
+                    if round(g) == 0
+                    else f"{round(g):+d} · {'below' if g < 0 else 'above'}"
+                )
+            )
         )
     if "share3" in sc:
         view["NBRx share (3 mo)"] = sc["share3"] * 100
@@ -293,11 +302,6 @@ else:
                        "Goal attainment YTD": pct, "NBRx share (3 mo)": pct,
                        "Reach": bar, "Calls vs plan": bar},
     )  # fmt: skip
-    if qlabel:
-        st.caption(
-            f"Gap to goal QTD = NBRx minus goal, {qlabel}, published months only. Goals split the brand "
-            "forecast across territories by market potential. Rx data arrives about two weeks after month end."
-        )
     with st.expander("NBRx goal vs actual by month"):
         if not gg.empty:
             st.dataframe(
@@ -318,7 +322,9 @@ else:
 # ---- 3. Where are patient starts at risk? Access tiles, map, by territory, then the worklist ----
 st.subheader(
     "Access: where are patient starts at risk?",
-    help="Prior authorization (PA), benefits or cost barriers reps hear about; unresolved ones risk abandonment.",
+    help="Prior authorization (PA), benefits or cost barriers reps hear about; unresolved ones risk abandonment. "
+    "Map: bigger dot = more open issues at practices in that place, to send access and reimbursement support "
+    "by area. Dots sit at town or borough level, not street addresses.",
 )
 with ui.card("fl-kpis"):
     c1, c2, c3, c4 = st.columns(4)
@@ -344,7 +350,7 @@ names = hcp_names()
 df["Doctor"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("hcp_name", h or "site-level"))
 df["Practice"] = df["hcp_id"].map(lambda h: names.get(h, {}).get("site_name", ""))
 df["Topic"] = df["topic"].str.replace("_", " ").str.capitalize()
-df["Days open"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
+df["Days since raised"] = df["raised_at"].map(lambda t: max(0, (as_of - t).days))
 df["Status"] = df["status_label"]
 # "H030-E01 (rep recorded)" -> "Rep recorded": who the status comes from; record IDs stay in the back end.
 df["Last update from"] = (
@@ -427,10 +433,6 @@ if not open_df.empty:
         key="fl-access-map",
         height=340,
     )
-    st.caption(
-        "Bigger dot = more open issues at practices in that place. Use it to send access and "
-        "reimbursement support by area. " + geo.CAPTION
-    )
 # Access by territory: counts, dollars at risk and hand-off speed, with no prescription volume beside them
 # (A2, compliance review Dec 11). Merges the old goal-gap table's access columns and the follow-through table.
 acc = (
@@ -463,7 +465,7 @@ acc_view = pd.DataFrame({
     "Territory": acc["territory"],
     "Access issues raised": acc["raised"],
     "Open / unknown": acc["open_unknown"],
-    "Revenue at risk (est.)": acc["risk"].map(lambda v: f"${v:,.0f}"),
+    "Revenue at risk, up to (est.)": acc["risk"].map(lambda v: f"${v:,.0f}"),
     **({"Median hand-off (hours)": acc["handoff_h"]} if "handoff_h" in acc else {}),
 })  # fmt: skip
 st.markdown(
@@ -481,7 +483,8 @@ st.dataframe(
 st.markdown(
     "**Open access issues** · oldest first",
     help="Every open issue gets access support, whatever the doctor prescribes, so this list deliberately shows "
-    "no prescription volumes (OIG inducement concern).",
+    "no prescription volumes (OIG inducement concern). Days since raised counts from the call note; an issue "
+    "with no update logged stays open until the office or the access team records an outcome.",
 )
 # "New" shows only once a live-call issue exists (Dec 11): an always-empty first column read as noise.
 open_cols = [
@@ -490,7 +493,7 @@ open_cols = [
     "Practice",
     "Territory",
     "Topic",
-    "Days open",
+    "Days since raised",
     "Status",
     "Last update from",
 ]
@@ -500,11 +503,6 @@ st.dataframe(
     width="stretch",
 )
 with st.expander("All issues, including resolved"):
-    st.caption(
-        "One row per access problem. A later note at the same office about the same kind of "
-        'problem, while it is still open, updates that row ("Raised again") instead of '
-        "counting again, so dollars are not double counted."
-    )
     st.dataframe(
         df[
             [
@@ -528,11 +526,19 @@ st.subheader(
     help="Target: every report forwarded within one business day. Late reports show where training is needed. "
     "Case details stay with drug safety.",
 )
-k = st.columns(3)  # the on-time rate is the scorecard's tile, not repeated here
+# The story leadership needs (Kira, Dec 13): what reps sent themselves, and what still reached drug safety in time
+# because the assistant flagged it. "Not yet forwarded" read as pending; these reports' deadlines have passed.
+ss = safety_summary(as_of)
+k = st.columns(4)  # the rep on-time rate is the scorecard's tile, not repeated here
 k[0].metric("Potential AEs in field notes", sk["flags"])
-k[1].metric("Forwarded to drug safety", sk["forwarded"])
-k[2].metric("Not yet forwarded", sk["not_forwarded"] + sk["incomplete"],
-            help="Includes AI checks that could not finish: a failed check is never 'no concern'.")  # fmt: skip
+k[1].metric("Sent by the rep", sk["forwarded"])
+k[2].metric("Rep did not send", sk["not_forwarded"] + sk["incomplete"],
+            help="Deadline passed with no report from the rep (includes AI checks that could not finish: a failed "
+            "check is never 'no concern'). The assistant's flag sends these to drug safety; training follows.")  # fmt: skip
+k[3].metric("Reached drug safety on time",
+            f"{ss['reached_on_time']} of {ss['reach_judged']}" if ss["reach_judged"] else "–",
+            help="Within one business day of the rep hearing it, by the rep's report or by drug safety taking it in "
+            "from the assistant's flag.")  # fmt: skip
 
 # ---- 6. AI assistant adoption: real usage, never filled in ----
 st.subheader(
@@ -559,12 +565,13 @@ with st.expander("How the dollar estimates work", icon=":material/help:"):
         "- One access issue is treated as one patient start. Prescription volume is not multiplied in "
         "and never decides which issues get access help: every open issue does."
     )
-st.caption(
-    "No note text and no rep names on this page. Missing records stay unknown, never assumed."
-)
 
 how_it_works(
     [
+        "No note text and no rep names on this page. Missing records stay unknown, never assumed.",
+        "One row per access problem: a later note at the same office about the same kind of problem, while it "
+        "is still open, updates that row (Raised again) instead of counting again, so dollars are not double "
+        "counted.",
         "Territories are listed in fixed order, not ranked. Each territory has one rep in this pilot, so "
         "the territory table is a manager view only, never shown to reps.",
         "**Brand data** is modelled on Kisqali's real direction since the Sept 2024 adjuvant approval: "

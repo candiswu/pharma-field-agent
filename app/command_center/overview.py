@@ -18,7 +18,6 @@ from cc_common import (
     footer,
     glossary,
     kpi,
-    legend_line,
     page_setup,
     ui,
 )
@@ -48,8 +47,8 @@ from pfna.insights import latest_run
 role = current_role()
 page_setup(
     "Overview",
-    "The pilot at a glance, Jan–Jun 2026: the headline numbers, what needs action this week, and the page that "
-    "owns each. Arrows compare with the end of the previous quarter.",
+    "The pilot at a glance, Jan–Jun 2026 (as of Jun 30): the headline numbers, what needs action this week, and "
+    "the page that owns each. Arrows compare with Mar 31.",
     section="Field Insights Hub",
 )
 
@@ -135,7 +134,7 @@ def _kpis() -> None:
             # unknown. The arrow follows the upper end (same rule as the Mar 31 value).
             rng = risk_range(now["open_known"], now["open"], rate, value)
             kpi(k[1], "Revenue at risk (est., WAC)", rng, risk_now - risk_prev,
-                _money(risk_now - risk_prev),
+                f"{now['open'] - prev['open']:+d} open issues",
                 better="down", since=since, trend=[h["open"] * per for h in s],
                 help=f"{now['open_known']} known open access issues (handed to the access contact, or the office "
                      f"says still open), up to {now['open']} including {now['open'] - now['open_known']} with no "
@@ -158,8 +157,8 @@ def _kpis() -> None:
                 None if pts is None else f"{pts:+d} pts",
                 better="up", since=since, trend=[100 * (h["on_time_rate"] or 0) for h in s],
                 help=f"{now['safety_on_time']} of {now['safety_judged']} forwarded by the rep within one "
-                     "business day (company convention, A4). Target: all of them.")  # fmt: skip
-        legend_line("As of Jun 30, 2026 (end of the pilot). Small charts: Jan → Jun.")
+                     "business day (company convention, A4). Target: all of them. The rest still reached drug "
+                     "safety through the assistant's flag (Safety queue, Field leadership).")  # fmt: skip
 
     details(
         "How these numbers are calculated",
@@ -222,7 +221,7 @@ def _actions() -> list[tuple[str, str, str, str, str]]:
                 by_t[i.territory] = by_t.get(i.territory, 0) + 1
         for t, n in sorted(by_t.items(), key=lambda x: -x[1])[:2]:
             out.append(("field_leadership", "This week", "amber",
-                        f"{t}: {n} open access issues, ${n * per:,.0f} at risk. Send access support",
+                        f"{t}: {n} open access issues, up to ${n * per:,.0f} at risk (est.). Send access support",
                         "pages/2_Field_leadership.py"))  # fmt: skip
         # Grow segment (A38, on Brand insights): where the prescription opportunity is, with its open
         # access issues. Same as-of date as the access lines above.
@@ -268,7 +267,7 @@ BUSINESS = [
     ("field_leadership", "pages/2_Field_leadership.py", "Field leadership",
      "District sales leaders: are territories on goal, and where are patient starts at risk?", _access),
     ("brand_insights", "pages/1_Brand_insights.py", "Brand insights",
-     "Brand team: how is Kisqali performing, what do HCPs tell the field, which segments to focus on?", _brand),
+     "Brand team: are we winning new patients, what is the field hearing, and where to focus?", _brand),
     ("drug_safety", "pages/3_Drug_safety_queue.py", "Safety queue",
      "Drug safety: which field reports need action first, and what is each still missing?", _safety),
 ]  # fmt: skip

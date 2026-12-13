@@ -12,7 +12,7 @@ import re
 
 import streamlit as st
 
-INK, MUTED, LINE = "#1E2124", "#6B6F76", "#E4E1DA"
+INK, MUTED, LINE = "#1E2124", "#5F646B", "#E4E1DA"
 
 _CSS = f"""
 <style>
@@ -35,7 +35,10 @@ div[data-testid="stMetricLabel"] p {{ font-size: 0.8rem; color: {MUTED}; }}
 /* Alerts: flatter, with a left rule. */
 div[data-testid="stAlert"] > div {{ border-radius: 8px; }}
 /* Captions slightly larger for phones. */
-div[data-testid="stCaptionContainer"] {{ color: {MUTED}; }}
+/* Secondary text reads as finished text, not a faded draft (Kira, Dec 13): Streamlit draws captions at 60%
+   opacity by default; full opacity in a dark gray gives 5.7:1 contrast (WCAG AA). */
+div[data-testid="stCaptionContainer"] {{ opacity: 1; }}
+div[data-testid="stCaptionContainer"], div[data-testid="stCaptionContainer"] p {{ color: {MUTED}; }}
 
 .pf-eyebrow {{ font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
   text-transform: uppercase; color: {MUTED}; margin: 0 0 0.15rem 0; }}
