@@ -16,7 +16,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import details, footer, glossary, kpi, legend_line, page_setup, require, ui
+from cc_common import details, footer, glossary, kpi, page_setup, require, ui
 from cc_data import (
     BRAND,
     CONTEXT_SET,
@@ -49,8 +49,7 @@ from pfna.insights import (
 
 page_setup(
     "Brand insights",
-    "For the brand team: how Kisqali is performing (NBRx, TRx), what HCPs and their offices tell the field, and "
-    "which HCP segments to focus on.",
+    "For the brand team: are we winning new patients, what is the field hearing, and where to focus.",
     section="Commercial",
 )
 require("brand_insights")
@@ -295,7 +294,6 @@ with ui.card("bi-tiles"):
         else:
             col.metric(label, f"{a['notes']} notes",
                        help=f"Distinct notes, Jan–Jun ({hint}). No quarter change: one quarter is below the reporting minimum.")  # fmt: skip
-    legend_line()
 
 # ---- 3. The most common topics, ranked ----
 n_hidden = sum(1 for t in aggregate(rows, ["theme_type", "topic"], th) if t["suppressed"])
@@ -328,43 +326,74 @@ if topics:
 else:
     st.info("Every topic is too small to show under the privacy rule.")
 
-# By payer region (Brief 9: themes by segment and region). A territory is one rep, so it can never pass the
-# privacy minimum; a payer region has three reps (A39), so most cells can. Access by region is allowed (OIG A2 is
-# about prescriber value, not geography).
+# ---- 3b. Access and education by payer region (Brief 9: themes by region; business case: "where to fix access") ----
+# A territory is one rep, so it can never pass the privacy minimum; a payer region has three reps (A39). Access by
+# region is allowed: the OIG rule (A2) is about prescriber value, not geography. Only themes shown in every region
+# are charted, so no bar is missing; the others are named in one line.
 rr = region_theme_rates(run, as_of, th)
-if any(r["rate"] is not None for r in rr):
+dd = dollar_defaults()
+n_all = s["open_issues_total"]
+rng = (
+    risk_range(
+        s["open_known_total"], n_all, float(dd["abandon_rate"]), float(dd["value_per_patient_usd"])
+    )
+    if n_all
+    else None
+)
+full = [t for t in REGION_THEMES if [r for r in rr if r["theme_type"] == t] and all(
+    r["rate"] is not None for r in rr if r["theme_type"] == t)]  # fmt: skip
+if n_all or full:
     st.subheader(
-        "By payer region",
-        help="Share of each region's field notes with each theme, Jan–Jun. Region = the payer region the rep's "
-        "territory sits in (three reps each). Blank = under the privacy minimum (with a second cell hidden so it "
-        "can't be worked out by subtraction). A single territory is one rep, so it is never shown.",
+        "Access and education by payer region",
+        help="Share of each payer region's field notes with the theme, Jan–Jun. A payer region groups three reps' "
+        "territories, so it passes the privacy minimum; a single territory is one rep, so it is never shown. "
+        "Access is shown by region and never by doctor segment: offering access help according to how much a "
+        "doctor prescribes is the inducement pattern OIG warns about.",
     )
-    rdf = pd.DataFrame(rr)
-    reg_df = (
-        rdf.assign(Theme=rdf.theme_type.map(lambda x: THEME_TYPE_LABELS[ThemeType(x)]))
-        .pivot(index="region", columns="Theme", values="rate")
-        .reindex(
-            index=[g for g in ("North", "Central", "South") if g in set(rdf.region)],
-            columns=[THEME_TYPE_LABELS[ThemeType(t)] for t in REGION_THEMES],
+    left, right = st.columns([1, 2])
+    if n_all:
+        with left:
+            st.metric(
+                "Unresolved insurance problems",
+                f"{n_all}",
+                help=f"Prior authorization and coverage problems reps logged with no fix recorded: "
+                f"{s['open_known_total']} still open (sent to the access team, or the office says still open) + "
+                f"{n_all - s['open_known_total']} with no follow-up logged. Each goes to the access & reimbursement "
+                "team, for every doctor alike.",
+            )
+            st.metric(
+                "Revenue at risk (est., WAC)",
+                rng,
+                help=f"Revenue at risk {rng} = problems × {float(dd['abandon_rate']):.0%} of patients who abandon "
+                f"therapy when access fails × ${float(dd['value_per_patient_usd']) / 1e3:,.0f}K lifetime value per "
+                f"patient; low end the {s['open_known_total']} still open, high end all {n_all}. At list price "
+                "(WAC), before discounts (gross-to-net): an estimate, not a forecast.",
+            )
+    if full:
+        rdf = pd.DataFrame([r for r in rr if r["theme_type"] in full])
+        rdf["Theme"] = rdf.theme_type.map(lambda x: THEME_TYPE_LABELS[ThemeType(x)])
+        rdf["Pct"] = rdf["rate"] * 100
+        rdf["Label"] = rdf["Pct"].map(lambda v: f"{v:.0f}%")
+        regions = [g for g in ("North", "Central", "South") if g in set(rdf.region)]
+        base = alt.Chart(rdf).encode(
+            y=alt.Y("region:N", sort=regions, title=None, axis=alt.Axis(ticks=False, domain=False)),
+            yOffset=alt.YOffset("Theme:N"),
         )
-        .mul(100)
-    )
-    reg_df.insert(
-        0, "Notes read", rdf.groupby("region")["notes_read"].first().reindex(reg_df.index)
-    )
-    reg_df = reg_df.reset_index().rename(columns={"region": "Region"})
-    st.dataframe(
-        reg_df, hide_index=True, width="stretch",
-        column_config={
-            "Region": st.column_config.TextColumn(width=90),
-            "Notes read": st.column_config.NumberColumn(width=90),
-            **{c: st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)
-               for c in reg_df.columns if c not in ("Region", "Notes read")},
-        },
-    )  # fmt: skip
-    st.caption(
-        "Blank = too few notes, reps or doctors to show (privacy minimum). Region = payer region, 3 reps each."
-    )
+        bars = base.mark_bar(cornerRadiusEnd=4, height={"band": 0.8}).encode(
+            x=alt.X("Pct:Q", axis=None, scale=alt.Scale(domain=[0, float(rdf.Pct.max()) * 1.25])),
+            color=alt.Color("Theme:N", title=None, legend=alt.Legend(orient="top"),
+                            scale=alt.Scale(range=["#B8691F", "#1F6B5A"])),
+            tooltip=[alt.Tooltip("region:N", title="Region"), "Theme", alt.Tooltip("Label:N", title="Of notes"),
+                     alt.Tooltip("notes_read:Q", title="Notes read")],
+        )  # fmt: skip
+        labels = base.mark_text(align="left", dx=4, color="#4A4E54").encode(
+            x="Pct:Q", text="Label:N"
+        )
+        with right:
+            st.altair_chart((bars + labels).properties(height=200), width="stretch")
+            rest = [THEME_TYPE_LABELS[ThemeType(t)].lower() for t in REGION_THEMES if t not in full]
+            if rest:
+                st.caption(f"Not shown by region: {' and '.join(rest)} (too few notes per region).")
 
 # ---- 4. Where to act: HCP segments from prescription data, with what reps hear from each ----
 # Moved here from the separate HCP segments page (Candis, Dec 11; Kira's review): segmentation is the
@@ -384,8 +413,10 @@ st.subheader(
     help="Segments the way commercial teams build them: potential = the doctor's share of all CDK4/6 "
     "prescriptions (top half of volume = high, next 30% = medium, rest = low); adoption = Kisqali's "
     f"share of the doctor's new CDK4/6 patients (60%+ = Kisqali-first; under {sg.MIN_CLASS_STARTS} new "
-    "patients = too early to tell). Rebuilt twice a year and held in between. Counts only: no doctor "
-    "is listed, and reps never see segments.",
+    "patients = too early to tell). Illustrative cut points: brand analytics sets the real ones. Built "
+    + (f"{s['build']:%b %-d, %Y} from {_months(s['months'])} prescriptions; " if seg_rows else "")
+    + "rebuilt twice a year and held in between. A segment under 3 doctors is a count only, left out of every "
+    "share. Counts only: no doctor is listed, and reps never see segments.",
 )
 if not seg_rows:
     st.info(
@@ -393,37 +424,6 @@ if not seg_rows:
         + (f"; the next rebuild is {s['next']:%b %-d, %Y}." if s["next"] else ".")
     )
 else:
-    st.caption(
-        f"Where to act · illustrative cut points · built {s['build']:%b %-d, %Y} from {_months(s['months'])} prescriptions · "
-        "counts only, never shown to reps"
-    )
-
-    # Access support is never assigned by segment (reviewer, Dec 11): offering reimbursement help according to
-    # how much a doctor prescribes is the inducement pattern OIG warns about (A2, S075). So access gets one line,
-    # across every segment; the card table is about call time and approved materials only.
-    dd = dollar_defaults()
-    n_all = s["open_issues_total"]
-    if n_all:
-        rng = risk_range(
-            s["open_known_total"],
-            n_all,
-            float(dd["abandon_rate"]),
-            float(dd["value_per_patient_usd"]),
-        )
-        st.markdown(
-            f"→ **Access team:** {n_all} insurance problems reps logged (prior authorization, coverage) have no fix "
-            f"recorded yet: about {rng} in revenue at risk (est.). The access team helps every doctor, whatever the "
-            "segment.",
-            help=f"{n_all} = {s['open_known_total']} still open (sent to the hub, or the office says still open) + "
-            f"{n_all - s['open_known_total']} with no follow-up logged. Revenue at risk {rng} = problems × "
-            f"{float(dd['abandon_rate']):.0%} of patients who abandon therapy when access fails × "
-            f"${float(dd['value_per_patient_usd']) / 1e3:,.0f}K lifetime value per patient: low end counts the "
-            f"{s['open_known_total']} still open, high end all {n_all}. At list price (WAC), before discounts "
-            "(gross-to-net): an estimate, not a forecast. Why 'whatever the segment': offering access help "
-            "according to how much a doctor prescribes is the inducement pattern OIG warns about, so access is "
-            "never split by segment.",
-        )
-
     # The segment card table (Week 4, slides 21 and 28): who they are, what they are worth, what reps hear (a rate,
     # not a count, so big segments don't win by size), how often they are called, and one play per segment.
     def _edu(seg: str, notes: int | None) -> float | None:
@@ -436,8 +436,7 @@ else:
         [{"Segment": r["segment"], "Play": sg.TYPICAL_SUPPORT[r["segment"]], "Moves when": sg.EXIT_TRIGGER[r["segment"]], "HCPs": r["doctors"],
           "Share of CDK4/6 market": r["volume_share"],
           "Kisqali share of new patients": r["kisqali_new_share"],
-          "Notes asking for education": _edu(r["segment"], r["notes"]),
-          "Calls / HCP": r["calls_per_hcp"]}
+          "Notes asking for education": _edu(r["segment"], r["notes"])}
          for r in s["segments"] if r["volume_share"] is not None]
     )  # fmt: skip
     for c in (
@@ -457,10 +456,6 @@ else:
             "Notes asking for education": st.column_config.ProgressColumn(
                 "% notes: education",                 help="Share of the segment's field notes with an education need (theme agent). Blank = below "
                 "the reporting minimum.", width=135, **pct),
-            "Calls / HCP": st.column_config.NumberColumn(
-                width=80,
-                format="%.1f", help="Rep calls per target doctor, Jan 1 to Jun 30 (CRM). The fictional call plan is "
-                "about one call a month for every doctor, whatever the segment."),
             "HCPs": st.column_config.NumberColumn(width=55),
             "Play": st.column_config.TextColumn(width=165),
             "Segment": st.column_config.TextColumn(width=90),
@@ -471,12 +466,6 @@ else:
                 "is never shown here."),
         },
     )  # fmt: skip
-    small = [r for r in s["segments"] if r["volume_share"] is None]
-    if small:
-        st.caption(
-            ", ".join(r["segment"] for r in small)
-            + ": under 3 doctors, so a count only, left out of every share."
-        )
     g = seg_rows.get(sg.GROW)
     if g and g["volume_share"] is not None:
         district = (
@@ -491,20 +480,26 @@ else:
             (t for t in s.get("edu_trend", []) if t["segment"] == sg.GROW),
             key=lambda t: t["quarter"],
         )
+        ok = len(gq) >= 2 and all(t["edu_notes"] is not None and t["notes"] for t in gq)
+        rates = [t["edu_notes"] / t["notes"] for t in gq] if ok else []
         trend = (
-            " (" + " → ".join(f"{t['quarter']} {t['edu_notes'] / t['notes']:.0%}" for t in gq) + ", on "
-            + " and ".join(str(t["notes"]) for t in gq) + " notes)"
-            if len(gq) >= 2 and all(t["edu_notes"] is not None and t["notes"] for t in gq)
-            else ""
-        )  # fmt: skip
+            f", education asks {'up' if rates[-1] > rates[0] else 'down'} "
+            + " → ".join(f"{r:.0%}" for r in rates)
+            + f" ({gq[0]['quarter']} → {gq[-1]['quarter']})"
+            if rates
+            else (f", {edu:.0%} of their notes ask for education" if edu is not None else "")
+        )
+        # One line (Kira, Dec 13: less text); the table already carries the rest, the help the denominators.
         st.markdown(
-            f"→ **Grow doctors ({g['doctors']}):** {g['volume_share']:.0%} of the market, Kisqali "
-            f"{g['kisqali_new_share']:.0%} of new patients"
-            + (f" (all doctors {district:.0%})" if district is not None else "")
-            + (f"; {edu:.0%} of their notes ask for education{trend}" if edu is not None else "")
-            + ". More calls with approved education materials.",
-            help="Jan–May prescriptions; notes Jan–Jun. Unsolicited questions beyond approved materials go to "
-            "Medical Information (A3). Directional: notes show where to look, not why share moved.",
+            f"→ **Grow doctors ({g['doctors']}):** focus here. {g['volume_share']:.0%} of the market, Kisqali only "
+            f"{g['kisqali_new_share']:.0%} of their new patients{trend}.",
+            help=(f"All doctors: Kisqali {district:.0%} of new patients (Jan–May; the headline's figure is Apr–May). "
+                  if district is not None else "")
+            + (f"Education: {edu:.0%} of Grow's notes Jan–Jun"
+               + ("; by quarter " + ", ".join(f"{t['quarter']} {t['edu_notes']} of {t['notes']} notes" for t in gq)
+                  if rates else "") + ". " if edu is not None else "")
+            + "Play: more calls with approved education materials; unsolicited questions beyond them go to Medical "
+            "Information (A3). Directional: notes show where to look, not why share moved.",
         )  # fmt: skip
 
     with st.expander("How segments are built", icon=":material/table:"):
