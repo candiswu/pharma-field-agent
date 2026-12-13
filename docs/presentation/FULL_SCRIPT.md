@@ -322,6 +322,127 @@ quarter's story. A two-quarter pilot tells us how many more patients it gets to 
 
 ---
 
+## How PFNA differs from what exists today (for Q&A)
+
+**Say it first, before someone else does:** the big vendors already sell parts of this, which proves the
+need. Veeva's Vault CRM agents (from Dec 2025) turn dictation into a draft call report and flag
+compliance issues in notes (S047–S049). IQVIA's Field Force Agent and Next Best Action do call prep and
+suggestions (S050, S087). IQVIA Vigilance Detect flags adverse events in CRM notes, with people
+checking (S068). Aktana, now part of PharmaForceIQ, does next-best-action suggestions (S051).
+
+**What we add, which the vendor material we found doesn't show:**
+
+| | What vendors show | What PFNA shows |
+|---|---|---|
+| Proof | Marketing claims | A test with answers written first, doctors held out, a keyword baseline, and our failures published (100/105 official) |
+| Evidence | A summary of the call | Every quote checked word for word against the note, and who said it kept (coordinator ≠ doctor); failures become "incomplete", never "no action" |
+| Follow-through | The last call | An open item followed across months until a record shows it closed (21/21 vs 11/21 for keyword rules) |
+| Safety | AE detection (IQVIA) | Two independent checks, plus a round trip with the rep, Day 0 and Day 15 on the card, and the rep's own on-time record kept apart from the safety net |
+| Who uses it | The rep | The same note feeds the rep, drug safety, field leadership and the brand team, each seeing only what their role allows |
+
+**One line:** "Veeva and IQVIA proved the industry wants this. We built the part nobody shows: how you
+know it's right, and how field conversations become brand decisions." (`docs/BUSINESS_CASE.md`)
+
+**Be honest about:** we haven't seen inside the vendors' products, only their public material. We don't
+claim they lack these features, only that they don't show them.
+
+---
+
+## The math behind every number (for practice and Q&A)
+
+Every number is computed by the apps' own code (`app/command_center/cc_data.py`, `src/pfna/segments.py`)
+and listed in `docs/NUMBERS.md`. All data is fictional. Dollars are estimates at list price.
+
+### 1. Dollars (slide 8, Overview, Field leadership, Brand insights)
+
+| Step | Formula | Our numbers |
+|---|---|---|
+| Price per 4-week cycle | Novartis list price (WAC) | $15,280 (S094) |
+| Expected cycles per patient | 62.8% finish all 39 cycles + 19.7% stop early after about 4.5 | 0.628 × 39 + 0.197 × 4.5 = 24.5 + 0.9 = **25.4 cycles** (NATALEE, S064, S065) |
+| Lifetime value (LTV) per patient | cycles × price | 25.4 × $15,280 ≈ **$388,000** (a lower bound: other early stops count as zero) |
+| At risk per open access issue | 18% of new oral cancer prescriptions are never filled × LTV | 0.18 × $388,000 = **$69,840** (S066; applying it per issue is our assumption, A19) |
+| Revenue at risk, low end | known-open issues × $69,840 | 21 × $69,840 = **$1,466,640 ≈ $1.47M** |
+| Revenue at risk, high end | (known open + unknown) × $69,840 | 30 × $69,840 = **$2,095,200 ≈ $2.10M** |
+| After the live call | one more known-open issue | 22 and 31 → **$1.54M–$2.17M** |
+| Value at stake in resolved issues | resolved × $69,840 (not caused by us) | 8 × $69,840 = **$558,720** |
+| Conservative case | $100,000 per patient × 18% = $18,000 per issue | 21–30 → **$0.38M–$0.54M**; 8 resolved → $144,000 |
+
+*Why a range:* "known open" means handed to the access team or the office says it's still open (21).
+"Unknown" means nothing logged since (9). We don't guess which way those went. 38 raised = 21 + 9 + 8.
+
+### 2. Goals and prescriptions (Overview, Field leadership, Brand insights)
+
+- **NBRx** = new-to-brand prescriptions: new patients starting Kisqali. **TRx** = all prescriptions.
+- **Goal attainment** = actual new patients ÷ goal, summed over months whose data is published (Rx data
+  arrives about 2 weeks late). District year to date: 539.4 ÷ 556 = **97%**. At Mar 31: 199.8 ÷ 214 =
+  **93%**, so the arrow says +4 points. Goals are fictional.
+- **Territory this quarter (Apr–May)**: same formula per territory: Manhattan 121%, Brooklyn 78%.
+- **NBRx growth**: average per month in Apr–May vs Jan–Feb. Kisqali 116 a month, **+16%**. All CDK4/6
+  new patients **+21%**.
+- **Share of new patients** = Kisqali new patients ÷ all CDK4/6 new patients: **54%** in Apr–May, 2 points
+  lower than Jan–Feb. That's the 16% vs 21% gap: we grew slower than the market. Across Jan–May it's
+  **55%** (different months, both correct).
+- **Month picker**: every number is recomputed with only what was known at that month end. Mar → Jun:
+  open or unknown access issues 23 → 30, revenue at risk $1.05M–$1.61M → $1.47M–$2.10M.
+
+### 3. What the field is hearing (Brand insights)
+
+- **Theme share** = notes with that theme ÷ all notes read that quarter. Q1 has 171 notes, Q2 has 121.
+  Access barriers **22% → 13%**, education **39% → 37%**. The arrow is the change in points.
+- **Topics** = notes per topic, Jan–Jun: patient materials 39, monitoring schedule 29, prior
+  authorization 21. Catch-all "other" topics and every safety mention are left out.
+- **By payer region** = theme notes ÷ the region's notes. North access **23%** vs 15–16% elsewhere
+  (North's lead is built into the fictional payer rules, so it's not a field discovery: say so if asked).
+
+### 4. Privacy rule (why some numbers are hidden)
+
+- A number shows only if it rests on **at least 5 notes from at least 3 reps about at least 3 doctors**
+  (A14, our policy, modeled on small-cell rules like CMS's).
+- If exactly one cell in a group would be hidden, a second is hidden too, so nobody can work it out by
+  subtraction (A18). That's why North objections are blank even though they'd pass on their own.
+- Territories are never shown on the brand page: each territory has one rep, so it would expose that rep.
+
+### 5. Doctor segments (Brand insights)
+
+- **Potential**: doctors are sorted by CDK4/6 volume. Those writing the top 50% of all volume are
+  **high**, the next 30% **medium**, the last 20% **low** (like prescription deciles; cut points are ours,
+  A38).
+- **Adoption** = Kisqali's share of the doctor's new CDK4/6 patients: **60% or more = Kisqali-first**.
+  Fewer than 5 new patients = too early to judge.
+- **Segment**: high + Kisqali-first = **Defend**; high + not = **Grow**; medium + Kisqali-first =
+  **Maintain**; medium + not = **Develop**; low = **Light touch**.
+- **"Moves when"** is just the cut point: a Grow doctor who reaches 60% Kisqali becomes Defend at the
+  next build (twice a year).
+- **% of market** = the segment's CDK4/6 volume ÷ all volume. Grow **36%**.
+- **Kisqali share** = the segment's Kisqali new patients ÷ its CDK4/6 new patients. Grow **41%**, Defend 74%.
+- **% notes: education** = the segment's notes asking for education ÷ its notes, a rate so big segments
+  don't win by size. Grow, Q1 → Q2: 16 of 36 = **44%** → 14 of 23 = **61%**. Small numbers, so directional.
+
+### 6. Safety (slide 13, Safety queue, Field leadership)
+
+- **Rep on time** = possible side effects the rep forwarded within one business day ÷ all possible side
+  effects: 11 ÷ 17 = **65%**. After the live call: 12 ÷ 18.
+- **Reached drug safety on time** counts the earlier of the rep's report and the assistant's flag: **17 of 17**.
+- **Taken in by drug safety, 44** = 17 possible side effects + 27 unclear notes sent for review.
+- **Recall** = safety cases caught ÷ all safety cases = 16 ÷ 16 = **100%** (held-out test; 8 distinct
+  events, so the true value could be as low as 63%).
+- **Precision** = real safety cases ÷ everything flagged = **64%**: about one flag in three is a false alarm.
+
+### 7. Accuracy (slide 12, report)
+
+- **A case passes** only if every automatic check passes: right action, right team, quotes real,
+  speaker kept, safety right. 100 ÷ 105 = **95.2%** (95% interval 89–98%). Keyword rules: 61 ÷ 105 = 58.1%.
+- **Open items right before a visit**: 21 ÷ 21 vs 11 ÷ 21.
+- **Theme agent** (if asked): precision = tags that were right ÷ tags given = 17 ÷ 18 = **94%**; recall =
+  themes found ÷ themes really there = 17 ÷ 18 = **94%** (28 clear-cut notes labeled blind; labels are drafts).
+
+### 8. Cost (slide 11)
+
+- Per visit: one brief ($0.037) + one live note ($0.04–$0.08) = about $0.08–$0.12.
+- 100 reps × 5 visits × 20 days = 10,000 visits × $0.077–$0.117 = **$770–$1,170 a month** in model calls only.
+
+---
+
 ## What was cut from the demo to fit 20 minutes
 
 Say these only if you are ahead of time. All are in `DEMO_SCRIPT_WORD_FOR_WORD.md`.
