@@ -291,7 +291,8 @@ first quarter, 16 of the Grow doctors' 36 notes asked for education, 44%. In the
 Across all doctors it stayed flat. Small numbers, so it's directional, but it says where the education
 goes first.
 
-So, three decisions for the brand team: build the monitoring guide, start access help in the North, and
+One honest note: our data is fictional, so these patterns were built into the scenarios. What we're
+showing is what this page would tell a real brand team. So, three decisions for the brand team: build the monitoring guide, start access help in the North, and
 point education at the Grow doctors. All from notes reps were already writing. Is it worth running?
 **[CLICK: switch to the slides, slide 11.]**
 
