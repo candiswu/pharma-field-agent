@@ -6,15 +6,15 @@ are the speaker notes from the Google Slides deck "PFNA Final Presentation (v3)"
 `DEMO_SCRIPT_WORD_FOR_WORD.md`, cut to fit (cut lines listed at the end). Clicks, logins and the reset
 are in `DEMO_SCRIPT.md`. If you change a fact here, change it in the deck notes too.
 
-## Timeline (19:40, leaves 20 s spare)
+## Timeline (19:45, leaves 15 s spare)
 
 | Part | What | Time | Ends at | Speaker |
 |---|---|---|---|---|
-| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 7:25 | 7:25 | *(team to fill in)* |
-| 2 | Slide 10 hand-off to the demo | 0:20 | 7:45 | *(team to fill in)* |
-| 2 | Demo Act 1–3: Rep Assistant, drug safety, leadership | 5:35 | 13:20 | Candis |
-| 2 | Demo: the quarter (Brand insights) | 0:50 | 14:10 | Kira |
-| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 5:30 | 19:40 | *(team to fill in)*; the close is Kira's |
+| 1 | Slides 1–9: problem, Kisqali, use cases, dollars, architecture | 7:30 | 7:30 | *(team to fill in)* |
+| 2 | Slide 10 hand-off to the demo | 0:20 | 7:50 | *(team to fill in)* |
+| 2 | Demo Act 1–3: Rep Assistant, drug safety, leadership | 5:35 | 13:25 | Candis |
+| 2 | Demo: the quarter (Brand insights) | 0:50 | 14:15 | Kira |
+| 3 | Slides 11–14: cost, accuracy, safety, recommendation | 5:30 | 19:45 | *(team to fill in)*; the close is Kira's |
 
 Before class: reset the demo database and open both apps (`DEMO_SCRIPT.md`, "Before you present"),
 so the Hub starts at the slide numbers. Have three browser tabs ready: `rep1` (Rep Assistant),
@@ -22,7 +22,7 @@ so the Hub starts at the slide numbers. Have three browser tabs ready: `rep1` (R
 
 ---
 
-## Part 1: slides 1–9 (7:25)
+## Part 1: slides 1–9 (7:30)
 
 ### Slide 1: Title (0:15 · ends 0:15)
 
@@ -54,19 +54,19 @@ We chose Kisqali, Novartis's oral CDK4/6 inhibitor. It was originally launched f
 
 > **If asked:** The brand and indication are real; all doctor, call-note and prescription data in the prototype are fictional. We do not make comparative efficacy or treatment recommendations. Project sources S001, S092; docs/BUSINESS_CASE.md.
 
-### Slide 6: Supporting Kisqali’s early breast cancer launch (0:50 · ends 4:00)
+### Slide 6: Supporting Kisqali’s early breast cancer uptake (0:55 · ends 4:05)
 
-We see three ways PFNA could support the launch. First, patient access: if a prior authorization remains unresolved, the rep can identify it and hand it off to the reimbursement team, while leadership can prioritize support by territory. Second, field execution: the rep comes to the next visit with the previous conversation and outstanding requests already organized. Clinical questions go to medical affairs. Third, brand feedback: recurring barriers, education needs and competitor mentions can be surfaced in aggregate. The point is to give the right team useful information earlier, not to push reps to prescribe more. We'd eventually measure new-patient prescriptions, access resolution time and whether reps actually adopt the tool. We haven't demonstrated a prescribing lift.
+Kisqali was approved for early breast cancer in September 2024, so by 2026 the job is winning uptake, and our data shows it isn't won yet: Kisqali's share of new patients slipped to 54% while the market grew 21%. We see three ways PFNA could help. First, patient access: if a prior authorization remains unresolved, the rep can identify it and hand it off to the reimbursement team, while leadership can prioritize support by territory. Second, field execution: the rep comes to the next visit with the previous conversation and outstanding requests already organized. Clinical questions go to medical affairs. Third, brand feedback: recurring barriers, education needs and competitor mentions can be surfaced in aggregate. The point is to give the right team useful information earlier, not to push reps to prescribe more. We'd eventually measure new-patient prescriptions, access resolution time and whether reps actually adopt the tool. We haven't demonstrated a prescribing lift.
 
 *Transition:* Here are a few examples of the requests we handle.
 
-### Slide 7: Use cases: before and after a field visit (0:35 · ends 4:35)
+### Slide 7: Use cases: before and after a field visit (0:35 · ends 4:40)
 
 Before a visit, PFNA helps the rep prepare using previous notes. After a visit, it helps identify what needs to happen next. A pending prior authorization belongs with access and reimbursement; a rash is a potential safety signal for drug safety, not a diagnosis; a request for trial evidence belongs with medical affairs. Competitor mentions can contribute to aggregated brand insights. These are suggested actions and simulated workflows, not automatic emails, referrals or new medical advice. We'll show how this works with one note in the demo.
 
 > **If asked:** The system only points to approved medical/legal/regulatory materials by name; it does not generate new promotional claims.
 
-### Slide 8: Quantifying the financial opportunity (1:15 · ends 5:50)
+### Slide 8: Quantifying the financial opportunity (1:15 · ends 5:55)
 
 To put the access problem into financial terms, our team estimated the list-price value of an adjuvant Kisqali treatment course at about $388,000 per starting patient. We then applied an 18% historical abandonment assumption for oral oncology prescriptions. That gives us about $69,840 in modeled value at risk per unresolved access issue. In the approved fictional data, reps raised 38 access issues by the end of June: 21 are known to be still open and 9 have no update, giving $1.47 million to $2.10 million at risk. Eight issues the offices report as resolved represent about $559,000 in modeled value at stake. We count each issue once, even when it comes up in multiple visits. If we use a much more conservative treatment value of $100,000, the open issues still represent $0.38 million to $0.54 million at risk. This is a way for leadership to prioritize access support, not revenue PFNA has generated or recovered.
 
@@ -74,7 +74,7 @@ To put the access problem into financial terms, our team estimated the list-pric
 
 *Transition:* Now we'll show what sits behind those decisions.
 
-### Slide 9: How the agents work (1:35 · ends 7:25)
+### Slide 9: How the agents work (1:35 · ends 7:30)
 
 **[Click 1]** Scenario design: Because real CRM notes are confidential, we first built fictional field scenarios based on the team's research.
 
@@ -106,7 +106,7 @@ To put the access problem into financial terms, our team estimated the list-pric
 
 ## Part 2: slide 10 and the live demo (6:45)
 
-### Slide 10: Introducing Pharma Field Note Assistant (demo) (0:20 · ends 7:45)
+### Slide 10: Introducing Pharma Field Note Assistant (demo) (0:20 · ends 7:50)
 
 We built two separate applications, because reps and management need different information. The Rep
 Assistant is private to the rep. The Field Insights Hub gives leadership, drug safety and the brand
@@ -194,7 +194,7 @@ what regulators call an inducement.
 
 That's this week. Kira, what about the quarter?
 
-### The quarter (Kira · Brand insights · 0:50 · ends 14:10)
+### The quarter (Kira · Brand insights · 0:50 · ends 14:15)
 
 **[Brand insights.]** I'm the brand team now, and every quarter we ask: are we winning new patients,
 and what do we fix? Kisqali's share of new patients slipped to 54%, while the market grew 21%. We're
@@ -220,13 +220,13 @@ So what would this cost to run? **[Switch to the slides: slide 11.]**
 
 ## Part 3: back to the slides, 11–14 (5:30)
 
-### Slide 11: What would it cost to run? (0:55 · ends 15:05)
+### Slide 11: What would it cost to run? (0:55 · ends 15:10)
 
 The average API-equivalent cost for a recommendation in our held-out run was about 3.7 cents, with a median response time of 6.4 seconds. A complete live post-call note is more expensive because it involves the three model calls we showed, measured at four to eight cents and about 15 to 20 seconds. The synthetic-data generation is not a recurring cost per visit. For scale, imagine 100 reps doing five visits a day over 20 workdays. That's 10,000 visits per month. If each visit has one pre-call recommendation and one post-call workflow, the model calls would be roughly $770 to $1,170 per month. That's not a full deployment budget, but it suggests model usage itself may not be the main cost driver.
 
 > **If asked:** $0.037 is the held-out API-equivalent average across recommendation cases, including both modes; we use it as a proxy for the pre-call cost in the illustration. $0.04–0.08 (measured) comes from config/budget.yaml and docs/BUDGET.md. 10,000 × ($0.037 + $0.04–0.05) = $770–1,170. Excludes hosting, integration, security, reviewer labor and support. The $5 total paid API allocation and $1 live-demo phase cap were prototype constraints, not production cost. Source: docs/NUMBERS.md; BUDGET.md; app/README.md.
 
-### Slide 12: Does the AI improve on keyword rules? (1:40 · ends 16:45)
+### Slide 12: Does the AI improve on keyword rules? (1:40 · ends 16:50)
 
 We wanted to know whether the AI actually adds value compared with a simpler keyword-rule system. Before running the evaluation, we wrote answer keys and split the data by doctor, not by individual note. We used 25 doctors for development and held out the histories of 21 other doctors. The baseline and our recommendation agent were evaluated against the same cases and answer keys.
 
@@ -236,7 +236,7 @@ We also want to be transparent about how we got there. Our first held-out run, v
 
 > **If asked:** v15 dev: 126/126. Remaining held-out errors: promised material logged as general follow-up, unnecessary follow-up, missed clarification of conflicting coverage. The held-out keyword safety rules include post-hoc additions (A24), favoring the baseline. The final report also reports speaker integrity 84/84 and required evidence 105/105. This is a small synthetic evaluation, not proof of production performance. Sources: docs/NUMBERS.md; eval/answers/CHANGELOG.md; docs/presentation/FINAL_OUTLINE.md; PFNA_final_report.pdf.
 
-### Slide 13: What happens when the AI misses something? (1:20 · ends 18:05)
+### Slide 13: What happens when the AI misses something? (1:20 · ends 18:10)
 
 One of the most important things we found was a failure in our earlier version. The note included a vague reference to a lot of fatigue with CDK4/6 inhibitors. The main agent missed it in a pre-call brief, but the second safety screen caught it. Version 15 now catches that example itself, but that's why we don't rely on one model alone. Across the held-out tests, the combined system detected all 16 positive safety cases. Precision was 64%, so some flagged items were false alarms. That's a trade-off we made in favor of review rather than overlooking a possible signal. We also measured forwarding separately: reps themselves forwarded 11 of 17 possible adverse events within one business day, and through the assistant's flag all 17 reached drug safety on time. Detection alone doesn't guarantee timely reporting by the rep, which is why the flag matters.
 
@@ -244,7 +244,7 @@ If processing fails, we mark it incomplete and route it to review and the simula
 
 > **If asked:** 16/16 is not proof of perfect recall; positives were deliberately enriched. The mentor estimates roughly 1% of real notes have safety signals (A35); real-world precision and review burden may differ. One business day is project company-policy assumption A4 (mentor: companies often use 1–3 business days), not a universal regulator deadline. No real reports were sent. Managers see territory totals, not individual notes or rankings. Sources: docs/NUMBERS.md; ASSUMPTIONS.md A4/A26/A35/A36; PFNA_final_report.pdf; src/pfna/crm.py.
 
-### Slide 14: Recommendation: test PFNA in the field (1:35 · ends 19:40)
+### Slide 14: Recommendation: test PFNA in the field (1:35 · ends 19:45)
 
 Our recommendation is not to roll this out immediately. We would run a controlled pilot for two quarters, comparing territories using PFNA with matched territories that continue their existing workflow. We would track how long it takes from the first mention of an access issue to therapy start, changes in new-patient prescriptions in both groups, whether safety reports are forwarded within the company target, and rep adoption and time saved. Looking at the change in both groups helps us separate the possible effect of PFNA from wider changes in the brand's performance.
 
