@@ -89,8 +89,8 @@ answers one decision that person makes every week."
   (CDK4/6 volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. **The problem it solves:**
   reps have limited calls, so the brand team decides where extra effort pays back most. Syndicated data says *who*;
   PFNA adds *why*: what reps hear from each segment, from their own notes.
-  - **Access, whatever the segment**: 30 open or unknown issues go to the access & reimbursement (hub) team
-    whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
+  - **Access line** ("30 insurance problems … no fix recorded yet"): 21 still open + 9 with nothing logged go to the
+    access & reimbursement (hub) team for every doctor, whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
     is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment table shows
     no access counts or dollars; its only note-based column is the education rate.
   - **Grow** (the "Where to act" line): 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all
@@ -108,6 +108,10 @@ answers one decision that person makes every week."
     has a different play (Week 4: same play → merge). **Calls per HCP are flat (4–7)** because our fictional call plan
     is about one call a month for every doctor: say so if asked; it is the Week 4 opening problem ("one call plan"),
     not a finding.
+- **By payer region** (under the topics): share of each region's notes per theme; 3 reps per region, so most cells
+  pass the minimum (a territory is one rep, never shown). North has the most access notes (23% vs 15–16%): that
+  matches where our fictional payer rules require prior authorization more, which the generator builds in, so
+  call it consistent, not a field finding. Education leads in every region (36–41%).
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
   2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
   why we scaled the pilot; the demo rule shows 22. Demo numbers are

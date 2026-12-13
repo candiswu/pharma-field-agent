@@ -167,8 +167,11 @@ def test_access_support_is_never_assigned_by_segment():
     assert ("Access team:" in text and "whatever the segment" in text) == bool(
         s["open_issues_total"]
     )
-    # QA review, Dec 11: no access counts or dollars per segment on the chart or in the table
-    cols = {c for df in at.dataframe for c in df.value.columns}
+    # QA review, Dec 11: no access counts or dollars per segment in any segment table. (Access by payer region
+    # is allowed and shown: the OIG rule is about prescriber value, not geography; Kira, Dec 13.)
+    seg_tables = [df.value for df in at.dataframe if "Segment" in df.value.columns]
+    assert seg_tables
+    cols = {c for df in seg_tables for c in df.columns}
     assert not any("access" in c.lower() or "at risk" in c.lower() for c in cols)
     assert "whatever the segment" in helps and "not a forecast" in helps
     assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
@@ -278,3 +281,21 @@ def test_access_is_never_reported_by_segment():
     assert all(b["theme_type"] != "access_barrier" for b in s["barriers"])
     page = (Path(cc_data.__file__).parent / "pages" / "1_Brand_insights.py").read_text()
     assert "open_access_issues" not in page  # no per-segment access count on the page
+
+
+def test_region_themes_keep_the_privacy_minimum_and_never_show_a_territory():
+    """Brief 9 'by region' (Kira, Dec 13): payer regions (three reps each, A39) can pass A14; a territory (one
+    rep) never can. Hidden cells have no rate, and never exactly one is hidden per theme (A18)."""
+    from pfna.insights import Threshold, aggregate, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    rr = cc_data.region_theme_rates(run, END, Threshold())
+    assert {r["region"] for r in rr} <= {"North", "Central", "South"}
+    assert any(r["rate"] is not None for r in rr)
+    for r in rr:
+        assert r["theme_type"] in cc_data.REGION_THEMES
+        assert r["rate"] is None or 0 < r["rate"] <= 1
+    for tt in {r["theme_type"] for r in rr}:
+        assert sum(r["rate"] is None for r in rr if r["theme_type"] == tt) != 1
+    terr = [t for t in run["themes"] if t["theme_type"] in cc_data.REGION_THEMES]
+    assert all(c["suppressed"] for c in aggregate(terr, ["territory", "theme_type"], Threshold()))

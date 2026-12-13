@@ -1832,6 +1832,53 @@ def analysed_notes_by_quarter(ins: dict) -> dict[str, int]:
     return out
 
 
+REGION_THEMES = ("access_barrier", "education_need", "competitor_mention", "objection")
+
+
+def region_theme_rates(ins: dict, as_of: datetime, threshold) -> list[dict]:
+    """Brief 9 "by region": share of each payer region's notes with each theme, Jan to the as-of date.
+
+    Region = the payer region the rep's territory sits in (A39: North, Central, South; three reps each), so a
+    cell can pass the A14 minimum (5 notes, 3 reps, 3 doctors); a single territory is one rep and never can.
+    Theme counts come from ``aggregate`` (A14 + A18 complementary suppression); a hidden cell has no rate.
+    Access by region is allowed: the OIG rule (A2) is about prescriber value, not geography."""
+    from pfna.context import as_of as visible
+    from pfna.context import load_context
+    from pfna.insights import aggregate
+
+    tmap = territory_of(as_of)
+    region = {
+        t.territory_name: t.region for t in visible(load_context(CONTEXT_SET).territories, as_of)
+    }
+    meta = notes_meta(ROOT / ins["manifest"]["data_dir"])
+    live = [row for row, _ in crm.validated_live_tags()]
+    place = {nid: (m.get("hcp_id"), m.get("site_id")) for nid, m in meta.items()}
+    place.update({row["note_id"]: (row.get("hcp_id"), row.get("site_id")) for row in live})
+
+    def _region(hcp: str | None, site: str | None) -> str | None:
+        return region.get(tmap.get(hcp or "", tmap.get(site or "", "")))
+
+    notes: dict[str, int] = {}
+    for r in ins["records"]:
+        if r.get("status") == "complete" and r["note_id"] in place:
+            g = _region(*place[r["note_id"]])
+            if g:
+                notes[g] = notes.get(g, 0) + 1
+    rows = []
+    for t in ins["themes"]:
+        if t["theme_type"] in REGION_THEMES and _dt(t["available_at"]) <= as_of:
+            g = _region(t.get("hcp_id"), t.get("site_id"))
+            if g:
+                rows.append({**t, "region": g})
+    out = []
+    for c in aggregate(rows, ["region", "theme_type"], threshold):
+        n = notes.get(c["region"], 0)
+        hidden = c["suppressed"] or not n
+        out.append({"region": c["region"], "theme_type": c["theme_type"], "notes_read": n,
+                    "rate": None if hidden else c["notes"] / n})  # fmt: skip
+    return out
+
+
 def load_insights(run_dir: Path | None) -> dict | None:
     """The saved insights run plus every live note the rep confirmed (held-out ones excluded).
 
