@@ -636,6 +636,11 @@ def segment_build(as_of: datetime, brand: Path = BRAND) -> dict:
 BARRIER_TYPES = ("education_need", "objection", "competitor_mention")
 
 
+def _quarter(date_or_month: str) -> str:
+    """'2026-04-02T..' or '2026-04' -> 'Q2'; '' for a missing date."""
+    return f"Q{(int(date_or_month[5:7]) - 1) // 3 + 1}" if len(date_or_month) >= 7 else ""
+
+
 def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     """Leadership view of the segments: one row per segment with doctors, share of class volume,
     Kisqali share of new patients, doctors not called in 60+ days, open access issues and starts at
@@ -662,15 +667,23 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
     total_calls = sum(calls.get(h, 0) for h in shown) or 1
     # Notes the AI read per segment: the denominator for "what reps hear" as a rate (Week 4: rates over counts,
     # so the 45-doctor Light touch segment doesn't win every theme by size). Same notes as the theme counts.
-    hcp_of = {
-        nid: m["hcp_id"] for nid, m in notes_meta(ROOT / insights["manifest"]["data_dir"]).items()
-    }
-    hcp_of.update({row["note_id"]: row.get("hcp_id") for row, _ in crm.validated_live_tags()})
+    meta = notes_meta(ROOT / insights["manifest"]["data_dir"])
+    live = [row for row, _ in crm.validated_live_tags()]
+    hcp_of = {nid: m["hcp_id"] for nid, m in meta.items()}
+    hcp_of.update({row["note_id"]: row.get("hcp_id") for row in live})
+    # Quarter of each note from its visit date, the same date the theme's month comes from.
+    when = {nid: m.get("occurred_at") or "" for nid, m in meta.items()}
+    when.update({row["note_id"]: row.get("occurred_at") or "" for row in live})
     seg_notes: dict[str, int] = {}
+    seg_notes_q: dict[tuple[str, str], int] = {}
     for rec in insights["records"]:
         h = hcp_of.get(rec["note_id"])
         if rec.get("status") == "complete" and h in docs:
-            seg_notes[docs[h]["segment"]] = seg_notes.get(docs[h]["segment"], 0) + 1
+            sgm = docs[h]["segment"]
+            seg_notes[sgm] = seg_notes.get(sgm, 0) + 1
+            q = _quarter(when.get(rec["note_id"], ""))
+            if q:
+                seg_notes_q[(sgm, q)] = seg_notes_q.get((sgm, q), 0) + 1
     open_issues: dict[str, int] = {}
     known_total = 0
     for i in access_issues(insights, as_of=as_of, territories=territory_of(as_of)):
@@ -713,6 +726,28 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         and t.get("hcp_id") in docs
         and _dt(t["available_at"]) <= as_of
     ]
+    # Education rate per segment per quarter (Brief 9: "how is it trending"): theme counts keep the privacy
+    # minimum; a hidden cell gives no rate. Small segments get none (their rows are counts only).
+    edu_q = aggregate(
+        [
+            {**t, "quarter": _quarter(t["month"])}
+            for t in themes
+            if t["theme_type"] == "education_need"
+        ],
+        ["segment", "quarter"],
+        threshold,
+    )
+    small = {r["segment"] for r in rows if r["small"]}
+    edu_trend = [
+        {
+            "segment": e["segment"],
+            "quarter": e["quarter"],
+            "edu_notes": None if e["suppressed"] else e["notes"],
+            "notes": seg_notes_q.get((e["segment"], e["quarter"]), 0),
+        }
+        for e in edu_q
+        if e["segment"] not in small
+    ]
     grid: dict[tuple[str, str], int] = {}
     by_territory: dict[tuple[str, str], int] = {}
     for x in docs.values():
@@ -727,6 +762,7 @@ def segment_summary(as_of: datetime, insights: dict, threshold) -> dict:
         "open_known_total": known_total,
         "barriers": aggregate(themes, ["segment", "theme_type"], threshold),
         "barrier_topics": aggregate(themes, ["segment", "topic"], threshold),
+        "edu_trend": edu_trend,
         "grid": grid,
         "by_territory": by_territory,
         "doctors": len(docs),

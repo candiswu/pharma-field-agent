@@ -387,7 +387,7 @@ else:
         return hit[0]["notes"] / notes if hit and not hit[0]["suppressed"] and notes else None
 
     cards = pd.DataFrame(
-        [{"Segment": r["segment"], "Play": sg.TYPICAL_SUPPORT[r["segment"]], "HCPs": r["doctors"],
+        [{"Segment": r["segment"], "Play": sg.TYPICAL_SUPPORT[r["segment"]], "Moves when": sg.EXIT_TRIGGER[r["segment"]], "HCPs": r["doctors"],
           "Share of CDK4/6 market": r["volume_share"],
           "Kisqali share of new patients": r["kisqali_new_share"],
           "Notes asking for education": _edu(r["segment"], r["notes"]),
@@ -405,19 +405,24 @@ else:
         cards, hide_index=True, width="stretch",
         column_config={
             "Share of CDK4/6 market": st.column_config.ProgressColumn(
-                help="The segment's share of all CDK4/6 prescriptions (TRx) in the segment build.", **pct),
+                "% of market",                 help="The segment's share of all CDK4/6 prescriptions (TRx) in the segment build.", width=135, **pct),
             "Kisqali share of new patients": st.column_config.ProgressColumn(
-                help="Kisqali's share of the segment's new CDK4/6 patients (NBRx share).", **pct),
+                "Kisqali share (new)",                 help="Kisqali's share of the segment's new CDK4/6 patients (NBRx share).", width=135, **pct),
             "Notes asking for education": st.column_config.ProgressColumn(
-                help="Share of the segment's field notes with an education need (theme agent). Blank = below "
-                "the reporting minimum.", **pct),
+                "% notes: education",                 help="Share of the segment's field notes with an education need (theme agent). Blank = below "
+                "the reporting minimum.", width=135, **pct),
             "Calls / HCP": st.column_config.NumberColumn(
-                width="small",
+                width=80,
                 format="%.1f", help="Rep calls per target doctor, Jan 1 to Jun 30 (CRM). The fictional call plan is "
                 "about one call a month for every doctor, whatever the segment."),
-            "HCPs": st.column_config.NumberColumn(width="small"),
-            "Play": st.column_config.TextColumn(width="medium"),
-            "Segment": st.column_config.TextColumn(width="small"),
+            "HCPs": st.column_config.NumberColumn(width=55),
+            "Play": st.column_config.TextColumn(width=165),
+            "Segment": st.column_config.TextColumn(width=90),
+            "Moves when": st.column_config.TextColumn(
+                width=205, help="Exit trigger (Week 4): the segment cut point that moves a doctor to another "
+                "segment at the next build: Kisqali's share of the doctor's new CDK4/6 patients crossing 60%, or, for "
+                "Light touch, the doctor's volume leaving the bottom 20% of the market. Each doctor's own share "
+                "is never shown here."),
         },
     )  # fmt: skip
     small = [r for r in s["segments"] if r["volume_share"] is None]
@@ -435,11 +440,22 @@ else:
             else None
         )
         edu = _edu(sg.GROW, g["notes"])
+        # Trend only when every quarter passes the reporting minimum (no hidden cell, no missing quarter).
+        gq = sorted(
+            (t for t in s.get("edu_trend", []) if t["segment"] == sg.GROW),
+            key=lambda t: t["quarter"],
+        )
+        trend = (
+            " (" + " → ".join(f"{t['quarter']} {t['edu_notes'] / t['notes']:.0%}" for t in gq) + ", on "
+            + " and ".join(str(t["notes"]) for t in gq) + " notes)"
+            if len(gq) >= 2 and all(t["edu_notes"] is not None and t["notes"] for t in gq)
+            else ""
+        )  # fmt: skip
         st.markdown(
             f"→ **Grow doctors ({g['doctors']}):** {g['volume_share']:.0%} of the market, Kisqali "
             f"{g['kisqali_new_share']:.0%} of new patients"
             + (f" (all doctors {district:.0%})" if district is not None else "")
-            + (f"; {edu:.0%} of their notes ask for education" if edu is not None else "")
+            + (f"; {edu:.0%} of their notes ask for education{trend}" if edu is not None else "")
             + ". More calls with approved education materials.",
             help="Jan–May prescriptions; notes Jan–Jun. Unsolicited questions beyond approved materials go to "
             "Medical Information (A3). Directional: notes show where to look, not why share moved.",

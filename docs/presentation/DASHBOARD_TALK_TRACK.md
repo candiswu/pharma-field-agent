@@ -101,8 +101,10 @@ answers one decision that person makes every week."
     service calls, keep them. "Too early to tell" has 1 doctor, so it is a count only and is left out of every share
     (no doctor's own numbers, nothing recoverable by subtraction; SPEC v1.35).
   - **Segment card table** (course Week 4, slides 21 and 28; Brief 9 "themes by segment"): one row per segment,
-    read left to right: play → HCPs → share of CDK4/6 market → Kisqali share of new patients → share of the
-    segment's notes asking for education (a rate: Grow 51%, others 29–39%) → calls per HCP Jan–Jun. Each segment
+    read left to right: play → exit trigger ('Moves when': Kisqali 60% of new patients, or leaving
+    the bottom 20% of volume; from the cut points, not new data) → HCPs → share of CDK4/6 market → Kisqali share of new patients → share of the
+    segment's notes asking for education (a rate: Grow 51%, others 29–39%; Grow Q1 44% → Q2 61% on 36 and 23 notes, in the
+    Grow line) → calls per HCP Jan–Jun. Each segment
     has a different play (Week 4: same play → merge). **Calls per HCP are flat (4–7)** because our fictional call plan
     is about one call a month for every doctor: say so if asked; it is the Week 4 opening problem ("one call plan"),
     not a finding.

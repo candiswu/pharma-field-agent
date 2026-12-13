@@ -101,6 +101,48 @@ def test_small_segments_never_show_one_doctors_numbers():
             assert abs(sum(r["call_share"] for r in shown) - 1) < 1e-9
 
 
+def test_education_trend_by_quarter_adds_up_and_keeps_the_privacy_minimum():
+    """Brief 9 'how is it trending' (Kira, Dec 13): quarter cells add up to the segment's whole-period
+    numbers, hidden cells give no rate, and small segments get no trend."""
+    from pfna.insights import Threshold, latest_run
+
+    run = cc_data.load_insights(latest_run(cc_data.INSIGHTS_RUNS))
+    s = cc_data.segment_summary(END, run, Threshold())
+    small = {r["segment"] for r in s["segments"] if r["small"]}
+    by_seg = {r["segment"]: r for r in s["segments"]}
+    for seg in {t["segment"] for t in s["edu_trend"]}:
+        assert seg not in small
+        cells = [t for t in s["edu_trend"] if t["segment"] == seg]
+        assert sum(t["notes"] for t in cells) <= by_seg[seg]["notes"]
+        whole = [
+            b for b in s["barriers"] if b["segment"] == seg and b["theme_type"] == "education_need"
+        ]
+        if whole and not whole[0]["suppressed"] and all(t["edu_notes"] is not None for t in cells):
+            assert sum(t["edu_notes"] for t in cells) == whole[0]["notes"]
+    for t in s["edu_trend"]:
+        assert t["edu_notes"] is None or t["edu_notes"] <= t["notes"]
+
+
+def test_exit_triggers_match_the_segment_rule():
+    """Week 4 exit triggers come from segment_of()'s cut points, not new data or policy."""
+    move = {
+        sg.GROW: sg.DEFEND,
+        sg.DEFEND: sg.GROW,
+        sg.DEVELOP: sg.MAINTAIN,
+        sg.MAINTAIN: sg.DEVELOP,
+    }
+    for seg, to in move.items():
+        assert sg.EXIT_TRIGGER[seg].endswith(f"→ {to}") and "60%" in sg.EXIT_TRIGGER[seg]
+    tier = {sg.GROW: sg.HIGH, sg.DEFEND: sg.HIGH, sg.DEVELOP: sg.MEDIUM, sg.MAINTAIN: sg.MEDIUM}
+    for seg, to in move.items():  # crossing 60% Kisqali-first flips exactly these segments
+        ad = sg.KISQALI_FIRST if to in (sg.DEFEND, sg.MAINTAIN) else sg.USES_BOTH
+        assert sg.segment_of(tier[seg], ad) == to
+    assert (
+        sg.segment_of(sg.LOW, sg.KISQALI_FIRST) == sg.LIGHT and "20%" in sg.EXIT_TRIGGER[sg.LIGHT]
+    )
+    assert set(sg.EXIT_TRIGGER) == set(sg.TYPICAL_SUPPORT)
+
+
 def test_call_allocation_counts_only_calls_up_to_as_of():
     """Call shares (Kira, Dec 13) use CRM calls from Jan 1 to the as-of date, never later ones."""
     early = cc_data.calls_by_hcp(datetime(2026, 3, 31, 23, 59), datetime(2026, 1, 1))
