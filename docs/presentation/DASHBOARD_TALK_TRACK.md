@@ -81,21 +81,29 @@ answers one decision that person makes every week."
 - **2. Why: what the field is hearing**: notes by theme. The change compares each theme's **share of notes** in Q2
   with Q1 (Q2 has 121 notes vs 171), e.g. education needs 39% → 37%, access barriers 22% → 13%. "Suppressed" = under the reporting minimum (5 notes from
   3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no good/bad colour.
-- **3. Most common topics**: one colour, bars labelled "notes · theme". What to build MLR-approved materials for next.
+- **3. Most common topics**: one colour, bars labelled "notes · theme"; catch-all "other" topics are left out (they
+  are in the tables). Top: patient materials 39, monitoring schedule 29 (Kisqali's ECG and liver tests), prior
+  authorization 21. What to build MLR-approved materials for next.
   Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
-- **4. Where to act: HCP segmentation** (draft rules): how commercial teams already segment, potential (CDK4/6
-  volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. PFNA adds *why*: what reps hear.
+- **4. Where to act: HCP segmentation** (illustrative cut points): how commercial teams already segment, potential
+  (CDK4/6 volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. **The problem it solves:**
+  reps have limited calls, so the brand team decides where extra effort pays back most. Syndicated data says *who*;
+  PFNA adds *why*: what reps hear from each segment, from their own notes.
   - **Access, whatever the segment**: 30 open or unknown issues go to the access & reimbursement (hub) team
     whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
     is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment chart and table show
     no access counts or dollars, and the segment table lists education needs, objections and competitor mentions only.
-  - **Grow**: 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all doctors (Jan–May): more call
+  - **Grow** (the "Where to act" line): 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all
+    doctors (Jan–May; the headline's 54% is Apr–May, both correct): more call
     time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
     days: check the call plan.
-  - **Why is Defend "numbers hidden" with 9 doctors?** "Too early to tell" has only 1 doctor, so its numbers are
-    hidden (they would be that doctor's own prescribing). Shares add up to 100%, so if only that one were hidden it
-    could be worked out by subtraction; the next smallest segment, Defend, is hidden too (A18's rule). We show sizes
-    only for both.
+  - **Defend** (9 doctors, 14% of volume, Kisqali 74% of new patients): the loyal high-volume doctors; regular
+    service calls, keep them. "Too early to tell" has 1 doctor, so it is a count only and is left out of every share
+    (no doctor's own numbers, nothing recoverable by subtraction; SPEC v1.35).
+  - **Market vs calls chart** (green = share of CDK4/6 prescriptions, gray = share of rep calls, Jan–Jun): the
+    standard targeting check. Grow 36% of the market vs 22% of calls; Light touch 20% vs 43%. **Say it honestly if
+    asked:** our fictional call plan is almost flat (about one call a month per doctor), so calls follow headcount; a
+    real plan is tiered by decile. The chart shows the method, not a discovered problem.
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
   2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
   why we scaled the pilot; the demo rule shows 22. Demo numbers are
@@ -119,6 +127,11 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
   A46).
 
 ## Likely questions
+- *Is the call gap real?* Not in this data: the synthetic call plan is flat by design of our generator. The chart is
+  how a brand team checks allocation; with a real, decile-tiered plan the gap would be smaller and the check still
+  useful (execution vs plan).
+- *Why 105 doctors in the segments but 74 in the notes?* 105 target doctors have prescription data; 74 of them have
+  notes in the six months. Segments come from prescription data, so they cover every target.
 - *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient
   share, rebuilt once or twice a year); we add the field's documented barriers per segment. Access issues are kept out
   of the segments on purpose: every one goes to the access team whatever the segment (A2). Limits we state: real prescriber Rx data has no diagnosis, so class volume mixes adjuvant and metastatic use (our
