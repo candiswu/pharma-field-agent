@@ -239,12 +239,15 @@ and every quarter we ask: are we winning new patients, and what do we fix?
 One line answers the first question. Kisqali's share of new patients slipped to 54%, while the market
 grew 21%. We're growing, just slower than the market.
 
-Why? Instead of a few stories from the field, the assistant read all 292 notes. **[What the field is
+Why? Instead of a few stories from the field, the assistant read all 292 pilot notes, plus the call Candis just logged. **[What the field is
 hearing.]** Doctors keep asking for education: patient materials and the monitoring schedule most of
 all. That tells us what education to build.
 
-**[Access and education by payer region.]** Where do we fix access? Thirty insurance problems have no
-fix logged, up to 2.1 million dollars at risk, and the North region has the most. These go to the
+**[Access and education by payer region.]** Where do we fix access? Thirty-one insurance problems have
+no fix logged, counting the one Candis just logged, up to about 2.2 million dollars at risk, and the
+North region has the most. **[Read the tile first. Expected after Candis's confirmed call: 31 and
+$1.54M–$2.17M. If the call wasn't confirmed or the AI run failed, it still shows 30 and $1.47M–$2.10M:
+say "Thirty… up to 2.1 million" and skip "counting the one Candis just logged".]** These go to the
 access team for every doctor, never by segment. That's the law.
 
 **[HCP segmentation.]** And where do we focus? This is the segment card we learned in class. The 22
@@ -286,12 +289,19 @@ dollars on screen) come from the fictional pilot data and the apps' own code (`d
 | District at 97% of goal; Brooklyn lowest at 78% this quarter | Fictional, illustrative goals (`docs/NUMBERS.md`; Field leadership goal table, Apr–May) |
 | Help based on prescribing volume = inducement | OIG guidance (S075); our rule A2 |
 | Share of new patients 54%, market +21%; 292 notes; education leads | Fictional Rx data `brand_v5` and the theme agent's tags (`docs/NUMBERS.md`) |
-| 30 insurance problems, up to $2.1M; North region most (23% of notes) | Brand insights access tiles and payer-region chart; regions = A39; North's lead is built into the fictional payer rules |
+| 31 insurance problems after the live call (30 before), up to about $2.2M ($2.1M before); North region most (23% of notes) | Brand insights access tiles and payer-region chart; regions = A39; North's lead is built into the fictional payer rules |
 | Grow: 22 doctors, 36% of market, Kisqali 41%; education asks 44% → 61% | Brand insights segment table (course Week 4 card); A38 cut points; 36 and 23 notes, directional |
 | Theme agent 94% precision and recall (if asked) | 40 random notes labeled blind, 28 clear-cut (`scripts/score_themes.py`; draft labels) |
 
 ## Ready if asked
 
+- **"Why don't the Hub's numbers match the slides?"** (Kira or Candis) The slides are the six months of
+  pilot data, frozen before the demo. The Hub is live: the call Candis just logged added one open
+  access issue, which is about $70,000 more at risk, and one more possible side effect for drug safety.
+  That's the point: a note written a minute ago is already in leadership's and drug safety's numbers.
+  (Expected after the call: 31 open or unknown access issues, $1.54M–$2.17M; 18 possible adverse
+  events, rep's own record 12 of 18, all 18 reached drug safety on time. Reset before class so the Hub
+  starts at the slide numbers.)
 - **"Isn't anyone already doing this?"** Yes, and that's a good sign. Veeva added a voice agent in
   late 2025 that turns dictation into a draft call report the rep reviews (S047, S048), and IQVIA has
   a field force agent (S087). What we add is what happens after the note: following an open promise
