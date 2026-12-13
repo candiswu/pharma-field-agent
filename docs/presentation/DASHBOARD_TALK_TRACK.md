@@ -26,7 +26,7 @@ answers one decision that person makes every week."
 "Four numbers a VP reads first, then what to act on this week."
 - **NBRx goal attainment (YTD) 97%, up 4 pts since March (93%).** New patients vs the forecast-based goal that
   drives incentive pay (S025). Goals are illustrative (fictional, recalibrated Dec 11 so the district sits near goal).
-- **Revenue at risk (est., WAC) $1.47M–$2.10M (red, top end up $488,880).** A range: 21 known open access issues
+- **Revenue at risk (est., WAC) $1.47M–$2.10M (red arrow: +7 open issues since Mar 31, top end +$488,880).** A range: 21 known open access issues
   (handed to the access contact, or the office says still open) up to 30 open or unknown (9 with no update or an
   unclear one), × 18% of new oral oncology scripts never filled within 90 days (S066) × $388,000 lifetime value per
   patient at list price, before rebates (A10). Conservative case: $0.38M–$0.54M. Say "a sized opportunity for a
@@ -36,8 +36,9 @@ answers one decision that person makes every week."
   work. The value at stake ($558,720) is only in the help. If one office note says "it's handled" while issues on
   different topics are open there, none counts as resolved ("Office update, topic unclear"): we never guess.
 - **AE reports forwarded on time 65% (11 of 17), down 8 pts.** Forwarded by the rep within one business day (A4). The
-  target is 100%, so the "Urgent" line below points straight at the 6 late ones. All 17 still reached drug safety
-  on time through the assistant's flag.
+  target is 100%. All 17 still reached drug safety on time through the assistant's flag: Field leadership's AE
+  section shows it as Sent by the rep 11 · Rep did not send 6 · Reached drug safety on time 17 of 17, and the
+  Safety queue splits its 44 intake rows into 17 possible AEs and 27 unclear notes sent for review.
 - Drug safety's login sees **only the safety tile** here (commercial/safety firewall).
 - **What to act on**: urgent / review / this-week items, each one click from the page that fixes it.
 - (The platform pages, cost, quality and data review, were removed from the demo app on Dec 11, SPEC v1.26; their
@@ -78,8 +79,8 @@ winning new patients; what education to build; where to fix access; how the comp
   baseline (Apr–May vs Jan–Feb). NBRx up 16% but the market grew 21%, so NBRx share slipped 2 pts. TRx (folded away)
   is up 4 pts partly by itself (3-year vs 2-year course): a lagging indicator.
 - **2. What the field is hearing**: four tiles, each theme's **share of notes** Q2 vs Q1 (Q2 has 121 notes vs 171):
-  access barriers 22% → 13%, education 39% → 37%. Arrows: green = better, red = worse, gray = no judgement (in each
-  tile's help). Competitor quarters are under the privacy minimum, so no arrow.
+  access barriers 22% → 13%, education 39% → 37%. Arrows: green = better, red = worse, gray = no judgement (the colours speak for
+  themselves; the legend chips were removed Dec 13). Competitor quarters are under the privacy minimum, so no arrow.
 - **3. Most common topics** → *what education to build*: patient materials 39, monitoring schedule 29 (ECG and liver
   tests), prior authorization 21. Catch-all "other" topics left out. Safety mentions never appear: each goes to the
   Safety queue (pharmacovigilance).
@@ -128,6 +129,13 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
   never needed (ICH E2D).
 - Off-label or tamoxifen questions with no patient event go to Medical Information, not this queue (safety rules v4,
   A46).
+
+## Finishing pass (Dec 13)
+- Secondary text is now dark gray at full opacity on every page of both apps (Streamlit drew captions at 60% opacity,
+  which read as draft notes); explanations moved from captions into (?) helps and "How this works" sections.
+- Field leadership: no territory ID column; "0 · on goal" instead of "-0 · below"; "Days since raised" (an issue with
+  no outcome logged stays open, it is not a patient waiting 172 days); per-territory dollars say "up to".
+- The Rep Assistant greets a placeholder login ("Demo Rep 1") without the name.
 
 ## Likely questions
 - *How accurate is the theme agent?* (Brief 9 asks for extractor precision/recall.) 40 of 292 notes drawn at random

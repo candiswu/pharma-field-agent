@@ -342,7 +342,7 @@ def test_field_leadership_has_no_sliders_and_readable_columns():
     assert not at.slider  # L1: fixed A10 values, range stated in text
     assert "The share never picked up ranges" in _text(at)
     cols = " ".join(str(df.value.columns.tolist()) for df in at.dataframe)
-    assert "Doctor" in cols and "Days open" in cols
+    assert "Doctor" in cols and "Days since raised" in cols
     assert "status_source" not in cols and "nbrx_latest" not in cols  # L2
 
 

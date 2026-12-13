@@ -383,7 +383,15 @@ def sidebar() -> None:
 
 
 def first_name() -> str:
-    return current_user()["display_name"].split(" ")[0]
+    """The rep's first name, or "" for a placeholder login name ("Demo Rep 1"): "Good morning, Demo" read as a
+    test screen (Kira, Dec 13)."""
+    first = current_user()["display_name"].split(" ")[0]
+    return "" if first.lower() in ("demo", "test", "rep") else first
+
+
+def greet(text: str) -> str:
+    """'Good morning' -> 'Good morning, Maria' (or unchanged when there is no real first name)."""
+    return f"{text}, {first_name()}" if first_name() else text
 
 
 # ------------------------------------------------------------------ rendering helpers

@@ -250,11 +250,11 @@ def test_field_leadership_access_list_is_oldest_first_without_rx():
     from test_apps_command_center import _page
 
     at = _page("2_Field_leadership.py", role="field_leadership")
-    tables = [df.value for df in at.dataframe if "Days open" in df.value.columns]
+    tables = [df.value for df in at.dataframe if "Days since raised" in df.value.columns]
     assert tables
     t = tables[0]
     assert not any("TRx" in c or "NBRx" in c or "share" in c.lower() for c in t.columns)
-    assert list(t["Days open"]) == sorted(t["Days open"], reverse=True)
+    assert list(t["Days since raised"]) == sorted(t["Days since raised"], reverse=True)
 
 
 def test_pages_tell_one_story_without_duplicates():
