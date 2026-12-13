@@ -69,49 +69,44 @@ answers one decision that person makes every week."
 - **Safety compliance**: training signal for the manager, not a performance score.
 
 ## Brand insights (brand team / marketing)
-"Are we winning the market, and why?" Read top to bottom: **result → why → where to act**.
-- **Top line** (bold, built from the data): Kisqali's new-patient share is down at about 54% (Apr–May) while CDK4/6
-  new patients grew 21%; Grow doctors write 36% of CDK4/6 prescriptions but give Kisqali 41% of their new patients,
-  and reps there mostly hear education needs and access barriers.
-  Say "directional, not a cause": notes show where to look, not why share moved.
-- **1. Result: brand performance** (syndicated Rx, ~2-week lag; adjuvant prescriptions only in this fictional data): tiles on one baseline (Apr–May vs Jan–Feb). Say it
-  straight: NBRx is up 16% but the whole CDK4/6 market grew 21%, so NBRx share slipped 2 pts to 54%. TRx share is up
-  4 pts and the TRx gap to the competitor narrows (441 → 142 a month) partly by itself (3-year vs 2-year course): TRx
-  is a lagging indicator.
-- **2. Why: what the field is hearing**: notes by theme. The change compares each theme's **share of notes** in Q2
-  with Q1 (Q2 has 121 notes vs 171), e.g. education needs 39% → 37%, access barriers 22% → 13%. "Suppressed" = under the reporting minimum (5 notes from
-  3 reps about 3 doctors, A14); it does not mean "few". Competitor mentions get no good/bad colour.
-- **3. Most common topics**: one colour, bars labelled "notes · theme"; catch-all "other" topics are left out (they
-  are in the tables). Top: patient materials 39, monitoring schedule 29 (Kisqali's ECG and liver tests), prior
-  authorization 21. What to build MLR-approved materials for next.
-  Safety mentions are deliberately not here: pharmacovigilance owns them, each goes to the Safety queue.
-- **4. Where to act: HCP segmentation** (illustrative cut points): how commercial teams already segment, potential
-  (CDK4/6 volume tiers, like deciles) × Kisqali's NBRx share, built twice a year and held. **The problem it solves:**
-  reps have limited calls, so the brand team decides where extra effort pays back most. Syndicated data says *who*;
-  PFNA adds *why*: what reps hear from each segment, from their own notes.
-  - **Access line** ("30 insurance problems … no fix recorded yet"): 21 still open + 9 with nothing logged go to the
-    access & reimbursement (hub) team for every doctor, whatever the segment: revenue at risk $1.47M–$2.10M, an estimate at WAC list price, not a forecast. Access help
-    is never steered by how much a doctor prescribes (OIG / Anti-Kickback, A2), so the segment table shows
-    no access counts or dollars; its only note-based column is the education rate.
-  - **Grow** (the "Where to act" line): 22 doctors, 36% of volume, Kisqali 41% of new patients vs 55% across all
-    doctors (Jan–May; the headline's 54% is Apr–May, both correct): more call
-    time with approved materials; unsolicited questions beyond them go to Medical Information; 3 with no call in 60+
-    days: check the call plan.
-  - **Defend** (9 doctors, 14% of volume, Kisqali 74% of new patients): the loyal high-volume doctors; regular
-    service calls, keep them. "Too early to tell" has 1 doctor, so it is a count only and is left out of every share
-    (no doctor's own numbers, nothing recoverable by subtraction; SPEC v1.35).
-  - **Segment card table** (course Week 4, slides 21 and 28; Brief 9 "themes by segment"): one row per segment,
-    read left to right: play → exit trigger ('Moves when': Kisqali 60% of new patients, or leaving
-    the bottom 20% of volume; from the cut points, not new data) → HCPs → share of CDK4/6 market → Kisqali share of new patients → share of the
-    segment's notes asking for education (a rate: Grow 51%, others 29–39%; Grow Q1 44% → Q2 61% on 36 and 23 notes, in the
-    Grow line) → calls per HCP Jan–Jun. Each segment
-    has a different play (Week 4: same play → merge). **Calls per HCP are flat (4–7)** because our fictional call plan
-    is about one call a month for every doctor: say so if asked; it is the Week 4 opening problem ("one call plan"),
-    not a finding.
-- **By payer region** (under the topics): share of each region's notes per theme; 3 reps per region, so most cells
-  pass the minimum (a territory is one rep, never shown). North has the most access notes (23% vs 15–16%): that
-  matches where our fictional payer rules require prior authorization more, which the generator builds in, so
-  call it consistent, not a field finding. Education leads in every region (36–41%).
+**Who:** the brand team (brand manager, brand insights & analytics). **Their questions** (BUSINESS_CASE §3): are we
+winning new patients; what education to build; where to fix access; how the competitive story is shifting; and
+(course Week 4) which doctors to focus on. Read top to bottom in that order.
+- **Top line** (bold, from the data): Kisqali's new-patient share slipped to 54% (Apr–May) while CDK4/6 new
+  patients grew 21%. Say "directional, not a cause": notes show where to look, not why share moved.
+- **1. Brand performance** (syndicated Rx, ~2-week lag; adjuvant only in this fictional data): two tiles on one
+  baseline (Apr–May vs Jan–Feb). NBRx up 16% but the market grew 21%, so NBRx share slipped 2 pts. TRx (folded away)
+  is up 4 pts partly by itself (3-year vs 2-year course): a lagging indicator.
+- **2. What the field is hearing**: four tiles, each theme's **share of notes** Q2 vs Q1 (Q2 has 121 notes vs 171):
+  access barriers 22% → 13%, education 39% → 37%. Arrows: green = better, red = worse, gray = no judgement (in each
+  tile's help). Competitor quarters are under the privacy minimum, so no arrow.
+- **3. Most common topics** → *what education to build*: patient materials 39, monitoring schedule 29 (ECG and liver
+  tests), prior authorization 21. Catch-all "other" topics left out. Safety mentions never appear: each goes to the
+  Safety queue (pharmacovigilance).
+- **4. Access and education by payer region** → *where to fix access*: two tiles, **30 unresolved insurance problems**
+  (21 still open + 9 with nothing logged) and **revenue at risk $1.47M–$2.10M** (problems × 18% abandon × lifetime
+  value, WAC list price, an estimate, not a forecast); next to them access and education as % of each region's
+  notes. North has the most access notes (23% vs 15–16%): consistent with our fictional payer rules (more prior
+  authorization there, built in by the generator), so not a field discovery. Education leads everywhere (36–41%).
+  Competitor and objection are named under the chart, not drawn: too few notes per region (e.g. North competitor 3
+  notes; South objections from 2 reps; two more cells hidden so those can't be worked out by subtraction, A18).
+  Region = payer region, three reps each (A39); a territory is one rep, so never shown. **Access by region, never by
+  segment:** offering access help by prescribing volume is the OIG inducement pattern (A2).
+- **5. HCP segmentation: where to focus** (illustrative cut points; course Week 4): potential (CDK4/6 volume tiers,
+  like deciles) × Kisqali's share of the doctor's new patients, built twice a year and held. **The problem it solves:**
+  limited field effort and materials go where they pay back most; syndicated data says *who*, PFNA adds *why* (what
+  reps hear from each segment). The **segment card table** (slides 21 and 28), left to right: segment → play →
+  exit trigger ("Moves when": from the cut points, not new data) → HCPs → % of market → Kisqali share (new) →
+  % notes asking for education (a rate, so big segments don't win by size). Every play is different (Week 4: same
+  play → merge).
+  - Jun 30: Grow 22 doctors · 36% · 41% · 51%; Defend 9 · 14% · 74% · 33%; Develop 11 · 12% · 38% · 29%; Maintain
+    17 · 18% · 73% · 29%; Light touch 45 · 20% · 62% · 39%. Too early to tell (1 doctor) is a count only, left out of
+    every share (in the section help).
+  - **Grow line:** "focus here. 36% of the market, Kisqali only 41% of their new patients, education asks up 44% → 61%
+    (Q1 → Q2)." The help has the denominators (16 of 36, 14 of 23 notes) and the all-doctor share (55% Jan–May vs the
+    headline's 54% Apr–May: different months, both correct).
+  - **Calls per doctor are not on the page:** the fictional call plan is flat (~1 a month for everyone), and calls
+    are a sales-operations metric (Field leadership), not the brand team's. Ready for Q&A.
 - **Privacy minimum** (expander at the bottom): *real-world rule* 5 notes · 3 reps · 3 doctors (A14) vs *demo rule*
   2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
   why we scaled the pilot; the demo rule shows 22. Demo numbers are
@@ -136,8 +131,8 @@ closes a case." The day picker is a demo clock: it shows what is due today vs pa
 
 ## Likely questions
 - *Why are calls per doctor the same in every segment?* Our synthetic call plan is about one call a month for every
-  doctor, by design of the generator. That is the Week 4 opening problem (one call plan for everyone); the Calls / HCP
-  column is how a brand team would check the fix (execution vs plan). We don't claim it as a finding.
+  doctor, by design of the generator. That is the Week 4 opening problem (one call plan for everyone). We left calls
+  off the brand page: it's a sales-operations number, and here it carries no signal.
 - *Why 105 doctors in the segments but 74 in the notes?* 105 target doctors have prescription data; 74 of them have
   notes in the six months. Segments come from prescription data, so they cover every target.
 - *How is your segmentation different from what we buy?* Same inputs and method (deciles on class volume, new-patient

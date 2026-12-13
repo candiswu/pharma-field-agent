@@ -162,18 +162,25 @@ def test_access_support_is_never_assigned_by_segment():
     s = cc_data.segment_summary(END, run, Threshold())
     at = _page("1_Brand_insights.py", role="field_leadership")
     text = _text(at)
-    # Candis, Dec 11: one line on screen, the reasoning in its help (the app stays clean for a room)
-    helps = " ".join(md.proto.help for md in at.markdown)
-    assert ("Access team:" in text and "whatever the segment" in text) == bool(
-        s["open_issues_total"]
+    # Kira, Dec 13: access sits with the payer-region view as two tiles, never in the segment section; the
+    # reasoning is in the helps (the app stays clean for a room)
+    helps = " ".join(md.proto.help for md in at.markdown) + " ".join(
+        x.proto.help for x in (*at.metric, *at.subheader)
     )
+    labels = [x.label for x in at.metric]
+    assert ("Unresolved insurance problems" in labels) == bool(s["open_issues_total"])
+    assert "never by doctor segment" in helps and "OIG" in helps
+    seg_part = text.split("HCP segmentation")[-1]
+    assert (
+        "insurance problems" not in seg_part and "at risk" not in seg_part
+    )  # nothing access-related under segments
     # QA review, Dec 11: no access counts or dollars per segment in any segment table. (Access by payer region
     # is allowed and shown: the OIG rule is about prescriber value, not geography; Kira, Dec 13.)
     seg_tables = [df.value for df in at.dataframe if "Segment" in df.value.columns]
     assert seg_tables
     cols = {c for df in seg_tables for c in df.columns}
     assert not any("access" in c.lower() or "at risk" in c.lower() for c in cols)
-    assert "whatever the segment" in helps and "not a forecast" in helps
+    assert "not a forecast" in helps
     assert not any("access" in v.lower() for v in sg.TYPICAL_SUPPORT.values())
     grow = next(m for m in at.markdown if "**Grow doctors" in m.value)
     assert "access" not in (grow.value.split(":**")[1] + grow.proto.help).lower()
@@ -193,7 +200,7 @@ def test_page_shows_counts_and_never_a_doctor():
 
     at = _page("1_Brand_insights.py", role="field_leadership")
     text = _text(at) + " ".join(str(df.value) for df in at.dataframe)
-    assert "Grow" in text and "Where to act" in text
+    assert "Grow" in text and "focus here" in text
     names = {v["hcp_name"] for v in cc_data.hcp_names().values() if v.get("hcp_name")}
     assert not any(n in text for n in names)
     assert "H0" not in text  # no doctor ids either
@@ -263,7 +270,9 @@ def test_pages_tell_one_story_without_duplicates():
     risk = {m.value for a in (fl, bi) for m in a.metric if m.label == "Revenue at risk (est., WAC)"}
     bi_text = " ".join(md.value for md in bi.markdown)
     # The exact figure sits in the line's help on Brand insights (Candis, Dec 11)
-    bi_help = " ".join(md.proto.help for md in bi.markdown)
+    bi_help = " ".join(md.proto.help for md in bi.markdown) + " ".join(
+        m.proto.help for m in bi.metric
+    )
     assert len(risk) == 1 and next(iter(risk)) in bi_help  # same $ on both pages
     assert "Value at stake" not in bi_text and "lifetime value at list" not in bi_text
     subs = [s.value for s in bi.subheader]
