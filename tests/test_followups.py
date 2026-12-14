@@ -936,3 +936,32 @@ def test_quotes_never_split_after_a_title_and_rep_words_stay_the_reps():
                         record_date=None, site_level=False)  # fmt: skip
     assert common.who_said(live, voice=True) == "You, in your note (talking with the doctor)"
     assert common.who_said(live) == "The doctor"  # report form: who told the rep
+
+
+def test_done_moves_a_rule_based_card_to_closed_with_undo(tmp_crm):
+    """Candis, Dec 14: Done on Dr. Castellano's card (H040, no saved brief, so rebuilt from the
+    follow-up log) made it vanish: the rep's own follow-up record closed the item before Today could
+    show it under Closed. Now it moves to Closed like every other mark, the record still exists for
+    the Hub, and tapping Done again brings the card back."""
+    from pfna import crm
+
+    def cards(at, where):
+        return [w for w in at.button_group if (w.key or "").startswith(f"mark-H040-{where}")]
+
+    at = _signed_in_rep1()
+    at.session_state["demo_day"] = date(2026, 4, 13)
+    at.run()
+    assert cards(at, "todo") and not cards(at, "closed")
+    cards(at, "todo")[0].set_value("Done")
+    at.run()
+    assert not at.exception
+    assert cards(at, "closed") and not cards(at, "todo")
+    assert any("1 closed" in m.value for m in at.markdown)
+    # The follow-up record the Hub counts is still written.
+    assert len(crm.mark_event_ids("R01")) == 1
+
+    cards(at, "closed")[0].set_value(None)  # undo
+    at.run()
+    assert not at.exception
+    assert cards(at, "todo") and not cards(at, "closed")
+    assert crm.mark_event_ids("R01") == set()

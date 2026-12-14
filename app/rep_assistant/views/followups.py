@@ -19,6 +19,7 @@ are proposed (A43).
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import datetime
 
 import common
@@ -36,7 +37,13 @@ RECENT_DAYS = 30  # A43 (Proposed): older open items fold into "Older items to c
 SHOW_FIRST = 5  # A43 (Proposed): at most this many to-dos on screen before "Show more"
 COACH_DAYS = 7  # how long the rep sees "drug safety picked up a report you didn't forward"
 
-rows = fu.todays_followups(user["rep_id"], now, ds, plan, runs)
+# The rep's Done / Handed off marks also write a follow-up record, for the Hub and visit prep. On
+# Today the mark itself closes the card (section 4, with undo), so those records stay out of this
+# list: otherwise a card rebuilt from the follow-up log (no saved brief) vanished instead of moving to
+# Closed, and could not be undone (Candis, Dec 14).
+own = crm.mark_event_ids(user["rep_id"])
+today_ds = dataclasses.replace(ds, events=[e for e in ds.events if e.event_id not in own])
+rows = fu.todays_followups(user["rep_id"], now, today_ds, plan, runs)
 marks = common.todo_marks()
 names = {r.hcp_id: (r.hcp_name, r.site_name) for r in rows}
 

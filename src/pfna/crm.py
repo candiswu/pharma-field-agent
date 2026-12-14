@@ -525,6 +525,15 @@ def marks(rep_id: str, crm_dir: Path | None = None) -> dict[str, str]:
         return {r["item_key"]: r["state"] for r in rows}
 
 
+def mark_event_ids(rep_id: str, crm_dir: Path | None = None) -> set[str]:
+    """The follow-up records the rep's own Done / Handed off marks wrote (see ``set_mark``)."""
+    with connect(crm_dir) as con:
+        rows = con.execute(
+            "SELECT event_id FROM marks WHERE rep_id = ? AND event_id IS NOT NULL", (rep_id,)
+        )
+        return {r["event_id"] for r in rows}
+
+
 def set_mark(
     *,
     rep_id: str,
