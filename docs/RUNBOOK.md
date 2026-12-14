@@ -48,6 +48,9 @@ tour), then reload both browser tabs and sign in again:
 .venv/bin/python scripts/reset_demo.py
 ```
 
+Or without the terminal: sign in to the Hub as `admin_demo` → sidebar → **Reset demo data** → tick the box → **Reset now**. Only the admin login
+sees it (never `rep1`, `safety_demo` or `leader_demo`, so it can't be clicked on stage). Then reload the other tabs and sign in again.
+
 You no longer need to reset after a `git pull` that changes the data: the apps rebuild the demo CRM by themselves
 when they start (one "Demo CRM rebuilt" line in the terminal, nothing on screen). Reset by hand to clear live
 notes before a rehearsal and before class.

@@ -14,7 +14,7 @@ from datetime import datetime, time
 
 import pandas as pd
 import streamlit as st
-from cc_common import footer, glossary, page_setup, require, ui
+from cc_common import footer, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     OPEN_SAFETY_STATES,
@@ -452,5 +452,4 @@ with st.expander("How this works", icon=":material/info:"):
             "actions or prescription data appear here."
         )
     )
-glossary(["Pharmacovigilance (PV)", "Medical affairs / MSL", "Human in the loop"])
 footer()

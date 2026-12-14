@@ -3,7 +3,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import footer, glossary, how_it_works, kpi, page_setup, require, ui
+from cc_common import footer, how_it_works, kpi, page_setup, require, ui
 from cc_data import (
     INSIGHTS_RUNS,
     KNOWN_OPEN_STATUSES,
@@ -598,8 +598,4 @@ how_it_works(
     ]
 )
 
-glossary(["Field force / SFE", "NBRx", "Goal attainment / IC", "Leading vs lagging indicators",
-          "Reach and frequency", "Call / detail", "Hub / patient services", "Utilization management (PA, step edit)",
-          "Specialty pharmacy", "Abandonment", "WAC / gross-to-net", "Lifetime value", "Compliance / anti-kickback",
-          "Pharmacovigilance (PV)"])  # fmt: skip
 footer()

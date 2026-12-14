@@ -16,7 +16,7 @@ from datetime import datetime
 import altair as alt
 import pandas as pd
 import streamlit as st
-from cc_common import details, footer, glossary, kpi, page_setup, require, ui
+from cc_common import details, footer, kpi, page_setup, require, ui
 from cc_data import (
     BRAND,
     CONTEXT_SET,
@@ -622,8 +622,4 @@ details(
         "the sales operations team's decision.",
     ],
 )
-glossary(["Brand team", "NBRx", "TRx", "Share", "Rx panel / syndicated data", "NLP topic extraction",
-          "MLR review", "Targeting / segmentation", "Decile", "Writer", "Reach and frequency", "Market access",
-          "Hub / patient services", "Utilization management (PA, step edit)", "WAC / gross-to-net",
-          "Medical affairs / MSL", "Pharmacovigilance (PV)", "Compliance / anti-kickback"])  # fmt: skip
 footer()

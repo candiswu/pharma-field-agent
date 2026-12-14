@@ -77,7 +77,7 @@ Check everything still works (free, no model calls):
 | Rep Assistant | `rep3` | `demo-r03` | Rep R03, Brooklyn territory (11 doctors) |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Drug safety: Overview, Safety queue |
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Leadership: Overview, Brand insights (with HCP segments), Field leadership |
-| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
+| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails); **Reset demo data** in the sidebar |
 | Field Insights Hub | `brand_demo` | `change-me-brand` | Same as `leader_demo` (old role name) |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old role name) |
 
@@ -478,7 +478,7 @@ asked.
 | Taken in by drug safety, why each was missed | 7 | shown |
 | Safety queue as-of date; Second look; Forwarding unknown | Q&A | Q&A |
 | Overview: four tiles vs last quarter (revenue at risk as a range, resolved as a count), dollar explainer, what to act on | 8 | shown |
-| Industry terms on every Hub page | 8 | said |
+| Industry terms (removed from the Hub Dec 14; `INDUSTRY_TERMS.md`, for Q&A) | 8 | said |
 | Field leadership: month picker, scorecard, IC goal attainment, territory scorecard | 9 | shown / said |
 | Access issues, New York map, live-call tag, all issues | 9 | shown |
 | Access by territory (hand-off hours), AE reporting compliance, assistant adoption | 9 | shown / said |
