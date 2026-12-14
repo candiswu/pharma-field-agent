@@ -121,25 +121,41 @@ Before the demo, one thing you should know: Veeva and IQVIA already sell AI that
 
 ### Act 1: Monday morning (Candis · Rep Assistant · 1:00)
 
-**[Sign in as rep1. The tour opens.]**
+**[Sign in as rep1. The welcome window opens.]**
 
-The doctors and notes you'll see are fictional, because real call notes are confidential. The AI
-running on them is real. **[Next]** And there's one thing the app won't let you skip. **[Point at the
-checkbox.]** If a doctor or a nurse mentions a possible side effect, you report it within one business
-day. The assistant flags it too, but the rep owns it. **[Tick it. Next. Finish.]**
+So this is the first time our rep signs in. Quick note: the doctors and notes are made up, because
+real call notes are confidential, but the AI reading them is real. **[Next]**
 
-**[Sidebar → Demo date → Apr 13, 2026.]** A busy Monday in April. It's 8 a.m., our rep is in the car,
-and the assistant has already read every note and pulled out five things.
+There's only one thing the app won't let you skip. **[Point at the checkbox: Next stays grey until
+it's ticked.]** The safety rule. If a doctor or a nurse mentions a possible side effect, you report it
+within one business day. The assistant flags it too, but it's still the rep's job. **[Tick it → Next →
+Start.]**
 
-**[Point at the Safety box.]** Safety always comes first. Last Wednesday, a nurse said a patient's heart
-"feels like it's racing." The rep never sent a report. The assistant flagged it the moment the note was
-saved, and drug safety took it in the next morning.
+**[Today opens on Monday, June 29.]** It always opens on today. Our pilot data runs from January to
+June, so we can replay any day of it. Let me take us back to a busier Monday, in April. **[Sidebar →
+Demo date → ‹ ‹ → 13.]**
 
-**[Point at To do.]** Then the to-dos: a patient waiting on insurance first, then the rep's promises.
-Nothing is ranked by how much a doctor prescribes, and every item shows the exact words it came from.
+So: 8 a.m., our rep's in the car, and the assistant has already been through their notes.
+**[Point at the Safety box, "Drug safety has it."]** Safety's always first. Last Wednesday a nurse told our rep a
+patient's heart "feels like it's racing." The rep never reported it, but the assistant flagged it, and
+drug safety had it the next morning.
 
-**[Sidebar → Demo date → Jun 29, 2026.]** Now fast-forward to Monday, June 29, the last week of the
-quarter. Our rep is about to walk into Dr. Feld's office.
+**[Point at the first to-do, Dr. Castellano.]** Then the to-dos, and the order matters. Right at the
+top is a patient who can't start treatment yet: the first fill is stuck waiting on insurance.
+**[Point at the quote under it.]** And it doesn't just say "call Dr. Castellano." It shows exactly
+what the pharmacist said, and when, so the rep walks in knowing the details.
+
+**[Scroll down slowly.]** Next, the promises the rep made, like the monitoring calendars Dr. Stone asked for a month ago. Easy to forget, and the office notices when you do.
+Say the rep dropped them off this morning. **[Tap Done on Dr. Stone's card.]** One tap: it moves to
+Closed, and it's saved in the CRM as a follow-up, so nobody chases it again.
+
+*(Wrong card? Tap Done again: it moves back to the list.)*
+
+And notice what you don't see anywhere: how much each doctor prescribes. Patients and promises come first, not the
+biggest prescribers.
+
+Okay, back to today: Monday, June 29, the last week of the quarter. **[Sidebar → Demo date → › › →
+29.]** And our rep is about to walk into Dr. Feld's office.
 
 ### Act 2: one call (Candis · Rep Assistant · 2:10)
 
@@ -151,7 +167,8 @@ treatment. That went to Medical, and nothing in the record shows the answer arri
 got it.
 
 The visit's over, and this is the part reps hate: writing it up. So we made it twenty seconds of
-talking. **[Log a call → Dr. Marcus Feld → The doctor → In person → tap the green microphone.]**
+talking. **[Log a call → CHECK the Doctor box says Dr. Marcus Feld (it defaults to Dr. Kowalski) → The
+doctor → In person → tap the green microphone.]**
 
 *(Say the note at a normal pace.)*
 
@@ -169,6 +186,9 @@ quote is checked word for word against the note, and topic tags for the teams be
 rep never said "adverse event," and doctors almost never do.
 
 **[Next steps.]** The appeal goes to the access team, because that's their job, not the rep's.
+**[Tap thumbs up on that card.]** And if a suggestion helps, the rep says so with one tap. It's
+private: leaders only ever see totals across all reps. That's how we'll know whether reps actually
+find it useful.
 **[What was said.]** And it keeps the speakers straight: the denial came from the coordinator, not
 the doctor. February's open question is now closed.
 
@@ -379,7 +399,8 @@ Said as you'd say them. Sources: the final report (§4–6) and `docs/NUMBERS.md
    routed to four teams with privacy rules. A company could require this testing from any vendor.
 6. **"Will reps actually use it?"** Untested with real reps. The rep's side is built to save their
    time (twenty seconds of talking replaces a write-up and a safety form), and adoption is a pilot
-   measure on Field leadership. If reps don't use it, nothing else works.
+   measure on Field leadership: calls logged, suggestions rated helpful and next steps done. The Done from
+   Act 1 and the thumbs up from Act 2 show there, as totals across reps. If reps don't use it, nothing else works.
 7. **"Isn't a territory table just a rep's scorecard?"** Each territory has one rep, so yes, as it is
    today in every pharma company: goal attainment by territory drives incentive pay. What's new, the
    notes, managers never see.
@@ -523,7 +544,7 @@ Say these only if you are ahead of time. All are in `DEMO_SCRIPT_WORD_FOR_WORD.m
 - Act 1: "Eighteen doctors in Westchester", the Dr. Castellano and Dr. Osei details, the Full note click
   on Dr. Stone.
 - Act 2: "About 65% of oncologists limit rep access"; the prescriptions panel; "100 of 105 test cases"
-  (slide 12 covers it); the compliance line; thumbs up.
+  (slide 12 covers it); the compliance line. (The thumbs up is back in Act 2 since Dec 14, Candis.)
 - Act 3: the "six of seventeen" safety-net line (slide 13 covers it); the dollars explanation on the
   Overview (slide 8 already did it); assistant adoption on Field leadership.
 - Slides 11–14 were shortened on Dec 13; the full earlier wording is in the deck's speaker notes.
