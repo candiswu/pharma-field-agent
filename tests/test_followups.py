@@ -965,3 +965,33 @@ def test_done_moves_a_rule_based_card_to_closed_with_undo(tmp_crm):
     assert not at.exception
     assert cards(at, "todo") and not cards(at, "closed")
     assert crm.mark_event_ids("R01") == set()
+
+
+def test_drug_safetys_request_reaches_the_rep_without_a_report(tmp_crm):
+    """Candis, Dec 14: drug safety asked for details about a call the assistant flagged, but the
+    rep had sent no report, so Today showed nothing (no receipt to hang the request on). A follow-up
+    question from drug safety must always reach the rep: it gets its own card until they reply."""
+    from datetime import datetime
+
+    at0 = datetime(2026, 6, 29, 0, 1)  # just after midnight: always before the real time of day
+    nid = tmp_crm.add_note(rep_id="R01", hcp_id="H012", speaker_role="physician", channel="in_person",
+                           text="He said a patient had a low white blood cell count, so he is holding "
+                           "the dose.", occurred_at=at0)  # fmt: skip
+    tmp_crm.save_ai_result(
+        nid, {"status": "complete", "safety_result": "potential_safety_information"}
+    )
+    tmp_crm.confirm_note(nid, at=at0)
+    tmp_crm.record_triage(item_key=nid, decision="asked_rep", at=datetime(2026, 6, 29, 0, 3),
+                          by="safety_demo")  # fmt: skip
+    at = _signed_in_rep1()
+    card = [e.value for e in at.error if "drug safety asked you for details" in e.value]
+    assert card and "Dr. Marcus Feld" in card[0] and "haven't sent a report" in card[0]
+    assert any(b.label == "Send more details" for b in at.button)
+    # Once the rep sends a report, the card goes and the receipt shows instead.
+    tmp_crm.send_safety_report(note_ids=[nid], rep_id="R01", at=datetime(2026, 6, 29, 0, 4),
+                               details={"patient": "woman in her 50s"})  # fmt: skip
+    at.run()
+    assert not at.exception
+    assert not any("drug safety asked you for details" in e.value for e in at.error)
+    assert not any(b.label == "Send more details" for b in at.button)
+    assert any("sent" in s.value for s in at.success)

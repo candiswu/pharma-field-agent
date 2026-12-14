@@ -143,7 +143,19 @@ sent = common.my_reports(days=COACH_DAYS)
 just = st.session_state.pop("report_sent", None)
 if just:
     st.toast(f"Report {just['id']} sent to drug safety", icon=":material/send:")
-if not safety and not handled and not sent:
+# Candis, Dec 14: drug safety can ask for details about a call the assistant flagged even when the
+# rep sent no report. That call is newer than Today's 8:00 list and has no receipt, so the request
+# gets its own card here: a follow-up question from drug safety must always reach the rep.
+on_list = {e.record_id for i in safety for e in i.evidence}
+reported = {n for r in common.my_reports() for n in r["notes"]}
+asked_live = [
+    n
+    for n in crm.live_notes(user["rep_id"])
+    if n["note_id"] not in on_list
+    and n["note_id"] not in reported
+    and common.awaiting_details(n["note_id"])
+]
+if not safety and not handled and not sent and not asked_live:
     st.caption("No safety reports are waiting on you.")
 for n, item in enumerate(safety):
     with ui.card(f"safety-{n}"):
@@ -172,6 +184,23 @@ for n, item in enumerate(safety):
                 key=f"{item.hcp_id}-{n}-{common.todo_key(item)}",
                 label="Send more details" if asked else "Send to drug safety",
             )  # fmt: skip
+for n, note in enumerate(asked_live):
+    d = common.safety_decisions()[note["note_id"]]
+    asked_at = datetime.fromisoformat(d["decided_at"])
+    called = datetime.fromisoformat(note["occurred_at"])
+    name = ds.hcps.get(note["hcp_id"], {}).get("hcp_name", "the doctor")
+    with ui.card(f"asked-{n}"):
+        doctor_link(note["hcp_id"], f"asked-{n}")
+        st.error(
+            f"**Safety** · drug safety asked you for details at {asked_at:%-I:%M %p}  \n"
+            f"About your call with {common.esc(name)} on {common.fmt_day(called)} at "
+            f"{called:%-I:%M %p}. The assistant's flag reached drug safety; you haven't sent a "
+            "report yet. Send what you know. This is not a sales to-do.",
+            icon=":material/health_and_safety:",
+        )
+        ev, case = common.report_evidence(note["note_id"])
+        common.report_button([note["note_id"]], note["hcp_id"], ev, case,
+                             key=f"asked-{note['note_id']}", label="Send more details")  # fmt: skip
 for r in sent:
     name = names.get(r["hcp_id"], ("the doctor", ""))[0]
     at = datetime.fromisoformat(r["sent_at"])
@@ -183,7 +212,6 @@ for r in sent:
     )
     # A live note logged after 8:00 isn't on today's list, so the request for details is answered
     # from its receipt (Candis, Dec 11: the demo's drug safety ↔ rep round trip).
-    on_list = {e.record_id for i in safety for e in i.evidence}
     asked = [n for n in r["notes"] if n not in on_list and common.awaiting_details(n)]
     if asked:
         ev, case = common.report_evidence(asked[0])
