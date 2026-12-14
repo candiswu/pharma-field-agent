@@ -77,7 +77,7 @@ Check everything still works (free, no model calls):
 | Rep Assistant | `rep3` | `demo-r03` | Rep R03, Brooklyn territory (11 doctors) |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Drug safety: Overview, Safety queue |
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Leadership: Overview, Brand insights (with HCP segments), Field leadership |
-| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails) |
+| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Hub page (backup if a role login fails); **Reset demo data** in the sidebar |
 | Field Insights Hub | `brand_demo` | `change-me-brand` | Same as `leader_demo` (old role name) |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old role name) |
 
@@ -392,11 +392,13 @@ question is quarterly: are we winning new patients, and what do we fix?
 *[headline and tiles]* Kisqali's share of new patients slipped two points to 54%, while the market grew
 21%.
 
-*[What the field is hearing]* Why? This is all 292 notes, read by the theme agent. Education needs lead:
+*[What the field is hearing]* Why? This is all 292 pilot notes plus the call Candis just logged, read by the theme agent. Education needs lead:
 patient materials and the monitoring schedule. That tells us what education to build.
 
-*[Access and education by payer region]* Where to fix access: 30 insurance problems have no fix logged,
-up to $2.1 million at risk, highest in the North region. These go to the access team for every doctor.
+*[Access and education by payer region]* Where to fix access: 31 insurance problems have no fix logged,
+counting the one Candis just logged, up to about $2.2 million at risk, highest in the North region.
+(Read the tile first: 31 and $1.54M–$2.17M expected after the confirmed live call; if the call didn't
+go through it shows 30 and $1.47M–$2.10M, so say "30… up to $2.1 million".) These go to the access team for every doctor.
 
 *[segment table]* And where to focus: the Week 4 segment card. Grow doctors write 36% of the market,
 give Kisqali only 41% of their new patients, and their education asks are rising, 44% to 61%. That's
@@ -476,7 +478,7 @@ asked.
 | Taken in by drug safety, why each was missed | 7 | shown |
 | Safety queue as-of date; Second look; Forwarding unknown | Q&A | Q&A |
 | Overview: four tiles vs last quarter (revenue at risk as a range, resolved as a count), dollar explainer, what to act on | 8 | shown |
-| Industry terms on every Hub page | 8 | said |
+| Industry terms (removed from the Hub Dec 14; `INDUSTRY_TERMS.md`, for Q&A) | 8 | said |
 | Field leadership: month picker, scorecard, IC goal attainment, territory scorecard | 9 | shown / said |
 | Access issues, New York map, live-call tag, all issues | 9 | shown |
 | Access by territory (hand-off hours), AE reporting compliance, assistant adoption | 9 | shown / said |

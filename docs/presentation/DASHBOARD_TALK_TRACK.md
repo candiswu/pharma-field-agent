@@ -112,7 +112,7 @@ winning new patients; what education to build; where to fix access; how the comp
   2 · 2 · 2 (A17). With 9 reps the real-world rule now shows 18 of 23 topics (5 of 24 with the old 3 reps), which is
   why we scaled the pilot; the demo rule shows 22. Demo numbers are
   for illustration, not decisions. Segments keep their 3-doctor rule in both.
-- **Industry terms on this page** (expander on every page): worded after our course glossary (Week 1 handout, S106):
+- **Industry terms** (removed from the Hub on Dec 14; now in `docs/presentation/INDUSTRY_TERMS.md` for Q&A): worded after our course glossary (Week 1 handout, S106):
   NBRx vs NRx vs TRx, share, Rx panel / syndicated data, decile, writer, targeting / segmentation, reach and frequency,
   hub, utilization management (PA, step edit), WAC / gross-to-net, MLR, medical affairs / MSL, PV, human in the loop,
   agentic AI. Use the terms out loud: "our dollars are at WAC, before gross-to-net, so net would be lower."

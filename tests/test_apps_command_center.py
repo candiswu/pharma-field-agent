@@ -762,3 +762,41 @@ def test_queue_card_shows_day_0_day_15_and_intake_chips():
     assert "21 CFR 314.80" in text and "company target, 1 business day" in text
     assert "Possible serious outcome: hospitalized" in text
     assert "Product complaint → quality complaint intake" in text
+
+
+# ---------- reset demo data: platform team (admin) only (Candis, Dec 14) ----------
+
+
+def _reset_go(at):
+    return [b for b in at.sidebar.button if b.label == "Reset now"]
+
+
+@pytest.mark.parametrize("role", ["leadership", "drug_safety"])
+def test_demo_logins_never_see_the_reset(role):
+    """leader_demo and safety_demo are the logins on stage: no reset to click by mistake."""
+    at = _overview(role)
+    assert not _reset_go(at)
+    assert "Reset demo data" not in [e.label for e in at.sidebar.expander]
+
+
+def test_admin_reset_needs_the_tick_box_and_erases_live_calls():
+    from cc_common import RESET_CONFIRM
+
+    from pfna import crm
+
+    note = crm.add_note(
+        rep_id="R01", hcp_id="H012", speaker_role="physician", channel="in_person",
+        text="Practice call to be erased by the reset.", occurred_at=datetime(2026, 6, 29, 10, 0),
+    )  # fmt: skip
+    assert crm.get_note(note) is not None
+    at = _overview("admin")
+    (go,) = _reset_go(at)
+    assert go.disabled  # a stray click does nothing until the box is ticked
+    next(c for c in at.sidebar.checkbox if c.label == RESET_CONFIRM).check().run()
+    (go,) = _reset_go(at)
+    assert not go.disabled
+    go.click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert crm.get_note(note) is None and crm.live_notes() == []
+    assert "Demo data reset" in _text(at)
+    assert at.session_state["cc_role"] == "admin"  # the admin stays signed in

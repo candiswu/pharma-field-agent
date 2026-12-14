@@ -50,7 +50,7 @@ Run each in its own terminal, from the repo root:
 | Field Insights Hub | `leader_demo` | `change-me-leader` | Overview, Brand insights (with HCP segments), Field leadership |
 | Field Insights Hub | `safety_demo` | `change-me-safety` | Overview, Safety queue |
 | Field Insights Hub | `ops_demo` | `change-me-ops` | Same as `admin_demo` (old platform role) |
-| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Field Insights Hub page (demo only) |
+| Field Insights Hub | `admin_demo` | `change-me-admin` | Every Field Insights Hub page (demo only); **Reset demo data** in the sidebar |
 
 A rep account cannot sign in to the Field Insights Hub, even if someone adds one with role `rep`.
 

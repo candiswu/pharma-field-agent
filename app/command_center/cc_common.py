@@ -118,8 +118,38 @@ def sidebar_user() -> None:
                 for k in ("cc_role", "cc_user"):
                     st.session_state.pop(k, None)
                 st.rerun()
+            if role == "admin":
+                demo_reset()
         else:
             st.caption("Not signed in")
+
+
+RESET_CONFIRM = "I understand: this erases every live call and safety report"
+
+
+def demo_reset() -> None:
+    """Reset demo data, for the platform team (admin) only (Candis, Dec 14: reset between rehearsals
+    without the terminal). Same as `scripts/reset_demo.py`: rebuilds the demo CRM from the golden data
+    set, erasing every call logged in the Rep Assistant, every mark, drug safety report and decision,
+    and bringing back the rep's welcome tour. Never shown to the demo logins (rep1, safety_demo,
+    leader_demo), so it can't be clicked on stage; a tick box guards a stray click."""
+    from pfna import crm
+
+    if st.session_state.pop("cc_reset_done", False):
+        st.success(
+            "Demo data reset. Reload the other tabs and sign in again.", icon=":material/check:"
+        )
+    with st.expander("Reset demo data", icon=":material/restart_alt:"):
+        st.caption(
+            "Erases every call logged in the Rep Assistant, every drug safety report and decision, "
+            "and brings back the rep's welcome tour. The pilot data itself is not touched."
+        )
+        sure = st.checkbox(RESET_CONFIRM, key="cc_reset_sure")
+        if st.button("Reset now", type="primary", disabled=not sure, key="cc_reset_go"):
+            crm.reset()
+            st.session_state.pop("cc_reset_sure", None)
+            st.session_state["cc_reset_done"] = True
+            st.rerun()
 
 
 def page_setup(title: str, who_and_decision: str, section: str | None = None) -> None:
@@ -190,75 +220,6 @@ def details(title: str, lines: list[str]) -> None:
     """Fine print (sources, assumption IDs, method) folded away, so the page reads at a glance."""
     with st.expander(title, icon=":material/info:"):
         st.markdown("\n".join(f"- {ui.plain(line)}" for line in lines))
-
-
-# Pharma commercial vocabulary, worded after Kira's course glossary ("Applied Data Science and AI in Pharma
-# Commercial", Columbia, Fall 2026, Week 1 handout; S106), with how each term shows up in this app. General
-# industry usage, not company policy: our own rules carry their A# in the code and docs.
-TERMS = {
-    "NBRx": "New-to-brand prescriptions: patients with no claim for the brand in a look-back window (typically "
-    "12 months), so switches and restarts count. The cleanest adoption metric. NRx (non-refill) is not the same.",
-    "TRx": "Total prescriptions: NRx + refills. The standard volume measure. It keeps rising while patients stay "
-    "on a long course (up to 3 years here), so it lags.",
-    "Share": "Brand ÷ market. Here the market is CDK4/6 inhibitors in adjuvant early breast cancer (Kisqali + "
-    "abemaciclib in this data). NBRx share shows who wins new patients; TRx share follows later.",
-    "Rx panel / syndicated data": "Prescription data from pharmacies, projected to 100% and licensed from vendors "
-    "(IQVIA, Symphony and others); the source of HCP-level NRx/TRx. Published about two weeks after month end, "
-    "with no diagnosis on it.",
-    "Brand team": "Cross-functional team (marketing, medical, access, analytics, finance) accountable for the "
-    "brand's P&L. The main user of Brand insights.",
-    "Targeting / segmentation": "Choosing which HCPs to promote to (targeting) and grouping them by behaviour, "
-    "potential and attitudes (segmentation). Ours: potential × Kisqali's NBRx share, rebuilt twice a year (A38).",
-    "Decile": "HCPs ranked by prescribing volume and split into ten groups; decile 10 = highest. The traditional "
-    "basis for targeting. We use three volume tiers on the same idea.",
-    "Writer": "An HCP who wrote at least one prescription in the market in a period. 'Target doctors with "
-    "prescription data' are writers.",
-    "Field force / SFE": "Reps organised territories → districts → regions. Sales-force effectiveness (SFE) is the "
-    "analytics on alignment, targeting, call planning and incentive compensation.",
-    "Reach and frequency": "Reach: % of target HCPs contacted at least once in a period. Frequency: contacts per "
-    "reached HCP. The two dials of field-force deployment.",
-    "Call / detail": "A rep's visit to an HCP (call) and the product discussion within it (detail). Logged in the "
-    "CRM (e.g. Veeva), the source of promotional activity data.",
-    "Goal attainment / IC": "Actual NBRx vs goal. Goals split the brand forecast by territory and drive the field's "
-    "incentive compensation (IC).",
-    "Leading vs lagging indicators": "Field activity (reach, calls vs plan, follow-through) moves first; "
-    "prescriptions follow weeks or months later.",
-    "Market access": "The function that secures formulary coverage and reimbursement with payers and PBMs.",
-    "Hub / patient services": "Manufacturer-funded help with benefits verification, prior-authorization support, "
-    "copay assistance. Offered to every eligible patient, never by how much a doctor prescribes (A2).",
-    "Utilization management (PA, step edit)": "Payer tools that restrict use: prior authorization (the physician "
-    "must justify), step therapy (try a cheaper drug first), quantity limits. The most common access barrier reps hear.",
-    "Formulary / tier": "The payer or PBM list of covered drugs, in tiers that set the patient's cost share; "
-    "specialty tiers often carry coinsurance.",
-    "Specialty pharmacy": "Dispenses high-cost therapies such as oral oncology and supports adherence; often "
-    "PBM-owned.",
-    "Abandonment": "A prescription adjudicated but never picked up, strongly driven by out-of-pocket cost. We "
-    "assume 18% of open access issues end this way (A10).",
-    "WAC / gross-to-net": "WAC is the published list price to wholesalers. Gross-to-net (rebates, chargebacks, copay "
-    "support...) takes it down to net price. Our dollars are at WAC, so real net revenue would be lower (A10, A19).",
-    "Lifetime value": "List price per cycle × expected cycles on therapy: what one patient who never starts is worth "
-    "at WAC. A mentor-agreed lower bound, not a forecast.",
-    "MLR review": "Medical-legal-regulatory review of every promotional asset for label consistency and fair "
-    "balance. Reps use only MLR-approved materials.",
-    "Medical affairs / MSL": "The non-promotional scientific function: MSLs, medical information, publications. "
-    "Unsolicited questions beyond approved materials go to Medical Information, not the rep (A3).",
-    "Compliance / anti-kickback": "Makes sure promotion, payments to HCPs and data use follow FDA, OIG, "
-    "anti-kickback and privacy rules. Here: no access help tied to volume, no rep or HCP ranking.",
-    "Pharmacovigilance (PV)": "Monitoring and reporting adverse events (AEs). Any AE mentioned to a rep must be "
-    "reported; our target is drug safety within one business day (A4).",
-    "Human in the loop": "A person reviews AI output before it drives a decision; the norm in regulated commercial "
-    "functions. The AI never closes a safety case or sends anything.",
-    "Agentic AI": "AI that performs dedicated tasks with tools and data, with human review kept in the loop. Our "
-    "assistant reads notes, checks evidence and suggests next steps for the rep to approve.",
-    "NLP topic extraction": "Reading free-text field notes to tag themes and topics (access barriers, education "
-    "needs...); each tag is checked against the note's exact words.",
-}
-
-
-def glossary(keys: list[str]) -> None:
-    """The industry terms a page uses, defined once, folded away."""
-    with st.expander("Industry terms on this page", icon=":material/menu_book:"):
-        st.markdown("\n".join(f"- **{k}**: {ui.plain(TERMS[k])}" for k in keys))
 
 
 def require(page_key: str) -> str:
