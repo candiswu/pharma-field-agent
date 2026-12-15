@@ -1,9 +1,9 @@
 # Worklog: trust layer: dual safety screen (A4) and eval gate (D2)
 
-Session: trust-layer, Nov 24, 2026 (overnight, autonomous). Branch `claude/trust-layer-ebe6ae`.
+Nov 24, 2026.
 Status: **proposal for review**. Nothing here changes SPEC/ASSUMPTIONS. Every assumption I added is tagged `PROPOSED-A#S…`.
 
-## Business framing (CLAUDE.md, BUSINESS_CASE.md)
+## Business framing (BUSINESS_CASE.md)
 
 - **Who uses it:** drug safety / pharmacovigilance intake, plus compliance, who audit rep call notes. Reps don't use it directly. They only see that a note went to safety review.
 - **What decision changes:** whether a call note goes to drug-safety review. The main agent already decides this. The screen adds a second, independent opinion, so one model's blind spot doesn't decide it alone.
@@ -94,7 +94,7 @@ Gate PASSED
 |---|---|---|
 | PROPOSED-A#S1 | The rule term list comes from the Kisqali PI's Warnings & Precautions headings (ILD/pneumonitis, severe cutaneous reactions, QT prolongation, hepatobiliary toxicity, neutropenia, embryo-fetal toxicity) and common adverse reactions, plus A6 special situations and S013 (overdose, lack of effect). | S002/S003/S024 are in the register but "unreviewed", and I did not reopen the PDF tonight. The terms need checking against the label text in force Jan–Jun 2026. |
 | PROPOSED-A#S2 | Disagreement between the two screen layers → `unclear_review_needed`. When main agent and screen both flag, the higher level wins. | The first rule is from the task brief. For the second, the main agent sees the full history, so its level is better informed; neither rule ever lowers a flag. |
-| PROPOSED-A#S3 | `incomplete` (any layer failed) goes to the safety review queue just like a flag. | CLAUDE.md says "failure ≠ no concern". Who works the incomplete items in a real org is open: probably PV intake, but that is unconfirmed. |
+| PROPOSED-A#S3 | `incomplete` (any layer failed) goes to the safety review queue just like a flag. | The project rules say "failure ≠ no concern". Who works the incomplete items in a real org is open: probably PV intake, but that is unconfirmed. |
 | PROPOSED-A#S4 | A note that refers to drug safety, a safety report or a drug-safety request → `unclear_review_needed` (rule `drug_safety_reference`, prompt wording). | A11. This matches dev H011-post-N03, where the key keeps the flag (key level `potential`; screen says `unclear`: a wrong level, not a miss). |
 | PROPOSED-A#S5 | Case-level screen: post-visit = trigger note; pre-call = highest flag over all visible notes. Follow-up events are not screened, because they are written by the rep or system, not reported by an HCP. | This matches every dev and held-out answer key. Screening events could be added later. |
 | PROPOSED-A#S6 | Eval-gate thresholds as in `config/eval_gate.yaml` (recall: no drop and floor 1.0; pass rates −0.05; precision warns at −0.10). | SPEC §10: "Quantitative acceptance thresholds need an explicit agreement". |

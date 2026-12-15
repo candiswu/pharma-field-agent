@@ -139,6 +139,7 @@ docs/presentation/    full talk script, outline, demo script, how the data was m
 docs/screenshots/     the app screens shown above
 docs/worklog/         design and review records: data sign-offs, the reasoning behind assumptions
 docs/meetings/        mentor meeting summaries
+docs/rules/           working rules: synthetic notes, eval answers, sources, spec updates
 src/pfna/             recommendation agent: retrieval, prompting, validation, safety screen, insights
 src/pfna_gen/         synthetic-data agent (the runtime never imports it)
 app/                  rep_assistant/ and command_center/ (Streamlit, separate logins)
@@ -147,11 +148,12 @@ eval/answers/         reviewed reference answers: never read by the app
 runs/                 saved model runs and their scores (the evidence behind every number)
 research/             source_register.csv: dated sources (S###) behind every clinical or business fact
 scripts/              command-line entry points            tests/   automated checks
+.claude/agents/       the two helper subagents (researcher, data reviewer)
 ```
 
-## Working on it with Claude Code
+## How we built it
 
-`CLAUDE.md` holds the rules and commands for every session; `.claude/` holds permissions (tests run freely; pushes,
-paid scripts and eval-answer edits ask first), hooks (auto-format, invariant tests before finishing), skills
-(source register, synthetic notes, eval answers, spec updates) and two helper subagents. Personal tweaks go in
-`CLAUDE.local.md` / `.claude/settings.local.json` (both git-ignored).
+Built by our team with Claude Code as a coding assistant; the product itself runs on Claude models (Opus writes
+the visit brief and the rep's next steps, Haiku runs the safety check, Sonnet tags topics). The two helper
+subagents from the talk, a web researcher and an independent data reviewer, are in `.claude/agents/`. The rules
+the team follows for synthetic notes, evaluation answers, sources and spec changes are in `docs/rules/`.

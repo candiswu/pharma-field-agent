@@ -305,7 +305,7 @@ Synthetic evaluation supports claims about tested behavior only.
 
 | Area | Evidence today | Remaining work |
 |---|---|---|
-| Scope and plan | SPEC v1.6, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`update-spec` skill) |
+| Scope and plan | SPEC v1.6, PLAN, ASSUMPTIONS on `main` | Keep aligned as decisions change (`docs/rules/SPEC_UPDATES.md`) |
 | Synthetic-data agent | Pipeline, checks (incl. the meal check, A7), AI review, revision, logging; current prompts generator v5 / reviewer v3 | H010 approval; new histories (adherence, stopping treatment, nurse practitioner) in small batches |
 | Pilot data | H002–H009 approved in four run folders (`data/pilot/generated/APPROVED.md`); `docs/synthetic_data/PILOT_NOTES.md`; gathered into one input set `data/pilot/approved_v1/` | Mentor feedback; H010; more histories in small batches |
 | Recommendation agent | End-to-end runner for both modes (`src/pfna/runner.py`, `scripts/run_recommendation.py`), prompts v0–v2, cost/time/memory tracking; 53 tests pass. Branch `candis/recommendation-agent` | Held-out run after the Nov 20 freeze; speed and cost steps in §15 |
@@ -363,7 +363,7 @@ rules. Open questions for the mentor are listed at the end of
 | `data/pilot/generated/`, `runs/generation/` | Generated exports and run evidence: the 4 approved runs (see `APPROVED.md`) plus `archive/` for superseded iterations |
 | `eval/answers/` | Reference answers, never read by runtime; `SPLIT.md` (dev vs held-out), `CHANGELOG.md` (every change after review) |
 | `tests/` | Invariant, generation and client tests |
-| `CLAUDE.md`, `.claude/` | Development rules, skills, subagents, hooks |
+| `docs/rules/`, `.claude/agents/` | Working rules (synthetic notes, eval answers, sources, spec updates) and the two helper subagents (researcher, data reviewer) |
 
 ## 15. How the project can grow
 

@@ -22,7 +22,7 @@ Since the mentor's review on Dec 2:
 ## 1b. Live demo: the two apps are now connected (Candis, 5 min)
 
 New since Dec 3 (SPEC v1.15, branch `candis/mini-crm`, built on top of `kira/pilot-v5-feedback`). One note, end to
-end, on the laptop (script: `docs/worklog/2026-12-04_demo_walkthrough.md`):
+end, on the laptop (walkthrough script, since replaced by `docs/presentation/DEMO_SCRIPT.md`):
 
 1. **Rep writes a note** in the Rep Assistant (Log a call → Write a note). It is saved in a shared demo CRM exactly
    as written; reps submit, they don't edit the AI's output.
@@ -83,7 +83,7 @@ Sun Dec 6 deadline.
 
 | When | What |
 |---|---|
-| Fri Dec 4 (after meeting) | Freeze held-out answers (tag) → held-out run once → new eval-gate baseline → apps on approved_v3 (runbook: `docs/worklog/2026-12-04_freeze_runbook.md`) |
+| Fri Dec 4 (after meeting) | Freeze held-out answers (tag) → held-out run once → new eval-gate baseline → apps on approved_v3 |
 | Sat Dec 5 | Brand insights rerun; dashboard rebuilt from the new runs (`kira/dashboard-v1.3` + presenter's guide) |
 | Sun Dec 6 | Held-out freeze deadline (roadmap) |
 | Mon Dec 7 | Present the updated pilot |

@@ -116,7 +116,7 @@ specific guard:
 ## 4. Additional synthetic data (what, why, how, how we validate)
 
 Rule: a dataset is added only if a screen uses it and a real company actually has it. Benchmarks for each will come
-from the research run of Nov 24 (to be added through `source-register`).
+from the research run of Nov 24 (to be added to the source register).
 
 | Dataset | Real-world analog | Used by | Business purpose | Priority |
 |---|---|---|---|---|
@@ -174,7 +174,7 @@ keep the not-affiliated disclaimer on every screen.
 | **3 · Dec 7–14** | Proof + polish | C5, C6 · D2 eval gate · D3 deployed · Should items as time allows (A5, A7, B3, D4) · demo script · 2 rehearsals · Q&A drill |
 | Dec 15 | Present | — |
 
-**Cut order if behind:** Stretch items → A8 → D4 → B3 → A7 → A5 → D3. The Must items and the CLAUDE.md
+**Cut order if behind:** Stretch items → A8 → D4 → B3 → A7 → A5 → D3. The Must items and the project
 invariants are never cut.
 
 ## 8. Demo flow (4 minutes)

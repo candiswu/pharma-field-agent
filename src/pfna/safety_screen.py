@@ -8,7 +8,7 @@ cheaper screen with two layers that do not share a prompt with the main call:
 
 Combination rule (task brief, Nov 24): flag if EITHER layer fires; when the layers disagree the
 result is `unclear_review_needed` (a person decides). A failed layer makes the screen `incomplete`,
-which is never read as "no concern" (CLAUDE.md: failure != no action). The screen proposes no
+which is never read as "no concern" (project rule: failure != no action). The screen proposes no
 reportability, causality or timing; it only decides whether a note goes to drug-safety review.
 
 Runtime code: reads notes only. It never reads eval answers or scenario plans.

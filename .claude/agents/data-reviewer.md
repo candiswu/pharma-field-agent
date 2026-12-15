@@ -18,4 +18,4 @@ Check each note/event and report problems as `record_id | issue type | evidence 
 - **Mentor rules (2026-11-20)**: any infusion/IV/injection or office-administration wording (Kisqali is oral); company roles or programs the plan doesn't name (clinical educator, reimbursement manager, co-pay/bridge program, foundation); the rep advising on a specific patient; cost amounts, program names or eligibility the plan doesn't state; too few physician notes, or staff notes without a clear purpose.
 - **Eval answers**: unsupported "acceptable" actions, missing no-action option, safety expectation inconsistent with note.
 
-Finish with a coverage tally against the list in the `write-synthetic-notes` skill. Do not edit files.
+Finish with a coverage tally against the list in `docs/rules/SYNTHETIC_NOTES.md`. Do not edit files.

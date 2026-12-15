@@ -1,8 +1,8 @@
 # Worklog: safety stress set v1 (hard positives + decoys) and how the safety layers did on it
 
-Session: safety-stress, Nov 24, 2026 (overnight, autonomous). Branch `claude/safety-stress-b44c35`.
+Nov 24, 2026.
 Status: **proposal for review. All scores are PROVISIONAL until Candis reviews the draft answers.**
-Nothing here changes SPEC, ASSUMPTIONS, CLAUDE.md, src/, runtime prompts, existing answers or APPROVED.md.
+Nothing here changes SPEC, ASSUMPTIONS, src/, runtime prompts, existing answers or APPROVED.md.
 
 ## Business framing
 

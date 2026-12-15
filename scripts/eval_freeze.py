@@ -2,7 +2,7 @@
 
 A held-out case may run only if its answer file is byte-identical to the copy in some
 `eval-freeze-YYYYMMDD` git tag. Checking only that *a* tag exists is not enough: an older freeze
-would then unlock answers written after it (write-eval-answers: freeze before any held-out run).
+would then unlock answers written after it (docs/rules/EVAL_ANSWERS.md: freeze before any held-out run).
 """
 
 from __future__ import annotations

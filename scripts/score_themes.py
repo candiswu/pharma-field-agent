@@ -4,7 +4,7 @@ Compares the insights run's theme tags with the reference labels in eval/answers
 theme types the Brand insights page shows. A note counts once per theme type (several topics of one type = one hit).
 
 Reference labels were written blind (from note text only, before looking at the run's tags for those notes). Notes the
-labeler marked uncertain are reported separately and left out of the main score (write-eval-answers: ambiguous cases
+labeler marked uncertain are reported separately and left out of the main score (docs/rules/EVAL_ANSWERS.md: ambiguous cases
 are reported, not scored as truth). Runtime code never reads eval/: this script lives in scripts/.
 
     python scripts/score_themes.py            # latest insights run

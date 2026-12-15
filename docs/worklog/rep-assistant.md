@@ -58,7 +58,7 @@ physician.
 
 ## Assumptions proposed (need Candis/mentor review)
 
-- **PROPOSED-A15 (temporary call plan):** until `data/pilot/context/call_plan.csv` (columns `rep_id,hcp_id`)
+- **PROPOSED-A15 (temporary call plan):** until `data/pilot/context/<ctx>/call_plan.csv` (columns `rep_id,hcp_id`)
   exists, each HCP is on the plan of the rep who wrote most of its notes. In the data this gives R01 = H001, H002,
   H004, H006, H008, H012 and R02 = H003, H005, H007, H009, H011. The app labels it "temporary". When the
   data-spine session's call plan lands, `load_call_plan()` uses it automatically (path in `CALL_PLAN_CANDIDATES`).

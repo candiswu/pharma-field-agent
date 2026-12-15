@@ -129,12 +129,12 @@ badly, but it can't move a date or change who said something without a check cat
 
 Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, because each run records which version it used. The approved pilot runs were made with generator v2/v3 and reviewer v2 (see `data/pilot/generated/APPROVED.md`).
 
-### Rules for whoever designs scenarios (people, or Claude in a chat)
+### Rules for whoever designs scenarios (people, or an AI assistant in a chat)
 
 | File | What it is |
 |---|---|
-| `.claude/skills/write-synthetic-notes/SKILL.md` | **The rulebook.** Order of work, note content rules, required coverage, the five use-case themes, competitor rules. Claude must load it before changing scenarios or prompts. |
-| `CLAUDE.md` | Project-wide non-negotiable rules (no future leakage, keep the real speaker, etc.). |
+| `docs/rules/SYNTHETIC_NOTES.md` | **The rulebook.** Order of work, note content rules, required coverage, the five use-case themes, competitor rules. Read it before changing scenarios or prompts. |
+| README, *Rules the code enforces* | Project-wide non-negotiable rules (no future leakage, keep the real speaker, etc.). |
 | `docs/SPEC.md` §3, §5, §7, §8 | Agreed scope, data contracts, safety boundary, realism requirements. |
 | `docs/ASSUMPTIONS.md` | Prototype assumptions A1–A10 (not company policy) that scenarios reference. |
 | `research/source_register.csv` | Every clinical fact must trace to a dated source here. |
@@ -156,7 +156,6 @@ Older prompt versions (generator v1–v4, reviewer v1–v2) are kept unchanged, 
 |---|---|
 | `.claude/agents/data-reviewer.md` | Independent review subagent. It hasn't seen how the data was made. |
 | `.claude/agents/researcher.md` | Web research subagent for finding dated sources. |
-| `.claude/hooks/check_invariants.py` | Runs the invariant tests whenever Claude finishes a turn. |
 
 ### Outputs
 
@@ -352,8 +351,8 @@ for A7). Earlier iterations are in `runs/generation/archive/` and `data/pilot/ge
 | Change how notes *sound* | Copy the generator prompt to a new version (`generate_history_v6.md`), edit it, and point `GEN_PROMPT` in `pipeline.py` at it. Never edit a version that runs have already used. |
 | Change *what happens* in a history | Edit its `design` / `must_not_state` in the scenario YAML, then regenerate that history. |
 | Add a history | Add it to a scenario file with all hidden fields (`use_cases`, `evaluation_focus`, `hidden_terms`, `why_rep_knows`). Get it reviewed before generating. |
-| Use a new clinical fact | Add a dated source with the `source-register` skill, then add the fact to `facts_allowed` with its source IDs. |
-| Change the rules everyone follows | Edit the skill. If it's a project decision, also use the `update-spec` skill. |
+| Use a new clinical fact | Add a dated source following `docs/rules/SOURCE_REGISTER.md`, then add the fact to `facts_allowed` with its source IDs. |
+| Change the rules everyone follows | Edit `docs/rules/SYNTHETIC_NOTES.md`. If it's a project decision, also follow `docs/rules/SPEC_UPDATES.md`. |
 | Add a new automatic check | Add it to `checks.py` with a test in `tests/test_generation.py`. |
 
 After any change: `pytest -q` (all tests must pass) and `ruff check .`.

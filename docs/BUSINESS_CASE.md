@@ -134,7 +134,7 @@ The last row is the pitch: we complement the other group's approach instead of c
 | HCP access restrictions | Supported: oncology among the most restricted (Veeva Pulse 1Q24; ZS: 65% of oncologists limit access). "HCPs prefer fewer, relevant visits" is **not** supported, so say "access is scarce, so every visit must count" instead |
 | GenAI value in pharma | McKinsey: $60–110B/yr (industry-wide; not per rep) |
 
-## 8. Claims to source next (researcher subagent → source-register)
+## 8. Claims to source next (researcher subagent → source register)
 
 1. Compliance review of rep call notes and why reps keep them short.
 2. Company obligation and typical internal timeline for employees forwarding adverse events (supports A4).

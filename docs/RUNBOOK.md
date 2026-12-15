@@ -17,7 +17,7 @@ Key dates: **Mon Dec 14**: final presentation (arrive 6:15 pm, start 7:00). **Tu
 | Tests, data check, numbers sheet, notebook | Nothing | Works |
 | Scripts with `--backend claude-code` | The Claude subscription | **Stopped Dec 13.** The error says what to use instead |
 | Scripts with `--backend api` | Key and a budget limit for that phase | Until Dec 16, or with a new key |
-| Claude Code skills and agents in `.claude/` | Claude Code | Stopped; nothing in the apps uses them |
+| Helper subagents in `.claude/agents/` | Claude Code | Stopped; nothing in the apps uses them |
 
 Proof the stage path works without the subscription (Dec 12): the Dr. Feld call from the demo script ran on the
 API in 23 seconds for $0.07: safety flag, next steps, speakers, drug safety report, confirm. The live-demo budget
@@ -124,7 +124,7 @@ and points back here. Delete that failed run folder; don't score it.
 
 ## 8. Before you change anything
 
-The rules in `CLAUDE.md` still hold without Claude:
+The project rules (README, *Rules the code enforces*) still hold. Check them before any change:
 
 ```bash
 .venv/bin/python -m pytest -q

@@ -65,8 +65,8 @@ mentor says "unclear", the answers stay and the missing prompt rule needs new de
 
 | File | What |
 |---|---|
-| [`INVESTIGATION_KIRA.md`](INVESTIGATION_KIRA.md) | Full investigation, every run, open questions (§7, §9), speed/cost (§10) |
-| [`CHANGES_KIRA.md`](CHANGES_KIRA.md) | Every commit on this branch: files, what, why |
+| [`INVESTIGATION_KIRA.md`](2026-11-17_kira_INVESTIGATION.md) | Full investigation, every run, open questions (§7, §9), speed/cost (§10) |
+| [`CHANGES_KIRA.md`](2026-11-17_kira_CHANGES_recommendation.md) | Every commit on this branch: files, what, why |
 | [`../ARCHITECTURE.md`](../ARCHITECTURE.md) | Diagrams of both agents, scalability review, feedback log F1–F34 |
 | `runs/recommendation/batch-20261117-194328-dev-v6/MANUAL_REVIEW.md` | The manual review that found the persuasion problem |
 | `runs/recommendation/batch-20261118-153512-dev-v9/REVIEW.md` | Latest v9 dev outputs (41 cases), readable |

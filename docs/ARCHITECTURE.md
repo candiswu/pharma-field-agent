@@ -362,7 +362,7 @@ Every review point, its status and who decides. Add rows; don't delete them.
 
 Research done November 17, 2026. Source checking was shallow and is marked: **[V]** read in the source ·
 **[S]** secondary or vendor source only · **[I]** inference · **[U]** not verified. Don't cite anything below
-as fact in the final report without re-checking it (use the `source-register` skill).
+as fact in the final report without re-checking it (follow `docs/rules/SOURCE_REGISTER.md`).
 
 **What the field is doing**
 - CRM vendors are adding AI to call notes: Veeva describes AI in Vault CRM that flags issues in

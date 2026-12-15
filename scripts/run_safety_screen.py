@@ -183,7 +183,7 @@ def flagged(status: RunStatus, result) -> bool:
 def scored_answers(split: str, batch: Path) -> list[dict]:
     """Answers to score against a saved main-agent batch: only cases that batch actually ran
     (answers written later must not change an old score) and never `ambiguous` ones
-    (write-eval-answers: reported, not scored)."""
+    (docs/rules/EVAL_ANSWERS.md: reported, not scored)."""
     meta = json.loads((batch / "batch.json").read_text())
     ran = {c["case_id"] for c in meta["cases"] if c.get("status") != "not_run"}
     return [

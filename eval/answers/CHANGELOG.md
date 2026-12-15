@@ -1,6 +1,6 @@
 # Changes to reviewed answers
 
-Every change made after a team review, with the reason (write-eval-answers rule).
+Every change made after a team review, with the reason (rule in docs/rules/EVAL_ANSWERS.md).
 
 ## 2026-11-17 — after the first dev run (batch-20261117-024155-dev-v1), approved by Candis
 

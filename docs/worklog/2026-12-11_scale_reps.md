@@ -207,4 +207,4 @@ finding.
    approved_v5 / ctx_v3 / the new brand set.
 5. Re-run insights, the safety screen and recommendations for the new notes, then `scripts/numbers_sheet.py`.
    Headline numbers in NUMBERS.md, the memo, slides, notebook and demo script change.
-6. Record A39 and the SPEC change with `update-spec` once approved.
+6. Record A39 and the SPEC change following `docs/rules/SPEC_UPDATES.md` once approved.

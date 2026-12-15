@@ -69,6 +69,6 @@ question during the meeting; we'll turn answers into spec/assumption updates aft
 20. "Is there anything in scope we should cut, or anything missing that a reviewer would expect?"
 
 ## After the meeting
-- Assumption answers (A1–A6 at the time; now A1–A10) → `update-spec` skill: bump the spec version and mark each `confirmed`/`revised`.
+- Assumption answers (A1–A6 at the time; now A1–A10) → `docs/rules/SPEC_UPDATES.md`: bump the spec version and mark each `confirmed`/`revised`.
 - Realism feedback → edits to `data/scenarios/*.yaml` designs and the generator prompt.
 - Answers to 15–17 → evaluation metrics in SPEC §10.

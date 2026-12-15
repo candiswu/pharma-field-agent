@@ -244,7 +244,7 @@ def main() -> int:
         order = CHECKS_POST if ans["mode"] == "post_interaction" else CHECKS_PRE
         passed = all(checks[k] for k in order)
         if ans.get("review_status") == "ambiguous":
-            # write-eval-answers: ambiguous cases are reported, not scored as truth. Kept out of
+            # docs/rules/EVAL_ANSWERS.md: ambiguous cases are reported, not scored as truth. Kept out of
             # score.csv so every pass rate (eval gate, dashboard, Command Center) excludes them.
             ambiguous.append((cid, passed, notes))
             continue

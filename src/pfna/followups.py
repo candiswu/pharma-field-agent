@@ -4,7 +4,7 @@ What it does, in one line: for the HCPs on *one rep's* call plan, list the docum
 open items as of a decision date, each with a reason, its age in days, verbatim evidence and the
 speaker of the conversation it came from.
 
-Rules this module keeps (CLAUDE.md, SPEC, BUSINESS_CASE R1/R3/R6):
+Rules this module keeps (SPEC, BUSINESS_CASE R1/R3/R6):
 - **Rep isolation.** Every public function takes a ``rep_id`` or checks the call plan; rep A never
   gets rep B's HCPs (``assert_on_plan`` raises ``PermissionError``).
 - **No future leakage.** Records come only from ``pfna.retrieval.select_records`` at the decision

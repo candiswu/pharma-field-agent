@@ -1,6 +1,6 @@
 # Development / held-out split
 
-Decided by Candis, 2026-11-17. Split by **whole HCP history** (write-eval-answers skill).
+Decided by Candis, 2026-11-17. Split by **whole HCP history** (rule in docs/rules/EVAL_ANSWERS.md).
 
 | Split | Histories | Notes |
 |---|---|---|

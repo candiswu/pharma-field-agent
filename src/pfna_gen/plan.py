@@ -34,7 +34,7 @@ def _dt(s: str) -> datetime:
 
 
 # Topic themes every scenario set must span (team feedback 2026-11-15; see the
-# write-synthetic-notes skill). Hidden metadata: never sent to the generator.
+# docs/rules/SYNTHETIC_NOTES.md). Hidden metadata: never sent to the generator.
 USE_CASES = ("safety", "access", "competitor", "unclear", "efficacy")
 
 
