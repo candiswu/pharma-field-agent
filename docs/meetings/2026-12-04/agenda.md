@@ -22,7 +22,7 @@ Since the mentor's review on Dec 2:
 ## 1b. Live demo: the two apps are now connected (Candis, 5 min)
 
 New since Dec 3 (SPEC v1.15, branch `candis/mini-crm`, built on top of `kira/pilot-v5-feedback`). One note, end to
-end, on the laptop (walkthrough script, since replaced by `docs/presentation/DEMO_SCRIPT.md`):
+end, on the laptop (walkthrough script):
 
 1. **Rep writes a note** in the Rep Assistant (Log a call → Write a note). It is saved in a shared demo CRM exactly
    as written; reps submit, they don't edit the AI's output.

@@ -74,7 +74,7 @@ Final state: 449 tests pass, ruff clean, data check 7,811 / 0 errors, audit 292/
 - Candis removed Field data review, Cost and scale, Quality, Lineage and About (A36: the rep's confirmation is final;
   no 1-in-10 audit). Fixed claims that contradicted that: memo (review routing, "a person reviews the tags"), outline
   (compliance section, Q&A, cost "on the AI operations page"), talk track (platform section). Outline now points to
-  Candis's script `docs/presentation/DEMO_SCRIPT.md` as the one to present.
+  Candis's demo script as the one to present.
 - Her script: "North had eight, now nine" -> **ten, now eleven** (H039 is in North; the cautious rule keeps its two
   issues open), both script files; data-check count 6,056 -> 7,811.
 - **Rehearsal of her live call on the merged code** (claude-code, throwaway CRM): complete in 24 s; low white count

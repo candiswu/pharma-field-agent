@@ -70,8 +70,6 @@ its sensitivity range. It reads the saved, scored runs in `runs/`, so it gives t
 
 ### Run the two apps (free to browse; only **Log a call** calls the AI, about $0.05–0.07 a note through the API key in `.env`)
 
-The stage walkthrough is in `docs/presentation/DEMO_SCRIPT.md`.
-
 ```bash
 cat .streamlit/secrets.toml.example app/command_center/secrets.toml.example > .streamlit/secrets.toml
 python scripts/reset_demo.py
@@ -80,7 +78,7 @@ streamlit run app/command_center/Home.py --server.port 8502    # Field Insights 
 ```
 
 The two apps are separate on purpose (reps must never see each other's work or the management view). Logins
-and the demo script: [`app/README.md`](app/README.md), [`docs/presentation/DEMO_SCRIPT.md`](docs/presentation/DEMO_SCRIPT.md).
+and suggested demo paths: [`app/README.md`](app/README.md).
 
 ### Re-run the AI itself (optional, needs your own Anthropic API key and costs money)
 
@@ -133,7 +131,7 @@ notebooks/            PFNA_walkthrough.ipynb: free, reproducible tour of the evi
 docs/                 PROJECT_GUIDE (whole project) · SPEC (decisions) · ASSUMPTIONS (A#) · BUSINESS_CASE ·
                       DOLLAR_MODEL · NUMBERS (generated) · RUNBOOK
 docs/deliverables/    final report (PDF) and one-slide summary
-docs/presentation/    full talk script, outline, demo script, how the data was made
+docs/presentation/    how the data was made, industry terms glossary
 docs/screenshots/     the app screens shown above
 docs/worklog/         design and review records: data sign-offs, the reasoning behind assumptions
 docs/meetings/        mentor meeting summaries
