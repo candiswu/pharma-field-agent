@@ -48,7 +48,7 @@ Sources (researcher, 2026-12-11; registered as S099 and S100):
   S044/S056); field reimbursement roles are most often sized one per sales district (ZS via BioPharma Dive, 2019),
   consistent with one access contact for the district (A2).
 
-Mentor question (the mentor): is one district of about 9 territories realistic for a US oncology launch team, and
+Mentor question: is one district of about 9 territories realistic for a US oncology launch team, and
 does a territory normally have one rep?
 
 ## The new notes (`data/scenarios/pilot_v7.yaml`)
