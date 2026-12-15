@@ -83,32 +83,27 @@ Why does a stuck insurance approval matter so much? Start with one patient. Kisq
 
 ### Slide 9: How the agents work (1:00 · ends 6:45)
 
-**[Click 1]** Real call notes are confidential, so we built fictional ones from researched field scenarios.
+So this is how our agents work. There are two parts.
 
-**[Click 2]** Claude writes the note text; our code sets every ID and date.
+**[Clicks 1–4]** First, an agent that runs offline to build our fictional CRM, because real call notes
+are confidential. A research subagent looks up the drug, and we turn that into fictional field
+situations. Claude writes the call notes from those. A data-checker subagent checks they're realistic,
+and then we and our mentor review them. That's our approved dataset: 292 notes, 74 doctors, 9 reps,
+six months.
 
-**[Click 3]** 7,810 automatic checks plus human review: zero errors.
+**[Clicks 5–7]** Second, the live agent in our app. Before a visit, Opus, our biggest model, reads the
+doctor's history and writes a short brief. Only the rep sees it.
 
-**[Click 4]** 292 notes, 74 doctors, 9 reps, six months. Built once, offline.
+**[Clicks 8–13]** After a visit, three models run. Haiku, the small fast one, checks for safety, and
+any flag goes straight to drug safety. Opus writes the rep's next steps. And Sonnet, the mid-sized one,
+tags topics like access or education, which reach the Hub as totals only.
 
-**[Click 5]** Before a visit, Opus reads the doctor's history, but only what was known on that date: for the data scientists, no future leakage.
-
-**[Click 6]** The brief is saved; its quotes are rechecked when the rep opens it.
-
-**[Click 7]** The rep sees a private recap.
-
-**[Click 8]** After a visit, three AI calls run in order. First, Haiku plus keyword rules screens for safety on its own.
-
-**[Click 9]** Second, Opus writes next steps. Every quote must appear word for word in the note, or it's marked incomplete, never "nothing to do".
-
-**[Click 10]** Third, Sonnet tags topics.
-
-**[Click 11]** Any safety flag goes to drug safety at once, before the rep confirms.
-
-**[Click 12]** The rep confirms the record.
-
-**[Click 13]** Then the tags reach the Hub, as totals only. The answers we test against never reach any agent.
-
+> **If asked — how we know it's right:** The brief only uses what was known on that date (no future
+> leakage). Every quote must appear word for word in the note, or the result is marked incomplete,
+> never "nothing to do". The safety check runs on its own, with keyword rules as well as Haiku. 7,810
+> automatic data checks, zero errors. Claude writes the note text; our code sets every ID and date. The
+> answers we test against never reach any agent.
+>
 > **If asked — deeper technical detail:** The recommendation agent has pre-call and post-call modes; the synthetic-data agent is separate. Python rejects fabricated evidence quotes and preserves who spoke. Records logged after the decision time are excluded. Human review is risk-based. The prototype uses Streamlit and SQLite, not a production CRM. The system does not train itself on rep notes. Sources: docs/ARCHITECTURE.md; src/pfna/live.py, crm.py; app/rep_assistant/views/brief.py; docs/NUMBERS.md.
 
 ## Part 2: slide 10 and the live demo (9:40)
@@ -140,19 +135,20 @@ So: 8 a.m., our rep's in the car, and the assistant has already been through the
 patient's heart "feels like it's racing." The rep never reported it, but the assistant flagged it, and
 drug safety had it the next morning.
 
-**[Point at the first to-do, Dr. Castellano.]** Then the to-dos, and the order matters. Right at the
-top is a patient who can't start treatment yet: the first fill is stuck waiting on insurance.
-**[Point at the quote under it.]** And it doesn't just say "call Dr. Castellano." It shows exactly
-what the pharmacist said, and when, so the rep walks in knowing the details.
+**[Point at To do.]** Then the to-dos, and the order is simple. A patient waiting on insurance comes
+first, because they can't start treatment yet. Then what the office asked for and what the rep
+promised. Then answers the rep is waiting on from other teams, like Medical. Oldest first in each
+group. And how much a doctor prescribes is never part of the order: patients and promises come first.
 
-**[Scroll down slowly.]** Next, the promises the rep made, like the monitoring calendars Dr. Stone asked for a month ago. Easy to forget, and the office notices when you do.
-Say the rep dropped them off this morning. **[Tap Done on Dr. Stone's card.]** One tap: it moves to
-Closed, and it's saved in the CRM as a follow-up, so nobody chases it again.
+**[Scroll down to Dr. Stone's card; no need to say the name.]** Say the rep already took care of this
+one. **[Tap Done.]** One tap: it moves to Closed and it's saved in the CRM, so nobody chases it again.
+And it counts in the Hub's Assistant adoption numbers, as a total, never per rep.
 
 *(Wrong card? Tap Done again: it moves back to the list.)*
 
-And notice what you don't see anywhere: how much each doctor prescribes. Patients and promises come first, not the
-biggest prescribers.
+**[Point at My territory in the top menu; no need to click.]** One more tab, My territory: a map of
+the rep's own doctors, orange where something's still open so visits can be grouped by area, and
+their new patients against their own goal, never anyone else's.
 
 Okay, back to today: Monday, June 29, the last week of the quarter. **[Sidebar → Demo date → › › →
 29.]** And our rep is about to walk into Dr. Feld's office.
@@ -199,14 +195,22 @@ Never a name. **[Send.]** **[Confirm and submit.]** The rep confirms it and owns
 
 **[Switch to the safety_demo tab → Safety queue.]** Same system, different login. Drug safety sees
 safety and nothing else. Our report is already here, with a clock on it. **[Point at Day 0 and Day
-15.]** Day 0 is today, because a rep hearing it counts as the company knowing. The card shows what's
-missing, a patient detail like age, so drug safety asks. **[Asked the rep for details.]**
+15.]** Day 0 is today, because a rep hearing it counts as the company knowing. It's already a valid
+report: a patient, a reporter, the drug and the event are all there. What's still missing is
+follow-up, like the patient's age, so drug safety asks. **[Asked the rep for details.]**
 
 **[Switch to the rep tab → Today.]** The rep sees the question right away. **[Send more details →
-Patient: woman, 50s → Send.]** **[Back to the safety tab → Taken in.]** No email, no phone tag, and
-every step has a time stamp.
+Patient: woman, 50s → Send.]** **[Back to the safety tab → Taken in.]** Taken in means drug safety
+has opened a case. Whether it's serious, and whether it goes to the FDA, is decided in their own
+system: we're the front door, not the safety database. No email, no phone tag, and every step has a
+time stamp.
 
-That's the rep and drug safety. Kira, what does this give the people who run the business?
+So a side effect that would have been missed or reported late in a sales conversation becomes an
+on-time report, and drug safety stays in charge of every decision. That's the rep and drug safety.
+Kira, what does this give the people who run the business?
+
+> **If asked about the safety side** (what Taken in means, why details are still missing, what's
+> useful in the real world): see "Backup for Q&A: the safety side in plain words" below.
 
 ## Field and brand insights (Kira · 4:50 · ends 16:25)
 
@@ -436,6 +440,76 @@ know it's right, and how field conversations become brand decisions." (`docs/BUS
 claim they lack these features, only that they don't show them.
 
 ---
+
+## Backup for Q&A: the safety side in plain words
+
+**What "Taken in" means.** Drug safety has received the report and opened a case. It does not mean
+Kisqali has a new safety problem: one report is one data point, and spotting a real new risk is a
+separate, later analysis across many cases. Everything after Taken in happens in drug safety's own
+validated case system, on purpose: PFNA is the front door, not the safety database. In a real company
+that system:
+
+1. logs the case and checks it's valid and not a duplicate;
+2. decides whether it's serious (death, life-threatening, hospital stay, disability, or otherwise
+   medically important);
+3. checks whether the side effect is already on the label;
+4. sends serious and unexpected cases to the FDA within 15 days (the Day 15 on the card; 21 CFR
+   314.80, S013); everything else goes into the regular periodic safety reports;
+5. adds the follow-up details to the same case as they arrive.
+
+Tonight's case: a low white blood cell count is a known, labelled side effect of Kisqali (label, S011),
+and holding a dose usually doesn't make it "serious", so it most likely goes into the periodic report,
+not a 15-day alert. Drug safety decides that, not the app.
+
+**Why the card still lists missing details.** A report is valid with four things: an identifiable
+patient (no name needed), an identifiable reporter, the drug and the event (ICH E2D, S015). Dr. Feld's
+has all four, so the grey "Missing" row is empty. "All missing details" is what the AI noticed the note
+doesn't say: age, lab values, when it started, dose and start date, other medicines, the outcome. Those
+are follow-up details. First reports from the field usually don't have them, and drug safety usually
+gets them from the doctor's office. The list comes from the original note, so it doesn't shrink after
+the rep sends more.
+
+> Say: "Everything a valid report needs is already here. These are what drug safety follows up on,
+> which is normal: first reports rarely have them."
+
+**The real-world problem.**
+
+- Doctors rarely say "adverse event." They say "her counts dropped, so I'm holding the dose." Reps are
+  trained to spot this, but on a busy day it gets missed or reported late.
+- The company's clock starts when the rep hears it (Day 0), so one forgotten note makes the whole
+  company late.
+- Today this is often caught after the fact: drug safety teams scan notes and calls with text-mining
+  tools and check them against the cases already reported (S123). IQVIA sells such a tool for rep call
+  notes and reports finding 109 side effects in about 23,000 notes (S068, a vendor claim). PFNA
+  catches it while the note is being written.
+
+**How to describe each safety feature: the problem it fixes, and for whom.**
+
+| Feature | What to say |
+|---|---|
+| Two independent safety checks on every note | "It catches a side effect even when nobody says 'side effect', at the moment the note is written instead of in an audit weeks later." |
+| The flag goes straight to drug safety | "A safety net: if the rep forgets, drug safety still gets it within the day. The rep still owns the report." |
+| Day 0 and the deadline on every card | "Drug safety sees the real clock, from when the rep heard it, so they know what to handle first." |
+| Report filled in from the rep's own words, never a patient name | "Reporting takes the rep seconds, not a separate form, so it actually gets done, and patient privacy is built in." |
+| Asked the rep for details → Send more details | "Follow-up questions are a tracked conversation with timestamps, not email and phone tag, which is also the record an inspector asks for." |
+| A failed check counts as incomplete, never as no concern | "When the AI fails, it fails safe: the note still goes to drug safety." |
+| Safety kept apart from sales | "Drug safety never sees sales numbers, and a side effect is never treated as a sales to-do." |
+
+**One sentence for the whole safety side:**
+
+> "It turns side effects that would be missed or reported late in a sales conversation into on-time
+> reports, with a timestamp on every step, while drug safety stays in charge of every decision."
+
+**What to admit if asked (it makes the rest more believable).**
+
+- It's not a safety database: it doesn't decide seriousness or cause. People in drug safety do.
+- It over-flags on purpose, at 64% precision: about a third of flags turn out not to be side effects.
+  A false alarm costs a reviewer a minute; a missed side effect can't be undone.
+- Our numbers come from the fictional pilot data we built: reps sent 11 of 17 possible side effects
+  on time, and with the flag all 17 reached drug safety on time. That shows how the system behaves,
+  not proof from real reps.
+- A real rollout needs formal validation under the company's safety procedures, and a test with real
+  reps.
 
 ## Backup for Q&A: the math behind every number (the key steps are said on the slides and in the demo)
 
